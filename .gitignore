@@ -1,0 +1,30 @@
+﻿# Secrets and credentials
+.env
+.env.*
+!.env.example
+kaggle.json
+*.key
+
+# Data and run outputs (built/merged artifacts are distributed as Kaggle datasets)
+data/
+!data/fixtures/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Notebooks
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

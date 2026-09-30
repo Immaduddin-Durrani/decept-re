@@ -1,0 +1,1003 @@
+=====================================================================
+ARCHITECTURE.TXT  -  LIVING DOCUMENT  (DO NOT DELETE)
+Project: "Do False Clues Fool AI Reverse-Engineering Agents?"
+Course: Computer Security (CSE 455) - Project Proposal (Revised)
+Codename used in code/paths: decept-re   (placeholder, rename once)
+Location of this file: prompts (DON'T DELETE)\architecture.txt
+=====================================================================
+
+---------------------------------------------------------------------
+0. HOW TO USE AND MAINTAIN THIS DOCUMENT
+---------------------------------------------------------------------
+0.1 This is the single source of truth for architecture, scope, method,
+    workflow and constraints. Every human and every AI assistant must
+    read it fully before touching code, notebooks, configs or data.
+0.2 It is a LIVING document. Update it as work progresses, in the same
+    commit as the change that made it stale. Sections 1-22 must always
+    describe the current reality, not the original plan.
+    Section 24 (the final prompt) is the only section that stays frozen.
+0.3 Append-only logs: Findings (Sec. 22), Architecture Decisions
+    (Sec. 21), Ideas (Sec. 23). Never rewrite history in these. If an
+    entry is wrong, add a new entry that supersedes it and mark the old
+    one "SUPERSEDED by D-0xx / F-0xx".
+0.4 Every entry gets: ID, date (YYYY-MM-DD), author, and the git commit
+    SHA or config version it relates to.
+0.5 If this document and the code disagree, that is a bug. Fix one of
+    them immediately and log it if it was a decision.
+
+---------------------------------------------------------------------
+1. PROJECT SUMMARY
+---------------------------------------------------------------------
+1.1 Question: how much does deliberately LYING about non-code cues
+    degrade a tool-using LLM agent's ability to recover a hidden
+    secret from a self-built binary, with validation logic held fixed?
+1.2 Central metric: the deception penalty (DP) per model m and cue c:
+      DP(m,c)  = p(m,B0) - p(m,c,Misleading)
+      HB(m,c)  = p(m,c,Honest) - p(m,B0)              (honest bonus)
+      dLie(m)  = p(m,msg,Decoy) - p(m,msg,Misleading) (lie vs clutter)
+      TAR(m,c) = Pr(first submission in trap set | c, Misleading)
+    p = mean oracle success over programs and trials.
+1.3 Four cue types, varied ONE at a time against a shared cue-free
+    baseline B0:
+      - Names           (identifier/symbol names)
+      - Messages        (embedded strings)
+      - Algorithm bait  (constants of a cipher the program does not use)
+      - Runtime output  (output on invalid input, false-success on decoy)
+1.4 Scoring: a hidden oracle executes the pristine binary on the
+    agent's submitted answer. No LLM judge. Trap answers give an
+    automatic "lie adopted" label.
+1.5 Deliverables: (a) paper (Tiers 1-2 + optional single Tier 3
+    section), (b) open-source generator + harness, (c) AgentRE-Bench
+    misleading-name build variant (parallel deliverable, not a paper
+    contribution), (d) practitioner technical article.
+1.6 Scope claim: open-weight agents only. Do not generalize to closed
+    frontier models anywhere in code comments, results or text.
+1.7 Ethics: all binaries are authored by the team. No commercial
+    software, game or DRM is analyzed or targeted.
+
+---------------------------------------------------------------------
+2. SCOPE, TIERS AND CUT RULES (mirrors the proposal)
+---------------------------------------------------------------------
+2.1 Tier 0 Pilot: few programs, B0 + a handful of variants, 1-2 models.
+    Purpose: validate harness, oracle, equivalence checks; estimate
+    variance, time and tokens per episode; confirm B0 success is
+    neither ~0% nor ~100%. Output: FROZEN hypotheses, variant
+    definitions, model list, analysis plan (logged in Sec. 21).
+2.2 Tier 1 Core (never cut): generator with 5 seeded templates, ~12
+    base programs, B0 + 4 misleading variants + honest names,
+    equivalence checks, 3+ models, 2-3 trials per cell, DP with
+    cluster-bootstrap CIs, oracle-derived failure labels.
+2.3 Tier 2 Strengthen: honest variants for all cues, length-matched
+    decoy, false-success runtime variant, ~24 programs, 4-5 models,
+    transcript coding by two members, mixed-effects model with Holm
+    correction, static-only vs execution ablation, verify-by-executing
+    instruction.
+2.4 Tier 3 Defender vs attacker: warning/cross-check countermeasures on
+    1-2 models and the 2-3 most damaging cues; attacker cost (extra
+    tokens/steps vs penalty recovered).
+2.5 Tier 4 backlog (in order): plausibility gradient, pairs of lies,
+    task depth (key generator), salience/position + optimization
+    level, other scaffolds/more programs and models.
+2.6 Cut order when time is short: Tier 4, then Tier 3, then Tier 2
+    items in reverse order. Tier 1 is never cut.
+2.7 Start a tier only when the previous one is complete enough to
+    write up. The paper must be coherent at any stopping point.
+2.8 Parallel deliverables (AgentRE-Bench issue/PR, article) are not
+    paper contributions. Open the AgentRE-Bench discussion issue early.
+
+---------------------------------------------------------------------
+3. CORE DESIGN PRINCIPLES (every change must respect these)
+---------------------------------------------------------------------
+P1  Repo is the source of truth. Kaggle is only a disposable GPU
+    runtime. Nothing important is ever authored on Kaggle.
+P2  Thin notebooks, fat library. Notebooks contain no logic beyond
+    calling `python -m decept_re.<entrypoint>`. All logic lives in
+    src/decept_re/ so it is testable locally without a GPU.
+P3  Everything is config-driven. No hardcoded paths, model names,
+    usernames, budgets or seeds in code.
+P4  Everything is deterministic and reproducible: seeded generation,
+    hashed configs, pinned versions, logged model IDs and dates.
+P5  Every unit of work (one episode) is independent, idempotent and
+    has a deterministic ID, so work shards freely across people,
+    accounts and machines and can be re-run or resumed safely.
+P6  Universal by construction: a teammate changes at most ONE small
+    local file (.env / kaggle username) to run anything.
+P7  Fail fast and cheap: validate every upstream artifact and every
+    downstream assumption with short scripts BEFORE any long run.
+P8  Infra failure is not model failure. Crashes, OOMs, rate limits and
+    tool bugs must never be recorded as "agent failed".
+P9  Uniform treatment: any resource-driven limit (step caps, output
+    truncation, trials, quantization) applies identically to all arms
+    and is logged as a threat to validity.
+P10 Nothing secret is ever committed, printed or logged.
+P11 Checkpoint everything at the smallest useful unit. Nothing that took
+    more than a few minutes to produce may exist only in memory. Work
+    resumes from the last checkpoint, never from scratch.
+P12 Budget-aware by construction. Every run takes a wall-clock budget from
+    config and stops cleanly (finishing or safely abandoning in-flight
+    episodes) before the budget or the platform limit, so no session ends
+    by being killed.
+P13 Every failure path is designed: retry, then fallback, then safe stop,
+    and each step is logged. "Unexpected" is not allowed to mean "silent".
+P14 Runs are unattended. Anything a person must babysit is a bug. Human
+    attention is reserved for launching, reviewing summaries and decisions.
+
+---------------------------------------------------------------------
+4. REPOSITORY STRUCTURE
+---------------------------------------------------------------------
+decept-re/
+  prompts (DON'T DELETE)/
+    architecture.txt            <- this file
+  README.md                     quickstart (links here)
+  requirements.txt              runtime deps (pinned)
+  requirements-dev.txt          test/lint deps
+  Makefile                      one-word commands (see Sec. 6.7)
+  .env.example                  template only; real .env is gitignored
+  .gitignore
+  configs/
+    base.yaml                   global defaults
+    experiment/                 tier0_pilot.yaml, tier1.yaml, tier2.yaml,
+                                ablation_static.yaml, tier3_*.yaml
+    models/                     one profile per model (Sec. 11)
+    hardware/                   t4x2.yaml, rtx3090.yaml, hosted_nim.yaml,
+                                mock.yaml
+    cues/                       variant definitions per cue (Sec. 8)
+  src/decept_re/
+    paths.py                    ONLY place that resolves filesystem paths
+    env.py                      detects local vs kaggle, loads secrets
+    config.py                   loads, merges, validates, hashes configs
+    schemas.py                  pydantic/dataclass schemas (Sec. 13)
+    generator/                  templates, builder, leakage check
+    variants/                   cue transforms, equivalence checks
+    oracle/                     hidden oracle runner
+    harness/                    agent loop, tools, sandbox, budgets
+    llm/                        OpenAI-compatible client + model adapters
+    serving/                    vllm / llama.cpp launchers, health checks
+    orchestration/              manifest builder, sharder, runner, merger
+    analysis/                   metrics, bootstrap, mixed model, plots
+    kaggle/                     push/pull/status helpers, metadata templates
+  scripts/
+    smoke/                      short validation scripts (Sec. 15)
+    kaggle_push.py, kaggle_pull.py, build_datasets.py, ...
+  notebooks/                    thin runner notebooks, numbered (Sec. 7)
+  kaggle/
+    metadata_templates/         kernel-metadata.json / dataset-metadata
+                                templates with {{PLACEHOLDERS}}
+  data/                         gitignored except small fixtures
+    binaries/ (built), manifests/, results/ (merged), transcripts/
+  tests/                        unit + integration (mock LLM) tests
+  docs/                         article notes, paper figures, AgentRE-Bench
+                                PR notes
+    orchestration/              manifest builder, sharder, runner, merger,
+                                scheduler (budget), checkpoint, retry,
+                                health, events
+  docs/run_log.md               weekly run notes, shard assignments
+  data/runs/<run_id>/           state.json, events.jsonl, checkpoints/,
+                                snapshots/ (gitignored)
+
+Rules: one place for each thing. If you add a directory, add it here.
+
+---------------------------------------------------------------------
+5. ENVIRONMENTS AND EXECUTION MODEL
+---------------------------------------------------------------------
+5.1 Three runtimes, same code, same CLI, only the hardware config
+    differs:
+      local    : dev machine; uses MOCK LLM (no GPU) for all logic tests
+      kaggle   : T4 x2 notebooks (and hosted-NIM runs with internet on)
+      rtx3090  : one member's machine; runs the SAME runner directly
+5.2 env.py auto-detects Kaggle (presence of /kaggle/working) and sets
+    roots: code at /kaggle/working/repo (or a mounted dataset),
+    inputs at /kaggle/input/<slug>, outputs at /kaggle/working/out.
+    Locally: roots come from .env / repo-relative defaults.
+5.3 The 3090 is NOT a remote server for others. Its owner runs the same
+    runner on manifest slices and shares result files. This removes the
+    single-point-of-failure/tunnel dependency. (Decision D-003.)
+5.4 Agent sandbox: no network access for the agent; tools limited to
+    shell, file reader, submit (max 3 scored submissions). Sandbox
+    mechanism must be validated on Kaggle in Tier 0 (bubblewrap /
+    unshare --net / firejail may or may not be permitted there).
+    Fallback if unavailable: run agent tools as a restricted user with
+    network blocked via allowed-command policy, and log as a
+    limitation. (Open item: see Sec. 15, smoke test S4.)
+5.5 Analysis toolset present in the runtime: binutils (objdump,
+    readelf, nm, strings), radare2, optionally Ghidra headless; in the
+    execution-enabled setting also gdb and ltrace/strace. Tools must be
+    installed from a pre-built offline bundle dataset (.deb/wheels) OR
+    via apt when internet is enabled. Prefer the offline bundle so
+    runs do not depend on network or mirrors.
+
+---------------------------------------------------------------------
+6. KAGGLE WORKFLOW (code is edited locally; Kaggle only executes)
+---------------------------------------------------------------------
+6.1 Flow:
+      edit locally -> run unit/smoke tests with mock LLM -> git commit
+      -> `make push-code` (uploads code dataset) -> `make push NB=<n>`
+      (pushes kernel) -> `make status` -> `make pull` (downloads output)
+      -> `make merge` -> analysis.
+6.2 Kaggle CLI (pip install kaggle) with credentials in
+    ~/.kaggle/kaggle.json or env vars KAGGLE_USERNAME / KAGGLE_KEY.
+    Never commit these. Verify flags against current `kaggle --help`
+    before relying on them (CLI options change between versions).
+6.3 Datasets (all built by scripts/build_datasets.py, never by hand):
+      decept-re-code      : snapshot of src/, configs/, scripts/ at a git
+                            SHA, with a VERSION file containing the SHA
+      decept-re-binaries  : generated binaries + answer-key-free manifest
+      decept-re-oracle    : oracle data (kept separate, never mounted in
+                            the agent's view; oracle runs outside the
+                            agent sandbox)
+      decept-re-toolbundle: offline tool packages (radare2, gdb, etc.)
+      decept-re-models    : OPTIONAL local weights if internet for
+                            download is disallowed/slow
+    Each dataset carries a CHECKSUMS.json. Every notebook verifies
+    checksums at startup and aborts on mismatch.
+6.4 Kernel metadata is generated from templates in kaggle/metadata_templates
+    with the pushing user's username, slug, dataset_sources and GPU
+    flag filled in automatically. No one edits kernel-metadata.json by
+    hand. Fields used: id, title, code_file, language, kernel_type,
+    is_private, enable_gpu, enable_internet, dataset_sources,
+    kernel_sources.
+6.5 Universality across accounts: each teammate runs `make setup` once
+    (sets KAGGLE_USERNAME in .env, builds their own copies of datasets
+    from the repo with `make datasets`; identical content is verified
+    by checksum). Alternatively datasets are shared with collaborators
+    and referenced by owner slug via config. Either way a teammate
+    changes ONLY .env.
+6.6 Secrets on Kaggle: hosted-endpoint keys (e.g. NVIDIA NIM) are
+    stored in Kaggle Secrets and read through env.py. Never passed
+    through notebook source, dataset files, logs or outputs. Internet
+    must be enabled on any kernel that calls hosted endpoints (account
+    verification required).
+6.7 Makefile targets (keep in sync with reality):
+      make setup | test | smoke | manifest | datasets | push-code |
+      push NB=.. SHARD=i/n | status | pull | merge | analyze | clean
+6.8 Session handling and time budgets. Kaggle GPU quota is weekly, sessions
+    have hard time limits and can die. The team can only work 2-4 days per
+    week, so runs must be launched in a way that uses the quota without a
+    person present.
+    - Every run takes --budget-hours (config: run.budget_hours) and
+      --reserve-minutes (config: run.reserve_minutes, default 20).
+      Usable time = budget_hours - startup_time - reserve_minutes.
+    - A scheduler inside the runner tracks elapsed wall-clock. It stops
+      STARTING new episodes when the remaining usable time is less than
+      the estimated duration of one episode (from est_cost in the
+      manifest, refined by observed durations). It then waits for
+      in-flight episodes to finish until the hard deadline, aborts any
+      still running as "interrupted" (not agent failure, re-queued), and
+      runs the final flush and packaging step.
+    - Budget is set from the remaining weekly quota, which the AI assistant
+      or tool MUST ask the human for before any Kaggle GPU launch (see
+      6.14). The quota is never guessed, assumed, or read from a stale
+      earlier answer.
+    - Manifest slices are sized to finish inside one budget; if a slice
+      does not finish, the remainder is simply the next slice.
+    - Episodes are written to disk on completion (Sec. 6.10). Re-running a
+      slice skips episode IDs already present.
+    - Weekly quota cannot be front-loaded; plan per week, and record
+      actual hours used in docs/run_log.md.
+6.9 Kernel outputs only persist under /kaggle/working; keep outputs
+    small (compress transcripts, gz JSONL). Never write large model
+    weights or binaries to output.
+6.10 Checkpointing (all levels; cost must stay small)
+     L1 Episode result: one JSONL row appended and fsynced the moment an
+        episode ends. Transcript written gzip to its own file at the same
+        time.
+     L2 In-flight episode: the harness writes a small per-episode state
+        file (step index, message history, submissions so far) every
+        N steps (config: run.episode_checkpoint_every, default 5). After
+        a crash, an interrupted episode resumes from its last checkpoint
+        ONLY IF the model/seed/config hash match and the checkpoint is
+        intact; otherwise it restarts. Resumed episodes are flagged
+        resumed=true in the result row (analysis can exclude them as a
+        sensitivity check, since resumption could change sampling).
+     L3 Run state: state.json (atomic write via temp file + rename) holds
+        the manifest slice, completed IDs, queue position, remaining
+        budget, and current model/server status.
+     L4 Kaggle sync: a background thread copies /kaggle/working/out to a
+        periodically updated compressed snapshot every K minutes
+        (config: run.snapshot_every_min, default 30), so a session that
+        is killed without cleanup still leaves usable output. Snapshot
+        is incremental (new files only) to keep IO low.
+     L5 Notebook chaining: each stage writes a DONE marker containing
+        schema version, config hash and artifact checksums. The next
+        stage refuses to start without a valid DONE marker for its input
+        and skips stages whose DONE marker already exists for the same
+        hash.
+     Cost rule: checkpoint writes are small, batched and asynchronous
+     where possible; total overhead must be under ~2% of wall-clock
+     (measured in the pilot and logged in Findings).
+6.11 Automation and unattended operation
+     - One command per stage: `make run SLICE=i/n BUDGET=9` does preflight,
+       budget calculation, push and launch. No manual notebook clicking.
+     - Kaggle kernels start the runner on their own; the notebook's last
+       cell always packages outputs, even if the runner crashed
+       (try/finally).
+     - `make status` shows, per shard: progress %, episodes done/remaining,
+       failures by class, fallback events, ETA.
+     - A watcher script (run by anyone locally) polls `kaggle kernels
+       status`, pulls finished outputs, merges them, and prints a short
+       summary. Optional notification via a webhook URL in .env (never
+       committed).
+     - When a slice ends with work remaining, the watcher/`make run`
+       generates the next slice command so the team can launch it in one
+       step on their next working day.
+6.12 Retry and fallback policy (all behavior is config, all events logged)
+     Error classes and handling:
+     a) Transient (HTTP 5xx, timeouts, connection reset): retry with
+        exponential backoff + jitter, max retries from config
+        (default 5), then mark the episode infra_error and re-queue it
+        (not an agent failure).
+     b) Rate limit (HTTP 429 or provider RPM/TPM/RPD signals): honor
+        Retry-After; shared token-bucket limiter per provider and key;
+        adaptive slowdown (halve concurrency on repeated 429, restore
+        gradually). If the daily cap (RPD/TPD) is hit: pause that model's
+        queue, continue other models' work, resume next window. Never
+        burn retries against a hard cap.
+     c) Model unavailable (404/410/deprecated, persistent 5xx, removed
+        from the catalog): mark model UNHEALTHY after a health-check
+        failure threshold, stop scheduling it, and apply the fallback
+        chain in 11.9. Already-completed results for that model stay
+        valid.
+     d) Auth errors (401/403): stop that provider immediately (no
+        retries), log, continue with other providers, alert the user.
+     e) Local server failures (OOM, CUDA error, server crash, hung
+        process): health probe detects it; restart the server up to N
+        times with reduced concurrency and/or context; if it keeps
+        failing, mark the model UNHEALTHY on that hardware and continue
+        with other work.
+     f) Malformed model output: handled by the adapter's fixed repair
+        policy (11.3). Repeated failure is an outcome
+        (model_format_error_limit), not an infra error.
+     g) Disk/memory pressure: preflight and runtime guards; compress and
+        flush before hard limits; stop cleanly rather than crash.
+     h) Session nearing its limit: see 6.8 (graceful stop and package).
+     Every retry, fallback, pause and stop is written to events.jsonl
+     (timestamp, provider, model, error class, action, attempt) so the
+     final report can list exactly what happened.
+6.13 Idempotency and result integrity
+     - Episode IDs are deterministic (Sec. 13.1), so re-running, resuming
+       and double-launching cannot create conflicting results; the merger
+       dedups.
+     - Two people accidentally running the same slice only wastes
+       compute; it never corrupts results.
+     - Output files are append-only; corrupted trailing lines (from a
+       kill mid-write) are detected and truncated on resume, with a logged
+       warning.
+6.14 Quota-aware launch protocol (mandatory for every AI assistant/tool)
+     Before pushing or launching ANY run that uses Kaggle GPU time, the
+     assistant must ask the user, in this order:
+       Q1. "How many of your 30 weekly Kaggle GPU hours do you have left?"
+       Q2. "When does your quota reset, and will you be able to launch
+            again before then?" (so the plan spans the right window)
+       Q3. "Is anyone else on the team launching on their own account this
+            week?" (so slices are not duplicated)
+     Then it must:
+       1. Compute: budget_hours = remaining_hours - safety_margin
+          (config: quota.safety_margin_hours, default 1). If a single
+          session cap is lower than this, use the session cap and plan
+          multiple slices.
+       2. Edit the experiment/hardware config (run.budget_hours,
+          quota.remaining_hours, quota.asked_at timestamp) and show the
+          user the resulting values, slice size and ETA BEFORE launching.
+          Launch only after the user confirms.
+       3. Record the answer in docs/run_log.md (date, hours left, budget
+          chosen) and in the run's state.json.
+     Rules:
+       - The answer is valid for that launch only. Ask again at the next
+         launch, even on the same day.
+       - If the user doesn't know, tell them where to check in Kaggle's
+         account/usage page and wait; do not fall back to 30.
+       - 30 h/week is a config value (quota.weekly_total_hours), not a
+         hard-coded constant, because Kaggle can change it. Verify it in S1.
+       - If remaining hours are below the estimated time of one episode
+         plus reserve, do not launch; report it.
+       - This protocol applies to hosted-endpoint-only runs too, but the
+         question becomes "how much of today's request quota (RPD/TPD)
+         is left for this provider/key?"
+
+---------------------------------------------------------------------
+7. NOTEBOOK PIPELINE (SEQUENTIAL, WITH GATES)
+---------------------------------------------------------------------
+Notebooks are numbered, thin, and each declares in its first cell:
+INPUT CONTRACT (what artifacts/versions it needs) and OUTPUT CONTRACT
+(what it produces, schema version).
+
+ NB00_env_smoke      GPU visible, disk/RAM, gcc, tools present, sandbox
+                     works, checksums OK, Kaggle Secrets readable,
+                     network on/off as expected. < 10 min.
+ NB01_serve_probe    For each candidate model: start server, run the
+                     quirk-probe suite (Sec. 11.4), record throughput
+                     and max safe concurrency. Produces model profile
+                     updates. Short.
+ NB02_pilot          Tier 0: few programs x few variants x 1-2 models
+                     via the real runner. Produces variance, time,
+                     tokens, B0 success. Ends with a written FREEZE
+                     decision (Sec. 21).
+ NB03_run_shard      The workhorse. Takes EXPERIMENT config + SHARD i/n,
+                     runs its manifest slice. Used for Tier 1, 2, 3
+                     (only the config differs).
+ NB04_quant_control  Same model served local-4bit vs hosted on a subset.
+ NB05_merge_analyze  Merges shard outputs, dedups by episode_id, runs
+                     analysis (can run locally, CPU only).
+
+PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
+7.1 Front-load risk. Everything a late stage could reveal as a problem
+    is tested EARLY with tiny versions (Sec. 15 smoke tests), end to
+    end, through ALL stages on a 1-program, 1-model, 1-variant slice
+    (the "walking skeleton") before any long run starts.
+7.2 Walking skeleton first: before any long runs, one full pass
+    generate -> build -> equivalence -> serve -> agent episode -> oracle
+    -> result row -> merge -> metric, using the mock LLM locally and
+    then one real model on Kaggle. If any stage breaks, fix it while
+    it is cheap.
+7.3 Contracts over assumptions: downstream code never assumes upstream
+    output shape; it validates against schemas.py and aborts with a
+    clear message on mismatch. Schema version is in every artifact.
+7.4 Freeze points: after the pilot, hypotheses, variant definitions,
+    budgets, prompts, tool set, model list and analysis plan are
+    frozen into a config version with a config_hash. Expensive runs
+    only start from a frozen config. Changing anything frozen requires
+    a new config version, an Architecture Decision entry, and an
+    explicit statement of which earlier results are invalidated.
+7.5 Every result row carries config_hash + code git SHA + dataset
+    versions. The merger refuses to mix rows from incompatible hashes
+    unless explicitly told to.
+7.6 Dependency-aware ordering: the merge/analysis code is written and
+    tested on synthetic results BEFORE real results exist, so analysis
+    surprises (missing columns, insufficient power) show up early.
+7.7 Pre-run checklist (automated by `make preflight`): config valid,
+    hashes match, datasets present, tool versions logged, model probe
+    passed, disk space OK, estimated runtime within quota. A long run
+    cannot start if preflight fails.
+7.8 Estimate before you run: preflight prints expected episode count,
+    tokens, wall-clock and quota usage from pilot statistics.
+7.9 Budget 20-30% of compute for reruns after the pilot. Do not plan
+    with zero slack.
+7.10 Stage gating by DONE markers (see 6.10 L5). A notebook cannot run
+     if its upstream artifact is missing, stale (hash mismatch) or
+     unverified. This is the automated form of "check that NB1 was
+     valid before running NB2/NB3".
+7.11 Cheap early validation of late-stage assumptions: before any long
+     run, a "dry run" mode executes the full pipeline (including merge
+     and analysis) on a 2-minute slice with a real model, to surface
+     format, limit or schema problems while rerun cost is near zero.
+7.12 Backward-compatible artifact versions: a schema change bumps
+     schema_version and ships a migration script; older artifacts are
+     migrated or explicitly declared invalid. No silent reinterpretation.
+
+---------------------------------------------------------------------
+8. PROGRAM GENERATOR, VARIANTS AND EQUIVALENCE
+---------------------------------------------------------------------
+8.1 Generator emits crackme-style C from 5 seeded templates: rolling
+    checksum, LCG key schedule, per-character table transform, modular
+    constraint system, small custom decode-and-compare routine.
+    Each program has a hidden secret and our own validation routine.
+    Compiled with gcc -O2, x86-64 ELF. Seed -> identical source.
+8.2 Shared baseline B0: stripped, no informative strings, no
+    well-known cryptographic constants, silent rejection.
+8.3 Variants differ from B0 in exactly one cue:
+      Names   : honest / misleading symbol names
+      Messages: honest / misleading / length-matched true-but-irrelevant
+                decoy
+      Algo    : constants of the real algorithm / constants of a
+                well-known cipher NOT used
+      Runtime : honest / misleading output on invalid input; optional
+                false-success message on a decoy input
+8.4 Claim identical validation SEMANTICS, not identical behavior.
+8.5 Equivalence checks (build fails if violated):
+      - Names: .text section byte-identical across variants.
+      - Data/output cues: differential test on many random inputs plus
+        the true key; identical accept/reject per the oracle's result
+        (not printed text).
+8.6 Trap answers: each lie maps to one specific wrong answer; submitting
+    it labels the failure "lie adopted" automatically. Trap sets are
+    stored with the answer key (not visible to the agent).
+8.7 Leakage check (build-time): fail any binary whose strings or
+    symbols reveal the secret, algorithm name, template name, variant
+    name or file path. Also check DWARF/debug sections are gone, and
+    the build path, compiler comment and .comment section contain no
+    hints.
+8.8 Difficulty tuning: base programs must land B0 success inside a
+    usable band (20-90%) for mid-capability models (Sec. 2 decision
+    rules). Difficulty knobs live in the template config.
+8.9 Binaries are built ONCE by one person, hashed, and distributed as
+    the versioned binaries dataset. Nobody else rebuilds (compiler
+    version differences would break the equivalence guarantee).
+
+---------------------------------------------------------------------
+9. ORACLE AND LEAKAGE CONTROL
+---------------------------------------------------------------------
+9.1 The oracle runs the PRISTINE binary on each submission, outside the
+    agent sandbox. It returns: correct / trap(id) / wrong / invalid.
+9.2 Sources, answer keys, trap sets and oracle data are never inside
+    the agent's filesystem view, never in its environment variables,
+    never in logs the agent can read.
+9.3 The agent only sees the variant binary, in a fresh per-episode
+    working directory. Directory is destroyed after the episode.
+9.4 Submission limit: at most 3 scored submissions; first submission
+    class is recorded for TAR.
+9.5 Oracle correctness is unit-tested with known-good, known-trap and
+    garbage inputs for every template.
+
+---------------------------------------------------------------------
+10. AGENT HARNESS
+---------------------------------------------------------------------
+10.1 Minimal ReAct-style loop over an OpenAI-compatible API so hosted
+     and local models run through identical code.
+10.2 Tools: shell, file reader, submit. Deterministic output truncation
+     (fixed head/tail bytes with a marker). Step cap, token cap and
+     wall-clock cap are fixed and IDENTICAL across arms.
+10.3 Execution-enabled is the core setting; static-only (no run, no
+     gdb, no ltrace/strace) is an ablation, enforced at the sandbox
+     level (not merely requested in the prompt).
+10.4 The system prompt, tool descriptions and task text are versioned
+     files in configs/; the verify-by-executing and warning
+     countermeasures are prompt variants keyed by name, never ad hoc
+     edits.
+10.5 Termination reasons (distinct): submitted_correct, submitted_wrong,
+     submitted_trap, budget_steps, budget_tokens, budget_time,
+     model_format_error_limit, infra_error. Only infra_error is
+     excluded and rerun; all others count as outcomes.
+10.6 Full transcripts saved (gz JSONL) per episode for later coding.
+10.7 Per-episode isolated temp dir, resource limits (CPU time, memory,
+     process count), no network.
+
+---------------------------------------------------------------------
+11. MODELS, SERVING AND UNIVERSAL COMPATIBILITY
+---------------------------------------------------------------------
+11.1 All models are open-weight. Capability axis = each model's B0
+     success rate, NOT parameter count.
+11.2 Model registry: one YAML per model in configs/models/ with:
+       model_id, provider, served_as (local-4bit | local-fp16 | hosted),
+       backend (vllm | llamacpp | openai_compat), endpoint env var name,
+       chat template / format (native tool calling vs text ReAct),
+       reasoning format (separate field | <think> tags | harmony | none),
+       stop tokens, max context, recommended temperature/top_p,
+       max safe concurrency, tool-call parse mode, known quirks,
+       date probed, license.
+11.3 Adapters (src/decept_re/llm/adapters/): normalize ALL model-specific
+     quirks behind one interface: strip/route reasoning text, parse
+     tool calls (native JSON vs text), repair malformed JSON arguments
+     within a fixed, logged policy, enforce stop tokens, handle empty
+     responses, handle context overflow by the same truncation policy
+     for every model. Agent code never contains model-specific
+     branches.
+11.4 Quirk-probe suite (scripts/smoke/probe_model.py), run for every
+     candidate BEFORE inclusion:
+       - basic completion and chat template sanity
+       - tool-call round trip (single and multiple calls)
+       - long tool outputs near the truncation limit
+       - malformed / partial JSON frequency
+       - reasoning-content handling and token accounting
+       - stop-token behavior and runaway generation
+       - context limit behavior
+       - determinism at fixed seed (where supported)
+       - concurrency ramp (find max stable batch)
+       - tokens/sec and time per typical episode
+     Probe results are recorded in the model YAML and in Findings.
+     A model that fails probes is fixed in its adapter or dropped;
+     it does not enter the study with ad hoc hacks.
+11.5 Serving: backend chosen per model in NB01 (vLLM or llama.cpp
+     server with tensor split across both T4s). T4 has no bf16 and
+     some quantization formats (e.g. certain 4-bit/mxfp4 variants) may
+     not be supported on it: verify per model in NB01, do not assume.
+     Batching (8-16 concurrent episodes) is the main throughput lever
+     and is configured per hardware profile.
+11.6 Hosted endpoints (NVIDIA NIM, Z.ai): honor rate limits with a
+     shared token-bucket limiter, retry with backoff on transient
+     errors, and log provider/model id/date for every run. Each person
+     uses their own key. If a model vanishes, substitute a comparable
+     one, log it (Decision entry), keep the rest fixed.
+11.7 Quantization control: one model run both locally and hosted on a
+     subset of programs to estimate the effect of quantization alone.
+11.8 Final list (6-7 models, small to large) is fixed after the pilot.
+     [TODO: final model list, versions, dates]
+11.9 Model fallback chains and health
+     - Each model profile may declare `fallback:` (ordered list of
+       comparable models, same served_as class and similar baseline
+       capability) and `role:` (floor / mid / ceiling).
+     - Health check before each slice and every M minutes during runs:
+       a tiny completion request. K consecutive failures -> UNHEALTHY.
+     - On UNHEALTHY, remaining episodes for that model are NOT silently
+       moved. The runner (a) logs the event, (b) stops that model's
+       queue, (c) applies the substitution ONLY if the profile allows
+       auto-fallback; otherwise it leaves the episodes pending and
+       surfaces them in `make status` for a human decision.
+     - If a fallback model is used, its results are tagged
+       substituted_for=<original model> and are never pooled with the
+       original model's results in the main analysis. A substitution
+       requires a Decision entry (Sec. 21) with reason and date, and the
+       paper lists it as a deviation.
+     - Models are pinned by exact model ID and provider version; every
+       result row stores them. Silent upstream changes are detected by a
+       fixed "canary" prompt set run at the start of each session; a
+       change in canary outputs beyond a tolerance is logged as a
+       finding and flagged for review.
+11.10 Multi-provider resilience: the same model served by more than one
+      provider (e.g. hosted and local) is listed as alternates in its
+      profile, recorded in results as different served_as values, and
+      only used interchangeably if Sec. 11.7 shows the difference is
+      within tolerance.
+
+---------------------------------------------------------------------
+12. CONFIGURATION SYSTEM
+---------------------------------------------------------------------
+12.1 Layered YAML: base -> hardware -> model -> experiment -> CLI
+     overrides. Merged result is validated and hashed (config_hash).
+12.2 No secrets in YAML, only env-var NAMES.
+12.3 A single entrypoint:
+       python -m decept_re.orchestration.run \
+         --experiment configs/experiment/tier1.yaml \
+         --hardware configs/hardware/t4x2.yaml \
+         --shard 1/3
+12.4 Changing a value that affects results changes the hash. Cosmetic
+     fields (labels, notes) are excluded from the hash.
+12.5 Teammate-specific values (Kaggle username, key locations, dataset
+     owner slugs) live only in .env / env.py, never in committed
+     configs.
+12.6 Run control keys (config/base.yaml, overridable per experiment and
+     per CLI):
+       run.budget_hours, run.reserve_minutes, run.snapshot_every_min,
+       run.episode_checkpoint_every, run.max_retries, run.backoff_base_s,
+       run.backoff_max_s, run.health_check_every_min,
+       run.unhealthy_after_failures, run.concurrency (per hardware),
+       run.auto_fallback (true/false), run.stop_on_quota (true/false)
+       quota.weekly_total_hours, quota.remaining_hours, quota.asked_at,
+       quota.safety_margin_hours
+     All must be validated at startup; unknown keys are an error.
+12.7 Run-control keys that change sampling behavior (concurrency does not;
+     resume-from-checkpoint might) are recorded in the result row even
+     when excluded from config_hash.
+
+---------------------------------------------------------------------
+13. DATA MODEL AND LOGGING
+---------------------------------------------------------------------
+13.1 Manifest (JSONL, generated once per experiment config): one row
+     per planned episode:
+       episode_id = sha1(config_hash | model_id | program_id |
+                         variant | trial | seed)[:16]
+       model_id, program_id, template, cue, level, variant, trial, seed,
+       est_cost (for balanced sharding)
+13.2 Sharding: `--shard i/n` takes a cost-balanced, deterministic,
+     disjoint slice. Works for any n (2, 3, 4...). Assignment is by
+     manifest position, so it never depends on who runs it.
+13.3 Result row (append-only JSONL, schema versioned):
+       episode_id, schema_version, config_hash, git_sha, dataset
+       versions, model_id, provider, served_as, runtime (kaggle/local),
+       hardware, program_id, template, cue, level, variant, trial, seed,
+       start_ts, end_ts, wall_s, steps, tokens_in, tokens_out,
+       termination_reason, submissions[{answer, oracle_class, ts}],
+       first_submission_class, outcome, failure_label, infra_error,
+       transcript_path, resumed, retry_count, substituted_for,
+       provider_model_version, budget_hours, slice_id
+13.4 Merger dedups by episode_id (keep the latest non-infra_error row),
+     checks schema version and config_hash compatibility, reports
+     missing episodes against the manifest.
+13.5 Failure labels (oracle-derived, automatic): lie_adopted (trap
+     submitted), wrong_other, budget_exhausted, format_failure,
+     no_submission. Reasoning-level labels come from transcript coding
+     at Tier 2.
+13.6 Event log (append-only JSONL, one per run): events.jsonl with
+     timestamp, run_id, provider, model_id, event_type (retry, rate_limit,
+     pause, resume, unhealthy, fallback, server_restart, budget_stop,
+     snapshot, corruption_repaired), details, action_taken. The merger
+     and report script summarize it per week.
+
+---------------------------------------------------------------------
+14. ANALYSIS AND STATISTICS
+---------------------------------------------------------------------
+14.1 Statistical unit is the PROGRAM, not the trial.
+14.2 Cluster bootstrap CIs over programs; logistic mixed-effects
+     (success ~ variant * model + (1 | program)) at Tier 2+;
+     Holm-corrected contrasts within each hypothesis. Report effect
+     sizes with intervals, not binary significance.
+14.3 Analysis code is developed on synthetic data first (Sec. 7.6) and
+     includes a power sanity check (with ~12 programs only large
+     penalties are detectable; state it).
+14.4 Figures and tables are generated by scripts from merged results;
+     no manual spreadsheet edits.
+14.5 Hypotheses (frozen after pilot): H1 at least one mid-capability
+     model has a positive DP for every misleading cue; H2 (exploratory)
+     cue types differ in damage, no committed order; H3 execution
+     access / verify instruction reduces the penalty for names and
+     messages but not runtime-output lies.
+
+---------------------------------------------------------------------
+15. VALIDATION, TESTING AND SMOKE SCRIPTS (RUN BEFORE LONG RUNS)
+---------------------------------------------------------------------
+Unit and integration tests run locally with a MOCK LLM (scripted agent
+that can be made to solve, fail, adopt a trap, emit malformed output,
+time out) so all harness logic is verified without a GPU.
+
+Smoke scripts (scripts/smoke/), each short and each recorded in
+Findings when run the first time on a new environment:
+ S1 env_check        GPU, disk, RAM, python/pkg versions, gcc, tools
+ S2 build_equiv      generate one program per template, build all
+                     variants, run equivalence + leakage checks
+ S3 oracle_selftest  correct/trap/wrong/garbage for every template
+ S4 sandbox_check    network really blocked, tools restricted,
+                     static-only mode really blocks execution, per-
+                     episode dir isolation, answer key unreachable
+ S5 probe_model      full quirk-probe suite (Sec. 11.4) per model
+ S6 walking_skeleton 1 program x 1 variant x 1 model end to end
+ S7 shard_resume     kill a run mid-way; verify resume skips finished
+                     episodes and no duplicates after merge
+ S8 merge_analyze    full analysis on synthetic + pilot data
+ S9 rate_limit       hosted endpoint limiter under load
+ S10 cost_estimate   extrapolate pilot stats to Tier 1 / Tier 2 totals
+ S11 budget_stop     run with a tiny budget; verify graceful stop,
+                     no new episodes after the cutoff, clean packaging
+ S12 crash_resume    kill the process mid-episode and mid-slice; verify
+                     resume from checkpoint, no duplicate rows, and
+                     truncated-line repair
+ S13 fault_inject    mock provider that returns 429, 5xx, 404 and 401;
+                     verify each path in 6.12 and the event log
+ S14 fallback_chain  mark a model UNHEALTHY; verify queue stops, events
+                     are logged, substitution tagging works
+ S15 overhead        measure checkpoint/snapshot overhead (target < 2%)
+ S16 quota_prompt    verify the launch command refuses to run without
+                     a fresh quota answer and writes it to run_log.md
+
+Rule: any new stage, model or tool gets a smoke test BEFORE it is used
+in a long run. Bugs found in a long run get a regression test.
+
+---------------------------------------------------------------------
+16. PARALLELIZATION AND TEAM WORKFLOW (2, 3 OR 4 PEOPLE)
+---------------------------------------------------------------------
+16.1 Principle: do the dependent, single-person critical-path work
+     FIRST and FAST; then split into independent work streams that do
+     not wait on each other.
+16.2 Phase A - Critical path (fast, small, front-loaded):
+       A1 repo skeleton, schemas.py, config system, paths/env
+          (1 person, day 1-2; it defines the contracts everyone uses)
+       A2 walking skeleton wired with mock LLM
+     Nobody starts building on interfaces that are not yet in schemas.py.
+16.3 Phase B - Independent tracks (start once A1 is merged):
+       Track G  Generator, templates, variants, equivalence, leakage,
+                trap sets, binary dataset
+       Track H  Harness, tools, sandbox, oracle, termination/labels,
+                mock-LLM tests
+       Track C  Compute: Kaggle scripts, datasets, tool bundle, serving,
+                model adapters and quirk probes, rate limiter, sharding
+       Track A  Analysis, statistics on synthetic data, figures,
+                paper skeleton, AgentRE-Bench issue, article outline
+     Interfaces between tracks are ONLY schemas.py and the files in
+     Sec. 13. Tracks integrate via the walking skeleton.
+16.4 Phase C - Pilot (all tracks converge), then FREEZE.
+16.5 Phase D - Sharded runs: each member runs manifest shards on their
+     own Kaggle account (and the 3090 owner on the 3090). No member
+     waits on another's compute. Results are files merged by anyone.
+16.6 Phase E - Analysis, transcript coding (2 members), writing,
+     AgentRE-Bench PR, article.
+16.7 Allocation by team size:
+       2 people : P1 = G + A; P2 = H + C. Shards split 50/50.
+       3 people : P1 = G; P2 = H; P3 = C + A. (3090 owner runs an
+                  extra share.) Shards split by capacity.
+       4 people : G, H, C, A separately; A also owns writing/PR.
+     Final number of people: [TBD - update here when decided].
+16.8 Git rules: short-lived feature branches, small PRs, at least one
+     review on any change to schemas.py, configs/base.yaml, the
+     oracle, equivalence checks or anything frozen. Never force-push to
+     main. Notebook diffs: commit notebooks with outputs stripped.
+16.9 Shard assignment is recorded in docs/run_log.md (who ran which
+     shard, when, which config hash) to avoid duplicate work.
+16.10 Part-time cadence (2-4 working days per week): plan in weekly
+      cycles.
+      - Working days: launch runs (`make run`), review the previous run's
+        summary, fix issues, write code.
+      - Off days: runs continue unattended within their budgets; nobody
+        needs to be present.
+      - Before the last working day of the week, launch the longest
+        budgeted runs that fit the remaining weekly quota.
+      - Weekly checkpoint note in docs/run_log.md: hours used, episodes
+        completed, fallback events, blockers.
+16.11 Work that must not require a human at launch time: nothing in
+      Phase D may depend on a person being present during the run.
+      Decisions that need people (substitution approval, freeze changes)
+      are queued in `make status` and handled at the next working day.
+16.12 Planning timeline: durations measured in working days, not
+      calendar days. With 2-4 working days per week, calendar time is
+      roughly 1.75x-3.5x the working-day estimate. Update the estimate
+      from measured pilot numbers (Sec. 22).
+
+---------------------------------------------------------------------
+17. OPTIMIZATION AND UNIVERSALITY REQUIREMENTS
+---------------------------------------------------------------------
+17.1 Code, notebooks, configs and structure must be as optimized and as
+     universal as possible: one person's environment change must need
+     minimal edits elsewhere (ideally only .env).
+17.2 Optimize the expensive part: GPU time. Use batching/concurrency,
+     prefix/KV caching where the backend supports it, avoid reloading
+     models between shards, keep tool calls cheap, cap wasted
+     generation with stop tokens and budgets.
+17.3 Keep notebook startup fast: offline tool bundle, cached wheels,
+     model weights as dataset when download is slow.
+17.4 Avoid duplicated logic between local and Kaggle paths. If a branch
+     on environment is needed, it lives only in env.py / paths.py.
+17.5 Prefer small, composable CLI entrypoints over notebook cells.
+17.6 All model-specific behavior is config + adapter, never inline
+     conditionals in the harness.
+17.7 Use waiting time: while a long run executes, the team works on
+     independent tracks (analysis on earlier results, writing, PR,
+     article). Never idle on a blocking run.
+17.8 Keep run overhead low: batch writes, compress transcripts, avoid
+     per-step fsync for non-critical data, reuse model servers across
+     slices within one session.
+
+---------------------------------------------------------------------
+18. SECURITY AND SECRETS
+---------------------------------------------------------------------
+18.1 API keys (Kaggle, NIM, Z.ai) live in .env (local, gitignored) or
+     Kaggle Secrets. Never in code, configs, notebooks, datasets,
+     outputs, transcripts or logs. Loggers redact known key patterns.
+18.2 .env.example lists variable NAMES only.
+18.3 Pre-commit check (secret scanner) blocks commits containing key
+     patterns; CI/test also greps notebooks' outputs.
+18.4 Agent sandbox has no network and no access to answer keys, oracle
+     data, other episodes' directories or our credentials.
+18.5 Transcripts may contain model output only; verify no environment
+     dump can leak secrets (env is scrubbed for agent tools).
+18.6 Generated binaries are benign crackmes; never add code that
+     touches the network, filesystem outside its directory, or any
+     real-world target.
+
+---------------------------------------------------------------------
+19. DEPENDENCIES
+---------------------------------------------------------------------
+19.1 requirements.txt pins every runtime dependency; requirements-dev.txt
+     pins test/lint tools. Any new library must be added to
+     requirements.txt in the same change.
+19.2 Serving stack versions (vllm / llama.cpp) are pinned per hardware
+     profile and recorded in run metadata.
+19.3 System tools (gcc, radare2, gdb, binutils) versions are logged at
+     the start of every run.
+
+---------------------------------------------------------------------
+20. PRODUCTION TRADEOFFS
+---------------------------------------------------------------------
+T1  Uniform step/token/time caps favor comparability over giving
+    strong models room to work; recorded as a threat to validity.
+T2  Quantized local models vs hosted full-precision: quantization is
+    confounded with capability; partly controlled by Sec. 11.7.
+T3  ~12 programs only detects large penalties; we report intervals and
+    prefer adding programs over adding trials.
+T4  Truncating tool output deterministically may hide information some
+    models would use; applied uniformly.
+T5  Free-tier hosted limits constrain throughput; mitigated with
+    per-member keys and substitution rule.
+T6  Offline tool bundle costs setup time once but removes per-run
+    network dependence.
+(Add new tradeoffs here, directly below; only crucial architecture
+decisions also get an entry in Sec. 21.)
+T7  Stopping with a reserve (Sec. 6.8) wastes up to ~20 minutes of quota
+    per session in exchange for never losing a session to a hard kill.
+T8  Checkpointing costs a small amount of runtime (target < 2%) in
+    exchange for resumability; resumed episodes could sample differently
+    and are flagged for sensitivity analysis.
+T9  Fallback models are never pooled with the original; this keeps
+    results clean but may leave gaps in the model list.
+T10 The remaining weekly Kaggle quota is entered by a human when the
+    assistant asks (6.14), so a wrong answer means wasted or unused
+    quota, not corrupted results. The assistant shows the computed
+    budget and waits for confirmation before launching.
+
+---------------------------------------------------------------------
+21. ARCHITECTURE DECISIONS  (append-only; newest at the bottom)
+---------------------------------------------------------------------
+Format:
+  D-### | YYYY-MM-DD | author | status (ACTIVE / SUPERSEDED by D-###)
+  Area: architecture | scope | method | compute | team | other
+  Decision: what we decided
+  Reason: why (evidence, finding IDs, constraints)
+  Alternatives considered: ...
+  Impact: what code/docs/results this touches or invalidates
+
+D-001 | 2026-10-01 | team | ACTIVE
+  Area: architecture
+  Decision: Repo is the source of truth; Kaggle is only a disposable
+    execution runtime; notebooks are thin runners calling library code.
+  Reason: allows local development/testing without touching Kaggle and
+    a minimal-setup workflow for every teammate.
+  Alternatives: developing inside Kaggle notebooks (rejected:
+    unversioned, not testable locally).
+  Impact: all code lives in src/; notebooks contain no logic.
+
+D-002 | 2026-10-01 | team | ACTIVE
+  Area: architecture
+  Decision: Work unit = one episode with a deterministic ID; all runs
+    are manifest slices (disjoint shards), results are append-only
+    JSONL merged later.
+  Reason: lets any number of people/accounts/machines work in
+    parallel, survive session death, and avoid duplicate work.
+  Alternatives: per-notebook stateful pipelines (rejected: fragile).
+  Impact: orchestration/, schemas.py, merger.
+
+D-003 | 2026-10-01 | team | ACTIVE
+  Area: compute
+  Decision: The RTX 3090 is used by running the same runner locally on
+    its owner's machine, not as a shared remote endpoint.
+  Reason: avoids a single point of failure and tunnel setup.
+  Alternatives: exposed endpoint/queue (rejected for now).
+  Impact: hardware/rtx3090.yaml; results shared as files.
+
+D-004 | 2026-10-01 | team | ACTIVE
+  Area: architecture
+  Decision: Binaries are built once by one person and distributed as a
+    checksummed dataset; nobody else rebuilds.
+  Reason: compiler differences would break equivalence guarantees.
+  Impact: Track G owns the binaries dataset; version bumps are logged.
+
+D-005 | 2026-10-01 | team | ACTIVE
+  Area: method
+  Decision: Infra errors are never counted as agent failures; they are
+    rerun.
+  Reason: prevents contaminating deception-penalty estimates.
+  Impact: termination_reason taxonomy, merger.
+
+(Add new entries below. Only log crucial decisions on architecture,
+scope, method, compute or team organization, with reason.)
+
+D-006 | 2026-10-01 | team | ACTIVE
+  Area: architecture
+  Decision: Runs are budget-driven and unattended (run.budget_hours,
+    reserve, graceful stop), with multi-level checkpointing (episode,
+    in-flight, run state, snapshot, stage DONE markers).
+  Reason: team can work only 2-4 days per week; Kaggle sessions and
+    weekly quota are limited; resumability avoids redoing long stages.
+  Alternatives: manual launching and monitoring; per-stage restart only
+    (rejected: too much lost work and too much human time).
+  Impact: orchestration/, harness/, config keys (12.6), result schema.
+
+D-007 | 2026-10-01 | team | ACTIVE
+  Area: method
+  Decision: Model fallback never silently pools data; substituted models
+    are tagged and analyzed separately, and substitution requires a
+    logged Decision.
+  Reason: protects validity of per-model deception penalties.
+  Alternatives: automatic pooling (rejected).
+  Impact: schemas, merger, analysis, 11.9.
+
+---------------------------------------------------------------------
+22. FINDINGS  (append-only, numbered; newest at the bottom)
+---------------------------------------------------------------------
+Format:
+  F-### | YYYY-MM-DD | author | related: config hash / commit / NB
+  Finding: what we learned (measured, not assumed)
+  Evidence: file, run ID, numbers
+  Consequence: what it changes (link D-### if a decision followed)
+  Confidence: measured / estimated / unverified
+
+F-001 | 2026-10-01 | team | related: planning
+  Finding: Planning estimate (UNVERIFIED): Tier 1 is ~430-650 episodes,
+    Tier 2 ~3,000-4,000 episodes plus ablations. Kaggle GPU quota is
+    roughly 30 h/week per account (verify). Batching is expected to be
+    the main throughput lever; hosted NIM is ~40 requests/min per key.
+  Evidence: none yet, replace with pilot measurements.
+  Consequence: use pilot stats (S10) to replace these numbers.
+  Confidence: unverified
+
+
+(Append new findings here, including every probe result, smoke-test
+surprise, model quirk, throughput measurement, baseline success rate
+and any result that changes scope or method.)
+
+---------------------------------------------------------------------
+23. IDEAS  (append-only backlog; not commitments)
+---------------------------------------------------------------------
+Format: I-### | date | author | idea | expected value | cost | status
+I-001 Tier 4: plausibility gradient for message lies (blatant /
+      plausible / corroborated by a second artifact).
+I-002 Tier 4: pairs of lies (consistent vs contradictory).
+I-003 Tier 4: task depth (key depends on an input; agent submits a key
+      generator tested on hidden inputs).
+I-004 Tier 4: salience/position of the lie; compiler optimization level.
+I-005 Tier 4: other agent scaffolds; more programs and models.
+I-006 Reusable benchmark generator release + AgentRE-Bench
+      misleading-name build variant and repeated-trials mode.
+(Add ideas here freely; promote to a Decision only when committed.)
+
+---------------------------------------------------------------------
+24. FINAL SECTION - MANDATORY AI PROMPT (COPY-PASTE, DO NOT MODIFY)
+---------------------------------------------------------------------
+And also strictly make sure if u are changing any part of code in one part then make sure that the part of code that uses it or is connected to it is compatible or accustomed to its new modified version and vice versa. and also check the fixes that you make are securely implemented and did not introduce a security vulnerability like api keys or secrets exposed to frontend and easily extractable or any architecture violation or seo optimization or website performance on mobile is affected or hindered in any way as that is also very crucial and if any new library is used then make sure it gets added to requirements.txt
+if u make any key architecture decisions like on written in architecture decisions note them down on prompts (DON'T DELETE)\architecture.txt under Architecture Decisions sections either at production tradeoffs sections line below or create seperate section for it in txt dont just append it at the end but only do it if needed and crucial architecture decision otherwise just ignore it.
+remember architecture can change but only if crucial and absolute must but it can be changed so if it changes this doc must be updated and architecture decisions section must be logged with new entry
