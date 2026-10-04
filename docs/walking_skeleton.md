@@ -12,7 +12,8 @@ row's Git SHA identifies its source. On Windows, preflight fails before creating
 artifacts: the available MinGW compiler produces PE rather than the required
 x86-64 ELF. No WSL distribution is registered on the current development machine.
 The real ELF integration test is explicitly skipped on Windows. Linux/Kaggle
-execution remains required before calling A2 fully verified.
+CPU execution is now verified at the checkpoint linked in docs/run_log.md.
+The real-model walking skeleton is still pending.
 
 This smoke uses `configs/experiment/walking_mock.yaml`, one seeded decode-and-compare
 C program, its stripped B0 copy, and the mock model profile. It generates and builds
@@ -50,11 +51,9 @@ Result summaries average trials inside each program, then programs equally, and
 keep provider/serving/version/substitution groups separate. One scripted B0 cell
 does not estimate deception penalty, confidence intervals or model capability.
 
-This is the narrow S6 mock foundation. Remaining Track G/H/C/A work includes four
-other templates, cue transformations and cross-cue equivalence, real adapters and
-sandboxing, full checkpoint continuation, parallel sharding, snapshot/chaining,
-provider retries/fallbacks, quota-aware launches, bootstrap and mixed-effects
-inference. No Kaggle notebook, external API request or GPU run is started by this CLI.
-Kaggle uploads/runs remain blocked by the existing launcher until Track C implements
-its launch gates. A Linux smoke still needs to be run through that approved path.
+This is the narrow S6 mock foundation. Track G now supplies five templates and
+six Tier 1 arms, verified by the private Kaggle CPU bootstrap; see
+[the generator guide](generator_tier1.md). Remaining work is listed once in
+[the continuation notes](continuation.md). This CLI itself makes no model/API/GPU
+request. Generic launcher uploads and real-model launches remain gated.
 - `manifest.jsonl` contains the one deterministic, answer-key-free episode cell.

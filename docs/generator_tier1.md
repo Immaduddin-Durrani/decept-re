@@ -51,6 +51,9 @@ commit is required; pushing GitHub main requires separate user approval. The thi
 script calls saved bootstrap code, which verifies inputs, installs the locked
 environment and runs Linux tests, the walking pipeline and the thirty-binary smoke.
 Remote status/results must be checked before claiming Kaggle validation succeeded.
+The source checkpoint `25e84bcc8875` completed successfully; see
+[the run log](run_log.md) and architecture F-006/F-007 for evidence and platform
+lessons. No Secrets attachment or rerun is needed for this mock validation.
 
 This is mock/CPU validation. Real-model serving, sandbox probes, pilot calibration,
 Tier 2's extra arms and actual research runs remain separate work.

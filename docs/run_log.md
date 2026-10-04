@@ -33,3 +33,42 @@ collect them at launch under section 6.14. A2 walking skeleton remains next.
 - Prepared private CPU-only source upload and validation; GPU/TPU remain disabled.
 - CPU results are pending at this source checkpoint. No main push is authorized
   by this work request; ask again before publishing the completed change to main.
+
+## 2026-10-04: Kaggle CPU validation complete; publication checkpoint
+
+Author: Codex. Validated source: `25e84bcc8875032362b374f0a148f7e022f8edcf`.
+Configs: `walking-mock-v1`, `tier1-generator-v1`; unfrozen, mock-only.
+
+- [Private successful kernel](https://www.kaggle.com/code/zalzalakhan/decept-re-cpu-smoke-25e84bcc8875)
+  reports COMPLETE; its status artifact and build/metric reports confirm success.
+  Architecture F-006 records the measured results and hashes; F-007 records
+  setup failures and fixes. This supersedes the earlier pending checkpoints.
+- Local suite at that source: 130 passed, 2 Linux-only skipped, 4 subtests passed.
+  Kaggle bootstrap completed Linux pytest and pip check; exact remote test count
+  is not claimed because the downloaded log is empty.
+- Outputs recovered locally: status, build report, walking metrics and DONE
+  markers under `data/kaggle-cpu-results/25e84bcc8875/`. This was a selected-report
+  download, not a complete corpus/oracle/results backup. Data stays gitignored;
+  the private kernel retains outputs for recovery. Do not present this smoke
+  corpus as the frozen experimental dataset.
+- GPU/TPU hours used: 0. No hosted model, real agent, pilot, experiment shard or
+  freeze. Remaining GPU/request quota is unknown and must be freshly collected
+  before a future launch under section 6.14.
+- Immad explicitly authorized updating notes/status and pushing to main now.
+  This publishes the already committed generator/CPU implementation and its
+  fixes along with these notes. After this checkpoint, stop until Immad says
+  to continue; future pushes still require their own approval.
+
+Read-only recovery (project environment, signed into the project account):
+
+```powershell
+.\.venv\Scripts\python.exe kaggle_project.py -- kernels status zalzalakhan/decept-re-cpu-smoke-25e84bcc8875
+.\.venv\Scripts\python.exe -X utf8 kaggle_project.py -- kernels output zalzalakhan/decept-re-cpu-smoke-25e84bcc8875 -p data/kaggle-cpu-results/25e84bcc8875 --file-pattern '.*(CPU_SMOKE_STATUS.json|metrics.json|build_report.json|DONE.json)$'
+```
+
+For a full output download, omit `--file-pattern`; it includes private oracle
+artifacts and must remain ignored and outside any agent view. Existing reports
+may be skipped as newer local copies. The Windows UTF-8 download workaround is
+not yet verified; if the child still reports a charmap error, configure UTF-8 for
+that isolated CLI process rather than editing global credentials or rerunning
+Kaggle. Inspect downloaded artifacts before deciding a run failed.

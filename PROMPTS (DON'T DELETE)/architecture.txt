@@ -187,8 +187,8 @@ Rules: one place for each thing. If you add a directory, add it here.
     fixture, Linux ELF builder/leak gate, B0 equivalence, private oracle,
     restricted scripted tools, durable result/transcript/state/markers,
     manifest-aware merger and program-level descriptive success metric.
-    docs/walking_skeleton.md records scope and Linux validation still
-    pending. Other templates/cues, real sandbox/adapters/serving, full
+    docs/walking_skeleton.md records scope; Linux mock validation passed
+    on Kaggle (F-006). Real sandbox/adapters/serving, full
     resume/snapshot/sharding/provider policies, inference and notebooks
     remain target work. No real-agent or GPU run is enabled by A2.
     Track G now implements all five seeded C templates and the six Tier 1
@@ -198,7 +198,8 @@ Rules: one place for each thing. If you add a directory, add it here.
     an unfrozen 5-program/30-binary build check, not the final study.
     kaggle/snapshot.py, cpu.py and bootstrap.py provide a narrow private
     CPU-only upload/run path. Docs: docs/generator_tier1.md. Linux/Kaggle
-    validation is pending at this local source checkpoint.
+    CPU validation completed at source 25e84bcc8875; see F-006/F-007.
+    docs/continuation.md links the next tasks and user-specific handoff.
 
 ---------------------------------------------------------------------
 5. ENVIRONMENTS AND EXECUTION MODEL
@@ -273,7 +274,7 @@ Rules: one place for each thing. If you add a directory, add it here.
 6.7 Makefile targets (keep in sync with reality):
       Implemented: make setup | test | lint | smoke | smoke-walking | check
       smoke validates A1; smoke-walking runs the narrow A2 fixture on
-      Linux. Neither is the full S1-S16 suite; Linux smoke is pending.
+      Linux. Neither is the full S1-S16 suite; Linux mock smoke passed (F-006).
       Planned after A2: manifest | datasets | push-code | push NB=..
       SHARD=i/n | status | pull | merge | analyze | clean | run | preflight
       GNU Make is optional; equivalent Python commands are in README.
@@ -865,7 +866,9 @@ in a long run. Bugs found in a long run get a regression test.
      ask the user before each push. A1 review/merge was approved and
      main now includes eb48f39. User approved the reviewed A2 changes
      for commit/push on 2026-10-04; no force-push is permitted. Linux
-     ELF smoke remains pending and real-agent runs stay gated.
+     ELF mock smoke passed (F-006); real-agent runs stay gated. User
+     authorized the completed generator/CPU work and updated notes for
+     this main push, then requested a stop until explicitly resumed.
 16.10 Part-time cadence (2-4 working days per week): plan in weekly
       cycles.
       - Working days: launch runs (`make run`), review the previous run's
@@ -942,7 +945,8 @@ in a long run. Bugs found in a long run get a regression test.
      openai, pyelftools, numpy, pandas, scipy, matplotlib, statsmodels.
      Local environment: Python 3.11 in gitignored .venv; install with
      python -m pip install -r requirements.txt using that interpreter.
-     Kaggle Linux installation must be smoke-tested before real runs.
+     Kaggle Linux installation passed the CPU bootstrap (F-006); GPU
+     serving and remaining sandbox/tool probes are still required.
 19.5 GPU serving packages (torch, vllm, model-specific quantization) are
      not in the shared Windows baseline. Select and pin them per
      hardware/model profile after NB01 probes. Compiler, analysis and
@@ -957,7 +961,8 @@ in a long run. Bugs found in a long run get a regression test.
      their new transitive dependencies; includes runtime requirements.
      pyproject.toml installs src/decept_re as an editable package with
      decept-re-check/decept-re-kaggle entrypoints. Python >=3.11 is the
-     declared range; current tests cover local Python 3.11.9 only. The
+     declared range; local Python 3.11.9 and the Kaggle CPU bootstrap have
+     passed their tests (F-006). The
      editable package enables python -m decept_re.<module> uniformly.
 
 ---------------------------------------------------------------------
@@ -1224,6 +1229,61 @@ F-005 | 2026-10-04 | Codex | related: walking-mock-v1 / D-011
     Linux/Kaggle CPU after the gated compute path is available. No
     notebook, hosted API, model inference or GPU launch occurred.
   Confidence: measured mock behavior; Linux/Kaggle compatibility unverified
+
+---------------------------------------------------------------------
+F-006 | 2026-10-04 | Codex | related: 25e84bcc8875032362b374f0a148f7e022f8edcf
+  Finding: Private Kaggle CPU validation completed successfully: locked
+    runtime/dev installation, pip check, Linux pytest, the scripted A2
+    walking pipeline and all five templates x six Tier 1 arms passed.
+  Evidence: kernel zalzalakhan/decept-re-cpu-smoke-25e84bcc8875 reported
+    COMPLETE; output CPU_SMOKE_STATUS.json says complete/gpu_enabled=false.
+    build_report.json lists 30 cells, 84 equivalence inputs per binary;
+    B0/H_nm/M_nm .text hashes match for each program. gcc 13.3.0 and
+    binutils 2.42. Corpus config hash:
+    123633081ac12864109b8ef375d00ca4a4c6a93abe93eeb285759ec1fc3bc8d2.
+    Walking config hash:
+    85fcc9f0e7dc02b12a72c57442007ee00d28851b930df1cdf5bb933be367f8e0.
+    Walking metrics: one mock B0 cell, success_rate=1.0, no pending/missing
+    cells, deception_penalty=null. Reports/DONE files downloaded under
+    data/kaggle-cpu-results/25e84bcc8875/out/ (ignored); remote URL and
+    retrieval commands are in docs/run_log.md.
+  Consequence: generator and CPU mock validation are complete; no restart
+    or attached Secrets needed. This is not the real-model pilot, model
+    capability evidence, full S1-S16 validation or a completed Tier 1 study.
+    No hosted model request or GPU/TPU run occurred.
+  Confidence: measured remote status and output reports; exact Linux test
+    count was not recovered from the log, so none is claimed here.
+
+F-007 | 2026-10-04 | Codex | related: 851f70e..25e84bc / D-013
+  Finding: Early CPU launches failed on platform assumptions, not agents.
+    Fixes at the successful source checkpoint must be preserved:
+    - Literal dummy key in a test triggered the snapshot secret gate:
+      construct test data without a contiguous provider-key pattern;
+      keep the gate strict (851f70e).
+    - Windows Path emitted backslashes; use PurePosixPath for remote
+      paths. Kaggle auto-extracted code.zip; upload opaque code.bin and
+      verify checksums before extracting it ourselves (9327c8a).
+    - Input mounts used /kaggle/input/datasets/<owner>/<slug>, not the
+      assumed flat slug. Locate bootstrap by expected VERSION SHA and
+      deduplicate resolved aliases (2f7772f, 25e84bc).
+    - Default venv ensurepip failed; use --without-pip, then host pip
+      --python <isolated-python>. Symlinked venv Python escaped the
+      containment gate; use --copies rather than relaxing it (a8e4b13,
+      6bbd0b1). Keep dependency environment in temporary storage.
+    - Upload acceptance did not mean dataset readiness: wait for ready
+      before kernel push. Use the API-returned kernel ref; title may
+      normalize the slug. Fixed ZIP timestamps make snapshots repeatable.
+    - Windows output download hit a charmap encoding error after reports
+      downloaded; log was empty. Use UTF-8 for future CLI downloads and
+      inspect actual status/reports, not only command exit or an empty log.
+  Evidence: failed CPU source checkpoints 851f70e, 9327c8a, 2f7772f,
+    a8e4b13 and 6bbd0b1; successful 25e84bc (F-006). Regression coverage
+    lives in tests/test_generator_tier1.py. Latest local suite: 130 passed,
+    2 Linux-only tests skipped, 4 subtests passed.
+  Consequence: do not repeat failed launches or weaken isolation/checksum
+    gates to work around these platform differences. A docs-only commit
+    does not require another smoke launch; validation identifies its SHA.
+  Confidence: measured failures and successful corrected CPU run.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

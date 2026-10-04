@@ -40,8 +40,9 @@ code authoring.
 
 Neither document pins versions. pip resolved stable releases compatible with
 Python 3.11; requirements.txt records exact direct and transitive pins before
-installation. Windows installation is checked locally; Kaggle Linux validation
-remains required. PDF-inspection libraries belong to the bundled assistant
+installation. Windows installation is checked locally; the pinned runtime/dev
+installation and pip check also passed in the Kaggle CPU bootstrap (F-006).
+PDF-inspection libraries belong to the bundled assistant
 runtime and are not added to the experiment dependencies.
 
 statsmodels binomial mixed-effects routines use Bayesian estimation. Installation
@@ -54,14 +55,13 @@ https://www.statsmodels.org/stable/mixed_glm.html
 
 - Probe/pin torch, vLLM or llama.cpp, and quantization libraries in Kaggle hardware
   and model profiles; backend choices are not yet settled.
-- Install gcc, binutils, radare2, gdb, ltrace/strace and sandbox tools through the
-  Linux runtime/tool bundle. Optional Ghidra needs separate Java/system setup.
-- requirements-dev.txt now pins pytest/Ruff and build tooling. Phase A1 package
-  and contract checks are implemented; the A2 walking skeleton remains next.
-- The project-only launcher and live account verification are now implemented.
-  See README for invocation; extend it only with the quota protocol before runs.
-- Smoke-test installation and tools on Kaggle. Windows checks do not establish
-  Linux or T4 compatibility.
+- Add radare2, gdb, ltrace/strace and sandbox tools through the Linux runtime/tool
+  bundle; gcc/binutils already passed the CPU build. Optional Ghidra needs separate Java/system setup.
+- A1, the A2 mock walking skeleton, and the pinned Kaggle CPU installation have
+  passed. gcc/binutils are verified; the remaining analysis/sandbox tools and T4
+  serving still need probes. See continuation.md for the current work order.
+- The project-only launcher has a verified private CPU path. GPU/hosted launch
+  gates still require the quota protocol.
 - Follow architecture section 6.14 before GPU launches: fresh quota information,
   computed budget, and user confirmation. No GPU launch occurred here.
 
@@ -79,7 +79,8 @@ requirements.txt SHA-256: `8be9f1c997c94666f6ef5c832d2ddd8d9e26bf60e09b7e1237ead
 The project .env token was active and matched its configured username in a live
 read-only introspection request. Kaggle CLI 2.2.4 ran inside the isolated child.
 Global credential files remained unchanged; 12 offline isolation/failure tests
-passed. Notebook push is blocked by policy. No GPU session was launched.
+passed. Generic notebook push is blocked by policy; the later narrow CPU exception
+is recorded in D-013/F-006. No GPU session was launched.
 
 requests was promoted from a transitive pin to a direct pin; package versions
 remain unchanged. The launcher uses the pinned SDK's production introspection

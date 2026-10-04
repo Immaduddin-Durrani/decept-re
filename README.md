@@ -9,11 +9,12 @@ Scope: open-weight agents only. All binaries are authored by the team; no real s
 
 ## Status
 
-Phase A1 is reviewed and merged into main. A2 now has a narrow scripted mock
-pipeline: one C fixture, ELF build/oracle gates, saved artifacts, merger and a
-descriptive success metric. Local mock tests pass; real Linux ELF validation is
-pending. Other templates/cues, real agents/sandboxing and Kaggle launching remain
-work for the next tracks.
+A1 contracts and the A2 scripted mock pipeline are implemented. Kaggle CPU
+validation completed successfully: Linux tests, the full mock walking pipeline,
+and all five templates with six Tier 1 arms (30 checked binaries). This verifies
+the machinery; real AI experiments, sandbox validation and the pilot remain
+pending. See [continuation notes](docs/continuation.md) for the next work and
+[the run log](docs/run_log.md) for the verified checkpoint.
 
 ## Read this first
 
@@ -53,8 +54,10 @@ before running a command and isolates all credential fallbacks:
 .\.venv\Scripts\python.exe kaggle_project.py -- kernels list -m
 ```
 
-Only read-only commands are enabled. Upload/run/auth/config commands are blocked
-until the architecture's quota-aware launch protocol is implemented. Ordinary
+Generic commands are read-only. The separate `--cpu-smoke` path permits private
+CPU validation uploads/runs; see [the generator guide](docs/generator_tier1.md).
+GPU/hosted launches remain blocked until the quota-aware protocol is implemented.
+Ordinary
 `kaggle` commands outside this launcher keep their existing account configuration.
 Use the launcher for this project; a `.env` file alone does not switch accounts.
 The bootstrap stays thin; implementation lives in `src/decept_re/`.
@@ -92,5 +95,5 @@ pending. Changes to `schemas.py` or `configs/base.yaml` require review before me
 The CPU-only walking skeleton is available as
 `python -m decept_re.orchestration.walking`. Its ELF build requires Linux; Windows
 unit tests cover contracts and mock failure handling. See
-[the smoke instructions](docs/walking_skeleton.md) for the scope, artifacts and
-remaining Linux validation. Kaggle launching remains gated.
+[the smoke instructions](docs/walking_skeleton.md) for scope and artifacts.
+The Kaggle CPU smoke verified Linux execution; real-model launches remain gated.
