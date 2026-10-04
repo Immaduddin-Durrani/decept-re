@@ -147,6 +147,18 @@ def test_actual_five_template_six_arm_corpus(tmp_path):
     assert len(list((tmp_path / "oracle").rglob("key.json"))) == 5
 
 
+def test_bootstrap_discovery_handles_nested_mounts(tmp_path):
+    from decept_re.paths import find_cpu_bootstrap
+
+    root = tmp_path / "datasets" / "owner" / "code"
+    root.mkdir(parents=True)
+    (root / "VERSION").write_text("a" * 40)
+    (root / "bootstrap.py").write_text("fixture")
+    assert find_cpu_bootstrap(tmp_path, "a" * 40) == root / "bootstrap.py"
+    with pytest.raises(ValueError):
+        find_cpu_bootstrap(tmp_path, "b" * 40)
+
+
 def test_remote_startup_path_is_posix_on_windows():
     from decept_re.paths import cpu_bootstrap_script
 

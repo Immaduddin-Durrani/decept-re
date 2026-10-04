@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import inspect
 import json
 import re
 import subprocess
@@ -9,7 +10,7 @@ import sys
 import tempfile
 
 from ..env import SetupError
-from ..paths import config_path, project_root, resolve_inside, cpu_bootstrap_script
+from ..paths import config_path, project_root, resolve_inside, find_cpu_bootstrap
 from .launcher import child_environment
 from .snapshot import create_snapshot, code_version
 
@@ -48,7 +49,10 @@ def prepare(credentials):
         )
     )
     # Thin script kernel: startup and validation logic stays in bootstrap.py.
-    script = f"import subprocess, sys\nsubprocess.run([sys.executable, {json.dumps(cpu_bootstrap_script(slug))}], check=True)\n"
+    script = "import subprocess, sys\nfrom pathlib import Path\n" + inspect.getsource(
+        find_cpu_bootstrap
+    )
+    script += f"\nsubprocess.run([sys.executable, str(find_cpu_bootstrap('/kaggle/input', {json.dumps(sha)}))], check=True)\n"
     resolve_inside(kernel, "runner.py").write_text(script)
     resolve_inside(kernel, "kernel-metadata.json").write_text(
         json.dumps(

@@ -25,6 +25,19 @@ def cpu_bootstrap_script(slug: str):
     return str(PurePosixPath("/kaggle/input") / slug / "bootstrap.py")
 
 
+def find_cpu_bootstrap(input_root, expected_sha):
+    """Find one verified snapshot despite differing Kaggle mount layouts."""
+    matches = [
+        p
+        for p in Path(input_root).rglob("bootstrap.py")
+        if (p.parent / "VERSION").is_file()
+        and (p.parent / "VERSION").read_text().strip() == expected_sha
+    ]
+    if len(matches) != 1:
+        raise ValueError("Expected exactly one matching code snapshot bootstrap.")
+    return matches[0]
+
+
 def kaggle_available() -> bool:
     return Path("/kaggle/working").is_dir()
 
