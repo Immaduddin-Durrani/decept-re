@@ -850,6 +850,22 @@ in a long run. Bugs found in a long run get a regression test.
      profile and recorded in run metadata.
 19.3 System tools (gcc, radare2, gdb, binutils) versions are logged at
      the start of every run.
+19.4 Shared Python baseline (requirements-v1, 2026-10-04) is pinned in
+     requirements.txt, including resolved transitive dependencies.
+     Direct packages: kaggle, python-dotenv, PyYAML, pydantic, openai,
+     pyelftools, numpy, pandas, scipy, matplotlib, statsmodels.
+     Local environment: Python 3.11 in gitignored .venv; install with
+     python -m pip install -r requirements.txt using that interpreter.
+     Kaggle Linux installation must be smoke-tested before real runs.
+19.5 GPU serving packages (torch, vllm, model-specific quantization) are
+     not in the shared Windows baseline. Select and pin them per
+     hardware/model profile after NB01 probes. Compiler, analysis and
+     sandbox tools are OS packages installed in Kaggle/the tool bundle.
+19.6 statsmodels is included for Holm correction and analysis utilities.
+     The Tier 2 logistic mixed-effects backend/estimator is still open.
+     Its Bayesian binomial mixed model is not silently interchangeable
+     with a frequentist analysis. Validate and freeze the estimator and
+     contrast/interval method on synthetic data before Tier 1.
 
 ---------------------------------------------------------------------
 20. PRODUCTION TRADEOFFS
@@ -979,6 +995,17 @@ F-001 | 2026-10-01 | team | related: planning
 (Append new findings here, including every probe result, smoke-test
 surprise, model quirk, throughput measurement, baseline success rate
 and any result that changes scope or method.)
+
+F-002 | 2026-10-04 | Codex | related: requirements-v1
+  Config artifact: requirements.txt SHA-256 8be9f1c997c94666f6ef5c832d2ddd8d9e26bf60e09b7e1237eadc1a9b04a34c
+  Finding: Shared runtime installed from 64 exact package pins (11 direct)
+    in the isolated Windows .venv using Python 3.11.9; Kaggle CLI 2.2.4.
+  Evidence: pip check passed; all installed pins matched; YAML/Pydantic,
+    OpenAI-compatible client construction, ELF imports, seeded bootstrap,
+    Holm correction and PNG rendering passed. See docs/dependency_setup.md.
+  Consequence: local dependency baseline is usable; account authentication,
+    Kaggle Linux installation, sandbox and GPU serving remain unverified.
+  Confidence: measured locally; Kaggle compatibility unverified
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

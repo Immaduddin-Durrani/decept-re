@@ -28,4 +28,21 @@ Hamza (RTX 3090 + Kaggle), Immad (Kaggle), Rameez/Tabba (Kaggle).
 
 ## Setup
 
-To be filled in once the skeleton lands (`make setup`, `.env.example`, Kaggle credentials).
+Use Python 3.11 and a project-local virtual environment. From the repository root:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+```
+
+`requirements.txt` pins shared runtime packages and their transitive dependencies.
+`.venv` and `.env` are ignored by Git. Use the environment's Python explicitly;
+activation is optional. The project-only Kaggle credential launcher and remote
+account verification are still pending; installation does not switch accounts.
+
+GPU-serving packages and Linux binary-analysis/sandbox tools require separate
+Kaggle profiles and smoke tests. No GPU session was launched.
+
+See [dependency setup notes](docs/dependency_setup.md) for the proposal comparison
+and remaining setup.
