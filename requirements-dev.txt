@@ -1,0 +1,9 @@
+# Development toolchain, pinned for Python 3.11.
+-r requirements.txt
+setuptools==84.0.0
+Pygments==2.21.0
+iniconfig==2.3.0
+pluggy==1.6.0
+pytest==9.1.1
+ruff==0.16.10
+wheel==0.48.0

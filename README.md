@@ -9,7 +9,10 @@ Scope: open-weight agents only. All binaries are authored by the team; no real s
 
 ## Status
 
-Planning and scaffolding. The repo layout described in the architecture document is the target structure, not yet fully built.
+Phase A1 foundation is implemented on a feature branch for review: shared version-1
+schemas, layered configuration and hashing, runtime paths/environment helpers,
+package installation, and offline checks. The mock walking skeleton (A2), actual
+generator/harness/orchestration, and Kaggle notebook pipeline are still pending.
 
 ## Read this first
 
@@ -32,7 +35,8 @@ Use Python 3.11 and a project-local virtual environment. From the repository roo
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps -e .
 .\.venv\Scripts\python.exe -m pip check
 ```
 
@@ -57,7 +61,9 @@ The bootstrap stays thin; implementation lives in `src/decept_re/`.
 Run offline credential-isolation checks with:
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m ruff check src tests kaggle_project.py
+.\.venv\Scripts\python.exe -m decept_re.foundation
 ```
 
 GPU-serving packages and Linux binary-analysis/sandbox tools require separate
@@ -65,3 +71,18 @@ Kaggle profiles and smoke tests. No GPU session was launched.
 
 See [dependency setup notes](docs/dependency_setup.md) for the proposal comparison
 and remaining setup.
+
+## Shared contracts
+
+See [contract guide](docs/contracts.md) for configuration layering, hashes, artifact
+fields and review boundaries. On systems with GNU Make, `make setup`, `make test`,
+`make lint`, `make smoke`, and `make check` wrap the commands above. GNU Make is
+optional; the direct Python commands work on Windows without it.
+
+```powershell
+.\.venv\Scripts\python.exe -m decept_re.foundation --set harness.max_steps=40
+```
+
+This validates and reports a mock configuration. It does not run an episode,
+freeze a pilot, or authorize GPU use. Model selection and analysis freeze remain
+pending. Changes to `schemas.py` or `configs/base.yaml` require review before merge.

@@ -1,0 +1,5 @@
+hardware:
+  name: mock
+  runtime: local
+  accelerator: cpu
+  backend_version: null

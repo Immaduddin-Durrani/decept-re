@@ -28,3 +28,6 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local project proposal (keep private for now)
+/Comsec_Project_Proposal.pdf

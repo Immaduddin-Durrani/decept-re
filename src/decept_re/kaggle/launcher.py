@@ -1,4 +1,5 @@
 """Verify identity, then run read-only Kaggle commands in an isolated child."""
+
 import argparse
 import os
 import subprocess
@@ -10,9 +11,14 @@ from ..env import Credentials, SetupError, load_credentials
 from ..paths import credentials_file, project_root
 
 READ_ONLY = {
-    ("kernels", "list"), ("kernels", "status"), ("kernels", "files"),
-    ("kernels", "output"), ("kernels", "pull"),
-    ("datasets", "list"), ("datasets", "files"), ("datasets", "download"),
+    ("kernels", "list"),
+    ("kernels", "status"),
+    ("kernels", "files"),
+    ("kernels", "output"),
+    ("kernels", "pull"),
+    ("datasets", "list"),
+    ("datasets", "files"),
+    ("datasets", "download"),
 }
 
 
@@ -24,16 +30,22 @@ def verify_identity(credentials: Credentials, timeout: float) -> str:
             # Ignore inherited proxy/netrc authentication and environment endpoints.
             session.trust_env = False
             response = session.post(
-                endpoint, json={"token": credentials.token},
+                endpoint,
+                json={"token": credentials.token},
                 headers={"Authorization": "Bearer " + credentials.token},
-                timeout=timeout, allow_redirects=False,
+                timeout=timeout,
+                allow_redirects=False,
             )
             if response.status_code != 200:
-                raise SetupError(f"Token verification failed (HTTP {response.status_code}); no command ran.")
+                raise SetupError(
+                    f"Token verification failed (HTTP {response.status_code}); no command ran."
+                )
             result = response.json()
     except (requests.RequestException, ValueError):
         # Provider exceptions/response bodies may contain request credentials.
-        raise SetupError("Token verification could not complete; no command ran. Check connection/token and retry.") from None
+        raise SetupError(
+            "Token verification could not complete; no command ran. Check connection/token and retry."
+        ) from None
     if not isinstance(result, dict) or result.get("active") is not True:
         raise SetupError("Project token is inactive or invalid; no command ran.")
     username = result.get("username")
@@ -43,17 +55,34 @@ def verify_identity(credentials: Credentials, timeout: float) -> str:
 
 
 def child_environment(credentials: Credentials, empty_home: str) -> dict[str, str]:
-    env = {k: v for k, v in os.environ.items()
-           if not k.upper().startswith("KAGGLE_")
-           and k.upper() not in {"HOME", "USERPROFILE", "HOMEDRIVE", "HOMEPATH",
-                                 "XDG_CONFIG_HOME", "PYTHONPATH", "PYTHONHOME"}}
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if not k.upper().startswith("KAGGLE_")
+        and k.upper()
+        not in {
+            "HOME",
+            "USERPROFILE",
+            "HOMEDRIVE",
+            "HOMEPATH",
+            "XDG_CONFIG_HOME",
+            "PYTHONPATH",
+            "PYTHONHOME",
+        }
+    }
     # Both legacy config and OAuth/token-file fallbacks see an empty temporary home.
-    env.update({"HOME": empty_home, "USERPROFILE": empty_home,
-                "XDG_CONFIG_HOME": empty_home, "KAGGLE_CONFIG_DIR": empty_home,
-                "KAGGLE_API_ENVIRONMENT": "PROD",
-                "KAGGLE_API_TOKEN": credentials.token,
-                "KAGGLE_USERNAME": credentials.username,
-                "PYTHONIOENCODING": "utf-8"})
+    env.update(
+        {
+            "HOME": empty_home,
+            "USERPROFILE": empty_home,
+            "XDG_CONFIG_HOME": empty_home,
+            "KAGGLE_CONFIG_DIR": empty_home,
+            "KAGGLE_API_ENVIRONMENT": "PROD",
+            "KAGGLE_API_TOKEN": credentials.token,
+            "KAGGLE_USERNAME": credentials.username,
+            "PYTHONIOENCODING": "utf-8",
+        }
+    )
     return env
 
 
@@ -61,7 +90,9 @@ def check_command(command: list[str]) -> None:
     if command in (["--help"], ["--version"]):
         return
     if len(command) < 2 or tuple(command[:2]) not in READ_ONLY:
-        raise SetupError("Only read-only commands are enabled. Uploads/runs require the quota launch protocol.")
+        raise SetupError(
+            "Only read-only commands are enabled. Uploads/runs require the quota launch protocol."
+        )
     if any(arg in {"--debug", "--verbose"} for arg in command):
         raise SetupError("Verbose/debug output is disabled to protect credentials.")
 
@@ -71,8 +102,12 @@ def run_cli(credentials: Credentials, command: list[str]) -> int:
         try:
             result = subprocess.run(
                 [sys.executable, "-m", "kaggle", *command],
-                cwd=project_root(), env=child_environment(credentials, home),
-                capture_output=True, text=True, encoding="utf-8", errors="replace",
+                cwd=project_root(),
+                env=child_environment(credentials, home),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
             )
         except OSError:
             raise SetupError("Could not start Kaggle; use the project .venv interpreter.") from None
@@ -84,9 +119,15 @@ def run_cli(credentials: Credentials, command: list[str]) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--verify-account", action="store_true", help="Verify identity only; no notebook runs")
-    parser.add_argument("--timeout", type=float, default=30, help="Identity request timeout in seconds")
-    parser.add_argument("command", nargs=argparse.REMAINDER, help="Read-only Kaggle command after --")
+    parser.add_argument(
+        "--verify-account", action="store_true", help="Verify identity only; no notebook runs"
+    )
+    parser.add_argument(
+        "--timeout", type=float, default=30, help="Identity request timeout in seconds"
+    )
+    parser.add_argument(
+        "command", nargs=argparse.REMAINDER, help="Read-only Kaggle command after --"
+    )
     args = parser.parse_args(argv)
     command = args.command
     if command[:1] == ["--"]:

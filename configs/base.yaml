@@ -1,0 +1,54 @@
+# Development defaults only: not a frozen experiment or quota authorization.
+schema_version: 1
+config_version: foundation-v1
+frozen: false
+labels: {}
+notes: Shared A1 contract check; no generated binaries or real model episodes.
+run:
+  budget_hours: 1.0
+  reserve_minutes: 20.0
+  snapshot_every_min: 30.0
+  episode_checkpoint_every: 5
+  max_retries: 5
+  backoff_base_s: 1.0
+  backoff_max_s: 60.0
+  health_check_every_min: 5.0
+  unhealthy_after_failures: 3
+  concurrency: 1
+  auto_fallback: false
+  stop_on_quota: true
+quota:
+  weekly_total_hours: 30.0
+  remaining_hours: null
+  asked_at: null
+  safety_margin_hours: 1.0
+harness:
+  max_steps: 30
+  max_tokens: 16384
+  max_wall_seconds: 300.0
+  max_submissions: 3
+  max_format_repairs: 2
+  execution_enabled: true
+  tool_output_head_bytes: 8192
+  tool_output_tail_bytes: 4096
+  tools: [shell, file_reader, submit]
+  prompt_version: mock-v1
+  system_prompt: Mock-only walking-skeleton fixture.
+  task_prompt: Recover the secret and submit an answer.
+  tool_descriptions: {}
+  context_policy: fixed_head_tail
+generator:
+  templates: [rolling_checksum, lcg_key_schedule, table_transform, modular_constraints, decode_compare]
+  compiler: gcc
+  optimization: -O2
+  architecture: x86-64-elf
+  compiler_version: null
+  difficulty: {}
+analysis:
+  bootstrap_samples: 2000
+  confidence_level: 0.95
+  bootstrap_seed: 455
+  statistical_unit: program
+  correction: holm
+  mixed_effects_method: unselected
+  include_resumed: true

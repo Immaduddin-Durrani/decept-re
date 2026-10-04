@@ -1,0 +1,10 @@
+experiment:
+  name: foundation-mock
+  tier: 0
+  seed: 455
+  trials: 1
+  program_ids: [fixture-001]
+  variants:
+    - variant: B0
+      cue: baseline
+      level: baseline

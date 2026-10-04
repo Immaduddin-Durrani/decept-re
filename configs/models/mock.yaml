@@ -1,0 +1,10 @@
+model:
+  model_id: mock-scripted
+  provider: mock
+  served_as: mock
+  backend: mock
+  provider_model_version: mock-v1
+  max_safe_concurrency: 1
+  probe_passed: false
+  max_context: 8192
+  license: mock-fixture

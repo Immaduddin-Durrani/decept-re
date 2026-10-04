@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decept-re"
+version = "0.1.0"
+description = "Controlled deceptive-cue reverse-engineering experiments"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.scripts]
+decept-re-check = "decept_re.foundation:main"
+decept-re-kaggle = "decept_re.kaggle.launcher:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

@@ -131,7 +131,8 @@ decept-re/
   kaggle_project.py             thin project-only Kaggle launcher
   README.md                     quickstart (links here)
   requirements.txt              runtime deps (pinned)
-  requirements-dev.txt          test/lint deps
+  requirements-dev.txt          pinned test/lint/build deps
+  pyproject.toml                src package metadata and tool settings
   Makefile                      one-word commands (see Sec. 6.7)
   .env.example                  template only; real .env is gitignored
   .gitignore
@@ -177,6 +178,13 @@ decept-re/
                                 snapshots/ (gitignored)
 
 Rules: one place for each thing. If you add a directory, add it here.
+
+4.1 Current implementation (foundation-v1, 2026-10-04): paths/env,
+    schemas.py, config.py, foundation.py, mock YAML profiles, editable
+    package setup, Kaggle read-only launcher, contract/launcher tests,
+    Makefile checks, docs/contracts.md and docs/run_log.md. Generator,
+    oracle, harness, serving, orchestration, analysis and notebooks above
+    remain target components. A2 walking skeleton is not yet implemented.
 
 ---------------------------------------------------------------------
 5. ENVIRONMENTS AND EXECUTION MODEL
@@ -249,8 +257,11 @@ Rules: one place for each thing. If you add a directory, add it here.
     must be enabled on any kernel that calls hosted endpoints (account
     verification required).
 6.7 Makefile targets (keep in sync with reality):
-      make setup | test | smoke | manifest | datasets | push-code |
-      push NB=.. SHARD=i/n | status | pull | merge | analyze | clean
+      Implemented: make setup | test | lint | smoke | check
+      Current smoke validates only A1; it is not the full S1-S16 suite.
+      Planned after A2: manifest | datasets | push-code | push NB=..
+      SHARD=i/n | status | pull | merge | analyze | clean | run | preflight
+      GNU Make is optional; equivalent Python commands are in README.
 6.8 Session handling and time budgets. Kaggle GPU quota is weekly, sessions
     have hard time limits and can die. The team can only work 2-4 days per
     week, so runs must be launched in a way that uses the quota without a
@@ -662,6 +673,21 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      resume-from-checkpoint might) are recorded in the result row even
      when excluded from config_hash.
 
+12.8 Implemented config loader (foundation-v1): safe unique-key YAML,
+     recursive dictionary merge/list replacement, dotted CLI overrides,
+     Pydantic validation and SHA-256 of canonical sorted JSON. Budget,
+     seed, model-ID and prompt defaults live in YAML, not Python. Defaults
+     are expanded before hashing; unknown keys, cyclic aliases, secret
+     fields/key patterns, invalid limits and mismatched layers fail.
+     Hash excludes labels/notes/quota/frozen, all run-management fields,
+     model date_probed/known_quirks/probe_passed. Actual harness caps,
+     prompts, seeds, variants, model/provider/versions, hardware,
+     generator and analysis settings remain included. Complete run
+     controls and resumed/retry/substitution fields are recorded in rows.
+     The sole committed profiles are mock/unfrozen; quota is not verified
+     and no real prompts/models/hypotheses have been frozen. Mock/unprobed
+     profiles cannot claim a pilot freeze. See D-009 and docs/contracts.md.
+
 ---------------------------------------------------------------------
 13. DATA MODEL AND LOGGING
 ---------------------------------------------------------------------
@@ -695,6 +721,24 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      pause, resume, unhealthy, fallback, server_restart, budget_stop,
      snapshot, corruption_repaired), details, action_taken. The merger
      and report script summarize it per week.
+
+13.7 Initial shared schema implementation: schema_version=1 is required
+     explicitly on manifest/results/checkpoints/run-state/events/DONE
+     artifacts; unsupported/missing versions and unknown fields fail.
+     Configuration schema_version defaults to 1. No earlier experimental
+     artifacts exist; future changes require migration or invalidation.
+     Timestamps require timezone offsets; trials are zero-indexed.
+     Cue values: baseline/names/messages/algorithm/runtime. Level values:
+     baseline/honest/misleading/decoy/false_success. Trap oracle class is
+     "trap" plus trap_id, with first_submission_class storing the class.
+     Results retain manifest est_cost and add complete run_control.
+     outcome is bool for model outcomes, null for infrastructure errors.
+     Interruptions use termination_reason=infra_error with the separate
+     infra_error.error_class=interrupted, so they are excluded/requeued.
+     Oracle-derived labels, submission limit/order, identity and metadata
+     consistency are checked. Artifact paths are relative and canonical.
+     Schema validation does not implement sandbox isolation, filesystem
+     checkpoint persistence, merger behavior or provider log redaction.
 
 ---------------------------------------------------------------------
 14. ANALYSIS AND STATISTICS
@@ -881,6 +925,13 @@ in a long run. Bugs found in a long run get a regression test.
      with a frequentist analysis. Validate and freeze the estimator and
      contrast/interval method on synthetic data before Tier 1.
 
+19.7 requirements-dev.txt pins pytest, Ruff, setuptools and wheel, plus
+     their new transitive dependencies; includes runtime requirements.
+     pyproject.toml installs src/decept_re as an editable package with
+     decept-re-check/decept-re-kaggle entrypoints. Python >=3.11 is the
+     declared range; current tests cover local Python 3.11.9 only. The
+     editable package enables python -m decept_re.<module> uniformly.
+
 ---------------------------------------------------------------------
 20. PRODUCTION TRADEOFFS
 ---------------------------------------------------------------------
@@ -999,6 +1050,35 @@ D-008 | 2026-10-04 | Codex | ACTIVE | related: launcher-v1
   Impact: kaggle_project.py, paths.py, env.py, kaggle/launcher.py, tests;
     uploads/runs remain gated until the 6.14 launch protocol is implemented.
 
+D-009 | 2026-10-04 | Codex | ACTIVE | related: foundation-v1
+  Area: architecture
+  Decision: A1 uses shared Pydantic schema-version-1 contracts, validated
+    layered YAML and canonical SHA-256 configuration identities. All
+    run-management settings are excluded from experimental config_hash
+    and recorded as complete result run_control; harness caps and all
+    model/cue/prompt/seed/analysis settings remain part of the hash.
+  Reason: resource allocation/resumption must be auditable without
+    changing cell identity; operational interruptions are requeued. Resume
+    sampling can differ and is explicitly flagged for sensitivity checks.
+  Alternatives: hash all budget/quota settings (would change IDs when
+    reslicing/resuming); omit operational provenance (rejected).
+  Impact: schemas.py, config.py, config profiles, future manifest/runner/
+    merger/analysis; no real results or frozen studies exist to invalidate.
+
+D-010 | 2026-10-04 | Codex | ACTIVE | related: foundation-v1
+  Area: method
+  Decision: Represent interruption as infra_error with error_class=
+    interrupted; infrastructure result outcome/failure_label are null.
+    Require explicit versions on all downstream artifacts and validate
+    oracle evidence before accepting success/failure labels.
+  Reason: section 6.8 excludes interruptions but 10.5 excludes only
+    infra_error; the mapping preserves both rules without treating session
+    kills as model failures. Version defaults could silently reinterpret
+    an unversioned artifact, so downstream artifacts have no default.
+  Alternatives: add interrupted to the scored outcome taxonomy (rejected).
+  Impact: initial shared contracts and future checkpoint/runner/analysis;
+    mandatory review under 16.8 before merging schemas/base configuration.
+
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -1045,6 +1125,17 @@ F-003 | 2026-10-04 | Codex | related: launcher-v1 / D-008
   Consequence: local project authentication is verified; Kaggle Linux,
     sandbox/GPU probes and the quota-aware upload/run path remain pending.
   Confidence: measured locally; no notebook started or GPU time used
+
+F-004 | 2026-10-04 | Codex | related: foundation-v1 / schema_version=1
+  Finding: A1 contracts, layered config/hash, paths/environment and editable
+    package pass local checks with mock profiles. No episodes or GPU runs.
+  Evidence: 86 pytest tests plus 4 subtests passed, including existing
+    credential-isolation tests; Ruff lint/format, pip check and foundation
+    mock CLI checks passed on Python 3.11.9. docs/contracts.md documents
+    hash policy, versioning and remaining cross-track responsibilities.
+  Consequence: shared interfaces are ready for required review; A2 walking
+    skeleton follows A1 merge. Kaggle Linux/GPU/sandbox remain unverified.
+  Confidence: measured locally; platform compatibility unverified
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

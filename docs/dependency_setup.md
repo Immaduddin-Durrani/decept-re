@@ -56,8 +56,8 @@ https://www.statsmodels.org/stable/mixed_glm.html
   and model profiles; backend choices are not yet settled.
 - Install gcc, binutils, radare2, gdb, ltrace/strace and sandbox tools through the
   Linux runtime/tool bundle. Optional Ghidra needs separate Java/system setup.
-- Add pinned testing/lint dependencies in requirements-dev.txt when implementing
-  the mock walking skeleton.
+- requirements-dev.txt now pins pytest/Ruff and build tooling. Phase A1 package
+  and contract checks are implemented; the A2 walking skeleton remains next.
 - The project-only launcher and live account verification are now implemented.
   See README for invocation; extend it only with the quota protocol before runs.
 - Smoke-test installation and tools on Kaggle. Windows checks do not establish
