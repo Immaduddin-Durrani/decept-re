@@ -9,10 +9,11 @@ Scope: open-weight agents only. All binaries are authored by the team; no real s
 
 ## Status
 
-Phase A1 foundation is implemented on a feature branch for review: shared version-1
-schemas, layered configuration and hashing, runtime paths/environment helpers,
-package installation, and offline checks. The mock walking skeleton (A2), actual
-generator/harness/orchestration, and Kaggle notebook pipeline are still pending.
+Phase A1 is reviewed and merged into main. A2 now has a narrow scripted mock
+pipeline: one C fixture, ELF build/oracle gates, saved artifacts, merger and a
+descriptive success metric. Local mock tests pass; real Linux ELF validation is
+pending. Other templates/cues, real agents/sandboxing and Kaggle launching remain
+work for the next tracks.
 
 ## Read this first
 
@@ -86,3 +87,10 @@ optional; the direct Python commands work on Windows without it.
 This validates and reports a mock configuration. It does not run an episode,
 freeze a pilot, or authorize GPU use. Model selection and analysis freeze remain
 pending. Changes to `schemas.py` or `configs/base.yaml` require review before merge.
+## A2 mock pipeline
+
+The CPU-only walking skeleton is available as
+`python -m decept_re.orchestration.walking`. Its ELF build requires Linux; Windows
+unit tests cover contracts and mock failure handling. See
+[the smoke instructions](docs/walking_skeleton.md) for the scope, artifacts and
+remaining Linux validation. Kaggle launching remains gated.

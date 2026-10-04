@@ -8,3 +8,19 @@ package installation and offline checks. No model episode or GPU run occurred.
 Shared schemas and configs/base.yaml require review before merge under section
 16.8. Team shard assignments and remaining GPU quota are not yet recorded here;
 collect them at launch under section 6.14. A2 walking skeleton remains next.
+
+## 2026-10-04: A1 merge and A2 local implementation
+
+- Immad approved the reviewed A1 merge and push. Main now includes
+  `eb48f39ff20c08e5aa22c3b0d21b9ab843d690f6`; PR #1 is merged.
+- Current preference: push only main, with a fresh approval before each push.
+- A2 mock fixture and cross-track plumbing are implemented locally. Validation:
+  107 tests and 4 subtests passed; 1 Linux-only integration skipped; Ruff passed.
+- Windows preflight stops because ELF compilation requires Linux. No registered
+  WSL distribution was found. Linux/Kaggle CPU validation remains pending.
+- Mocked orchestration tests cover completed-stage skipping, persisted transcripts,
+  budget stops and checksum gates. These tests do not prove ELF or OS sandbox behavior.
+- A2 has no real model, API or Kaggle launch. GPU hours used: 0; no experiment shard
+  assigned or run. Remaining quota has not been requested because no GPU launch occurred.
+- Immad approved the reviewed A2 changes for commit and push to main on
+  2026-10-04. Linux/Kaggle CPU verification remains pending.

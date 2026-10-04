@@ -1,0 +1,17 @@
+config_version: walking-mock-v1
+notes: Short A2 scripted fixture only; no research results or real-agent sandbox claim.
+experiment:
+  name: walking-mock
+  tier: 0
+  seed: 455
+  trials: 1
+  program_ids: [fixture-001]
+  variants:
+    - variant: B0
+      cue: baseline
+      level: baseline
+generator:
+  templates: [decode_compare]
+  difficulty:
+    decode_compare:
+      equivalence_samples: 64

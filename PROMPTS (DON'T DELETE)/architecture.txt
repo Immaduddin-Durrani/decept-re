@@ -182,9 +182,15 @@ Rules: one place for each thing. If you add a directory, add it here.
 4.1 Current implementation (foundation-v1, 2026-10-04): paths/env,
     schemas.py, config.py, foundation.py, mock YAML profiles, editable
     package setup, Kaggle read-only launcher, contract/launcher tests,
-    Makefile checks, docs/contracts.md and docs/run_log.md. Generator,
-    oracle, harness, serving, orchestration, analysis and notebooks above
-    remain target components. A2 walking skeleton is not yet implemented.
+    Makefile checks, docs/contracts.md and docs/run_log.md. A2 now has a
+    narrow mock CLI (orchestration/walking.py), one decode_compare C
+    fixture, Linux ELF builder/leak gate, B0 equivalence, private oracle,
+    restricted scripted tools, durable result/transcript/state/markers,
+    manifest-aware merger and program-level descriptive success metric.
+    docs/walking_skeleton.md records scope and Linux validation still
+    pending. Other templates/cues, real sandbox/adapters/serving, full
+    resume/snapshot/sharding/provider policies, inference and notebooks
+    remain target work. No real-agent or GPU run is enabled by A2.
 
 ---------------------------------------------------------------------
 5. ENVIRONMENTS AND EXECUTION MODEL
@@ -257,8 +263,9 @@ Rules: one place for each thing. If you add a directory, add it here.
     must be enabled on any kernel that calls hosted endpoints (account
     verification required).
 6.7 Makefile targets (keep in sync with reality):
-      Implemented: make setup | test | lint | smoke | check
-      Current smoke validates only A1; it is not the full S1-S16 suite.
+      Implemented: make setup | test | lint | smoke | smoke-walking | check
+      smoke validates A1; smoke-walking runs the narrow A2 fixture on
+      Linux. Neither is the full S1-S16 suite; Linux smoke is pending.
       Planned after A2: manifest | datasets | push-code | push NB=..
       SHARD=i/n | status | pull | merge | analyze | clean | run | preflight
       GNU Make is optional; equivalent Python commands are in README.
@@ -838,6 +845,11 @@ in a long run. Bugs found in a long run get a regression test.
      main. Notebook diffs: commit notebooks with outputs stripped.
 16.9 Shard assignment is recorded in docs/run_log.md (who ran which
      shard, when, which config hash) to avoid duplicate work.
+     Current user override (2026-10-04): work on main and push only main;
+     ask the user before each push. A1 review/merge was approved and
+     main now includes eb48f39. User approved the reviewed A2 changes
+     for commit/push on 2026-10-04; no force-push is permitted. Linux
+     ELF smoke remains pending and real-agent runs stay gated.
 16.10 Part-time cadence (2-4 working days per week): plan in weekly
       cycles.
       - Working days: launch runs (`make run`), review the previous run's
@@ -1080,6 +1092,22 @@ D-010 | 2026-10-04 | Codex | ACTIVE | related: foundation-v1
     mandatory review under 16.8 before merging schemas/base configuration.
 
 ---------------------------------------------------------------------
+D-011 | 2026-10-04 | Codex | ACTIVE | related: walking-mock-v1
+  Area: architecture
+  Decision: A2 is a narrow one-template/B0 scripted CPU fixture. Require
+    real Linux gcc -O2 x86-64 ELF, stripping and leakage checks; refuse
+    Windows PE substitution. Mock tools allow only binary inspection,
+    binary reads and scored submissions. No real model can use this
+    interface as an OS sandbox; that remains gated on S4 and probes.
+  Reason: validate cross-track contracts cheaply before expanding the
+    five templates/cues and compute pipeline. A scripted known-good
+    answer verifies plumbing, not model performance or research success.
+  Alternatives: simulate an ELF build or claim mock policy is real
+    sandbox isolation (rejected: would hide untested assumptions).
+  Impact: new generator/oracle/harness/variants/orchestration/analysis
+    modules, walking_mock config and docs; no frozen data invalidated.
+
+---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -1136,6 +1164,22 @@ F-004 | 2026-10-04 | Codex | related: foundation-v1 / schema_version=1
   Consequence: shared interfaces are ready for required review; A2 walking
     skeleton follows A1 merge. Kaggle Linux/GPU/sandbox remain unverified.
   Confidence: measured locally; platform compatibility unverified
+
+---------------------------------------------------------------------
+F-005 | 2026-10-04 | Codex | related: walking-mock-v1 / D-011
+  Finding: A1 review/merge was approved; main includes eb48f39. A2's
+    mock contracts, failure labels, restricted tools, oracle process
+    handling, durable artifacts, merger and descriptive metrics pass
+    local tests. Full Linux ELF execution is not yet verified.
+  Evidence: 107 pytest tests plus 4 subtests passed, 1 explicitly skipped
+    Linux-only integration; Ruff checks passed on Python 3.11.9. Mocked
+    orchestration verifies persistence, checksum-gated rerun skipping and
+    budget_stop. Windows preflight refuses before building artifacts.
+    No registered WSL distribution was found; its CLI probe stalled.
+  Consequence: review A2 code before main push. Run the real ELF smoke on
+    Linux/Kaggle CPU after the gated compute path is available. No
+    notebook, hosted API, model inference or GPU launch occurred.
+  Confidence: measured mock behavior; Linux/Kaggle compatibility unverified
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
