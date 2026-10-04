@@ -60,6 +60,11 @@ def create_snapshot(code: Path, destination: Path):
             info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(info, blob)
-        archive.writestr("VERSION", sha + "\n")
-        archive.writestr("CODE_CHECKSUMS.json", canonical_json(checksums))
+        for name, blob in (
+            ("VERSION", (sha + "\n").encode()),
+            ("CODE_CHECKSUMS.json", canonical_json(checksums)),
+        ):
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(info, blob)
     return sha

@@ -200,6 +200,7 @@ def test_bootstrap_installs_only_into_isolated_interpreter(tmp_path, monkeypatch
     monkeypatch.setattr(module.subprocess, "run", execute)
     module.main()
     assert "--without-pip" in calls[0]
+    assert "--copies" in calls[0]
     installer_calls = [call for call in calls if "pip" in call]
     assert len(installer_calls) == 3
     assert all(

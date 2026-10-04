@@ -25,7 +25,7 @@ def main():
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 destination.write_bytes(archive.read(item))
         subprocess.run(
-            [sys.executable, "-m", "venv", "--without-pip", str(environment)],
+            [sys.executable, "-m", "venv", "--without-pip", "--copies", str(environment)],
             check=True,
             timeout=60,
         )
