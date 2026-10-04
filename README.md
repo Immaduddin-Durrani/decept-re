@@ -38,8 +38,27 @@ python -m venv .venv
 
 `requirements.txt` pins shared runtime packages and their transitive dependencies.
 `.venv` and `.env` are ignored by Git. Use the environment's Python explicitly;
-activation is optional. The project-only Kaggle credential launcher and remote
-account verification are still pending; installation does not switch accounts.
+activation is optional. Copy `.env.example` to `.env` if needed and fill in your project account's
+`KAGGLE_USERNAME` and `KAGGLE_API_TOKEN`. The launcher verifies token identity
+before running a command and isolates all credential fallbacks:
+
+```powershell
+.\.venv\Scripts\python.exe kaggle_project.py --verify-account
+.\.venv\Scripts\python.exe kaggle_project.py -- --version
+.\.venv\Scripts\python.exe kaggle_project.py -- kernels list -m
+```
+
+Only read-only commands are enabled. Upload/run/auth/config commands are blocked
+until the architecture's quota-aware launch protocol is implemented. Ordinary
+`kaggle` commands outside this launcher keep their existing account configuration.
+Use the launcher for this project; a `.env` file alone does not switch accounts.
+The bootstrap stays thin; implementation lives in `src/decept_re/`.
+
+Run offline credential-isolation checks with:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
 
 GPU-serving packages and Linux binary-analysis/sandbox tools require separate
 Kaggle profiles and smoke tests. No GPU session was launched.

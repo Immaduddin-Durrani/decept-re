@@ -128,6 +128,7 @@ P14 Runs are unattended. Anything a person must babysit is a bug. Human
 decept-re/
   prompts (DON'T DELETE)/
     architecture.txt            <- this file
+  kaggle_project.py             thin project-only Kaggle launcher
   README.md                     quickstart (links here)
   requirements.txt              runtime deps (pinned)
   requirements-dev.txt          test/lint deps
@@ -393,6 +394,19 @@ Rules: one place for each thing. If you add a directory, add it here.
        - This protocol applies to hosted-endpoint-only runs too, but the
          question becomes "how much of today's request quota (RPD/TPD)
          is left for this provider/key?"
+
+6.15 Project-only Kaggle launcher (launcher-v1, 2026-10-04):
+     Run kaggle_project.py with the project's .venv Python. It loads only
+     the repository .env (no interpolation/inherited credential fallback),
+     verifies the token's live identity against KAGGLE_USERNAME, then
+     runs the pinned CLI in a child with an empty temporary credential
+     home and explicitly supplied project token. Parent/global settings
+     are unchanged. Missing, invalid or mismatched credentials stop it.
+     --verify-account performs only token introspection; no kernel starts.
+     Current scope permits read-only commands; upload/run/auth/config
+     commands are blocked until the full 6.14 quota protocol is built.
+     Token values are hidden in object representations and child output.
+     paths.py resolves repository locations; env.py loads credentials.
 
 ---------------------------------------------------------------------
 7. NOTEBOOK PIPELINE (SEQUENTIAL, WITH GATES)
@@ -852,8 +866,8 @@ in a long run. Bugs found in a long run get a regression test.
      the start of every run.
 19.4 Shared Python baseline (requirements-v1, 2026-10-04) is pinned in
      requirements.txt, including resolved transitive dependencies.
-     Direct packages: kaggle, python-dotenv, PyYAML, pydantic, openai,
-     pyelftools, numpy, pandas, scipy, matplotlib, statsmodels.
+     Direct packages: kaggle, requests, python-dotenv, PyYAML, pydantic,
+     openai, pyelftools, numpy, pandas, scipy, matplotlib, statsmodels.
      Local environment: Python 3.11 in gitignored .venv; install with
      python -m pip install -r requirements.txt using that interpreter.
      Kaggle Linux installation must be smoke-tested before real runs.
@@ -972,6 +986,19 @@ D-007 | 2026-10-01 | team | ACTIVE
   Alternatives: automatic pooling (rejected).
   Impact: schemas, merger, analysis, 11.9.
 
+D-008 | 2026-10-04 | Codex | ACTIVE | related: launcher-v1
+  Area: architecture
+  Decision: Project Kaggle credentials are loaded only from local .env;
+    live token identity must match its configured username. The CLI child
+    receives an empty temporary credential home, preventing global key,
+    access-token-file or OAuth fallback. No global settings are edited.
+  Reason: user requires account isolation across concurrent projects;
+    installed Kaggle 2.2.4 falls back when token authentication fails.
+  Alternatives: replacing global kaggle.json, persistent shell variables
+    (rejected: other projects could switch accounts).
+  Impact: kaggle_project.py, paths.py, env.py, kaggle/launcher.py, tests;
+    uploads/runs remain gated until the 6.14 launch protocol is implemented.
+
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -1006,6 +1033,18 @@ F-002 | 2026-10-04 | Codex | related: requirements-v1
   Consequence: local dependency baseline is usable; account authentication,
     Kaggle Linux installation, sandbox and GPU serving remain unverified.
   Confidence: measured locally; Kaggle compatibility unverified
+
+F-003 | 2026-10-04 | Codex | related: launcher-v1 / D-008
+  Config artifact: requirements.txt SHA-256 cc5ec5c6cdd76c9970ea4cd81121eaf4c3e9384c016ea9bb5a246a08e882b299
+  Finding: Project token introspection returned an active account matching
+    local KAGGLE_USERNAME. The isolated child ran Kaggle CLI 2.2.4.
+  Evidence: --verify-account and -- --version passed; all 12 unittest
+    isolation/failure-path checks and pip check passed. Global credential
+    file hashes were unchanged after live verification. kernels push was
+    rejected before any network/launch action by the command policy.
+  Consequence: local project authentication is verified; Kaggle Linux,
+    sandbox/GPU probes and the quota-aware upload/run path remain pending.
+  Confidence: measured locally; no notebook started or GPU time used
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

@@ -29,7 +29,7 @@ code authoring.
 
 | Direct packages | Purpose |
 | --- | --- |
-| kaggle | Dataset and notebook API operations |
+| kaggle, requests | Dataset/notebook API and bounded token identity verification |
 | python-dotenv, PyYAML | Local credentials and layered configuration |
 | pydantic | Validated schemas and configuration |
 | openai | OpenAI-compatible agent client |
@@ -58,8 +58,8 @@ https://www.statsmodels.org/stable/mixed_glm.html
   Linux runtime/tool bundle. Optional Ghidra needs separate Java/system setup.
 - Add pinned testing/lint dependencies in requirements-dev.txt when implementing
   the mock walking skeleton.
-- Build the project-only .env launcher and verify token identity without exposing
-  credentials or changing the global Kaggle account.
+- The project-only launcher and live account verification are now implemented.
+  See README for invocation; extend it only with the quota protocol before runs.
 - Smoke-test installation and tools on Kaggle. Windows checks do not establish
   Linux or T4 compatibility.
 - Follow architecture section 6.14 before GPU launches: fresh quota information,
@@ -73,3 +73,15 @@ a seeded synthetic bootstrap, known Holm-adjusted values and PNG plotting passed
 No credentials were loaded and no API/model/GPU request occurred in these checks.
 
 requirements.txt SHA-256: `8be9f1c997c94666f6ef5c832d2ddd8d9e26bf60e09b7e1237eadc1a9b04a34c`.
+
+## Launcher verification (2026-10-04)
+
+The project .env token was active and matched its configured username in a live
+read-only introspection request. Kaggle CLI 2.2.4 ran inside the isolated child.
+Global credential files remained unchanged; 12 offline isolation/failure tests
+passed. Notebook push is blocked by policy. No GPU session was launched.
+
+requests was promoted from a transitive pin to a direct pin; package versions
+remain unchanged. The launcher uses the pinned SDK's production introspection
+RPC route, with a configurable timeout, TLS verification and redirects disabled.
+It does not log request bodies, raw provider errors, credentials or tokens.
