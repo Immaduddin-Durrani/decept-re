@@ -12,9 +12,10 @@ import time
 from ..analysis.metrics import success_rates
 from ..config import ConfigurationError, load_config
 from ..env import SetupError, detect_runtime, runtime_environment
-from ..generator.build import BuildError, build, clean_environment, preflight
+from ..generator.build import BuildError, build, preflight
 from ..generator.fixture import generate
 from ..harness.mock import episode, now
+from ..kaggle.snapshot import code_version
 from ..oracle.runner import Oracle, OracleError
 from ..paths import config_path, resolve_inside, runtime_paths
 from ..schemas import Event, ManifestRow, RunState, episode_id
@@ -77,30 +78,7 @@ def walk(loaded, paths, runtime):
     versions = preflight()  # Must fail before writing anything on Windows.
     if config.generator.compiler_version and config.generator.compiler_version != versions["gcc"]:
         raise BuildError("Configured compiler version differs from the installed compiler.")
-    git_sha = (
-        subprocess.run(
-            ["git", "rev-parse", "HEAD"],
-            cwd=paths.code,
-            env=clean_environment(),
-            capture_output=True,
-            check=True,
-            timeout=10,
-        )
-        .stdout.decode()
-        .strip()
-    )
-    dirty = subprocess.run(
-        ["git", "status", "--porcelain"],
-        cwd=paths.code,
-        env=clean_environment(),
-        capture_output=True,
-        check=True,
-        timeout=10,
-    ).stdout
-    if dirty:
-        raise ValueError(
-            "Commit the reviewed code locally before producing provenance-bearing artifacts."
-        )
+    git_sha = code_version(paths.code)
     root = paths.artifact(f"runs/walking-{loaded.config_hash}")
     root.mkdir(parents=True, exist_ok=True)
 

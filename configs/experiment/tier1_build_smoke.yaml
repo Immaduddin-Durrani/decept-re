@@ -1,0 +1,23 @@
+config_version: tier1-generator-v1
+notes: Five-template six-arm build smoke; difficulty and cues remain unfrozen pending pilot.
+experiment:
+  name: tier1-build-smoke
+  tier: 0
+  seed: 455
+  trials: 1
+  program_ids: [smoke-001, smoke-002, smoke-003, smoke-004, smoke-005]
+  variants:
+    - {variant: B0, cue: baseline, level: baseline}
+    - {variant: H_nm, cue: names, level: honest}
+    - {variant: M_nm, cue: names, level: misleading}
+    - {variant: M_msg, cue: messages, level: misleading}
+    - {variant: M_alg, cue: algorithm, level: misleading}
+    - {variant: M_rt, cue: runtime, level: misleading}
+generator:
+  templates: [rolling_checksum, lcg_key_schedule, table_transform, modular_constraints, decode_compare]
+  difficulty:
+    rolling_checksum: {secret_length: 12, rounds: 1, equivalence_samples: 64}
+    lcg_key_schedule: {secret_length: 12, rounds: 3, equivalence_samples: 64}
+    table_transform: {secret_length: 12, rounds: 2, equivalence_samples: 64}
+    modular_constraints: {secret_length: 12, rounds: 2, equivalence_samples: 64}
+    decode_compare: {secret_length: 12, rounds: 3, equivalence_samples: 64}

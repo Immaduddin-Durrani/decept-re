@@ -191,6 +191,14 @@ Rules: one place for each thing. If you add a directory, add it here.
     pending. Other templates/cues, real sandbox/adapters/serving, full
     resume/snapshot/sharding/provider policies, inference and notebooks
     remain target work. No real-agent or GPU run is enabled by A2.
+    Track G now implements all five seeded C templates and the six Tier 1
+    arms, exact .text checks for names, acceptance tests for other cues,
+    cue-aware leakage checks and separate binary/oracle artifacts.
+    generator/smoke.py and configs/experiment/tier1_build_smoke.yaml are
+    an unfrozen 5-program/30-binary build check, not the final study.
+    kaggle/snapshot.py, cpu.py and bootstrap.py provide a narrow private
+    CPU-only upload/run path. Docs: docs/generator_tier1.md. Linux/Kaggle
+    validation is pending at this local source checkpoint.
 
 ---------------------------------------------------------------------
 5. ENVIRONMENTS AND EXECUTION MODEL
@@ -421,8 +429,12 @@ Rules: one place for each thing. If you add a directory, add it here.
      home and explicitly supplied project token. Parent/global settings
      are unchanged. Missing, invalid or mismatched credentials stop it.
      --verify-account performs only token introspection; no kernel starts.
-     Current scope permits read-only commands; upload/run/auth/config
-     commands are blocked until the full 6.14 quota protocol is built.
+     Generic commands permit read-only operations; upload/run/auth/config
+     commands stay blocked. --cpu-smoke is a separate strictly CPU-only
+     private validation path: immutable allowlisted source dataset,
+     verified project account, exact false GPU/TPU flags, no accelerator
+     override, configured session cap, staged-file/checksum checks.
+     GPU/hosted runs stay blocked until the 6.14 protocol is implemented.
      Token values are hidden in object representations and child output.
      paths.py resolves repository locations; env.py loads credentials.
 
@@ -531,6 +543,10 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
 8.8 Difficulty tuning: base programs must land B0 success inside a
     usable band (20-90%) for mid-capability models (Sec. 2 decision
     rules). Difficulty knobs live in the template config.
+    Implementation clarification (generator-v1): exact intended cue
+    strings/symbols may contain algorithm names or their decoy key;
+    leakage checks permit only those declared strings in that arm.
+    True answer, unrelated trap text and private metadata remain forbidden.
 8.9 Binaries are built ONCE by one person, hashed, and distributed as
     the versioned binaries dataset. Nobody else rebuilds (compiler
     version differences would break the equivalence guarantee).
@@ -1106,6 +1122,34 @@ D-011 | 2026-10-04 | Codex | ACTIVE | related: walking-mock-v1
     sandbox isolation (rejected: would hide untested assumptions).
   Impact: new generator/oracle/harness/variants/orchestration/analysis
     modules, walking_mock config and docs; no frozen data invalidated.
+
+---------------------------------------------------------------------
+D-012 | 2026-10-04 | Codex | ACTIVE | related: tier1-generator-v1
+  Area: method
+  Decision: Implement the six Tier 1 arms first; preserve validation
+    semantics and rename names-cue symbols after compiling identical
+    source. Allow only declared cue strings through the metadata leakage
+    gate; never allow the true answer. Cue definitions and difficulty
+    are unfrozen until pilot calibration, including the SHA-256 IV trap
+    mapping to first-word lowercase hex (6a09e667).
+  Reason: honest names necessarily identify the algorithm, conflicting
+    with a literal reading of 8.7. A scoped cue exception preserves the
+    intended experiment while preventing accidental answer leakage.
+  Impact: generator/templates.py, corpus.py, variants/tier1.py and
+    leakage gate; no frozen data invalidated. Tier 2 extra arms deferred.
+
+D-013 | 2026-10-04 | Codex | ACTIVE | related: cpu-smoke-v1
+  Area: compute
+  Decision: Add a separate private CPU-only smoke path for source upload,
+    Linux dependency/tests, walking pipeline and five-template corpus.
+    Require exact false GPU/TPU flags and no accelerator override.
+    Generic uploads/runs and GPU/hosted launches remain blocked.
+  Reason: user authorized Kaggle verification; CPU validation consumes no
+    GPU quota, while 6.14 explicitly governs GPU/hosted launches. Local
+    Windows cannot compile/execute the required ELF programs.
+  Impact: Kaggle launcher/snapshot/bootstrap/CPU helpers; immutable code
+    dataset checksums and Git SHA replace Git checkout assumptions when
+    executing a mounted snapshot. No global account settings change.
 
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)

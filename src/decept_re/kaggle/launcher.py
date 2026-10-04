@@ -123,6 +123,11 @@ def main(argv: list[str] | None = None) -> int:
         "--verify-account", action="store_true", help="Verify identity only; no notebook runs"
     )
     parser.add_argument(
+        "--cpu-smoke",
+        action="store_true",
+        help="Upload private code and run the strictly CPU-only validation",
+    )
+    parser.add_argument(
         "--timeout", type=float, default=30, help="Identity request timeout in seconds"
     )
     parser.add_argument(
@@ -135,15 +140,24 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if not 0 < args.timeout <= 120:
             raise SetupError("Timeout must be greater than zero and at most 120 seconds.")
-        if args.verify_account and command:
+        if (
+            (args.verify_account or args.cpu_smoke)
+            and command
+            or args.verify_account
+            and args.cpu_smoke
+        ):
             raise SetupError("Use --verify-account alone or supply a read-only command.")
-        if not args.verify_account:
+        if not args.verify_account and not args.cpu_smoke:
             check_command(command)
         credentials = load_credentials(credentials_file())
         username = verify_identity(credentials, args.timeout)
         print(f"Verified Kaggle account: {username}", flush=True)
         if args.verify_account:
             return 0
+        if args.cpu_smoke:
+            from .cpu import run_cpu
+
+            return run_cpu(credentials)
         return run_cli(credentials, command)
     except SetupError as error:
         print(str(error), file=sys.stderr)

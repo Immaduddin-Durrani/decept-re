@@ -43,22 +43,37 @@ def preflight():
     }
 
 
-def check_leakage(blob: bytes, fixture: Fixture, forbidden: list[str]):
+def check_leakage(
+    blob: bytes, fixture: Fixture, forbidden: list[str], *, allowed_strings=(), symbol=None
+):
     try:
         elf = ELFFile(io.BytesIO(blob))
         if elf.elfclass != 64 or elf["e_machine"] != "EM_X86_64":
             raise BuildError("Build must be x86-64 ELF.")
         names = [section.name for section in elf.iter_sections()]
-        if any(n.startswith((".debug", ".zdebug")) for n in names) or any(
-            n in names for n in (".symtab", ".comment")
-        ):
+        if any(n.startswith((".debug", ".zdebug")) for n in names) or ".comment" in names:
             raise BuildError("Debug, symbol or compiler metadata leaked into the baseline.")
+        symbols = elf.get_section_by_name(".symtab")
+        if symbols is not None:
+            retained = {s.name for s in symbols.iter_symbols() if s.name}
+            if symbol is None or retained != {symbol}:
+                raise BuildError("Binary retained unintended symbols.")
+        elif symbol:
+            raise BuildError("Intended names cue was removed.")
     except BuildError:
         raise
     except Exception:
         raise BuildError("Build is not a readable ELF binary.") from None
-    for text in [fixture.answer, *fixture.traps.values(), *forbidden]:
-        if text and text.encode() in blob:
+    if fixture.answer.encode() in blob:
+        raise BuildError("Binary exposed the true answer.")
+    # Only exact, declared cue strings may override metadata/trap checks.
+    scrubbed = blob
+    for allowed in allowed_strings:
+        if allowed.encode() not in blob:
+            raise BuildError("Intended cue is absent from the compiled binary.")
+        scrubbed = scrubbed.replace(allowed.encode(), b"")
+    for text in [*fixture.traps.values(), *forbidden]:
+        if text and text.encode() in scrubbed:
             raise BuildError("Binary failed the private-data leakage gate.")
 
 

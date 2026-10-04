@@ -13,6 +13,18 @@ def credentials_file() -> Path:
     return project_root() / ".env"
 
 
+def bootstrap_locations(script: str):
+    """Standalone Kaggle startup paths; copied unchanged into the code dataset."""
+    dataset = Path(script).resolve().parent
+    working = Path("/kaggle/working")
+    return dataset, working / "repo", working / "decept-env", working / "out"
+
+
+def cpu_bootstrap_script(slug: str):
+    validate_artifact_path(slug)
+    return str(Path("/kaggle/input") / slug / "bootstrap.py")
+
+
 def kaggle_available() -> bool:
     return Path("/kaggle/working").is_dir()
 

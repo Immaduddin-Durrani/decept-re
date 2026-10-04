@@ -24,3 +24,12 @@ collect them at launch under section 6.14. A2 walking skeleton remains next.
   assigned or run. Remaining quota has not been requested because no GPU launch occurred.
 - Immad approved the reviewed A2 changes for commit and push to main on
   2026-10-04. Linux/Kaggle CPU verification remains pending.
+
+## 2026-10-04: Tier 1 generator and CPU validation preparation
+
+- User authorized all five templates, deceptive variants and Kaggle verification.
+- Implemented the six Tier 1 arms across five seeded templates; local tests:
+  126 passed, 4 subtests passed, 2 Linux-only integration tests skipped.
+- Prepared private CPU-only source upload and validation; GPU/TPU remain disabled.
+- CPU results are pending at this source checkpoint. No main push is authorized
+  by this work request; ask again before publishing the completed change to main.
