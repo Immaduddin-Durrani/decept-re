@@ -442,7 +442,7 @@ def test_fixture_layers_exist_and_validate():
 
 
 def test_cyclic_yaml_and_secret_patterns_rejected(tmp_path):
-    for content in ["labels: &cycle [*cycle]", "notes: KGAT_abcdefghijklmnop"]:
+    for content in ["labels: &cycle [*cycle]", "notes: " + "sk-" + "exampletestingvalue"]:
         file = tmp_path / "bad.yaml"
         file.write_text(content)
         with pytest.raises(ConfigurationError):
