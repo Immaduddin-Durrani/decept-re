@@ -24,14 +24,20 @@ def main():
                 destination = resolve_inside(code, item.filename)
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 destination.write_bytes(archive.read(item))
-        subprocess.run([sys.executable, "-m", "venv", str(environment)], check=True, timeout=60)
+        subprocess.run(
+            [sys.executable, "-m", "venv", "--without-pip", str(environment)],
+            check=True,
+            timeout=60,
+        )
         python = resolve_inside(environment, "bin/python")
         # Install the identical locked runtime/dev set in an isolated Linux environment.
         subprocess.run(
             [
-                str(python),
+                sys.executable,
                 "-m",
                 "pip",
+                "--python",
+                str(python),
                 "install",
                 "-r",
                 str(resolve_inside(code, "requirements-dev.txt")),
@@ -41,9 +47,11 @@ def main():
         )
         subprocess.run(
             [
-                str(python),
+                sys.executable,
                 "-m",
                 "pip",
+                "--python",
+                str(python),
                 "install",
                 "--no-build-isolation",
                 "--no-deps",
@@ -59,8 +67,10 @@ def main():
             if not any(s in k.upper() for s in ("TOKEN", "SECRET", "KEY", "PASSWORD"))
         }
         env.update(DECEPT_RE_CODE_ROOT=str(code), DECEPT_RE_OUTPUT_ROOT=str(out))
+        subprocess.run(
+            [sys.executable, "-m", "pip", "--python", str(python), "check"], check=True, timeout=60
+        )
         for command in (
-            ["-m", "pip", "check"],
             ["-m", "pytest", "-q"],
             ["-m", "decept_re.orchestration.walking"],
             ["-m", "decept_re.generator.smoke"],

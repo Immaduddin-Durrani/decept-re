@@ -166,3 +166,43 @@ def test_remote_startup_path_is_posix_on_windows():
         cpu_bootstrap_script("decept-re-code-example")
         == "/kaggle/input/decept-re-code-example/bootstrap.py"
     )
+
+
+def test_bootstrap_installs_only_into_isolated_interpreter(tmp_path, monkeypatch):
+    import importlib.util
+    import subprocess
+    import sys
+    import zipfile
+    from decept_re import paths
+
+    monkeypatch.setitem(sys.modules, "decept_bootstrap_paths", paths)
+    spec = importlib.util.spec_from_file_location(
+        "cpu_bootstrap_test", project_root() / "src/decept_re/kaggle/bootstrap.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    dataset, code, environment, out = [
+        tmp_path / name for name in ("dataset", "repo", "env", "out")
+    ]
+    dataset.mkdir()
+    with zipfile.ZipFile(dataset / "code.bin", "w") as bundle:
+        bundle.writestr("requirements-dev.txt", "")
+    (dataset / "CHECKSUMS.json").write_text(
+        json.dumps({"code.bin": hashlib.sha256((dataset / "code.bin").read_bytes()).hexdigest()})
+    )
+    monkeypatch.setattr(module, "bootstrap_locations", lambda _: (dataset, code, environment, out))
+    calls = []
+
+    def execute(command, **kwargs):
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(module.subprocess, "run", execute)
+    module.main()
+    assert "--without-pip" in calls[0]
+    installer_calls = [call for call in calls if "pip" in call]
+    assert len(installer_calls) == 3
+    assert all(
+        "--python" in call and str(environment / "bin/python") in call for call in installer_calls
+    )
+    assert json.loads((out / "CPU_SMOKE_STATUS.json").read_text())["status"] == "complete"
