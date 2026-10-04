@@ -80,7 +80,7 @@ def packet(tmp_path):
     dataset, kernel = tmp_path / "dataset", tmp_path / "kernel"
     dataset.mkdir()
     kernel.mkdir()
-    names = ["code.zip", "bootstrap.py", "decept_bootstrap_paths.py", "VERSION"]
+    names = ["code.bin", "bootstrap.py", "decept_bootstrap_paths.py", "VERSION"]
     for name in names:
         (dataset / name).write_bytes(b"test fixture")
     (dataset / "CHECKSUMS.json").write_text(
@@ -145,3 +145,12 @@ def test_actual_five_template_six_arm_corpus(tmp_path):
     assert (tmp_path / "binaries/DONE.json").is_file()
     assert not list((tmp_path / "binaries").rglob("key.json"))
     assert len(list((tmp_path / "oracle").rglob("key.json"))) == 5
+
+
+def test_remote_startup_path_is_posix_on_windows():
+    from decept_re.paths import cpu_bootstrap_script
+
+    assert (
+        cpu_bootstrap_script("decept-re-code-example")
+        == "/kaggle/input/decept-re-code-example/bootstrap.py"
+    )

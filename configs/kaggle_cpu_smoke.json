@@ -2,6 +2,6 @@
   "dataset_prefix": "decept-re-code",
   "kernel_prefix": "decept-re-cpu-smoke",
   "dataset_title": "Decept RE code snapshot",
-  "kernel_title": "Decept RE CPU validation",
+  "kernel_title": "Decept RE CPU smoke",
   "session_timeout_seconds": 1200
 }

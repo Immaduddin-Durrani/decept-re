@@ -11,17 +11,18 @@ import tempfile
 from ..env import SetupError
 from ..paths import config_path, project_root, resolve_inside, cpu_bootstrap_script
 from .launcher import child_environment
-from .snapshot import create_snapshot
+from .snapshot import create_snapshot, code_version
 
 
 def prepare(credentials):
     code = project_root()
     settings = json.loads(config_path("configs/kaggle_cpu_smoke.json").read_bytes())
-    root = config_path("data/kaggle-cpu-staging")
+    sha = code_version(code)
+    root = resolve_inside(config_path("data/kaggle-cpu-staging"), sha)
     dataset, kernel = resolve_inside(root, "dataset"), resolve_inside(root, "kernel")
     dataset.mkdir(parents=True, exist_ok=True)
     kernel.mkdir(parents=True, exist_ok=True)
-    sha = create_snapshot(code, resolve_inside(dataset, "code.zip"))
+    sha = create_snapshot(code, resolve_inside(dataset, "code.bin"))
     slug = settings["dataset_prefix"] + "-" + sha[:12]
     kernel_slug = settings["kernel_prefix"] + "-" + sha[:12]
     for source, name in (
@@ -34,7 +35,7 @@ def prepare(credentials):
     resolve_inside(dataset, "VERSION").write_text(sha + "\n")
     sums = {
         name: hashlib.sha256(resolve_inside(dataset, name).read_bytes()).hexdigest()
-        for name in ("code.zip", "bootstrap.py", "decept_bootstrap_paths.py", "VERSION")
+        for name in ("code.bin", "bootstrap.py", "decept_bootstrap_paths.py", "VERSION")
     }
     resolve_inside(dataset, "CHECKSUMS.json").write_text(json.dumps(sums, sort_keys=True))
     resolve_inside(dataset, "dataset-metadata.json").write_text(
@@ -82,7 +83,7 @@ def prepare(credentials):
 def validate(root, username):
     dataset, kernel = resolve_inside(root, "dataset"), resolve_inside(root, "kernel")
     if {f.name for f in dataset.iterdir()} != {
-        "code.zip",
+        "code.bin",
         "bootstrap.py",
         "decept_bootstrap_paths.py",
         "VERSION",
@@ -108,7 +109,7 @@ def validate(root, username):
     if metadata["dataset_sources"] != [source["id"]] or metadata["kernel_sources"]:
         raise SetupError("Unexpected input source; upload refused.")
     checksums = json.loads(resolve_inside(dataset, "CHECKSUMS.json").read_bytes())
-    if set(checksums) != {"code.zip", "bootstrap.py", "decept_bootstrap_paths.py", "VERSION"}:
+    if set(checksums) != {"code.bin", "bootstrap.py", "decept_bootstrap_paths.py", "VERSION"}:
         raise SetupError("Incomplete code checksums; upload refused.")
     for name, expected in checksums.items():
         if hashlib.sha256(resolve_inside(dataset, name).read_bytes()).hexdigest() != expected:
@@ -159,11 +160,13 @@ def main():
         if getattr(response, "error", None):
             raise SetupError("Private code dataset upload failed.")
         result = api.kernels_push(str(resolve_inside(root, "kernel")), timeout=launch["timeout"])
+        if getattr(result, "error", None):
+            raise SetupError("Kaggle rejected the CPU kernel metadata.")
         print(
             json.dumps(
                 {
                     "dataset": source["id"],
-                    "kernel": metadata["id"],
+                    "kernel": result.ref,
                     "gpu": False,
                     "response_type": type(result).__name__,
                 }

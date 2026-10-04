@@ -1,7 +1,7 @@
 """The only module which resolves filesystem paths."""
 
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Mapping
 
 
@@ -22,7 +22,7 @@ def bootstrap_locations(script: str):
 
 def cpu_bootstrap_script(slug: str):
     validate_artifact_path(slug)
-    return str(Path("/kaggle/input") / slug / "bootstrap.py")
+    return str(PurePosixPath("/kaggle/input") / slug / "bootstrap.py")
 
 
 def kaggle_available() -> bool:

@@ -19,7 +19,7 @@ def main():
         for name, expected in checksums.items():
             if hashlib.sha256(resolve_inside(dataset, name).read_bytes()).hexdigest() != expected:
                 raise ValueError("Dataset checksum mismatch.")
-        with zipfile.ZipFile(resolve_inside(dataset, "code.zip")) as archive:
+        with zipfile.ZipFile(resolve_inside(dataset, "code.bin")) as archive:
             for item in archive.infolist():
                 destination = resolve_inside(code, item.filename)
                 destination.parent.mkdir(parents=True, exist_ok=True)
