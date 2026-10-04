@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 
 from ..env import SetupError
 from ..paths import config_path, project_root, resolve_inside, find_cpu_bootstrap
@@ -163,6 +164,11 @@ def main():
         )
         if getattr(response, "error", None):
             raise SetupError("Private code dataset upload failed.")
+        deadline = time.monotonic() + 180
+        while api.dataset_status(source["id"]).lower() != "ready":
+            if time.monotonic() >= deadline:
+                raise SetupError("Code dataset did not become ready; no kernel launched.")
+            time.sleep(5)
         result = api.kernels_push(str(resolve_inside(root, "kernel")), timeout=launch["timeout"])
         if getattr(result, "error", None):
             raise SetupError("Kaggle rejected the CPU kernel metadata.")

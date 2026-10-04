@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
+import tempfile
 from typing import Mapping
 
 
@@ -17,7 +18,7 @@ def bootstrap_locations(script: str):
     """Standalone Kaggle startup paths; copied unchanged into the code dataset."""
     dataset = Path(script).resolve().parent
     working = Path("/kaggle/working")
-    return dataset, working / "repo", working / "decept-env", working / "out"
+    return dataset, working / "repo", Path(tempfile.gettempdir()) / "decept-re-env", working / "out"
 
 
 def cpu_bootstrap_script(slug: str):
@@ -27,15 +28,15 @@ def cpu_bootstrap_script(slug: str):
 
 def find_cpu_bootstrap(input_root, expected_sha):
     """Find one verified snapshot despite differing Kaggle mount layouts."""
-    matches = [
-        p
+    matches = {
+        p.resolve()
         for p in Path(input_root).rglob("bootstrap.py")
         if (p.parent / "VERSION").is_file()
         and (p.parent / "VERSION").read_text().strip() == expected_sha
-    ]
+    }
     if len(matches) != 1:
-        raise ValueError("Expected exactly one matching code snapshot bootstrap.")
-    return matches[0]
+        raise ValueError(f"Expected one code snapshot bootstrap; found {len(matches)}.")
+    return next(iter(matches))
 
 
 def kaggle_available() -> bool:

@@ -159,6 +159,16 @@ def test_bootstrap_discovery_handles_nested_mounts(tmp_path):
         find_cpu_bootstrap(tmp_path, "b" * 40)
 
 
+def test_bootstrap_discovery_deduplicates_mount_aliases(tmp_path, monkeypatch):
+    from decept_re.paths import find_cpu_bootstrap
+
+    (tmp_path / "VERSION").write_text("a" * 40)
+    candidate = tmp_path / "bootstrap.py"
+    candidate.write_text("fixture")
+    monkeypatch.setattr(type(tmp_path), "rglob", lambda self, pattern: iter([candidate, candidate]))
+    assert find_cpu_bootstrap(tmp_path, "a" * 40) == candidate
+
+
 def test_remote_startup_path_is_posix_on_windows():
     from decept_re.paths import cpu_bootstrap_script
 
