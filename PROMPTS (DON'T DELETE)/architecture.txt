@@ -453,7 +453,9 @@ Rules: one place for each thing. If you add a directory, add it here.
      CPU bootstrap now also invokes kaggle/sandbox_probe.py (kaggle-s4-v1):
      install the configured system tool packages, build a minimal runtime
      and run S4 as an unprivileged user; retain S4_KAGGLE.json on failure.
-     This addition is prepared for the user-authorized 2026-10-05 test.
+     The 2026-10-05 test reached S4 but failed before tool execution (F-009).
+     Startup errors now retain bounded launcher-prefixed diagnostics with
+     path/key redaction; arbitrary tool output is not persisted as a diagnostic.
      GPU/hosted runs stay blocked until the 6.14 protocol is implemented.
      Token values are hidden in object representations and child output.
      paths.py resolves repository locations; env.py loads credentials.
@@ -1350,6 +1352,22 @@ F-008 | 2026-10-05 | Codex | related: linux-sandbox-v1 / D-014
     No Kaggle session, model request, hosted API or GPU/TPU run occurred.
   Confidence: measured local policy/transport and live Linux ARM64;
     Kaggle/x86-64 deployment and advanced tool resources unverified.
+
+F-009 | 2026-10-05 | Codex | related: e9c55f541edb / kaggle-s4-v1
+  Finding: First CPU launch under khilarigamer failed during pip install
+    with DNS/name-resolution failures; S4 never ran. After the user's
+    account update, muhammadhamzakashif completed dependency installation,
+    all 176 Linux tests plus 4 subtests, mock walking and 30 corpus cells.
+    Bubblewrap 0.9.0 installed and its curated runtime built, but live S4
+    failed before tool execution. No weaker sandbox fallback was used.
+  Evidence: ignored data/kaggle-cpu-results/muhammadhamzakashif-e9c55f541edb/
+    holds the log, CPU_SMOKE_STATUS.json and failed S4_KAGGLE.json.
+    S4 error: Sandbox setup failed before tool execution. Original code
+    discarded the launcher output, so the underlying cause is unmeasured.
+  Consequence: preserve bounded launcher-prefixed startup diagnostics in
+    S4 reports/logs, with path/key redaction. Do not claim a Kaggle
+    namespace restriction until the diagnostic run supplies evidence.
+  Confidence: measured remote log/reports; root cause still unverified.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

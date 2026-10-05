@@ -50,7 +50,9 @@ corpus as specified in architecture section 2.
    for what passed and platform mistakes to avoid. A2 is verified with a mock;
    the real-model walking skeleton is still required.
 2. Track H/C: the real sandbox/tool boundary now exists and passed local Linux
-   S4 (see [sandbox guide](sandbox.md) and F-008). Probe it on Kaggle itself;
+   S4 (see [sandbox guide](sandbox.md) and F-008). Kaggle reached S4 but failed
+   before tool execution (F-009); diagnose with the newly retained launcher
+   errors before changing isolation.
    complete the advanced analysis-tool bundle, runner integration, profile/hash
    provenance and launch gates. The mock runner still uses its scripted tools.
    Do not treat local Docker validation as Kaggle isolation evidence.

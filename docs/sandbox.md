@@ -92,3 +92,8 @@ runtime in temporary storage and runs the probe as an unprivileged user. It keep
 exactly false; no hosted request or model is involved. The private output report
 must be inspected before claiming Kaggle isolation. Account identity comes from
 the current ignored `.env`; historical run-log usernames are not reused.
+
+Startup failures now include `diagnostics` in the S4 report: launcher-prefixed
+stderr, return code and timeout status. Only bwrap/prlimit error lines are
+retained, with host paths and credential patterns redacted. The same safe fields
+are printed in the kernel log; arbitrary agent output is not logged this way.

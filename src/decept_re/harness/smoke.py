@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 
 from .runtime import verify_runtime
-from .sandbox import LinuxSandbox, SandboxConfig, ToolRejected
+from .sandbox import LinuxSandbox, SandboxConfig, SandboxUnavailable, ToolRejected
 
 PROBE_SOURCE = r"""
 #include <stdio.h>
@@ -207,8 +207,14 @@ def main():
         report = {"schema_version": 1, "status": "failed", "error_type": type(error).__name__}
         if isinstance(error, RuntimeError):
             report["error"] = str(error)
+        report["checked_at"] = datetime.now(timezone.utc).isoformat()
+        report["platform"] = platform.platform()
+        if isinstance(error, SandboxUnavailable) and error.diagnostics:
+            report["diagnostics"] = error.diagnostics
     Path(args.report).write_text(json.dumps(report, indent=2) + "\n")
     print(f"S4 {report['status']}; no model request or GPU launch.")
+    if "diagnostics" in report:
+        print(json.dumps({"sandbox_startup": report["diagnostics"]}, sort_keys=True))
     return 0 if report["status"] == "passed" else 1
 
 

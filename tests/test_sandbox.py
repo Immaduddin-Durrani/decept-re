@@ -303,3 +303,55 @@ def test_failed_namespace_start_is_infrastructure_error(config, tmp_path):
     ):
         with pytest.raises(SandboxUnavailable):
             sandbox._run(["ignored"], 1)
+
+
+def test_launcher_failure_reports_reason_without_unrelated_output(config, tmp_path):
+    import sys
+
+    sandbox = LinuxSandbox(config, tmp_path / "binary", execution_enabled=False)
+    script = "import sys; print('bwrap: Creating new namespace failed: Operation not permitted', file=sys.stderr); print('unrelated private output'); sys.exit(1)"
+    with patch.object(sandbox, "command", return_value=[sys.executable, "-c", script]):
+        with pytest.raises(SandboxUnavailable) as caught:
+            sandbox._run(["ignored"], 1)
+    diagnostic = caught.value.diagnostics
+    assert diagnostic["returncode"] == 1
+    assert "Operation not permitted" in diagnostic["launcher_stderr"]
+    assert "unrelated" not in diagnostic["launcher_stderr"]
+
+
+def test_startup_diagnostics_redact_credentials_and_paths(config, tmp_path):
+    sandbox = LinuxSandbox(config, tmp_path / "binary", execution_enabled=False)
+    sandbox.work = tmp_path
+    fake_key = "nvapi-" + "x" * 24
+    blob = f"bwrap: {tmp_path} {config.runtime_root} token=private {fake_key}\nother output"
+    diagnostic = sandbox.startup_diagnostics(blob, 1)["launcher_stderr"]
+    assert str(tmp_path) not in diagnostic
+    assert config.runtime_root not in diagnostic
+    assert fake_key not in diagnostic
+    assert "private" not in diagnostic
+    assert "other output" not in diagnostic
+
+
+def test_s4_failure_report_preserves_startup_diagnostics(tmp_path):
+    from decept_re.harness import smoke
+
+    report = tmp_path / "S4.json"
+    error = SandboxUnavailable(
+        "Sandbox setup failed before tool execution.",
+        diagnostics={
+            "stage": "sandbox_startup",
+            "returncode": 1,
+            "timed_out": False,
+            "launcher_stderr": "bwrap: Creating new namespace failed: Operation not permitted",
+        },
+    )
+    with (
+        patch.object(smoke, "probe", side_effect=error),
+        patch(
+            "sys.argv", ["s4", "--config", "configs/sandbox/linux.json", "--report", str(report)]
+        ),
+    ):
+        assert smoke.main() == 1
+    saved = json.loads(report.read_text())
+    assert saved["status"] == "failed"
+    assert saved["diagnostics"] == error.diagnostics

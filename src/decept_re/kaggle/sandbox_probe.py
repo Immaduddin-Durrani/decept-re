@@ -30,7 +30,11 @@ def probe_on_kaggle(settings, code, out):
     for field in ("package_timeout_seconds", "probe_timeout_seconds"):
         if type(settings[field]) is not int or not 1 <= settings[field] <= 600:
             raise ValueError("Invalid S4 setup timeout.")
-    environment = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C", "PYTHONIOENCODING": "utf-8"}
+    environment = {
+        "PATH": "/usr/sbin:/usr/bin:/sbin:/bin",
+        "LC_ALL": "C",
+        "PYTHONIOENCODING": "utf-8",
+    }
     install = [] if os.geteuid() == 0 else ["/usr/bin/sudo", "-n"]
     for arguments in (
         ["/usr/bin/apt-get", "update", "-qq"],

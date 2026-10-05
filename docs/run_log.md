@@ -109,3 +109,20 @@ Local checks: 174 passed, 2 Linux-only skipped, 4 subtests passed; Ruff passed.
 The proposal filename containing spaces is now ignored as intended; the PDF,
 `.env`, local Python runtime and data are excluded from Git and code snapshots.
 Remote S4 outcome will be recorded after the private CPU run finishes.
+
+## 2026-10-05: Kaggle S4 failure and diagnostic fix
+
+Source `e9c55f541edb658c8774987ca6fa91f9491aaf78` was pushed to main. The first
+private CPU run under khilarigamer failed at pip DNS resolution. The updated
+token verified as muhammadhamzakashif; its run completed installation, 176 Linux
+tests plus 4 subtests, mock walking, 30 binaries, bubblewrap installation and
+runtime build. S4 then failed before tool execution. Reports/log are ignored
+under `data/kaggle-cpu-results/muhammadhamzakashif-e9c55f541edb/`. Neither run
+used GPU/TPU or a model API. The user requested no ongoing monitoring.
+
+The launcher failure originally discarded its output. The diagnostic fix now
+preserves bounded bwrap/prlimit-prefixed startup messages, exit code and timeout
+in S4 JSON and the kernel log, with credential-pattern and host-path redaction.
+Unrelated process output is excluded. Regression tests verify both redaction
+and propagation to the report. Local suite: 177 passed, 2 Linux-only skipped,
+4 subtests passed; Ruff passed. Root cause awaits the diagnostic CPU rerun.

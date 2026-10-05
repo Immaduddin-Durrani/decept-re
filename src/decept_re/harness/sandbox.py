@@ -6,6 +6,7 @@ import math
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import signal
 import subprocess
@@ -17,6 +18,10 @@ from ..paths import validate_artifact_path
 
 class SandboxUnavailable(RuntimeError):
     """Infrastructure failure: never a scored agent outcome."""
+
+    def __init__(self, message, *, diagnostics=None):
+        super().__init__(message)
+        self.diagnostics = diagnostics
 
 
 class ToolRejected(ValueError):
@@ -149,7 +154,12 @@ class LinuxSandbox:
             (self.work / "program").chmod(0o500 if self.execution_enabled else 0o400)
             probe = self._run(["/bin/sh", "-c", "printf sandbox-ready"], 5)
             if probe.returncode or probe.output != "sandbox-ready":
-                raise SandboxUnavailable("Namespace isolation probe failed.")
+                raise SandboxUnavailable(
+                    "Namespace isolation probe failed.",
+                    diagnostics=self.startup_diagnostics(
+                        probe.output, probe.returncode, probe.timed_out
+                    ),
+                )
             return self
         except BaseException:
             self.__exit__(None, None, None)
@@ -208,6 +218,26 @@ class LinuxSandbox:
             *argv,
         ]
 
+    def startup_diagnostics(self, output, returncode, timed_out=False):
+        # Only trusted launcher-prefixed startup errors reach reports; never
+        # persist arbitrary command output, environment dumps or request bodies.
+        lines = [line for line in output.splitlines() if line.startswith(("bwrap:", "prlimit:"))]
+        diagnostic = "\n".join(lines)
+        for path in (self.config.runtime_root, str(self.work)):
+            diagnostic = diagnostic.replace(path, "[sandbox-path]")
+        diagnostic = re.sub(r"(?:KGAT_|nvapi-|sk-)[A-Za-z0-9_-]+", "[redacted]", diagnostic)
+        diagnostic = re.sub(
+            r"(?i)(bearer\s+|(?:token|password|secret|api_key)\s*[=:]\s*)[^\s]+",
+            r"\1[redacted]",
+            diagnostic,
+        )
+        return {
+            "stage": "sandbox_startup",
+            "returncode": returncode,
+            "timed_out": timed_out,
+            "launcher_stderr": diagnostic[:4096] or "No launcher-prefixed diagnostic was emitted.",
+        }
+
     def _run(self, argv, timeout):
         timeout = min(timeout, self.config.command_seconds)
         if not math.isfinite(timeout) or timeout <= 0:
@@ -265,7 +295,12 @@ class LinuxSandbox:
             if not isinstance(status.get("child-pid"), int):
                 raise ValueError("Missing sandbox child")
         except (OSError, ValueError, TypeError, AttributeError):
-            raise SandboxUnavailable("Sandbox setup failed before tool execution.") from None
+            raise SandboxUnavailable(
+                "Sandbox setup failed before tool execution.",
+                diagnostics=self.startup_diagnostics(
+                    output.head.decode(errors="replace"), proc.returncode, timed_out
+                ),
+            ) from None
         finally:
             os.close(info_read)
         return ToolResult(output.text(), proc.returncode, timed_out)
