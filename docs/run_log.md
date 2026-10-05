@@ -72,3 +72,40 @@ may be skipped as newer local copies. The Windows UTF-8 download workaround is
 not yet verified; if the child still reports a charmap error, configure UTF-8 for
 that isolated CLI process rather than editing global credentials or rerunning
 Kaggle. Inspect downloaded artifacts before deciding a run failed.
+
+## 2026-10-05: Real sandbox/tools, local Linux S4
+
+Author: Codex. Profile/version: `linux-sandbox-v1`. Hamza explicitly requested
+implementation under the architecture guidelines; no push was performed.
+
+- Added LinuxSandbox, curated runtime builder/checksums, AgentTools and a live
+  CPU-only S4 CLI. Existing schemas and mock pipeline remain compatible.
+- Recreated the local `.venv` with Python 3.11.16, installed the exact pinned
+  runtime/dev dependencies and editable package. The interpreter is kept under
+  ignored `data/local-python/`, rather than depending on a temporary download.
+- Local suite: 171 passed, 2 Linux-only skipped, 4 subtests passed. Ruff and
+  dependency checks passed. These are separate from live namespace evidence.
+- Live S4 passed as `nobody` on LinuxKit ARM64, bubblewrap 0.8.0, in a disposable
+  Docker container permitting nested namespace mounts. No credentials/data were
+  mounted; source/config mounts were read-only. The inner agent had zero effective
+  capabilities. Initial default Docker restrictions prevented mounting new proc;
+  the code refused safely. Duplicate dependency copying was fixed and tested.
+- Passing report: ignored `data/sandbox-validation/S4-local-linux.json`; source,
+  runtime and profile hashes are embedded. D-014/F-008 record decision/evidence.
+  Test containers and the temporary package image were removed after retrieval.
+- Kaggle/x86-64 S4, the advanced tool bundle, real-model loop, profile/provenance
+  integration and launch gates remain pending. Process limits share the host UID;
+  aggregate disk/cgroup guards belong to the future runner. No Kaggle/hosted API,
+  real-model request or GPU/TPU run occurred. No quota answer was collected.
+
+## 2026-10-05: Authorized main push and Kaggle S4 deployment preparation
+
+Hamza explicitly authorized pushing to main and deploying to Kaggle for testing.
+The updated project `.env` verified as account `khilarigamer` through the isolated
+launcher. Credentials were not printed or committed; global settings unchanged.
+The CPU bootstrap now includes unprivileged S4 preparation and writes a durable
+report on failure. No GPU/TPU or hosted-model launch is requested or enabled.
+Local checks: 174 passed, 2 Linux-only skipped, 4 subtests passed; Ruff passed.
+The proposal filename containing spaces is now ignored as intended; the PDF,
+`.env`, local Python runtime and data are excluded from Git and code snapshots.
+Remote S4 outcome will be recorded after the private CPU run finishes.

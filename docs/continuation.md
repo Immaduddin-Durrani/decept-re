@@ -1,8 +1,8 @@
 # Continue Immad's work
 
-Updated 2026-10-04. Start by reading every line of
+Updated 2026-10-05. Start by reading every line of
 [`architecture.txt`](../PROMPTS%20(DON'T%20DELETE)/architecture.txt), then the
-[latest run-log checkpoint](run_log.md#2026-10-04-kaggle-cpu-validation-complete-publication-checkpoint).
+[latest run-log checkpoint](run_log.md#2026-10-05-real-sandboxtools-local-linux-s4).
 The architecture owns constraints/decisions/findings; the run log owns evidence
 and recovery commands. Avoid copying those details into another status file.
 
@@ -19,9 +19,14 @@ and recovery commands. Avoid copying those details into another status file.
 - The proposal PDF remains local and gitignored by explicit request. Its
   comparison and unresolved model-count question are in
   [dependency setup notes](dependency_setup.md); do not upload the PDF.
-- Work on main and ask before each push. The current request authorizes this
-  publication only. **Do not start further implementation or runs until Immad
-  explicitly says to continue.**
+- Work on main and ask before each push. The 2026-10-04 checkpoint authorized
+  publication and then paused work. The 2026-10-05 request below explicitly
+  resumed sandbox/tool implementation; future pushes still need approval.
+
+On 2026-10-05 Hamza explicitly resumed sandbox/tool implementation. That work
+is implemented and locally tested; no push or Kaggle launch has been authorized
+by this resumption. Historical account details above must be reverified for the
+current operator before any remote action.
 
 The screenshot allocation is the eventual Tier 2 target, not a frozen manifest:
 
@@ -44,10 +49,11 @@ corpus as specified in architecture section 2.
    for mock validation. See [generator scope](generator_tier1.md) and F-006/F-007
    for what passed and platform mistakes to avoid. A2 is verified with a mock;
    the real-model walking skeleton is still required.
-2. Track H/C: implement and probe the real agent's tool/sandbox isolation (S4,
-   including blocked network, inaccessible answers/credentials, per-episode
-   isolation and enforced static-only mode), and the remaining analysis tools.
-   The restricted scripted interface is not a real-agent OS sandbox.
+2. Track H/C: the real sandbox/tool boundary now exists and passed local Linux
+   S4 (see [sandbox guide](sandbox.md) and F-008). Probe it on Kaggle itself;
+   complete the advanced analysis-tool bundle, runner integration, profile/hash
+   provenance and launch gates. The mock runner still uses its scripted tools.
+   Do not treat local Docker validation as Kaggle isolation evidence.
 3. Add open-weight model profiles/adapters, serving/backend pins, model probes
    and the quota-aware real-run launch path. Choose actual model/provider IDs
    with Immad; none is selected. Hosted API Secrets are needed only for hosted

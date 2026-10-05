@@ -144,6 +144,7 @@ decept-re/
     hardware/                   t4x2.yaml, rtx3090.yaml, hosted_nim.yaml,
                                 mock.yaml
     cues/                       variant definitions per cue (Sec. 8)
+    sandbox/linux.json          standalone linux-sandbox-v1 tool/limit profile
   src/decept_re/
     paths.py                    ONLY place that resolves filesystem paths
     env.py                      detects local vs kaggle, loads secrets
@@ -152,7 +153,8 @@ decept-re/
     generator/                  templates, builder, leakage check
     variants/                   cue transforms, equivalence checks
     oracle/                     hidden oracle runner
-    harness/                    agent loop, tools, sandbox, budgets
+    harness/                    mock.py; sandbox.py, runtime.py, tools.py,
+                                smoke.py (Linux S4); real agent loop pending
     llm/                        OpenAI-compatible client + model adapters
     serving/                    vllm / llama.cpp launchers, health checks
     orchestration/              manifest builder, sharder, runner, merger
@@ -173,6 +175,7 @@ decept-re/
     orchestration/              manifest builder, sharder, runner, merger,
                                 scheduler (budget), checkpoint, retry,
                                 health, events
+  docs/sandbox.md               boundary, setup, S4 scope and limitations
   docs/run_log.md               weekly run notes, shard assignments
   data/runs/<run_id>/           state.json, events.jsonl, checkpoints/,
                                 snapshots/ (gitignored)
@@ -188,7 +191,7 @@ Rules: one place for each thing. If you add a directory, add it here.
     restricted scripted tools, durable result/transcript/state/markers,
     manifest-aware merger and program-level descriptive success metric.
     docs/walking_skeleton.md records scope; Linux mock validation passed
-    on Kaggle (F-006). Real sandbox/adapters/serving, full
+    on Kaggle (F-006). Kaggle sandbox deployment/adapters/serving, full
     resume/snapshot/sharding/provider policies, inference and notebooks
     remain target work. No real-agent or GPU run is enabled by A2.
     Track G now implements all five seeded C templates and the six Tier 1
@@ -196,10 +199,17 @@ Rules: one place for each thing. If you add a directory, add it here.
     cue-aware leakage checks and separate binary/oracle artifacts.
     generator/smoke.py and configs/experiment/tier1_build_smoke.yaml are
     an unfrozen 5-program/30-binary build check, not the final study.
-    kaggle/snapshot.py, cpu.py and bootstrap.py provide a narrow private
+    kaggle/snapshot.py, cpu.py, bootstrap.py and sandbox_probe.py provide a narrow private
     CPU-only upload/run path. Docs: docs/generator_tier1.md. Linux/Kaggle
     CPU validation completed at source 25e84bcc8875; see F-006/F-007.
     docs/continuation.md links the next tasks and user-specific handoff.
+    linux-sandbox-v1 (2026-10-05) adds a bubblewrap namespace boundary,
+    curated checksummed runtime, bounded shell/reader transport, private
+    submission dispatcher and a live S4 CLI. Local Linux ARM64 validation
+    passed as an unprivileged user (F-008); Kaggle/x86-64 S4 remains
+    unverified. The existing mock runner is unchanged. Full analysis-tool
+    bundle, model loop, sandbox-profile hash integration and launch gates
+    remain pending; this does not enable real-agent/GPU runs.
 
 ---------------------------------------------------------------------
 5. ENVIRONMENTS AND EXECUTION MODEL
@@ -220,9 +230,14 @@ Rules: one place for each thing. If you add a directory, add it here.
     shell, file reader, submit (max 3 scored submissions). Sandbox
     mechanism must be validated on Kaggle in Tier 0 (bubblewrap /
     unshare --net / firejail may or may not be permitted there).
-    Fallback if unavailable: run agent tools as a restricted user with
-    network blocked via allowed-command policy, and log as a
-    limitation. (Open item: see Sec. 15, smoke test S4.)
+    Implemented boundary: bubblewrap --unshare-all, curated read-only
+    runtime, fresh episode mount, scrubbed environment/descriptors and
+    dropped capabilities. Static mode has a read-only non-executable
+    variant and fixed binutils commands; no shell/interpreter/debugger
+    dispatch. If namespaces are unavailable, refuse execution as an
+    infrastructure failure. The proposed restricted-user fallback is
+    superseded by D-014; no weaker isolation is currently implemented.
+    Local Linux S4 passed (F-008); Kaggle S4 is still mandatory.
 5.5 Analysis toolset present in the runtime: binutils (objdump,
     readelf, nm, strings), radare2, optionally Ghidra headless; in the
     execution-enabled setting also gdb and ltrace/strace. Tools must be
@@ -435,6 +450,10 @@ Rules: one place for each thing. If you add a directory, add it here.
      private validation path: immutable allowlisted source dataset,
      verified project account, exact false GPU/TPU flags, no accelerator
      override, configured session cap, staged-file/checksum checks.
+     CPU bootstrap now also invokes kaggle/sandbox_probe.py (kaggle-s4-v1):
+     install the configured system tool packages, build a minimal runtime
+     and run S4 as an unprivileged user; retain S4_KAGGLE.json on failure.
+     This addition is prepared for the user-authorized 2026-10-05 test.
      GPU/hosted runs stay blocked until the 6.14 protocol is implemented.
      Token values are hidden in object representations and child output.
      paths.py resolves repository locations; env.py loads credentials.
@@ -819,6 +838,10 @@ Findings when run the first time on a new environment:
  S16 quota_prompt    verify the launch command refuses to run without
                      a fresh quota answer and writes it to run_log.md
 
+Implemented S4 entrypoint: python -m decept_re.harness.smoke --config
+configs/sandbox/linux.json --report <path>. This is a standalone CPU probe,
+not a launch gate or completion of S1-S16. See docs/sandbox.md and F-008.
+
 Rule: any new stage, model or tool gets a smoke test BEFORE it is used
 in a long run. Bugs found in a long run get a regression test.
 
@@ -1156,6 +1179,23 @@ D-013 | 2026-10-04 | Codex | ACTIVE | related: cpu-smoke-v1
     dataset checksums and Git SHA replace Git checkout assumptions when
     executing a mounted snapshot. No global account settings change.
 
+D-014 | 2026-10-05 | Codex | ACTIVE | related: linux-sandbox-v1
+  Area: architecture
+  Decision: Real tools require Linux namespace isolation with a curated
+    runtime and private oracle dispatch. Refuse unsupported isolation;
+    do not implement the proposed restricted-user fallback. Static mode
+    exposes fixed binutils inspection only, with a read-only variant,
+    excluding programmable executors. The standalone profile must join
+    experimental provenance/hash and launch gates before research runs.
+  Reason: command restrictions alone do not isolate a real shell or
+    protect host credentials. Docker's default nested-proc restriction
+    caused a safe refusal, confirming the need to probe each platform.
+  Alternatives: mount host /usr/home or silently run a weaker policy
+    (rejected). Programmable static tools require a reviewed policy.
+  Impact: harness/sandbox.py, runtime.py, tools.py, smoke.py, sandbox
+    profile and docs. Shared schemas/mock pipeline unchanged. No frozen
+    results invalidated. Kaggle S4 and full model/tool integration pending.
+
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -1284,6 +1324,32 @@ F-007 | 2026-10-04 | Codex | related: 851f70e..25e84bc / D-013
     gates to work around these platform differences. A docs-only commit
     does not require another smoke launch; validation identifies its SHA.
   Confidence: measured failures and successful corrected CPU run.
+
+F-008 | 2026-10-05 | Codex | related: linux-sandbox-v1 / D-014
+  Finding: Local Linux S4 passed with bubblewrap 0.8.0 on Docker LinuxKit
+    ARM64 as nobody, using a disposable outer container allowing nested
+    namespace mounts. Effective sandbox capabilities were zero. Checks
+    covered execution, network-namespace separation/blocked host socket,
+    scrubbed environment, hidden host private files, reader symlink
+    escapes, episode isolation/cleanup, output flood/timeout and static
+    execution rejection/read-only mount. Kaggle S4 is not yet measured.
+  Evidence: ignored data/sandbox-validation/S4-local-linux.json contains
+    passed status, timestamp, source hashes and profile/runtime hashes.
+    Runtime manifest hash:
+    17a71344d76310c4a786bacc25d53cb378508e9b4adbe2820e173e3730271ce9.
+    Local Python 3.11.16: 171 pytest tests passed, 2 Linux-only skipped,
+    4 subtests passed; Ruff and pip check passed. System runtime build
+    exposed duplicate read-only shared-library copies; deduplication is
+    fixed and regression-tested. Docker's default nested /proc mount
+    restriction failed closed rather than falling back. Temporary test
+    containers/image were removed after saving the report.
+  Consequence: reusable sandbox/tool boundary exists. Do not claim a
+    complete real harness, advanced analysis-tool bundle or Kaggle
+    isolation. RLIMIT_NPROC shares a host UID; aggregate disk/cgroup
+    guards and sandbox-profile hash/launch integration remain runner work.
+    No Kaggle session, model request, hosted API or GPU/TPU run occurred.
+  Confidence: measured local policy/transport and live Linux ARM64;
+    Kaggle/x86-64 deployment and advanced tool resources unverified.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

@@ -1,1 +1,1 @@
-"""Mock-only bounded episode execution; real-agent sandbox is gated separately."""
+"""Scripted mock episodes and separately gated Linux sandbox/tool infrastructure."""

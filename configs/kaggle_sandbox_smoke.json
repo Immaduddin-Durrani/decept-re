@@ -1,0 +1,8 @@
+{
+  "config_version": "kaggle-s4-v1",
+  "sandbox_profile": "configs/sandbox/linux.json",
+  "system_packages": ["bubblewrap", "util-linux", "binutils", "gcc"],
+  "package_timeout_seconds": 300,
+  "probe_timeout_seconds": 180,
+  "unprivileged_user": "nobody"
+}

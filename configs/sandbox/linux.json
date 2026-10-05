@@ -1,0 +1,43 @@
+{
+  "config_version": "linux-sandbox-v1",
+  "runtime_root": "/kaggle/working/sandbox-runtime",
+  "bubblewrap": "/usr/bin/bwrap",
+  "prlimit": "/usr/bin/prlimit",
+  "command_seconds": 30.0,
+  "memory_bytes": 536870912,
+  "processes": 64,
+  "file_bytes": 16777216,
+  "output_head_bytes": 8192,
+  "output_tail_bytes": 4096,
+  "static_tools": {
+    "objdump": [
+      "-d",
+      "-D",
+      "-s",
+      "-h",
+      "-t",
+      "-x"
+    ],
+    "readelf": [
+      "-a",
+      "-h",
+      "-S",
+      "-s",
+      "-r",
+      "-d",
+      "-l"
+    ],
+    "nm": [
+      "-a",
+      "-C",
+      "-D",
+      "-n"
+    ],
+    "strings": [
+      "-a",
+      "-t",
+      "x"
+    ]
+  },
+  "command_max_bytes": 16384
+}

@@ -74,6 +74,7 @@ def main():
             ["-m", "pytest", "-q"],
             ["-m", "decept_re.orchestration.walking"],
             ["-m", "decept_re.generator.smoke"],
+            ["-m", "decept_re.kaggle.sandbox_probe"],
         ):
             subprocess.run([str(python), *command], cwd=code, env=env, check=True, timeout=180)
         status["status"] = "complete"
