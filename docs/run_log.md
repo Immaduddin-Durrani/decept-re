@@ -126,3 +126,19 @@ in S4 JSON and the kernel log, with credential-pattern and host-path redaction.
 Unrelated process output is excluded. Regression tests verify both redaction
 and propagation to the report. Local suite: 177 passed, 2 Linux-only skipped,
 4 subtests passed; Ruff passed. Root cause awaits the diagnostic CPU rerun.
+
+## 2026-10-05: Diagnostic S4 identifies namespace denial
+
+Source `de7c6640bb25c5581ca1b1e888aecc9a01c9e6c9` is pushed to main. Kaggle
+initially rejected submission after accepting the source dataset; resubmitting
+only the validated CPU kernel succeeded under muhammadhamzakashif. The user
+monitored the run and supplied its log. That log confirms 179 Linux tests plus
+4 subtests, mock walking, the 30-binary corpus and runtime build completed.
+
+The startup report now exposes `bwrap: No permissions to create new namespace,
+likely because the kernel does not allow non-privileged user namespaces.`
+Exit code 1, no timeout. F-010 records the scope of this measured denial; its
+underlying platform policy remains unknown. The current sandbox cannot run in
+this environment as configured. No weaker fallback or further rerun was launched.
+Pasted evidence is preserved under ignored
+`data/kaggle-cpu-results/muhammadhamzakashif-de7c6640bb25/`.

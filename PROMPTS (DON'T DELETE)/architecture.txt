@@ -206,8 +206,9 @@ Rules: one place for each thing. If you add a directory, add it here.
     linux-sandbox-v1 (2026-10-05) adds a bubblewrap namespace boundary,
     curated checksummed runtime, bounded shell/reader transport, private
     submission dispatcher and a live S4 CLI. Local Linux ARM64 validation
-    passed as an unprivileged user (F-008); Kaggle/x86-64 S4 remains
-    unverified. The existing mock runner is unchanged. Full analysis-tool
+    passed as an unprivileged user (F-008); Kaggle/x86-64 S4 now fails
+    on namespace permission denial in the measured runtime (F-010).
+    The existing mock runner is unchanged. Full analysis-tool
     bundle, model loop, sandbox-profile hash integration and launch gates
     remain pending; this does not enable real-agent/GPU runs.
 
@@ -1368,6 +1369,27 @@ F-009 | 2026-10-05 | Codex | related: e9c55f541edb / kaggle-s4-v1
     S4 reports/logs, with path/key redaction. Do not claim a Kaggle
     namespace restriction until the diagnostic run supplies evidence.
   Confidence: measured remote log/reports; root cause still unverified.
+
+F-010 | 2026-10-05 | Codex | related: de7c6640bb25 / kaggle-s4-v1
+  Finding: Diagnostic Kaggle run completed installation, 179 Linux tests
+    plus 4 subtests, mock walking and all 30 binaries. Bubblewrap 0.9.0
+    refused namespace creation as the unprivileged probe user. Exact
+    launcher message: "No permissions to create new namespace, likely
+    because the kernel does not allow non-privileged user namespaces."
+    This identifies a runtime permission/isolation blocker; it does not
+    establish whether kernel configuration, AppArmor or another platform
+    policy caused the denial, nor whether every Kaggle runtime is affected.
+  Evidence: user-provided kernel log lines 293 and 336-339; saved under
+    ignored data/kaggle-cpu-results/muhammadhamzakashif-de7c6640bb25/
+    user-pasted-kernel-log.txt. Launcher returncode=1, timed_out=false.
+  Consequence: current Kaggle sandbox gate remains closed under D-014.
+    Changing credentials or rerunning unchanged code will not address
+    the measured namespace permission denial. Further execution needs
+    a validated isolation backend or a runtime permitting this sandbox.
+    No weaker fallback, real model request or GPU/TPU run is authorized
+    by this observation. Keep the completed CPU/generator evidence.
+  Confidence: measured diagnostic log for this runtime/probe user;
+    exact platform policy and alternative backend support unverified.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
