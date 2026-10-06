@@ -97,3 +97,35 @@ Startup failures now include `diagnostics` in the S4 report: launcher-prefixed
 stderr, return code and timeout status. Only bwrap/prlimit error lines are
 retained, with host paths and credential patterns redacted. The same safe fields
 are printed in the kernel log; arbitrary agent output is not logged this way.
+
+## QEMU guest validation on Kaggle
+
+The host namespace denial remains recorded in F-010. A private CPU-only QEMU
+TCG guest now passes the complete existing S4 checks as UID/GID 65534 (F-012).
+The guest uses a normal tmpfs root after switch_root; its bubblewrap policy is
+unchanged. No guest network device or shared host folders are configured.
+
+`python -m decept_re.kaggle.vm_probe --sandbox` submits a separate private CPU
+validation kernel. It uses `configs/kaggle_vm_s4.json`, curated standard-library
+resources, and the checksummed guest kernel. It does not enable real agents.
+
+`harness/vm.py` provides bounded JSON shell/reader requests over a dedicated
+serial socket. Invalid/oversized/mismatched replies fail as infrastructure errors
+and close the VM. The guest drops privileges before S4 and tools. AgentTools
+retains submit/oracle dispatch on the trusted side; no oracle data enters the VM.
+Each episode gets a fresh VM. Cleanup time is reserved within the request budget.
+
+Python and binutils passed through the transport. GDB's embedded Python resources
+required a correction; the updated run is submitted but unverified. Transport
+reader/flood/reset checks after GDB are likewise pending. Runtime/image provenance,
+model loop, resource accounting and quota gates must be integrated before research
+runs. Monitor the submitted rerun only when the user reports its outcome.
+
+The e0875a570669 result repaired GDB Python initialization, but its test command
+expanded `$pc` in the shell and failed before later transport checks. The next
+probe quotes the expression, repeats the pending checks, and exercises actual
+AgentTools dispatch with the pristine Oracle on the host. Trusted oracle/schema
+code and pinned host dependencies are added after sealing the guest archive.
+Scripted submissions validate plumbing only; the research gate stays closed.
+Reports include runner/kernel/image/binary/profile/runtime hashes. Failed reports
+exit nonzero so Kaggle completion cannot hide a failed validation.

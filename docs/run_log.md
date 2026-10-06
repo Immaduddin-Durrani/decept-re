@@ -142,3 +142,105 @@ underlying platform policy remains unknown. The current sandbox cannot run in
 this environment as configured. No weaker fallback or further rerun was launched.
 Pasted evidence is preserved under ignored
 `data/kaggle-cpu-results/muhammadhamzakashif-de7c6640bb25/`.
+
+## 2026-10-06: Quick Kaggle QEMU feasibility probe
+
+The user authorized a quick Kaggle compatibility check. The isolated launcher
+verified the currently configured account as `zalzalakhan`; no global credentials
+changed. A separate standalone private kernel was submitted with GPU/TPU disabled,
+no input datasets, no Secrets, no model request, and a 900-second session limit.
+The full project test suite and corpus were not rerun. Source was uploaded only
+to the authorized Kaggle probe; no Git commit or push was performed.
+
+Kernel: https://www.kaggle.com/code/zalzalakhan/decept-re-vm-probe-44830090f68c
+Standalone runner SHA-256:
+`44830090f68cb15576244fa190834ac8b7ded87e99bda8bdcf56377290db252c`.
+Settings: `configs/kaggle_vm_probe.json`, version `qemu-feasibility-v1`.
+Entrypoint: `python -m decept_re.kaggle.vm_probe` (launches a private CPU kernel).
+
+Result: COMPLETE; `VM_PROBE_STATUS.json` reports passed with all 11 checks on
+both fresh guest boots. QEMU 8.2.2 TCG, 256 MiB RAM, checksummed Alpine guest
+kernel, no network devices or shared folders. A dynamically linked generated
+decode_compare ELF accepted the synthetic correct input and rejected wrong input;
+readelf inspected its ELF64 header. Guest mount/network namespaces worked.
+Full guest runs including boot/shutdown took 4.173 and 4.049 seconds. Outputs
+are preserved under ignored `data/kaggle-vm-results/44830090f68c/`.
+
+Initial report retrieval hit transient local DNS failure and succeeded on retry.
+The first local staging attempt refused before upload due to Windows newline
+conversion; writing exact UTF-8 bytes corrected the checksum, preserving the gate.
+The synthetic probe answer is not experimental oracle data or a credential.
+
+Scope: feasibility only. Guest checks ran as root. Expected-path/environment
+absence and fresh-boot checks do not replace adversarial isolation tests. Next
+validate an unprivileged agent, the existing bubblewrap policy inside this guest,
+full S4, debugger/tool support, bounded transport, host resource limits and
+provenance before enabling real agents. `research_gate_open=false`; F-011 records
+the evidence. The host bubblewrap blocker F-010 still applies.
+
+Local validation: 16 targeted tests plus 4 subtests passed, covering existing
+credential isolation and refusal of GPU/TPU/public/extra-file staging. Ruff passed.
+
+## 2026-10-06: Guest S4 passed; corrected GDB rerun handed to user
+
+Expanded validation runs were CPU-only/private, using the currently verified
+`zalzalakhan` project account. The user paused and then resumed implementation,
+with a new instruction to hand over long-running Kaggle runs instead of polling.
+No GPU/TPU, hosted inference, Git commit or push occurred.
+
+Preserve failed reports under ignored `data/kaggle-vm-results/`:
+`2e50c1f085a4` closed before startup evidence; `6e1b91156629` reached the public
+S4 fixture compile but failed; `f5a79832a9ab` identified missing GCC cc1;
+`1fb7aa3f307f` reached bubblewrap; `99c81dbe72f3` identified
+`bwrap: pivot_root: Invalid argument`. Moving the normal guest root to tmpfs with
+switch_root fixed this without relaxing the bubblewrap policy. The fixed public
+S4 C probe is now compiled on the trusted Kaggle side, with its binary hash logged.
+
+Kernel `zalzalakhan/decept-re-vm-probe-0d21c91a5cde` completed. Its full S4 report
+passed all 10 isolation checks under UID/GID 65534. Python, readelf, objdump, nm,
+and strings passed through the bounded host/guest serial transport. Guest startup
+plus S4: 60.667 seconds. GDB then failed to initialize embedded Python 3.12 due
+to missing matching standard-library resources. Subsequent transport reader,
+flood, oracle and fresh-VM checks did not run, so overall status remains failed.
+Evidence: `data/kaggle-vm-results/0d21c91a5cde/{S4_VM,VM_S4_STATUS}.json`.
+
+The fix detects GDB's linked Python version independently of `/usr/bin/python3`,
+copies both standard libraries plus `/usr/share/gdb`, and checksums all curated
+resources. A regression test covers differing Python versions. Local verification:
+29 targeted tests plus 4 subtests, Ruff and formatting passed. Existing Linux
+sandbox tests hit Windows absolute-path/symlink restrictions in the earlier local
+attempt; this is not claimed as a new passing full suite. Live S4 is the relevant
+Linux integration evidence.
+
+Submitted rerun for the user to monitor:
+https://www.kaggle.com/code/zalzalakhan/decept-re-vm-probe-e0875a570669
+Runner SHA-256:
+`e0875a570669c97bf11ed48113413ee3afa598eebc24140253c9485688d57f66`.
+Entrypoint: `python -m decept_re.kaggle.vm_probe --sandbox`.
+GPU/TPU false, private, no input datasets, 1200-second session limit.
+No status polling after submission. Retrieve results only after the user reports
+completion/failure; check `VM_S4_STATUS.json`, `S4_VM.json`, and `VM_CONSOLE.log`.
+Do not infer a pass from Kaggle COMPLETE alone. D-015/F-012 preserve scope.
+
+## 2026-10-06: Correct GDB command and deploy CPU dispatcher validation
+
+After the user reported completion, retrieved e0875a570669 reports showed
+all S4 checks passing and GDB Python initialization repaired. The overall
+report failed because the shell expanded `$pc` in the test command. Boot plus
+S4 took 83.045 seconds; GDB reached `starti` before the missing-address error.
+The corrected expression uses single quotes. Later transport checks remain
+unmeasured and will run in the next private CPU-only kernel.
+
+This probe also exercises actual AgentTools shell/reader dispatch, host-only
+pristine Oracle scoring, three-submission limit, and stopping after success.
+Trusted oracle/schema modules are decoded only after the guest archive is sealed;
+pinned pydantic/pyelftools dependencies install into a temporary host directory.
+No new library is introduced. Runtime/image/profile/kernel/binary/runner hashes
+are saved in the report; validation failure now produces a nonzero kernel exit.
+The research gate remains closed: these scripted calls are not model evidence.
+
+Local verification: 31 targeted tests plus 4 subtests passed; Ruff passed.
+The user explicitly authorized push to main and deployment on Kaggle. Deploy
+CPU-only, then provide its link without monitoring. GPU/model execution awaits
+the CPU result, selected model, required resource/config gates and the fresh
+quota protocol in architecture section 6.14. Tier 0 follows separately.

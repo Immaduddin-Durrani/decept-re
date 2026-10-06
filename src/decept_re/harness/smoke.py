@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import shutil
 import subprocess
 import tempfile
 
@@ -58,7 +59,7 @@ def check(condition, name):
         raise RuntimeError(f"S4 check failed: {name}")
 
 
-def probe(config):
+def probe(config, *, prepared_binary=None):
     import socket
 
     if platform.system() != "Linux":
@@ -71,13 +72,19 @@ def probe(config):
         secret = private / "oracle-and-credentials"
         secret.write_text("S4_PRIVATE_CONTENT")
         source.write_text(PROBE_SOURCE)
-        subprocess.run(
-            ["/usr/bin/gcc", "-O2", str(source), "-o", str(binary)],
-            env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
-            check=True,
-            capture_output=True,
-            timeout=config.command_seconds,
-        )
+        if prepared_binary is None:
+            subprocess.run(
+                ["/usr/bin/gcc", "-O2", str(source), "-o", str(binary)],
+                env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
+                check=True,
+                capture_output=True,
+                timeout=config.command_seconds,
+            )
+        else:
+            # Operator-built public S4 fixture, never an agent-selected executable.
+            shutil.copyfile(prepared_binary, binary)
+            binary.chmod(0o500)
+        probe_digest = hashlib.sha256(binary.read_bytes()).hexdigest()
         old = os.environ.get("S4_PRIVATE_SENTINEL")
         os.environ["S4_PRIVATE_SENTINEL"] = "private"
         try:
@@ -175,6 +182,8 @@ def probe(config):
         "config_version": config.config_version,
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "status": "passed",
+        "probe_binary_sha256": probe_digest,
+        "probe_build_location": "supervisor" if prepared_binary is not None else "local",
         "implementation_hashes": {
             name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
             for name in ("sandbox.py", "runtime.py", "smoke.py", "tools.py")

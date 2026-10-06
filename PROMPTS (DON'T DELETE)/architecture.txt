@@ -211,6 +211,21 @@ Rules: one place for each thing. If you add a directory, add it here.
     The existing mock runner is unchanged. Full analysis-tool
     bundle, model loop, sandbox-profile hash integration and launch gates
     remain pending; this does not enable real-agent/GPU runs.
+    qemu-feasibility-v1 (2026-10-06) adds a separate, explicitly private
+    CPU-only VM probe: kaggle/vm_probe.py, vm_guest_probe.py and
+    configs/kaggle_vm_probe.json. Two Kaggle QEMU TCG guest boots passed
+    with a dynamically linked generated ELF and readelf (F-011).
+    This is feasibility evidence only, not an adopted research backend;
+    full S4, unprivileged agent/tool integration and provenance remain
+    pending. The existing bubblewrap launch gate stays closed.
+    qemu-s4-v1 now adds harness/vm.py and vm_guest.py for a bounded
+    serial shell/reader transport, kaggle/vm_s4_probe.py and
+    configs/kaggle_vm_s4.json for private CPU-only integration probes.
+    Full S4 passed under guest UID 65534 on Kaggle (F-012); Python and
+    binutils also passed through the transport. GDB's Python resource
+    bundle failed; its corrected rerun is submitted, not yet verified.
+    Reader/flood/reset checks after GDB remain pending. No real model,
+    GPU launch, frozen provenance or production VM backend is enabled.
 
 ---------------------------------------------------------------------
 5. ENVIRONMENTS AND EXECUTION MODEL
@@ -239,6 +254,10 @@ Rules: one place for each thing. If you add a directory, add it here.
     infrastructure failure. The proposed restricted-user fallback is
     superseded by D-014; no weaker isolation is currently implemented.
     Local Linux S4 passed (F-008); Kaggle S4 is still mandatory.
+    Host Kaggle namespace denial remains F-010. The separate QEMU guest
+    passed full S4 as an unprivileged user (F-012), preserving this
+    bubblewrap policy. Complete tool/transport validation and research
+    launch integration are still required; see D-015.
 5.5 Analysis toolset present in the runtime: binutils (objdump,
     readelf, nm, strings), radare2, optionally Ghidra headless; in the
     execution-enabled setting also gdb and ltrace/strace. Tools must be
@@ -1200,6 +1219,30 @@ D-014 | 2026-10-05 | Codex | ACTIVE | related: linux-sandbox-v1
     results invalidated. Kaggle S4 and full model/tool integration pending.
 
 ---------------------------------------------------------------------
+D-015 | 2026-10-06 | Codex | ACTIVE | related: qemu-s4-v1
+  Area: architecture
+  Decision: Validate a CPU-only QEMU TCG guest on Kaggle for the existing
+    LinuxSandbox rather than weakening its namespace/mount policy.
+    Switch the guest from initramfs to a tmpfs root before bubblewrap.
+    Drop the guest supervisor to UID/GID 65534 before S4 or tools.
+    Only bounded shell/reader messages cross a dedicated serial channel;
+    AgentTools continues scoring submissions in the trusted supervisor.
+    No guest network device, host directory share or oracle/key mount.
+    S4 may use its fixed public C fixture compiled outside the guest;
+    its complete isolation checks remain unchanged and its hash is logged.
+  Reason: F-010 blocks host namespaces; F-011 proves QEMU feasibility;
+    F-012 proves guest S4. Early guest packaging failed on cc1 and
+    initramfs pivot_root; neither was a model failure. Building the public
+    fixture externally avoids shipping a compiler solely for the probe.
+  Alternatives: weaker command-only shell policy, rootless containers
+    dependent on host namespaces, or cutting runtime cues (not adopted).
+  Impact: experimental VM modules/configs and optional S4 prepared_binary
+    argument; default local S4 compilation and existing mock remain intact.
+    No frozen results invalidated. This authorizes a validation direction,
+    not real-model launch: full tool/transport checks, provenance/hashes,
+    image lifecycle/resource budgets and model/quota gates remain required.
+
+---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -1390,6 +1433,96 @@ F-010 | 2026-10-05 | Codex | related: de7c6640bb25 / kaggle-s4-v1
     by this observation. Keep the completed CPU/generator evidence.
   Confidence: measured diagnostic log for this runtime/probe user;
     exact platform policy and alternative backend support unverified.
+
+F-011 | 2026-10-06 | Codex | related: qemu-feasibility-v1
+  Source artifact: standalone runner SHA-256
+    44830090f68cb15576244fa190834ac8b7ded87e99bda8bdcf56377290db252c
+  Finding: Private CPU-only Kaggle QEMU TCG feasibility probe passed
+    twice under zalzalakhan. QEMU 8.2.2 booted a checksummed Alpine
+    Linux guest kernel with 256 MiB RAM and no network device. A seeded
+    decode_compare program built with gcc -O2 as a dynamically linked
+    ELF executed correctly; wrong input was rejected and readelf worked.
+    Guest mount/network namespace creation succeeded. Two fresh boots
+    lacked the prior episode marker and expected host paths; the guest
+    environment lacked the host sentinel variable. Complete guest run
+    durations were 4.173 and 4.049 seconds, including boot and shutdown.
+  Evidence: kernel zalzalakhan/decept-re-vm-probe-44830090f68c COMPLETE;
+    ignored data/kaggle-vm-results/44830090f68c/VM_PROBE_STATUS.json
+    and VM_BOOT_1.log/VM_BOOT_2.log. All 11 checks passed on both boots;
+    gpu_enabled=false and research_gate_open=false. Local syntax/staging
+    and Ruff checks passed. Local launch/credential checks: 16 tests plus
+    4 subtests passed. Transient local output-download DNS failure
+    recovered on retry; no second kernel launch was needed.
+  Consequence: QEMU system emulation is a measured candidate on this
+    Kaggle runtime. It does not need host namespaces or KVM for these
+    checks. Guest probe ran as root, not an isolated real agent. Absence
+    checks are not adversarial escape tests. Bubblewrap in the guest,
+    gdb/radare2, bounded request transport, oracle protection, resource
+    limits and full S4 remain unvalidated. No model/API/GPU/TPU run,
+    production backend adoption or weakening of D-014 occurred.
+  Confidence: measured basic Kaggle/x86-64 guest feasibility only;
+    real-agent isolation and throughput remain unverified.
+
+---------------------------------------------------------------------
+F-012 | 2026-10-06 | Codex | related: qemu-s4-v1 / D-015
+  Source artifact: standalone runner SHA-256
+    0d21c91a5cde75d0c393d0539e70222ac50a6ff0d18b4fcce10d6ba2749dcb99
+  Finding: Kaggle QEMU guest passed all 10 existing S4 isolation checks
+    under UID 65534, Linux 6.12.110-0-virt x86-64, bubblewrap 0.9.0.
+    These cover execution, dropped capabilities, scrubbed environment,
+    distinct network namespace/blocked host socket, hidden private files,
+    reader symlink escapes, episode isolation/cleanup, output/timeout
+    limits and static inspection/read-only execution rejection.
+    Host-to-guest Python/readelf/objdump/nm/strings requests passed.
+    Overall integration report failed at GDB: its embedded Python sought
+    /usr/lib/python3.12 but the selected executable's stdlib bundle did
+    not satisfy that requirement. GDB debugging is not yet validated.
+  Evidence: ignored data/kaggle-vm-results/0d21c91a5cde/S4_VM.json and
+    VM_S4_STATUS.json. Boot plus S4 took 60.667 seconds; tool requests
+    took 0.400-1.279 seconds. S4 runtime manifest SHA-256:
+    5a395d16b31f704605066b5f1fcaf45b271bf7443d79530901c062ed99783840.
+    Earlier ignored reports record the missing cc1 and bwrap pivot_root
+    Invalid argument errors; a normal guest switch_root resolved the
+    latter without removing sandbox restrictions.
+  Consequence: host bubblewrap remains blocked, but guest isolation is
+    measured. Detect and bundle GDB's separately versioned Python stdlib
+    and trusted /usr/share/gdb resources. Corrected CPU-only kernel
+    zalzalakhan/decept-re-vm-probe-e0875a570669 is submitted; user will
+    monitor and report. Its result is not yet known. No polling automation
+    is enabled. 29 local targeted tests plus 4 subtests and Ruff passed.
+    No GPU/TPU/model API was used; no Git commit or push was performed.
+  Confidence: measured guest S4 and listed tools only. GDB, subsequent
+    reader/flood/reset transport checks, full research integration and
+    real-agent behavior remain unverified.
+
+---------------------------------------------------------------------
+F-013 | 2026-10-06 | Codex | related: qemu-s4-v1 / F-012
+  Finding: User reported the e0875a570669 kernel completed. Retrieved
+    reports still show overall failed, despite all 10 S4 checks passing.
+    GDB now initialized its embedded Python (printed 42) and stopped at
+    the first instruction. The shell expanded the unquoted $pc in the
+    diagnostic command, leaving GDB without a display address. Later
+    reader/timeout/oracle/fresh-VM checks therefore did not run.
+  Evidence: ignored data/kaggle-vm-results/e0875a570669/VM_S4_STATUS.json
+    and S4_VM.json. Boot plus S4 83.045 seconds, GDB 6.532 seconds,
+    total 212.527 seconds. Exact GDB error: "Argument required (starting
+    display address)." Kaggle completion alone is not a validation pass.
+  Consequence: Quote the GDB expression literally. The next CPU-only
+    probe also exercises actual AgentTools dispatch with the host-only
+    pristine Oracle, submission limits and solved-episode rejection.
+    Schemas/oracle modules and pinned host dependencies are added after
+    the guest archive is sealed. Record runner, kernel, image, runtime,
+    binary and profile hashes. Failed reports now exit nonzero.
+    User authorized main push and Kaggle deployment. Local checks:
+    31 targeted tests plus 4 subtests and Ruff passed. Remote correction
+    remains unverified until the user reports its result; do not poll.
+    research_gate_open remains false. This is scripted integration,
+    not a real-model episode or a completed production model runner.
+    Model selection/probe, experiment provenance/config integration,
+    resource accounting and section 6.14 launch gates remain required
+    before GPU/hosted execution; Tier 0 remains a separate later pilot.
+  Confidence: measured prior failure, locally verified correction;
+    subsequent remote transport/dispatcher results pending.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

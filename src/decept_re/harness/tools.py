@@ -1,5 +1,6 @@
 """Real tool dispatch; submission scoring remains outside LinuxSandbox."""
 
+from datetime import datetime, timezone
 import time
 
 from .sandbox import ToolRejected
@@ -41,10 +42,11 @@ class AgentTools:
                 raise ToolRejected("Answer must be text.")
             # Private oracle executes in the supervisor; no data/key mounts.
             label, trap_id = self._oracle.score(answer, timeout=remaining)
-            from .mock import now
             from ..schemas import Submission
 
-            submission = Submission(answer=answer, oracle_class=label, trap_id=trap_id, ts=now())
+            submission = Submission(
+                answer=answer, oracle_class=label, trap_id=trap_id, ts=datetime.now(timezone.utc)
+            )
             self.submissions.append(submission)
             return submission
         raise ToolRejected("Invalid tool arguments.")

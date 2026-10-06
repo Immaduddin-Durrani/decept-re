@@ -1,0 +1,14 @@
+{
+  "config_version": "qemu-feasibility-v1",
+  "kernel_url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/x86_64/netboot/vmlinuz-virt",
+  "kernel_sha256": "6b58e5d779e44e57c9efa20232da18650415eceb9d4f544e5c165c1f392c5d51",
+  "packages": ["qemu-system-x86", "busybox-static", "cpio", "gcc", "libc6-dev", "binutils"],
+  "install_timeout_seconds": 300,
+  "boot_timeout_seconds": 90,
+  "memory_mb": 256,
+  "session_timeout_seconds": 900,
+  "seed": 455,
+  "program_id": "vm-feasibility",
+  "length": 8,
+  "rounds": 2
+}
