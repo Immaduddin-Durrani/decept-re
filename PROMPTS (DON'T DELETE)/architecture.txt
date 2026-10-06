@@ -235,7 +235,8 @@ Rules: one place for each thing. If you add a directory, add it here.
     including 15-minute reserve. User waived reset/team questions;
     user approved the exact 2-hour maximum for deployment on 2026-10-06.
     See D-016/docs/real_pilot.md; remote model/pilot results remain pending.
-    No real model/GPU run or study freeze has occurred. Cross-session
+    The approved GPU pilot is submitted; actual model execution/results
+    remain unverified and the study is not frozen. Cross-session
     resume from guest RAM is unsupported; interrupted cells restart.
 
 ---------------------------------------------------------------------

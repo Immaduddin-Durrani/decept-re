@@ -286,3 +286,12 @@ Budget 2.0 hours, shutdown reserve 15 minutes, Kaggle session cap 7200 seconds,
 18 planned cells, two independent T4 replicas. Reset/team questions were
 explicitly waived by the user. No hosted keys or provider requests are involved.
 After submission, hand the link to the user without polling the remote run.
+
+Deployment accepted from source commit `fcb349b`:
+https://www.kaggle.com/code/zalzalakhan/decept-re-tier-0-pilot-d25edf678e1d
+Runner SHA-256:
+`d25edf678e1dd02f839ba321a4d5767290d12ea23319fa8b94a70f6623c3889d`.
+Kaggle normalized the title to a different slug; use the API-returned URL above.
+Private, T4x2 requested, GPU true/TPU false, 7200-second cap. Submission accepted;
+actual allocation, model execution and pilot outcome remain unknown. No status
+polling or output retrieval occurred. User will monitor and report completion.
