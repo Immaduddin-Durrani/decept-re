@@ -244,3 +244,10 @@ The user explicitly authorized push to main and deployment on Kaggle. Deploy
 CPU-only, then provide its link without monitoring. GPU/model execution awaits
 the CPU result, selected model, required resource/config gates and the fresh
 quota protocol in architecture section 6.14. Tier 0 follows separately.
+
+Deployment accepted from source commit `fa0a322` (pushed to main):
+https://www.kaggle.com/code/zalzalakhan/decept-re-vm-probe-9de9317be8a3
+Runner SHA-256:
+`9de9317be8a384791f741f885257c5ca3e442d1c282112ca3049f6f57411f52b`.
+Private, GPU/TPU false, 1200-second session limit. Submission accepted;
+remote result is unknown. No polling performed. User will monitor and report.
