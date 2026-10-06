@@ -58,7 +58,9 @@ before running a command and isolates all credential fallbacks:
 
 Generic commands are read-only. The separate `--cpu-smoke` path permits private
 CPU validation uploads/runs; see [the generator guide](docs/generator_tier1.md).
-GPU/hosted launches remain blocked until the quota-aware protocol is implemented.
+The separate bounded T4x2 pilot launcher implements fresh quota/budget gates;
+its corrected CUDA serving setup still needs Kaggle validation. Generic GPU/
+hosted uploads remain blocked. See [the current handoff](docs/continuation.md).
 Ordinary
 `kaggle` commands outside this launcher keep their existing account configuration.
 Use the launcher for this project; a `.env` file alone does not switch accounts.
@@ -73,7 +75,9 @@ Run offline credential-isolation checks with:
 ```
 
 GPU-serving packages and Linux binary-analysis/sandbox tools require separate
-Kaggle profiles and smoke tests. No GPU session was launched.
+Kaggle profiles and smoke tests. The first GPU pilot passed VM checks but failed
+before model loading; the CUDA driver-discovery fix is published and not yet
+rerun on Kaggle. No real-model outcome or Tier 0 result exists yet.
 
 See [dependency setup notes](docs/dependency_setup.md) for the proposal comparison
 and remaining setup.

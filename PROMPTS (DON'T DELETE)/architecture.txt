@@ -240,8 +240,13 @@ Rules: one place for each thing. If you add a directory, add it here.
     no model loaded or episode ran. Explicit real driver-library
     discovery/linking and an earlier serving preflight are implemented;
     the corrected GPU run remains unlaunched and the study is not frozen.
-    Cross-session
-    resume from guest RAM is unsupported; interrupted cells restart.
+    Published corrective checkpoint is 0823beb. Local verification:
+    179 tests plus 4 subtests, 2 Linux-only skips on Windows, Ruff passed.
+    As of 2026-10-07, current remaining quota is unknown. User requests
+    documentation/main push only; no Kaggle launch or monitoring.
+    docs/continuation.md gives evidence, entrypoints, report checks and
+    next steps. Cross-session resume from guest RAM is unsupported;
+    interrupted cells restart.
 
 ---------------------------------------------------------------------
 5. ENVIRONMENTS AND EXECUTION MODEL

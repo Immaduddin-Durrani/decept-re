@@ -115,17 +115,18 @@ and close the VM. The guest drops privileges before S4 and tools. AgentTools
 retains submit/oracle dispatch on the trusted side; no oracle data enters the VM.
 Each episode gets a fresh VM. Cleanup time is reserved within the request budget.
 
-Python and binutils passed through the transport. GDB's embedded Python resources
-required a correction; the updated run is submitted but unverified. Transport
-reader/flood/reset checks after GDB are likewise pending. Runtime/image provenance,
-model loop, resource accounting and quota gates must be integrated before research
-runs. Monitor the submitted rerun only when the user reports its outcome.
+F-014 records the corrected `9de9317be8a3` CPU run: all 20 integration checks
+and all 10 S4 checks passed, including Python/binutils/GDB, reader/flood/reset,
+actual AgentTools dispatch, private pristine scoring and submission limits.
+Trusted oracle/schema code and pinned host dependencies are added after sealing
+the guest archive. Reports include runner/kernel/image/binary/profile/runtime
+hashes. Scripted calls validate plumbing only, not model capability.
 
-The e0875a570669 result repaired GDB Python initialization, but its test command
-expanded `$pc` in the shell and failed before later transport checks. The next
-probe quotes the expression, repeats the pending checks, and exercises actual
-AgentTools dispatch with the pristine Oracle on the host. Trusted oracle/schema
-code and pinned host dependencies are added after sealing the guest archive.
-Scripted submissions validate plumbing only; the research gate stays closed.
-Reports include runner/kernel/image/binary/profile/runtime hashes. Failed reports
-exit nonzero so Kaggle completion cannot hide a failed validation.
+The combined real-pilot runner adds resource accounting and configuration/launch
+gates, but its first GPU attempt failed at CUDA serving setup after all CPU checks
+passed again (F-015). No model loaded or episode ran. The published driver-library
+fix `0823beb` remains unverified on Kaggle. CPU reports now preserve
+`cpu_validation_passed` so a downstream build error is not mistaken for failed
+isolation. See [the current handoff](continuation.md) and [pilot guide](real_pilot.md).
+No weaker fallback or study freeze is enabled. Give the user the next launch
+link without monitoring; retrieve outputs only after user-reported completion.

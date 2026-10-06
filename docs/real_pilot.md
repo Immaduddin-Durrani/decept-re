@@ -1,5 +1,10 @@
 # Combined Kaggle pilot
 
+Status as of 2026-10-07: the first GPU attempt failed before model loading;
+the driver discovery/linking fix is on main at `0823beb`. It passed local tests
+but has not been rerun on Kaggle. Start with [the continuation guide](continuation.md)
+for evidence, launch requirements and the exact next steps.
+
 The prepared runner combines CPU VM validation, two local model probes, one real
 baseline episode and a small Tier 0 pilot. Every later stage requires checksummed
 upstream evidence. It is not a frozen main study.

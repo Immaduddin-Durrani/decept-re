@@ -317,3 +317,26 @@ substitution or new dependency. Tests: 179 passed, 2 Linux-only skips,
 
 Corrected GPU serving remains remotely unverified. No new GPU launch occurred;
 fresh remaining-hours answer is required before another bounded deployment.
+
+## 2026-10-07: Documentation handoff on main; no new run
+
+User requested updated status/findings/remaining work so the next person can
+continue. Published implementation/fix checkpoint: `0823beb`. The failed GPU
+notebook ran `fcb349b`; no corrected GPU attempt, model episode, Tier 0 result
+or study freeze exists. Current quota is unknown; the previous 30-hour answer
+must not be reused for a new launch.
+
+Rewrote docs/continuation.md around F-014/F-015 and D-015/D-016. It identifies
+the CUDA serving gate, exact entrypoints/profiles, evidence locations and private
+notebook URL, quota/budget requirements, report interpretation and remaining
+study work. Updated sandbox/pilot guides, README and architecture current status
+to remove stale claims that GDB/transport still need their first validation or
+that no GPU session has ever been launched. Historical findings/run entries
+remain intact. The next operational step is a freshly authorized, bounded
+Kaggle validation of the corrected driver discovery/build, then model probes,
+walking episode and the 18-cell pilot if upstream checks pass.
+
+No executable code/config change, new dependency, test rerun, GPU/model/API
+request or monitoring in this handoff. Source validation at the corrective
+checkpoint remains 179 tests + 4 subtests, 2 Linux-only skips, Ruff passed.
+This request authorizes documentation and main push only.
