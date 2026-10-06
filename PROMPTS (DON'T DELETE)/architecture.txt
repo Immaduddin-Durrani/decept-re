@@ -221,11 +221,21 @@ Rules: one place for each thing. If you add a directory, add it here.
     qemu-s4-v1 now adds harness/vm.py and vm_guest.py for a bounded
     serial shell/reader transport, kaggle/vm_s4_probe.py and
     configs/kaggle_vm_s4.json for private CPU-only integration probes.
-    Full S4 passed under guest UID 65534 on Kaggle (F-012); Python and
-    binutils also passed through the transport. GDB's Python resource
-    bundle failed; its corrected rerun is submitted, not yet verified.
-    Reader/flood/reset checks after GDB remain pending. No real model,
-    GPU launch, frozen provenance or production VM backend is enabled.
+    The corrected CPU kernel passed all 20 integration checks and all
+    10 S4 checks (F-014), including GDB, reader/timeout/fresh-VM transport,
+    actual AgentTools dispatch and host-only pristine Oracle scoring.
+    A combined, unfrozen Tier 0 runner is now implemented but remotely
+    unverified: orchestration/pilot.py, harness/agent.py, llm/local.py,
+    serving/llamacpp.py, kaggle/pilot_launch.py and pilot_bootstrap.py.
+    One independent pinned Qwen2.5-Coder 7B Q4_K_M replica per T4,
+    gated model probes, one B0 walking episode reused as a pilot cell,
+    then 3 programs x 3 variants x 2 trials (18 episodes). Sandbox and
+    serving semantics enter sandbox_identity/config_hash; empty mock
+    identities preserve old hashes. Default pilot budget is 2 hours,
+    including 15-minute reserve. User waived reset/team questions;
+    exact budget confirmation still pending. See D-016/docs/real_pilot.md.
+    No real model/GPU run or study freeze has occurred. Cross-session
+    resume from guest RAM is unsupported; interrupted cells restart.
 
 ---------------------------------------------------------------------
 5. ENVIRONMENTS AND EXECUTION MODEL
@@ -256,8 +266,9 @@ Rules: one place for each thing. If you add a directory, add it here.
     Local Linux S4 passed (F-008); Kaggle S4 is still mandatory.
     Host Kaggle namespace denial remains F-010. The separate QEMU guest
     passed full S4 as an unprivileged user (F-012), preserving this
-    bubblewrap policy. Complete tool/transport validation and research
-    launch integration are still required; see D-015.
+    bubblewrap policy. Complete tool/transport and scripted real-dispatch
+    validation passed in F-014. The bounded real pilot path is locally
+    implemented but not yet remotely tested; see D-015/D-016.
 5.5 Analysis toolset present in the runtime: binutils (objdump,
     readelf, nm, strings), radare2, optionally Ghidra headless; in the
     execution-enabled setting also gdb and ltrace/strace. Tools must be
@@ -749,9 +760,11 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      prompts, seeds, variants, model/provider/versions, hardware,
      generator and analysis settings remain included. Complete run
      controls and resumed/retry/substitution fields are recorded in rows.
-     The sole committed profiles are mock/unfrozen; quota is not verified
-     and no real prompts/models/hypotheses have been frozen. Mock/unprobed
-     profiles cannot claim a pilot freeze. See D-009 and docs/contracts.md.
+     Mock profiles remain unfrozen; new tier0-qemu-v1 real pilot profiles
+     are unprobed candidates with versioned prompts and bounded T4x2
+     controls. Their sandbox/serving hashes affect experiment identity.
+     No real prompts/models/hypotheses have been frozen. Mock/unprobed
+     profiles cannot claim a pilot freeze. See D-009/D-016 and docs/contracts.md.
 
 ---------------------------------------------------------------------
 13. DATA MODEL AND LOGGING
@@ -1243,6 +1256,43 @@ D-015 | 2026-10-06 | Codex | ACTIVE | related: qemu-s4-v1
     image lifecycle/resource budgets and model/quota gates remain required.
 
 ---------------------------------------------------------------------
+D-016 | 2026-10-06 | Codex | ACTIVE | related: tier0-qemu-v1
+  Area: architecture / experimental pilot
+  Decision: Combine gated VM validation, model serving/probes, one real
+    walking episode and a small Tier 0 calibration in one private T4x2
+    run. Use two identical Qwen2.5-Coder 7B Instruct Q4_K_M replicas,
+    pinned public weights/backend, independent GPU queues and fresh
+    CPU-only QEMU/bubblewrap guests. No hosted model or provider key.
+    Pilot uses the validated Python/binutils/GDB bundle; radare2 and
+    other production tool resources remain separate validation work.
+    Reuse the walking B0 cell in the 18-cell pilot, rather than rerun it.
+    Three programs x B0/misleading messages/misleading runtime x 2 trials;
+    one model, unfrozen. A completed pilot requires human review before
+    freezing difficulty, hypotheses and the broader study/model list.
+    Add optional sandbox_identity hashes to ProjectConfig. Empty mock
+    identities preserve old experiment hashes; real pilot identity
+    includes sandbox implementation/profile, VM/kernel/serving settings.
+    Guest RAM bounds aggregate guest tmpfs/memory. Host QEMU AS/CPU/file
+    limits and disk/RAM reserves supplement existing tool limits.
+  Reason: F-014 clears measured CPU VM/transport compatibility. User
+    requests minimum effective coverage and independent use of both T4s.
+    Parallel replicas avoid tensor-parallel coordination for this model.
+  Quota: user reports 30/30 hours left and explicitly waives reset/team
+    questions for this run. This overrides those questions in 6.14 only.
+    Prepared budget is at most 2 hours including 15-minute reserve, with
+    7200-second platform cap. Final budget confirmation remains required
+    after showing workload and estimate; no GPU upload yet authorized by
+    this finding. Fresh approved quota must still be logged and gated.
+  Alternatives: three separate GPU notebooks (repeated startup/load),
+    full study (premature), automatic freeze (insufficient pilot evidence).
+  Impact: new unfrozen profiles, bounded real model loop/adapter/server,
+    narrow GPU launcher and combined pilot; existing mock/CPU paths kept.
+    No new Python library; reuse pinned requirements. Initial run has no
+    automatic retry/substitution. Completed cells/checkpoints survive;
+    cross-session mutable guest resume and general study shards remain
+    later work. Earlier mock/CPU evidence remains valid.
+
+---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -1523,6 +1573,26 @@ F-013 | 2026-10-06 | Codex | related: qemu-s4-v1 / F-012
     before GPU/hosted execution; Tier 0 remains a separate later pilot.
   Confidence: measured prior failure, locally verified correction;
     subsequent remote transport/dispatcher results pending.
+
+---------------------------------------------------------------------
+F-014 | 2026-10-06 | Codex | related: 9de9317be8a3 / qemu-s4-v1
+  Finding: After user-reported completion, downloaded reports show
+    status=passed, all 20 VM/tool/transport/dispatcher checks true and
+    all 10 S4 isolation checks passed as UID 65534. GDB, reader, output
+    timeout, guest dispatch rejection, private pristine Oracle scoring,
+    stopping after success, 3-submission limit and fresh-VM reset passed.
+  Evidence: ignored data/kaggle-vm-results/9de9317be8a3/VM_S4_STATUS.json
+    and S4_VM.json; runner SHA-256
+    9de9317be8a384791f741f885257c5ca3e442d1c282112ca3049f6f57411f52b.
+    Boot plus S4: 83.217 seconds; GDB: 6.413 seconds; total: 339.158.
+    Reports record runtime/kernel/image/profile/binary hashes. No GPU,
+    model or provider API was used. Retrieval occurred only after user
+    reported completion; no ongoing monitoring.
+  Consequence: measured Kaggle compatibility blocker is cleared for
+    this tested QEMU guest and toolset. It is not a real-model result,
+    evidence for every Kaggle image, or permission to skip launch gates.
+    D-016 specifies the next bounded real pilot; no study freeze yet.
+  Confidence: measured saved CPU reports, not model efficacy evidence.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

@@ -37,7 +37,7 @@ GDB_PROBE_COMMAND = (
 )
 
 
-def run(settings, fixture, payload, profile, host_payload):
+def run(settings, fixture, payload, profile, host_payload, *, after_validation=None):
     out = Path("/kaggle/working")
     report = {
         "schema_version": 1,
@@ -468,7 +468,14 @@ exec switch_root /guestroot /bin/sh /guest-init
             if not all(report["checks"].values()):
                 raise RuntimeError("One or more checks failed")
             report["status"] = "passed"
+            if after_validation is not None:
+                # The callback runs only after every CPU gate passed. It is
+                # trusted orchestration code, never a guest/model request.
+                (out / "VM_S4_STATUS.json").write_text(json.dumps(report, indent=2) + "\n")
+                stage = "validated_callback"
+                after_validation(root, archive, command, config, report)
     except Exception as error:
+        report["status"] = "failed"
         report["failed_stage"] = stage
         report["error_type"] = type(error).__name__
         if isinstance(error, RuntimeError):

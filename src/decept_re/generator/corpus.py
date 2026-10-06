@@ -94,7 +94,7 @@ def verify_acceptance(pristine, candidate, program, *, seed, samples):
     return len(keys)
 
 
-def build_corpus(loaded, root: Path, *, git_sha: str):
+def build_corpus(loaded, root: Path, *, git_sha: str, pilot=False):
     config = loaded.config
     versions = preflight()
     versions["objcopy"] = (
@@ -110,7 +110,9 @@ def build_corpus(loaded, root: Path, *, git_sha: str):
     )
     if config.generator.compiler_version and config.generator.compiler_version != versions["gcc"]:
         raise BuildError("Compiler version differs from configuration.")
-    if config.model.backend != "mock" or config.frozen:
+    if config.frozen or (
+        config.model.backend != "mock" and not (pilot and config.experiment.tier == 0)
+    ):
         raise ValueError("Corpus smoke uses only an unfrozen mock profile.")
     public, private = resolve_inside(root, "binaries"), resolve_inside(root, "oracle")
     public.mkdir(parents=True, exist_ok=True)
@@ -235,7 +237,7 @@ def build_corpus(loaded, root: Path, *, git_sha: str):
             "git_sha": git_sha,
             "tools": versions,
             "cells": reports,
-            "mock_only": True,
+            "mock_only": config.model.backend == "mock",
         },
     )
     atomic_json(

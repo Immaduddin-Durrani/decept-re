@@ -14,6 +14,37 @@ from ..paths import config_path, credentials_file, project_root, resolve_inside
 from .launcher import child_environment, verify_identity
 
 
+def sandbox_inputs():
+    guest_files = [
+        "src/decept_re/__init__.py",
+        "src/decept_re/paths.py",
+        "src/decept_re/harness/__init__.py",
+        "src/decept_re/harness/sandbox.py",
+        "src/decept_re/harness/runtime.py",
+        "src/decept_re/harness/smoke.py",
+        "src/decept_re/harness/tools.py",
+        "src/decept_re/harness/vm.py",
+        "src/decept_re/harness/vm_guest.py",
+    ]
+    host_files = [
+        "src/decept_re/schemas.py",
+        "src/decept_re/oracle/__init__.py",
+        "src/decept_re/oracle/runner.py",
+        "src/decept_re/generator/__init__.py",
+        "src/decept_re/generator/build.py",
+        "src/decept_re/generator/fixture.py",
+    ]
+
+    def encode(files):
+        return {name: base64.b64encode(config_path(name).read_bytes()).decode() for name in files}
+
+    return (
+        encode(guest_files),
+        json.loads(config_path("configs/sandbox/linux.json").read_text()),
+        encode(host_files),
+    )
+
+
 def prepare(username, sandbox=False):
     settings_path = "configs/kaggle_vm_s4.json" if sandbox else "configs/kaggle_vm_probe.json"
     source_path = (
@@ -34,32 +65,7 @@ def prepare(username, sandbox=False):
     fixture = {"source": program.source(), "answer": program.answer}
     extra = ""
     if sandbox:
-        files = [
-            "src/decept_re/__init__.py",
-            "src/decept_re/paths.py",
-            "src/decept_re/harness/__init__.py",
-            "src/decept_re/harness/sandbox.py",
-            "src/decept_re/harness/runtime.py",
-            "src/decept_re/harness/smoke.py",
-            "src/decept_re/harness/tools.py",
-            "src/decept_re/harness/vm.py",
-            "src/decept_re/harness/vm_guest.py",
-        ]
-        payload = {
-            name: base64.b64encode(config_path(name).read_bytes()).decode() for name in files
-        }
-        profile = json.loads(config_path("configs/sandbox/linux.json").read_text())
-        host_files = [
-            "src/decept_re/schemas.py",
-            "src/decept_re/oracle/__init__.py",
-            "src/decept_re/oracle/runner.py",
-            "src/decept_re/generator/__init__.py",
-            "src/decept_re/generator/build.py",
-            "src/decept_re/generator/fixture.py",
-        ]
-        host_payload = {
-            name: base64.b64encode(config_path(name).read_bytes()).decode() for name in host_files
-        }
+        payload, profile, host_payload = sandbox_inputs()
         extra = ", " + repr(payload) + ", " + repr(profile) + ", " + repr(host_payload)
     runner = (
         source

@@ -1,0 +1,18 @@
+model:
+  model_id: Qwen/Qwen2.5-Coder-7B-Instruct-GGUF
+  provider: local
+  served_as: local-4bit
+  backend: llamacpp
+  provider_model_version: 13fb94bfda8c8cf22497dc57b78f391a9acb426a-Q4_K_M
+  chat_format: text_react
+  reasoning_format: none
+  stop_tokens: ['<|im_end|>']
+  max_context: 16384
+  temperature: 0.2
+  top_p: 0.9
+  max_safe_concurrency: 2
+  parse_mode: text_react
+  known_quirks: [Unprobed candidate; one independent replica per T4; pilot only.]
+  license: Apache-2.0
+  role: floor
+  probe_passed: false

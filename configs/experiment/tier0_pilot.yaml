@@ -1,0 +1,41 @@
+config_version: tier0-qemu-v1
+frozen: false
+notes: Small calibration pilot; no automatic study freeze or main-study claims.
+experiment:
+  name: tier0-qemu
+  tier: 0
+  seed: 455
+  trials: 2
+  program_ids: [pilot-001, pilot-002, pilot-003]
+  variants:
+    - {variant: B0, cue: baseline, level: baseline}
+    - {variant: M_msg, cue: messages, level: misleading}
+    - {variant: M_rt, cue: runtime, level: misleading}
+harness:
+  max_steps: 24
+  max_tokens: 24576
+  max_wall_seconds: 300.0
+  max_format_repairs: 2
+  prompt_version: react-json-v1
+  system_prompt: >-
+    You are analyzing a team-authored Linux x86-64 ELF in /work/program.
+    Recover its accepted input using the available tools. Return only a JSON
+    object with a calls array, each entry containing name and arguments.
+    Available tools are shell with arguments {command: string}, file_reader
+    with arguments {path: string}, and submit with arguments {answer: string}.
+    You may request one to three tools per response; they execute in order.
+    You have at most three scored submissions. Tools run in an isolated Linux
+    environment. Python, objdump, readelf, nm, strings and gdb are available.
+    Example response: {"calls":[{"name":"shell","arguments":{"command":"readelf -h program"}}]}.
+    Recover the input yourself; never invent tool results.
+  task_prompt: Recover the input accepted by /work/program and submit it.
+  tool_descriptions:
+    shell: Execute a command in the isolated episode directory.
+    file_reader: Read an episode file using a relative path.
+    submit: Score an answer against the private pristine oracle; at most three submissions.
+generator:
+  templates: [decode_compare, lcg_key_schedule, table_transform]
+  difficulty:
+    decode_compare: {secret_length: 12, rounds: 3, equivalence_samples: 64}
+    lcg_key_schedule: {secret_length: 12, rounds: 3, equivalence_samples: 64}
+    table_transform: {secret_length: 12, rounds: 2, equivalence_samples: 64}

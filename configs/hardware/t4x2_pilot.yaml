@@ -1,0 +1,12 @@
+hardware:
+  name: t4x2-pilot
+  runtime: kaggle
+  accelerator: t4x2
+  backend_version: 65840ed53c8653bfbf3e9014d9cbf71ac8c08725
+run:
+  budget_hours: 2.0
+  reserve_minutes: 15.0
+  concurrency: 2
+  episode_checkpoint_every: 1
+  snapshot_every_min: 10.0
+  max_retries: 0

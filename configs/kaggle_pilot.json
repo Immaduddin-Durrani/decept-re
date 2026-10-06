@@ -1,0 +1,37 @@
+{
+  "config_version": "tier0-qemu-v1",
+  "machine_shape": "NvidiaTeslaT4",
+  "session_timeout_seconds": 7200,
+  "budget_hours": 2.0,
+  "minimum_disk_bytes": 3000000000,
+  "minimum_setup_disk_bytes": 12000000000,
+  "minimum_available_ram_bytes": 10000000000,
+  "qemu_address_space_bytes": 6442450944,
+  "qemu_cpu_seconds": 480,
+  "episode_boot_timeout_seconds": 180,
+  "episode_cleanup_margin_seconds": 30,
+  "qemu_file_bytes": 16777216,
+  "extra_packages": ["cmake", "git", "g++", "make"],
+  "bootstrap_requirements": ["pydantic==2.13.5", "pyelftools==0.33", "PyYAML==6.0.3"],
+  "bootstrap_timeout_seconds": 300,
+  "model_probe_timeout_seconds": 60,
+  "client": {
+    "response_max_bytes": 262144,
+    "max_completion_tokens": 1024,
+    "context_margin_tokens": 64
+  },
+  "serving": {
+    "repository": "https://github.com/ggml-org/llama.cpp.git",
+    "revision": "65840ed53c8653bfbf3e9014d9cbf71ac8c08725",
+    "build_parallelism": 2,
+    "build_timeout_seconds": 1200,
+    "download_timeout_seconds": 600,
+    "startup_timeout_seconds": 180,
+    "ports": [18080, 18081],
+    "server_threads": 2,
+    "weights_file": "qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+    "weights_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/13fb94bfda8c8cf22497dc57b78f391a9acb426a/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+    "weights_sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+    "weights_bytes": 4683073536
+  }
+}

@@ -251,3 +251,28 @@ Runner SHA-256:
 `9de9317be8a384791f741f885257c5ca3e442d1c282112ca3049f6f57411f52b`.
 Private, GPU/TPU false, 1200-second session limit. Submission accepted;
 remote result is unknown. No polling performed. User will monitor and report.
+
+## 2026-10-06: VM dispatcher validation passed; combined GPU pilot prepared
+
+User reported the 9de9317be8a3 notebook completed. Retrieved saved reports:
+all 20 integration checks and all 10 S4 checks passed. GDB, reader/timeout,
+host-only pristine scoring, submission/solved limits and fresh VM reset passed.
+Boot/S4 83.217 seconds, GDB 6.413 seconds, total 339.158 seconds. F-014 records
+the result. No GPU/model requests occurred.
+
+The user requested the remaining checks/model episode/Tier 0 in one notebook.
+Reported 30/30 weekly GPU hours remaining, explicitly waived reset/team questions,
+and requested independent work on both T4s with minimum effective coverage.
+Prepared: pinned public Qwen2.5-Coder 7B Q4_K_M, two independent GPU replicas,
+3 programs x 3 variants x 2 trials = 18 cells. The first B0 cell is reused as
+the walking skeleton. Proposed budget: maximum 2 hours, 15-minute reserve,
+7200-second external session cap. Conservative planning estimate: roughly
+1-2 hours including build/download, probes, boot and episode caps; actual model
+speed is unmeasured and will be recorded. A successful pilot saves calibration
+and a freeze recommendation, never an automatic final-study freeze.
+
+GPU upload remains pending explicit confirmation of this concrete budget.
+No GPU/model request or monitoring has occurred. Local verification and source
+checkpoint will be recorded after final checks. See docs/real_pilot.md.
+Final local verification: 175 tests passed, 2 Windows/Linux-only skips,
+4 subtests passed; Ruff and diff whitespace checks passed. No GPU run yet.

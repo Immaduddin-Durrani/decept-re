@@ -261,6 +261,7 @@ class ProjectConfig(Artifact):
     experiment: ExperimentConfig
     generator: GeneratorConfig = Field(default_factory=GeneratorConfig)
     analysis: AnalysisConfig
+    sandbox_identity: dict[Identifier, ConfigHash] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def compatible_layers(self):

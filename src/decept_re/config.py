@@ -127,6 +127,8 @@ def hash_payload(config: ProjectConfig) -> dict:
     for key in ("labels", "notes", "quota", "frozen"):
         payload.pop(key)
     payload.pop("run")
+    if not payload["sandbox_identity"]:
+        payload.pop("sandbox_identity")
     payload["model"].pop("date_probed")
     payload["model"].pop("known_quirks")
     payload["model"].pop("probe_passed")

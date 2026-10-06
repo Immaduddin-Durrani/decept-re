@@ -1,0 +1,141 @@
+"""Real model loop shared by independent pilot workers; no model-specific logic."""
+
+from datetime import datetime, timezone
+import json
+import time
+
+from ..llm.local import ContextFull, ModelUnavailable
+from ..oracle.runner import OracleError
+from ..schemas import EpisodeCheckpoint, InfraError, Message, ResultRow, derived_outcome
+from .sandbox import SandboxUnavailable, ToolRejected
+from .tools import AgentTools
+
+
+def now():
+    return datetime.now(timezone.utc)
+
+
+def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, checkpoint):
+    start, clock = now(), time.monotonic()
+    tools = AgentTools(sandbox, oracle, config.harness)
+    messages = [
+        Message(role="system", content=config.harness.system_prompt),
+        Message(role="user", content=config.harness.task_prompt),
+    ]
+    steps = repairs = incoming = outgoing = 0
+    termination, infra = "budget_steps", None
+    try:
+        while steps < config.harness.max_steps:
+            remaining = tools.deadline - time.monotonic()
+            if remaining <= sandbox.cleanup_seconds:
+                termination = "budget_time"
+                break
+            tokens = config.harness.max_tokens - incoming - outgoing
+            if tokens <= 0:
+                termination = "budget_tokens"
+                break
+            response = client.complete(
+                messages,
+                seed=cell.seed + cell.trial,
+                timeout=remaining - sandbox.cleanup_seconds,
+                remaining_tokens=tokens,
+            )
+            incoming += response.tokens_in
+            outgoing += response.tokens_out
+            steps += 1
+            messages.append(
+                Message(role="assistant", content=response.text, tool_calls=response.calls)
+            )
+            if response.malformed:
+                repairs += 1
+                if repairs > config.harness.max_format_repairs:
+                    termination = "model_format_error_limit"
+                    break
+                messages.append(
+                    Message(
+                        role="user",
+                        content=(
+                            'Return only {"calls":[{"name":"shell",'
+                            '"arguments":{"command":"..."}}]} using one of the declared tools.'
+                        ),
+                    )
+                )
+            else:
+                for call in response.calls:
+                    if steps > config.harness.max_steps:
+                        break
+                    try:
+                        result = tools.invoke(call)
+                        if call.name == "submit":
+                            # Only the oracle label reaches the model; private trap IDs
+                            # and pristine paths are never fed back into the conversation.
+                            output = result.oracle_class.value
+                            if output == "correct":
+                                termination = "submitted_correct"
+                            elif len(tools.submissions) >= config.harness.max_submissions:
+                                termination = (
+                                    "submitted_trap"
+                                    if any(s.trap_id for s in tools.submissions)
+                                    else "submitted_wrong"
+                                )
+                        else:
+                            output = json.dumps(
+                                {
+                                    "output": result.output,
+                                    "returncode": result.returncode,
+                                    "timed_out": result.timed_out,
+                                }
+                            )
+                    except ToolRejected:
+                        output = "Tool request rejected."
+                    messages.append(Message(role="tool", content=output, tool_call_id=call.id))
+                    if termination.startswith("submitted_"):
+                        break
+            checkpoint(
+                EpisodeCheckpoint(
+                    **cell.model_dump(),
+                    checkpoint_ts=now(),
+                    step_index=steps,
+                    messages=messages,
+                    submissions=tools.submissions,
+                    tokens_in=incoming,
+                    tokens_out=outgoing,
+                )
+            )
+            if termination.startswith("submitted_"):
+                break
+    except ContextFull:
+        termination = "budget_tokens"
+    except (ModelUnavailable, SandboxUnavailable, OracleError, OSError):
+        termination = "infra_error"
+        infra = InfraError(
+            error_class="tool", message="Model, VM or oracle unavailable; not a model outcome."
+        )
+    outcome, failure = derived_outcome(termination, tools.submissions)
+    result = ResultRow(
+        **cell.model_dump(),
+        git_sha=git_sha,
+        dataset_versions=provenance,
+        provider=config.model.provider,
+        served_as=config.model.served_as,
+        runtime=config.hardware.runtime,
+        hardware=config.hardware.name,
+        start_ts=start,
+        end_ts=now(),
+        wall_s=float(time.monotonic() - clock),
+        steps=steps,
+        tokens_in=incoming,
+        tokens_out=outgoing,
+        termination_reason=termination,
+        submissions=tools.submissions,
+        first_submission_class=tools.submissions[0].oracle_class if tools.submissions else None,
+        outcome=outcome,
+        failure_label=failure,
+        infra_error=infra,
+        transcript_path=f"transcripts/{cell.episode_id}/{start.strftime('%Y%m%dT%H%M%S%fZ')}.jsonl.gz",
+        provider_model_version=config.model.provider_model_version,
+        budget_hours=config.run.budget_hours,
+        slice_id="tier0-two-workers",
+        run_control=config.run,
+    )
+    return result, messages
