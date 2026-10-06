@@ -276,3 +276,13 @@ No GPU/model request or monitoring has occurred. Local verification and source
 checkpoint will be recorded after final checks. See docs/real_pilot.md.
 Final local verification: 175 tests passed, 2 Windows/Linux-only skips,
 4 subtests passed; Ruff and diff whitespace checks passed. No GPU run yet.
+
+## 2026-10-06: Approved bounded T4x2 deployment
+
+At 16:12:02 UTC the user approved deployment of the concrete two-hour maximum
+pilot previously shown. Quota answer for this same pending launch: 30/30 hours
+remaining. Record asked_at/approval checkpoint as 2026-10-06T16:12:02+00:00.
+Budget 2.0 hours, shutdown reserve 15 minutes, Kaggle session cap 7200 seconds,
+18 planned cells, two independent T4 replicas. Reset/team questions were
+explicitly waived by the user. No hosted keys or provider requests are involved.
+After submission, hand the link to the user without polling the remote run.

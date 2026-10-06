@@ -233,7 +233,8 @@ Rules: one place for each thing. If you add a directory, add it here.
     serving semantics enter sandbox_identity/config_hash; empty mock
     identities preserve old hashes. Default pilot budget is 2 hours,
     including 15-minute reserve. User waived reset/team questions;
-    exact budget confirmation still pending. See D-016/docs/real_pilot.md.
+    user approved the exact 2-hour maximum for deployment on 2026-10-06.
+    See D-016/docs/real_pilot.md; remote model/pilot results remain pending.
     No real model/GPU run or study freeze has occurred. Cross-session
     resume from guest RAM is unsupported; interrupted cells restart.
 
