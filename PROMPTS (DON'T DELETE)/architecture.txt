@@ -235,8 +235,12 @@ Rules: one place for each thing. If you add a directory, add it here.
     including 15-minute reserve. User waived reset/team questions;
     user approved the exact 2-hour maximum for deployment on 2026-10-06.
     See D-016/docs/real_pilot.md; remote model/pilot results remain pending.
-    The approved GPU pilot is submitted; actual model execution/results
-    remain unverified and the study is not frozen. Cross-session
+    The approved GPU pilot failed at serving CMake generation after all
+    CPU checks passed (F-015). Both T4s and CUDA toolkit were present;
+    no model loaded or episode ran. Explicit real driver-library
+    discovery/linking and an earlier serving preflight are implemented;
+    the corrected GPU run remains unlaunched and the study is not frozen.
+    Cross-session
     resume from guest RAM is unsupported; interrupted cells restart.
 
 ---------------------------------------------------------------------
@@ -1595,6 +1599,35 @@ F-014 | 2026-10-06 | Codex | related: 9de9317be8a3 / qemu-s4-v1
     evidence for every Kaggle image, or permission to skip launch gates.
     D-016 specifies the next bounded real pilot; no study freeze yet.
   Confidence: measured saved CPU reports, not model efficacy evidence.
+
+---------------------------------------------------------------------
+F-015 | 2026-10-06 | Codex | related: d25edf678e1d / tier0-qemu-v1
+  Finding: User reported failed GPU pilot; retrieved saved outputs show
+    Tesla T4 x2 (15360 MiB each), CUDA 12.8.93, all 20 CPU integration
+    checks and S4 passed. Serving CMake generation then failed because
+    ggml-cuda links CUDA::cuda_driver but that imported target was absent.
+    Model weights were not downloaded, no model server/probe/episode or
+    Tier 0 result ran. Notebook conversion SyntaxWarnings are unrelated.
+  Evidence: ignored data/kaggle-pilot-results/d25edf678e1d/ holds
+    SERVING_BUILD.log, launch.json, VM_GATE.json, VM_S4_STATUS.json and
+    COMBINED_STATUS.json. Source commit fcb349b. CUDA compiler and host
+    GCC 13.3.0 detection succeeded; CMake failed at
+    ggml/src/ggml-cuda/CMakeLists.txt:181, before compilation. Notebook
+    log ended around 356 seconds; actual quota charge is not measured.
+  Consequence: resolve a real x86-64 driver shared library from declared
+    system paths or ldconfig cache, reject toolkit stubs/non-ELF files,
+    explicitly pass CUDA_cuda_driver_LIBRARY to CMake and supply only
+    its trusted directory to the server loader. Add serving preflight
+    before repeating full CPU checks and save driver path/hash. Include
+    serving implementation in experiment identity; keep pinned backend,
+    weights, isolation, two-worker allocation and budgets intact. Add
+    cpu_validation_passed to distinguish downstream build failure from
+    failed isolation. Local verification: 179 tests, 2 Linux-only skips,
+    4 subtests, Ruff passed. Corrected remote serving remains unverified.
+    No GPU relaunch; fresh remaining quota is required for a new run.
+  Confidence: measured missing CMake driver target; exact library path
+    and whether scrubbed loader paths caused discovery failure are
+    unmeasured until the corrected preflight runs. No agent failure.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

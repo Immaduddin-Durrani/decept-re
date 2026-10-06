@@ -21,6 +21,13 @@
     "context_margin_tokens": 64
   },
   "serving": {
+    "driver_library_candidates": [
+      "/usr/lib64-nvidia/libcuda.so.1",
+      "/usr/local/nvidia/lib64/libcuda.so.1",
+      "/usr/local/nvidia/lib/libcuda.so.1",
+      "/usr/lib/x86_64-linux-gnu/libcuda.so.1",
+      "/lib/x86_64-linux-gnu/libcuda.so.1"
+    ],
     "repository": "https://github.com/ggml-org/llama.cpp.git",
     "revision": "65840ed53c8653bfbf3e9014d9cbf71ac8c08725",
     "build_parallelism": 2,

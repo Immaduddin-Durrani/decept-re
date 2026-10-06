@@ -3,11 +3,45 @@
 from contextlib import contextmanager
 import hashlib
 import os
+from pathlib import Path
 import re
 import signal
 import subprocess
 import time
 import urllib.request
+
+
+def cuda_driver_library(settings):
+    """Resolve a real system driver, not a toolkit stub or inherited search path."""
+    candidates = list(settings["driver_library_candidates"])
+    try:
+        cache = subprocess.run(
+            ["/sbin/ldconfig", "-p"],
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=10,
+            env={"PATH": os.defpath, "LC_ALL": "C"},
+        )
+        candidates.extend(re.findall(r"^\s*libcuda\.so\.1\s+[^\n]*=>\s+(\S+)", cache.stdout, re.M))
+    except (OSError, subprocess.SubprocessError):
+        pass
+    for name in candidates:
+        path = Path(name)
+        if not path.is_absolute() or not path.is_file():
+            continue
+        real = path.resolve()
+        if "stubs" in real.parts:
+            continue
+        with real.open("rb") as stream:
+            header = stream.read(20)
+        if (
+            header[:6] == b"\x7fELF\x02\x01"
+            and int.from_bytes(header[16:18], "little") == 3
+            and int.from_bytes(header[18:20], "little") == 62
+        ):
+            return real
+    raise RuntimeError("Real x86-64 NVIDIA driver library was not found; CUDA build cannot start")
 
 
 def download(url, destination, expected, *, timeout, max_bytes):
@@ -28,7 +62,13 @@ def download(url, destination, expected, *, timeout, max_bytes):
 
 
 def build(settings, root, log):
-    env = {"PATH": os.defpath + ":/usr/local/cuda/bin", "LC_ALL": "C", "HOME": str(root)}
+    driver = cuda_driver_library(settings)
+    env = {
+        "PATH": os.defpath + ":/usr/local/cuda/bin",
+        "LC_ALL": "C",
+        "HOME": str(root),
+        "LD_LIBRARY_PATH": str(driver.parent),
+    }
     backend = root / "llama"
     commands = [
         ["git", "init", str(backend)],
@@ -42,6 +82,7 @@ def build(settings, root, log):
             "-B",
             str(backend / "build"),
             "-DGGML_CUDA=ON",
+            f"-DCUDA_cuda_driver_LIBRARY:FILEPATH={driver}",
             "-DCMAKE_CUDA_ARCHITECTURES=75",
             "-DCMAKE_BUILD_TYPE=Release",
             "-DLLAMA_CURL=OFF",
@@ -93,6 +134,7 @@ def build(settings, root, log):
 @contextmanager
 def servers(binary, weights, model, settings, root, logs):
     processes, handles = [], []
+    driver = cuda_driver_library(settings)
     try:
         for gpu, port in enumerate(settings["ports"]):
             env = {
@@ -100,6 +142,7 @@ def servers(binary, weights, model, settings, root, logs):
                 "LC_ALL": "C",
                 "HOME": str(root),
                 "CUDA_VISIBLE_DEVICES": str(gpu),
+                "LD_LIBRARY_PATH": str(driver.parent),
             }
             handle = (logs / f"server-{gpu}.log").open("wb")
             handles.append(handle)

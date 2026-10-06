@@ -24,7 +24,7 @@ from ..llm.local import ContextFull, LocalClient
 from ..oracle.runner import Oracle
 from ..paths import config_path, resolve_inside
 from ..schemas import ManifestRow, Message, RunState, canonical_json
-from ..serving.llamacpp import build, servers
+from ..serving.llamacpp import build, servers, cuda_driver_library
 from .merge import merge_results
 from .storage import append_row, atomic_bytes, atomic_json, save_transcript, verify_done, write_done
 
@@ -82,6 +82,7 @@ def identity(settings, vm_settings, profile):
                     "src/decept_re/harness/agent.py",
                     "src/decept_re/harness/tools.py",
                     "src/decept_re/llm/local.py",
+                    "src/decept_re/serving/llamacpp.py",
                     "src/decept_re/orchestration/pilot.py",
                 )
             )
@@ -522,6 +523,16 @@ def run(launch):
                 "config_hash": loaded.config_hash,
                 "budget_hours": loaded.config.run.budget_hours,
                 "reserve_minutes": loaded.config.run.reserve_minutes,
+            },
+        )
+        final["stage"] = "serving_preflight"
+        driver = cuda_driver_library(settings["serving"])
+        atomic_json(
+            out / "SERVING_ENV.json",
+            {
+                "driver_library": str(driver),
+                "driver_sha256": hashlib.sha256(driver.read_bytes()).hexdigest(),
+                "cmake_driver_cache_variable": "CUDA_cuda_driver_LIBRARY",
             },
         )
         privilege = [] if __import__("os").geteuid() == 0 else ["sudo", "-n"]

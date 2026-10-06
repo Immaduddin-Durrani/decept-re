@@ -468,6 +468,7 @@ exec switch_root /guestroot /bin/sh /guest-init
             if not all(report["checks"].values()):
                 raise RuntimeError("One or more checks failed")
             report["status"] = "passed"
+            report["cpu_validation_passed"] = True
             if after_validation is not None:
                 # The callback runs only after every CPU gate passed. It is
                 # trusted orchestration code, never a guest/model request.

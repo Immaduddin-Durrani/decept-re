@@ -49,3 +49,10 @@ the user reports completion. Inspect COMBINED_STATUS.json, VM_GATE.json,
 MODEL_PROBE.json, WALK_RESULT.json and PILOT_STATUS.json rather than relying
 on Kaggle's completion badge. A successful pilot produces a review recommendation;
 it never freezes hypotheses, difficulty or the final model list automatically.
+
+The first GPU attempt passed CPU validation but failed CMake generation at a
+missing CUDA::cuda_driver target. The corrected runner discovers and validates
+the real driver library before CPU checks, records its path/hash, passes it
+explicitly to CMake, and uses its trusted directory when loading both servers.
+It rejects stub libraries and never inherits arbitrary loader search paths.
+The corrected serving build still requires a new Kaggle validation (F-015).

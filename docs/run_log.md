@@ -295,3 +295,25 @@ Kaggle normalized the title to a different slug; use the API-returned URL above.
 Private, T4x2 requested, GPU true/TPU false, 7200-second cap. Submission accepted;
 actual allocation, model execution and pilot outcome remain unknown. No status
 polling or output retrieval occurred. User will monitor and report completion.
+
+## 2026-10-06: GPU pilot failed before model loading; driver discovery fixed
+
+After the user pasted the failure, retrieved the completed run's outputs once.
+Both T4s were allocated and all 20 CPU VM/dispatcher checks passed again.
+CUDA 12.8.93 and GCC 13.3.0 were detected. CMake generation failed because
+the CUDA::cuda_driver imported target was missing. No compilation, model
+download, model probe or episode ran. Conversion SyntaxWarnings were unrelated.
+Notebook log ended around 356 seconds; do not infer remaining quota from that.
+
+The fix discovers a real x86-64 driver shared library in declared system paths
+or loader cache, rejects stubs/non-ELF candidates, passes its path explicitly
+to CMake and exposes only its trusted library directory to the server loader.
+Serving preflight runs before repeating CPU validation, records the driver
+path/hash, and stops early if the library is unavailable. CPU reports now
+preserve a separate cpu_validation_passed flag for downstream failures.
+Serving implementation affects config identity. No weaker sandbox, backend
+substitution or new dependency. Tests: 179 passed, 2 Linux-only skips,
+4 subtests; Ruff passed. F-015 records evidence and limits.
+
+Corrected GPU serving remains remotely unverified. No new GPU launch occurred;
+fresh remaining-hours answer is required before another bounded deployment.
