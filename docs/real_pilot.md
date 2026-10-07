@@ -2,7 +2,9 @@
 
 Status as of 2026-10-07: the first GPU attempt failed before model loading;
 the driver discovery/linking fix is on main at `0823beb`. It passed local tests
-but has not been rerun on Kaggle. Start with [the continuation guide](continuation.md)
+and a corrected run was submitted from source `e736a27` on 2026-10-07 under
+`muhammadhamzakashif/decept-re-tier-0-pilot-087720b2f7e3`. Its runtime/results
+remain unknown; await user-reported completion before retrieval. Start with [the continuation guide](continuation.md)
 for evidence, launch requirements and the exact next steps.
 
 The prepared runner combines CPU VM validation, two local model probes, one real
@@ -60,4 +62,5 @@ missing CUDA::cuda_driver target. The corrected runner discovers and validates
 the real driver library before CPU checks, records its path/hash, passes it
 explicitly to CMake, and uses its trusted directory when loading both servers.
 It rejects stub libraries and never inherits arbitrary loader search paths.
-The corrected serving build still requires a new Kaggle validation (F-015).
+The submitted run will supply corrected serving validation if its gates pass;
+acceptance alone is not a pass (F-015/F-017).

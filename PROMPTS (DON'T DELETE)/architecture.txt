@@ -242,8 +242,10 @@ Rules: one place for each thing. If you add a directory, add it here.
     the corrected GPU run remains unlaunched and the study is not frozen.
     Published corrective checkpoint is 0823beb. Local verification:
     179 tests plus 4 subtests, 2 Linux-only skips on Windows, Ruff passed.
-    As of 2026-10-07, current remaining quota is unknown. User requests
-    documentation/main push only; no Kaggle launch or monitoring.
+    At the earlier 2026-10-07 documentation checkpoint, remaining quota
+    was unknown and the request covered documentation/main push only.
+    Later quota and corrected submission are recorded below and in F-017;
+    monitoring remains prohibited.
     docs/continuation.md gives evidence, entrypoints, report checks and
     next steps. Cross-session resume from guest RAM is unsupported;
     interrupted cells restart.
@@ -257,13 +259,14 @@ Rules: one place for each thing. If you add a directory, add it here.
     docs/study_prerequisites.md records scope and synthetic limitations.
     These are local utilities, not a general study runner or study freeze.
     Synthetic coverage is below nominal; interval validation/refinement
-    remains required before freeze (F-016). No corrected GPU run launched.
+    remains required before freeze (F-016).
     The user then reported 25 GPU hours left and authorized efficient use
     of the previously shown two-hour/15-minute-reserve/18-cell pilot.
     Quota timestamp is 2026-10-07T09:52:28+00:00. Live isolated account
     verification identifies muhammadhamzakashif on this machine; prior
     account details are historical. Prepare a committed immutable source
-    snapshot for the narrow launcher; submission/results remain pending.
+    snapshot for the narrow launcher. Kaggle accepted corrected pilot
+    087720b2f7e3 at source e736a27; runtime/results remain unverified.
     No main push approval or monitoring is inferred from this launch.
 
 ---------------------------------------------------------------------
@@ -1681,6 +1684,26 @@ F-016 | 2026-10-07 | Codex | related: study-prerequisites-v1 / base f163a47
     production tools and Tier 2 analysis remain pending. No study frozen,
     real-model outcome, GPU launch, hosted request or new dependency.
   Confidence: measured local tests and stated synthetic scenario only.
+
+---------------------------------------------------------------------
+F-017 | 2026-10-07 | Codex | related: e736a27 / tier0-qemu-v1
+  Finding: User reports 25 GPU hours remaining and requests efficient use.
+    The previously shown 2-hour maximum including 15-minute reserve and
+    18-cell/two-worker pilot is submitted through the isolated launcher.
+    Live token identity is muhammadhamzakashif; no global settings changed.
+    Kaggle accepted the private GPU kernel; no completion or outcome is
+    claimed. The corrected CUDA serving path remains remotely unverified.
+  Evidence: API-returned ref /code/muhammadhamzakashif/
+    decept-re-tier-0-pilot-087720b2f7e3; standalone runner SHA-256
+    087720b2f7e338617155539bdb14c7ceec89314f460007e32f5452bbc0733a85.
+    Quota answer timestamp 2026-10-07T09:52:28+00:00; docs/run_log.md
+    records budget, source and URL. Prelaunch local checks: 237 tests plus
+    4 subtests, 2 Linux-only skips on macOS, Ruff and diff checks passed.
+  Consequence: await user-reported completion/failure before retrieval.
+    Do not poll, monitor, relaunch or assume hours actually charged.
+    Main push approval remains pending. No automatic study freeze;
+    completed/pending cells and serving/model gates require report review.
+  Confidence: measured account verification and API submission only.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

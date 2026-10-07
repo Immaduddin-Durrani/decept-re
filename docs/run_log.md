@@ -376,3 +376,15 @@ the immutable snapshot; main push approval remains pending and is not needed
 for the launcher's embedded snapshot. Launch only this narrow pilot, provide
 the API-returned link, and retrieve outputs after user-reported completion.
 The launch result is not yet known.
+
+Submission accepted by Kaggle on 2026-10-07 from source commit `e736a27`.
+API-returned kernel ref:
+`/code/muhammadhamzakashif/decept-re-tier-0-pilot-087720b2f7e3`.
+[Private notebook](https://www.kaggle.com/code/muhammadhamzakashif/decept-re-tier-0-pilot-087720b2f7e3).
+Runner SHA-256:
+`087720b2f7e338617155539bdb14c7ceec89314f460007e32f5452bbc0733a85`.
+The API normalized the title to a different slug; use the returned ref rather
+than guessing from staged metadata. Acceptance is not evidence of runtime
+completion, serving success or model outcomes. No status polling occurred.
+Budget-stop may leave some of the planned 18 cells pending. User reports the
+result before outputs are retrieved. Main has not been pushed.

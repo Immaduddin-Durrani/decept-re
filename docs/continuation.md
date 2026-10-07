@@ -19,7 +19,7 @@ unverified gate. No real model episode or Tier 0 result exists yet.**
 | First two-T4 GPU pilot | Both T4s and CUDA 12.8.93 detected; all CPU checks passed again; CMake failed before model loading, F-015 |
 | Corrective source | `0823beb`, already pushed to main: explicit real NVIDIA driver discovery/linking and early serving preflight |
 | Local validation at that source | 179 tests + 4 subtests passed; 2 Linux-only checks skipped on Windows; Ruff passed |
-| Corrected Kaggle attempt | **Not launched**; current quota unknown; study unfrozen |
+| Corrected Kaggle attempt | **Submitted 2026-10-07**, source `e736a27`, kernel `muhammadhamzakashif/decept-re-tier-0-pilot-087720b2f7e3`; runtime/results unknown, study unfrozen |
 
 The failed [GPU notebook](https://www.kaggle.com/code/zalzalakhan/decept-re-tier-0-pilot-d25edf678e1d)
 ran source `fcb349b`, not the corrected source. Its CMake error was a missing
@@ -80,6 +80,10 @@ use the screenshot as an execution-ready shard. Tier 1 has six arms and a smalle
 corpus as specified in architecture section 2.
 
 ## Resume order when requested
+
+The corrected pilot is currently submitted. Wait for user-reported completion
+or failure, then continue at step 4 to retrieve the reports for the exact
+API-returned ref above. Do not launch another run or poll this one.
 
 Local update 2026-10-07: [study prerequisites](study_prerequisites.md) now
 provide deterministic manifest slicing and strict Tier 1 bootstrap analysis.
