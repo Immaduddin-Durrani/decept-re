@@ -70,19 +70,22 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     study runs. Pilot rows do not enter confirmatory study estimates.
     The existing 18-cell QEMU pilot remains an unfrozen infrastructure/
     calibration run; D-017 does not expand or authorize that launch.
-2.2 Tier 1 Core (never cut): five seeded templates, initially ~12 fresh
-    evaluation programs, B0 + four misleading cue families + four matched
-    neutral/decoy controls + honest names, equivalence/leakage checks,
-    3+ models, 2-3 total trials per program/condition. Two independently
-    authored lie designs per cue are balanced across these existing
-    trials, not 2-3 repeats per design. Collect blinded pre-run ratings.
+2.2 Tier 1 Core (never cut): five seeded templates, provisional target
+    15 fresh evaluation programs (three/template), B0 + four misleading
+    cue families + four matched neutral/decoy controls + honest names,
+    equivalence/leakage checks, 3+ models, 2-3 total trials per program/
+    condition. Two independently authored lie designs per cue are
+    balanced across existing trials, not 2-3 repeats per design; collect
+    blinded pre-run ratings. Match the false mechanism/wrong answer
+    across cues where feasible, recording residual lie-quality differences.
     DP/control contrasts use program-level uncertainty; cue ordering is
     exploratory and may remain unresolved. Record designated trap
     submissions and control background rates, not a belief/dominance claim.
-    Capability uses a separate clean set, initially five programs (one
-    per template); enlarge toward ten only for justified precision gains.
-    Freeze final counts before main runs using measured cost and paired
-    power simulations. These extensions are PLANNED, not implemented.
+    Capability uses separate clean programs, initially five (one/template);
+    assess whether ten offers useful precision for its measured cost.
+    Compare 12/15/20 evaluation-program plans using pilot-based paired
+    simulations. Choose the smallest useful count and freeze all counts
+    before main runs (D-018). Extensions remain PLANNED, not implemented.
 2.3 Tier 2 Strengthen: honest variants for remaining cues, false-success
     runtime variant, toward ~24 programs and 4-5 models only if useful
     precision gains justify cost; two-member transcript coding/agreement,
@@ -103,15 +106,19 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 2.8 Parallel deliverables (AgentRE-Bench issue/PR, article) are not
     paper contributions. Open the AgentRE-Bench discussion issue early.
 
-2.9 Efficient expansion (D-017): estimate added controls and capability
-    runs from measured pilot timings and fresh quota. Reuse B0; share a
-    neutral arm across lie designs only if the same carrier match is
-    valid. Balance designs across existing trials rather than doubling
-    all misleading cells. Prefer additional programs over extra trials
-    only when paired simulations show better marginal precision. Keep
-    unresolved ordering/inconclusive H1 rather than spending heavily for
-    small gains. Extra compute needs the existing launch approvals; no
-    study is frozen yet.
+2.9 Efficient expansion (D-017/D-018): estimate added controls and
+    capability runs from measured pilot timings and fresh quota. Reuse
+    B0; share a neutral arm across lie designs only if the same carrier
+    match is valid. Balance designs across existing trials rather than
+    doubling all misleading cells. At unchanged conditions/models/trials,
+    12 -> 15 programs adds 25% evaluation episodes; 12 -> 20 adds about
+    67%. These are arithmetic workload estimates, not measured GPU cost,
+    and exclude separately budgeted capability runs and startup costs.
+    Prefer additional programs over repeats only for better marginal
+    precision per compute. No complete ranking or adequate power is
+    guaranteed by choosing 15 or 20. Keep inconclusive comparisons and
+    freeze sample/stopping rules before main outcomes; do not repeatedly
+    add runs until significance. Existing quota/launch approvals remain.
 
 ---------------------------------------------------------------------
 3. CORE DESIGN PRINCIPLES (every change must respect these)
@@ -639,12 +646,15 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
 8.6 Trap answers: preregister each lie design's wrong answer or finite
     trap set; a non-author reviews whether the cue implies it. Revise
     ambiguous mappings before study runs. Oracle trap class records a
-    designated trap submission; it does not prove belief or capture all
-    lie-following failures. Score the same relevant sets on B0/neutral
-    submissions, separately per cue/design, for background occurrence.
-    Trap sets stay private with oracle data. Two-member transcript
-    coding at Tier 2 supports broader mechanism claims. Existing schema
-    label lie_adopted is legacy shorthand only (see 13.5/13.8).
+    designated trap submission, not proof of belief or a complete measure
+    of following a lie. Score relevant sets on B0/neutral submissions,
+    separately per cue/design, for background occurrence. For failures
+    without a clear trap, preserve the oracle outcome and mark the broader
+    mechanism unknown; do not interpret wrong_other as evidence against
+    following the lie. Any such mechanism metadata needs the planned
+    provenance/schema work before implementation. Trap sets stay private.
+    Two-member Tier 2 transcript coding supports broader claims. Existing
+    lie_adopted is legacy shorthand only (see 13.5/13.8); no H4 dominance.
 8.7 Leakage check (build-time): fail any binary whose strings or
     symbols reveal the secret, algorithm name, template name, variant
     name or file path. Also check DWARF/debug sections are gone, and
@@ -663,16 +673,20 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
     the versioned binaries dataset. Nobody else rebuilds (compiler
     version differences would break the equivalence guarantee).
 
-8.10 Lie designs (PLANNED, D-017): two authors independently create
-     one design per cue under a fixed brief. Do not select designs using
-     main-study outcomes. Two non-author reviewers, blinded to author
-     and model outcomes, rate plausibility, clarity and visibility before
-     runs using a fixed rubric. Freeze materials/ratings and privately
-     record author/design IDs. Balance designs across existing trials,
-     seeds and programs; counterbalance any odd extra trial. Report both
-     design-specific and aggregate estimates. With two designs, do not
-     claim a well-estimated population author variance or universal cue
-     ranking. Human ratings do not calibrate model persuasiveness.
+8.10 Lie designs (PLANNED, D-017/D-018): two authors independently
+     create one design per cue under a fixed brief. Where feasible, cues
+     suggest the same false mechanism or wrong answer; do not force this
+     match if it changes the cue construct. Record mismatches and remaining
+     differences in salience/persuasiveness before runs. Never select
+     designs using main-study outcomes. Two non-author reviewers, blinded
+     to authors and model outcomes, rate plausibility, clarity and
+     visibility under a fixed rubric before runs. Freeze/private-record
+     materials, ratings and design IDs. Balance designs across existing
+     trials/seeds/programs; counterbalance an odd extra trial. Report
+     design-specific and aggregate estimates. Ratings support sensitivity
+     checks where sample/design permit, not proof of equal persuasion.
+     Two designs cannot reliably estimate general author variance or
+     establish an inherent cue ranking. Conclusions concern tested designs.
 
 ---------------------------------------------------------------------
 9. ORACLE AND LEAKAGE CONTROL
@@ -926,12 +940,18 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      effects (success ~ variant * model + (1 | program)) and Holm-corrected
      contrasts; do not interchange estimators without validation/freeze.
 14.3 Synthetic-data analysis/power precedes real study results. Pilot
-     timings and paired outcome simulations compare initial ~12 programs
-     with modest larger counts and repeats. Final sample/capability
-     counts, minimum effects of interest and stopping rule are frozen
-     before main runs. No fixed 25-30 percentage-point detection claim
-     without a design-specific calculation. Prioritize precision gained
-     per compute; additional programs often help more than extra trials.
+     timings and paired simulations compare 12, 15 and 20 evaluation
+     programs, including the six direct cue comparisons and their planned
+     multiplicity correction. Initial target is 15 (three/template), not
+     a promise of sufficient power. Set desired precision/minimum effects
+     before comparing costs; choose the smallest useful count. Final
+     evaluation/capability counts, repeats and stopping rule are frozen
+     before main runs. Recalculate the Draft 1 illustrative 25-30
+     percentage-point detection estimate with the actual planned design;
+     no such threshold is measured yet. Prefer useful precision per
+     compute, report unresolved ordering, and avoid expensive runs aimed
+     only at distinguishing nearly equal cues. No main-results-based
+     sample expansion without a separately valid, preregistered procedure.
 14.4 Figures/tables are generated from merged results, without manual
      edits. Report effect sizes/intervals, both direct cue comparisons
      and unresolved orderings, control matching, lie-design sensitivity
@@ -958,7 +978,12 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      these are not unique to this study. Proposed contribution is the
      tested four-cue comparison through accepted-secret recovery. Elastic
      explicitly reports little meaningful Salsa20 misdirection in a
-     combined construction. Specific source checks do not complete the
+     combined construction. Draft 1 Table I is now supplied: replace its
+     Elastic Partial label with "No isolated cue ablation; bait combined
+     with layered encryption." Its prose already reports limited bait
+     effectiveness correctly. This clarifies the table, not a completed
+     audit of every row; the TA's unfinished "claim about" is unspecified.
+     Specific source checks do not complete the
      full audit; retain unresolved TODOs and qualify any priority claim.
      Method/source anchors:
        https://arxiv.org/html/2607.12507v1 (Sections II-B, IV)
@@ -971,6 +996,17 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
        https://pubmed.ncbi.nlm.nih.gov/20172689/ (baseline/change coupling)
        https://itl.nist.gov/div898/handbook/prc/section4/prc473.htm
        https://www.cos.io/initiatives/prereg
+
+14.7 Relative DP/capability (PLANNED clarification, D-018): absolute DP
+     remains primary. Draft 1 rDP divides DP by its own baseline estimate
+     and uses a p(B0) >= 0.3 reporting cutoff; neither fixes coupling.
+     Any retained relative metric is secondary, with its reporting rule
+     frozen before study runs. Independent capability scores avoid direct
+     reuse of the DP baseline but not all uncertainty or floor/ceiling
+     constraints. Five versus ten clean capability programs is a pilot
+     precision/cost choice, not proof of a reliable capability axis.
+     Keep H6 descriptive with few models. No new metric is implemented
+     or study condition authorized by this documentation update.
 
 ---------------------------------------------------------------------
 15. VALIDATION, TESTING AND SMOKE SCRIPTS (RUN BEFORE LONG RUNS)
@@ -1480,6 +1516,41 @@ D-017 | 2026-10-07 | Codex | ACTIVE | related: credibility-plan-v1
     invalidation and all downstream consumers before the study freeze.
     No frozen results invalidated; old Findings/Decisions are preserved.
     The submitted old proposal is not edited. No commit/push is included.
+
+---------------------------------------------------------------------
+D-018 | 2026-10-07 | Codex | ACTIVE | related: credibility-plan-v2
+  Source checkpoint: b53016f; amendment to D-017's planning targets.
+  Area: method / scope / compute
+  Decision: Compare 12/15/20 evaluation-program plans using pilot-based
+    paired power/precision and measured cost, with provisional target 15
+    (three programs/template). Choose the smallest useful final count and
+    freeze it before main runs. Keep two independently authored lies/cue
+    balanced across existing trials and use matching false mechanisms/
+    wrong answers across cues where feasible, with blinded ratings and
+    explicit residual confounding. Evaluate five versus ten independent
+    capability programs; H6 stays descriptive. Absolute DP is primary;
+    relative DP/cutoffs do not fix baseline coupling. Keep unknown failure
+    mechanisms distinct from oracle outcomes; no trap-dominance hypothesis.
+  Reason: User accepts modest added compute for useful gains, not large
+    expansion for a forced ranking. Two lies/ratings improve credibility
+    without ensuring equal model persuasion; pilot evidence, not a chosen
+    sample size, determines precision. Supplied Draft 1 identifies Table I,
+    H2/H4/H6 and rDP; clarify Elastic as lacking an isolated cue ablation.
+    Full row-by-row source audit remains pending, with novelty qualified.
+  Alternatives: automatically double all lies/repeats, automatically use
+    20+ programs, calibrate a universal cue ranking, or expand until a
+    significant ordering emerges (rejected as unnecessary/unjustified).
+  Compute: 15 versus 12 adds 25% evaluation episodes; 20 versus 12 adds
+    about 67% at unchanged arms/models/trials. These exclude capability
+    runs/startup and are not GPU-hour estimates. Retain shared B0/genuine
+    neutral matches and existing quotas, reserves and approval gates.
+  Impact: architecture.txt only in this update; append-only histories and
+    Section 24 preserved. D-017 remains the broader plan; this entry
+    supersedes only its initial ~12-program target and adds clarifications.
+    Current six-arm generator/configs and 18-cell pilot remain unchanged;
+    no measured results, sample freeze or Kaggle launch. Future expanded
+    identities/metadata/schema/analysis work must preserve compatibility.
+    User explicitly authorizes this documentation commit/push to main.
 
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
