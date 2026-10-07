@@ -5,7 +5,9 @@ the next attempt from `e736a27`, kernel
 `muhammadhamzakashif/decept-re-tier-0-pilot-087720b2f7e3`, passed driver discovery,
 CMake generation and CPU isolation, then hit the 1,200-second compile deadline
 at approximately 44% build progress. No model loaded and no episode ran.
-Local build-efficiency corrections are prepared; remote verification is pending.
+The user approved the build-efficiency retry; source `249eca7` is submitted as
+`muhammadhamzakashif/decept-re-tier-0-pilot-2ec8cf5b3a02`. Remote verification is
+pending; await user-reported completion/failure before retrieval.
 Start with [the continuation guide](continuation.md)
 for evidence, launch requirements and the exact next steps.
 

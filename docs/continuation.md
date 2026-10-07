@@ -20,7 +20,7 @@ unverified gate. No real model episode or Tier 0 result exists yet.**
 | Corrective source | `0823beb`, already pushed to main: explicit real NVIDIA driver discovery/linking and early serving preflight |
 | Local validation at that source | 179 tests + 4 subtests passed; 2 Linux-only checks skipped on Windows; Ruff passed |
 | Corrected Kaggle attempt | Failed after about 1,500 seconds: driver/CMake and all CPU checks passed, compile hit its 1,200-second deadline at ~44%; no model/episode |
-| Next local correction | T4 real-code/FP16-cache build, CPU-clamped compiler jobs, 45-minute build bound within the same two-hour run; awaiting retry budget confirmation |
+| Optimized-build retry | Approved and submitted from `249eca7`: `muhammadhamzakashif/decept-re-tier-0-pilot-2ec8cf5b3a02`; two-hour cap, runtime/results unknown |
 
 The failed [GPU notebook](https://www.kaggle.com/code/zalzalakhan/decept-re-tier-0-pilot-d25edf678e1d)
 ran source `fcb349b`, not the corrected source. Its CMake error was a missing
@@ -86,8 +86,10 @@ The user reported the corrected pilot failed and its outputs have been
 retrieved. The driver fix worked; compilation exceeded its own deadline.
 The next local correction is in the pilot guide and F-018. The user reports
 29 hours left at `2026-10-07T10:30:07+00:00` for the proposed retry; show and
-confirm its concrete two-hour budget before launching. Do not reuse an older
-snapshot or infer model failure from this infrastructure timeout.
+confirm its concrete two-hour budget before launching. The user has now approved
+that budget and the optimized retry was submitted from `249eca7`. Await their
+completion/failure report before retrieving this new kernel's outputs; do not
+poll or submit another run. Do not infer model failure from the earlier timeout.
 
 Local update 2026-10-07: [study prerequisites](study_prerequisites.md) now
 provide deterministic manifest slicing and strict Tier 1 bootstrap analysis.

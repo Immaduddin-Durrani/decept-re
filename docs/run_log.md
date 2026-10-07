@@ -420,3 +420,18 @@ The user reports 29 GPU hours remaining for the proposed retry, timestamp
 the one-hour safety margin, 28 hours are available to schedule, still capped
 at two for this pilot. Concrete retry budget confirmation is pending; no new
 kernel launch or main push has occurred.
+
+## 2026-10-07: Approved optimized-build retry submitted
+
+The user explicitly approved the shown two-hour retry. Submitted source
+`249eca7d4e3ee9aa5907e290538fc45bb8cf2fae` with remaining_hours=29 and
+asked_at=`2026-10-07T10:30:07+00:00`, unchanged 15-minute reserve and 18
+planned cells. The immutable code snapshot passed checksum/secret checks.
+Kaggle accepted the private GPU kernel. API-returned reference:
+`/code/muhammadhamzakashif/decept-re-tier-0-pilot-2ec8cf5b3a02`.
+[Private notebook](https://www.kaggle.com/code/muhammadhamzakashif/decept-re-tier-0-pilot-2ec8cf5b3a02).
+Runner SHA-256:
+`2ec8cf5b3a026e89cbacbb78b652c4b8dda903bd4d6f4310ec78c4a3c99fccea`.
+Acceptance is not a compilation/model/pilot pass. Actual runtime/quota charge
+and completed/pending cells remain unknown. No polling or main push occurred;
+await user-reported completion/failure before retrieving the reports.

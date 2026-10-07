@@ -275,7 +275,9 @@ Rules: one place for each thing. If you add a directory, add it here.
     CPU-clamped maximum four build jobs, 2700-second build deadline within
     the unchanged two-hour cap and exact stage/progress reports. User's
     new quota answer is 29 hours at 2026-10-07T10:30:07+00:00; retry budget
-    confirmation remains pending. See D-017/F-018; no remote fix pass yet.
+    was pending at the local recovery checkpoint. User then explicitly
+    approved the two-hour retry: Kaggle accepted kernel 2ec8cf5b3a02 at
+    source 249eca7. See D-017/F-018/F-019; no remote fix pass yet.
 
 ---------------------------------------------------------------------
 5. ENVIRONMENTS AND EXECUTION MODEL
@@ -1760,6 +1762,24 @@ F-018 | 2026-10-07 | Codex | related: e736a27 / serving-build-v2
   Confidence: measured saved logs/reports and local regression/source
     selection checks; corrected CUDA build duration and model behavior
     remain unverified.
+
+---------------------------------------------------------------------
+F-019 | 2026-10-07 | Codex | related: 249eca7 / serving-build-v2
+  Finding: User explicitly approved the shown two-hour retry, including
+    15-minute reserve and 18 planned cells, using the fresh 29-hour answer
+    recorded at 2026-10-07T10:30:07+00:00. Immutable snapshot passed
+    checksum/secret checks. Project-isolated launcher submitted the
+    private T4x2 kernel; API acceptance does not establish runtime success.
+  Evidence: returned ref /code/muhammadhamzakashif/
+    decept-re-tier-0-pilot-2ec8cf5b3a02; runner SHA-256
+    2ec8cf5b3a026e89cbacbb78b652c4b8dda903bd4d6f4310ec78c4a3c99fccea;
+    source SHA 249eca7d4e3ee9aa5907e290538fc45bb8cf2fae. docs/run_log.md
+    records approved quota/budget, normalized link and prelaunch checks.
+  Consequence: wait for the user's completion/failure report, then retrieve
+    and inspect serving status, model probes and pilot outcomes. No status
+    polling, additional launch, main push or automatic freeze. Actual
+    charge/duration and completed/pending cells remain unknown.
+  Confidence: measured source validation and API submission only.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
