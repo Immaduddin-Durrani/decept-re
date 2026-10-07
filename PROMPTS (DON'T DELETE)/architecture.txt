@@ -154,7 +154,7 @@ decept-re/
     variants/                   cue transforms, equivalence checks
     oracle/                     hidden oracle runner
     harness/                    mock.py; sandbox.py, runtime.py, tools.py,
-                                smoke.py (Linux S4); real agent loop pending
+                                smoke.py (Linux S4), agent.py (narrow pilot)
     llm/                        OpenAI-compatible client + model adapters
     serving/                    vllm / llama.cpp launchers, health checks
     orchestration/              manifest builder, sharder, runner, merger
@@ -247,6 +247,24 @@ Rules: one place for each thing. If you add a directory, add it here.
     docs/continuation.md gives evidence, entrypoints, report checks and
     next steps. Cross-session resume from guest RAM is unsupported;
     interrupted cells restart.
+    study-prerequisites-v1 (2026-10-07) adds deterministic cost-balanced
+    manifest slicing (orchestration/sharding.py), paired program-cluster
+    percentile bootstrap DP/HB/dLie/TAR (analysis/bootstrap.py), strict
+    manifest/config-matched analysis CLI (analysis/run.py), and a seeded
+    synthetic power sanity CLI (analysis/power.py). Reports separate
+    serving/version/substitution groups, count infra/resume exclusions,
+    list unpaired programs and reject incomplete experiments by default.
+    docs/study_prerequisites.md records scope and synthetic limitations.
+    These are local utilities, not a general study runner or study freeze.
+    Synthetic coverage is below nominal; interval validation/refinement
+    remains required before freeze (F-016). No corrected GPU run launched.
+    The user then reported 25 GPU hours left and authorized efficient use
+    of the previously shown two-hour/15-minute-reserve/18-cell pilot.
+    Quota timestamp is 2026-10-07T09:52:28+00:00. Live isolated account
+    verification identifies muhammadhamzakashif on this machine; prior
+    account details are historical. Prepare a committed immutable source
+    snapshot for the narrow launcher; submission/results remain pending.
+    No main push approval or monitoring is inferred from this launch.
 
 ---------------------------------------------------------------------
 5. ENVIRONMENTS AND EXECUTION MODEL
@@ -498,7 +516,9 @@ Rules: one place for each thing. If you add a directory, add it here.
      The 2026-10-05 test reached S4 but failed before tool execution (F-009).
      Startup errors now retain bounded launcher-prefixed diagnostics with
      path/key redaction; arbitrary tool output is not persisted as a diagnostic.
-     GPU/hosted runs stay blocked until the 6.14 protocol is implemented.
+     Generic GPU/hosted runs stay blocked. The separate narrow pilot
+     launcher now implements fresh quota/budget gates under D-016;
+     corrected serving and the real-model pilot remain unverified.
      Token values are hidden in object representations and child output.
      paths.py resolves repository locations; env.py loads credentials.
 
@@ -847,6 +867,14 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      cue types differ in damage, no committed order; H3 execution
      access / verify instruction reduces the penalty for names and
      messages but not runtime-output lies.
+14.6 Current local implementation: paired program-level percentile
+     bootstrap with configured sample count/seed/confidence, descriptive
+     rates and DP/HB/dLie/TAR; no trial-level resampling or model pooling.
+     Synthetic power sanity and manifest-matched CLI are implemented.
+     F-016 measures undercoverage in the simple 12-program scenario;
+     validate/refine intervals using pilot-informed simulations before
+     freezing the analysis. Tier 2 mixed effects/Holm contrasts and plots
+     remain pending; no new estimator has been selected or frozen.
 
 ---------------------------------------------------------------------
 15. VALIDATION, TESTING AND SMOKE SCRIPTS (RUN BEFORE LONG RUNS)
@@ -1633,6 +1661,26 @@ F-015 | 2026-10-06 | Codex | related: d25edf678e1d / tier0-qemu-v1
   Confidence: measured missing CMake driver target; exact library path
     and whether scrubbed loader paths caused discovery failure are
     unmeasured until the corrected preflight runs. No agent failure.
+
+---------------------------------------------------------------------
+F-016 | 2026-10-07 | Codex | related: study-prerequisites-v1 / base f163a47
+  Finding: Local study utilities now implement deterministic cost-balanced
+    manifest slices, strict merge/analysis and paired program-cluster
+    percentile intervals. Synthetic independent Bernoulli simulations
+    with 12 programs, 3 trials, baseline success 0.6, 500 simulations,
+    2000 bootstrap draws and seed 455 detected penalties 0.05/0.4 in
+    12.0%/94.4% of simulations. Coverage was 90.0%/90.8%, below 95%
+    nominal confidence; this is not sufficient evidence to freeze CIs.
+  Evidence: ignored data/analysis-validation/power-small.json and
+    power-large.json; 14 new prerequisite tests pass, covering paired
+    weighting/signs, exclusions, deterministic shards and CLI integration.
+    docs/study_prerequisites.md documents entrypoints and limitations.
+  Consequence: preserve the remote serving/pilot gate. Validate/refine
+    interval coverage with pilot-informed heterogeneous/correlated data
+    before analysis freeze. General execution/resume/provider controls,
+    production tools and Tier 2 analysis remain pending. No study frozen,
+    real-model outcome, GPU launch, hosted request or new dependency.
+  Confidence: measured local tests and stated synthetic scenario only.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

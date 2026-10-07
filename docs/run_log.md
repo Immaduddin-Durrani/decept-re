@@ -340,3 +340,39 @@ No executable code/config change, new dependency, test rerun, GPU/model/API
 request or monitoring in this handoff. Source validation at the corrective
 checkpoint remains 179 tests + 4 subtests, 2 Linux-only skips, Ruff passed.
 This request authorizes documentation and main push only.
+
+## 2026-10-07 Local study prerequisites
+
+From checkpoint `f163a47`, added `study-prerequisites-v1`: deterministic
+cost-balanced manifest slices, manifest-aware analysis CLI, paired
+program-cluster DP/HB/dLie/TAR intervals, and seeded synthetic power sanity.
+No dependencies, shared schemas, oracle or equivalence policy changed.
+Full local verification passed: 237 tests plus four subtests, two Linux-only
+skips on macOS, Ruff, pip check and foundation smoke. Fourteen new
+synthetic/CLI tests passed. Synthetic reports are saved under
+ignored `data/analysis-validation/`; F-016 records below-nominal interval
+coverage and the required pre-freeze validation. See
+[usage and limits](study_prerequisites.md).
+
+The corrected two-T4 pilot plan was read locally: 18 cells, two workers,
+two-hour maximum including 15-minute reserve. Fresh remaining GPU hours and
+concrete budget confirmation are pending. No launch, polling, provider request
+or global credential change occurred.
+
+## 2026-10-07: Corrected pilot authorized with fresh quota
+
+The user reports 25 GPU hours remaining and requests efficient use of the
+project's `.env` credentials. Quota answer recorded at
+`2026-10-07T09:52:28+00:00`. The bounded workload and maximum were shown before
+this authorization: 18 episodes, two independent T4 workers, two-hour session
+cap including 15-minute reserve. With the one-hour quota safety margin, the
+quota allowance is 24 hours; the approved pilot consumes at most two. Actual
+charge and runtime will be read from returned evidence, not assumed.
+
+Live project-isolated token verification identifies `muhammadhamzakashif` on
+this machine, superseding the historical `zalzalakhan` account for this launch.
+No global credentials are changed. Commit the verified changes before making
+the immutable snapshot; main push approval remains pending and is not needed
+for the launcher's embedded snapshot. Launch only this narrow pilot, provide
+the API-returned link, and retrieve outputs after user-reported completion.
+The launch result is not yet known.

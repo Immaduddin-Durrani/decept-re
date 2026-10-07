@@ -81,6 +81,16 @@ corpus as specified in architecture section 2.
 
 ## Resume order when requested
 
+Local update 2026-10-07: [study prerequisites](study_prerequisites.md) now
+provide deterministic manifest slicing and strict Tier 1 bootstrap analysis.
+Fourteen new synthetic/CLI tests pass. Synthetic percentile interval coverage
+is below nominal (F-016); validate/refine it before freezing the analysis.
+The user subsequently reported 25 GPU hours and authorized efficient use of
+the previously shown two-hour pilot budget. Live account verification on this
+machine identifies `muhammadhamzakashif`; historical account references above
+describe earlier runs. See the latest run log for this launch's source/link
+and status. This update does not replace the resume order below.
+
 1. Read F-014/F-015, D-015/D-016, and [the prepared pilot guide](real_pilot.md).
    Do not restart generator/mock work or weaken isolation. Check main is clean
    and includes `0823beb`; read current commits rather than deploying the old

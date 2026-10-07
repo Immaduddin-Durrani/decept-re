@@ -12,11 +12,17 @@ Scope: open-weight agents only. All binaries are authored by the team; no real s
 A1 contracts and the A2 scripted mock pipeline are implemented. Kaggle CPU
 validation completed successfully: Linux tests, the full mock walking pipeline,
 and all five templates with six Tier 1 arms (30 checked binaries). This verifies
-the machinery; real AI experiments, Kaggle sandbox validation and the pilot remain
-pending. The real sandbox/tool boundary now passes local Linux S4; Kaggle S4
-and real-model integration remain gated. See [sandbox setup](docs/sandbox.md).
+the machinery. Kaggle QEMU guest isolation has since passed all 10 S4 checks
+and 20 tool/transport/dispatcher checks. The first GPU pilot failed during CUDA
+serving setup before model loading; the corrected serving build and real-model
+pilot remain unverified. See [sandbox setup](docs/sandbox.md).
 See [continuation notes](docs/continuation.md) for the next work and
 [the run log](docs/run_log.md) for the verified checkpoint.
+
+Local cost-balanced manifest slicing and program-cluster bootstrap analysis
+are now available; see [study prerequisites](docs/study_prerequisites.md).
+Synthetic interval coverage remains below nominal and needs validation or
+refinement before analysis freeze. No real-model results exist yet.
 
 ## Read this first
 
