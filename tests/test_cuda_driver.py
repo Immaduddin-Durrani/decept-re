@@ -56,6 +56,8 @@ def test_build_passes_explicit_driver_to_cmake(monkeypatch, tmp_path):
         "weights_sha256": "b" * 64,
         "download_timeout_seconds": 10,
         "weights_bytes": 100,
+        "cuda_architectures": "75-real",
+        "flash_attention_kv_types": "f16-f16",
     }
     monkeypatch.setattr(subprocess, "run", lambda *a, **k: SimpleNamespace(stdout=""))
     commands = []
@@ -77,3 +79,124 @@ def test_build_passes_explicit_driver_to_cmake(monkeypatch, tmp_path):
     llamacpp.build(settings, tmp_path, tmp_path / "build.log")
     configure = next(c for c in commands if c[0] == "cmake" and "-S" in c)
     assert f"-DCUDA_cuda_driver_LIBRARY:FILEPATH={library}" in configure
+    assert "-DCMAKE_CUDA_ARCHITECTURES=75-real" in configure
+    assert "-DGGML_CUDA_FA_QUANTS=f16-f16" in configure
+
+
+def test_build_jobs_respect_affinity_and_cpu_quota(monkeypatch):
+    monkeypatch.setattr(llamacpp.os, "cpu_count", lambda: 8)
+    monkeypatch.setattr(llamacpp.os, "sched_getaffinity", lambda pid: set(range(6)), raising=False)
+    monkeypatch.setattr(llamacpp.Path, "read_text", lambda self: "200000 100000")
+    assert llamacpp.build_parallelism(4) == 2
+    monkeypatch.setattr(llamacpp.Path, "read_text", lambda self: "max 100000")
+    assert llamacpp.build_parallelism(4) == 4
+    with pytest.raises(ValueError):
+        llamacpp.build_parallelism(True)
+
+
+def test_compile_timeout_records_stage_and_kills_process_group(monkeypatch, tmp_path):
+    import json
+    from decept_re.orchestration.pilot import read_settings
+
+    library = driver(tmp_path / "libcuda.so.1")
+    settings = {**read_settings()["serving"], "driver_library_candidates": [str(library)]}
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: SimpleNamespace(stdout=""))
+    killed = []
+    monkeypatch.setattr(llamacpp.os, "killpg", lambda pid, sig: killed.append((pid, sig)))
+
+    class Process:
+        pid = 123
+
+        def __init__(self, command, **kwargs):
+            self.command = command
+            self.running = "--build" in command
+            self.waits = 0
+
+        def wait(self, **kwargs):
+            self.waits += 1
+            if self.running and self.waits == 1:
+                raise subprocess.TimeoutExpired(self.command, kwargs["timeout"])
+            self.running = False
+            return 0
+
+        def poll(self):
+            return None if self.running else 0
+
+    monkeypatch.setattr(subprocess, "Popen", Process)
+    monkeypatch.setattr(
+        llamacpp, "download", lambda *a, **k: pytest.fail("No weights after failure")
+    )
+    with pytest.raises(llamacpp.ServingBuildError, match="timed out during compile"):
+        llamacpp.build(settings, tmp_path, tmp_path / "build.log")
+    report = json.loads((tmp_path / "SERVING_BUILD_STATUS.json").read_text())
+    assert report["stage"] == "compile" and report["status"] == "failed"
+    assert report["error_type"] == "TimeoutExpired"
+    assert "configure" in report["completed_stages"]
+    assert killed == [(123, llamacpp.signal.SIGKILL)]
+
+
+def test_serving_build_refuses_exhausted_overall_deadline(monkeypatch, tmp_path):
+    import json
+    from decept_re.orchestration.pilot import read_settings
+
+    library = driver(tmp_path / "libcuda.so.1")
+    settings = {**read_settings()["serving"], "driver_library_candidates": [str(library)]}
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: SimpleNamespace(stdout=""))
+    monkeypatch.setattr(subprocess, "Popen", lambda *a, **k: pytest.fail("No build after deadline"))
+    with pytest.raises(llamacpp.ServingBuildError, match="timed out during source_init"):
+        llamacpp.build(settings, tmp_path, tmp_path / "build.log", deadline=0)
+    assert json.loads((tmp_path / "SERVING_BUILD_STATUS.json").read_text())["status"] == "failed"
+
+
+def test_both_servers_use_matching_fp16_cache_and_scrubbed_environment(monkeypatch, tmp_path):
+    from decept_re.orchestration.pilot import read_settings
+
+    library = driver(tmp_path / "libcuda.so.1")
+    settings = {**read_settings()["serving"], "driver_library_candidates": [str(library)]}
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: SimpleNamespace(stdout=""))
+    processes = []
+
+    class Process:
+        pid = 123
+
+        def __init__(self, command, **kwargs):
+            self.command, self.env, self.running = command, kwargs["env"], True
+            kwargs["stdout"].write(b"offloaded 29/29 layers to GPU\n")
+            processes.append(self)
+
+        def poll(self):
+            return None if self.running else 0
+
+        def wait(self, **kwargs):
+            self.running = False
+            return 0
+
+    class Response:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+    monkeypatch.setattr(subprocess, "Popen", Process)
+    monkeypatch.setattr(llamacpp.os, "killpg", lambda *args: None)
+    monkeypatch.setattr(llamacpp.urllib.request, "urlopen", lambda *a, **k: Response())
+    model = SimpleNamespace(model_id="test-model", max_context=16384)
+    with llamacpp.servers(
+        tmp_path / "server", tmp_path / "weights", model, settings, tmp_path, tmp_path
+    ):
+        assert len(processes) == 2
+        for index, process in enumerate(processes):
+            assert process.env["CUDA_VISIBLE_DEVICES"] == str(index)
+            assert set(process.env) == {
+                "PATH",
+                "LC_ALL",
+                "HOME",
+                "CUDA_VISIBLE_DEVICES",
+                "LD_LIBRARY_PATH",
+            }
+            for flag in ("--cache-type-k", "--cache-type-v"):
+                assert process.command[process.command.index(flag) + 1] == "f16"
+    assert all(not process.running for process in processes)

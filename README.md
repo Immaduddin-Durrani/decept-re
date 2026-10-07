@@ -15,7 +15,9 @@ and all five templates with six Tier 1 arms (30 checked binaries). This verifies
 the machinery. Kaggle QEMU guest isolation has since passed all 10 S4 checks
 and 20 tool/transport/dispatcher checks. The first GPU pilot failed during CUDA
 serving setup before model loading; the corrected serving build and real-model
-pilot remain unverified. See [sandbox setup](docs/sandbox.md).
+pilot remain unverified. A second attempt passed driver discovery and CMake,
+then timed out during compilation before model loading. A more focused T4/FP16
+build and clearer diagnostics are prepared locally. See [sandbox setup](docs/sandbox.md).
 See [continuation notes](docs/continuation.md) for the next work and
 [the run log](docs/run_log.md) for the verified checkpoint.
 

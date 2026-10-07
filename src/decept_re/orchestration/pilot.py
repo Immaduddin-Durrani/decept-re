@@ -204,7 +204,18 @@ def pack_image(root, archive):
 
 
 def run_validated(
-    root, archive, command, sandbox_config, s4, *, loaded, settings, launch, out, started
+    root,
+    archive,
+    command,
+    sandbox_config,
+    s4,
+    *,
+    loaded,
+    settings,
+    launch,
+    out,
+    started,
+    stage_changed=lambda stage: None,
 ):
     if s4["status"] != "passed" or not all(s4["checks"].values()):
         raise RuntimeError("VM validation gate failed")
@@ -227,14 +238,23 @@ def run_validated(
     )
     with __import__("tempfile").TemporaryDirectory(prefix="decept-pilot-serving-") as temporary:
         serving_root = Path(temporary)
-        binary, weights = build(settings["serving"], serving_root, out / "SERVING_BUILD.log")
+        stage_changed("serving_build")
+        binary, weights = build(
+            settings["serving"],
+            serving_root,
+            out / "SERVING_BUILD.log",
+            deadline=deadline - episode_reserve,
+            stage_changed=stage_changed,
+        )
         if deadline - time.monotonic() < config.harness.max_wall_seconds + 600:
             raise RuntimeError("Setup left insufficient episode budget")
+        stage_changed("model_startup")
         with servers(binary, weights, config.model, settings["serving"], serving_root, out):
             clients = [
                 LocalClient(port, config.model, settings["client"])
                 for port in settings["serving"]["ports"]
             ]
+            stage_changed("model_probe")
             probe = model_probe(clients, config, settings, out)
             config = config.model_copy(
                 update={
@@ -365,6 +385,7 @@ def run_validated(
             # pilot cell: its measured work is never repeated just for staging.
             if deadline - time.monotonic() < episode_reserve:
                 raise RuntimeError("Image preparation left insufficient episode budget")
+            stage_changed("real_walking")
             first = run_cell(cells[0], 0)
             if first.infra_error:
                 raise RuntimeError("Real walking episode hit infrastructure failure")
@@ -401,6 +422,7 @@ def run_validated(
                         stopped.set()
                         raise
 
+            stage_changed("pilot_episodes")
             with ThreadPoolExecutor(max_workers=2) as pool:
                 # Each GPU starts its next independent episode as soon as it
                 # finishes; a slow episode never stalls the other GPU's queue.
@@ -593,6 +615,7 @@ def run(launch):
                     launch=launch,
                     out=out,
                     started=started,
+                    stage_changed=lambda stage: final.update(stage=stage),
                 )
             )
 

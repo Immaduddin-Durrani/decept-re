@@ -272,7 +272,7 @@ def test_combined_pipeline_reuses_walking_cell_and_keeps_stage_gates_valid(monke
     atomic_json(out / "S4_VM.json", s4)
     monkeypatch.setattr(pilot, "resource_guard", lambda *a: None)
     monkeypatch.setattr(pilot, "code_version", lambda *a: "a" * 40)
-    monkeypatch.setattr(pilot, "build", lambda *a: (tmp_path / "server", tmp_path / "weights"))
+    monkeypatch.setattr(pilot, "build", lambda *a, **k: (tmp_path / "server", tmp_path / "weights"))
     monkeypatch.setattr(pilot, "servers", lambda *a: nullcontext())
 
     def probe(*args):
@@ -333,6 +333,7 @@ def test_combined_pipeline_reuses_walking_cell_and_keeps_stage_gates_valid(monke
         return hashlib.sha256(destination.read_bytes()).hexdigest()
 
     monkeypatch.setattr(pilot, "pack_image", pack)
+    stages = []
     result = pilot.run_validated(
         guest,
         archive,
@@ -344,9 +345,17 @@ def test_combined_pipeline_reuses_walking_cell_and_keeps_stage_gates_valid(monke
         launch={"approved": True},
         out=out,
         started=time.monotonic(),
+        stage_changed=stages.append,
     )
     assert result["status"] == "passed" and result["frozen"] is False
     assert len(calls) == 2  # The walking cell was not run again in the pilot.
+    assert stages == [
+        "serving_build",
+        "model_startup",
+        "model_probe",
+        "real_walking",
+        "pilot_episodes",
+    ]
     for marker, stage, required in [
         ("WALK_DONE.json", "real_walking", {"WALK_RESULT.json"}),
         ("PILOT_DONE.json", "tier0", {"merged.jsonl"}),

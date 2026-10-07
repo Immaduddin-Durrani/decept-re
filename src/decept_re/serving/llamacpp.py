@@ -10,6 +10,30 @@ import subprocess
 import time
 import urllib.request
 
+from ..orchestration.storage import atomic_json
+
+
+class ServingBuildError(RuntimeError):
+    """Safe build diagnostics; raw compiler output stays in its bounded log."""
+
+
+def build_parallelism(limit):
+    """Respect the configured maximum and the runtime's CPU allocation."""
+    if type(limit) is not int or limit < 1:
+        raise ValueError("Build parallelism must be a positive integer")
+    counts = [limit, os.cpu_count() or 1]
+    try:
+        counts.append(len(os.sched_getaffinity(0)))
+    except (AttributeError, OSError):
+        pass
+    try:
+        quota, period = Path("/sys/fs/cgroup/cpu.max").read_text().split()
+        if quota != "max":
+            counts.append(max(1, int(quota) // int(period)))
+    except (OSError, ValueError, ZeroDivisionError):
+        pass
+    return max(1, min(counts))
+
 
 def cuda_driver_library(settings):
     """Resolve a real system driver, not a toolkit stub or inherited search path."""
@@ -61,7 +85,7 @@ def download(url, destination, expected, *, timeout, max_bytes):
         raise RuntimeError("Download checksum mismatch")
 
 
-def build(settings, root, log):
+def build(settings, root, log, *, deadline=None, stage_changed=lambda stage: None):
     driver = cuda_driver_library(settings)
     env = {
         "PATH": os.defpath + ":/usr/local/cuda/bin",
@@ -70,6 +94,7 @@ def build(settings, root, log):
         "LD_LIBRARY_PATH": str(driver.parent),
     }
     backend = root / "llama"
+    jobs = build_parallelism(settings["build_parallelism"])
     commands = [
         ["git", "init", str(backend)],
         ["git", "-C", str(backend), "remote", "add", "origin", settings["repository"]],
@@ -83,7 +108,8 @@ def build(settings, root, log):
             str(backend / "build"),
             "-DGGML_CUDA=ON",
             f"-DCUDA_cuda_driver_LIBRARY:FILEPATH={driver}",
-            "-DCMAKE_CUDA_ARCHITECTURES=75",
+            f"-DCMAKE_CUDA_ARCHITECTURES={settings['cuda_architectures']}",
+            f"-DGGML_CUDA_FA_QUANTS={settings['flash_attention_kv_types']}",
             "-DCMAKE_BUILD_TYPE=Release",
             "-DLLAMA_CURL=OFF",
             "-DLLAMA_OPENSSL=OFF",
@@ -96,38 +122,95 @@ def build(settings, root, log):
             "--target",
             "llama-server",
             "--parallel",
-            str(settings["build_parallelism"]),
+            str(jobs),
         ],
     ]
-    deadline = time.monotonic() + settings["build_timeout_seconds"]
+    started = time.monotonic()
+    build_deadline = started + settings["build_timeout_seconds"]
+    if deadline is not None:
+        build_deadline = min(build_deadline, deadline)
+    status_path = log.with_name("SERVING_BUILD_STATUS.json")
+    report = {
+        "status": "running",
+        "revision": settings["revision"],
+        "configured_parallelism": settings["build_parallelism"],
+        "effective_parallelism": jobs,
+        "cuda_architectures": settings["cuda_architectures"],
+        "flash_attention_kv_types": settings["flash_attention_kv_types"],
+        "build_timeout_seconds": settings["build_timeout_seconds"],
+        "completed_stages": [],
+    }
+
+    def record(stage, status, error_type=None):
+        report.update(
+            stage=stage, status=status, elapsed_seconds=round(time.monotonic() - started, 3)
+        )
+        if error_type:
+            report["error_type"] = error_type
+        atomic_json(status_path, report)
+
+    stages = [
+        "source_init",
+        "source_remote",
+        "source_fetch",
+        "source_checkout",
+        "configure",
+        "compile",
+    ]
     with log.open("wb") as output:
-        for command in commands:
-            remaining = deadline - time.monotonic()
+        for stage, command in zip(stages, commands):
+            record(stage, "running")
+            remaining = build_deadline - time.monotonic()
             if remaining <= 0:
-                raise RuntimeError("Serving build timed out")
-            process = subprocess.Popen(
-                command, env=env, stdout=output, stderr=output, start_new_session=True
-            )
+                record(stage, "failed", "TimeoutExpired")
+                raise ServingBuildError(f"Serving build timed out during {stage}")
+            process = None
             try:
+                process = subprocess.Popen(
+                    command, env=env, stdout=output, stderr=output, start_new_session=True
+                )
                 if process.wait(timeout=remaining) != 0:
-                    raise RuntimeError("Pinned serving build failed")
+                    raise ServingBuildError(f"Pinned serving build failed during {stage}")
+            except subprocess.TimeoutExpired:
+                record(stage, "failed", "TimeoutExpired")
+                raise ServingBuildError(f"Serving build timed out during {stage}") from None
+            except (OSError, ServingBuildError) as error:
+                record(stage, "failed", type(error).__name__)
+                raise ServingBuildError(f"Pinned serving build failed during {stage}") from None
             finally:
-                if process.poll() is None:
+                if process is not None and process.poll() is None:
                     os.killpg(process.pid, signal.SIGKILL)
                     process.wait(timeout=10)
+            report["completed_stages"].append(stage)
     revision = subprocess.check_output(
         ["git", "-C", str(backend), "rev-parse", "HEAD"], env=env, text=True, timeout=10
     ).strip()
     if revision != settings["revision"]:
-        raise RuntimeError("Serving revision mismatch")
+        record("revision_check", "failed", "RevisionMismatch")
+        raise ServingBuildError("Serving revision mismatch")
+    record("build_complete", "passed")
+    report["build_completed"] = True
     weights = root / settings["weights_file"]
-    download(
-        settings["weights_url"],
-        weights,
-        settings["weights_sha256"],
-        timeout=settings["download_timeout_seconds"],
-        max_bytes=settings["weights_bytes"],
-    )
+    download_timeout = settings["download_timeout_seconds"]
+    if deadline is not None:
+        download_timeout = min(download_timeout, deadline - time.monotonic())
+    if download_timeout <= 0:
+        record("weight_download", "failed", "BudgetExhausted")
+        raise ServingBuildError("No serving setup budget remains for weights")
+    stage_changed("weight_download")
+    record("weight_download", "running")
+    try:
+        download(
+            settings["weights_url"],
+            weights,
+            settings["weights_sha256"],
+            timeout=download_timeout,
+            max_bytes=settings["weights_bytes"],
+        )
+    except (OSError, RuntimeError) as error:
+        record("weight_download", "failed", type(error).__name__)
+        raise ServingBuildError("Pinned weight download failed; inspect serving status") from None
+    record("setup_complete", "passed")
     return backend / "build/bin/llama-server", weights
 
 
@@ -167,6 +250,10 @@ def servers(binary, weights, model, settings, root, logs):
                     str(settings["server_threads"]),
                     "--no-webui",
                     "--no-context-shift",
+                    "--cache-type-k",
+                    settings["cache_type_k"],
+                    "--cache-type-v",
+                    settings["cache_type_v"],
                 ],
                 env=env,
                 stdout=handle,

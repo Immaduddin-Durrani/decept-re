@@ -1,10 +1,12 @@
 # Combined Kaggle pilot
 
-Status as of 2026-10-07: the first GPU attempt failed before model loading;
-the driver discovery/linking fix is on main at `0823beb`. It passed local tests
-and a corrected run was submitted from source `e736a27` on 2026-10-07 under
-`muhammadhamzakashif/decept-re-tier-0-pilot-087720b2f7e3`. Its runtime/results
-remain unknown; await user-reported completion before retrieval. Start with [the continuation guide](continuation.md)
+Status as of 2026-10-07: the first GPU attempt failed at driver discovery;
+the next attempt from `e736a27`, kernel
+`muhammadhamzakashif/decept-re-tier-0-pilot-087720b2f7e3`, passed driver discovery,
+CMake generation and CPU isolation, then hit the 1,200-second compile deadline
+at approximately 44% build progress. No model loaded and no episode ran.
+Local build-efficiency corrections are prepared; remote verification is pending.
+Start with [the continuation guide](continuation.md)
 for evidence, launch requirements and the exact next steps.
 
 The prepared runner combines CPU VM validation, two local model probes, one real
@@ -27,7 +29,7 @@ multi-model study without review.
 Budget: maximum two hours, including a 15-minute shutdown reserve; new episodes
 stop when less than a complete VM boot plus episode cap remains. The external
 Kaggle session cap is 7200 seconds. Setup/build/download have separate bounds.
-No retries or model substitutions are enabled in this first pilot. A failure
+No automatic retries or model substitutions are enabled in this pilot. A failure
 stops the queue and preserves completed results. Infrastructure is excluded
 from model outcomes. No hosted provider key is needed.
 
@@ -62,5 +64,22 @@ missing CUDA::cuda_driver target. The corrected runner discovers and validates
 the real driver library before CPU checks, records its path/hash, passes it
 explicitly to CMake, and uses its trusted directory when loading both servers.
 It rejects stub libraries and never inherits arbitrary loader search paths.
-The submitted run will supply corrected serving validation if its gates pass;
-acceptance alone is not a pass (F-015/F-017).
+The next source uses `75-real` GPU code, FP16-only FlashAttention vector kernels,
+explicit FP16 K/V cache on both servers, and at most four compiler jobs clamped
+by CPU count/affinity/cgroup quota. FP16 cache matches the pinned backend's
+previous defaults; model weights and the backend revision remain pinned.
+Supported options were checked in the exact upstream
+[CUDA configuration](https://github.com/ggml-org/llama.cpp/blob/65840ed53c8653bfbf3e9014d9cbf71ac8c08725/ggml/src/ggml-cuda/CMakeLists.txt),
+[source-selection function](https://github.com/ggml-org/llama.cpp/blob/65840ed53c8653bfbf3e9014d9cbf71ac8c08725/ggml/cmake/common.cmake),
+and [cache defaults](https://github.com/ggml-org/llama.cpp/blob/65840ed53c8653bfbf3e9014d9cbf71ac8c08725/common/common.h).
+A local CMake source-selection check confirms one FP16 vector instance; this is
+not a CUDA compilation or model validation.
+
+The build deadline is now 2,700 seconds (45 minutes), further bounded by the
+run's usable deadline minus one episode/boot reserve. The overall two-hour
+cap and 15-minute reserve are unchanged. Setup may leave some of the planned
+18 cells pending; there is no precise serving/pilot ETA yet. Compiler timeout
+kills the compiler process group, preserves stage/effective-jobs/elapsed evidence
+in `SERVING_BUILD_STATUS.json`, and reports a safe serving error. The combined
+report separates serving build, weight download, model startup/probe and agent
+stages. All serving changes enter config identity. See D-017/F-018.

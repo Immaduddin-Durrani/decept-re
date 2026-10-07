@@ -388,3 +388,35 @@ than guessing from staged metadata. Acceptance is not evidence of runtime
 completion, serving success or model outcomes. No status polling occurred.
 Budget-stop may leave some of the planned 18 cells pending. User reports the
 result before outputs are retrieved. Main has not been pushed.
+
+## 2026-10-07: Driver correction passed; compile timeout and local fix
+
+After the user reported failure at about 1,500 seconds, retrieved the completed
+kernel outputs into ignored `data/kaggle-pilot-results/087720b2f7e3/`.
+No polling occurred. `SERVING_ENV.json` identifies a real NVIDIA driver;
+`SERVING_BUILD.log` shows successful CMake generation and CUDA compilation,
+ending at ~44% progress. `COMBINED_STATUS.json`/`VM_S4_STATUS.json` record
+`TimeoutExpired` in the validated callback. All 20 CPU integration checks
+and 10 S4 checks passed again. The 1,200-second build deadline was exhausted;
+no model download/startup/probe or episode occurred. Actual quota charge is
+unknown; the logged run ended at about 1,489 seconds, not two hours.
+
+Prepared `serving-build-v2`: T4 `75-real`, FP16-only FlashAttention vector
+instances with explicit matching FP16 K/V caches, CPU-clamped maximum four
+build jobs, and a 2,700-second build deadline bounded by the remaining run
+budget. Save exact stage/progress metadata, kill compiler process groups on
+timeout, and label combined serving/download/model stages precisely. No model,
+backend revision, weights, agent limits or isolation policy is substituted.
+The overall two-hour cap/15-minute reserve stays fixed; unfinished cells remain
+pending. D-017/F-018 record the method/provenance and validation limits.
+
+Local verification: 241 tests + four subtests passed, two Linux-only skips on
+macOS, Ruff and diff checks passed. CMake ran the exact pinned upstream source
+selector and confirmed one FP16 vector instance. This is not a CUDA compile,
+GPU execution or throughput result. No new dependency is introduced.
+
+The user reports 29 GPU hours remaining for the proposed retry, timestamp
+`2026-10-07T10:30:07+00:00`; the experiment profile records this answer. With
+the one-hour safety margin, 28 hours are available to schedule, still capped
+at two for this pilot. Concrete retry budget confirmation is pending; no new
+kernel launch or main push has occurred.

@@ -268,6 +268,14 @@ Rules: one place for each thing. If you add a directory, add it here.
     snapshot for the narrow launcher. Kaggle accepted corrected pilot
     087720b2f7e3 at source e736a27; runtime/results remain unverified.
     No main push approval or monitoring is inferred from this launch.
+    After user-reported failure, saved outputs show driver discovery and
+    CMake generation succeeded; all CPU/S4 checks passed again. The
+    1200-second compile deadline expired at ~44%, before model loading.
+    serving-build-v2 now prepares T4 real-code/FP16-cache compilation,
+    CPU-clamped maximum four build jobs, 2700-second build deadline within
+    the unchanged two-hour cap and exact stage/progress reports. User's
+    new quota answer is 29 hours at 2026-10-07T10:30:07+00:00; retry budget
+    confirmation remains pending. See D-017/F-018; no remote fix pass yet.
 
 ---------------------------------------------------------------------
 5. ENVIRONMENTS AND EXECUTION MODEL
@@ -1335,6 +1343,30 @@ D-016 | 2026-10-06 | Codex | ACTIVE | related: tier0-qemu-v1
     later work. Earlier mock/CPU evidence remains valid.
 
 ---------------------------------------------------------------------
+D-017 | 2026-10-07 | Codex | ACTIVE | related: serving-build-v2 / F-018
+  Area: compute / experimental provenance
+  Decision: Keep the pinned backend/weights and two independent T4
+    replicas; compile 75-real GPU code and FP16-only FlashAttention
+    vector instances, explicitly requesting the prior default FP16 K/V
+    caches on both servers. Use at most four compiler jobs, clamped by
+    CPU allocation. Raise the build bound to 2700 seconds, additionally
+    clamped by usable run deadline minus one episode reserve; retain the
+    overall two-hour cap and 15-minute reserve. Persist build stage,
+    elapsed/effective jobs and safe failure metadata; kill the compiler
+    process group on timeout and label serving/model/episode stages.
+  Reason: measured prior run passed driver/CMake but hit the 1200-second
+    compile cap before model loading. Exact upstream CMake and cache
+    defaults support this narrower build; the previous build included
+    unused cache types and PTX. Runtime speed is still unmeasured.
+  Alternatives: rerun unchanged, increase the total GPU budget, disable
+    isolation or silently substitute the model/backend (not adopted).
+    A durable prebuilt CUDA bundle remains future efficiency work.
+  Impact: serving/pilot modules, JSON serving profile, experiment identity,
+    local regression tests and docs. All serving settings already enter
+    sandbox_identity/config_hash. No frozen study or real-model result
+    exists to invalidate. Remote compilation/probes remain mandatory.
+
+---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -1704,6 +1736,30 @@ F-017 | 2026-10-07 | Codex | related: e736a27 / tier0-qemu-v1
     Main push approval remains pending. No automatic study freeze;
     completed/pending cells and serving/model gates require report review.
   Confidence: measured account verification and API submission only.
+
+---------------------------------------------------------------------
+F-018 | 2026-10-07 | Codex | related: e736a27 / serving-build-v2
+  Finding: After user-reported ~1500-second failure, retrieved outputs
+    show real driver discovery and CMake generation passed. All 20 CPU
+    integration checks and 10 S4 checks passed again. Compile reached
+    ~44% before the 1200-second build deadline raised TimeoutExpired;
+    model weights/server/probes/episodes never ran. The combined wrapper
+    reported model_and_pilot/validated_callback, hiding the exact substage.
+  Evidence: ignored data/kaggle-pilot-results/087720b2f7e3/ contains
+    SERVING_ENV.json, SERVING_BUILD.log, COMBINED_STATUS.json and
+    VM_S4_STATUS.json; log ends at ~1489 seconds, actual quota charge
+    unmeasured. Real driver path /usr/local/nvidia/lib64/libcuda.so.580.178.04.
+    Local corrected checks: 241 tests + 4 subtests, 2 Linux-only skips,
+    Ruff and diff checks passed; pinned upstream CMake selector smoke
+    chooses exactly one FP16 vector instance. No local CUDA compile.
+  Consequence: D-017 scopes the efficient build/progress correction.
+    User supplies fresh 29 hours at 2026-10-07T10:30:07+00:00; proposed
+    retry stays two hours including 15-minute reserve, 18 planned cells.
+    Show/confirm budget before launch. No main push, polling, new run,
+    model outcome or study freeze occurs in this recovery checkpoint.
+  Confidence: measured saved logs/reports and local regression/source
+    selection checks; corrected CUDA build duration and model behavior
+    remain unverified.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
