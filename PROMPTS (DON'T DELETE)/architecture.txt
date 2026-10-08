@@ -24,6 +24,40 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     SHA or config version it relates to.
 0.5 If this document and the code disagree, that is a bug. Fix one of
     them immediately and log it if it was a decision.
+0.6 User-owned progress monitoring (mandatory for every assistant/agent):
+    Do not watch, repeatedly poll, wait on, or create monitoring automations
+    for large downloads, long runs, uploads, builds or similar lengthy work
+    unless the user explicitly asks for monitoring of that operation.
+    Give the user a working progress link, PowerShell command or script
+    instead. Include where outputs/logs are saved, how to resume interrupted
+    work, and an estimated duration when available; label estimates honestly.
+    After deploying each notebook, give its link, estimated runtime and hard
+    time cap, then let the user monitor and report completion or failure.
+    If a transfer/run started by an agent becomes lengthy, hand monitoring
+    to the user; avoid concurrent duplicate transfers and preserve partial
+    files/checkpoints. State whether it is still running or was stopped.
+    Retrieve results and debug after the user reports completion/failure or
+    explicitly requests a status check. A requested one-time check does not
+    authorize ongoing polling. Never delegate monitoring to another agent
+    to bypass this rule. Internal checkpointing, bounded retries and required
+    startup/validation checks remain allowed; they are not progress watching.
+
+---------------------------------------------------------------------
+0.7 Local disk cleanup after diagnostic work (mandatory user constraint):
+    Local GPU tests are temporary; actual experiment runs and large outputs
+    belong on Kaggle. After local checks pass and any required reusable
+    backend/model recovery upload is verified ready on Kaggle, remove large
+    local GGUF files, partial downloads, extracted backend binaries, archives
+    and recovery upload staging. Do not keep large local copies for future
+    experiments or re-download them just because cleanup happened too early.
+    Before deleting, check resolved paths stay inside the named project data
+    directories. Hardlinked upload staging must also be removed to release
+    disk space. Never remove global/shared CUDA, torch, the user's venv, source
+    scripts/configs, or small useful debug/provenance reports. Small scripts
+    are reusable and consume negligible space. Preserve failed-run evidence
+    and only retain partial downloads while an interrupted transfer still
+    needs to resume. Do not bulk-download completed Kaggle outputs locally;
+    retrieve only the small reports needed for review or debugging.
 
 ---------------------------------------------------------------------
 1. PROJECT SUMMARY
@@ -364,6 +398,39 @@ Rules: one place for each thing. If you add a directory, add it here.
     Cache-reusing debug kernel b2d8a8573721 is now submitted from d5b46af
     under fresh 28.8-hour quota; user monitors, remote outcomes unknown.
 
+    Local-debug update (2026-10-09, windows-format-debug-v1 / D-023/F-026):
+    b2d8a8573721 failed at serving_cache_restore; fresh CPU/S4 checks
+    passed, but no model probes or episodes ran. Pulled Kaggle metadata
+    contains empty kernel_sources and dataset_sources despite requested
+    recovery attachment. Replace failed-kernel attachment with a verified
+    private immutable recovery dataset. Check mounted backend and pinned
+    weights before apt/QEMU setup; refuse missing/corrupt cache without rebuild.
+    Local Windows diagnostic uses the same pinned backend source/model/schema,
+    one RTX 4070 Laptop replica at 8192 context, shared global CUDA DLLs and
+    the user's venv --system-site-packages. Synthetic model calls never run
+    agent commands or access the private oracle. Passing these checks is
+    necessary before another GPU launch, but does not replace fresh Linux
+    isolation, 16384-context and two-T4 offload/probe checks on Kaggle.
+    User will run scripts/local_gpu_debug.ps1 and monitor visible resumable
+    downloads/local probes. Backend/model partial files retained; no download
+    monitoring or GPU launch by Codex. Real local probes still pending.
+    Python checks: 234 passed, four subtests passed, two skips; existing
+    Windows-incompatible sandbox tests excluded. Main push/deployment pending
+    real local validation, final fixes and fresh quota answer.
+
+    Local GPU result (2026-10-09 / F-027): user completed the PS helper;
+    all nine checks passed, 29/29 layers offloaded, zero malformed responses.
+    Total 14.219 seconds, actual format probes 5.265 seconds. Verified saved
+    report against current adapter/schema/settings/backend/weights. This is
+    synthetic one-replica Windows evidence only, not pilot/study outcomes.
+    Fresh user quota 28h 42m (28.7 h) recorded for the next bounded two-hour
+    18-cell launch. Recovery dataset upload remains pending; user will run
+    scripts/upload_kaggle_recovery.ps1 with visible upload progress. No agent
+    watches the transfer. Upload staging uses hardlinks; no second GGUF copy.
+    After confirmed ready, clean large local diagnostic artifacts/staging
+    per 0.7, retain small proof reports, and deploy with dataset_sources.
+    Next Kaggle run still requires fresh Linux isolation and two-T4 probes.
+
     Documentation update (2026-10-07, credibility-plan-v1 / D-017):
     the revised study now plans matched neutral controls for every cue,
     two balanced lie designs, blinded ratings, separate capability seeds,
@@ -526,10 +593,11 @@ Rules: one place for each thing. If you add a directory, add it here.
        (try/finally).
      - `make status` shows, per shard: progress %, episodes done/remaining,
        failures by class, fallback events, ETA.
-     - A watcher script (run by anyone locally) polls `kaggle kernels
-       status`, pulls finished outputs, merges them, and prints a short
-       summary. Optional notification via a webhook URL in .env (never
-       committed).
+     - A watcher script is an optional user-run progress tool only. An
+       assistant may provide its command but must not start it, schedule it,
+       or poll on the user's behalf without an explicit monitoring request
+       (Sec. 0.6 / D-024). External notifications also need explicit user
+       authorization; keep any webhook URL in .env, never committed.
      - When a slice ends with work remaining, the watcher/`make run`
        generates the next slice command so the team can launch it in one
        step on their next working day.
@@ -1758,6 +1826,52 @@ D-022 | 2026-10-09 | Codex | ACTIVE | related: schema-json-v1 / F-024
     fresh quota still required. User monitors; no polling or automatic freeze.
 
 ---------------------------------------------------------------------
+---------------------------------------------------------------------
+D-023 | 2026-10-09 | Codex | ACTIVE | related: F-026 / local GPU debug
+  Area: compute recovery / local validation / environment reuse
+  Decision: Do not rely on failed Kaggle notebook outputs as kernel inputs.
+    Publish only checksum-verified public Linux backend/weights/readiness
+    markers to an immutable private recovery dataset; use dataset_sources.
+    Require dataset readiness before push and exact mounted input hashes
+    before expensive setup. Missing caches fail immediately, never rebuild.
+    Gate future launches on passed local synthetic GPU format probes whose
+    provenance matches the current adapter/schema/client settings/backend
+    revision/weights. Rerun all platform-specific gates on Kaggle regardless.
+    Use the user's system-site-packages venv and global CUDA runtime DLLs;
+    do not duplicate/install large PyTorch/CUDA packages. Keep one pinned
+    GGUF copy locally and use same-volume hardlinks for upload staging.
+    Resumable public downloads retain partial files, validate full hashes
+    before execution, and expose a user-run PowerShell progress command.
+  Reason: API acceptance did not ensure requested inputs were attached;
+    F-026 proves the runtime had no recovery source. Local format probes
+    avoid another GPU-quota failure for cheaply diagnosable serving errors.
+  Limits: Windows CUDA 12.4 binary is the same pinned source, not the Linux
+    CUDA 12.8 build. One 8GB GPU/8192 context is diagnostic evidence only,
+    never study output or validation of the two-T4 isolation environment.
+    Current Qwen candidate only; future models need their own format probes.
+    No new Python dependency: existing global torch is optional to local
+    debug, and downloaded backend/weights are artifacts, not Python packages.
+    User monitors downloads/runs. Main push and Kaggle deployment follow
+    completed local debugging, not just offline test success.
+
+D-024 | 2026-10-09 | Codex | ACTIVE | related: monitoring-handoff-v1
+  Area: project-wide workflow / user constraints
+  Decision: User owns progress monitoring of large downloads, long runs,
+    uploads and builds. All assistants and agents must provide working
+    progress commands/scripts or links instead of watching, waiting on,
+    polling or scheduling monitors. Monitoring requires an explicit request
+    for that operation; one-time status requests do not imply ongoing polls.
+    Notebook handoff includes a link, honest runtime estimate and hard cap.
+    Preserve resumable partials/checkpoints and identify running versus
+    stopped work so the user cannot accidentally start duplicate jobs.
+  Reason: User explicitly requested this persistent instruction for anyone
+    working on the project, to avoid agents spending time watching progress.
+  Impact: Sec. 0.6 is the mandatory constraint; Sec. 6.11's watcher is a
+    user-run option only. Existing automatic checkpoint writes, bounded
+    retries and necessary startup/validation checks remain part of runners.
+    Existing launch/quota gates still apply. No code/runtime behavior changed.
+
+---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -2299,6 +2413,64 @@ F-025 | 2026-10-09 | Codex | related: d5b46af / schema-json-v1
   Confidence: measured push/account verification/staging/API acceptance only.
 
 ---------------------------------------------------------------------
+---------------------------------------------------------------------
+F-026 | 2026-10-09 | Codex | related: b2d8a8573721 / D-023
+  Finding: Latest debug run failed in cache restoration, not JSON/model
+    startup. CPU isolation/S4 passed; total validation 330.75 seconds,
+    approximately 350-second notebook. No model probes or episodes ran.
+    Pulled actual kernel metadata has kernel_sources=[] and dataset_sources=[];
+    staging had requested prior failed-kernel output. Actual attachment was
+    absent; do not equate successful submission with available recovery data.
+  Evidence: data/kaggle-pilot-results/b2d8a8573721/ reports and source metadata.
+    Saved Linux backend recovered from e511dbc41376 (81780610 bytes); its
+    pinned readiness digest retained. Local user venv verified global torch
+    2.8.0+cu128, CUDA 12.8 available, RTX 4070 Laptop GPU. Exact pinned-source
+    official Windows release b11449 identified; no compiler/toolkit install.
+    Small pydantic/pyelftools/PyYAML packages installed into venv, editable
+    project installed with --no-deps; global large CUDA libraries reused.
+    Offline checks passed 234 tests plus four subtests, two skips; existing
+    Windows-only incompatibilities in Linux sandbox tests excluded.
+  Consequence: D-023 adds private recovery-dataset staging, early cache input
+    checks, detailed bounded cache refusal reason, local format probes and
+    stale-evidence launch gate. No outcomes available to salvage/resume.
+    User requested stopping download monitoring and a PS progress command;
+    active transfers stopped, partial downloads preserved. Real GPU probe,
+    recovery-dataset publication, main push and next deployment remain pending.
+  Confidence: measured failure metadata, CPU report and local environment/
+    offline tests. Real local constrained-generation performance unverified.
+
+---------------------------------------------------------------------
+F-027 | 2026-10-09 | Codex | related: windows-format-debug-v1 / D-023
+  Finding: User completed resumable downloads and the local GPU probe.
+    Saved LOCAL_GPU_STATUS.json passed all nine checks, 29 layers fully
+    offloaded, elapsed 14.219 seconds. MODEL_PROBE.json has seven valid
+    records, zero malformed responses, 5.265-second probe time and observed
+    35.72 output tokens/second. Adapter/schema/client identity matches current
+    code and pinned model/backend. Fixed-seed repeat differed in whitespace;
+    do not claim byte-for-byte generation determinism from a fixed seed.
+  Evidence: data/local-gpu-debug/LOCAL_GPU_STATUS.json, MODEL_PROBE.json,
+    server.log. RTX 4070 Laptop GPU, 8192 context, one replica; global torch
+    path D:/PythonRuntimes/cpython-3.12.15-windows-x86_64-none/Lib/site-packages/
+    torch. Source revision 65840ed53c8653bfbf3e9014d9cbf71ac8c08725,
+    official Windows b11449. Schema digest
+    ee92afebf870bfaa780fcba770cc94bf14ae4bc6826e502af5804c021ef3b269.
+    Offline verification: 238 tests plus four subtests passed, two skips,
+    excluding existing Windows-incompatible Linux sandbox tests; Ruff passed.
+    User supplied fresh 28h 42m quota (28.7 h), recorded at
+    2026-10-08T21:52:15+00:00. Reset/team details unanswered; prior explicit
+    bounded-deployment authorization retained, no reset/team assumptions.
+  Consequence: Current Qwen formatting fix is locally measured, not proof
+    for all models or Linux hardware. Prepare verified private recovery
+    dataset using the saved Linux backend and identical pinned local weights.
+    User runs upload_kaggle_recovery.ps1 and monitors progress; no GPU launch
+    by that script. Keep artifacts until upload succeeds, then clean large
+    local files, preserving small reports. Next 18-cell pilot uses dataset
+    inputs, reruns live platform gates, two-hour cap and 15-minute reserve.
+    Estimated notebook runtime 30-60 minutes after cache availability,
+    unmeasured until actual pilot; user receives its link/ETA after deployment.
+  Confidence: measured local synthetic GPU checks and offline tests; no
+    pilot episodes, Kaggle cache restoration or study outcomes validated yet.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status

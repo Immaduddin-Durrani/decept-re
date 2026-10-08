@@ -107,14 +107,14 @@ def restore_backend(archive_path, expected, root, settings):
     return target / "llama-server"
 
 
-def find_input(expected):
-    """Find only the explicitly approved content hash in mounted kernel outputs."""
+def find_input(expected, input_root=None):
+    """Find only the explicitly approved content hash in mounted recovery inputs."""
     if not re.fullmatch(r"[0-9a-f]{64}", expected):
         raise ValueError("Invalid recovery checksum")
     matches = sorted(
         {
             p.resolve()
-            for p in Path("/kaggle/input").rglob("backend.zip")
+            for p in Path(input_root or "/kaggle/input").rglob("backend.zip")
             if p.stat().st_size <= 1024**3 and sha256(p) == expected
         }
     )

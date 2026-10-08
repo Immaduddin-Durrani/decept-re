@@ -597,3 +597,47 @@ Exactly the previously shown two-hour maximum, 15-minute reserve, two T4s and
 18 planned cells. No automatic rebuild on cache refusal. User monitors; no
 status polling, extra launch or automatic freeze. Wait for user completion/
 failure before retrieving results and actual cache/probe/episode reports.
+
+
+## 2026-10-09: Local GPU debugging before another Kaggle launch
+
+Latest b2d8a8573721 failed cache restoration after successful CPU/S4 checks
+(330.75 seconds validation). Actual downloaded kernel metadata has no inputs;
+JSON/model probes and all 18 pilot episodes were never reached. Recovered the
+81780610-byte Linux backend archive; next run will use a verified private
+recovery dataset and check mounted artifacts before expensive setup.
+
+User venv shares global torch 2.8.0+cu128/CUDA DLLs and sees the RTX 4070 Laptop
+GPU. Small pinned Python packages installed; no large CUDA/PyTorch duplication.
+Added pinned-source Windows synthetic format probes, strict stale-evidence
+launch gate, resumable checksummed public downloads and visible-progress
+PowerShell helper scripts/local_gpu_debug.ps1. One 8192-context local replica
+is diagnostic only; fresh Linux/isolation/16384-context/two-T4 checks remain.
+
+234 tests and four subtests passed, two skips, excluding existing Linux
+sandbox tests incompatible with Windows. User requested no download
+monitoring: transfers stopped with partial files retained; user runs the
+helper. Real model tests, final debugging/main push, private recovery dataset
+upload and next Kaggle deployment remain pending. No GPU run launched.
+
+
+## 2026-10-09: Real local GPU format probe passed
+
+User ran scripts/local_gpu_debug.ps1. Saved reports verified against current
+adapter/schema/client settings and pinned backend/weights: nine checks pass,
+29/29 layers offloaded, zero malformed responses across seven records. Total
+14.219 seconds; probes 5.265 seconds, observed output rate 35.72 tokens/second.
+Windows RTX 4070 Laptop, one replica at 8192 context: synthetic diagnostics
+only. Fixed-seed repeat text differed in whitespace; no determinism claim.
+Fresh quota: 28h 42m = 28.7 h at 2026-10-08T21:52:15+00:00. Next launch keeps
+the authorized two-hour cap, 15-minute reserve and 18 episodes. Reset/team
+details unanswered; no assumptions about either.
+
+238 tests and four subtests passed, two skips; existing Windows-incompatible
+Linux sandbox tests excluded. Ruff passed. User-run recovery upload helper
+streams sanitized progress from isolated project API credentials. It creates
+only an allowlisted verified private dataset, no GPU run. Upload pending;
+no large transfer or progress monitoring started by Codex. After upload ready,
+remove large local models/caches/hardlinked staging, retain small reports,
+and launch with dataset_sources plus fresh runtime isolation/GPU probes.
+Estimated cached notebook runtime 30-60 minutes, still unmeasured; hard cap 2h.

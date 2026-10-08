@@ -176,6 +176,8 @@ def build(
             recovered = find_input(reuse_sha256)
             restore_backend(recovered, reuse_sha256, root, settings)
         except (ValueError, OSError) as error:
+            if isinstance(error, ValueError):
+                report["cache_refusal"] = str(error)[:200]
             record("cache_restore", "failed", type(error).__name__)
             raise ServingBuildError(
                 "Serving cache restoration refused; no automatic rebuild"

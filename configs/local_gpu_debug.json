@@ -1,0 +1,17 @@
+{
+  "config_version": "windows-format-debug-v1",
+  "root": "data/local-gpu-debug",
+  "weights_path": "data/local-models/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+  "port": 18090,
+  "context": 8192,
+  "probe_timeout_seconds": 60,
+  "startup_timeout_seconds": 180,
+  "max_runtime_seconds": 1200,
+  "download_timeout_seconds": 3600,
+  "backend_revision": "65840ed53c8653bfbf3e9014d9cbf71ac8c08725",
+  "backend_tag": "b11449",
+  "backend_url": "https://github.com/ggml-org/llama.cpp/releases/download/b11449/llama-b11449-bin-win-cuda-12.4-x64.zip",
+  "backend_sha256": "96cef311247fb14ca4b77e1fccbc10d5e5dbcf0ff3c60fa6c7fa0ab471dfc724",
+  "backend_bytes": 264484866,
+  "server_threads": 4
+}

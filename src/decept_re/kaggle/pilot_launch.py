@@ -49,7 +49,7 @@ def prepare(username, launch):
         "enable_tpu": False,
         "enable_internet": True,
         "machine_shape": settings["machine_shape"],
-        "dataset_sources": [],
+        "dataset_sources": [launch["reuse_dataset"]] if launch.get("reuse_dataset") else [],
         "kernel_sources": [launch["reuse_kernel"]] if launch.get("reuse_kernel") else [],
     }
     resolve_inside(root, "runner.py").write_bytes(runner.encode())
@@ -57,7 +57,7 @@ def prepare(username, launch):
     return root, digest
 
 
-def validate_staging(root, username, reuse_kernel=None):
+def validate_staging(root, username, reuse_kernel=None, reuse_dataset=None):
     source = resolve_inside(root, "runner.py").read_bytes()
     digest = hashlib.sha256(source).hexdigest()
     metadata = json.loads(resolve_inside(root, "kernel-metadata.json").read_bytes())
@@ -69,7 +69,7 @@ def validate_staging(root, username, reuse_kernel=None):
         or metadata["enable_tpu"] is not False
         or metadata["machine_shape"] != "NvidiaTeslaT4"
         or metadata["code_file"] != "runner.py"
-        or metadata["dataset_sources"]
+        or metadata["dataset_sources"] != ([reuse_dataset] if reuse_dataset else [])
         or metadata["kernel_sources"] != ([reuse_kernel] if reuse_kernel else [])
         or {p.name for p in root.iterdir()} != {"runner.py", "kernel-metadata.json"}
     ):
@@ -86,11 +86,13 @@ def main():
     parser.add_argument("--plan", action="store_true")
     parser.add_argument("--reuse-kernel")
     parser.add_argument("--reuse-sha256")
+    parser.add_argument("--reuse-dataset")
     args = parser.parse_args()
-    if bool(args.reuse_kernel) != bool(args.reuse_sha256) or (
-        args.reuse_kernel
+    source = args.reuse_kernel or args.reuse_dataset
+    if (bool(source) != bool(args.reuse_sha256) or (args.reuse_kernel and args.reuse_dataset)) or (
+        source
         and (
-            not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_-]+", args.reuse_kernel)
+            not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_-]+", source)
             or not re.fullmatch(r"[0-9a-f]{64}", args.reuse_sha256)
         )
     ):
@@ -137,14 +139,23 @@ def main():
     )
     if args.upload_child:
         root = config_path(args.upload_child)
-        digest = validate_staging(root, os.environ["KAGGLE_USERNAME"], args.reuse_kernel)
+        digest = validate_staging(
+            root, os.environ["KAGGLE_USERNAME"], args.reuse_kernel, args.reuse_dataset
+        )
         from kaggle import api
 
+        if args.reuse_dataset and api.dataset_status(args.reuse_dataset).lower() != "ready":
+            raise RuntimeError("Recovery dataset is not ready; no GPU launch")
         result = api.kernels_push(str(root), timeout=settings["session_timeout_seconds"])
         if getattr(result, "error", None):
             raise RuntimeError("Pilot submission rejected")
         print(json.dumps({"kernel": result.ref, "source_sha256": digest, "gpu": True}))
         return 0
+    from ..serving.local_debug import require_passed
+
+    require_passed(settings)
+    if args.reuse_kernel:
+        raise ValueError("Use a verified recovery dataset; failed kernel outputs may not attach")
     credentials = load_credentials(credentials_file())
     username = verify_identity(credentials, 30)
     launch = {
@@ -156,8 +167,10 @@ def main():
     }
     if args.reuse_kernel:
         launch.update(reuse_kernel=args.reuse_kernel, reuse_sha256=args.reuse_sha256)
+    if args.reuse_dataset:
+        launch.update(reuse_dataset=args.reuse_dataset, reuse_sha256=args.reuse_sha256)
     root, _ = prepare(username, launch)
-    validate_staging(root, username, args.reuse_kernel)
+    validate_staging(root, username, args.reuse_kernel, args.reuse_dataset)
     with tempfile.TemporaryDirectory(prefix="decept-pilot-auth-") as home:
         result = subprocess.run(
             [
@@ -174,6 +187,11 @@ def main():
                 *(
                     ["--reuse-kernel", args.reuse_kernel, "--reuse-sha256", args.reuse_sha256]
                     if args.reuse_kernel
+                    else []
+                ),
+                *(
+                    ["--reuse-dataset", args.reuse_dataset, "--reuse-sha256", args.reuse_sha256]
+                    if args.reuse_dataset
                     else []
                 ),
             ],

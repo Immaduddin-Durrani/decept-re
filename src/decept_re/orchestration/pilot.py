@@ -134,7 +134,9 @@ def model_probe(clients, config, settings, out):
             "finish_reason": response.finish_reason,
         }
 
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    if not clients:
+        raise ValueError("Model probe requires at least one client")
+    with ThreadPoolExecutor(max_workers=len(clients)) as pool:
         for name, text in tests.items():
             batch = list(pool.map(lambda c: attempt(c, name, text), clients))
             records.extend(batch)
@@ -176,14 +178,14 @@ def model_probe(clients, config, settings, out):
         "provider_model_version": config.model.provider_model_version,
         "checks": checks,
         "records": records,
-        "concurrency": 2,
+        "concurrency": len(clients),
         "fixed_seed_repeat_equal": repeat["text"] == records[0]["text"],
         "malformed_responses": sum(not r["parsed"] for r in records),
         "seconds": time.monotonic() - started,
         "observed_output_tokens_per_second": sum(r["tokens_out"] for r in records)
         / sum(r["seconds"] for r in records),
         "stop_tokens": config.model.stop_tokens,
-        "scope": "Text ReAct; two independent single-slot replicas, no batching claim.",
+        "scope": f"Text ReAct; {len(clients)} independent single-slot replica(s), no batching claim.",
         "response_format": settings["client"].get("response_format", "text"),
         "response_schema_sha256": hashlib.sha256(
             config_path(settings["client"]["response_schema"]).read_bytes()
@@ -580,6 +582,38 @@ def run(launch):
             },
         )
         final["stage"] = "serving_preflight"
+        if launch.get("reuse_sha256"):
+            from ..serving.recovery import find_input, sha256
+
+            final["stage"] = "cache_input_preflight"
+            try:
+                backend = find_input(launch["reuse_sha256"])
+                weights = backend.parent / settings["serving"]["weights_file"]
+                if (
+                    not weights.is_file()
+                    or weights.stat().st_size != settings["serving"]["weights_bytes"]
+                    or sha256(weights) != settings["serving"]["weights_sha256"]
+                ):
+                    raise ValueError("Mounted recovery weights missing or checksum mismatch")
+            except ValueError as error:
+                atomic_json(
+                    out / "CACHE_INPUT_STATUS.json",
+                    {
+                        "status": "failed",
+                        "error": str(error),
+                        "action": "Attach the verified private recovery dataset; no rebuild permitted",
+                    },
+                )
+                raise
+            atomic_json(
+                out / "CACHE_INPUT_STATUS.json",
+                {
+                    "status": "passed",
+                    "backend_sha256": launch["reuse_sha256"],
+                    "weights_sha256": settings["serving"]["weights_sha256"],
+                },
+            )
+            final["stage"] = "serving_preflight"
         driver = cuda_driver_library(settings["serving"])
         atomic_json(
             out / "SERVING_ENV.json",
