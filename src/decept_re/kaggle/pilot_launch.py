@@ -6,6 +6,7 @@ from datetime import datetime
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -49,14 +50,14 @@ def prepare(username, launch):
         "enable_internet": True,
         "machine_shape": settings["machine_shape"],
         "dataset_sources": [],
-        "kernel_sources": [],
+        "kernel_sources": [launch["reuse_kernel"]] if launch.get("reuse_kernel") else [],
     }
     resolve_inside(root, "runner.py").write_bytes(runner.encode())
     resolve_inside(root, "kernel-metadata.json").write_text(json.dumps(metadata))
     return root, digest
 
 
-def validate_staging(root, username):
+def validate_staging(root, username, reuse_kernel=None):
     source = resolve_inside(root, "runner.py").read_bytes()
     digest = hashlib.sha256(source).hexdigest()
     metadata = json.loads(resolve_inside(root, "kernel-metadata.json").read_bytes())
@@ -69,7 +70,7 @@ def validate_staging(root, username):
         or metadata["machine_shape"] != "NvidiaTeslaT4"
         or metadata["code_file"] != "runner.py"
         or metadata["dataset_sources"]
-        or metadata["kernel_sources"]
+        or metadata["kernel_sources"] != ([reuse_kernel] if reuse_kernel else [])
         or {p.name for p in root.iterdir()} != {"runner.py", "kernel-metadata.json"}
     ):
         raise ValueError("Private T4x2 staging gate failed")
@@ -83,7 +84,17 @@ def main():
     parser.add_argument("--approve-budget", action="store_true")
     parser.add_argument("--upload-child")
     parser.add_argument("--plan", action="store_true")
+    parser.add_argument("--reuse-kernel")
+    parser.add_argument("--reuse-sha256")
     args = parser.parse_args()
+    if bool(args.reuse_kernel) != bool(args.reuse_sha256) or (
+        args.reuse_kernel
+        and (
+            not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_-]+", args.reuse_kernel)
+            or not re.fullmatch(r"[0-9a-f]{64}", args.reuse_sha256)
+        )
+    ):
+        raise ValueError("Recovery requires an explicit kernel source and backend SHA-256")
     from ..config import load_config
     from ..orchestration.pilot import gate, identity, read_settings
 
@@ -126,7 +137,7 @@ def main():
     )
     if args.upload_child:
         root = config_path(args.upload_child)
-        digest = validate_staging(root, os.environ["KAGGLE_USERNAME"])
+        digest = validate_staging(root, os.environ["KAGGLE_USERNAME"], args.reuse_kernel)
         from kaggle import api
 
         result = api.kernels_push(str(root), timeout=settings["session_timeout_seconds"])
@@ -143,8 +154,10 @@ def main():
         "budget_hours": config.run.budget_hours,
         "question_override": "User explicitly waived reset/team questions; bounded pilot only.",
     }
+    if args.reuse_kernel:
+        launch.update(reuse_kernel=args.reuse_kernel, reuse_sha256=args.reuse_sha256)
     root, _ = prepare(username, launch)
-    validate_staging(root, username)
+    validate_staging(root, username, args.reuse_kernel)
     with tempfile.TemporaryDirectory(prefix="decept-pilot-auth-") as home:
         result = subprocess.run(
             [
@@ -158,6 +171,11 @@ def main():
                 "--asked-at",
                 args.asked_at,
                 "--approve-budget",
+                *(
+                    ["--reuse-kernel", args.reuse_kernel, "--reuse-sha256", args.reuse_sha256]
+                    if args.reuse_kernel
+                    else []
+                ),
             ],
             cwd=project_root(),
             env=child_environment(credentials, home),

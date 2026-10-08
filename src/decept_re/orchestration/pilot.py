@@ -83,6 +83,7 @@ def identity(settings, vm_settings, profile):
                     "src/decept_re/harness/tools.py",
                     "src/decept_re/llm/local.py",
                     "src/decept_re/serving/llamacpp.py",
+                    "src/decept_re/serving/recovery.py",
                     "src/decept_re/orchestration/pilot.py",
                 )
             )
@@ -245,6 +246,8 @@ def run_validated(
             out / "SERVING_BUILD.log",
             deadline=deadline - episode_reserve,
             stage_changed=stage_changed,
+            recovery_dir=out / "recovery",
+            reuse_sha256=launch.get("reuse_sha256"),
         )
         if deadline - time.monotonic() < config.harness.max_wall_seconds + 600:
             raise RuntimeError("Setup left insufficient episode budget")
@@ -492,7 +495,7 @@ def package(out):
             if (
                 path.is_file()
                 and path != destination
-                and "corpus" not in path.relative_to(out).parts
+                and not {"corpus", "recovery"}.intersection(path.relative_to(out).parts)
             ):
                 archive.write(path, path.relative_to(out).as_posix())
 

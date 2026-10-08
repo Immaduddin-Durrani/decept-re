@@ -6,11 +6,13 @@ import os
 from pathlib import Path
 import re
 import signal
+import shutil
 import subprocess
 import time
 import urllib.request
 
 from ..orchestration.storage import atomic_json
+from .recovery import find_input, restore_backend, save_backend, sha256
 
 
 class ServingBuildError(RuntimeError):
@@ -85,7 +87,16 @@ def download(url, destination, expected, *, timeout, max_bytes):
         raise RuntimeError("Download checksum mismatch")
 
 
-def build(settings, root, log, *, deadline=None, stage_changed=lambda stage: None):
+def build(
+    settings,
+    root,
+    log,
+    *,
+    deadline=None,
+    stage_changed=lambda stage: None,
+    recovery_dir=None,
+    reuse_sha256=None,
+):
     driver = cuda_driver_library(settings)
     env = {
         "PATH": os.defpath + ":/usr/local/cuda/bin",
@@ -157,6 +168,12 @@ def build(settings, root, log, *, deadline=None, stage_changed=lambda stage: Non
         "configure",
         "compile",
     ]
+    recovered = None
+    if reuse_sha256:
+        recovered = find_input(reuse_sha256)
+        restore_backend(recovered, reuse_sha256, root, settings)
+        commands, stages = [], []
+        report["reused_backend_sha256"] = reuse_sha256
     with log.open("wb") as output:
         for stage, command in zip(stages, commands):
             record(stage, "running")
@@ -182,15 +199,45 @@ def build(settings, root, log, *, deadline=None, stage_changed=lambda stage: Non
                     os.killpg(process.pid, signal.SIGKILL)
                     process.wait(timeout=10)
             report["completed_stages"].append(stage)
-    revision = subprocess.check_output(
-        ["git", "-C", str(backend), "rev-parse", "HEAD"], env=env, text=True, timeout=10
-    ).strip()
+    revision = (
+        settings["revision"]
+        if recovered
+        else subprocess.check_output(
+            ["git", "-C", str(backend), "rev-parse", "HEAD"], env=env, text=True, timeout=10
+        ).strip()
+    )
     if revision != settings["revision"]:
         record("revision_check", "failed", "RevisionMismatch")
         raise ServingBuildError("Serving revision mismatch")
     record("build_complete", "passed")
     report["build_completed"] = True
-    weights = root / settings["weights_file"]
+    binary = backend / "build/bin/llama-server"
+    if recovery_dir is not None:
+        # Save compilation immediately, before download, probes or episodes can fail.
+        save_backend(binary, recovery_dir, settings)
+    weights = (recovery_dir or root) / settings["weights_file"]
+    reused_weights = recovered.parent / settings["weights_file"] if recovered else None
+    if reused_weights and reused_weights.is_file():
+        if (
+            reused_weights.stat().st_size != settings["weights_bytes"]
+            or sha256(reused_weights) != settings["weights_sha256"]
+        ):
+            raise ServingBuildError("Recovery weight checksum mismatch")
+        if recovery_dir is not None:
+            shutil.copyfile(reused_weights, weights)
+            atomic_json(
+                recovery_dir / "WEIGHTS_READY.json",
+                {
+                    "schema_version": 1,
+                    "sha256": settings["weights_sha256"],
+                    "bytes": settings["weights_bytes"],
+                },
+            )
+        else:
+            weights = reused_weights
+        report["reused_weights"] = True
+        record("setup_complete", "passed")
+        return binary, weights
     download_timeout = settings["download_timeout_seconds"]
     if deadline is not None:
         download_timeout = min(download_timeout, deadline - time.monotonic())
@@ -202,16 +249,29 @@ def build(settings, root, log, *, deadline=None, stage_changed=lambda stage: Non
     try:
         download(
             settings["weights_url"],
-            weights,
+            weights.with_suffix(weights.suffix + ".partial"),
             settings["weights_sha256"],
             timeout=download_timeout,
             max_bytes=settings["weights_bytes"],
         )
     except (OSError, RuntimeError) as error:
+        weights.with_suffix(weights.suffix + ".partial").unlink(missing_ok=True)
         record("weight_download", "failed", type(error).__name__)
         raise ServingBuildError("Pinned weight download failed; inspect serving status") from None
+    partial = weights.with_suffix(weights.suffix + ".partial")
+    if partial.exists():
+        partial.replace(weights)
+    if recovery_dir is not None:
+        atomic_json(
+            recovery_dir / "WEIGHTS_READY.json",
+            {
+                "schema_version": 1,
+                "sha256": settings["weights_sha256"],
+                "bytes": weights.stat().st_size,
+            },
+        )
     record("setup_complete", "passed")
-    return backend / "build/bin/llama-server", weights
+    return binary, weights
 
 
 @contextmanager
@@ -250,6 +310,8 @@ def servers(binary, weights, model, settings, root, logs):
                     str(settings["server_threads"]),
                     "--no-webui",
                     "--no-context-shift",
+                    "--log-verbosity",
+                    str(settings.get("log_verbosity", 4)),
                     "--cache-type-k",
                     settings["cache_type_k"],
                     "--cache-type-v",
@@ -265,6 +327,17 @@ def servers(binary, weights, model, settings, root, logs):
         for port in settings["ports"]:
             while True:
                 if any(p.poll() is not None for p in processes) or time.monotonic() >= deadline:
+                    atomic_json(
+                        logs / "SERVER_STARTUP.json",
+                        {
+                            "status": "failed",
+                            "stage": "health_check",
+                            "workers": [
+                                {"worker": i, "returncode": p.poll()}
+                                for i, p in enumerate(processes)
+                            ],
+                        },
+                    )
                     raise RuntimeError("CUDA server failed to start")
                 try:
                     with urllib.request.urlopen(
@@ -275,12 +348,33 @@ def servers(binary, weights, model, settings, root, logs):
                 except OSError:
                     pass
                 time.sleep(1)
+        evidence = []
         for gpu in range(len(processes)):
             handles[gpu].flush()
             text = (logs / f"server-{gpu}.log").read_text(errors="replace")
             offload = re.search(r"offloaded (\d+)/(\d+) layers to GPU", text)
-            if not offload or int(offload[1]) != int(offload[2]):
-                raise RuntimeError("Full CUDA offload was not verified on both workers")
+            evidence.append(
+                {
+                    "worker": gpu,
+                    "port": settings["ports"][gpu],
+                    "offloaded": int(offload[1]) if offload else None,
+                    "total": int(offload[2]) if offload else None,
+                    "verified": bool(
+                        offload and int(offload[1]) > 0 and int(offload[1]) == int(offload[2])
+                    ),
+                }
+            )
+        atomic_json(
+            logs / "SERVER_STARTUP.json",
+            {
+                "status": "passed" if all(e["verified"] for e in evidence) else "failed",
+                "workers": evidence,
+            },
+        )
+        if not all(e["verified"] for e in evidence):
+            raise RuntimeError(
+                "Full CUDA offload was not verified; inspect SERVER_STARTUP.json and server logs"
+            )
         yield
     finally:
         for process in processes:

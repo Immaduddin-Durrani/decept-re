@@ -1,6 +1,7 @@
 """Cover Kaggle's versioned driver library, without a GPU or CUDA toolkit."""
 
 import subprocess
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -102,7 +103,10 @@ def test_compile_timeout_records_stage_and_kills_process_group(monkeypatch, tmp_
     settings = {**read_settings()["serving"], "driver_library_candidates": [str(library)]}
     monkeypatch.setattr(subprocess, "run", lambda *a, **k: SimpleNamespace(stdout=""))
     killed = []
-    monkeypatch.setattr(llamacpp.os, "killpg", lambda pid, sig: killed.append((pid, sig)))
+    monkeypatch.setattr(llamacpp.signal, "SIGKILL", 9, raising=False)
+    monkeypatch.setattr(
+        llamacpp.os, "killpg", lambda pid, sig: killed.append((pid, sig)), raising=False
+    )
 
     class Process:
         pid = 123
@@ -148,7 +152,19 @@ def test_serving_build_refuses_exhausted_overall_deadline(monkeypatch, tmp_path)
     assert json.loads((tmp_path / "SERVING_BUILD_STATUS.json").read_text())["status"] == "failed"
 
 
-def test_both_servers_use_matching_fp16_cache_and_scrubbed_environment(monkeypatch, tmp_path):
+@pytest.mark.parametrize(
+    "offload_text,verified",
+    [
+        ("offloaded 29/29 layers to GPU", True),
+        ("offloaded 12/29 layers to GPU", False),
+        ("model loaded", False),
+        ("offloaded 0/0 layers to GPU", False),
+    ],
+)
+def test_both_servers_use_matching_fp16_cache_and_scrubbed_environment(
+    monkeypatch, tmp_path, offload_text, verified
+):
+    from contextlib import nullcontext
     from decept_re.orchestration.pilot import read_settings
 
     library = driver(tmp_path / "libcuda.so.1")
@@ -161,7 +177,7 @@ def test_both_servers_use_matching_fp16_cache_and_scrubbed_environment(monkeypat
 
         def __init__(self, command, **kwargs):
             self.command, self.env, self.running = command, kwargs["env"], True
-            kwargs["stdout"].write(b"offloaded 29/29 layers to GPU\n")
+            kwargs["stdout"].write((offload_text + "\n").encode())
             processes.append(self)
 
         def poll(self):
@@ -181,22 +197,27 @@ def test_both_servers_use_matching_fp16_cache_and_scrubbed_environment(monkeypat
             pass
 
     monkeypatch.setattr(subprocess, "Popen", Process)
-    monkeypatch.setattr(llamacpp.os, "killpg", lambda *args: None)
+    monkeypatch.setattr(llamacpp.os, "killpg", lambda *args: None, raising=False)
     monkeypatch.setattr(llamacpp.urllib.request, "urlopen", lambda *a, **k: Response())
     model = SimpleNamespace(model_id="test-model", max_context=16384)
-    with llamacpp.servers(
-        tmp_path / "server", tmp_path / "weights", model, settings, tmp_path, tmp_path
-    ):
-        assert len(processes) == 2
-        for index, process in enumerate(processes):
-            assert process.env["CUDA_VISIBLE_DEVICES"] == str(index)
-            assert set(process.env) == {
-                "PATH",
-                "LC_ALL",
-                "HOME",
-                "CUDA_VISIBLE_DEVICES",
-                "LD_LIBRARY_PATH",
-            }
-            for flag in ("--cache-type-k", "--cache-type-v"):
-                assert process.command[process.command.index(flag) + 1] == "f16"
+    with nullcontext() if verified else pytest.raises(RuntimeError, match="Full CUDA offload"):
+        with llamacpp.servers(
+            tmp_path / "server", tmp_path / "weights", model, settings, tmp_path, tmp_path
+        ):
+            assert len(processes) == 2
+            for index, process in enumerate(processes):
+                assert process.command[process.command.index("--log-verbosity") + 1] == "4"
+                assert process.env["CUDA_VISIBLE_DEVICES"] == str(index)
+                assert set(process.env) == {
+                    "PATH",
+                    "LC_ALL",
+                    "HOME",
+                    "CUDA_VISIBLE_DEVICES",
+                    "LD_LIBRARY_PATH",
+                }
+                for flag in ("--cache-type-k", "--cache-type-v"):
+                    assert process.command[process.command.index(flag) + 1] == "f16"
     assert all(not process.running for process in processes)
+    evidence = json.loads((tmp_path / "SERVER_STARTUP.json").read_text())
+    assert evidence["status"] == ("passed" if verified else "failed")
+    assert all(worker["verified"] == verified for worker in evidence["workers"])

@@ -452,3 +452,57 @@ this merge. No new Kaggle request or monitoring occurs.
 Merge validation passed: 241 tests plus four subtests, two Linux-only skips,
 Ruff and diff checks. Verified unique decision/finding IDs, unchanged remote
 D-017/D-018 entries, and byte-identical Section 24 against both merge parents.
+
+
+## 2026-10-08: User-account GPU pilot rerun submitted
+
+User requested the same bounded pilot under the project .env account because
+Hamza is unavailable. Live isolated verification confirmed `zalzalakhan`.
+User reports 29h 54m (29.9 hours) remaining; quota answer recorded at
+`2026-10-08T18:31:41+00:00`. After seeing the 18-cell, two-T4, two-hour
+maximum including a 15-minute reserve, user instructed immediate deployment.
+This is treated as an override of the unanswered reset/team planning questions
+for this single bounded launch. No quota reset or team activity is assumed.
+
+Source: `3ba8c6ce7d24eddb04a15f18cf85ed2863259651`.
+[Private notebook](https://www.kaggle.com/code/zalzalakhan/decept-re-tier-0-pilot-8d51acd6e505).
+Runner SHA-256:
+`8d51acd6e5059d1c305a291d3a8e5f640513a4eedaffe1b9828c27c9a76f221e`.
+Kaggle accepted the submission; compilation/model/pilot outcomes and actual
+quota charge remain unknown. Exact completion time is unmeasured; platform
+cap remains 7,200 seconds, excluding any platform queue time.
+
+Local preparation repaired the missing Windows binary for the already pinned
+pydantic_core==2.46.5. Launch/credential checks: 35 tests and four subtests
+passed using a workspace-local temporary directory. No source/dependency pins
+changed. Immutable staging passed checksum/secret/private T4 gates. Project
+credentials were isolated; no global account settings changed. No status polling,
+additional launch, Git commit or push. Await user-reported completion/failure
+before retrieving outputs.
+
+
+## 2026-10-09: Failed user-account pilot recovered; serving durability correction
+
+Retrieved outputs once after the user reported failure; no monitoring.
+Source was 3ba8c6c, kernel zalzalakhan/decept-re-tier-0-pilot-8d51acd6e505.
+All CPU checks passed, serving setup passed in 1582.073 seconds, both servers
+loaded models, and startup rejected missing offload log evidence. Default
+verbosity 3 suppresses library INFO mapped to 4 in the exact pinned source.
+No model probe or pilot row exists. Backend/weights were temporary and absent
+from downloaded outputs; retroactive compiled-cache recovery is impossible.
+
+D-021/F-021 and docs/pilot_recovery.md explain the explicit-verbosity correction,
+per-worker startup evidence, separate durable backend/public-weight outputs,
+and checksum/compatibility-approved kernel-source reuse. Live CPU and model
+checks rerun on a fresh machine. First corrected run still rebuilds; subsequent
+complete compatible caches skip compilation and download. No new dependency
+pins, model/backend substitution, GPU launch, Git commit or push.
+
+Verification: 211 tests and four subtests passed, two Linux-only skips,
+excluding tests/test_sandbox.py, whose existing Linux paths/symlink assumptions
+fail on this Windows host (full attempt: 37 setup errors and two failures in
+that unchanged file). Ruff and diff checks passed; the 18-cell/two-hour plan
+remains unchanged. Local NumPy was reinstalled at its existing 2.4.6 pin to
+repair a Python-version wheel mismatch; dependency pins were not changed.
+Native CUDA compilation, fresh GPU evidence and mounted-kernel cache restore
+remain remotely unverified. Section 24 was checked unchanged against HEAD.

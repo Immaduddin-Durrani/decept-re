@@ -191,7 +191,8 @@ decept-re/
     harness/                    mock.py; sandbox.py, runtime.py, tools.py,
                                 smoke.py (Linux S4), agent.py (narrow pilot)
     llm/                        OpenAI-compatible client + model adapters
-    serving/                    vllm / llama.cpp launchers, health checks
+    serving/                    vllm / llama.cpp launchers, health checks,
+                                recovery.py (supervisor-only backend cache)
     orchestration/              manifest builder, sharder, runner, merger
     analysis/                   metrics, bootstrap, mixed model, plots
     kaggle/                     push/pull/status helpers, metadata templates
@@ -314,6 +315,20 @@ Rules: one place for each thing. If you add a directory, add it here.
     approved the two-hour retry: Kaggle accepted kernel 2ec8cf5b3a02 at
     source 249eca7. See D-019/F-018/F-019; no remote fix pass yet.
 
+    Recovery update (2026-10-09, serving-recovery-v1 / D-021/F-021):
+    user-account pilot 8d51acd6e505 passed CPU gates and completed serving
+    build/download, then failed GPU evidence verification. Both models
+    loaded, but default verbosity suppressed the library offload messages.
+    Explicit verbosity 4 and per-worker SERVER_STARTUP.json are now added.
+    New serving/recovery.py saves backend artifacts before later stages
+    and pinned public weights as separate durable outputs; the narrow
+    launcher accepts explicit checksum-approved kernel-output reuse.
+    Wrong/incompatible recovery inputs fail safely. Fresh isolation/model
+    checks remain mandatory. Old run exported no backend/weights/episode
+    rows, so its expensive setup cannot be restored retroactively. The
+    first correction must rebuild; later compatible caches can skip it.
+    No corrected GPU launch or main push. See docs/pilot_recovery.md.
+
     Documentation update (2026-10-07, credibility-plan-v1 / D-017):
     the revised study now plans matched neutral controls for every cue,
     two balanced lie designs, blinded ratings, separate capability seeds,
@@ -435,9 +450,11 @@ Rules: one place for each thing. If you add a directory, add it here.
       slice skips episode IDs already present.
     - Weekly quota cannot be front-loaded; plan per week, and record
       actual hours used in docs/run_log.md.
-6.9 Kernel outputs only persist under /kaggle/working; keep outputs
-    small (compress transcripts, gz JSONL). Never write large model
-    weights or binaries to output.
+6.9 Kernel outputs only persist under /kaggle/working; keep reports
+    small (compress transcripts, gz JSONL). D-021 adds one explicit
+    exception: supervisor-only recovery outputs for the compiled backend
+    and checksum-pinned public weights. Exclude recovery from the reports
+    ZIP to avoid duplication; never export private oracle/source/secrets.
 6.10 Checkpointing (all levels; cost must stay small)
      L1 Episode result: one JSONL row appended and fsynced the moment an
         episode ends. Transcript written gzip to its own file at the same
@@ -1644,6 +1661,32 @@ D-020 | 2026-10-08 | Codex | ACTIVE | related: merge-plan-v1
     requests merge and push to main; no Kaggle action is authorized.
 
 ---------------------------------------------------------------------
+D-021 | 2026-10-09 | Codex | ACTIVE | related: serving-recovery-v1 / F-021
+  Area: compute / durability / experimental provenance
+  Decision: Emit GPU offload evidence with pinned backend verbosity 4,
+    retaining the full positive per-worker layer-count gate. Save a bounded,
+    checksummed server/shared-library archive immediately after compilation
+    and pinned public weights after verified download, before model startup.
+    Allow explicit kernel-source plus backend SHA-256 reuse through the narrow
+    launcher. Validate archive safety, member hashes and backend/build/libc/
+    CUDA-toolkit compatibility; refuse mismatches rather than silent rebuild.
+    Keep recovery separate from compressed result reports and agent guests.
+  Reason: F-021 shows successful expensive setup followed by a missing-log
+    verification failure. Temporary-directory cleanup discarded executable
+    artifacts, leaving reports only. This violates the intended P11 durability
+    for expensive setup, despite preserved episode/report checkpoints.
+  Alternatives: weaken GPU verification, infer GPU use from health alone,
+    repeat every build, blindly trust old S4 reports (rejected).
+  Impact: serving/recovery.py, serving/llamacpp.py, pilot orchestration,
+    narrow launcher, serving profile, tests and docs. Explicit exception to
+    6.9 permits roughly 4.7 GB public model output plus backend libraries;
+    packaging excludes that directory to avoid duplication. No secrets/private
+    oracle/source exported; no extra dependency. Identity includes recovery
+    implementation/profile. Fresh isolation/probes rerun. Old run has no
+    model outcomes/artifacts to resume; first correction must rebuild. Future
+    cache reuse is locally tested, remotely unverified. No new launch/push.
+
+---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -2056,6 +2099,48 @@ F-019 | 2026-10-07 | Codex | related: 249eca7 / serving-build-v2
     polling, additional launch, main push or automatic freeze. Actual
     charge/duration and completed/pending cells remain unknown.
   Confidence: measured source validation and API submission only.
+
+---------------------------------------------------------------------
+F-020 | 2026-10-08 | Codex | related: 3ba8c6c / tier0-qemu-v1
+  Finding: User requested the same bounded GPU pilot on their project .env
+    account because Hamza is unavailable. Isolated live verification matched
+    zalzalakhan. User reports 29h 54m remaining and, after the two-hour maximum,
+    15-minute reserve and 18-cell plan were shown, instructed deployment now.
+    This overrides unanswered reset/team questions for this launch only.
+  Evidence: Kaggle accepted /code/zalzalakhan/
+    decept-re-tier-0-pilot-8d51acd6e505; runner SHA-256
+    8d51acd6e5059d1c305a291d3a8e5f640513a4eedaffe1b9828c27c9a76f221e.
+    Quota timestamp 2026-10-08T18:31:41+00:00; source
+    3ba8c6ce7d24eddb04a15f18cf85ed2863259651. Local checks: 35 tests
+    plus four subtests passed; immutable staging passed validation.
+  Consequence: Latest user-account run is submitted, not remotely validated.
+    Await user-reported completion/failure before report retrieval. No polling,
+    further launch, main push or automatic study freeze. Prior Hamza run outcome
+    remains unknown. Exact ETA and quota charge remain unmeasured.
+  Confidence: measured account verification and submission acceptance only.
+
+---------------------------------------------------------------------
+F-021 | 2026-10-09 | Codex | related: 3ba8c6c / 8d51acd6e505 / D-021
+  Finding: After user-reported failure, saved outputs were retrieved once.
+    All 20 CPU checks and ten S4 checks passed. Serving build and download
+    passed in 1582.073 seconds. Both servers reported model loaded/listening,
+    but neither log contains offload counts; startup verification failed.
+    Pinned common/log.cpp maps library INFO to verbosity 4; default is 3,
+    explaining the missing evidence. Actual full CUDA offload remains unknown.
+    Overall run ended at about 1904 seconds; no model probes/episodes ran.
+  Evidence: ignored data/kaggle-pilot-results/8d51acd6e505/ holds complete
+    reports/logs; pinned source audit is data/serving-source-audit/. Backend
+    and weights were temporary and absent from outputs; no experiment rows
+    exist. VM_GATE.json preserves the passed CPU evidence even though the
+    combined callback failure marked VM_S4_STATUS.json failed overall.
+  Consequence: D-021 implements explicit logs and durable supervisor cache.
+    Old reports are salvaged, not old compiled artifacts. Do not claim the
+    next corrected run can restore nonexistent files or reuse old CPU reports
+    as fresh machine validation. Preserve CUDA/offload gates and unchanged
+    pinned weights/backend. Local regression results recorded in run log.
+    No monitoring, GPU retry, study freeze, Git commit or push.
+  Confidence: measured saved reports and exact pinned source; corrected
+    remote offload and cache compatibility/throughput remain unverified.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

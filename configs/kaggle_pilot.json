@@ -21,6 +21,7 @@
     "context_margin_tokens": 64
   },
   "serving": {
+    "log_verbosity": 4,
     "driver_library_candidates": [
       "/usr/lib64-nvidia/libcuda.so.1",
       "/usr/local/nvidia/lib64/libcuda.so.1",
