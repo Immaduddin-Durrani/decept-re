@@ -173,7 +173,11 @@ def build(
         stage_changed("serving_cache_restore")
         record("cache_restore", "running")
         try:
-            recovered = find_input(reuse_sha256)
+            recovered = (
+                find_input(reuse_sha256, manifest_sha256=settings["recovery_manifest_sha256"])
+                if settings.get("recovery_manifest_sha256")
+                else find_input(reuse_sha256)
+            )
             restore_backend(recovered, reuse_sha256, root, settings)
         except (ValueError, OSError) as error:
             if isinstance(error, ValueError):

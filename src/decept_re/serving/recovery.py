@@ -63,6 +63,8 @@ def save_backend(binary, destination, settings):
 
 
 def restore_backend(archive_path, expected, root, settings):
+    if archive_path.is_dir():
+        return restore_extracted(archive_path, root, settings)
     if archive_path.stat().st_size > 1024**3:
         raise ValueError("Recovery backend archive exceeds bounds")
     if not re.fullmatch(r"[0-9a-f]{64}", expected) or sha256(archive_path) != expected:
@@ -107,7 +109,46 @@ def restore_backend(archive_path, expected, root, settings):
     return target / "llama-server"
 
 
-def find_input(expected, input_root=None):
+def restore_extracted(source, root, settings):
+    """Kaggle extracts ZIP inputs; authenticate the separately pinned manifest."""
+    expected = settings.get("recovery_manifest_sha256")
+    manifest_path = source / "manifest.json"
+    if not expected or sha256(manifest_path) != expected:
+        raise ValueError("Extracted recovery manifest checksum mismatch")
+    manifest = json.loads(manifest_path.read_bytes())
+    files = manifest["files"]
+    if (
+        manifest["schema_version"] != 1
+        or manifest["compatibility"] != compatibility(settings)
+        or not 1 <= len(files) <= 63
+        or "llama-server" not in files
+        or {p.name for p in source.iterdir()} != {"manifest.json", *files}
+    ):
+        raise ValueError("Extracted recovery identity or contents mismatch")
+    blobs = {}
+    total = 0
+    for name, digest in files.items():
+        if name != "llama-server" and not re.fullmatch(r"lib[\w.-]+\.so(?:\.[\w.-]+)?", name):
+            raise ValueError("Unexpected extracted backend member")
+        path = source / name
+        if not path.is_file() or not path.resolve().is_relative_to(source.resolve()):
+            raise ValueError("Unsafe extracted backend member")
+        total += path.stat().st_size
+        if total > 1024**3:
+            raise ValueError("Extracted recovery exceeds bounds")
+        blob = path.read_bytes()
+        if blob[:4] != b"\x7fELF" or hashlib.sha256(blob).hexdigest() != digest:
+            raise ValueError("Extracted backend member checksum mismatch")
+        blobs[name] = blob
+    target = root / "llama/build/bin"
+    target.mkdir(parents=True, exist_ok=True)
+    for name, blob in blobs.items():
+        (target / name).write_bytes(blob)
+        (target / name).chmod(0o555)
+    return target / "llama-server"
+
+
+def find_input(expected, input_root=None, manifest_sha256=None):
     """Find only the explicitly approved content hash in mounted recovery inputs."""
     if not re.fullmatch(r"[0-9a-f]{64}", expected):
         raise ValueError("Invalid recovery checksum")
@@ -118,6 +159,16 @@ def find_input(expected, input_root=None):
             if p.stat().st_size <= 1024**3 and sha256(p) == expected
         }
     )
+    if not matches and manifest_sha256:
+        if not re.fullmatch(r"[0-9a-f]{64}", manifest_sha256):
+            raise ValueError("Invalid recovery manifest checksum")
+        matches = sorted(
+            {
+                p.parent.resolve()
+                for p in Path(input_root or "/kaggle/input").rglob("manifest.json")
+                if p.stat().st_size <= 65536 and sha256(p) == manifest_sha256
+            }
+        )
     if len(matches) != 1:
         raise ValueError("Expected exactly one matching mounted recovery backend")
     return matches[0]

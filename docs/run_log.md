@@ -641,3 +641,17 @@ no large transfer or progress monitoring started by Codex. After upload ready,
 remove large local models/caches/hardlinked staging, retain small reports,
 and launch with dataset_sources plus fresh runtime isolation/GPU probes.
 Estimated cached notebook runtime 30-60 minutes, still unmeasured; hard cap 2h.
+
+
+## 2026-10-09: Recover successful upload after final HTTP failure
+
+User reported upload HTTPError then duplicate-create RuntimeError. One-time
+read-only verification confirms private ready version 1 of
+zalzalakhan/decept-re-serving-dac6249f36e1, 27 files, exact model size.
+Kaggle unpacked backend.zip. Pin verified archive manifest SHA in serving
+config and authenticate extracted layout plus ABI/all members at runtime.
+Publisher retries verify existing private dataset; no large re-upload.
+239 tests plus four subtests passed, two skips (Linux sandbox tests excluded
+on Windows), Ruff passed. Local formatting evidence unchanged. Cleanup
+after dataset registration; authorized next launch remains 18 cells/two T4s,
+2h cap/15min reserve, expected 30-60min, user monitors.

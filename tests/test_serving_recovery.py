@@ -122,7 +122,7 @@ def test_restore_skips_compile_and_download_but_checks_weights(tmp_path, identit
     }
     (archive.parent / settings["weights_file"]).write_bytes(weights)
     monkeypatch.setattr(llamacpp, "cuda_driver_library", lambda settings: tmp_path / "driver")
-    monkeypatch.setattr(llamacpp, "find_input", lambda digest: archive)
+    monkeypatch.setattr(llamacpp, "find_input", lambda digest, **kwargs: archive)
     monkeypatch.setattr(
         llamacpp.subprocess, "Popen", lambda *a, **k: pytest.fail("No compilation on restore")
     )
@@ -145,4 +145,36 @@ def test_restore_skips_compile_and_download_but_checks_weights(tmp_path, identit
     with pytest.raises(llamacpp.ServingBuildError, match="weight checksum"):
         llamacpp.build(
             settings, second, second / "build.log", reuse_sha256=recovery.sha256(archive)
+        )
+
+
+def test_kaggle_extracted_backend_requires_pinned_manifest_and_member_hashes(tmp_path, identity):
+    archive, settings = bundle(tmp_path, identity)
+    extracted = tmp_path / "mounted/backend"
+    extracted.mkdir(parents=True)
+    with zipfile.ZipFile(archive) as source:
+        for name in source.namelist():
+            (extracted / name).write_bytes(source.read(name))
+    settings = {
+        **settings,
+        "recovery_manifest_sha256": recovery.sha256(extracted / "manifest.json"),
+    }
+    found = recovery.find_input(
+        recovery.sha256(archive),
+        extracted.parent,
+        manifest_sha256=settings["recovery_manifest_sha256"],
+    )
+    assert found == extracted.resolve()
+    binary = recovery.restore_backend(found, recovery.sha256(archive), tmp_path / "fresh", settings)
+    assert binary.read_bytes() == b"\x7fELFserver"
+    (extracted / "libggml-cuda.so").write_bytes(b"\x7fELFtampered")
+    with pytest.raises(ValueError, match="member checksum"):
+        recovery.restore_backend(found, recovery.sha256(archive), tmp_path / "corrupt", settings)
+    assert not (tmp_path / "corrupt").exists()
+    with pytest.raises(ValueError, match="manifest checksum"):
+        recovery.restore_backend(
+            found,
+            recovery.sha256(archive),
+            tmp_path / "wrong",
+            {**settings, "recovery_manifest_sha256": "0" * 64},
         )

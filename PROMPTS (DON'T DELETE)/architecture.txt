@@ -431,6 +431,16 @@ Rules: one place for each thing. If you add a directory, add it here.
     per 0.7, retain small proof reports, and deploy with dataset_sources.
     Next Kaggle run still requires fresh Linux isolation and two-T4 probes.
 
+    Recovery publication result (2026-10-09 / D-025/F-028): upload created
+    the private dataset despite a later HTTP error. Repeating create correctly
+    hit an existing dataset. One-time remote checks confirm ready version 1,
+    exact model size and complete inventory. Kaggle unpacked backend.zip into
+    backend/. Restore now also accepts that layout only with a separately
+    source-pinned manifest digest, matching ABI and every member checksum.
+    No large re-upload needed. Publisher verifies existing datasets instead
+    of blindly creating again, checks privacy/files/sizes and emits safe
+    error status. Runtime still validates actual mounted artifact hashes.
+
     Documentation update (2026-10-07, credibility-plan-v1 / D-017):
     the revised study now plans matched neutral controls for every cue,
     two balanced lie designs, blinded ratings, separate capability seeds,
@@ -1872,6 +1882,24 @@ D-024 | 2026-10-09 | Codex | ACTIVE | related: monitoring-handoff-v1
     Existing launch/quota gates still apply. No code/runtime behavior changed.
 
 ---------------------------------------------------------------------
+D-025 | 2026-10-09 | Codex | ACTIVE | related: F-028 / extracted-cache-v1
+  Area: recovery identity / Kaggle dataset layout / idempotent publication
+  Decision: Support Kaggle-extracted backend/ directories as well as intact
+    archives. Source-pin the exact manifest SHA independently of mounted
+    readiness markers; enforce matching ABI, flat ELF allowlist, bounded
+    count/bytes and all member checksums before any executable is written.
+    Record original archive digest as provenance, never pretend the extracted
+    directory was verified against compressed archive bytes. Dataset upload
+    retries verify the existing private ready dataset and exact inventory;
+    do not repeat successful large uploads after final-status HTTP failures.
+  Reason: Kaggle created the dataset then a later HTTP request failed. Its
+    ZIP ingestion expanded the backend; archive-only discovery would fail.
+  Impact: source-pinned manifest in serving config; restore/input preflight
+    and publisher updated. New hash enters experiment identity; local JSON
+    format evidence remains valid as adapter/schema/model are unchanged.
+    Runtime weights/member hashes remain mandatory despite remote size checks.
+
+---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -2471,6 +2499,26 @@ F-027 | 2026-10-09 | Codex | related: windows-format-debug-v1 / D-023
   Confidence: measured local synthetic GPU checks and offline tests; no
     pilot episodes, Kaggle cache restoration or study outcomes validated yet.
 
+F-028 | 2026-10-09 | Codex | related: f7fb2ad / D-025
+  Finding: User upload completed large transfers but ended HTTPError; retry
+    RuntimeError was a duplicate dataset create. One-time read-only checks
+    confirm zalzalakhan/decept-re-serving-dac6249f36e1 ready, private, version 1,
+    27 files, model 4683073536 bytes and ZIP extracted into backend/ files.
+    Local archive manifest digest pinned from verified prior backend:
+    4a6e920056035b6abadc78c73ea9599bcbe901de0ac8b5e59f7c28b418ce6c92.
+  Evidence: user pasted transfer log; isolated dataset status/full inventory/
+    privacy queries. Local regression covers extracted success, corrupted
+    ELF and wrong manifest rejection. 239 tests plus four subtests passed,
+    two skips, excluding existing Windows-incompatible Linux sandbox tests;
+    Ruff passed. No second large transfer or background monitoring started.
+  Consequence: Reuse existing dataset, verify/register readiness, clean large
+    local copies after confirmation, push fixes and deploy the authorized
+    18-cell two-T4 pilot with cache checks before setup. Fresh full GPU,
+    isolation and format checks on Kaggle remain required; user monitors.
+  Confidence: measured dataset availability/privacy/inventory; remote hashes
+    and actual extracted restoration still require the runtime gates.
+
+---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status

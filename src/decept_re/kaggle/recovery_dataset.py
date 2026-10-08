@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import zipfile
 
 from ..env import load_credentials
 from ..orchestration.pilot import read_settings
@@ -76,6 +77,32 @@ def prepare(username, backend_dir, weights):
     return root
 
 
+def verify_remote(api, reference, root):
+    """Verify privacy and complete file sizes without downloading large assets."""
+    from kaggle.api.kaggle_api_extended import ApiGetDatasetRequest
+
+    request = ApiGetDatasetRequest()
+    request.owner_slug, request.dataset_slug = reference.split("/")
+    with api.build_kaggle_client() as client:
+        dataset = client.datasets.dataset_api_client.get_dataset(request)
+    if dataset.is_private is not True:
+        raise ValueError("Recovery dataset must remain private")
+    result = api.dataset_list_files(reference, page_size=100)
+    if result.next_page_token or result.error_message:
+        raise ValueError("Incomplete remote recovery inventory")
+    observed = {f.name: f.total_bytes for f in result.dataset_files}
+    plain = {
+        p.name: p.stat().st_size
+        for p in root.iterdir()
+        if p.name not in {"dataset-metadata.json", "backend.zip"}
+    }
+    zipped = {**plain, "backend.zip": (root / "backend.zip").stat().st_size}
+    with zipfile.ZipFile(root / "backend.zip") as archive:
+        expanded = {**plain, **{f"backend/{e.filename}": e.file_size for e in archive.infolist()}}
+    if observed not in (zipped, expanded):
+        raise ValueError("Remote recovery files or sizes mismatch")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend-dir")
@@ -86,17 +113,25 @@ def main():
         root = Path(args.upload_child)
         reference, digest = validate(root, os.environ["KAGGLE_USERNAME"])
         from kaggle import api
+        from requests.exceptions import HTTPError
 
-        result = api.dataset_create_new(
-            str(root), public=False, quiet=False, convert_to_csv=False, dir_mode="skip"
-        )
-        if getattr(result, "error", None):
-            raise RuntimeError("Private recovery dataset upload rejected")
+        try:
+            api.dataset_status(reference)
+            print("Recovery dataset already exists; verifying it without re-upload.", flush=True)
+        except HTTPError as error:
+            if error.response is None or error.response.status_code != 404:
+                raise
+            result = api.dataset_create_new(
+                str(root), public=False, quiet=False, convert_to_csv=False, dir_mode="skip"
+            )
+            if getattr(result, "error", None):
+                raise RuntimeError("Private recovery dataset upload rejected")
         deadline = time.monotonic() + 600
         while api.dataset_status(reference).lower() != "ready":
             if time.monotonic() >= deadline:
                 raise RuntimeError("Private recovery dataset not ready; no GPU launched")
             time.sleep(5)
+        verify_remote(api, reference, root)
         atomic_json(
             root.parent / "RECOVERY_DATASET.json",
             {
@@ -146,5 +181,16 @@ if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except Exception as error:
-        print(f"Recovery publication refused ({type(error).__name__}).", file=sys.stderr)
+        status = getattr(getattr(error, "response", None), "status_code", None)
+        detail = (
+            str(error)
+            if isinstance(error, (RuntimeError, ValueError))
+            else f"HTTP {status}"
+            if status
+            else ""
+        )
+        print(
+            f"Recovery publication refused ({type(error).__name__}): {detail[:160]}",
+            file=sys.stderr,
+        )
         raise SystemExit(1) from None

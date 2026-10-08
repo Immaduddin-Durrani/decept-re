@@ -587,7 +587,10 @@ def run(launch):
 
             final["stage"] = "cache_input_preflight"
             try:
-                backend = find_input(launch["reuse_sha256"])
+                backend = find_input(
+                    launch["reuse_sha256"],
+                    manifest_sha256=settings["serving"].get("recovery_manifest_sha256"),
+                )
                 weights = backend.parent / settings["serving"]["weights_file"]
                 if (
                     not weights.is_file()
