@@ -569,3 +569,18 @@ changes, 61 targeted tests passed. Ruff/format/diff and the cache-reusing
 18-episode/two-hour plan passed. Frozen architecture Section 24 unchanged.
 No dependency or pinned backend/model change. Remote constrained generation
 and archive/ABI restoration must still be verified by the debug run.
+
+
+## 2026-10-09: Cache-reusing JSON debug launch approved and prepared
+
+User explicitly requested fixes, main push and cached debug deployment, then
+supplied fresh quota: 28h 48m (28.8 hours), recorded at
+2026-10-08T21:03:22+00:00. Previously shown unchanged two-hour maximum with
+15-minute reserve and 18 episodes remains the authorized bounded plan.
+Reset/team questions were asked but unanswered; proceed under the user's
+explicit bounded deployment request without assuming reset/team details.
+Base fix source f000d34 is pushed. Attach prior kernel output
+zalzalakhan/decept-re-tier-0-pilot-e511dbc41376 with expected backend SHA-256
+dac6249f36e13f874d1f2f2074193df43f282ba1b163d2b648f28004a07929cd.
+No public weight download or CUDA rebuild fallback is enabled. All fresh
+isolation/full-offload/schema-format probes still run; user monitors.

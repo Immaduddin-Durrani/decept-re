@@ -2,8 +2,8 @@ config_version: tier0-qemu-v1
 frozen: false
 notes: Small calibration pilot; no automatic study freeze or main-study claims.
 quota:
-  remaining_hours: 29.366666666666667
-  asked_at: '2026-10-08T19:57:33+00:00'
+  remaining_hours: 28.8
+  asked_at: '2026-10-08T21:03:22+00:00'
 experiment:
   name: tier0-qemu
   tier: 0
