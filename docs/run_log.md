@@ -527,3 +527,19 @@ Validation: 214 tests + four subtests passed, two Linux-only skips, excluding
 existing Windows-incompatible tests/test_sandbox.py; 48 targeted checks passed
 after the final cost-summary edit. Ruff/format/diff checks and the 18-cell
 two-hour plan passed. Architecture Section 24 checked unchanged.
+
+
+## 2026-10-09: Bundled notebook accepted on user account
+
+User explicitly requested main push and deployment and supplied fresh quota.
+The unchanged two-hour cap, 15-minute reserve, 18-cell/two-T4 workload was
+shown before launch; existing explicit deployment request covers this bounded
+plan. Quota 29.366666666666667 hours, timestamp 2026-10-08T19:57:33+00:00.
+Live isolated account verification matched zalzalakhan. Main pushed through
+a498ab7. API accepted the private GPU kernel:
+[Bundled pilot](https://www.kaggle.com/code/zalzalakhan/decept-re-tier-0-pilot-e511dbc41376).
+Runner SHA-256 e511dbc4137675f0f604537a6a50bb178437dec757d9b30c91fa880a06cceadf.
+No cached input was attached because the old run exported none. First corrected
+run builds once and saves its expensive outputs for subsequent approved reuse.
+No runtime success, measured cost, completed episode or actual quota charge is
+claimed. User monitors; no polling, automation or further launch.

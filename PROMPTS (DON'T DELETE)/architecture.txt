@@ -338,8 +338,9 @@ Rules: one place for each thing. If you add a directory, add it here.
     charges or other models' performance. No outcome means no invented cost.
     Reports are rebuilt from completed rows even after a later-stage failure.
     The unchanged 18-cell two-hour pilot remains unfrozen. Fresh user quota
-    is 29h 22m; final launch budget confirmation remains required. User
-    explicitly authorized current main push and subsequent notebook deploy.
+    is 29h 22m; user explicitly requested deployment under the unchanged
+    two-hour cap. Kaggle accepted e511dbc41376 from a498ab7; remote results
+    remain unknown. User monitors; no polling or automatic follow-up.
 
     Documentation update (2026-10-07, credibility-plan-v1 / D-017):
     the revised study now plans matched neutral controls for every cue,
@@ -2171,6 +2172,25 @@ F-022 | 2026-10-09 | Codex | related: bundled-pilot-report-v1 / base 832a65f
     Fresh runtime does not skip isolation based on old reports. Final budget
     confirmation precedes GPU launch; user monitors, no polling automation.
   Confidence: local tests only; remote correction and cache reuse unverified.
+
+---------------------------------------------------------------------
+F-023 | 2026-10-09 | Codex | related: a498ab7 / bundled-pilot-report-v1
+  Finding: User explicitly requested current main push then bundled notebook
+    deployment, and supplied fresh 29h 22m quota. Main pushed through a498ab7.
+    Unchanged two-hour cap/15-minute reserve/18-cell two-T4 plan was shown;
+    the user's deployment request authorizes this bounded launch. Live
+    isolated verification matched zalzalakhan. Kaggle accepted the private
+    GPU kernel, not a measured successful run.
+  Evidence: API-returned /code/zalzalakhan/
+    decept-re-tier-0-pilot-e511dbc41376; runner SHA-256
+    e511dbc4137675f0f604537a6a50bb178437dec757d9b30c91fa880a06cceadf.
+    Source a498ab7, quota timestamp 2026-10-08T19:57:33+00:00.
+    Immutable source/staging checks and account verification passed.
+  Consequence: User monitors and reports completion/failure; retrieve saved
+    outputs only afterward. No polling, additional run or automatic study
+    freeze. Corrected GPU logging, serving recovery and costs remain remotely
+    unverified; actual runtime/quota charge and completed cells unknown.
+  Confidence: measured push, account verification and API acceptance only.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
