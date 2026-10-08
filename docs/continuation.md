@@ -82,6 +82,13 @@ corpus as specified in architecture section 2.
 
 ## Resume order when requested
 
+Merge update 2026-10-08: origin's revised study plan D-017/D-018 is retained.
+The local serving-build decision is now D-019 because both branches assigned
+D-017 independently; D-020 records the mapping. Expanded controls, lie-design/
+split provenance, background trap scoring and simultaneous intervals remain
+planned; the current six-arm/pilot code does not implement them. Preserve the
+existing pilot identities while preparing future schema/migration work.
+
 The user reported the corrected pilot failed and its outputs have been
 retrieved. The driver fix worked; compilation exceeded its own deadline.
 The next local correction is in the pilot guide and F-018. The user reports

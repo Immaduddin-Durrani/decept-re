@@ -408,7 +408,7 @@ budget. Save exact stage/progress metadata, kill compiler process groups on
 timeout, and label combined serving/download/model stages precisely. No model,
 backend revision, weights, agent limits or isolation policy is substituted.
 The overall two-hour cap/15-minute reserve stays fixed; unfinished cells remain
-pending. D-017/F-018 record the method/provenance and validation limits.
+pending. D-019/F-018 record the method/provenance and validation limits.
 
 Local verification: 241 tests + four subtests passed, two Linux-only skips on
 macOS, Ruff and diff checks passed. CMake ran the exact pinned upstream source
@@ -435,3 +435,20 @@ Runner SHA-256:
 Acceptance is not a compilation/model/pilot pass. Actual runtime/quota charge
 and completed/pending cells remain unknown. No polling or main push occurred;
 await user-reported completion/failure before retrieving the reports.
+
+## 2026-10-08: Merge latest origin/main with local implementation
+
+User explicitly requests merge and push. Merge parents are local `1605945`
+and origin `f8b7d9d` (including `b53016f`). Remote changes are documentation
+only. Preserve its revised D-017/D-018 research plan plus all local source,
+pilot history and findings. Resolve the architecture conflict by retaining
+the revised Section 14 plan and the current implementation as Section 14.8.
+The independently assigned local serving-build D-017 is remapped to D-019;
+D-020 preserves the historical identifier and records this reconciliation.
+Original commit history is retained. Section 24 remains identical to both
+parents. Expanded study functionality remains planned, not implemented by
+this merge. No new Kaggle request or monitoring occurs.
+
+Merge validation passed: 241 tests plus four subtests, two Linux-only skips,
+Ruff and diff checks. Verified unique decision/finding IDs, unchanged remote
+D-017/D-018 entries, and byte-identical Section 24 against both merge parents.

@@ -25,6 +25,9 @@ Local cost-balanced manifest slicing and program-cluster bootstrap analysis
 are now available; see [study prerequisites](docs/study_prerequisites.md).
 Synthetic interval coverage remains below nominal and needs validation or
 refinement before analysis freeze. No real-model results exist yet.
+The revised Tier 1 plan adds all-cue neutral controls, balanced lie designs,
+independent capability programs and simultaneous intervals. These extensions
+remain planned; the existing six-arm generator and pilot are unchanged.
 
 ## Read this first
 

@@ -5,6 +5,13 @@ checkpoint `f163a47`. These utilities do not launch work, freeze a study, or
 replace the pending real-model pilot. No new dependencies or shared schema
 changes are required.
 
+The merged D-017/D-018 research plan expands Tier 1 beyond this legacy
+six-arm/pilot implementation. All-cue neutral controls, balanced lie designs,
+independent capability/evaluation splits, background trap scoring and
+simultaneous H1 intervals remain planned. The current `dLie` supports the
+messages decoy only, and TAR reports designated trap submissions rather than
+agent belief. These utilities do not satisfy the expanded study's freeze gates.
+
 ## Cost-balanced shards
 
 ```sh

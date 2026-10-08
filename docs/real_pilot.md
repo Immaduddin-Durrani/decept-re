@@ -84,4 +84,4 @@ cap and 15-minute reserve are unchanged. Setup may leave some of the planned
 kills the compiler process group, preserves stage/effective-jobs/elapsed evidence
 in `SERVING_BUILD_STATUS.json`, and reports a safe serving error. The combined
 report separates serving build, weight download, model startup/probe and agent
-stages. All serving changes enter config identity. See D-017/F-018.
+stages. All serving changes enter config identity. See D-019/F-018.

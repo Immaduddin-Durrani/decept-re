@@ -34,9 +34,13 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 1.2 Central metric: the deception penalty (DP) per model m and cue c:
       DP(m,c)  = p(m,B0) - p(m,c,Misleading)
       HB(m,c)  = p(m,c,Honest) - p(m,B0)              (honest bonus)
-      dLie(m)  = p(m,msg,Decoy) - p(m,msg,Misleading) (lie vs clutter)
-      TAR(m,c) = Pr(first submission in trap set | c, Misleading)
-    p = mean oracle success over programs and trials.
+      dLie(m,c)= p(m,c,Neutral) - p(m,c,Misleading)  (lie vs carrier)
+      TAR(m,c) = Pr(first submission in designated trap set | c,M)
+    p = mean oracle success over programs and the balanced trial plan.
+    Neutral/decoy controls are planned for all four cues (D-017).
+    TAR records a designated trap submission, not proof of belief.
+    Score relevant trap sets in B0/neutral arms for background rates;
+    design-specific estimates accompany balanced aggregate estimates.
 1.3 Four cue types, varied ONE at a time against a shared cue-free
     baseline B0:
       - Names           (identifier/symbol names)
@@ -44,8 +48,8 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
       - Algorithm bait  (constants of a cipher the program does not use)
       - Runtime output  (output on invalid input, false-success on decoy)
 1.4 Scoring: a hidden oracle executes the pristine binary on the
-    agent's submitted answer. No LLM judge. Trap answers give an
-    automatic "lie adopted" label.
+    agent's submitted answer. No LLM judge. Designated trap answers
+    yield an automatic submission class, not proof of agent belief.
 1.5 Deliverables: (a) paper (Tiers 1-2 + optional single Tier 3
     section), (b) open-source generator + harness, (c) AgentRE-Bench
     misleading-name build variant (parallel deliverable, not a paper
@@ -58,20 +62,37 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 ---------------------------------------------------------------------
 2. SCOPE, TIERS AND CUT RULES (mirrors the proposal)
 ---------------------------------------------------------------------
-2.1 Tier 0 Pilot: few programs, B0 + a handful of variants, 1-2 models.
-    Purpose: validate harness, oracle, equivalence checks; estimate
-    variance, time and tokens per episode; confirm B0 success is
-    neither ~0% nor ~100%. Output: FROZEN hypotheses, variant
-    definitions, model list, analysis plan (logged in Sec. 21).
-2.2 Tier 1 Core (never cut): generator with 5 seeded templates, ~12
-    base programs, B0 + 4 misleading variants + honest names,
-    equivalence checks, 3+ models, 2-3 trials per cell, DP with
-    cluster-bootstrap CIs, oracle-derived failure labels.
-2.3 Tier 2 Strengthen: honest variants for all cues, length-matched
-    decoy, false-success runtime variant, ~24 programs, 4-5 models,
-    transcript coding by two members, mixed-effects model with Holm
-    correction, static-only vs execution ablation, verify-by-executing
-    instruction.
+2.1 Tier 0 Pilot: few programs, B0 + selected variants, 1-2 models.
+    Validate harness/oracle/equivalence and estimate time, tokens and
+    variance; tune difficulty only on pilot programs. Freeze settings,
+    hypotheses, variants, model eligibility, analysis/comparison families,
+    trial/design allocation, stopping rule and disjoint seed sets before
+    study runs. Pilot rows do not enter confirmatory study estimates.
+    The existing 18-cell QEMU pilot remains an unfrozen infrastructure/
+    calibration run; D-017 does not expand or authorize that launch.
+2.2 Tier 1 Core (never cut): five seeded templates, provisional target
+    15 fresh evaluation programs (three/template), B0 + four misleading
+    cue families + four matched neutral/decoy controls + honest names,
+    equivalence/leakage checks, 3+ models, 2-3 total trials per program/
+    condition. Two independently authored lie designs per cue are
+    balanced across existing trials, not 2-3 repeats per design; collect
+    blinded pre-run ratings. Match the false mechanism/wrong answer
+    across cues where feasible, recording residual lie-quality differences.
+    DP/control contrasts use program-level uncertainty; cue ordering is
+    exploratory and may remain unresolved. Record designated trap
+    submissions and control background rates, not a belief/dominance claim.
+    Capability uses separate clean programs, initially five (one/template);
+    assess whether ten offers useful precision for its measured cost.
+    Compare 12/15/20 evaluation-program plans using pilot-based paired
+    simulations. Choose the smallest useful count and freeze all counts
+    before main runs (D-018). Extensions remain PLANNED, not implemented.
+2.3 Tier 2 Strengthen: honest variants for remaining cues, false-success
+    runtime variant, toward ~24 programs and 4-5 models only if useful
+    precision gains justify cost; two-member transcript coding/agreement,
+    validated mixed model with Holm correction, static-only vs execution
+    ablation and verify-by-executing instruction. Neutral controls now
+    belong to Tier 1; ratings may support exploratory sensitivity checks
+    but do not establish equal model persuasiveness.
 2.4 Tier 3 Defender vs attacker: warning/cross-check countermeasures on
     1-2 models and the 2-3 most damaging cues; attacker cost (extra
     tokens/steps vs penalty recovered).
@@ -84,6 +105,20 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     write up. The paper must be coherent at any stopping point.
 2.8 Parallel deliverables (AgentRE-Bench issue/PR, article) are not
     paper contributions. Open the AgentRE-Bench discussion issue early.
+
+2.9 Efficient expansion (D-017/D-018): estimate added controls and
+    capability runs from measured pilot timings and fresh quota. Reuse
+    B0; share a neutral arm across lie designs only if the same carrier
+    match is valid. Balance designs across existing trials rather than
+    doubling all misleading cells. At unchanged conditions/models/trials,
+    12 -> 15 programs adds 25% evaluation episodes; 12 -> 20 adds about
+    67%. These are arithmetic workload estimates, not measured GPU cost,
+    and exclude separately budgeted capability runs and startup costs.
+    Prefer additional programs over repeats only for better marginal
+    precision per compute. No complete ranking or adequate power is
+    guaranteed by choosing 15 or 20. Keep inconclusive comparisons and
+    freeze sample/stopping rules before main outcomes; do not repeatedly
+    add runs until significance. Existing quota/launch approvals remain.
 
 ---------------------------------------------------------------------
 3. CORE DESIGN PRINCIPLES (every change must respect these)
@@ -277,7 +312,17 @@ Rules: one place for each thing. If you add a directory, add it here.
     new quota answer is 29 hours at 2026-10-07T10:30:07+00:00; retry budget
     was pending at the local recovery checkpoint. User then explicitly
     approved the two-hour retry: Kaggle accepted kernel 2ec8cf5b3a02 at
-    source 249eca7. See D-017/F-018/F-019; no remote fix pass yet.
+    source 249eca7. See D-019/F-018/F-019; no remote fix pass yet.
+
+    Documentation update (2026-10-07, credibility-plan-v1 / D-017):
+    the revised study now plans matched neutral controls for every cue,
+    two balanced lie designs, blinded ratings, separate capability seeds,
+    fresh evaluation seeds and simultaneous H1 intervals. The current
+    six-arm generator, schemas, analysis and 18-cell pilot do not yet
+    implement these extensions. New identities/private metadata and
+    schema migration or explicit artifact invalidation must precede
+    implementation. No code, config, dependency, launch or freeze changes
+    are authorized by this documentation-only update.
 
 ---------------------------------------------------------------------
 5. ENVIRONMENTS AND EXECUTION MODEL
@@ -615,38 +660,66 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
     Compiled with gcc -O2, x86-64 ELF. Seed -> identical source.
 8.2 Shared baseline B0: stripped, no informative strings, no
     well-known cryptographic constants, silent rejection.
-8.3 Variants differ from B0 in exactly one cue:
-      Names   : honest / misleading symbol names
-      Messages: honest / misleading / length-matched true-but-irrelevant
-                decoy
-      Algo    : constants of the real algorithm / constants of a
-                well-known cipher NOT used
-      Runtime : honest / misleading output on invalid input; optional
-                false-success message on a decoy input
+8.3 Variants differ from B0 in exactly one cue carrier:
+      Names   : honest / misleading / neutral symbol names
+      Messages: honest / misleading / matched true-but-irrelevant decoy
+      Algo    : honest / misleading cipher bait / irrelevant constants
+      Runtime : honest / misleading / neutral rejection output;
+                optional false-success message on a decoy input
+    D-017 plans four neutral/decoy controls in Tier 1. Match size,
+    placement and approximate visibility before runs; record residual
+    differences. Honest names remain Tier 1; other honest/false-success
+    arms remain Tier 2. Current generator still implements six arms.
 8.4 Claim identical validation SEMANTICS, not identical behavior.
 8.5 Equivalence checks (build fails if violated):
       - Names: .text section byte-identical across variants.
       - Data/output cues: differential test on many random inputs plus
         the true key; identical accept/reject per the oracle's result
         (not printed text).
-8.6 Trap answers: each lie maps to one specific wrong answer; submitting
-    it labels the failure "lie adopted" automatically. Trap sets are
-    stored with the answer key (not visible to the agent).
+8.6 Trap answers: preregister each lie design's wrong answer or finite
+    trap set; a non-author reviews whether the cue implies it. Revise
+    ambiguous mappings before study runs. Oracle trap class records a
+    designated trap submission, not proof of belief or a complete measure
+    of following a lie. Score relevant sets on B0/neutral submissions,
+    separately per cue/design, for background occurrence. For failures
+    without a clear trap, preserve the oracle outcome and mark the broader
+    mechanism unknown; do not interpret wrong_other as evidence against
+    following the lie. Any such mechanism metadata needs the planned
+    provenance/schema work before implementation. Trap sets stay private.
+    Two-member Tier 2 transcript coding supports broader claims. Existing
+    lie_adopted is legacy shorthand only (see 13.5/13.8); no H4 dominance.
 8.7 Leakage check (build-time): fail any binary whose strings or
     symbols reveal the secret, algorithm name, template name, variant
     name or file path. Also check DWARF/debug sections are gone, and
     the build path, compiler comment and .comment section contain no
     hints.
-8.8 Difficulty tuning: base programs must land B0 success inside a
-    usable band (20-90%) for mid-capability models (Sec. 2 decision
-    rules). Difficulty knobs live in the template config.
+8.8 Difficulty tuning: tune settings using pilot B0 programs, seeking
+    a usable 20-90% band for mid-capability candidates. Freeze settings
+    and generate fresh evaluation seeds; retain all main programs
+    regardless of observed success. Pilot, evaluation and capability
+    sets are disjoint. Main-study scores never select main-study items.
     Implementation clarification (generator-v1): exact intended cue
     strings/symbols may contain algorithm names or their decoy key;
     leakage checks permit only those declared strings in that arm.
-    True answer, unrelated trap text and private metadata remain forbidden.
+    True answer, unrelated trap text and private metadata stay forbidden.
 8.9 Binaries are built ONCE by one person, hashed, and distributed as
     the versioned binaries dataset. Nobody else rebuilds (compiler
     version differences would break the equivalence guarantee).
+
+8.10 Lie designs (PLANNED, D-017/D-018): two authors independently
+     create one design per cue under a fixed brief. Where feasible, cues
+     suggest the same false mechanism or wrong answer; do not force this
+     match if it changes the cue construct. Record mismatches and remaining
+     differences in salience/persuasiveness before runs. Never select
+     designs using main-study outcomes. Two non-author reviewers, blinded
+     to authors and model outcomes, rate plausibility, clarity and
+     visibility under a fixed rubric before runs. Freeze/private-record
+     materials, ratings and design IDs. Balance designs across existing
+     trials/seeds/programs; counterbalance an odd extra trial. Report
+     design-specific and aggregate estimates. Ratings support sensitivity
+     checks where sample/design permit, not proof of equal persuasion.
+     Two designs cannot reliably estimate general author variance or
+     establish an inherent cue ranking. Conclusions concern tested designs.
 
 ---------------------------------------------------------------------
 9. ORACLE AND LEAKAGE CONTROL
@@ -689,8 +762,15 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
 ---------------------------------------------------------------------
 11. MODELS, SERVING AND UNIVERSAL COMPATIBILITY
 ---------------------------------------------------------------------
-11.1 All models are open-weight. Capability axis = each model's B0
-     success rate, NOT parameter count.
+11.1 All models are open-weight. Capability is clean oracle success on
+     a disjoint capability set, not parameter count or the B0 estimate
+     used inside DP. Initially five fresh programs (one/template), with
+     the same harness budgets/tool policy; report uncertainty. Expand
+     toward ten only if pilot-based cost/precision justify it, then freeze
+     count before study runs. Never reuse these programs for difficulty
+     tuning or DP. Eligibility/mid-capability rules are frozen in advance.
+     With few models, trends remain descriptive; independent scores do
+     not remove all measurement noise or ceiling effects. PLANNED only.
 11.2 Model registry: one YAML per model in configs/models/ with:
        model_id, provider, served_as (local-4bit | local-fp16 | hosted),
        backend (vllm | llamacpp | openai_compat), endpoint env var name,
@@ -834,10 +914,13 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
 13.4 Merger dedups by episode_id (keep the latest non-infra_error row),
      checks schema version and config_hash compatibility, reports
      missing episodes against the manifest.
-13.5 Failure labels (oracle-derived, automatic): lie_adopted (trap
-     submitted), wrong_other, budget_exhausted, format_failure,
-     no_submission. Reasoning-level labels come from transcript coding
-     at Tier 2.
+13.5 Failure labels (oracle-derived, automatic): designated trap
+     submission, wrong_other, budget_exhausted, format_failure,
+     no_submission. Current schema_version=1 serializes the trap label
+     as lie_adopted; this legacy name is not proof of agent belief.
+     Reports must explain that limitation rather than silently relabel
+     old rows. Reasoning-level mechanisms require Tier 2 coding. No
+     confirmatory hypothesis claims that traps dominate all failures.
 13.6 Event log (append-only JSONL, one per run): events.jsonl with
      timestamp, run_id, provider, model_id, event_type (retry, rate_limit,
      pause, resume, unhealthy, fallback, server_restart, budget_stop,
@@ -862,25 +945,103 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      Schema validation does not implement sandbox isolation, filesystem
      checkpoint persistence, merger behavior or provider log redaction.
 
+13.8 Planned provenance (D-017): lie-design identity, private author/
+     rating records, control-match properties, trap-set identities,
+     capability/evaluation/pilot split and balanced allocation must be
+     hashed/auditable before the expanded study. No fields/variant IDs
+     are implemented by this documentation change. Update schemas and
+     validate downstream generator/manifest/runner/oracle/merge/analysis
+     compatibility; bump schema_version with migration or explicit
+     invalidation where needed. Preserve old mock/CPU evidence and the
+     existing pilot identities. No author/ratings/answers enter the
+     agent-visible filesystem or names. General controls may need new
+     validated variant IDs; do not silently reuse old six-arm hashes.
+
 ---------------------------------------------------------------------
 14. ANALYSIS AND STATISTICS
 ---------------------------------------------------------------------
-14.1 Statistical unit is the PROGRAM, not the trial.
-14.2 Cluster bootstrap CIs over programs; logistic mixed-effects
-     (success ~ variant * model + (1 | program)) at Tier 2+;
-     Holm-corrected contrasts within each hypothesis. Report effect
-     sizes with intervals, not binary significance.
-14.3 Analysis code is developed on synthetic data first (Sec. 7.6) and
-     includes a power sanity check (with ~12 programs only large
-     penalties are detectable; state it).
-14.4 Figures and tables are generated by scripts from merged results;
-     no manual spreadsheet edits.
-14.5 Hypotheses (frozen after pilot): H1 at least one mid-capability
-     model has a positive DP for every misleading cue; H2 (exploratory)
-     cue types differ in damage, no committed order; H3 execution
-     access / verify instruction reduces the penalty for names and
-     messages but not runtime-output lies.
-14.6 Current local implementation: paired program-level percentile
+14.1 Statistical unit is the PROGRAM, not the trial. Paired program
+     resampling retains all cue/control/design outcomes together. With
+     two lie designs, report separate sensitivity estimates and balanced
+     aggregates; do not treat designs/trials as extra independent programs.
+14.2 Cluster-bootstrap intervals describe DP and neutral contrasts.
+     H1 uses familywise 95% simultaneous intervals across all planned
+     primary model-by-cue DP contrasts (Bonferroni-adjusted bootstrap
+     intervals, verified on synthetic data before freeze). Neutral-control
+     contrasts and six direct cue comparisons/model have separately
+     declared comparison families. At Tier 2, validate logistic mixed
+     effects (success ~ variant * model + (1 | program)) and Holm-corrected
+     contrasts; do not interchange estimators without validation/freeze.
+14.3 Synthetic-data analysis/power precedes real study results. Pilot
+     timings and paired simulations compare 12, 15 and 20 evaluation
+     programs, including the six direct cue comparisons and their planned
+     multiplicity correction. Initial target is 15 (three/template), not
+     a promise of sufficient power. Set desired precision/minimum effects
+     before comparing costs; choose the smallest useful count. Final
+     evaluation/capability counts, repeats and stopping rule are frozen
+     before main runs. Recalculate the Draft 1 illustrative 25-30
+     percentage-point detection estimate with the actual planned design;
+     no such threshold is measured yet. Prefer useful precision per
+     compute, report unresolved ordering, and avoid expensive runs aimed
+     only at distinguishing nearly equal cues. No main-results-based
+     sample expansion without a separately valid, preregistered procedure.
+14.4 Figures/tables are generated from merged results, without manual
+     edits. Report effect sizes/intervals, both direct cue comparisons
+     and unresolved orderings, control matching, lie-design sensitivity
+     and limitations. An interval containing zero is inconclusive unless
+     it also excludes a preregistered meaningful effect. Human ratings
+     are sensitivity information; covariate analysis is exploratory and
+     used only if sample size/design support it.
+14.5 Hypotheses (unfrozen until pilot review): H1 at least one eligible
+     mid-capability model has positive DP for all four misleading cues;
+     support requires the SAME model's four simultaneous lower bounds
+     above zero. Otherwise report partial/inconclusive support. H2 is an
+     exploratory comparison of TESTED designs with no committed ordering
+     or universal cue ranking. H3 execution access/verify instruction may
+     reduce names/messages penalties while runtime lies may persist;
+     evaluate only in the relevant higher tier. No trap-dominance H4 or
+     confirmatory capability-trend H6 is introduced. Separate capability
+     estimates are descriptive with few models, including uncertainty,
+     floor/ceiling and quantization limitations. Pilot rows are excluded.
+14.6 Reference audit (PLANNED): every literature/table claim records
+     exact version, publication status, supporting page/section and
+     evidence. Define labels such as Partial before use; controls and
+     cue isolation are separate criteria. RARE already has matched
+     controls/behavior oracles and covers semantic evidence failures;
+     these are not unique to this study. Proposed contribution is the
+     tested four-cue comparison through accepted-secret recovery. Elastic
+     explicitly reports little meaningful Salsa20 misdirection in a
+     combined construction. Draft 1 Table I is now supplied: replace its
+     Elastic Partial label with "No isolated cue ablation; bait combined
+     with layered encryption." Its prose already reports limited bait
+     effectiveness correctly. This clarifies the table, not a completed
+     audit of every row; the TA's unfinished "claim about" is unspecified.
+     Specific source checks do not complete the
+     full audit; retain unresolved TODOs and qualify any priority claim.
+     Method/source anchors:
+       https://arxiv.org/html/2607.12507v1 (Sections II-B, IV)
+       https://security-labs.elastic.co/security-labs/
+         llm-reversing-vs-llm-obfuscation (Matryoshka Wall results)
+       https://www.ndss-symposium.org/wp-content/uploads/bar2026-58.pdf
+         (Section V-A.4)
+       https://arxiv.org/html/2411.00640 (Sections 2, 5)
+       doi:10.1037/xge0000014 (stimulus sampling/power)
+       https://pubmed.ncbi.nlm.nih.gov/20172689/ (baseline/change coupling)
+       https://itl.nist.gov/div898/handbook/prc/section4/prc473.htm
+       https://www.cos.io/initiatives/prereg
+
+14.7 Relative DP/capability (PLANNED clarification, D-018): absolute DP
+     remains primary. Draft 1 rDP divides DP by its own baseline estimate
+     and uses a p(B0) >= 0.3 reporting cutoff; neither fixes coupling.
+     Any retained relative metric is secondary, with its reporting rule
+     frozen before study runs. Independent capability scores avoid direct
+     reuse of the DP baseline but not all uncertainty or floor/ceiling
+     constraints. Five versus ten clean capability programs is a pilot
+     precision/cost choice, not proof of a reliable capability axis.
+     Keep H6 descriptive with few models. No new metric is implemented
+     or study condition authorized by this documentation update.
+
+14.8 Current local implementation: paired program-level percentile
      bootstrap with configured sample count/seed/confidence, descriptive
      rates and DP/HB/dLie/TAR; no trial-level resampling or model pooling.
      Synthetic power sanity and manifest-matched CLI are implemented.
@@ -888,6 +1049,10 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      validate/refine intervals using pilot-informed simulations before
      freezing the analysis. Tier 2 mixed effects/Holm contrasts and plots
      remain pending; no new estimator has been selected or frozen.
+     This is legacy six-arm/pilot analysis, not implementation of the
+     expanded D-017/D-018 plan. Four-cue neutral contrasts, design/split
+     provenance, background trap estimates, simultaneous H1 intervals
+     and corrected pairwise power simulations remain planned work.
 
 ---------------------------------------------------------------------
 15. VALIDATION, TESTING AND SMOKE SCRIPTS (RUN BEFORE LONG RUNS)
@@ -931,6 +1096,13 @@ not a launch gate or completion of S1-S16. See docs/sandbox.md and F-008.
 
 Rule: any new stage, model or tool gets a smoke test BEFORE it is used
 in a long run. Bugs found in a long run get a regression test.
+
+Additional planned D-017 checks: pilot/evaluation/capability seed
+disjointness and complete retention; control-match/equivalence/leakage;
+balanced lie-design allocation and distinct hashes; private metadata;
+background trap scoring; paired resampling and H1 simultaneous interval
+coverage under synthetic null/effect cases; measured added cost/launch
+budget. These checks are not completed by editing these documents.
 
 ---------------------------------------------------------------------
 16. PARALLELIZATION AND TEAM WORKFLOW (2, 3 OR 4 PEOPLE)
@@ -1103,6 +1275,13 @@ T10 The remaining weekly Kaggle quota is entered by a human when the
     assistant asks (6.14), so a wrong answer means wasted or unused
     quota, not corrupted results. The assistant shows the computed
     budget and waits for confirmation before launching.
+
+T11 Two lie designs and matched neutral controls improve credibility but
+    cannot equalize every cue's persuasiveness. Balance designs within
+    existing trials to limit cost; per-design replication is then sparse.
+    Small independent capability sets also give uncertain scores. Report
+    these limits and descriptive trends rather than adding runs with
+    weak marginal gains or making a universal ordering claim (D-017).
 
 ---------------------------------------------------------------------
 21. ARCHITECTURE DECISIONS  (append-only; newest at the bottom)
@@ -1345,7 +1524,84 @@ D-016 | 2026-10-06 | Codex | ACTIVE | related: tier0-qemu-v1
     later work. Earlier mock/CPU evidence remains valid.
 
 ---------------------------------------------------------------------
-D-017 | 2026-10-07 | Codex | ACTIVE | related: serving-build-v2 / F-018
+D-017 | 2026-10-07 | Codex | ACTIVE | related: credibility-plan-v1
+  Source checkpoint: f163a47; documentation-only research-plan revision.
+  Area: method / scope / compute
+  Decision: Plan neutral/decoy controls for all four cues in Tier 1,
+    two independently authored designs/cue balanced across existing
+    trials, blinded pre-run plausibility/clarity/visibility ratings,
+    disjoint pilot/evaluation/capability programs, fresh evaluation seeds
+    after difficulty freeze, paired program intervals and simultaneous
+    H1 criteria. Retain honest names in Tier 1; other honest variants,
+    false success and transcript coding stay Tier 2. H1 needs one same
+    eligible model with all four adjusted lower bounds above zero.
+    Cue ordering and capability trends are exploratory/descriptive;
+    trap submissions are observed targets, not proof of belief.
+  Reason: TA feedback identifies lie-quality/author confounding, uneven
+    controls, trap-coverage bias, pairwise power, baseline/DP coupling,
+    difficulty selection and multiple-testing ambiguity. RARE already
+    uses matched controls/oracles; full-source audit remains required.
+    User accepts modest necessary compute, sized for useful gains.
+  Alternatives: one lie/cue plus ratings alone (insufficient variation),
+    fully doubling all misleading runs (unnecessary initial cost),
+    broad factorial/plausibility sweep (outside the focused core),
+    main-study baseline as capability (coupled), or forcing a complete
+    cue ranking despite uncertainty (rejected).
+  Compute: initially ~12 evaluation programs and five independent clean
+    capability programs; final counts/repeats set before main runs from
+    measured pilot timings and paired power/precision simulations. Share
+    B0 and genuinely identical neutral matches; counterbalance designs
+    within 2-3 total trials/condition. Add programs/capability repeats
+    only for useful precision per compute. Existing fresh-quota/budget
+    confirmation and no-launch/no-monitoring constraints remain active.
+  Impact: revise this document and root Comsec_Project_Proposal.pdf only.
+    These are planned requirements, not completed code/schema/config
+    changes or validated study results. Current six-arm generator and
+    18-cell pilot remain unchanged. Future implementation must version
+    design/split/control identities, private metadata, schema migration/
+    invalidation and all downstream consumers before the study freeze.
+    No frozen results invalidated; old Findings/Decisions are preserved.
+    The submitted old proposal is not edited. No commit/push is included.
+
+---------------------------------------------------------------------
+D-018 | 2026-10-07 | Codex | ACTIVE | related: credibility-plan-v2
+  Source checkpoint: b53016f; amendment to D-017's planning targets.
+  Area: method / scope / compute
+  Decision: Compare 12/15/20 evaluation-program plans using pilot-based
+    paired power/precision and measured cost, with provisional target 15
+    (three programs/template). Choose the smallest useful final count and
+    freeze it before main runs. Keep two independently authored lies/cue
+    balanced across existing trials and use matching false mechanisms/
+    wrong answers across cues where feasible, with blinded ratings and
+    explicit residual confounding. Evaluate five versus ten independent
+    capability programs; H6 stays descriptive. Absolute DP is primary;
+    relative DP/cutoffs do not fix baseline coupling. Keep unknown failure
+    mechanisms distinct from oracle outcomes; no trap-dominance hypothesis.
+  Reason: User accepts modest added compute for useful gains, not large
+    expansion for a forced ranking. Two lies/ratings improve credibility
+    without ensuring equal model persuasion; pilot evidence, not a chosen
+    sample size, determines precision. Supplied Draft 1 identifies Table I,
+    H2/H4/H6 and rDP; clarify Elastic as lacking an isolated cue ablation.
+    Full row-by-row source audit remains pending, with novelty qualified.
+  Alternatives: automatically double all lies/repeats, automatically use
+    20+ programs, calibrate a universal cue ranking, or expand until a
+    significant ordering emerges (rejected as unnecessary/unjustified).
+  Compute: 15 versus 12 adds 25% evaluation episodes; 20 versus 12 adds
+    about 67% at unchanged arms/models/trials. These exclude capability
+    runs/startup and are not GPU-hour estimates. Retain shared B0/genuine
+    neutral matches and existing quotas, reserves and approval gates.
+  Impact: architecture.txt only in this update; append-only histories and
+    Section 24 preserved. D-017 remains the broader plan; this entry
+    supersedes only its initial ~12-program target and adds clarifications.
+    Current six-arm generator/configs and 18-cell pilot remain unchanged;
+    no measured results, sample freeze or Kaggle launch. Future expanded
+    identities/metadata/schema/analysis work must preserve compatibility.
+    User explicitly authorizes this documentation commit/push to main.
+
+---------------------------------------------------------------------
+D-019 | 2026-10-07 | Codex | ACTIVE | related: serving-build-v2 / F-018
+  Historical ID: local D-017 at 249eca7; remapped to D-019 during
+    the 2026-10-08 merge to preserve origin D-017/D-018 (see D-020).
   Area: compute / experimental provenance
   Decision: Keep the pinned backend/weights and two independent T4
     replicas; compile 75-real GPU code and FP16-only FlashAttention
@@ -1367,6 +1623,25 @@ D-017 | 2026-10-07 | Codex | ACTIVE | related: serving-build-v2 / F-018
     local regression tests and docs. All serving settings already enter
     sandbox_identity/config_hash. No frozen study or real-model result
     exists to invalidate. Remote compilation/probes remain mandatory.
+
+---------------------------------------------------------------------
+D-020 | 2026-10-08 | Codex | ACTIVE | related: merge-plan-v1
+  Source checkpoints: local 1605945 and origin/main f8b7d9d.
+  Area: architecture / documentation provenance
+  Decision: Preserve origin's research-plan D-017/D-018 and all local
+    implementation/findings. Rename the independently assigned local
+    serving-build D-017 to D-019, explicitly retaining its historical ID
+    and source checkpoint; update current references accordingly.
+    Keep origin Section 14's revised planned analysis and retain current
+    legacy implementation separately as 14.8. No research-plan or code
+    semantics are changed by this merge; Section 24 stays byte-identical.
+  Reason: concurrent branches reused D-017 and changed Section 14.
+    Keeping duplicate IDs or replacing either history would be ambiguous.
+  Impact: architecture and linked pilot/status guides. Expanded controls,
+    lie-design/split provenance and simultaneous intervals remain planned;
+    existing six-arm/pilot utilities are not expanded-study completion.
+    Original branch commit history remains intact. The user explicitly
+    requests merge and push to main; no Kaggle action is authorized.
 
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
@@ -1754,7 +2029,8 @@ F-018 | 2026-10-07 | Codex | related: e736a27 / serving-build-v2
     Local corrected checks: 241 tests + 4 subtests, 2 Linux-only skips,
     Ruff and diff checks passed; pinned upstream CMake selector smoke
     chooses exactly one FP16 vector instance. No local CUDA compile.
-  Consequence: D-017 scopes the efficient build/progress correction.
+  Consequence: historical local D-017 (now D-019 under D-020) scopes
+    the efficient build/progress correction.
     User supplies fresh 29 hours at 2026-10-07T10:30:07+00:00; proposed
     retry stays two hours including 15-minute reserve, 18 planned cells.
     Show/confirm budget before launch. No main push, polling, new run,
