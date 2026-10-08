@@ -655,3 +655,17 @@ Publisher retries verify existing private dataset; no large re-upload.
 on Windows), Ruff passed. Local formatting evidence unchanged. Cleanup
 after dataset registration; authorized next launch remains 18 cells/two T4s,
 2h cap/15min reserve, expected 30-60min, user monitors.
+
+
+## 2026-10-09: Recovered private-dataset pilot deployed
+
+Source b244c2e pushed. Kaggle accepted
+https://www.kaggle.com/code/zalzalakhan/decept-re-tier-0-pilot-ab1d086fe2cc
+Runner SHA ab1d086fe2cce85d969947d7f4c1b8015a2ba281b696428d6d7e70cbed35c891.
+Uses verified private serving dataset, pinned archive/manifest/model identity,
+no rebuild/download fallback. Quota answer 28.7h, timestamp
+2026-10-08T21:52:15+00:00. 18 cells/two T4s, 2h cap/15min reserve.
+Large local diagnostic models/caches/hardlinked staging removed; small reports
+and shared global CUDA/torch/venvs retained. Estimated 30-60min, unmeasured.
+User monitors; no polling. All live cache/isolation/GPU/probe/episode results
+remain unverified until reported completion or failure.

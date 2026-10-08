@@ -2519,6 +2519,24 @@ F-028 | 2026-10-09 | Codex | related: f7fb2ad / D-025
     and actual extracted restoration still require the runtime gates.
 
 ---------------------------------------------------------------------
+F-029 | 2026-10-09 | Codex | related: b244c2e / ab1d086fe2cc
+  Finding: Verified existing private recovery dataset and registered readiness;
+    removed large local model, Windows backend archive/extracted binaries,
+    hardlinked upload staging and prior Linux backend ZIP, retaining small
+    logs/probe/readiness reports and global shared CUDA/Python environment.
+    Main pushed b244c2e. Kaggle accepted the private recovered pilot with
+    dataset_sources=[zalzalakhan/decept-re-serving-dac6249f36e1].
+  Evidence: /code/zalzalakhan/decept-re-tier-0-pilot-ab1d086fe2cc,
+    runner SHA ab1d086fe2cce85d969947d7f4c1b8015a2ba281b696428d6d7e70cbed35c891.
+    Fresh launch answer 28.7h at 2026-10-08T21:52:15+00:00; authorized 18-cell,
+    two-T4 plan, 2h cap/15min reserve. No build/model download fallback.
+  Consequence: User monitors; estimated 30-60min, unmeasured. Await reported
+    completion/failure before retrieving results. API acceptance does not
+    prove mounted cache hashes/ABI, GPU/isolation probes or completed episodes.
+    No polling, extra launch or automatic study freeze.
+  Confidence: measured cleanup/main push/submission; runtime unverified.
+
+---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
