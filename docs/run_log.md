@@ -584,3 +584,16 @@ zalzalakhan/decept-re-tier-0-pilot-e511dbc41376 with expected backend SHA-256
 dac6249f36e13f874d1f2f2074193df43f282ba1b163d2b648f28004a07929cd.
 No public weight download or CUDA rebuild fallback is enabled. All fresh
 isolation/full-offload/schema-format probes still run; user monitors.
+
+
+## 2026-10-09: Cached JSON debug pilot submission accepted
+
+Source d5b46af, remaining_hours=28.8, asked_at=2026-10-08T21:03:22+00:00.
+[Private cached-debug notebook](https://www.kaggle.com/code/zalzalakhan/decept-re-tier-0-pilot-b2d8a8573721).
+Runner SHA-256 b2d8a857372160a9704637835e46c2dce264c8d52f6adff99c7a4b7605d68771.
+Prior e511dbc41376 kernel output attached; checksum-approved backend/weights
+restore remains a live runtime gate, not a claim established by API acceptance.
+Exactly the previously shown two-hour maximum, 15-minute reserve, two T4s and
+18 planned cells. No automatic rebuild on cache refusal. User monitors; no
+status polling, extra launch or automatic freeze. Wait for user completion/
+failure before retrieving results and actual cache/probe/episode reports.

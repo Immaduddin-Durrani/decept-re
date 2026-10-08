@@ -361,6 +361,8 @@ Rules: one place for each thing. If you add a directory, add it here.
     backend SHA-256 dac6249f36e13f874d1f2f2074193df43f282ba1b163d2b648f28004a07929cd.
     Remote constrained-generation and cache reuse remain unverified. No
     claim that all models are fixed; current candidate only until tested.
+    Cache-reusing debug kernel b2d8a8573721 is now submitted from d5b46af
+    under fresh 28.8-hour quota; user monitors, remote outcomes unknown.
 
     Documentation update (2026-10-07, credibility-plan-v1 / D-017):
     the revised study now plans matched neutral controls for every cue,
@@ -2274,6 +2276,27 @@ F-024 | 2026-10-09 | Codex | related: a498ab7 / e511dbc41376 / D-022
     checks passed after cache-stage edits; Ruff/format/diff passed.
   Confidence: measured downloaded reports and pinned source audit; not proof
     that every future model supports this formatting contract.
+
+---------------------------------------------------------------------
+F-025 | 2026-10-09 | Codex | related: d5b46af / schema-json-v1
+  Finding: User supplied fresh 28h 48m quota (28.8 h), timestamp
+    2026-10-08T21:03:22+00:00, after requesting cache-reusing debug deployment.
+    Unchanged two-hour maximum, 15-minute reserve and 18-cell plan shown.
+    Main fixes/quota pushed through d5b46af. Isolated verified account
+    zalzalakhan submitted the private GPU kernel with the prior saved kernel
+    output attached and explicit approved backend checksum. API accepted it.
+  Evidence: /code/zalzalakhan/decept-re-tier-0-pilot-b2d8a8573721;
+    runner SHA-256
+    b2d8a857372160a9704637835e46c2dce264c8d52f6adff99c7a4b7605d68771.
+    Source d5b46af, cache source e511dbc41376, expected backend hash
+    dac6249f36e13f874d1f2f2074193df43f282ba1b163d2b648f28004a07929cd.
+    No rebuilt/downloaded weights are claimed from submission alone.
+  Consequence: User monitors; await completion/failure before retrieving
+    reports. No polling, additional launch or automatic study freeze.
+    Actual cache restoration, constrained JSON probes, completed episodes,
+    runtime and quota charge remain unverified. Cache mismatches refuse an
+    automatic expensive rebuild; fresh CPU/full-GPU/model gates still apply.
+  Confidence: measured push/account verification/staging/API acceptance only.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
