@@ -506,3 +506,24 @@ remains unchanged. Local NumPy was reinstalled at its existing 2.4.6 pin to
 repair a Python-version wheel mismatch; dependency pins were not changed.
 Native CUDA compilation, fresh GPU evidence and mounted-kernel cache restore
 remain remotely unverified. Section 24 was checked unchanged against HEAD.
+
+
+## 2026-10-09: Current state pushed; bundled pilot prepared
+
+User explicitly authorized main push followed by notebook deployment and will
+monitor. Recovery state/findings pushed as 832a65f. Fresh quota: 29h 22m
+(29.366666666666667 hours), recorded at 2026-10-08T19:57:33+00:00.
+Reset/team planning questions were asked but unanswered; user requests efficient
+bounded deployment. No reset time or team activity is inferred.
+
+Combined notebook includes fresh isolation/GPU/model checks, 18 planned pilot
+episodes, durable setup artifacts, outcome/time/token summaries and conditional
+COST_ESTIMATE.json for unfrozen 12/15/20-program plans. Estimates use this
+pilot's measured model/hardware and exclude capability/reruns/setup/reserves;
+they do not measure actual quota charge or other models' throughput.
+Maximum remains two hours with 15-minute reserve; no new GPU submission yet.
+
+Validation: 214 tests + four subtests passed, two Linux-only skips, excluding
+existing Windows-incompatible tests/test_sandbox.py; 48 targeted checks passed
+after the final cost-summary edit. Ruff/format/diff checks and the 18-cell
+two-hour plan passed. Architecture Section 24 checked unchanged.

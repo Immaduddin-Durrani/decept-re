@@ -93,3 +93,12 @@ the layer-count messages. Explicit verbosity and durable serving-cache outputs
 are now implemented locally; see [pilot recovery](pilot_recovery.md). The old
 run exported reports only, so the first correction still requires a rebuild.
 Corrected remote behavior remains unverified; no new run was submitted.
+
+The bundled notebook also emits COST_ESTIMATE.json using completed model
+outcomes and recorded VM boot timings. Plans are illustrative evaluation
+workload scaling (12/15/20 programs, ten conditions, three models, two/three
+trials), with tokens and ideal episode wall/worker hours. They exclude setup,
+capability, retries and session reserves, and do not predict actual quota
+charge or performance of models not measured in this pilot. Empty/failed
+pre-episode runs report insufficient data. Later-stage failures still package
+completed results and reconstruct the cost report from durable rows.

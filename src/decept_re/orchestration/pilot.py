@@ -15,6 +15,7 @@ import time
 import zipfile
 
 from ..config import load_config
+from ..analysis.pilot_cost import estimate as estimate_cost
 from ..generator.corpus import build_corpus
 from ..generator.templates import generate_program
 from ..harness.agent import episode
@@ -23,7 +24,7 @@ from ..kaggle.snapshot import code_version
 from ..llm.local import ContextFull, LocalClient
 from ..oracle.runner import Oracle
 from ..paths import config_path, resolve_inside
-from ..schemas import ManifestRow, Message, RunState, canonical_json
+from ..schemas import ManifestRow, Message, ResultRow, RunState, canonical_json
 from ..serving.llamacpp import build, servers, cuda_driver_library
 from .merge import merge_results
 from .storage import append_row, atomic_bytes, atomic_json, save_transcript, verify_done, write_done
@@ -389,6 +390,7 @@ def run_validated(
             if deadline - time.monotonic() < episode_reserve:
                 raise RuntimeError("Image preparation left insufficient episode budget")
             stage_changed("real_walking")
+            setup_seconds = time.monotonic() - started
             first = run_cell(cells[0], 0)
             if first.infra_error:
                 raise RuntimeError("Real walking episode hit infrastructure failure")
@@ -466,9 +468,21 @@ def run_validated(
                 "freeze_recommendation": "Review baseline difficulty, failures and model probes; no automatic freeze.",
                 "pilot_limitations": "Three programs, one model; descriptive calibration only; no study-wide model list or inferential claim.",
                 "model_probe_seconds": probe["seconds"],
+                "setup_seconds": setup_seconds,
                 "launch": launch,
             }
             atomic_json(out / "PILOT_STATUS.json", summary)
+            atomic_json(
+                out / "COST_ESTIMATE.json",
+                estimate_cost(
+                    rows,
+                    boot_seconds,
+                    settings.get("cost_plans", []),
+                    workers=config.run.concurrency,
+                    reserve_minutes=config.run.reserve_minutes,
+                    setup_seconds=setup_seconds,
+                ),
+            )
             if summary["status"] == "passed":
                 write_done(
                     out,
@@ -482,6 +496,7 @@ def run_validated(
                         "manifest.jsonl",
                         "config.json",
                         "state.json",
+                        "COST_ESTIMATE.json",
                     ],
                 )
             return summary
@@ -644,6 +659,42 @@ def run(launch):
             final["error"] = str(error)[:512]
     finally:
         atomic_json(out / "COMBINED_STATUS.json", final)
+        # Reconstruct descriptive costs even when a later callback raises;
+        # completed result rows and their transcripts are already durable.
+        try:
+            rows_path = out / "results.jsonl"
+            rows = (
+                [
+                    ResultRow.model_validate_json(line)
+                    for line in rows_path.read_bytes().splitlines()
+                    if line.strip()
+                ]
+                if rows_path.exists()
+                else []
+            )
+            boots_path = out / "VM_BOOT_TIMINGS.json"
+            boots = json.loads(boots_path.read_bytes()) if boots_path.exists() else {}
+            cost_config = loaded.config if "loaded" in locals() else None
+            atomic_json(
+                out / "COST_ESTIMATE.json",
+                estimate_cost(
+                    rows,
+                    boots,
+                    settings.get("cost_plans", []),
+                    workers=cost_config.run.concurrency if cost_config else None,
+                    reserve_minutes=cost_config.run.reserve_minutes if cost_config else None,
+                    setup_seconds=final.get("setup_seconds"),
+                ),
+            )
+        except Exception as error:
+            atomic_json(
+                out / "COST_ESTIMATE.json",
+                {
+                    "schema_version": 1,
+                    "status": "report_failed",
+                    "error_type": type(error).__name__,
+                },
+            )
         package(out)
         print(json.dumps(final), flush=True)
     return 0 if final.get("status") == "passed" else 1

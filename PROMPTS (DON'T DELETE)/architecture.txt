@@ -329,6 +329,18 @@ Rules: one place for each thing. If you add a directory, add it here.
     first correction must rebuild; later compatible caches can skip it.
     No corrected GPU launch or main push. See docs/pilot_recovery.md.
 
+    Bundled-pilot update (2026-10-09): the existing thin combined notebook
+    now documents durable serving recovery and COST_ESTIMATE.json. Pure
+    analysis/pilot_cost.py scales completed non-infrastructure pilot rows
+    into illustrative 12/15/20-program, ten-condition, three-model, 2/3-trial
+    workload plans. It reports agent/boot timings and tokens, excluding
+    setup/reserves from ideal episode wall hours; it does not predict quota
+    charges or other models' performance. No outcome means no invented cost.
+    Reports are rebuilt from completed rows even after a later-stage failure.
+    The unchanged 18-cell two-hour pilot remains unfrozen. Fresh user quota
+    is 29h 22m; final launch budget confirmation remains required. User
+    explicitly authorized current main push and subsequent notebook deploy.
+
     Documentation update (2026-10-07, credibility-plan-v1 / D-017):
     the revised study now plans matched neutral controls for every cue,
     two balanced lie designs, blinded ratings, separate capability seeds,
@@ -2141,6 +2153,24 @@ F-021 | 2026-10-09 | Codex | related: 3ba8c6c / 8d51acd6e505 / D-021
     No monitoring, GPU retry, study freeze, Git commit or push.
   Confidence: measured saved reports and exact pinned source; corrected
     remote offload and cache compatibility/throughput remain unverified.
+
+---------------------------------------------------------------------
+F-022 | 2026-10-09 | Codex | related: bundled-pilot-report-v1 / base 832a65f
+  Finding: Recovery state/findings were committed and pushed to main as
+    832a65f at user request. Combined pilot now emits descriptive cost plans
+    from measured completed rows; failed/empty runs never invent costs.
+    Configuration records fresh user quota 29h 22m (29.366666666666667 h),
+    asked_at 2026-10-08T19:57:33+00:00. The two-hour maximum and 15-minute
+    reserve, two T4 workers and 18 planned episodes remain unchanged.
+  Evidence: 214 tests plus four subtests passed, two skips, excluding
+    existing Windows-incompatible sandbox tests; 48 targeted checks passed
+    after final cost-summary edit. Ruff/format/diff checks passed.
+    Notebook/library/profile updated together. No confirmatory data or main-study freeze exists.
+  Consequence: run fresh CPU/GPU/model gates, preserve backend/weights before
+    startup, then walking/pilot/results/cost report, package even on failure.
+    Fresh runtime does not skip isolation based on old reports. Final budget
+    confirmation precedes GPU launch; user monitors, no polling automation.
+  Confidence: local tests only; remote correction and cache reuse unverified.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
