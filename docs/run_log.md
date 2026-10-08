@@ -669,3 +669,19 @@ Large local diagnostic models/caches/hardlinked staging removed; small reports
 and shared global CUDA/torch/venvs retained. Estimated 30-60min, unmeasured.
 User monitors; no polling. All live cache/isolation/GPU/probe/episode results
 remain unverified until reported completion or failure.
+
+
+## 2026-10-09: Restored Linux loader-path failure; manual notebook handoff
+
+User-reported ab1d086fe2cc failure: CPU/cache/restore passed, both server
+workers exit 127 because libllama-server-impl.so cannot be found. Retrieved
+small logs only, no ongoing monitoring. Fix LD_LIBRARY_PATH to include the
+restored binary directory and real CUDA driver directory. Add authenticated
+restore/ldd before apt/QEMU, dependency report, launch profile, exit codes,
+log tails and stage progress. No model/schema/weights changes or new packages.
+
+User now uploads/runs notebooks manually. Prepare two-cell immutable artifact
+with existing private serving dataset directions, fresh quota and explicit
+2h approval fields. Same 18 cells, two T4s, 15min reserve. Estimated 30-60min
+if all gates pass; startup dependency failures should stop before slow guest
+setup. No agent deployment/monitoring or new large upload.

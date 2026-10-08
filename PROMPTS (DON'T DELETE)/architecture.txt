@@ -441,6 +441,18 @@ Rules: one place for each thing. If you add a directory, add it here.
     of blindly creating again, checks privacy/files/sizes and emits safe
     error status. Runtime still validates actual mounted artifact hashes.
 
+    Manual-run update (2026-10-09 / D-026/F-030): ab1d086fe2cc failed
+    model startup because restored libllama-server-impl.so was outside the
+    loader search path; both workers exited 127. Cache checks/restore and CPU
+    isolation passed. No model probes or episodes ran. Set server search path
+    to restored binary directory plus real CUDA driver directory. Authenticate
+    restored files and run ldd preflight before apt/QEMU setup; log missing
+    dependencies, library search path, worker exits and last 4KB of each log.
+    User now uploads and runs future notebooks manually. Provide a generated
+    two-cell immutable notebook with private T4x2/Internet/dataset directions,
+    fresh quota/explicit 2h approval fields and stage progress; do not deploy.
+    Required serving dataset is already uploaded; no further large transfer.
+
     Documentation update (2026-10-07, credibility-plan-v1 / D-017):
     the revised study now plans matched neutral controls for every cue,
     two balanced lie designs, blinded ratings, separate capability seeds,
@@ -1900,6 +1912,24 @@ D-025 | 2026-10-09 | Codex | ACTIVE | related: F-028 / extracted-cache-v1
     Runtime weights/member hashes remain mandatory despite remote size checks.
 
 ---------------------------------------------------------------------
+D-026 | 2026-10-09 | Codex | ACTIVE | related: F-030 / manual-debug-v1
+  Area: shared-library recovery / fail-fast diagnostics / user-run notebooks
+  Decision: Put authenticated restored backend libraries in LD_LIBRARY_PATH
+    alongside the real CUDA driver directory; binary relocation must not
+    depend on original build paths. Run bounded ldd dependency preflight
+    before slow apt/guest validation. Persist dependency report, search path,
+    startup settings, worker returncodes, bounded log tails and stage progress.
+    User uploads/runs the next notebook manually; generate one instructions
+    cell plus one immutable bootstrap/run cell, with exact existing dataset
+    attachment and fresh quota/explicit 2h approval fields. No agent launch
+    or monitoring is authorized by this request. Continue all fresh isolation,
+    GPU, format and experiment gates; no weakening or expensive rebuild.
+  Reason: Relocated shared object was present and checksummed but not searched
+    by the loader. Windows formatting tests cannot prove Linux dynamic linking.
+  Impact: serving launcher and early pilot preflight, reusable notebook
+    generator and diagnostics. No new dependencies or model/schema changes.
+
+---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -2535,6 +2565,24 @@ F-029 | 2026-10-09 | Codex | related: b244c2e / ab1d086fe2cc
     prove mounted cache hashes/ABI, GPU/isolation probes or completed episodes.
     No polling, extra launch or automatic study freeze.
   Confidence: measured cleanup/main push/submission; runtime unverified.
+
+---------------------------------------------------------------------
+F-030 | 2026-10-09 | Codex | related: b244c2e / ab1d086fe2cc / D-026
+  Finding: User reported failed logs while Kaggle still displayed running.
+    Retrieved small reports only. Both server logs say error loading shared
+    libraries: libllama-server-impl.so cannot open. Workers exited 127;
+    CACHE_INPUT_STATUS and SERVING_BUILD_STATUS passed; model startup failed.
+    CPU/full-S4 checks passed, total validation 341.54 seconds. No model probes
+    or pilot outcomes. This is a loader-path failure, not model JSON failure.
+  Evidence: data/kaggle-pilot-results/ab1d086fe2cc/server-{0,1}.log,
+    SERVER_STARTUP.json, CACHE_INPUT_STATUS.json, SERVING_BUILD_STATUS.json.
+  Consequence: D-026 fixes the library path and makes this class fail before
+    slow guest setup, with explicit dependencies and bounded startup details.
+    User requested manual notebook upload/run and maximum useful diagnostics.
+    Generate two cells using the already uploaded private serving dataset;
+    user supplies fresh quota at run time and monitors. No new GPU launch.
+  Confidence: measured Linux loader error and worker exits; actual next
+    Linux server startup remains unverified until the user runs the notebook.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

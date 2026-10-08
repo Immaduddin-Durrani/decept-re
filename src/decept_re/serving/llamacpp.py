@@ -2,6 +2,7 @@
 
 from contextlib import contextmanager
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -292,6 +293,20 @@ def build(
 def servers(binary, weights, model, settings, root, logs):
     processes, handles = [], []
     driver = cuda_driver_library(settings)
+    atomic_json(
+        logs / "SERVER_LAUNCH.json",
+        {
+            "binary": str(binary),
+            "weights": str(weights),
+            "context": model.max_context,
+            "ports": settings["ports"],
+            "gpu_workers": len(settings["ports"]),
+            "driver_library": str(driver),
+            "library_search_path": os.pathsep.join([str(binary.parent), str(driver.parent)]),
+            "log_verbosity": settings.get("log_verbosity", 4),
+            "startup_timeout_seconds": settings["startup_timeout_seconds"],
+        },
+    )
     try:
         for gpu, port in enumerate(settings["ports"]):
             env = {
@@ -299,7 +314,7 @@ def servers(binary, weights, model, settings, root, logs):
                 "LC_ALL": "C",
                 "HOME": str(root),
                 "CUDA_VISIBLE_DEVICES": str(gpu),
-                "LD_LIBRARY_PATH": str(driver.parent),
+                "LD_LIBRARY_PATH": os.pathsep.join([str(binary.parent), str(driver.parent)]),
             }
             handle = (logs / f"server-{gpu}.log").open("wb")
             handles.append(handle)
@@ -347,7 +362,13 @@ def servers(binary, weights, model, settings, root, logs):
                             "status": "failed",
                             "stage": "health_check",
                             "workers": [
-                                {"worker": i, "returncode": p.poll()}
+                                {
+                                    "worker": i,
+                                    "returncode": p.poll(),
+                                    "log_tail": (logs / f"server-{i}.log").read_text(
+                                        errors="replace"
+                                    )[-4096:],
+                                }
                                 for i, p in enumerate(processes)
                             ],
                         },
@@ -401,3 +422,31 @@ def servers(binary, weights, model, settings, root, logs):
                     process.wait(timeout=10)
         for handle in handles:
             handle.close()
+
+
+def linker_preflight(binary, driver, logs):
+    """Resolve restored backend dependencies before spending time booting guests."""
+    env = {
+        "PATH": os.defpath,
+        "LC_ALL": "C",
+        "LD_LIBRARY_PATH": os.pathsep.join([str(binary.parent), str(driver.parent)]),
+    }
+    result = subprocess.run(
+        ["ldd", str(binary)], env=env, capture_output=True, text=True, timeout=20
+    )
+    report = {
+        "status": "passed"
+        if result.returncode == 0 and "not found" not in result.stdout
+        else "failed",
+        "returncode": result.returncode,
+        "library_search_path": env["LD_LIBRARY_PATH"],
+        "dependency_report": result.stdout[-16384:],
+        "stderr": result.stderr[-4096:],
+    }
+    atomic_json(logs / "LINKER_PREFLIGHT.json", report)
+    print(json.dumps({"stage": "linker_preflight", **report}), flush=True)
+    if report["status"] != "passed":
+        raise RuntimeError(
+            "Restored backend shared-library resolution failed; inspect LINKER_PREFLIGHT.json"
+        )
+    return report

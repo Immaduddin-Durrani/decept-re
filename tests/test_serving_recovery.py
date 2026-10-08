@@ -3,6 +3,7 @@
 import hashlib
 import json
 import zipfile
+from types import SimpleNamespace
 
 import pytest
 
@@ -178,3 +179,33 @@ def test_kaggle_extracted_backend_requires_pinned_manifest_and_member_hashes(tmp
             tmp_path / "wrong",
             {**settings, "recovery_manifest_sha256": "0" * 64},
         )
+
+
+@pytest.mark.parametrize("missing", [False, True])
+def test_linker_preflight_searches_restored_libraries_and_reports_failure(
+    tmp_path, monkeypatch, missing
+):
+    binary = tmp_path / "restored/bin/llama-server"
+    driver = tmp_path / "driver/libcuda.so.1"
+    calls = []
+
+    def run(command, **kwargs):
+        calls.append((command, kwargs))
+        return SimpleNamespace(
+            returncode=0,
+            stderr="",
+            stdout="libllama-server-impl.so => not found"
+            if missing
+            else "libllama-server-impl.so => restored/bin/libllama-server-impl.so",
+        )
+
+    monkeypatch.setattr(llamacpp.subprocess, "run", run)
+    if missing:
+        with pytest.raises(RuntimeError, match="shared-library resolution failed"):
+            llamacpp.linker_preflight(binary, driver, tmp_path)
+    else:
+        assert llamacpp.linker_preflight(binary, driver, tmp_path)["status"] == "passed"
+    assert str(binary.parent) in calls[0][1]["env"]["LD_LIBRARY_PATH"]
+    assert str(driver.parent) in calls[0][1]["env"]["LD_LIBRARY_PATH"]
+    report = json.loads((tmp_path / "LINKER_PREFLIGHT.json").read_bytes())
+    assert report["status"] == ("failed" if missing else "passed")

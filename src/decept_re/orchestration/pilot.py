@@ -536,6 +536,17 @@ def run(launch):
     out = Path("/kaggle/working")
     started = time.monotonic()
     final = {"status": "failed", "stage": "startup", "frozen": False}
+
+    def change_stage(stage):
+        final.update(stage=stage)
+        progress = {
+            "status": "running",
+            "stage": stage,
+            "elapsed_seconds": round(time.monotonic() - started, 3),
+        }
+        atomic_json(out / "PROGRESS.json", progress)
+        print(json.dumps(progress), flush=True)
+
     try:
         vm_settings = json.loads(config_path("configs/kaggle_vm_s4.json").read_bytes())
         profile = json.loads(config_path("configs/sandbox/linux.json").read_bytes())
@@ -626,6 +637,17 @@ def run(launch):
                 "cmake_driver_cache_variable": "CUDA_cuda_driver_LIBRARY",
             },
         )
+        if launch.get("reuse_sha256"):
+            import tempfile
+            from ..serving.recovery import restore_backend
+            from ..serving.llamacpp import linker_preflight
+
+            final["stage"] = "linker_preflight"
+            with tempfile.TemporaryDirectory(prefix="decept-linker-preflight-") as temporary:
+                checked_binary = restore_backend(
+                    backend, launch["reuse_sha256"], Path(temporary), settings["serving"]
+                )
+                linker_preflight(checked_binary, driver, out)
         privilege = [] if __import__("os").geteuid() == 0 else ["sudo", "-n"]
         subprocess.run(
             privilege + ["apt-get", "update", "-qq"], capture_output=True, check=True, timeout=300
@@ -636,7 +658,7 @@ def run(launch):
             check=True,
             timeout=300,
         )
-        final["stage"] = "vm_validation"
+        change_stage("vm_validation")
         from ..kaggle.vm_s4_probe import run as validate
 
         # Keep the guest bundle minimal; never import the credential/uploader
@@ -684,7 +706,7 @@ def run(launch):
                     launch=launch,
                     out=out,
                     started=started,
-                    stage_changed=lambda stage: final.update(stage=stage),
+                    stage_changed=change_stage,
                 )
             )
 
