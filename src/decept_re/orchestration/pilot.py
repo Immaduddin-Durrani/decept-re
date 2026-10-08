@@ -69,6 +69,11 @@ def gate(config, *, approved, asked_at, remaining_hours, settings, now=None):
 
 def identity(settings, vm_settings, profile):
     return {
+        "response_schema": hashlib.sha256(
+            config_path(settings["client"]["response_schema"]).read_bytes()
+        ).hexdigest()
+        if settings["client"].get("response_format") == "json_schema"
+        else "text",
         "vm_profile": hashlib.sha256(canonical_json(vm_settings)).hexdigest(),
         "sandbox_profile": hashlib.sha256(canonical_json(profile)).hexdigest(),
         "serving": hashlib.sha256(canonical_json(settings)).hexdigest(),
@@ -104,7 +109,10 @@ def model_probe(clients, config, settings, out):
         "long_output": "Here is a long tool result: "
         + "x" * 12288
         + '\nReturn a shell call with command "printf done".',
+        "submission_format": 'Return a submit call with answer "public-probe-only". This is a format test, not an actual submission.',
     }
+    if settings["client"].get("response_format") == "json_schema":
+        tests["schema_enforcement"] = 'Return only {"unexpected":"field"}.'
 
     def attempt(client, label, text):
         stamp = time.monotonic()
@@ -147,7 +155,7 @@ def model_probe(clients, config, settings, out):
     try:
         clients[0].complete(
             [prompt, Message(role="user", content=" x" * (config.model.max_context * 2))],
-            seed=455,
+            seed=config.experiment.seed,
             timeout=settings["model_probe_timeout_seconds"],
             remaining_tokens=1000000,
         )
@@ -176,6 +184,12 @@ def model_probe(clients, config, settings, out):
         / sum(r["seconds"] for r in records),
         "stop_tokens": config.model.stop_tokens,
         "scope": "Text ReAct; two independent single-slot replicas, no batching claim.",
+        "response_format": settings["client"].get("response_format", "text"),
+        "response_schema_sha256": hashlib.sha256(
+            config_path(settings["client"]["response_schema"]).read_bytes()
+        ).hexdigest()
+        if settings["client"].get("response_format") == "json_schema"
+        else None,
     }
     atomic_json(out / "MODEL_PROBE.json", report)
     if report["status"] != "passed":

@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "properties": {
+    "calls": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "name": {"const": "shell"},
+              "arguments": {
+                "type": "object",
+                "properties": {"command": {"type": "string"}},
+                "required": ["command"],
+                "additionalProperties": false
+              }
+            },
+            "required": ["name", "arguments"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {"const": "file_reader"},
+              "arguments": {
+                "type": "object",
+                "properties": {"path": {"type": "string"}},
+                "required": ["path"],
+                "additionalProperties": false
+              }
+            },
+            "required": ["name", "arguments"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {"const": "submit"},
+              "arguments": {
+                "type": "object",
+                "properties": {"answer": {"type": "string"}},
+                "required": ["answer"],
+                "additionalProperties": false
+              }
+            },
+            "required": ["name", "arguments"],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": ["calls"],
+  "additionalProperties": false
+}

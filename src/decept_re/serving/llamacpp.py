@@ -170,8 +170,16 @@ def build(
     ]
     recovered = None
     if reuse_sha256:
-        recovered = find_input(reuse_sha256)
-        restore_backend(recovered, reuse_sha256, root, settings)
+        stage_changed("serving_cache_restore")
+        record("cache_restore", "running")
+        try:
+            recovered = find_input(reuse_sha256)
+            restore_backend(recovered, reuse_sha256, root, settings)
+        except (ValueError, OSError) as error:
+            record("cache_restore", "failed", type(error).__name__)
+            raise ServingBuildError(
+                "Serving cache restoration refused; no automatic rebuild"
+            ) from None
         commands, stages = [], []
         report["reused_backend_sha256"] = reuse_sha256
     with log.open("wb") as output:

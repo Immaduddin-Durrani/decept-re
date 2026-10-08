@@ -543,3 +543,29 @@ No cached input was attached because the old run exported none. First corrected
 run builds once and saves its expensive outputs for subsequent approved reuse.
 No runtime success, measured cost, completed episode or actual quota charge is
 claimed. User monitors; no polling, automation or further launch.
+
+
+## 2026-10-09: Model-format failure diagnosis and cache-reusing debug preparation
+
+User reported e511dbc41376 failed. Retrieved only small diagnostics after
+transient connection failures; GPU check passed 29/29 on both workers, serving
+setup passed in 1680.58 seconds. Model probes failed with seven malformed
+responses among nine; missing outer braces were observed. No pilot rows ran.
+Both recovery READY markers were downloaded and verified as recorded in F-024.
+
+D-022 applies a versioned JSON-schema grammar uniformly through the shared
+local adapter; strict parser rejects malformed/ambiguous tool calls. Added
+submission-format and schema-enforcement probes and explicit schema hashing.
+Cached backend is independent of response format; next launch attaches
+zalzalakhan/decept-re-tier-0-pilot-e511dbc41376 with approved archive hash
+dac6249f36e13f874d1f2f2074193df43f282ba1b163d2b648f28004a07929cd.
+Wrong/incompatible cache refuses restoration without automatic rebuild.
+No fresh quota is assumed from the previous launch; current answer pending.
+User authorized fixes, logging, main push and deployment; user monitors.
+
+Local checks: 230 tests + four subtests passed, two Linux-only skips, excluding
+existing Windows-incompatible tests/test_sandbox.py. After cache-stage reporting
+changes, 61 targeted tests passed. Ruff/format/diff and the cache-reusing
+18-episode/two-hour plan passed. Frozen architecture Section 24 unchanged.
+No dependency or pinned backend/model change. Remote constrained generation
+and archive/ABI restoration must still be verified by the debug run.

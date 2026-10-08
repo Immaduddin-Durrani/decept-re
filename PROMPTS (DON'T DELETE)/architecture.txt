@@ -180,6 +180,7 @@ decept-re/
                                 mock.yaml
     cues/                       variant definitions per cue (Sec. 8)
     sandbox/linux.json          standalone linux-sandbox-v1 tool/limit profile
+    llm/react_json_schema.json  versioned strict shared tool-call generation schema
   src/decept_re/
     paths.py                    ONLY place that resolves filesystem paths
     env.py                      detects local vs kaggle, loads secrets
@@ -341,6 +342,25 @@ Rules: one place for each thing. If you add a directory, add it here.
     is 29h 22m; user explicitly requested deployment under the unchanged
     two-hour cap. Kaggle accepted e511dbc41376 from a498ab7; remote results
     remain unknown. User monitors; no polling or automatic follow-up.
+
+    JSON-debug update (2026-10-09, schema-json-v1 / D-022/F-024):
+    e511dbc41376 passed full GPU offload (29/29 on both workers), but
+    failed model probes: seven of nine recorded responses were malformed,
+    commonly missing the outer closing brace. No agent episode ran. Saved
+    backend/weight readiness markers confirm durable reusable outputs.
+    The shared local client now requests pinned-backend JSON-schema grammar
+    for every probe and agent completion, using configs/llm/react_json_schema.json.
+    Strict parsing remains mandatory; duplicate fields fail, complete JSON
+    fences support LF/CRLF, and truncated JSON is never guessed/repaired.
+    Added submission/schema-enforcement probes; new models still need their
+    own validated adapters/probes. Schema bytes enter experimental identity.
+    Next debug pilot must attach the prior kernel outputs plus the approved
+    backend digest, refuse incompatible caches without automatic rebuild,
+    rerun fresh CPU/model/GPU gates, then run the unchanged 18-cell pilot.
+    Source of cache: zalzalakhan/decept-re-tier-0-pilot-e511dbc41376;
+    backend SHA-256 dac6249f36e13f874d1f2f2074193df43f282ba1b163d2b648f28004a07929cd.
+    Remote constrained-generation and cache reuse remain unverified. No
+    claim that all models are fixed; current candidate only until tested.
 
     Documentation update (2026-10-07, credibility-plan-v1 / D-017):
     the revised study now plans matched neutral controls for every cue,
@@ -1313,6 +1333,12 @@ T11 Two lie designs and matched neutral controls improve credibility but
     these limits and descriptive trends rather than adding runs with
     weak marginal gains or making a universal ordering claim (D-017).
 
+T12 Schema-constrained tool JSON changes the generation distribution and may
+    affect tokens/behavior. Apply the same versioned schema and caps across
+    every arm in a given local model study, record identity, and validate each
+    model/backend first. Never silently fall back to unconstrained text or
+    repair ambiguous tool arguments; unsupported formats fail the probe.
+
 ---------------------------------------------------------------------
 21. ARCHITECTURE DECISIONS  (append-only; newest at the bottom)
 ---------------------------------------------------------------------
@@ -1698,6 +1724,36 @@ D-021 | 2026-10-09 | Codex | ACTIVE | related: serving-recovery-v1 / F-021
     implementation/profile. Fresh isolation/probes rerun. Old run has no
     model outcomes/artifacts to resume; first correction must rebuild. Future
     cache reuse is locally tested, remotely unverified. No new launch/push.
+
+---------------------------------------------------------------------
+D-022 | 2026-10-09 | Codex | ACTIVE | related: schema-json-v1 / F-024
+  Area: model interface / experimental provenance / compute
+  Decision: Use a shared versioned strict JSON-schema response_format in the
+    local adapter, backed by pinned llama.cpp grammar-constrained generation.
+    Allow only 1-3 declared shell/file_reader/submit calls with matching string
+    arguments, required keys and no extra fields. Every probe/episode uses the
+    same schema. Parse strictly afterward; reject duplicate fields, unknown
+    tools/fields and truncated JSON, retaining raw text and token accounting.
+    Complete JSON fences may normalize delimiters only; never invent commands
+    or answers. Unsupported response modes/backend requests fail safely.
+    Add submission-format and schema-enforcement probes on both workers.
+  Reason: F-024 demonstrates healthy fully offloaded servers but frequent
+    missing outer JSON braces. Temperature/retry guesses would repeat expense
+    and change sampling without a fixed contract. Pinned server-common.cpp
+    supports the OpenAI json_schema wrapper and forwards it into grammar.
+  Alternatives: append arbitrary missing braces, bypass probes, silently
+    retry without schema, swap backend/weights, or rebuild (rejected).
+  Impact: llm/local.py, configs/llm/react_json_schema.json, pilot profile/
+    probes/identity, tests and docs. Schema bytes affect config identity; old
+    probe logs retained, no model outcome rows exist to invalidate. No new
+    Python dependency or agent/model-specific branch. Existing full GPU,
+    token/step/time/submission/isolation gates retained. Cache build identity
+    is independent of response format, so approved backend/weights can reuse
+    prior outputs without compile/Hugging Face download if ABI matches.
+    This fixes the shared local formatting contract, not proof that every
+    future model/provider supports it; each needs quirk probes before use.
+    User explicitly requests fixes/docs/main push and bounded debug deployment;
+    fresh quota still required. User monitors; no polling or automatic freeze.
 
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
@@ -2191,6 +2247,33 @@ F-023 | 2026-10-09 | Codex | related: a498ab7 / bundled-pilot-report-v1
     freeze. Corrected GPU logging, serving recovery and costs remain remotely
     unverified; actual runtime/quota charge and completed cells unknown.
   Confidence: measured push, account verification and API acceptance only.
+
+---------------------------------------------------------------------
+F-024 | 2026-10-09 | Codex | related: a498ab7 / e511dbc41376 / D-022
+  Finding: After user-reported failure, retrieved small reports. GPU startup
+    passed with 29/29 layers on each worker. MODEL_PROBE.json failed single,
+    roundtrip and long_output checks; seven of nine records were malformed,
+    typically missing an outer closing brace. Multiple-call fenced JSON parsed.
+    Serving setup passed in 1680.58 seconds; no model episode ran.
+  Evidence: data/kaggle-pilot-results/e511dbc41376/ holds downloaded reports.
+    BACKEND_READY.json verifies archive digest
+    dac6249f36e13f874d1f2f2074193df43f282ba1b163d2b648f28004a07929cd;
+    WEIGHTS_READY.json records pinned SHA/4683073536 bytes. Cache ABI:
+    x86-64, glibc 2.39, CUDA toolkit 12.8, prior pinned backend/build flags.
+    Source audit: pinned tools/server/server-common.cpp response_format
+    handling and grammar forwarding; copies under data/serving-source-audit/.
+    Transient local DNS/connection failures interrupted some downloads;
+    smaller filtered retrieval recovered the required evidence. No monitoring.
+  Consequence: D-022 adds constrained generation and stricter format diagnostics.
+    Reuse saved kernel outputs on next approved run instead of rebuilding/
+    downloading public weights; validate hashes/ABI and rerun live gates.
+    JSON-schema and restore fixes remain locally tested, remotely unverified.
+    No prior pilot model outcomes to resume or silently pool.
+    Local validation: 230 tests plus four subtests passed, two skips,
+    excluding existing Windows-incompatible sandbox tests; 61 targeted
+    checks passed after cache-stage edits; Ruff/format/diff passed.
+  Confidence: measured downloaded reports and pinned source audit; not proof
+    that every future model supports this formatting contract.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

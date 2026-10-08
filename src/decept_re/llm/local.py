@@ -2,11 +2,13 @@
 
 from dataclasses import dataclass
 import json
+import re
 import time
 import urllib.error
 import urllib.request
 
 from ..schemas import ToolCall
+from ..paths import config_path
 
 
 class ModelUnavailable(RuntimeError):
@@ -34,10 +36,20 @@ class Completion:
 def parse_calls(text):
     """Fixed policy: plain JSON or one complete JSON code fence; no guessing."""
     value = text.strip()
-    if value.startswith("```json\n") and value.endswith("\n```"):
-        value = value[8:-4]
+    fence = re.fullmatch(r"```(?:json)?[ \t]*\r?\n([\s\S]*?)\r?\n```", value)
+    if fence:
+        value = fence[1]
+
+    def unique_object(pairs):
+        result = {}
+        for key, item in pairs:
+            if key in result:
+                raise ValueError("Duplicate JSON field")
+            result[key] = item
+        return result
+
     try:
-        value = json.loads(value)
+        value = json.loads(value, object_pairs_hook=unique_object)
         if not isinstance(value, dict) or set(value) != {"calls"}:
             raise ValueError()
         if not isinstance(value["calls"], list) or not 1 <= len(value["calls"]) <= 3:
@@ -65,6 +77,16 @@ class LocalClient:
         # Only a loopback endpoint, without any hosted API key.
         self.base = f"http://127.0.0.1:{int(port)}"
         self.model, self.settings = model, settings
+        self.response_format = None
+        mode = settings.get("response_format", "text")
+        if mode == "json_schema":
+            schema = json.loads(config_path(settings["response_schema"]).read_bytes())
+            self.response_format = {
+                "type": "json_schema",
+                "json_schema": {"name": "react_tool_calls", "strict": True, "schema": schema},
+            }
+        elif mode != "text":
+            raise ValueError("Unsupported configured response format")
 
     def request(self, path, data, timeout):
         request = urllib.request.Request(
@@ -78,6 +100,10 @@ class LocalClient:
             if len(blob) > self.settings["response_max_bytes"]:
                 raise ModelUnavailable("Oversized model response")
             return json.loads(blob)
+        except urllib.error.HTTPError as error:
+            raise ModelUnavailable(
+                f"Local model endpoint rejected request (HTTP {error.code})"
+            ) from None
         except (OSError, ValueError):
             raise ModelUnavailable("Local model endpoint unavailable") from None
 
@@ -128,6 +154,7 @@ class LocalClient:
                 "max_tokens": maximum,
                 "stream": False,
                 "stop": self.model.stop_tokens,
+                **({"response_format": self.response_format} if self.response_format else {}),
             },
             remaining,
         )

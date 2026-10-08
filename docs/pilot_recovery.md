@@ -65,3 +65,29 @@ pooled. This failure has no episode results requiring migration.
 No corrected GPU run is submitted by this recovery work. A later launch needs
 fresh quota, budget approval, committed source and validated staging. Continue
 to retrieve outputs only after the user reports completion; no monitoring.
+
+
+## 2026-10-09: Reusable outputs now exist; JSON debug follows
+
+e511dbc41376 passed 29/29 GPU layer checks on both workers, then failed its
+format probes with missing outer JSON braces. No model episodes ran. Unlike
+the preceding run, it exported recovery backend/weights with READY markers.
+Approved backend SHA-256 is
+`dac6249f36e13f874d1f2f2074193df43f282ba1b163d2b648f28004a07929cd`.
+Attach this kernel's outputs for reuse; do not call a fresh public weight
+download or CUDA compilation as a fallback if cache validation fails.
+
+The shared adapter now requests schema-constrained JSON from the pinned
+backend for every probe/episode. The versioned schema defines only 1-3
+allowed calls with the exact required string arguments. Parser verification
+remains strict, retaining raw text and refusing duplicate fields or truncated
+JSON. Complete fences with LF/CRLF normalize delimiters only. Expanded probes
+include submission format and a schema-conflicting prompt; no synthetic calls
+are dispatched or oracle answers exposed. This changes experiment identity
+and must be consistent across arms. Each additional model/backend still needs
+its own compatibility probes; no universal model-success claim.
+
+Fresh CPU isolation, full GPU offload and model probes must still pass. Reuse
+skips compilation/Hugging Face download, but mounted-input copying, package
+setup, hashing and fresh VM boots still cost time. The approved two-hour cap
+is a maximum, not a target to consume; finish immediately when work completes.

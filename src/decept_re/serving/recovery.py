@@ -111,7 +111,13 @@ def find_input(expected):
     """Find only the explicitly approved content hash in mounted kernel outputs."""
     if not re.fullmatch(r"[0-9a-f]{64}", expected):
         raise ValueError("Invalid recovery checksum")
-    matches = [p for p in Path("/kaggle/input").rglob("backend.zip") if sha256(p) == expected]
+    matches = sorted(
+        {
+            p.resolve()
+            for p in Path("/kaggle/input").rglob("backend.zip")
+            if p.stat().st_size <= 1024**3 and sha256(p) == expected
+        }
+    )
     if len(matches) != 1:
         raise ValueError("Expected exactly one matching mounted recovery backend")
     return matches[0]

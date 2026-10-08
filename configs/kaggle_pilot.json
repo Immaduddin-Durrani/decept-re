@@ -25,6 +25,8 @@
   "bootstrap_timeout_seconds": 300,
   "model_probe_timeout_seconds": 60,
   "client": {
+    "response_format": "json_schema",
+    "response_schema": "configs/llm/react_json_schema.json",
     "response_max_bytes": 262144,
     "max_completion_tokens": 1024,
     "context_margin_tokens": 64
