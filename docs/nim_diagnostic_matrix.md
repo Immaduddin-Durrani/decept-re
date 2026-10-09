@@ -100,3 +100,9 @@ blinded ratings, schema/analysis extensions and final study freeze remain work.
 Official profile references:
 [Super](https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-super-120b-a12b-infer),
 [Ultra](https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-ultra-550b-a55b-infer).
+
+Deployment accepted 2026-10-10 from main `84130cc`: private CPU, Internet On,
+inference disabled. Notebook 450,621 bytes, SHA256
+`f2a7d7c25ba1b216f91637a4e68dd5d6905996e08a289bf2f96e4b31bc993530`.
+No status polling or experiment inference was started. Packaging/NIM regressions
+passed again after source newline normalization (42 tests).

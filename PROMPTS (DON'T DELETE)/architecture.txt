@@ -146,8 +146,8 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
        incompatible test_sandbox.py excluded), Ruff/pip checks passing.
        All six actual public reference pages passed the restricted reader.
        See docs/nim_diagnostic_matrix.md. Hosted/VM solving still unmeasured.
-    2. Guarded private CPU deployment at the matrix URL is the requested
-       next handoff; actual upload acceptance is recorded separately in F-055.
+    2. Guarded private CPU deployment at the matrix URL was accepted (F-055),
+       source main84130cc. No inference/setup or monitoring was started.
        User enables NVIDIA_KEY, enters fresh REQUESTS_AVAILABLE (optional
        TOKENS_AVAILABLE), sets APPROVE_RUN=True and monitors. No agent launch
        or polling. ETA35-65min;2h scheduling budget with10minreserve, not an
@@ -168,7 +168,8 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
        updates and study freeze. No deception-effect conclusion is supported.
 
     Files and recoverable artifacts for a new chat:
-    Repo D:/Comsec/Project; branch main. V3 deployed source f0b61b7.
+    Repo D:/Comsec/Project; branch main. V3 deployed source f0b61b7;
+    matrix implementation/deployed source84130cc, accepted private CPU.
     Matrix: notebooks/decept_re_nim_diagnostic_matrix.ipynb;
     configs/nim_matrix.json + nim_matrix_models.json; scripts/
     build_nim_matrix_notebook.py + nim_matrix_bootstrap.py;
@@ -3810,6 +3811,25 @@ F-054 | 2026-10-10 | Codex | related: D-039 / nim-five-question-matrix-v1
     scheduling limit with10minreserve. Broader roster/cache/methodology left.
 
 ---------------------------------------------------------------------
+---------------------------------------------------------------------
+F-055 | 2026-10-10 | Codex | related: main84130cc / D-039 matrix deployment
+  Finding: Implementation pushed to main; isolated project-account Kaggle
+    upload accepted zalzalakhan/decept-re-nim-diagnostic-matrix. Private,
+    CPU-only, GPU/TPU disabled, Internet ON, no datasets; APPROVE_RUN=False,
+    REQUESTS_AVAILABLE=None. No inference/setup or status polling started.
+  Evidence: data/nim-matrix-deployment/DEPLOYMENT_RESPONSE.txt; notebook
+    450621bytes, SHA256:
+    f2a7d7c25ba1b216f91637a4e68dd5d6905996e08a289bf2f96e4b31bc993530.
+    Final secret/payload/frozen-section checks pass;42packaging/NIM tests
+    pass after LF normalization, preceding full292tests+4subtests pass.
+    User .gitignore and debug notebook preserved outside commits.
+  Consequence: User enables NVIDIA_KEY, enters verified fresh provider
+    request allowance, sets approval True and runs/monitors. ETA35-65min,
+    2h scheduling limit with10minreserve; max320requests/650000reported
+    tokens reduced by entered allowance. Live hosted compatibility/task
+    results remain pending. Download small matrix ZIP after completion;
+    completed exact-identity episodes can recover from it plus explicitSHA.
+
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------

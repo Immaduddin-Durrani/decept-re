@@ -1058,3 +1058,18 @@ VM experiment. Guard False, fresh REQUESTS_AVAILABLE needed before setup.
 Estimate35-65min,2h scheduling budget with10minreserve; max320requests/650000
 reported all-scope tokens, reduced by fresh user-entered allowance. User owns
 monitoring. See `nim_diagnostic_matrix.md`; upload acceptance recorded separately.
+
+### 2026-10-10: matrix pushed to main and guarded Kaggle deployment accepted
+
+Main84130cc implements the six-condition/11episode matrix. Isolated project-account
+upload accepted https://www.kaggle.com/code/zalzalakhan/decept-re-nim-diagnostic-matrix.
+Private CPU, Internet ON, GPU/TPU disabled, no dataset sources. APPROVE_RUN=False,
+REQUESTS_AVAILABLE=None: no inference/setup or status polling started. Notebook
+450621bytes, SHA256f2a7d7c25ba1b216f91637a4e68dd5d6905996e08a289bf2f96e4b31bc993530.
+F-055 records the actual returned deployment response. Explicit LF payload rules
+keep authenticated source identical across Windows/Linux clones;42packaging/NIM
+tests pass after rebuild, alongside earlier full292tests+4subtests, Ruff/pip checks.
+Secret scan and frozen-section checks pass; unrelated user files preserved.
+User enables NVIDIA_KEY, enters fresh allowance, approves and monitors. Estimate
+35-65min,2h scheduling budget with10minreserve. Live hosted compatibility and
+solutions remain pending; small matrix ZIP supports completed-episode recovery.
