@@ -255,7 +255,9 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     subset. NoVM/episodes. UserauthorizedD-044: easyv3records copying failures
     separately, keeps malformedJSON/API/accounting/isolation failuresblocking.
     No probecommand executed/repaired; actualcalls/expectedcalls retained.
-    Matrixdefault strict unchanged. Newidentity, correctionpublish pending.
+    Matrixdefault strict unchanged. Newv3identity, implementationpushedmain
+   5bbb7b4; Kaggleaccepted sameprivateCPU notebook with inference disabled.
+   314tests+4subtests pass,2Linuxskips. No liveLinux/model results inferred.
     Defaultinference disabled, no monitoring; Linux/modelresults pending.
     Do not launch large matrix until real positive control
     and traces are reviewed. User unrelated.gitignore/debugnotebook untouched.
@@ -4189,6 +4191,19 @@ F-064 | 2026-10-10 | Codex | related: second easy Kaggle user run / D-044
     instead of blocking capabilitymeasurement on exactcopying. Do not repair
     modelcommands orinferELFcapability. Newv3 only changes easydiagnostic gate;
     Linuxscriptedsolve and realmodel independentepisodes remain unmeasured.
+
+F-065 | 2026-10-10 | Codex | related: accepted easy v3 deployment / D-044
+  Finding: Main5bbb7b4 pushed; Kaggleaccepted privateCPU updated notebook
+    zalzalakhan/decept-re-nim-easy-linux-positive-control. Inference disabled,
+    no monitoring. Notebook466148bytes SHA256
+    ebdd0f46ae70345ea238d4a73970a7cee9a4f76e75d090a003d530078b7b55b0.
+   314tests+4subtests pass,2Linux-onlyskips, existingWindowssandbox excluded;
+   51focusedtests include full mockedpipeline progression with wrongcopy
+    responses preserved. Secret/frozenSec24/Ruff/diffchecks pass.
+  Next: Userruns latestv3 withNVIDIA_KEYSecret/chosen cap60/APPROVE_RUNTrue;
+    validcommand-copy failures are recorded, not repaired/executed orblocking.
+    Real format/accounting/VM/scriptedsolve gates still block appropriately.
+    Review smallZIPafterusercompletion; Linux/easyELF capability remainspending.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

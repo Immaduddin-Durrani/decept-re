@@ -93,3 +93,7 @@ tests passed including full mocked progression despite wrongcopy commands.
 Full release verification:314tests+4subtests passed,2Linux-only skips;
 existing Windows-incompatible sandbox tests excluded. Ruff, secret scan and
 frozen architecture section checks passed. LiveLinux/model results pending.
+
+V3 deployment accepted from main5bbb7b4: same privateCPU Kaggle notebook,
+inference disabled, no monitoring. Notebook466148bytes SHA256
+ebdd0f46ae70345ea238d4a73970a7cee9a4f76e75d090a003d530078b7b55b0. User live results pending.
