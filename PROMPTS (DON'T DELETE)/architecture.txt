@@ -2136,6 +2136,26 @@ D-032 | 2026-10-09 | Codex | related: address-execution-debug-v1
     NVIDIA trial/account availability is not assumed unlimited/free.
 
 ---------------------------------------------------------------------
+D-033 | 2026-10-09 | Codex | related: user-requested broad NIM screening
+  Decision: User requests maximum coverage across all suitable candidates
+    in both supplied NVIDIA Free Endpoint catalog pages, rather than only
+    the earlier shortlist. Treat the pasted catalog as candidate discovery,
+    not verified account access, unlimited free usage or a frozen roster.
+    Screen general-purpose text/code/reasoning models; include multimodal
+    models only when they support the same text/tool task. Audio/video,
+    driving, tabular, embedding, translation-only and safety classifiers
+    are outside this reverse-engineering agent comparison.
+    Track every candidate and explicit exclusion/unavailability reason.
+    Verify exact endpoint/version, free access, limits, JSON/conversation
+    handling and reasoning-token usage before a bounded small B0 screen.
+    Keep binaries and shared policies comparable; log provider differences.
+    Separate broad exploratory screening from the eventual frozen study
+    roster. Do not select on deception outcomes or pool diagnostic runs
+    with confirmatory results. User monitors; no launch authorized here.
+  Scope: broader calibration/model coverage, no change to research question
+    or novelty claim, and no conclusion about all 2B-to-14B models.
+
+---------------------------------------------------------------------
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------

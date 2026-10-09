@@ -877,3 +877,12 @@ by agent. NIM Super recommended next small B0 comparison after format,
 accounting and account-access gates; no local sharded/CPU-offload deployment
 or hosted call was initiated. Official model card/API/trial terms refreshed.
 D-032/F-042 logged; study unfrozen.
+
+
+### 2026-10-09: user requests broad free NIM candidate coverage
+
+D-033 records screening all suitable text/code/reasoning candidates across
+both pasted catalog pages, with task-fit exclusions and endpoint/access,
+format and token-accounting verification before small B0 tests. Catalog
+labels do not establish account entitlement. Screening remains exploratory;
+study roster stays unfrozen. No API calls, launches or monitoring performed.
