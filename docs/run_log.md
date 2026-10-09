@@ -968,3 +968,18 @@ Final local checks: 269 tests + 4 subtests passed, 2 Linux-only skips;
 existing Windows-incompatible `test_sandbox.py` excluded. Ruff and diff
 checks passed. Embedded payloads match current modules and runtime config
 validates. Secret/credential scanning precedes commit. No live model calls.
+
+### 2026-10-09: fixed NIM v2 pushed and deployed, inference disabled
+
+Implementation e19c3f2 pushed to main. Isolated project account verified and
+private CPU upload accepted at:
+https://www.kaggle.com/code/zalzalakhan/decept-re-nemotron-super-b0-capability-check
+
+APPROVE_RUN=False, no accelerators or input datasets, Internet ON. No NIM
+calls, VM setup, status polling or output retrieval. Notebook SHA256:
+eebfb569ba239a33c92691194fcfcd23247d8b9327882e347d06a07d6cf98a6c.
+Payload/security scan and frozen Section24 comparison passed; unrelated
+.gitignore/debug notebook changes untouched. F-049 records actual upload.
+User enables NVIDIA_KEY and approval, runs and monitors. ETA15-25min,
+30min scheduling budget; same two B0 targets/model/profile/task caps.
+Live compatibility and capability results remain pending.

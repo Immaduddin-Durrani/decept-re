@@ -124,9 +124,9 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     success, longer-context adequacy and thinking benefit remain unmeasured.
 
     Immediate next work, in order:
-    1. V2 implementation/offline regressions are complete; guarded notebook
-       prepared for requested main push/private CPU deployment. See
-       docs/nim_b0_v2.md for behavior, limits and artifact contracts.
+    1. V2 implementation/offline regressions are complete; source e19c3f2
+       pushed to main and guarded private CPU notebook deployed (F-049).
+       See docs/nim_b0_v2.md for behavior, limits and artifact contracts.
     2. User enables NVIDIA_KEY and APPROVE_RUN=True and monitors the single
        notebook. Offline ELF feedback, provider format/real two-turn API
        gates and fresh CPU isolation must pass before task episodes.
@@ -151,8 +151,8 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     scripts/nim_b0_client.py: hosted adapter; nim_b0_runner.py: isolated
     two-B0 pipeline; build_nim_b0_notebook.py: embedded artifact builder;
     deploy_nim_b0_notebook.py: private CPU guarded deployment, no polling.
-    notebooks/decept_re_nim_super_b0.ipynb: prepared v2, guarded upload
-    pending this checkpoint. Historical deployed v1 cannot assess capability.
+    notebooks/decept_re_nim_super_b0.ipynb: v2 deployed from e19c3f2, with
+    APPROVE_RUN=False. Historical v1 cannot assess capability.
     notebooks/nim-public-baselines.zip tracks the small public ELF bundle.
     configs/models/nemotron3_super_nim_calibration.yaml: unfrozen profile.
     tests/test_nim_b0.py adds exact archive/ELF two-turn, fitting and
@@ -3581,6 +3581,24 @@ F-048 | 2026-10-09 | Codex | related: D-037 / nim-super-b0-v2 / base 2c61cdc
     final checks. Real two-turn API probe and baseline run remain user-run
     gates. No API inference, GPU run, monitoring or capability claim here.
     Existing v1 archive/results preserved, study remains unfrozen.
+
+---------------------------------------------------------------------
+F-049 | 2026-10-09 | Codex | related: D-037 / main e19c3f2
+  Finding: Main implementation pushed; isolated project-account verification
+    and private CPU notebook upload succeeded. Kaggle returned the existing
+    zalzalakhan/decept-re-nemotron-super-b0-capability-check reference.
+    APPROVE_RUN=False; GPU/TPU disabled, Internet ON, no input datasets.
+    No NIM calls, VM setup, output retrieval or status monitoring performed.
+  Evidence: data/nim-super-b0-deployment/DEPLOYMENT_RESPONSE.txt and staged
+    notebook/metadata. Notebook SHA256
+    eebfb569ba239a33c92691194fcfcd23247d8b9327882e347d06a07d6cf98a6c.
+    269 tests +4 subtests passed,2 skips; existing Windows-incompatible
+    sandbox test file excluded. Ruff, diff, payload/credential scan and
+    frozen Section24 comparison passed. User's unrelated files preserved.
+  Consequence: User enables NVIDIA_KEY, sets APPROVE_RUN=True and starts
+    single notebook; user monitors and reports completion/failure. ETA
+    15-25min,30min scheduling budget; original per-task300s limit retained.
+    API upload is not live probe/task success; study remains unfrozen.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
