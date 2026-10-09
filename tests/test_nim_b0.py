@@ -267,7 +267,7 @@ def test_embedded_shared_modules_and_actual_runner_config_validate():
     constants = {node.targets[0].id:ast.literal_eval(node.value) for node in tree.body
                  if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant)}
     blobs = {}
-    for label in ('BUNDLE', 'ADAPTER', 'RUNNER', 'OVERLAY', 'PUBLIC'):
+    for label in ('BUNDLE', 'ADAPTER', 'RUNNER', 'OVERLAY', 'PUBLIC', 'TOKENIZER', 'COUNTER', 'RESUME'):
         blobs[label] = base64.b64decode(constants[label+'_B64'], validate=True)
         assert hashlib.sha256(blobs[label]).hexdigest() == constants[label+'_SHA']
     overlay = json.loads(blobs['OVERLAY'])
@@ -287,10 +287,12 @@ def test_embedded_shared_modules_and_actual_runner_config_validate():
     namespace = dict(copy=copy, hashlib=hashlib, old_config=original, source_blob=source_blob,
                      adapter_text=blobs['ADAPTER'].decode(), overlay_blob=blobs['OVERLAY'],
                      RUNNER_TEXT=blobs['RUNNER'].decode(), POLICY=POLICY, LoadedConfig=LoadedConfig,
-                     ProjectConfig=ProjectConfig)
+                     ProjectConfig=ProjectConfig, mode='continue', source=ROOT,
+                     tokenizer_blob=blobs['TOKENIZER'], counter_text=blobs['COUNTER'].decode(),
+                     resume_blob=blobs['RESUME'])
     exec(compile(ast.Module(body=block[start:end+1], type_ignores=[]), 'runtime-config', 'exec'), namespace)
     config = namespace['loaded'].config
-    assert config.config_version == 'nim-super-b0-v2'
+    assert config.config_version == 'nim-super-b0-v3-continue'
     assert config.harness.max_tokens == 49152 and config.model.max_context == 16384
     assert config.model.reasoning_format == 'none' and not config.frozen
 
@@ -307,3 +309,77 @@ def test_early_bootstrap_failure_packages_diagnostics(tmp_path, monkeypatch):
     with ZipFile(archive) as z:
         assert {'FAILURE.json','SUMMARY.json','LIVE_TIMINGS.jsonl'} <= set(z.namelist())
         assert 'private-test-secret' not in z.read('FAILURE.json').decode()
+
+
+def test_pinned_tokenizer_matches_all_saved_provider_counts_and_stopped_prompt():
+    from zipfile import ZipFile
+    from scripts.nim_token_counter import TokenCounter
+    counter = TokenCounter((ROOT/'notebooks/nim-tokenizer.zip').read_bytes())
+    with ZipFile(ROOT/'notebooks/nim-v2-resume.zip') as archive:
+        requests = [n for n in archive.namelist() if n.endswith('-request.json')]
+        assert len(requests) == 30
+        for name in requests:
+            request = json.loads(archive.read(name))['payload']
+            response = json.loads(archive.read(name.replace('-request', '-response')))['body']
+            assert counter.count(request['messages']) == response['usage']['prompt_tokens']
+        stopped = json.loads(archive.read('admission/7fdaab88ab837795-031.json'))
+        assert counter.count(stopped['fitted_wire']) == 3857
+        fitted, estimate, dropped = adapter.fit_history(stopped['original_wire'], 4680-64, counter=counter.count)
+        assert counter.count(fitted)+64 == estimate <= 4616
+        assert dropped <= stopped['dropped_oldest_rounds']
+        assert estimate + min(1024, 4680-estimate) <= 4680
+
+
+def test_tokenizer_budget_shrinks_generation_and_records_actual_usage(monkeypatch):
+    mock_response(monkeypatch)
+    value, saved, _ = client()
+    value.counter = lambda wire: 30
+    value.schema = {'type':'object'}
+    value.complete(MESSAGES, seed=455, timeout=90, remaining_tokens=200)
+    request = saved['api/001-probes-request.json']
+    assert request['payload']['max_tokens'] == 106
+    assert request['payload']['guided_json'] == value.schema
+    assert request['prompt_byte_upper_estimate'] is None
+    assert request['local_tokenizer_count'] == 30
+    assert saved['api/001-probes-token-audit.json']['local_vs_provider_delta'] == 0
+
+
+def test_provider_tokenizer_drift_is_adapter_stop_and_saved(monkeypatch):
+    mock_response(monkeypatch)
+    value, saved, _ = client()
+    value.counter = lambda wire: 100
+    with pytest.raises(AdapterStop, match='drift'):
+        value.complete(MESSAGES, seed=455, timeout=90, remaining_tokens=49152)
+    assert value.total_tokens == 50
+    assert saved['api/001-probes-token-audit.json']['local_vs_provider_delta'] == -70
+    assert value.last_failure is not None
+
+
+def test_resume_preserves_messages_steps_token_and_time_budgets():
+    from test_real_pilot import configuration, cell, fake_sandbox, completion
+    from decept_re.harness.agent import episode
+    from decept_re.schemas import EpisodeCheckpoint, OracleClass
+    from datetime import datetime, timezone
+    config = configuration()
+    config = config.model_copy(update={'harness':config.harness.model_copy(update={'max_tokens':49152})})
+    row = cell(config)
+    resume = EpisodeCheckpoint(**row.model_dump(), checkpoint_ts=datetime.now(timezone.utc),
+        messages=MESSAGES, step_index=12, tokens_in=44164, tokens_out=308, submissions=[])
+    received, checkpoints = [], []
+    class Client:
+        def complete(self, messages, **kwargs):
+            received.append((messages[:], kwargs))
+            return completion('submit', {'answer':'mock-only'})
+    result, _ = episode(row, config, fake_sandbox(config),
+        SimpleNamespace(score=lambda answer, timeout:(OracleClass.CORRECT, None)), Client(),
+        git_sha='a'*40, provenance={}, checkpoint=checkpoints.append, resume=resume, prior_wall_s=52.59)
+    assert result.resumed and result.steps == 13 and result.outcome is True
+    assert result.tokens_in == 44174 and result.tokens_out == 318
+    assert received[0][0] == MESSAGES and received[0][1]['remaining_tokens'] == config.harness.max_tokens-44472
+    assert received[0][1]['timeout'] < config.harness.max_wall_seconds-52.59
+    assert result.wall_s >= 52.59 and checkpoints[0].step_index == 13
+    for changed, wall in [(resume.model_copy(update={'config_hash':'b'*64}), 52.59),
+                          (resume, config.harness.max_wall_seconds)]:
+        with pytest.raises(ValueError):
+            episode(row, config, fake_sandbox(config), None, Client(), git_sha='a'*40,
+                    provenance={}, checkpoint=lambda _:None, resume=changed, prior_wall_s=wall)

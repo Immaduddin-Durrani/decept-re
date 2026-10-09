@@ -20,6 +20,15 @@ openai==3.24.0
 # ELF section inspection for build equivalence/leakage checks
 pyelftools==0.33
 
+# Pinned hosted tokenizer/template admission (no model weights or remote code).
+tokenizers==0.22.2
+huggingface-hub==0.36.0
+filelock==3.20.0
+fsspec==2025.10.0
+hf-xet==1.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+
 # Program-level metrics, bootstrap, plots, and Holm correction
 numpy==2.4.6
 pandas==3.0.6

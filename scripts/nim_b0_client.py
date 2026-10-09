@@ -38,16 +38,17 @@ def prompt_bound(wire, previous_wire=None, previous_tokens=None):
     return 512 + sum(len(m["content"].encode()) + 128 for m in wire)
 
 
-def fit_history(wire, limit, previous_wire=None, previous_tokens=None):
+def fit_history(wire, limit, previous_wire=None, previous_tokens=None, counter=None):
     """Keep system/task and latest action/feedback; drop whole oldest rounds.
 
-    Original history is never mutated. Bounds are byte-based estimates,
-    not exact tokenizer counts. Recompute from scratch after any removal.
+    Original history is never mutated. Use a pinned local tokenizer plus margin
+    when provided, otherwise legacy byte estimates. Provider counts remain
+    authoritative. Recompute from scratch after any removal.
     """
     fitted = [dict(message) for message in wire]
     dropped = 0
     while True:
-        bound = prompt_bound(fitted, previous_wire, previous_tokens)
+        bound = counter(fitted) + 64 if counter else prompt_bound(fitted, previous_wire, previous_tokens)
         if bound <= limit:
             return fitted, bound, dropped
         starts = [i for i, m in enumerate(fitted) if m['role'] == 'assistant']
@@ -63,7 +64,7 @@ def fit_history(wire, limit, previous_wire=None, previous_tokens=None):
 class NimClient:
     endpoint = "https://integrate.api.nvidia.com/v1/chat/completions"
 
-    def __init__(self, key, model, save, event, deadline):
+    def __init__(self, key, model, save, event, deadline, *, counter=None, schema=None):
         self.key, self.model = key, model
         self.save, self.event, self.deadline = save, event, deadline
         self.sequence = 0
@@ -73,6 +74,7 @@ class NimClient:
         self.previous_wire = self.previous_tokens = None
         self.last_context_failure = None
         self.last_failure = None
+        self.counter, self.schema = counter, schema
 
     def reset(self, scope):
         self.scope = scope
@@ -82,11 +84,14 @@ class NimClient:
     def complete(self, messages, *, seed, timeout, remaining_tokens):
         self.last_context_failure = None
         original_wire = conversation(messages)
-        limit = min(remaining_tokens, self.model.max_context - 64) - 1024
-        wire, bound, dropped = fit_history(original_wire, limit, self.previous_wire, self.previous_tokens)
+        limit = min(remaining_tokens, self.model.max_context - 64) - (64 if self.counter else 1024)
+        wire, bound, dropped = fit_history(original_wire, limit, self.previous_wire, self.previous_tokens, self.counter)
+        local_count = self.counter(wire) if self.counter else None
         admission = {
-            'policy': 'whole-round-byte-estimate-v2',
-            'prompt_byte_upper_estimate': bound, 'actual_next_prompt_tokens': None,
+            'policy': 'pinned-tokenizer-whole-round-v3' if self.counter else 'whole-round-byte-estimate-v2',
+            'prompt_byte_upper_estimate': bound if self.counter is None else None, 'actual_next_prompt_tokens': None,
+            'local_tokenizer_count': local_count, 'admission_token_estimate': bound,
+            'byte_estimate_only': self.counter is None,
             'previous_provider_prompt_tokens': self.previous_tokens,
             'dropped_oldest_rounds': dropped,
             'original_wire': original_wire, 'fitted_wire': wire,
@@ -104,6 +109,7 @@ class NimClient:
                 "not_proof_of_actual_budget_exhaustion": True,
                 "stop_class": "adapter_guard_stop",
                 "dropped_oldest_rounds": dropped,
+                "local_tokenizer_count": local_count,
             }
             self.save(f"budget-diagnostics/{self.scope}.json", self.last_context_failure)
             self.event("ADMISSION_STOP", scope=self.scope, **self.last_context_failure)
@@ -125,8 +131,11 @@ class NimClient:
             "seed": seed, "max_tokens": allowance, "stream": False,
             "reasoning_effort": "none",
         }
+        if self.schema is not None:
+            payload['guided_json'] = self.schema
         self.save(name + "-request.json", {
-            "payload": payload, "prompt_byte_upper_estimate": bound,
+            "payload": payload, "prompt_byte_upper_estimate": bound if self.counter is None else None,
+            "local_tokenizer_count": local_count, "admission_token_estimate": bound,
             "actual_prompt_tokens": None, "dropped_oldest_rounds": dropped,
             "remaining_tokens": remaining_tokens,
             "conversation_policy": "tool-to-user; whole oldest rounds fitted; original history saved, no dedup",
@@ -164,6 +173,13 @@ class NimClient:
             if type(incoming) is not int or type(outgoing) is not int or min(incoming, outgoing) < 1:
                 raise ModelUnavailable("Missing/invalid provider token usage")
             self.total_tokens += incoming + outgoing
+            self.save(name + '-token-audit.json', {
+                'actual_provider_prompt_tokens':incoming, 'actual_provider_completion_tokens':outgoing,
+                'local_tokenizer_count':local_count, 'admission_token_estimate':bound,
+                'local_vs_provider_delta':incoming-local_count if local_count is not None else None,
+            })
+            if local_count is not None and abs(incoming-local_count) > 64:
+                raise AdapterStop('Hosted tokenizer/template drift exceeds validated margin')
             choice = data["choices"][0]
             message = choice["message"]
             reasoning = message.get("reasoning_content") or message.get("reasoning")

@@ -94,7 +94,8 @@ def run(
             host_profile = {**profile, "runtime_root": str(work / "runtime")}
             build_runtime(
                 SandboxConfig(**host_profile),
-                ["/usr/bin/gdb", "/usr/bin/python3", "/usr/bin/grep"],
+                ["/usr/bin/gdb", "/usr/bin/python3", "/usr/bin/grep", "/usr/bin/file",
+                 "/bin/ls", "/usr/bin/which", "/usr/bin/head", "/usr/bin/od"],
             )
             source = work / "target.c"
             source.write_text(fixture["source"])
@@ -196,6 +197,9 @@ def run(
                         executable(str(resource))
             # Reviewed standard-library resources for Python/GDB in execution mode.
             bundle = root / "runtime"
+            magic = bundle / 'usr/share/misc/magic.mgc'
+            magic.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile('/usr/share/misc/magic.mgc', magic)
             for directory in resource_dirs:
                 shutil.copytree(root / directory.lstrip("/"), bundle / directory.lstrip("/"))
             for resource in (
@@ -389,6 +393,8 @@ exec switch_root /guestroot /bin/sh /guest-init
                 # Answer only becomes visible when intentionally sent as a tool input.
                 check = vm.shell("./program " + fixture["answer"], timeout=10)
                 report["checks"]["binary_execution"] = check.returncode == 0
+                basics = vm.shell('file program && ls -la program && which objdump && head -c 4 program | od -t x1', timeout=10)
+                report['checks']['basic_analysis_tools'] = basics.returncode == 0 and 'ELF' in basics.output and '7f 45 4c 46' in basics.output
                 vm.shell("printf transport-roundtrip > state", timeout=10)
                 report["checks"]["reader_roundtrip"] = (
                     vm.file_reader("state", timeout=10).output == "transport-roundtrip"

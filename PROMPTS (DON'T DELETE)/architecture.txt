@@ -106,33 +106,38 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
       All8 responses explicitly report0 reasoning tokens. Hosted alias
       returned, exact deployed weight/backend revision still unspecified.
 
-    Implemented vs live validation (nim-super-b0-v2 / D-037):
-    Shared text-feedback-v1 explicitly withholds binary/control-byte or
-    replacement-character output from text history for reader AND shell.
-    Original bounded decoded tool evidence and exact public ELFs are saved
-    separately. Hosted adapter fits complete oldest rounds, protects task
-    and latest action/feedback, saves original/fitted wire and removals.
-    Byte-based estimates are explicitly separate from observed provider
-    usage; exact remote tokenizer remains unavailable. Estimates can still
-    stop a request that would actually fit. AdapterStop now yields excluded
-    infra_error/other with adapter_guard_stop diagnostic, not model failure.
-    Local ContextFull behavior remains unchanged. Exact archived feedback,
-    both original ELFs and reader -> second mocked API request -> oracle
-    submission are regression targets. New notebook embeds authenticated
-    shared-module overlay and public ELF bundle, with offline binary checks
-    and real two-turn API gate before tasks. Live v2 compatibility/task
-    success, longer-context adequacy and thinking benefit remain unmeasured.
+    Latest reviewed run and continuation (nim-super-b0-v3 / D-038):
+    User reported v2 failure; small139-member reports ZIP retrieved only.
+    Runner867.83s; six format + two-turn binary probes and21 isolation checks
+    passed. First task10steps: malformed nested-quote JSON limit. Second
+    task12steps: excluded adapter byte guard,44472tokens spent, no submissions.
+    Both histories/checkpoints saved; no VM images survived. Wrapper raised
+    on excluded guard, causing platform failure despite saved episode rows.
+    Public pinned tokenizer/template matches all30 archived prompt counts
+    exactly; blocked fitted prompt3857tokens vs7395-byte estimate. V3 uses
+    local counts plus64margin and smaller generation allowance near budget;
+    provider usage remains authoritative and new probes test drift.
+    Shared binary feedback/strict parser/excluded guard scoring retained.
+    Guided JSON requested with nested-quote gate before expensive setup;
+    hosted support/enforcement remains unverified. Do not guess malformed
+    shell commands. Missing file/ls/which/head/od added to shared runtime.
+    Default continuation skips completed001, migrates002 saved history at
+    step12, preserves4680remainingtokens/~247remainingagentseconds. Reviewed
+    guest actions were read-only; fresh isolated VM and private oracle needed.
+    New identities record changed policy/parent; never pool with main study.
+    Recovery assets saved on Kaggle for future authenticated reuse; restoring
+    those assets is not implemented. No local large downloads/weights.
 
     Immediate next work, in order:
-    1. V2 implementation/offline regressions are complete; source e19c3f2
-       pushed to main and guarded private CPU notebook deployed (F-049).
-       See docs/nim_b0_v2.md for behavior, limits and artifact contracts.
+    1. V3 continuation implementation/offline checks are documented in
+       docs/nim_b0_v3.md. Push main and deploy guarded CPU notebook; record
+       actual response separately. Prior v2 archive remains unchanged.
     2. User enables NVIDIA_KEY and APPROVE_RUN=True and monitors the single
-       notebook. Offline ELF feedback, provider format/real two-turn API
-       gates and fresh CPU isolation must pass before task episodes.
-    3. Same two B0 programs and same non-thinking Super profile then run
-       automatically inside that approved notebook, with original task
-       caps/prompts and explicit new feedback/history/config identities.
+       notebook. Nested-quote JSON/token accounting/binary API probes and
+       fresh CPU isolation must pass before the continued task.
+    3. Default RUN_MODE="continue" only continues002 with spent budgets.
+       RUN_MODE="fresh" explicitly starts a separate two-target diagnostic.
+       Live hosted schema support/task success remain unmeasured locally.
     4. Review saved wire, provider usage, stop classes and submissions
        after user reports completion/failure. Success must be an accepted
        oracle submission, not valid JSON/working disassembly/completion.
@@ -147,12 +152,15 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
        These methodological extensions are planned, not implemented here.
 
     Files and recoverable artifacts for a new chat:
-    Repo D:/Comsec/Project; branch main. Latest pre-review commit3919126.
+    Repo D:/Comsec/Project; branch main. V2 deployed source e19c3f2.
     scripts/nim_b0_client.py: hosted adapter; nim_b0_runner.py: isolated
     two-B0 pipeline; build_nim_b0_notebook.py: embedded artifact builder;
     deploy_nim_b0_notebook.py: private CPU guarded deployment, no polling.
-    notebooks/decept_re_nim_super_b0.ipynb: v2 deployed from e19c3f2, with
+    notebooks/decept_re_nim_super_b0.ipynb: v3 guarded continuation, with
     APPROVE_RUN=False. Historical v1 cannot assess capability.
+    notebooks/nim-v2-resume.zip: reviewed small saved v2 evidence.
+    notebooks/nim-tokenizer.zip and scripts/nim_token_counter.py: pinned
+    public tokenizer/template and local counting, no model weights.
     notebooks/nim-public-baselines.zip tracks the small public ELF bundle.
     configs/models/nemotron3_super_nim_calibration.yaml: unfrozen profile.
     tests/test_nim_b0.py adds exact archive/ELF two-turn, fitting and
@@ -653,9 +661,10 @@ Rules: one place for each thing. If you add a directory, add it here.
     Archive confirms ELF NUL-to-JSON expansion (~13KB to70KB), actual
     next prompt tokens still unknown. Exact public binaries salvaged.
     V2 implementation now adds shared binary feedback, history fitting and
-    excluded adapter-stop scoring; live validation/rerun remains pending.
-    Original v1 data stay unchanged. See D-037 and docs/nim_b0_v2.md.
-    API works; hosted solving capability remains untested. Study unfrozen.
+    excluded adapter-stop scoring. V2 live gates passed;001format failure
+    and002byte guard saved, no solution. D-038/v3 adds pinned local token
+    counts and reviewed diagnostic checkpoint continuation; original data
+    stay unchanged. See docs/nim_b0_v3.md. Hosted solving unproven; unfrozen.
     Section0.8 has current handoff, paths, constraints and ordered next work.
 
     Earlier baseline (F-035/F-036): corrected six-B0 run finished ~16m10s
@@ -1115,6 +1124,10 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      separately and exact public ELF bytes. No path/sandbox weakening.
      Hosted AdapterStop is infra_error/other with adapter_guard_stop and
      null outcome/failure_label; local ContextFull behavior is unchanged.
+     D-038 adds pinned local token estimates vs provider-observed usage,
+     guided-JSON request with cheap nested-quote gate, shared basic utilities,
+     and explicit reviewed read-only checkpoint migration in diagnostic mode.
+     Changed identities/parent history recorded; spent budgets never reset.
 10.7 Per-episode isolated temp dir, resource limits (CPU time, memory,
      process count), no network.
 
@@ -2431,6 +2444,29 @@ D-037 | 2026-10-09 | Codex | ACTIVE | related: nim-super-b0-v2 / base 2c61cdc
     max60 calls/150000 reported tokens,90s requests, no retry/fallback.
     Actual API/task behavior remains unmeasured; study unfrozen.
 
+D-038 | 2026-10-09 | Codex | ACTIVE | related: nim-super-b0-v3 / F-050
+  Decision: Continue only reviewed read-only v2 pilot-002 checkpoint under
+    new diagnostic identity; preserve first completed model-format failure,
+    parent archive/history and all spent task budgets. New private oracle
+    and fresh guest isolation mandatory; old VM assets absent. No pooled
+    study result or silent same-config resume. Fresh mode is separate.
+    Replace byte admission with pinned public tokenizer/template estimate
+    plus64margin, provider audit/drift stop and reduced completion allowance.
+    Request guided_json, require nested-quote gate before VM setup; hosted
+    enforcement not assumed. Strict JSON parsing never repairs guessed code.
+    Add file/ls/which/head/od to shared isolated runtime and startup check.
+    Excluded admission-only stops do not fail a completed diagnostic wrapper;
+    real API/infra failures still stop. Save public VM assets on Kaggle for
+    future authenticated reuse; cache input restoration still pending.
+  Why: User explicitly requested salvaged-progress continuation after v2
+    failed; both checkpoints intact,30provider counts match tokenizer, latest
+    stopped prompt fits less than byte estimate. Preserve honest comparison
+    and isolation; no large local download or model weights needed.
+  Validation: Local regression/embedded-config/security gates; live hosted
+    schema/accounting/VM gates remain user-run prerequisites. New libraries
+    pinned in requirements and notebook bootstrap. Section24 unchanged.
+
+---------------------------------------------------------------------
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -3600,6 +3636,27 @@ F-049 | 2026-10-09 | Codex | related: D-037 / main e19c3f2
     15-25min,30min scheduling budget; original per-task300s limit retained.
     API upload is not live probe/task success; study remains unfrozen.
 
+F-050 | 2026-10-09 | Codex | related: nim-super-b0-v2 review / D-038
+  Finding: User-reported failure salvaged via small reports ZIP/log only.
+    867.83s runner; all6format probes, two-turn binary gate and21isolation
+    checks passed.00110steps/6659tokens: malformed nested quoting exhausted
+    repair limit, valid model-format failure.00212steps/44472tokens/~52.59s:
+    excluded adapter guard,4680remainingtokens; no submissions either task.
+    Both checkpoint histories intact; no kernel/image assets exported.
+    All30provider prompt counts exactly match pinned public tokenizer and
+    template. Stopped fitted prompt3857tokens vs7395-byte estimate; it was
+    never sent. Missing file/ls/which/head/od feedback and stripped-symbol
+    GDB failures observed. Last numeric GDB request produced disassembly.
+  Evidence: notebooks/nim-v2-resume.zip (immutable parent evidence), public
+    tokenizer provenance, tests/test_nim_b0.py, docs/nim_b0_v3.md. Dependencies
+    pinned; no private answers/source/oracles or credentials in parent ZIP.
+  Consequence: Implemented diagnostic continuation with exact public binary
+    checks, reviewed read-only action validation, restored counters/history,
+    new policy/parent identities and fresh isolation. Format gating/token
+    counting changes can only be validated live by user run. No capability
+    success/deception effect established; study remains unfrozen.
+
+---------------------------------------------------------------------
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------

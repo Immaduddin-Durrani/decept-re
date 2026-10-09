@@ -14,7 +14,8 @@
     "util-linux",
     "gdb",
     "libpython3.12-stdlib",
-    "grep"
+    "grep",
+    "file"
   ],
   "gdb_python_stdlib_parent": "/usr/lib",
   "gdb_data_root": "/usr/share/gdb",

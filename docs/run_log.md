@@ -983,3 +983,26 @@ Payload/security scan and frozen Section24 comparison passed; unrelated
 User enables NVIDIA_KEY and approval, runs and monitors. ETA15-25min,
 30min scheduling budget; same two B0 targets/model/profile/task caps.
 Live compatibility and capability results remain pending.
+
+### 2026-10-09: v2 evidence salvaged and v3 continuation prepared
+
+After the user reported failure, retrieved only the small output ZIP/log using
+the isolated project account. Runner 867.83s: all format/binary-feedback and
+21 isolation gates passed. Pilot-001 ended at malformed JSON limit; pilot-002
+was excluded for an adapter byte guard. No submissions. Both histories and
+checkpoints survived; VM kernel/images did not. Public parent evidence is
+`notebooks/nim-v2-resume.zip`; details and limitations in `nim_b0_v3.md`.
+
+Pinned public tokenizer/template matches all 30 saved provider prompt counts
+exactly. Version 3 adds tokenizer admission, smaller completion allowance near
+budget, hosted guided_json request with a nested-quote live gate, missing basic
+utilities in shared isolation, and diagnostic checkpoint migration. Default
+continue preserves the first result and resumes second at step 12 with spent
+token/time budgets; a fresh VM is still needed. Strict parsing and isolation
+remain required. Future base assets are retained on Kaggle, excluded from the
+small ZIP; cache restoration remains future work. No model weights downloaded.
+
+Local checks: 273 tests + 4 subtests passed, 2 Linux-only skips; existing
+Windows-incompatible test_sandbox.py excluded. Ruff and pip dependency check
+passed. Hosted schema support and task success remain live user-run gates.
+Deployment defaults False, CPU only, no automated inference or monitoring.

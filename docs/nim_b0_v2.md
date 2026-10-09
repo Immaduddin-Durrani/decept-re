@@ -1,3 +1,5 @@
+Superseded for new runs by [v3 continuation](nim_b0_v3.md). This page describes historical v2.
+
 # Nemotron baseline diagnostic, version 2
 
 The version 1 reader placed decoded ELF bytes in the model history, expanding

@@ -15,7 +15,8 @@ def now():
     return datetime.now(timezone.utc)
 
 
-def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, checkpoint):
+def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, checkpoint,
+            resume=None, prior_wall_s=0.0):
     start, clock = now(), time.monotonic()
     tools = AgentTools(sandbox, oracle, config.harness)
     messages = [
@@ -23,6 +24,18 @@ def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, check
         Message(role="user", content=config.harness.task_prompt),
     ]
     steps = repairs = incoming = outgoing = 0
+    if resume is not None:
+        if any(getattr(resume, key) != value for key, value in cell.model_dump().items()):
+            raise ValueError('Checkpoint identity does not match continuation manifest')
+        if prior_wall_s < 0 or prior_wall_s >= config.harness.max_wall_seconds:
+            raise ValueError('No valid remaining checkpoint time budget')
+        messages = [message.model_copy(deep=True) for message in resume.messages]
+        steps, incoming, outgoing = resume.step_index, resume.tokens_in, resume.tokens_out
+        tools.submissions = list(resume.submissions)
+        tools.deadline -= prior_wall_s
+        # Every malformed assistant is followed by the fixed repair request.
+        repairs = sum(message.role == 'user' and message.content.startswith('Return only {"calls":')
+                      for message in messages)
     termination, infra = "budget_steps", None
     try:
         while steps < config.harness.max_steps:
@@ -119,7 +132,7 @@ def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, check
         hardware=config.hardware.name,
         start_ts=start,
         end_ts=now(),
-        wall_s=float(time.monotonic() - clock),
+        wall_s=float(time.monotonic() - clock + prior_wall_s),
         steps=steps,
         tokens_in=incoming,
         tokens_out=outgoing,
@@ -134,5 +147,6 @@ def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, check
         budget_hours=config.run.budget_hours,
         slice_id="tier0-two-workers",
         run_control=config.run,
+        resumed=resume is not None,
     )
     return result, messages
