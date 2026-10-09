@@ -267,16 +267,24 @@ def test_embedded_shared_modules_and_actual_runner_config_validate():
     constants = {node.targets[0].id:ast.literal_eval(node.value) for node in tree.body
                  if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant)}
     blobs = {}
-    for label in ('BUNDLE', 'ADAPTER', 'RUNNER', 'OVERLAY', 'PUBLIC', 'TOKENIZER', 'COUNTER', 'RESUME'):
+    for label in ('BUNDLE', 'ADAPTER', 'RUNNER', 'OVERLAY', 'PUBLIC', 'COUNTER', 'RESUME'):
         blobs[label] = base64.b64decode(constants[label+'_B64'], validate=True)
         assert hashlib.sha256(blobs[label]).hexdigest() == constants[label+'_SHA']
+    from scripts.nim_token_counter import download_tokenizer
+    import io
+    with zipfile.ZipFile(ROOT/'notebooks/nim-tokenizer.zip') as assets:
+        blobs['TOKENIZER'] = download_tokenizer(assets.read('PROVENANCE.json'), assets.read)
+    assert hashlib.sha256(blobs['TOKENIZER']).hexdigest() == constants['TOKENIZER_SHA']
+    assert '/resolve/2dc98e2afe4face0e4ce40972a915c45368bd34a/' in constants['TOKENIZER_URL']
+    with pytest.raises(ValueError, match='checksum'):
+        download_tokenizer(base64.b64decode(constants['TOKENIZER_PROOF_B64']), lambda name:b'corrupt')
+    assert (ROOT/'notebooks/decept_re_nim_super_b0.ipynb').stat().st_size < 1_000_000
     overlay = json.loads(blobs['OVERLAY'])
     for name, encoded in overlay.items():
         assert base64.b64decode(encoded) == (ROOT/name).read_bytes()
         compile(base64.b64decode(encoded), name, 'exec')
     assert blobs['ADAPTER'] == (ROOT/'scripts/nim_b0_client.py').read_bytes()
     assert blobs['RUNNER'] == (ROOT/'scripts/nim_b0_runner.py').read_bytes()
-    import io
     with zipfile.ZipFile(io.BytesIO(blobs['BUNDLE'])) as bundle:
         original = json.loads(bundle.read('baseline_config.json'))
         source_blob = bundle.read('source_snapshot.zip')

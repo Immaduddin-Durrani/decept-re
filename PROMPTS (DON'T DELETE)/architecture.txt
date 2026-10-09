@@ -130,8 +130,8 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 
     Immediate next work, in order:
     1. V3 continuation implementation/offline checks are documented in
-       docs/nim_b0_v3.md. Push main and deploy guarded CPU notebook; record
-       actual response separately. Prior v2 archive remains unchanged.
+       docs/nim_b0_v3.md. Compact guarded private CPU upload accepted (F-052);
+       main includes fixes/packaging. Prior v2 archive remains unchanged.
     2. User enables NVIDIA_KEY and APPROVE_RUN=True and monitors the single
        notebook. Nested-quote JSON/token accounting/binary API probes and
        fresh CPU isolation must pass before the continued task.
@@ -161,6 +161,9 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     notebooks/nim-v2-resume.zip: reviewed small saved v2 evidence.
     notebooks/nim-tokenizer.zip and scripts/nim_token_counter.py: pinned
     public tokenizer/template and local counting, no model weights.
+    Kaggle1MB source limit: notebook fetches ~17MB official public tokenizer
+    assets from pinned NVIDIA revision, verifies every member + archive SHA.
+    Compressed local2.8MB ZIP is offline regression only; no private repo key.
     notebooks/nim-public-baselines.zip tracks the small public ELF bundle.
     configs/models/nemotron3_super_nim_calibration.yaml: unfrozen profile.
     tests/test_nim_b0.py adds exact archive/ELF two-turn, fitting and
@@ -3655,6 +3658,39 @@ F-050 | 2026-10-09 | Codex | related: nim-super-b0-v2 review / D-038
     new policy/parent identities and fresh isolation. Format gating/token
     counting changes can only be validated live by user run. No capability
     success/deception effect established; study remains unfrozen.
+
+---------------------------------------------------------------------
+F-051 | 2026-10-10 | Codex | related: main41619f8 / nim-super-b0-v3
+  Finding: Continuation fixes pushed to main41619f8. Kaggle upload rejected
+    4.38MB embedded notebook with HTTP400, source must be below1MB. Sanitized
+    deployment diagnostics now report safe HTTP status/provider message.
+    Private repository raw URL cannot supply unauthenticated tokenizer assets.
+    Compact628710B notebook instead fetches only tokenizer/template/config
+    (~17MB) directly from immutable official NVIDIA Hugging Face revision,
+    verifies member checksums and deterministic stored-archive SHA before use.
+    No weights, remote code, new dataset input or repository credential needed.
+  Evidence: Actual upload validation message; official public downloads and
+    checksums verified.273tests+4subtests passed,2Linux skips; after compact
+    packaging change all23NIM regressions passed again, Ruff/pip checks passed.
+    Recursive151-member credential scan and frozen Section24 comparison passed.
+  Consequence: Retry compact guarded deployment; actual accepted response must
+    be logged separately. Live inference/schema/VM/task gates remain user-run.
+
+---------------------------------------------------------------------
+F-052 | 2026-10-10 | Codex | related: nim-super-b0-v3-continue / D-038
+  Finding: Compact private CPU upload accepted at existing reference
+    zalzalakhan/decept-re-nemotron-super-b0-capability-check. Default
+    APPROVE_RUN=False, RUN_MODE="continue", Internet ON, GPU/TPU disabled.
+    Official public tokenizer assets verified; no inference/setup launched
+    by deployment. No status polling or monitoring. Parent archive intact.
+  Evidence: data/nim-super-b0-deployment/DEPLOYMENT_RESPONSE.txt; notebook
+    SHA2566ccc125b311c9e54bffed1e41f387923707a6434e732afd60622dc7973bb6c11.
+    Final embedded/security/frozen-section gates pass. User files preserved.
+  Consequence: User enables NVIDIA_KEY + APPROVE_RUN=True and monitors.
+    Estimate10-18min,30min scheduling budget; task's remaining4680tokens and
+    ~247agentseconds preserved. Fresh VM setup must repeat because old run
+    exported no assets. Live hosted structured-format/accounting gates remain
+    unverified until user run; success requires accepted oracle submission.
 
 ---------------------------------------------------------------------
 ---------------------------------------------------------------------

@@ -1006,3 +1006,29 @@ Local checks: 273 tests + 4 subtests passed, 2 Linux-only skips; existing
 Windows-incompatible test_sandbox.py excluded. Ruff and pip dependency check
 passed. Hosted schema support and task success remain live user-run gates.
 Deployment defaults False, CPU only, no automated inference or monitoring.
+
+
+### 2026-10-10: compact tokenizer download for Kaggle source limit
+
+Main41619f8 contains the continuation implementation. Kaggle rejected the
+4.38 MB notebook with HTTP400 because source must be below1 MB. The repository
+is private, so no unauthenticated raw GitHub asset download is used. The compact
+628710-byte notebook downloads about17 MB of tokenizer/template/config assets
+directly from immutable official NVIDIA revision, verifies member checksums and
+deterministic archive SHA before use. These public URLs/checksums were verified.
+No weights, extra secret, remote code or dataset attachment. All23 NIM tests
+passed again after packaging changes; Ruff/secret/frozen-section checks pass.
+Deployment diagnostics expose safe HTTP status and sanitized provider reason.
+
+
+### 2026-10-10: compact v3 continuation deployed, inference disabled
+
+Isolated project-account upload accepted at the existing private CPU notebook:
+https://www.kaggle.com/code/zalzalakhan/decept-re-nemotron-super-b0-capability-check
+APPROVE_RUN=False, RUN_MODE="continue", Internet ON, no GPU/TPU or datasets.
+Notebook SHA2566ccc125b311c9e54bffed1e41f387923707a6434e732afd60622dc7973bb6c11.
+F-052 records actual returned deployment response. No inference/setup or status
+polling. User enables NVIDIA_KEY and approval and monitors; estimate10-18min,
+30min scheduling budget. Second task resumes at step12 with4680tokens/~247s;
+old VM setup assets were absent and must rebuild. Hosted format/token gates and
+task outcome remain pending. Final packaging/security/frozen-section checks pass.

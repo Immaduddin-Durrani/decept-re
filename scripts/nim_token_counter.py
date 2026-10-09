@@ -5,12 +5,30 @@ import io
 import json
 import zipfile
 
-from jinja2.sandbox import ImmutableSandboxedEnvironment
-from tokenizers import Tokenizer
+def download_tokenizer(proof_blob, fetch):
+    """Fetch only three checksum-pinned public assets; deterministic stored ZIP."""
+    proof = json.loads(proof_blob)
+    if set(proof['files']) != {'tokenizer.json', 'tokenizer_config.json', 'chat_template.jinja'}:
+        raise ValueError('Unexpected tokenizer assets')
+    target = io.BytesIO()
+    with zipfile.ZipFile(target, 'w', zipfile.ZIP_STORED) as archive:
+        for name, digest in proof['files'].items():
+            content = fetch(name)
+            if len(content) > 20_000_000 or hashlib.sha256(content).hexdigest() != digest:
+                raise ValueError('Downloaded tokenizer member checksum/size mismatch')
+            member = zipfile.ZipInfo(name)
+            member.create_system = 0
+            archive.writestr(member, content)
+        member = zipfile.ZipInfo('PROVENANCE.json')
+        member.create_system = 0
+        archive.writestr(member, proof_blob)
+    return target.getvalue()
 
 
 class TokenCounter:
     def __init__(self, blob):
+        from jinja2.sandbox import ImmutableSandboxedEnvironment
+        from tokenizers import Tokenizer
         with zipfile.ZipFile(io.BytesIO(blob)) as archive:
             proof = json.loads(archive.read('PROVENANCE.json'))
             assets = {name: archive.read(name) for name in proof['files']}

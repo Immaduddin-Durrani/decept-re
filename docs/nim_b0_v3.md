@@ -24,9 +24,13 @@ This is a diagnostic migration, excluded from pooled study comparisons. It
 does not silently resume an ordinary same-config experiment. `RUN_MODE="fresh"`
 instead starts a separate two-target diagnostic with fresh task budgets.
 
-Version 3 embeds only public tokenizer assets from immutable NVIDIA repository
+Version 3 uses only public tokenizer assets from immutable NVIDIA repository
 revision `2dc98e2afe4face0e4ce40972a915c45368bd34a`, authenticated by provenance
-and member hashes. It downloads no weights. Local template/token counts match
+and member hashes. About 17 MB of public assets are fetched directly from that
+immutable NVIDIA revision and checksum-verified before use; Kaggle rejects
+notebook source over 1 MB, so the tokenizer cannot be embedded. The repository
+retains a 2.8 MB compressed copy for offline regression. No dataset attachment
+or weights download is needed. Local template/token counts match
 all 30 archived provider prompt counts exactly. The last blocked fitted prompt
 counts 3,857 tokens instead of the 7,395-byte estimate. New admission uses the
 local count plus 64 tokens of margin, drops complete oldest rounds if required,

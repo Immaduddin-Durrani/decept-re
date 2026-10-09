@@ -2,7 +2,11 @@
 import base64
 import hashlib
 import json
+import io
 from pathlib import Path
+import zipfile
+
+from nim_token_counter import download_tokenizer
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,6 +22,9 @@ def build():
     }, sort_keys=True).encode()
     public = (ROOT / 'notebooks/nim-public-baselines.zip').read_bytes()
     tokenizer = (ROOT / 'notebooks/nim-tokenizer.zip').read_bytes()
+    with zipfile.ZipFile(io.BytesIO(tokenizer)) as assets:
+        proof = assets.read('PROVENANCE.json')
+        tokenizer = download_tokenizer(proof, assets.read)
     counter = (ROOT / 'scripts/nim_token_counter.py').read_bytes()
     resume = (ROOT / 'notebooks/nim-v2-resume.zip').read_bytes()
     code = '''# Add and enable the Kaggle Secret NVIDIA_KEY, then set this True.
@@ -47,7 +54,17 @@ else:
     _runner = base64.b64decode(RUNNER_B64, validate=True)
     _overlay = base64.b64decode(OVERLAY_B64, validate=True)
     _public = base64.b64decode(PUBLIC_B64, validate=True)
-    _tokenizer = base64.b64decode(TOKENIZER_B64, validate=True)
+    import urllib.request
+    _proof = base64.b64decode(TOKENIZER_PROOF_B64, validate=True)
+    _counter = base64.b64decode(COUNTER_B64, validate=True)
+    if hashlib.sha256(_counter).hexdigest() != COUNTER_SHA:
+        raise RuntimeError("Embedded tokenizer downloader checksum mismatch")
+    _assets = {"__name__":"nim_public_assets"}
+    exec(compile(_counter, "nim_token_counter.py", "exec"), _assets)
+    def _fetch_asset(name):
+        with urllib.request.urlopen(TOKENIZER_URL + name, timeout=60) as response:
+            return response.read(20_000_001)
+    _tokenizer = _assets["download_tokenizer"](_proof, _fetch_asset)
     _counter = base64.b64decode(COUNTER_B64, validate=True)
     _resume = base64.b64decode(RESUME_B64, validate=True)
     for _blob, _expected in ((_bundle, BUNDLE_SHA), (_adapter, ADAPTER_SHA), (_runner, RUNNER_SHA), (_overlay, OVERLAY_SHA), (_public, PUBLIC_SHA), (_tokenizer, TOKENIZER_SHA), (_counter, COUNTER_SHA), (_resume, RESUME_SHA)):
@@ -62,8 +79,11 @@ else:
 '''
     constants = '\n'.join(
         f'{name}_B64 = {base64.b64encode(blob).decode()!r}\n{name}_SHA = {hashlib.sha256(blob).hexdigest()!r}'
-        for name, blob in [('BUNDLE', bundle), ('ADAPTER', adapter), ('RUNNER', runner), ('OVERLAY', overlay), ('PUBLIC', public), ('TOKENIZER', tokenizer), ('COUNTER', counter), ('RESUME', resume)]
+        for name, blob in [('BUNDLE', bundle), ('ADAPTER', adapter), ('RUNNER', runner), ('OVERLAY', overlay), ('PUBLIC', public), ('COUNTER', counter), ('RESUME', resume)]
     )
+    constants += '\nTOKENIZER_SHA = ' + repr(hashlib.sha256(tokenizer).hexdigest())
+    constants += '\nTOKENIZER_PROOF_B64 = ' + repr(base64.b64encode(proof).decode())
+    constants += '\nTOKENIZER_URL = ' + repr('https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/resolve/2dc98e2afe4face0e4ce40972a915c45368bd34a/')
     # Put payload definitions before execution, leaving approval at the top.
     code = code.replace('import base64\n', constants + '\n\nimport base64\n', 1)
     notebook = {
@@ -74,7 +94,7 @@ else:
             {'cell_type': 'markdown', 'id': 'instructions', 'metadata': {}, 'source': [
                 '# Nemotron Super: saved-progress continuation\n',
                 'Add and enable **NVIDIA_KEY** in **Add-ons → Secrets**. Keep **Internet ON**, **Accelerator None**.\n',
-                'Set **APPROVE_RUN = True** at the top of the code cell and run it. No datasets or model downloads are needed.\n',
+                'Set **APPROVE_RUN = True** at the top of the code cell and run it. No datasets or model weights are needed; about 17 MB of public tokenizer/template assets are fetched from a pinned NVIDIA revision and checksum-verified.\n',
                 '**Estimate:** 10–18 minutes; 30-minute scheduling budget. Fresh isolated VM setup remains necessary.\n',
                 'The notebook first checks API format/feedback and token accounting, then fresh QEMU isolation and exact binary hashes.\n',
                 'Default **RUN_MODE="continue"** preserves the completed first target and resumes the second target at step 12 with its saved history, 4,680 tokens and about 247 seconds remaining. Spent budgets are not reset.\n',

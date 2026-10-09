@@ -1,6 +1,7 @@
 """Upload the private CPU notebook with its inference gate disabled; no polling."""
 import ast
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -59,6 +60,20 @@ if __name__ == '__main__':
         main()
     except Exception as error:
         # Avoid upstream exceptions that can contain authentication material.
+        response = getattr(error, 'response', None)
+        status = getattr(response, 'status_code', None)
+        reason = None
+        if response is not None:
+            try:
+                body = response.json()
+                value = body.get('message') or body.get('error', {}).get('message')
+                if isinstance(value, str):
+                    secret = os.environ.get('KAGGLE_API_TOKEN')
+                    reason = value.replace(secret, '[REDACTED]')[:500] if secret else None
+            except (ValueError, AttributeError, TypeError):
+                pass
         print(json.dumps({'status':'failed','error_type':type(error).__name__,
+                          'http_status':status if type(status) is int else None,
+                          'provider_message':reason,
                           'error':'Notebook deployment failed; safe child output above, no polling performed.'}))
         raise SystemExit(1) from None
