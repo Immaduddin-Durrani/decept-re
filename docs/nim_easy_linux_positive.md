@@ -68,3 +68,10 @@ inference disabled, no monitoring. URL:
 https://www.kaggle.com/code/zalzalakhan/decept-re-nim-easy-linux-positive-control
 Notebook 461260bytes, SHA256 6d909f0cc9508dd55ab5515461bdbd46fc93cb535d8fa8ee75fbb691bfccad05.
 User live run and results review remain pending.
+
+2026-10-10 v2 correction: first Kaggle user run stopped beforeVM, low
+passed, high issued real binary inspections instead of demanded printfprobe.
+Dedicated technical startup system context and explicit latest-user JSON
+request remove that competing goal. Strictvalidation preserved; actualmodel
+task prompts/isolation/scoring unchanged.49related tests and2live probe
+checks passed (895reported tokens). New suite identity; redeployment follows.

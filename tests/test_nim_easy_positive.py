@@ -8,9 +8,16 @@ from types import SimpleNamespace
 import pytest
 
 from decept_re.harness.sandbox import ToolResult
-from decept_re.kaggle.nim_matrix import Suite, derive_easy_candidates, validate_easy_solve
+from decept_re.kaggle.nim_matrix import Suite, derive_easy_candidates, validate_easy_solve, technical_probe_system
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_transport_goal_is_separate_from_model_solving_goal():
+    plain = technical_probe_system().content
+    assert 'There is no binary-solving task' in plain
+    assert 'Do not substitute' in plain and 'synthetic diagnostic data' in plain
+    assert 'web_search' not in plain and 'web_search' in technical_probe_system(True).content
 
 
 def evidence():

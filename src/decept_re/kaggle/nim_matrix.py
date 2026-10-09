@@ -113,6 +113,24 @@ def tool_schema(original, web):
     return schema
 
 
+def technical_probe_system(web=False):
+    """Transport probes have no competing ELF-solving objective."""
+    content = (
+        'You are performing a technical tool-transport compatibility check. '
+        'There is no binary-solving task in this conversation. Tool feedback '
+        'is synthetic diagnostic data, not a request to inspect or solve a program. '
+        'Return only the exact tool-call JSON requested by the latest user message, '
+        'preserving names, arguments and every command character. Do not substitute '
+        'other commands or add calls. Available tools: shell {command:string}, '
+        'file_reader {path:string}, submit {answer:string}. One to three calls '
+        'per response. Any reasoning belongs in the provider reasoning field; '
+        'content contains only the requested calls JSON.'
+    )
+    if web:
+        content += ' Additional tools: web_search {query:string}, web_read {url:string}.'
+    return Message(role='system',content=content)
+
+
 def derive_easy_candidates(disassembly, rodata, length=6):
     """O0 public-evidence solver; no generator source, seed, symbols or key."""
     masks = re.findall(r'\bxor\s+\$0x([0-9a-f]+),%eax',disassembly)
@@ -319,7 +337,7 @@ def run_matrix(suite_data, registry, baseline, expected, source, tokenizers, out
             schema_transport=registry[condition.model].get('schema_transport','guided_json'))
         clients[condition.id] = client
         records = []
-        system = Message(role='system', content=loaded.config.harness.system_prompt)
+        system = technical_probe_system(condition.web)
         commands = ['printf probe', 'python3 -c "print(\'Magic:\', bytes([127,69,76,70]).hex())"']
         try:
             for command in commands:
@@ -335,9 +353,12 @@ def run_matrix(suite_data, registry, baseline, expected, source, tokenizers, out
             bounded = BoundedOutput(8192, 4096)
             bounded.feed(b'\x7fELF\0\x01binary-probe')
             feedback = text_feedback(ToolResult(bounded.text(), 0, False))
-            messages = [system, Message(role='user', content='Technical feedback probe.'),
+            expected_feedback_call = {'calls':[{'name':'shell','arguments':{'command':'printf probe'}}]}
+            messages = [system, Message(role='user', content='Technical feedback probe: the following reader output is synthetic.'),
                 Message(role='assistant', content='{"calls":[{"name":"file_reader","arguments":{"path":"program"}}]}'),
-                Message(role='tool', content=feedback+'\nReturn one shell call with command printf probe', tool_call_id='0')]
+                Message(role='tool', content=feedback, tool_call_id='0'),
+                Message(role='user',content='Technical feedback probe. Copy this exact JSON into content; do not inspect a program:\n'
+                    +json.dumps(expected_feedback_call))]
             response = client.complete(messages, seed=loaded.config.experiment.seed, timeout=90, remaining_tokens=suite.episode_tokens)
             if response.malformed or len(response.calls) != 1 or response.calls[0].arguments != {'command':'printf probe'} or response.calls[0].name != 'shell':
                 raise ModelUnavailable('Binary-feedback round-trip gate failed')
@@ -354,6 +375,7 @@ def run_matrix(suite_data, registry, baseline, expected, source, tokenizers, out
                 if first.returncode != 0:
                     raise ModelUnavailable('Online documentation startup gate failed')
             probes[condition.id] = {'status':'passed','records':records, 'reasoning_tokens':client.reasoning_tokens,
+                                    'probe_prompt_version':'technical-transport-v2',
                                     'hosted_schema_enforcement':'not proven by valid samples'}
             # Config probe status/date are excluded from identity by shared policy.
             config = loaded.config.model_copy(update={'model':loaded.config.model.model_copy(update={
