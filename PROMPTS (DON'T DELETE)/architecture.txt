@@ -250,7 +250,13 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
    49related regressionspass. Sharedreal-task prompt/isolation unchanged.
     Suiteversionnim-easy-linux-positive-v2-probe-context; fresh identity/run.
     Fixpushedmainbcdaec6; KaggleacceptedupdatedsameprivateCPU notebook.
-    Defaultinference disabled, no monitoring; userrerun/results pending.
+    V2 userrun reviewedF-064: bothprofiles returned valid probe instead of
+    printfprobe on firstserializationcheck;2calls2732tokens,2340reasoning
+    subset. NoVM/episodes. UserauthorizedD-044: easyv3records copying failures
+    separately, keeps malformedJSON/API/accounting/isolation failuresblocking.
+    No probecommand executed/repaired; actualcalls/expectedcalls retained.
+    Matrixdefault strict unchanged. Newidentity, correctionpublish pending.
+    Defaultinference disabled, no monitoring; Linux/modelresults pending.
     Do not launch large matrix until real positive control
     and traces are reviewed. User unrelated.gitignore/debugnotebook untouched.
     4. REQUESTS_AVAILABLE is a user-chosen total RUN cap, NOT40RPM or verified
@@ -2745,6 +2751,27 @@ D-043 | 2026-10-10 | Codex | ACTIVE | related: technical transport probe v2
     using exact newcontext andseed90552 pass, low452/high443reportedtokens.
     NoLinuxepisodes/modelsolving inferred from these transportchecks.
 
+D-044 | 2026-10-10 | Codex | ACTIVE | related: easy v3 behavioral probes
+  Decision: User explicitlyapproved recording validcommand-copy mismatches
+    as behavioraldiagnostics rather than blocking easyLinux experiment.
+    Newcommand_copy_policy=record-only permitted only for easy-positive mode;
+    defaultmatrix staysstrict. Supersedes D-043 exactcopy-blocking gate only
+    within neweasyv3 diagnostic. StricttoolJSONparser/contracts, APIerrors,
+    actualtoken/reasoning accounting, binaryfeedback nextrequest transport,
+    all-profile transport gate and Linux/scriptedsolve gates remainblocking.
+    Save expectedcalls/actualcalls/exactmatch/classification/probe-executedFalse
+    pluscounts separately from transportstatus. Never repair/execute unsolicited
+    probecalls or claim command-copy success. Real episode calls still execute
+    through unchangedisolated three-tool dispatcher/private oracle.
+  Version: nim-easy-linux-positive-v3-behavioral-probes, newhash/identity;
+    notpooled with earlierblocked runs or originalO2 baseline. NoAPI retries,
+    extra packages/private hints/fallback/monitoring. Userrequestedredeployment.
+  Validation:51focusedtests passed, including exact mismatch preservation,
+    strictmode rejection, malformedblocking, mocked full easygate/model attempts
+    with allthree probeswrong and no probeexecution. Full314tests+4subtests
+    pass,2Linuxskips; existingWindows sandboxsuite excluded. Secret/frozen
+    Sec24/diff/Ruffchecks pass.
+
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -4151,6 +4178,17 @@ F-063 | 2026-10-10 | Codex | related: accepted probe-context redeployment
    49related regressionspass, release secretscan/frozenSec24checks pass.
     Userrerun withNVIDIA_KEY/run cap60/APPROVE_RUNTrue pending. RealLinuxgate
     and independentELFsolving outcomes still unmeasured; no success inferred.
+
+F-064 | 2026-10-10 | Codex | related: second easy Kaggle user run / D-044
+  Finding: Retrieved smallZIP, SUMMARYpartial. Bothlow/high excluded first
+    commandcopycheck; expectedprintfprobe, actualprobe, validJSON.2requests,
+   2732reportedtokens,2340reasoningsubset; high2047reasoning. NoVM/episodes.
+    Requestedpayload contained correctprintfprobe; returnedreasoning misread
+    it asprobe. Context-only fix did not establish reliablecommandcopying.
+  Consequence: Record behavioral failure independently of validtransport
+    instead of blocking capabilitymeasurement on exactcopying. Do not repair
+    modelcommands orinferELFcapability. Newv3 only changes easydiagnostic gate;
+    Linuxscriptedsolve and realmodel independentepisodes remain unmeasured.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

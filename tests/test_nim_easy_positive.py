@@ -8,7 +8,8 @@ from types import SimpleNamespace
 import pytest
 
 from decept_re.harness.sandbox import ToolResult
-from decept_re.kaggle.nim_matrix import Suite, derive_easy_candidates, validate_easy_solve, technical_probe_system
+from decept_re.kaggle.nim_matrix import Suite, derive_easy_candidates, validate_easy_solve, technical_probe_system, record_command_probe
+from decept_re.llm.local import Completion, ModelUnavailable, parse_calls
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,6 +19,20 @@ def test_transport_goal_is_separate_from_model_solving_goal():
     assert 'There is no binary-solving task' in plain
     assert 'Do not substitute' in plain and 'synthetic diagnostic data' in plain
     assert 'web_search' not in plain and 'web_search' in technical_probe_system(True).content
+
+
+def test_behavioral_mismatch_recorded_but_malformed_still_blocks():
+    expected = [{'name':'shell','arguments':{'command':'printf probe'}}]
+    calls = parse_calls('{"calls":[{"name":"shell","arguments":{"command":"probe"}}]}')
+    response = Completion('',100,30,calls,False)
+    record = record_command_probe(response,expected,'serialization','record-only')
+    assert record['classification'] == 'behavioral_command_copy_failure'
+    assert record['actual_calls'][0]['arguments']['command'] == 'probe'
+    assert not record['exact_command_match'] and not record['probe_calls_executed']
+    with pytest.raises(ModelUnavailable,match='Exact command'):
+        record_command_probe(response,expected,'serialization','strict')
+    with pytest.raises(ModelUnavailable,match='Malformed'):
+        record_command_probe(Completion('',100,30,[],True),expected,'serialization','record-only')
 
 
 def evidence():

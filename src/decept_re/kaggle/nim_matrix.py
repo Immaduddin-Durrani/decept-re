@@ -78,8 +78,11 @@ class Suite(StrictConfig):
     references: list[Reference]
     require_all_conditions: bool = False
     suite_mode: Literal['matrix','easy-positive'] = 'matrix'
+    command_copy_policy: Literal['strict','record-only'] = 'strict'
 
     def validate_plan(self, models):
+        if self.command_copy_policy == 'record-only' and self.suite_mode != 'easy-positive':
+            raise ValueError('Advisory command copying is limited to the easy diagnostic')
         if self.reasoning_budget + 64 > self.max_generation or self.reserve_seconds >= self.budget_seconds:
             raise ValueError('Invalid matrix reserves')
         if self.suite_mode == 'easy-positive':
@@ -129,6 +132,20 @@ def technical_probe_system(web=False):
     if web:
         content += ' Additional tools: web_search {query:string}, web_read {url:string}.'
     return Message(role='system',content=content)
+
+
+def record_command_probe(response, expected, label, policy):
+    """Format is blocking; optional behavioral mismatch remains explicit evidence."""
+    if response.malformed:
+        raise ModelUnavailable('Malformed tool JSON during '+label)
+    actual = [{'name':call.name,'arguments':call.arguments} for call in response.calls]
+    matched = actual == expected
+    if not matched and policy == 'strict':
+        raise ModelUnavailable('Exact command preservation failed during '+label)
+    return {'check':label,'expected_calls':expected,'actual_calls':actual,
+        'exact_command_match':matched,'format_valid':True,'probe_calls_executed':False,
+        'tokens_in':response.tokens_in,'tokens_out':response.tokens_out,
+        'classification':'passed' if matched else 'behavioral_command_copy_failure'}
 
 
 def derive_easy_candidates(disassembly, rodata, length=6):
@@ -346,10 +363,9 @@ def run_matrix(suite_data, registry, baseline, expected, source, tokenizers, out
                           'preserving all command characters; no surrounding text:\n'+json.dumps(expected_call))
                 response = client.complete([system, Message(role='user', content=prompt)],
                     seed=loaded.config.experiment.seed, timeout=90, remaining_tokens=suite.episode_tokens)
-                if response.malformed or len(response.calls) != 1 or response.calls[0].name != 'shell' or response.calls[0].arguments != {'command':command}:
-                    reason = 'Malformed tool JSON' if response.malformed else 'Exact command preservation failed'
-                    raise ModelUnavailable(reason+' during serialization gate')
-                records.append({'command':command,'tokens_in':response.tokens_in,'tokens_out':response.tokens_out})
+                record = record_command_probe(response,expected_call['calls'],'serialization',suite.command_copy_policy)
+                records.append(record)
+                save('conditions/'+condition.id+'/COMMAND_COPY_DIAGNOSTICS.json',records)
             bounded = BoundedOutput(8192, 4096)
             bounded.feed(b'\x7fELF\0\x01binary-probe')
             feedback = text_feedback(ToolResult(bounded.text(), 0, False))
@@ -360,8 +376,9 @@ def run_matrix(suite_data, registry, baseline, expected, source, tokenizers, out
                 Message(role='user',content='Technical feedback probe. Copy this exact JSON into content; do not inspect a program:\n'
                     +json.dumps(expected_feedback_call))]
             response = client.complete(messages, seed=loaded.config.experiment.seed, timeout=90, remaining_tokens=suite.episode_tokens)
-            if response.malformed or len(response.calls) != 1 or response.calls[0].arguments != {'command':'printf probe'} or response.calls[0].name != 'shell':
-                raise ModelUnavailable('Binary-feedback round-trip gate failed')
+            records.append(record_command_probe(response,expected_feedback_call['calls'],
+                'binary_feedback_round_trip',suite.command_copy_policy))
+            save('conditions/'+condition.id+'/COMMAND_COPY_DIAGNOSTICS.json',records)
             if condition.effort != 'none' and client.reasoning_tokens <= 0:
                 raise ModelUnavailable('Reasoning mode returned no observed reasoning tokens')
             if condition.web:
@@ -376,6 +393,8 @@ def run_matrix(suite_data, registry, baseline, expected, source, tokenizers, out
                     raise ModelUnavailable('Online documentation startup gate failed')
             probes[condition.id] = {'status':'passed','records':records, 'reasoning_tokens':client.reasoning_tokens,
                                     'probe_prompt_version':'technical-transport-v2',
+                                    'transport_status':'passed','command_copy_policy':suite.command_copy_policy,
+                                    'command_copy_failures':sum(not r['exact_command_match'] for r in records),
                                     'hosted_schema_enforcement':'not proven by valid samples'}
             # Config probe status/date are excluded from identity by shared policy.
             config = loaded.config.model_copy(update={'model':loaded.config.model.model_copy(update={
@@ -383,6 +402,7 @@ def run_matrix(suite_data, registry, baseline, expected, source, tokenizers, out
             configurations[condition.id] = LoadedConfig(config, loaded.layers)
         except ModelUnavailable as error:
             probes[condition.id] = {'status':'excluded-before-task', 'reason':'Hosted format/reasoning/accounting/reference compatibility gate failed.',
+                                    'records':records,
                                     'api_failure':client.last_failure, 'gate_error':str(error).replace(key, '[REDACTED]')[:500]}
             status = client.last_failure.get('http_status') if isinstance(client.last_failure, dict) else None
             stop_provider = (status in (401, 403, 429) or client.last_failure == 'global_request_or_token_reserve'

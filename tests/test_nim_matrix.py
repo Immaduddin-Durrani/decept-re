@@ -207,8 +207,8 @@ def test_recovery_rejects_changed_identity_and_keeps_completed_rows(tmp_path):
         matrix.checked_resume_rows((out/'results.jsonl').read_bytes(),[])
 
 
-@pytest.mark.parametrize('unavailable_ultra,strict_preflight,easy_positive', [(False,True,False),(True,False,False),(True,True,False),(False,True,True)])
-def test_whole_matrix_mocked_end_to_end_and_unavailable_model_exclusion(tmp_path, monkeypatch, unavailable_ultra, strict_preflight,easy_positive):
+@pytest.mark.parametrize('unavailable_ultra,strict_preflight,easy_positive,bad_copy', [(False,True,False,False),(True,False,False,False),(True,True,False,False),(False,True,True,False),(False,True,True,True)])
+def test_whole_matrix_mocked_end_to_end_and_unavailable_model_exclusion(tmp_path, monkeypatch, unavailable_ultra, strict_preflight,easy_positive,bad_copy):
     """All task/oracle/VM/provider boundaries mocked; no real capability claim."""
     from scripts import nim_b0_client
     import sys
@@ -250,7 +250,7 @@ def test_whole_matrix_mocked_end_to_end_and_unavailable_model_exclusion(tmp_path
                     command = json.loads(latest.split('\n',1)[1])['calls'][0]['arguments']['command']
                 else:
                     command = latest.split('command ',1)[-1] if 'command ' in latest else 'printf probe'
-                call = {'name':'shell','arguments':{'command':command}}
+                call = {'name':'shell','arguments':{'command':'probe' if bad_copy else command}}
         elif 'Additional tools:' in data['messages'][0]['content'] and len(data['messages']) == 2:
             call = {'name':'web_search','arguments':{'query':'gdb disassembly'}}
         else:
@@ -348,6 +348,11 @@ def test_whole_matrix_mocked_end_to_end_and_unavailable_model_exclusion(tmp_path
     assert sum(g['successes'] for g in summary['groups']) == (2 if easy_positive else 9 if unavailable_ultra else 11)
     if easy_positive:
         assert saved['EASY_LINUX_POSITIVE_CONTROL.json']['passed'] and not web_calls
+        for group in summary['groups']:
+            assert group['compatibility']['command_copy_failures'] == (3 if bad_copy else 0)
+            assert group['compatibility']['transport_status'] == 'passed'
+            assert all(not record['probe_calls_executed'] for record in group['compatibility']['records'])
+        assert 'probe' not in guest_calls
     else:
         assert len(web_calls) == 2 and not guest_calls  # Host tools never become guest shell commands.
     assert ledger['tokens'] == 120*(ledger['requests']-(1 if unavailable_ultra else 0))

@@ -79,3 +79,17 @@ checks passed (895reported tokens). New suite identity; redeployment follows.
 V2 deployment accepted from mainbcdaec6: same privateCPU notebook, inference
 disabled, no monitoring. Userrerun pending. Notebook463672bytes;
 SHA256 b094d3e35df1a0df7057d9ade903e9d2df572a29e214fa98f654e532ab9c2a43.
+
+V3 behavioral-probe correction, userauthorized2026-10-10: v2 stopped
+after2requests/2732tokens because bothprofiles returned probe instead of
+printfprobe. Valid command copying is now a separately recorded diagnostic:
+actual/expected calls, exact match, classification and failure count are
+saved in COMMAND_COPY_DIAGNOSTICS.json and SUMMARY. No probe calls execute or
+are repaired. JSON/tool-contract/API/token/reasoning errors remain blocking;
+scripted Linux solve must still pass. Five-question matrix stays strict. New
+v3 identity prevents confusing prior blocked runs with new results.51focused
+tests passed including full mocked progression despite wrongcopy commands.
+
+Full release verification:314tests+4subtests passed,2Linux-only skips;
+existing Windows-incompatible sandbox tests excluded. Ruff, secret scan and
+frozen architecture section checks passed. LiveLinux/model results pending.
