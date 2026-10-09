@@ -861,3 +861,19 @@ Full log retained under data/kaggle-pilot-results/error-recovery-20261009T020026
 Archive/rendered prompts not retrieved yet. Next validate real usefulness
 of symbol-independent fallback before another full run; no new run started.
 Architecture F-041/current status updated, study remains unfrozen.
+
+
+### 2026-10-09: actual address-based tool check prepared
+
+scripts/address_execution_debug_cell.py runs after the eight-probe cell,
+reusing helpers/cache but new output folder, pinned backend verification,
+exact B0 hashes and fresh unprivileged guest isolation. Numeric objdump/GDB
+controls must print instructions; execute one model alternative and at
+most one repair per target. Four model requests maximum, no submissions or
+oracle reads/study outcomes. Fresh CPU setup/guest image packing means
+estimated8-15min (20-minute diagnostic budget), not one-minute replay.
+Syntax/lint/output-classification checks passed; no GPU or QEMU execution
+by agent. NIM Super recommended next small B0 comparison after format,
+accounting and account-access gates; no local sharded/CPU-offload deployment
+or hosted call was initiated. Official model card/API/trial terms refreshed.
+D-032/F-042 logged; study unfrozen.

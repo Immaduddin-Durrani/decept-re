@@ -2109,6 +2109,33 @@ D-031 | 2026-10-09 | Codex | related: error-recovery-debug-v1
     Alternate action is only a proxy until its usefulness is reviewed.
 
 ---------------------------------------------------------------------
+D-032 | 2026-10-09 | Codex | related: address-execution-debug-v1
+  Decision: User requested actual tool execution after D-031 replay.
+    Same-session cell reuses prior verified source/14B weights and request
+    helpers, re-authenticates backend, checks exact two original B0 binary
+    hashes, then performs fresh CPU isolation and fresh target VM checks.
+    Execute numeric-address objdump and GDB controls inside each isolated
+    guest. Stop on control failure. Give model public ELF header plus
+    explicit symbol-independent diagnostic instruction; execute one shell
+    proposal and at most one repair per target inside VM only. No private
+    target oracle reads, submissions or full agent/study outcomes.
+    Returncode0 alone is insufficient: require instruction-address lines
+    and a relevant disassembly tool/address command; flag named main/_start
+    dependency. These are technical proxies, not accepted-input recovery.
+    Max four model requests, 20-minute diagnostic budget, fresh quota and
+    manual approval; user monitors. No large downloads/model/backend build.
+    Fresh VM runtime/image packing and a small pinned kernel/system setup
+    may still be needed because prior temporary guest images were removed.
+    Record exact prompts/renderings/commands/results and package failures.
+  Next-model recommendation (not deployment): after tooling diagnostics,
+    test shortlisted hosted NIM Super on small B0 with format/accounting
+    gates before any full pilot. Existing local harness is two independent
+    one-GPU replicas, not a split model. Larger local quantized model needs
+    a separate verified memory/disk/sharding profile. CPU offload changes
+    timing substantially and is not preferred for the first comparison.
+    NVIDIA trial/account availability is not assumed unlimited/free.
+
+---------------------------------------------------------------------
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -3081,6 +3108,28 @@ F-041 | 2026-10-09 | Codex | related: error-recovery-debug-v1 / D-031
     study unfrozen; future changes need shared/versioned policies.
   Confidence: pasted paired responses measured; actual fallback usefulness,
     native conversation handling and task-level capability unmeasured.
+
+---------------------------------------------------------------------
+F-042 | 2026-10-09 | Codex | related: D-032 / model research refresh
+  Finding: Reviewed local QEMU/serving code for actual execution diagnostic.
+    Prior VM images/kernel temporary paths do not survive run teardown;
+    address_execution_debug_cell therefore needs fresh CPU validation/image
+    packing and guest boots, not just a one-minute inference replay.
+    Cell syntax/lint and offline output-classification checks pass; actual
+    model-selected command execution remains unmeasured until user runs.
+    Official NVIDIA Super catalog/API pages remain available; model card
+    lists120B total/12B active and BF16 deployment minimum8xH100-80GB.
+    A theoretical4-bit weight-only calculation is ~60GB before overhead,
+    not a T4x2 fit claim. Trial terms impose NVIDIA-defined use limits and
+    may provide credits; current user entitlement remains unverified.
+  Evidence: local VmSandbox, pack_image, vm_s4_probe, cached serving code;
+    https://build.nvidia.com/nvidia/nemotron-3-super-120b-a12b/modelcard
+    https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-super-120b-a12b
+    NVIDIA API Trial Terms of Service checked2026-10-09. No API calls,
+    large downloads, GPU launches or monitoring performed by agent.
+  Consequence: do bounded technical execution check now; a stronger hosted
+    comparison is a recommendation requiring its adapter/access probes,
+    not a declared fix or main-study run. Study remains unfrozen.
 
 ---------------------------------------------------------------------
 ---------------------------------------------------------------------
