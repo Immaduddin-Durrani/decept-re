@@ -476,19 +476,20 @@ Rules: one place for each thing. If you add a directory, add it here.
     transcripts before deciding whether tool policy, prompts, agent reasoning
     or task calibration needs a change. Preserve baseline-floor evidence.
 
-    Latest baseline result (2026-10-09 / F-035): corrected six-B0 run
-    finished in ~16m10s; infrastructure/grep/JSON checks passed but 0/6
-    recovered inputs, six ContextFull endings and no submissions. Tool
-    fixes alone did not remove the floor. Review actual saved transcripts
-    and exact budget diagnostics before another GPU run; study unfrozen.
+    Latest calibration result (2026-10-09 / F-039): portable Qwen14B
+    two-B0 run completed. Pinned source/weights, exact rebuilt binary hashes,
+    isolation/tool checks and model format/reader probes passed. Outcomes
+    remain 0/2; both repeated GDB disassemble main nine times (exit1), no
+    submissions, and stopped at cumulative 49152-token budget. All twenty
+    real responses had valid JSON. 14B plus a doubled cap did not solve
+    these trajectories. Inspect full tool-feedback/rendered conversation
+    before further capability runs or cap changes; study remains unfrozen.
 
-    Updated tool/model calibration (2026-10-09 / D-028/F-034): proposal
-    shortlist recovered from both PDFs; exact provider research recorded in
-    docs/model_provider_research.md. Shared grep/path/stripped/argv fixes are
-    implemented but require fresh Linux sandbox validation. Next notebook:
-    baseline-tools-v2, six B0 episodes, old weights/backend reused, separate
-    baseline-debug output folder and exact token-budget diagnostics. User
-    runs/monitors it; no hosted sweep or automatic study freeze.
+    Earlier baseline (F-035/F-036): corrected six-B0 run finished ~16m10s
+    with 0/6, cumulative-budget stops, repeated commands and no submissions.
+    Shared grep/path/stripped/argv fixes were validated on Kaggle but did
+    not remove the floor. Wider provider shortlist/research is recorded in
+    docs/model_provider_research.md (D-028/F-034); no hosted sweep launched.
 
     Documentation update (2026-10-07, credibility-plan-v1 / D-017):
     the revised study now plans matched neutral controls for every cue,
@@ -2968,6 +2969,38 @@ F-038 | 2026-10-09 | Codex | related: portable qwen14 v2 / D-030
     further path edits. Input recovery does not change model/study settings.
   Confidence: recursive layout and offline exact reconstruction verified;
     actual mount availability and Kaggle run still user-verified gates.
+
+---------------------------------------------------------------------
+F-039 | 2026-10-09 | Codex | related: qwen14-b0-48k-v2 / D-030
+  Finding: User supplied completed portable Qwen2.5-Coder-14B Q4_K_M run
+    from working/qwen14-b0-48k-v2-20261009T012746. Source/bundle recovery,
+    cached backend, 8.99 GB weights verification and exact recreated binary
+    identity succeeded. Pipeline/isolation/grep checks passed, real model
+    probes including separate reader roundtrip passed (episodes proceeded).
+    Two B0 outcomes false, no submissions, twenty actual model responses
+    and none malformed. Both trajectories repeated gdb -batch -ex
+    'disassemble main' program nine times, with nine exit1 results each.
+    Each used only two distinct shell commands. Tokens 47035 and 47089;
+    next prompts 5584/5590 with remaining 2117/2063, context16384: both
+    failed reason cumulative_token_budget, not context_window. Requests
+    six onward would not have fit original24576 cumulative cap. Extra
+    requests extended the same failed command loop without recovery.
+    Final audited event elapsed942.07s (~15m42) includes setup/download;
+    wrapper747.48s excludes ~196.57s earlier preparation. These are two
+    clocks, not contradictory elapsed durations. No study-wide inference.
+  Evidence: user pasted full completion log copied to
+    data/kaggle-pilot-results/qwen14-v2-20261009T012746/PASTED_CONSOLE.txt.
+    Actual result ZIP/server/transcript/rendered feedback not retrieved yet.
+    Pip reported unrelated preinstalled bigframes/dopamine conflicts but
+    dependency install completed; these did not prevent measured pipeline.
+  Consequence: model size14B and doubled budget did not fix these two
+    trajectories. Download pilot-results.zip before session loss; inspect
+    full failure feedback and actual rendered conversation/error adaptation
+    before another model/cap run. No evidence that larger cumulative cap
+    alone is a remedy, or that this establishes deception/capability limits
+    for other models/scaffolds. Study remains unfrozen; user monitoring.
+  Confidence: completion/summary measured from pasted logs; feedback/root
+    mechanism and whether a lower cap succeeds remain unresolved.
 
 ---------------------------------------------------------------------
 ---------------------------------------------------------------------

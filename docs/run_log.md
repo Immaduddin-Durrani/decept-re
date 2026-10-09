@@ -815,3 +815,19 @@ required for this layout. A fifth scoped offline test recreates the actual
 nested extraction and verifies exact original bytes. No Kaggle GPU work
 was started or monitored. Missing mount state must still be refreshed by
 the user; sidebar attachment is not runtime filesystem evidence.
+
+
+### 2026-10-09: portable 14B completed, two baseline failures
+
+User completion log for qwen14-b0-48k-v2-20261009T012746 confirms pinned
+input/model checks and pipeline/format checks passed. Two B0 episodes:
+0/2, no submissions, twenty valid-JSON responses; each repeated GDB
+`disassemble main` nine times (exit1). Both exhausted cumulative49152,
+using47035/47089 tokens; blocked prompt5584/5590 vs remaining2117/2063.
+Extra requests beyond old24576 cap extended loops. Audited elapsed942.07s
+(~15m42) includes setup/download, wrapper747.48s has later clock origin.
+Logs copied under data/kaggle-pilot-results/qwen14-v2-20261009T012746.
+Download result ZIP and inspect real tool feedback/conversation before
+further runs; no new experiment or cap change authorized/launched here.
+This does not isolate model-size/prompt/budget effects or establish study
+results. Architecture current status and F-039 updated; study unfrozen.
