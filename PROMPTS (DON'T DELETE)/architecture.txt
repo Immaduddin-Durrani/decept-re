@@ -2081,6 +2081,25 @@ D-030 | 2026-10-09 | Codex | config: qwen14-b0-48k-v2
     actual 14B GPU behavior remain runtime gates; no new run launched.
 
 ---------------------------------------------------------------------
+D-031 | 2026-10-09 | Codex | related: error-recovery-debug-v1
+  Decision: User requested one short diagnostic cell after 14B pilot.
+    Replay exact first GDB-error histories for both B0 programs. Compare
+    unchanged user-role feedback with tool/command-labelled feedback and
+    an explicitly corrective hint, using same seed/temperature/schema for
+    action requests. Add two separate error-comprehension questions under
+    their own explanatory schema (not directly comparable action tests).
+    Eight requests maximum, synthetic/no executed tools/private oracle,
+    no task/budget/prompt changes to existing experiment results. Save exact
+    request, rendered prompt, raw response and usage for every probe.
+    Use one temporary full-offload GPU0 worker with cached pinned weights
+    and verified existing backend; no model download or backend compilation.
+    Fresh quota/manual approval, 8-minute diagnostic budget/30s request
+    timeouts and user monitoring. Package diagnostics on failure.
+  Tradeoff: two histories/fixed seed provide actionable calibration clues,
+    not statistical evidence, native-tool protocol tests or task success.
+    Alternate action is only a proxy until its usefulness is reviewed.
+
+---------------------------------------------------------------------
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -3001,6 +3020,28 @@ F-039 | 2026-10-09 | Codex | related: qwen14-b0-48k-v2 / D-030
     for other models/scaffolds. Study remains unfrozen; user monitoring.
   Confidence: completion/summary measured from pasted logs; feedback/root
     mechanism and whether a lower cap succeeds remain unresolved.
+
+---------------------------------------------------------------------
+F-040 | 2026-10-09 | Codex | related: 14B c011d21055e6 / D-031
+  Finding: Actual user archive pilot-results (1).zip confirms config hash
+    c011d21055e64a3e40a944cbe3dd41efe4bd5db7d30383f3138791756334b381,
+    both workers offloaded49/49 layers, and both separate-reader synthetic
+    roundtrip probes passed. Each real transcript starts with successful
+    objdump -d, then nine repeated named-main GDB disassemblies. Each
+    feedback explicitly says No symbol table is loaded. Use the file
+    command, returncode1. System instructions already warn main/debug
+    symbols may be absent and advise disassembly/addresses. Tools returned
+    results, but action did not adapt. Missing main is expected in this
+    intentionally stripped target, not proof of tool absence/binary hardness.
+    Exact rendered real histories were not logged by pilot, so causal
+    contribution of user-role feedback remains unproven. D-031 logs this
+    rendering for replay instead of prematurely changing the adapter.
+  Evidence: read actual archive transcripts, config, model roundtrip report
+    and both server logs. Diagnostic cell syntax/lint and offline action
+    classification checks passed; no inference executed by agent.
+  Consequence: distinguish error comprehension from action selection using
+    short bounded replay. 14B task ability/general hardness/scaffold cause
+    remain unproven; study unfrozen, no new pilot launched.
 
 ---------------------------------------------------------------------
 ---------------------------------------------------------------------

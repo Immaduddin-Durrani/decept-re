@@ -831,3 +831,18 @@ Download result ZIP and inspect real tool feedback/conversation before
 further runs; no new experiment or cap change authorized/launched here.
 This does not isolate model-size/prompt/budget effects or establish study
 results. Architecture current status and F-039 updated; study unfrozen.
+
+
+### 2026-10-09: archive verification and short error-recovery cell
+
+Actual downloaded 14B ZIP confirms config c011d21055e6..., full49/49
+GPU offload both workers, reader roundtrip passes and explicit repeated
+GDB missing-symbol error despite system stripped-target guidance.
+`scripts/error_recovery_debug_cell.py` provides eight synthetic requests:
+two saved first-error histories x three feedback conditions, plus two
+separate comprehension questions. Exact prompts/renderings/responses
+saved, no tool execution/oracle access or study settings changed. One
+cached-model GPU worker, fresh quota/manual approval, 8-minute budget,
+30s HTTP timeouts, diagnostics packaged even on failure. Expected2-5min.
+Syntax/lint and offline classification checks passed; no model run or
+monitoring was done here. D-031/F-040 logged; study remains unfrozen.
