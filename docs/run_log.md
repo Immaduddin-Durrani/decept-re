@@ -767,3 +767,37 @@ or study freeze. Model, prompt and budget changed together: confounded
 calibration, not a pure model-size comparison. User runs/monitors; no launch or
 large local download. Syntax/Ruff, strict config and mocked accounting checks
 passed; actual model offload/format/outcomes require the user's Kaggle run.
+
+
+### 2026-10-09: portable 14B follow-up, no GPU launch
+
+User's follow-up failed before model inference: insufficient disk, then
+baseline source absent from notebook history after output/session loss.
+Working recovery contained two 4.683 GB old 7B weight copies. Exact-file
+cleanup was supplied; results, corpus and backend were retained by design.
+The previous 14 GB initial guard disagreed with a later 12 GB setup reserve
+remaining after download; reusable-only v2 uses a consistent 5 GB reserve
+plus a 1 GB preflight allowance and charges only outstanding download bytes.
+
+Portable one-cell notebook: `notebooks/decept_re_qwen14_portable.ipynb`.
+Chat launcher: `scripts/qwen14_48k_portable_cell.py`.
+Runner: `scripts/qwen14_48k_portable_runner.py`.
+Small authenticated source/config bundle: `notebooks/qwen14-portable-bundle.zip`.
+Attach private `zalzalakhan/decept-re-serving-dac6249f36e1` as before; no
+large backend/model copies are embedded. The notebook embeds the small
+bundle. A pasted launcher can instead use the bundle as a private dataset,
+including Kaggle's automatically unpacked ZIP layout.
+
+Fresh sessions reuse verified source/config; absent two B0 binaries are
+rebuilt and matched against original full ELF checksums before downloading
+14B. Changed compiler outputs stop early. Cached weights/partials are
+reused only when filesystem survives; an erased cache requires downloading
+again. Lost experimental outputs are not recreated as observations.
+Configured run budget 90 minutes, estimated 20-35 minutes after download
+plus 5-30+ minutes downloading. Fresh quota/manual approval mandatory.
+No deployment, model download, inference or monitoring was performed.
+
+Syntax/lint and four scoped offline recovery checks passed, including
+packaging diagnostics from early failure and excluding private corpus,
+weights and dependencies. Linux rebuild identity, CUDA fit and model
+behavior are unmeasured runtime gates. Study remains unfrozen.

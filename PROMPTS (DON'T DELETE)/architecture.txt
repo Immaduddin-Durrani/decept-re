@@ -2047,6 +2047,39 @@ D-029 | 2026-10-09 | Codex | ACTIVE | related: qwen14-b0-48k-v1
     path only. Failure/repetition cannot establish a universally adequate
     cap. No real 14B memory fit, model probe or outcomes measured locally.
 
+D-030 | 2026-10-09 | Codex | config: qwen14-b0-48k-v2
+  Decision: Replace D-029's same-session/history dependency with an
+    authenticated portable source/config bundle and one-cell notebook.
+    No old outputs or notebook history are required to restore inputs.
+    Reuse saved B0 binaries if present; otherwise rebuild only pilot-001
+    and pilot-002 using the original seed/template/difficulty and require
+    exact original ELF SHA256 matches BEFORE the large model transfer.
+    If compiler changes byte identity, stop and save evidence; do not
+    silently substitute different binaries. Recovering inputs is not
+    recovering erased episode results. Existing downloaded results remain
+    evidence; never fabricate missing transcripts or successful outcomes.
+    Keep pinned backend input mandatory; no backend rebuild/7B download.
+    Account for outstanding model bytes (including partials) plus 5 GB
+    reusable-run setup reserve and 1 GB extra allowance. Use 5 GB setup
+    reserve consistently in this calibration; original setup guard's 12 GB
+    included a build/copy workflow this runner skips. No generic pilot
+    threshold or study budget is changed. No automatic deletion of files.
+    Reuse/verify cached 14B weights; resume partial download in surviving
+    filesystem. A reset that erased weights requires download again unless
+    previously saved as an attached input; no claimed cross-reset cache.
+    Package early setup failures as well as later failures, retaining full
+    reports/transcripts and excluding weights/dependencies/private oracles.
+    Preserve two B0 episodes, 49152 cumulative tokens, 16384 context and
+    all other D-029 gates; fresh quota/manual approval, user monitoring.
+  Evidence: scripts/qwen14_48k_portable_cell.py and portable_runner.py;
+    notebooks/decept_re_qwen14_portable.ipynb (one embedded-source cell),
+    notebooks/qwen14-portable-bundle.zip (170789 bytes; source/config only).
+    Bundle SHA256 d9b38c46941f633ad76fc0cbf9196645d08679d9ae59d48b8e1b99594e2a3edd.
+  Tradeoff: tiny rebuild/verification on new session rather than repeating
+    full pilot or relying on ephemeral history. Linux compiler identity and
+    actual 14B GPU behavior remain runtime gates; no new run launched.
+
+---------------------------------------------------------------------
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -2884,6 +2917,32 @@ F-036 | 2026-10-09 | Codex | related: baseline f46b2d6b129f / D-029
     stop; repetition/tool confusion are observed contributing behaviours.
   Confidence: archive/audit measured; proposed fixes and 14B fit unmeasured.
 
+F-037 | 2026-10-09 | Codex | related: qwen14-b0-48k-v1 / D-030
+  Finding: User's 14B follow-up stopped at disk preflight (11.41 GB free)
+    and later at missing source in notebook history after reported output
+    loss. These errors occurred before real model probes/episodes; they
+    establish no 14B capability outcome. File inventory identified two
+    old 7B weight copies, 4.683 GB each, under working/recovery and
+    working/baseline-debug/recovery, plus ~0.082 GB backend ZIPs each.
+    User was given exact old-weight cleanup; deletion completion not
+    independently confirmed. Never delete baseline results/corpus/backend.
+    Earlier 14 GB initial check conflicted with downstream 12 GB setup
+    reserve after a 9 GB download. Prior history-dependent snapshot and
+    saved-corpus assumptions cannot survive session loss. D-030 fixes
+    these startup assumptions, not the unmeasured model capability floor.
+  Evidence: user pasted disk/large-file listings and source-missing stack
+    trace. Four offline checks passed: embedded and auto-unpacked source
+    recovery, failure packaging/exclusion, tamper refusal, and notebook
+    bundle identity; syntax/lint also passed. These checks make no GPU
+    calls/downloads and do not verify Linux compilation or 14B fit.
+  Consequence: use portable v2 instead of v1 for future manual runs; attach
+    verified private backend dataset. Download result ZIP before stopping
+    session; save large weights separately only if cross-session reuse is
+    desired. Keep study unfrozen; all capability conclusions pending.
+  Confidence: supplied failure/inventory evidence and offline behavior
+    checked; real portable-run behavior unmeasured until user executes.
+
+---------------------------------------------------------------------
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
