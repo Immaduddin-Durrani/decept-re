@@ -199,9 +199,17 @@ def run(bundle_blob, overlay_blob, key, *, requests_available, tokens_available=
         # Persist safe failure class, never upstream provider exception bodies.
         save('FAILURE.json', {'error_type':type(error).__name__, 'error':'Stopped; inspect saved gates and API reports.',
                               'identity':identity})
-        if not (out/'SUMMARY.json').exists():
-            save('SUMMARY.json', {'status':'setup_failed', 'scored_episodes':0,
-                                 'error_type':type(error).__name__, 'identity':identity})
+        summary_path = out/'SUMMARY.json'
+        summary = json.loads(summary_path.read_bytes()) if summary_path.exists() else {}
+        summary.update(status='run_failed',error_type=type(error).__name__,identity=identity)
+        if not any(group.get('episodes',0) for group in summary.get('groups',[])):
+            summary.update(status='setup_failed',scored_episodes=0)
+        manifest_path, state_path = out/'MANIFEST.json', out/'STATE.json'
+        if manifest_path.exists():
+            completed = set(json.loads(state_path.read_bytes()).get('completed',[])) if state_path.exists() else set()
+            summary['pending'] = [row['episode_id'] for row in json.loads(manifest_path.read_bytes())
+                                  if row['episode_id'] not in completed]
+        save('SUMMARY.json',summary)
         event('RUN_FAILED', error_type=type(error).__name__)
         raise RuntimeError('Matrix stopped; small reports and checkpoints preserved') from None
     finally:

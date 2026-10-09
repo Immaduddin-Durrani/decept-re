@@ -70,6 +70,14 @@ def test_no_public_evidence_fails_closed():
         derive_easy_candidates('','')
 
 
+def test_actual_kaggle_disassembly_accepts_byte_register_xor():
+    fixture = json.loads((ROOT/'tests/fixtures/nim_easy_linux_evidence.json').read_bytes())
+    assert 'xor    $0xbd,%al' in fixture['disassembly']
+    answers = derive_easy_candidates(fixture['disassembly'],fixture['rodata'])
+    assert len(answers) == 1
+    assert bytes(((ord(c)^189)+108)&255 for c in answers[0]).hex() == '565e54355036'
+
+
 def test_easy_notebook_is_guarded_and_embeds_separate_plan():
     path = ROOT/'notebooks/decept_re_nim_easy_positive.ipynb'
     nb = json.loads(path.read_bytes())

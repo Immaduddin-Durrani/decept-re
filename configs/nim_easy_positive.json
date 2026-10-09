@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "suite_version": "nim-easy-linux-positive-v3-behavioral-probes",
+  "suite_version": "nim-easy-linux-positive-v4-byte-xor",
   "command_copy_policy": "record-only",
   "require_all_conditions": true,
   "budget_seconds": 1800,

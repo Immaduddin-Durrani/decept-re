@@ -97,3 +97,10 @@ frozen architecture section checks passed. LiveLinux/model results pending.
 V3 deployment accepted from main5bbb7b4: same privateCPU Kaggle notebook,
 inference disabled, no monitoring. Notebook466148bytes SHA256
 ebdd0f46ae70345ea238d4a73970a7cee9a4f76e75d090a003d530078b7b55b0. User live results pending.
+
+V4 real-output fix2026-10-10: v3 passed22Linuxchecks and bothtransport
+gates (6calls2667tokens) but trustedpublicsolver regex recognized EAXxor
+and missed actualALxor. No model attempt occurred. Supports bothforms, actual
+guest-output regression passed. Bootstrap also replaces stalecompletedsummary
+onfailure and preserves pendingepisodes.31relevanttests passed; actualmodel
+ELFcapability still unmeasured. No source/answer hints or isolation changes.

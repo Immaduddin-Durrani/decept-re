@@ -394,17 +394,32 @@ def test_global_provider_or_reserve_stop_leaves_all_tasks_pending(tmp_path, monk
     assert 'private upstream body' not in json.dumps(saved)
 
 
-def test_early_bootstrap_failure_still_packages_safe_reports(tmp_path, monkeypatch):
+@pytest.mark.parametrize('previous_episodes',[None,0,1])
+def test_early_bootstrap_failure_still_packages_safe_reports(tmp_path, monkeypatch,previous_episodes):
     from scripts import nim_matrix_bootstrap as bootstrap
     real_path = Path
     def mapped_path(value):
         return tmp_path if value == '/kaggle/working' else real_path(value)
     monkeypatch.setattr(bootstrap, 'Path', mapped_path)
     monkeypatch.setattr(bootstrap, 'BOOTSTRAP_TEXT', 'test-bootstrap', raising=False)
+    if previous_episodes is not None:
+        identity = {'base_source':hashlib.sha256(b'').hexdigest(),
+            'overlay':hashlib.sha256(b'{}').hexdigest(),
+            'bootstrap':hashlib.sha256(b'test-bootstrap').hexdigest()}
+        run_id = hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()[:16]
+        prior = tmp_path/('nim-matrix-'+run_id)
+        prior.mkdir()
+        (prior/'SUMMARY.json').write_text(json.dumps({'status':'completed','groups':[{'episodes':previous_episodes}]}))
+        (prior/'MANIFEST.json').write_text('[{"episode_id":"pending-id"}]')
+        (prior/'STATE.json').write_text('{"completed":[]}')
     with pytest.raises(RuntimeError, match='preserved'):
         bootstrap.run(b'', b'{}', 'mock-secret', requests_available=None)
     archive_path = next(tmp_path.glob('nim-matrix-*/nim-matrix-results.zip'))
     with zipfile.ZipFile(archive_path) as archive:
         summary = json.loads(archive.read('SUMMARY.json'))
-        assert summary['status'] == 'setup_failed' and summary['scored_episodes'] == 0
+        assert summary['status'] == ('run_failed' if previous_episodes else 'setup_failed')
+        if not previous_episodes:
+            assert summary['scored_episodes'] == 0
+        if previous_episodes is not None:
+            assert summary['pending'] == ['pending-id']
         assert 'mock-secret' not in archive.read('FAILURE.json').decode()

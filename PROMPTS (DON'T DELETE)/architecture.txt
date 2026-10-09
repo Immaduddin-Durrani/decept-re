@@ -258,6 +258,13 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     Matrixdefault strict unchanged. Newv3identity, implementationpushedmain
    5bbb7b4; Kaggleaccepted sameprivateCPU notebook with inference disabled.
    314tests+4subtests pass,2Linuxskips. No liveLinux/model results inferred.
+    V3 actualrun reviewedF-066:6calls2667tokens/1209reasoningsubset, both
+    transportpassed. All22Linux/isolation/toolcheckspass; CPUvalidationTrue.
+    Scripted publicsolver crashedValueError: regexaccepted xor immediateeax
+    but actualcompiler emitsxor $0xbd,%al plusadd $0x6c,%eax. No modelepisode.
+    V4parser supportsal/eax, actualguest-output regression passes. Reporting
+    fix overwrites stalecompletedSUMMARY withsetup_failed/run_failed andpending
+    manifestIDs on exception.31relevanttests pass. Redeployment in progress.
     Defaultinference disabled, no monitoring; Linux/modelresults pending.
     Do not launch large matrix until real positive control
     and traces are reviewed. User unrelated.gitignore/debugnotebook untouched.
@@ -2774,6 +2781,20 @@ D-044 | 2026-10-10 | Codex | ACTIVE | related: easy v3 behavioral probes
     pass,2Linuxskips; existingWindows sandboxsuite excluded. Secret/frozen
     Sec24/diff/Ruffchecks pass.
 
+D-045 | 2026-10-10 | Codex | ACTIVE | related: easy v4 byte-register XOR
+  Decision: Fix publicsolver to support compiler xor-byte AL and xor EAX
+    patterns, preserving bounded candidate derivation, actualguest execution
+    and hostoracle gate. Regression fixture is realpublicobjdump/readelf output
+    from failedKaggle run, no privatesource/key/answer or modelhints. Sameeasy
+    binary/task/caps/realmodel prompts, newv4suite identity; no weakeninggate.
+    Bootstrap failures must replace stalecompletedSUMMARY withsetup_failed
+    whenzeroepisodes orrun_failed afterepisodes, retaining diagnosticgroups
+    and reconstructingpendingmanifest IDs. Preserve originalgate evidence.
+  Validation:31relevanttests pass, including actualLinuxdisassembly ALxor,
+    encodedcandidate consistency and errors afterexistingcompletedsummary.
+    LocalWindows cannot verify candidate inLinux; guest/oracle checks still
+    required before models. Published/redeployed within ongoingfix scope.
+
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -4204,6 +4225,21 @@ F-065 | 2026-10-10 | Codex | related: accepted easy v3 deployment / D-044
     validcommand-copy failures are recorded, not repaired/executed orblocking.
     Real format/accounting/VM/scriptedsolve gates still block appropriately.
     Review smallZIPafterusercompletion; Linux/easyELF capability remainspending.
+
+F-066 | 2026-10-10 | Codex | related: v3 realLinux callback failure / D-045
+  Finding: Userfailurelog/smallZIP reviewed.6calls2667reportedtokens,
+   1209reasoningsubset. Bothtransportpassed withonecopyfailureeach recorded.
+    All22isolation/tools/guest/dispatcher/oraclechecks pass, cpuvalidationTrue.
+    CallbackfailureValueError after publicobjdump/readelf commands succeed.
+    Actualdecodeinstructions xor $0xbd,%al; add $0x6c,%eax; rodata6bytes
+    available. Publicsolver onlyrecognized xor immediate %eax, so bounded
+    candidate setempty. Parserbug is ours, not model/Linuxisolation failure.
+    EASY_LINUX_POSITIVE_CONTROL remainedstarted/False; no model episodes.
+    SUMMARYerroneouslycompleted withzeroepisodes/pendingempty from preflight.
+  Correction: V4AL/EAX publicparser plus realcaptured-output regression,
+    explicitderivationfailedstatus and failureSUMMARY/pending reconstruction.
+    Localvirtual success proves assistedinversion, not ELFdiscovery; thisrun
+    cannot test modelability because scriptedgate failed first. Livepending.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

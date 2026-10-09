@@ -150,7 +150,7 @@ def record_command_probe(response, expected, label, policy):
 
 def derive_easy_candidates(disassembly, rodata, length=6):
     """O0 public-evidence solver; no generator source, seed, symbols or key."""
-    masks = re.findall(r'\bxor\s+\$0x([0-9a-f]+),%eax',disassembly)
+    masks = re.findall(r'\bxor\s+\$0x([0-9a-f]+),%(?:eax|al)\b',disassembly)
     offsets = re.findall(r'\badd\s+\$0x([0-9a-f]+),%eax',disassembly)
     blob = bytearray()
     for line in rodata.splitlines():
@@ -188,7 +188,12 @@ def validate_easy_solve(vm, oracle, save):
         evidence[label] = result.output
         save('positive-control/'+label+'.json',{'command':command,'output':result.output,
             'returncode':result.returncode,'timed_out':result.timed_out})
-    candidates = derive_easy_candidates(evidence['disassembly'],evidence['rodata'])
+    try:
+        candidates = derive_easy_candidates(evidence['disassembly'],evidence['rodata'])
+    except ValueError:
+        save('EASY_LINUX_POSITIVE_CONTROL.json',{'passed':False,
+            'status':'public_candidate_derivation_failed','model_received_solver_evidence':False})
+        raise
     accepted = []
     for candidate in candidates:
         result = vm.shell('./program '+candidate,timeout=10)
