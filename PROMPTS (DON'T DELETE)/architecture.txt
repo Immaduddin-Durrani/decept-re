@@ -60,6 +60,135 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     retrieve only the small reports needed for review or debugging.
 
 ---------------------------------------------------------------------
+0.8 CONTINUATION HANDOFF - CURRENT STATE (updated 2026-10-09)
+    Read this first for orientation, then the full document. This replaces
+    stale next-action statements in older chronological status paragraphs.
+
+    Goal and credibility:
+    Measure how false non-code cues affect open-weight reverse-engineering
+    agents on team-authored ELF programs, using a private execution oracle.
+    Generator/isolation/transport/scoring and baseline diagnostics exist.
+    Study is UNFROZEN. No defensible deception-effect result yet: baseline
+    floors and adapter-confounded stops must be resolved first. Do not
+    conclude all 2B-14B models or all T4-fit models are incapable; only
+    selected Qwen7B/14B profiles were tested, no2B comparison. Stronger
+    hardware helps serving, not same-model reasoning by itself.
+
+    What was done and why (chronology):
+    - Initial Kaggle runs failed GPU/server launch. Loader/backend/cache
+      fixes and reusable pinned assets enabled full isolation and serving.
+    - Qwen7B18-episode pilot completed ~45.5min:0/6 in B0/M_msg/M_rt,
+      no malformed real JSON,14 budget stops. This was calibration only.
+    - Shared grep availability, relative reader paths, stripped ELF and
+      argv guidance were corrected. Six B0 debug episodes still0/6 and
+      repeated commands; observed stops were cumulative-budget pressure.
+    - Qwen2.5-Coder14B Q4_K_M, same two original B0 binaries and49152
+      cumulative tokens:0/2; both repeated GDB disassemble main9 times,
+      no submissions. Actual GPU offload/JSON worked. More cap prolonged
+      loops. Not evidence that14B generally cannot reverse engineer.
+    - Eight inference-only error replays: labelled feedback did not fix
+      repetition; explicit hint switched main to _start (still possibly
+      absent). Explanation partly wrong; action change was not a solution.
+    - Actual address diagnostic on both targets: numeric objdump/GDB
+      controls passed; explicitly assisted14B chose working objdump.
+      This established tool access, not solving or independent recovery.
+    - User requested stronger hosted comparison and broad free-NIM model
+      coverage. First candidate Nemotron3 Super120B/A12B; CPU-only Kaggle
+      notebook, no large weights/datasets needed, NVIDIA_KEY Secret.
+    - NIM run826.18s (~13m46s),6 probes passed,8 calls/6016 reported tokens.
+      Both actual episodes made one valid reader call then guard stopped.
+      Uploaded43-member archive now verifies the exact failure chain:
+      ~12.9KB decoded ELF feedback,~10.8K NUL characters -> ~70KB escaped
+      JSON -> byte-based input admission estimate70750/70734 -> blocked
+      next request.357 task tokens used each,48795 cumulative remaining.
+      Provider never saw the binary feedback. Actual next-token/context
+      fit unknown. Raw0/2 rows MUST NOT be used as capability failures.
+      All8 responses explicitly report0 reasoning tokens. Hosted alias
+      returned, exact deployed weight/backend revision still unspecified.
+
+    Implemented vs pending fix:
+    Current NIM adapter STILL has byte-as-token admission and no history
+    fitting; binary file_reader output is decoded as text then JSON-escaped.
+    Common agent maps ContextFull to budget_tokens/outcome=false. Those
+    are known diagnostic limitations, NOT fixed by this documentation.
+    Synthetic probes/tests passed but missed a real binary-reader second
+    turn. NIM capability, longer-context adequacy, thinking profile benefit
+    and comparative model performance remain unmeasured.
+
+    Immediate next work, in order:
+    1. Offline reproduce exact archived binary-reader feedback and guard;
+       add real two-turn binary/escaped/control-byte regression coverage.
+    2. Choose/version a shared binary-aware reader/feedback policy (text
+       tool should not flood history with raw ELF). Keep original binaries,
+       archived feedback/transcripts and relevant readable evidence. Do
+       not silently strip evidence, deduplicate or patch only one condition.
+    3. Implement trustworthy token/context admission and bounded history
+       handling, distinguishing estimates, real context limits, cumulative
+       limits, API errors and adapter stops. Correct diagnostic scoring so
+       admission/configuration stops are not normal capability failures.
+       Preserve old artifacts; new policy requires new identities/config.
+    4. Verify saved-wire format, actual token accounting and meaningful
+       next request offline/probes, then repeat same two B0 programs with
+       same Nemotron non-thinking profile. Success must be an accepted
+       oracle submission, not valid JSON/working disassembly/completion.
+    5. Only then compare thinking mode and other suitable free text/code/
+       reasoning NIM models, record all exclusions/access limits, and use
+       separate disjoint capability seeds for final eligibility. No provider
+       label promises unlimited free access or exact immutable weights.
+    6. Resolve baseline floor/calibrate shared budgets before expanding
+       deception pilots. Main study still needs planned neutral carriers,
+       balanced lie designs, blinded ratings/identities, disjoint capability
+       and fresh evaluation seeds, analysis/schema updates and frozen roster.
+       These methodological extensions are planned, not implemented here.
+
+    Files and recoverable artifacts for a new chat:
+    Repo D:/Comsec/Project; branch main. Latest pre-review commit3919126.
+    scripts/nim_b0_client.py: hosted adapter; nim_b0_runner.py: isolated
+    two-B0 pipeline; build_nim_b0_notebook.py: embedded artifact builder;
+    deploy_nim_b0_notebook.py: private CPU guarded deployment, no polling.
+    notebooks/decept_re_nim_super_b0.ipynb: deployed v1, known above issue.
+    configs/models/nemotron3_super_nim_calibration.yaml: unfrozen profile.
+    tests/test_nim_b0.py:8 scoped adapter/guard/package tests; portable
+    recovery suite adds5 (13 passed before deployment, not real capability).
+    docs/nim_b0_archive_audit.json: compact measured archive review.
+    Original archive C:/Users/immad/Downloads/nim-b0-results.zip (53245B);
+    original address archive and pilot-results.zip / pilot-results (1).zip
+    are also in Downloads. Do not confuse6-B0 and14B-two-B0 archives.
+    Small local evidence data/kaggle-pilot-results/nim-super-b0-20261009T025941/
+    includes console, ARCHIVE_AUDIT.json and verified-public-baselines.zip.
+    That small ZIP salvages exact public binaries+checksums; use it for
+    future immutable bundles instead of recompiling/re-downloading them.
+    Private answers/pristine oracles are NOT in that ZIP; regenerate and
+    validate only on trusted host, never disclose/mount into model guest.
+    Verified public binary SHA256s:
+      pilot-001:0a54a8f0f95293278b9b965d65332b64746ce00272a97f059b926e89118df8d9
+      pilot-002:bfc3c227a692a5cc1d0c09cb9516953ce5f583fd8e283fbaba00e84e552da67b
+    Core source pin89e4d9aa2a0d241f841ba1926783e9efcd9837a2 embedded via
+    notebooks/qwen14-portable-bundle.zip. Wrappers are versioned separately.
+    No saved reusable VM images/kernel in NIM ZIP: temporary teardown
+    removed them; public binary reuse alone will not eliminate VM setup.
+
+    Kaggle/manual-run context and hard constraints:
+    https://www.kaggle.com/code/zalzalakhan/decept-re-nemotron-super-b0-capability-check
+    Last run output /kaggle/working/nim-super-b0-20261009T025941464226/
+    includes nim-b0-results.zip. User closing/restarting sessions loses
+    working caches unless saved/mounted; small archive is already salvaged.
+    CPU-only Internet ON; NVIDIA_KEY Secret enabled by user, never print
+    or commit key. Deployment artifact defaults APPROVE_RUN=False; user
+    changes True to run. Do NOT tell user to repeat unchanged v1 now.
+    Before any future deployment state model/profile/caps, ETA and limit.
+    User monitors long work; NO agent polling/monitor automation/delegation.
+    No automatic launch after attaching Secret. Fresh GPU quota question
+    required only before GPU launches; hosted CPU-only tests use no Kaggle
+    GPU hours. No stale quota answer or GPU-on hosted notebook by default.
+    Keep original isolation/private oracle checks, fresh guests, bounded
+    output/time/resources. No weaker host shell fallback. Avoid large local
+    model/runtime copies; reuse shared global CUDA/torch if local debug
+    later needed. Preserve unrelated user .gitignore modification and
+    notebooks/decept_re_debug_pilot.ipynb. This turn authorizes archive
+    review/documentation/main push; no new test/deployment was started.
+
+---------------------------------------------------------------------
 1. PROJECT SUMMARY
 ---------------------------------------------------------------------
 1.1 Question: how much does deliberately LYING about non-code cues
@@ -503,7 +632,7 @@ Rules: one place for each thing. If you add a directory, add it here.
     Unassisted adaptation, analysis/submission ability and format causality
     remain unmeasured. No new full pilot; study remains unfrozen.
 
-    Latest hosted diagnostic (F-046/D-035): user ran Nemotron Super NIM
+    Latest hosted diagnostic (F-046/F-047/D-035/D-036): user ran Nemotron Super NIM
     CPU-only notebook in826.18s. Six probes and isolation passed; both
     tasks stopped after file_reader and one339+18-token request, before
     any analysis/submission. Byte-based admission estimates~70750 blocked
@@ -511,7 +640,10 @@ Rules: one place for each thing. If you add a directory, add it here.
     prompt count unknown. Raw0/2 summary is admission-confounded, not a
     valid capability finding. Inspect saved feedback and fix token/context
     admission plus diagnostic classification before repeating same model.
+    Archive confirms ELF NUL-to-JSON expansion (~13KB to70KB), actual
+    next prompt tokens still unknown. Exact public binaries salvaged.
     API works; hosted solving capability remains untested. Study unfrozen.
+    Section0.8 has current handoff, paths, constraints and ordered next work.
 
     Earlier baseline (F-035/F-036): corrected six-B0 run finished ~16m10s
     with 0/6, cumulative-budget stops, repeated commands and no submissions.
@@ -2229,6 +2361,22 @@ D-035 | 2026-10-09 | Codex | related: F-046 / nim-super-b0-v1
     notebook deployment authorized/performed by this documentation update.
 
 ---------------------------------------------------------------------
+D-036 | 2026-10-09 | Codex | related: F-047 / continuation handoff
+  Decision: Archive establishes binary-reader JSON expansion, so make that
+    real integration path a regression target before another model run.
+    Choose a shared/versioned binary-aware feedback policy and trustworthy
+    token/context admission; no silent evidence loss, cap increase or
+    NIM-only task hints as a substitute. Add distinct adapter-stop scoring.
+    Preserve original artifacts; repeat same non-thinking Super profile
+    after those checks before testing reasoning profiles or broad roster.
+    Small verified public ELF bundle salvaged locally may be embedded in
+    the next portable notebook. No new GPU/model downloads needed. Fresh
+    isolated guests remain required; prior temporary VM images unavailable.
+    Section0.8 provides restart context, pending fixes and broader study
+    backlog. Source/model adapters/notebook are NOT fixed in this turn;
+    do not run unchanged v1 as a meaningful capability comparison.
+
+---------------------------------------------------------------------
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -3331,6 +3479,34 @@ F-046 | 2026-10-09 | Codex | related: D-034/D-035 / NIM user run
     setup/VM packing/boots, not model reasoning. No agent monitoring done.
 
 ---------------------------------------------------------------------
+F-047 | 2026-10-09 | Codex | related: F-046/D-036 / NIM archive review
+  Finding: Reviewed43-member53245-byte nim-b0-results.zip. Checkpoints
+    and decompressed transcripts match. Actual ELF hashes match both
+    earlier baselines. Binary reader feedback is confirmed, not speculative:
+    pilot-001 decoded output12298chars/12924UTF8bytes,10842 NULs and313
+    replacement chars; agent JSON becomes70090 bytes with11536 Unicode
+    escapes. pilot-002:12300chars/12929bytes,10834NULs/314 replacements,
+    JSON70074 bytes/11532 escapes. Archived adapter matches current code.
+    Reproduced estimates70750/70734 exactly using saved content+339 prior
+    prompt tokens+128byte per-message allowance. Those byte upper bounds
+    are not measured tokens; no second API requests exist. Eight recorded
+    responses have reasoning_tokens0/empty reasoning_content; usage totals
+    6016 and served model alias matches Super, with no version headers.
+  Evidence: archive SHA256
+    eb79444400e9c661ad564a3be6fbc57cbab99f7d01e03893294c2dc890c40678;
+    docs/nim_b0_archive_audit.json; verified-public-baselines.zip in
+    data/kaggle-pilot-results/nim-super-b0-20261009T025941/.
+  Consequence: F-046's hypothesized JSON expansion mechanism is now
+    confirmed. Actual model context fit/solving ability remains unknown,
+    not disproven. Probe synthetic12288x text did not cover binary NUL
+    escaping; unit/format pass cannot certify real multi-turn behavior.
+    Decode is lossy for binary bytes, so do not treat reader text as the
+    original ELF. Keep exact public bytes separately for reproducibility.
+    Current0/2 summary remains admission-confounded and excluded from
+    meaningful capability comparisons. Pipeline fixes pending; no new run,
+    model/provider lookup, large transfer or monitoring performed.
+
+---------------------------------------------------------------------
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
@@ -3352,6 +3528,15 @@ I-008 | 2026-10-09 | Codex | Provider screening matrix with explicit task-fit,
       access, usage-accounting, loop/error-recovery and clean success results.
       Value: make broad candidate coverage/exclusions reproducible; cost:
       bounded probes/B0 slices; status: backlog, D-033 preference recorded.
+I-009 | 2026-10-09 | Codex | Evaluate shared binary-aware reader feedback:
+      concise text-only rejection vs bounded byte-preserving representation.
+      Value: avoid raw ELF/JSON expansion without misleading evidence loss;
+      cost: offline integration checks; status: policy choice pending D-036.
+I-010 | 2026-10-09 | Codex | Save immutable validated kernel/runtime/image
+      artifacts with provenance and startup gates; always boot fresh guests.
+      Value: reduce recurring CPU-only setup time without state leakage;
+      cost: private cache packaging/input validation; status: backlog,
+      current NIM ZIP has public binaries but no reusable VM images.
 (Add ideas here freely; promote to a Decision only when committed.)
 
 ---------------------------------------------------------------------

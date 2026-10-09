@@ -1,0 +1,96 @@
+{
+  "archive_sha256": "eb79444400e9c661ad564a3be6fbc57cbab99f7d01e03893294c2dc890c40678",
+  "archive_bytes": 53245,
+  "targets": [
+    {
+      "episode_id": "3b8b1a76cfd68ad9",
+      "program_id": "pilot-001",
+      "output_utf8_bytes": 12924,
+      "output_chars": 12298,
+      "nul_chars": 10842,
+      "replacement_chars": 313,
+      "feedback_json_bytes": 70090,
+      "unicode_escape_count": 11536,
+      "guard_estimate_reproduced": 70750,
+      "actual_next_tokens": null,
+      "transcript_matches_checkpoint": true,
+      "tokens_used": 357
+    },
+    {
+      "episode_id": "ecc0a4c4eddc04d0",
+      "program_id": "pilot-002",
+      "output_utf8_bytes": 12929,
+      "output_chars": 12300,
+      "nul_chars": 10834,
+      "replacement_chars": 314,
+      "feedback_json_bytes": 70074,
+      "unicode_escape_count": 11532,
+      "guard_estimate_reproduced": 70734,
+      "actual_next_tokens": null,
+      "transcript_matches_checkpoint": true,
+      "tokens_used": 357
+    }
+  ],
+  "api_usage": [
+    {
+      "artifact": "api/001-probe-shell-response.json",
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "prompt": 335,
+      "completion": 18,
+      "reasoning_tokens": 0
+    },
+    {
+      "artifact": "api/002-probe-multiple-response.json",
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "prompt": 341,
+      "completion": 31,
+      "reasoning_tokens": 0
+    },
+    {
+      "artifact": "api/003-probe-feedback_reader-response.json",
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "prompt": 413,
+      "completion": 18,
+      "reasoning_tokens": 0
+    },
+    {
+      "artifact": "api/004-probe-submit_format-response.json",
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "prompt": 341,
+      "completion": 20,
+      "reasoning_tokens": 0
+    },
+    {
+      "artifact": "api/005-probe-long_output-response.json",
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "prompt": 3414,
+      "completion": 18,
+      "reasoning_tokens": 0
+    },
+    {
+      "artifact": "api/006-probe-fixed_seed_repeat-response.json",
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "prompt": 335,
+      "completion": 18,
+      "reasoning_tokens": 0
+    },
+    {
+      "artifact": "api/007-3b8b1a76cfd68ad9-response.json",
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "prompt": 339,
+      "completion": 18,
+      "reasoning_tokens": 0
+    },
+    {
+      "artifact": "api/008-ecc0a4c4eddc04d0-response.json",
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "prompt": 339,
+      "completion": 18,
+      "reasoning_tokens": 0
+    }
+  ],
+  "members": 43,
+  "all_scope_tokens": 6016,
+  "same_adapter_source": true,
+  "interpretation": "Escaped binary feedback expansion and admission stops confirmed; actual context fit/task capability unknown."
+}

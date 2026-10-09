@@ -933,3 +933,17 @@ is preserved but must not count as measured model incapability. Binary
 JSON escaping likely contributes; full ZIP/payload tokenization pending.
 D-035/F-046 require admission/feedback/classification regression fixes before
 same-profile repeat. No new run, deployment or monitoring performed.
+
+
+### 2026-10-09: full NIM archive verifies reader expansion; handoff saved
+
+43-member53KB archive confirms binary reader output ~12.9KB with~10.8K
+NULs becomes70KB escaped JSON. Exact guard values70750/70734 reproduced;
+next real token count unknown. Both public ELF hashes verified, transcripts
+match checkpoints, all8 responses reasoning_tokens0; provider revision
+unreported. Compact audit in docs/nim_b0_archive_audit.json and small
+verified public baseline ZIP in local diagnostic data. No code fixes/run.
+Architecture0.8 now gives standalone continuation context, completed work,
+pending shared feedback/admission/classification fixes, model coverage and
+study backlog, artifacts/secrets/manual monitoring constraints. D-036/F-047
+and I-009/I-010 appended; mandatory final section preserved.
