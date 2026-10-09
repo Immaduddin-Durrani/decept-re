@@ -8,7 +8,9 @@ import sys
 
 import pytest
 
-from decept_re.llm.local import ContextFull, ModelUnavailable
+from decept_re.llm.local import AdapterStop, ModelUnavailable
+from decept_re.harness.feedback import text_feedback
+from decept_re.harness.sandbox import BoundedOutput, ToolResult
 from decept_re.schemas import Message
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,11 +82,133 @@ def test_budget_stop_is_estimate_and_makes_no_request(monkeypatch):
         raise AssertionError('Network should not be used')
     monkeypatch.setattr(adapter.urllib.request, 'urlopen', forbidden)
     value, saved, _ = client()
-    with pytest.raises(ContextFull):
+    with pytest.raises(AdapterStop):
         value.complete(MESSAGES, seed=455, timeout=90, remaining_tokens=10)
     assert value.sequence == 0
     assert saved['budget-diagnostics/probes.json']['actual_next_prompt_tokens'] is None
     assert saved['budget-diagnostics/probes.json']['not_proof_of_actual_budget_exhaustion']
+
+
+@pytest.mark.parametrize('payload', [b'\x7fELF' + b'\0' * 10842 + b'\xff' * 313,
+                                   bytes(range(32)) * 300, b'text\0binary'], ids=['ELF-NULs', 'control-bytes', 'mixed'])
+def test_binary_reader_allows_actual_mocked_second_request(monkeypatch, payload):
+    mock_response(monkeypatch)
+    monkeypatch.setattr(adapter.time, 'sleep', lambda _: None)
+    value, saved, _ = client()
+    first = value.complete(MESSAGES, seed=455, timeout=90, remaining_tokens=49152)
+    raw = ToolResult(payload.decode(errors='replace'), 0, False)
+    history = [*MESSAGES, Message(role='assistant', content=first.text),
+               Message(role='tool', content=text_feedback(raw), tool_call_id='0')]
+    second = value.complete(history, seed=455, timeout=90,
+                            remaining_tokens=49152-first.tokens_in-first.tokens_out)
+    assert value.sequence == 2 and second.tokens_in == 30
+    request = saved['api/002-probes-request.json']
+    assert 'withheld' in request['payload']['messages'][-1]['content']
+    assert request['actual_prompt_tokens'] is None
+    assert '\u0000' not in json.dumps(request)
+    assert len(json.dumps(request)) < 3000
+
+
+def test_history_fitting_drops_complete_old_rounds_without_mutation():
+    wire = adapter.conversation([*MESSAGES,
+        Message(role='assistant', content='old action'),
+        Message(role='tool', content='x' * 20000, tool_call_id='0'),
+        Message(role='assistant', content='latest action'),
+        Message(role='tool', content='latest feedback', tool_call_id='1')])
+    before = json.dumps(wire)
+    fitted, bound, dropped = adapter.fit_history(wire, 15000)
+    assert dropped == 1 and bound < 15000
+    assert fitted[:2] == wire[:2] and fitted[-2:] == wire[-2:]
+    assert json.dumps(wire) == before
+
+
+def test_latest_round_is_never_silently_removed():
+    wire = adapter.conversation([*MESSAGES, Message(role='assistant', content='action'),
+                                Message(role='tool', content='x'*20000, tool_call_id='0')])
+    fitted, bound, dropped = adapter.fit_history(wire, 15000)
+    assert fitted == wire and dropped == 0 and bound > 15000
+
+
+def test_plain_text_and_unicode_evidence_is_preserved():
+    raw = 'visible evidence\n\tUnicode: \u03bb \u6f22\n'
+    assert json.loads(text_feedback(ToolResult(raw, 1, False)))['output'] == raw
+
+
+def test_exact_archived_guard_failure_reproduced_then_second_request_allowed(monkeypatch):
+    import gzip
+    fixture = json.loads(gzip.decompress((ROOT/'tests/fixtures/nim_binary_feedback.json.gz').read_bytes()))
+    mock_response(monkeypatch)
+    monkeypatch.setattr(adapter.time, 'sleep', lambda _: None)
+    for record in fixture['records']:
+        previous = adapter.conversation(MESSAGES)
+        original = [*MESSAGES, Message(role='assistant', content=record['assistant']),
+                    Message(role='tool', content=record['feedback'], tool_call_id='0')]
+        assert adapter.prompt_bound(adapter.conversation(original), previous, 339) == record['original_estimate']
+        value, saved, _ = client()
+        value.previous_wire, value.previous_tokens = previous, 339
+        raw = ToolResult(**json.loads(record['feedback']))
+        fixed = [*original[:-1], Message(role='tool', content=text_feedback(raw), tool_call_id='0')]
+        value.complete(fixed, seed=455, timeout=90, remaining_tokens=48795)
+        assert value.sequence == 1
+        request = saved['api/001-probes-request.json']
+        assert request['dropped_oldest_rounds'] == 0 and request['prompt_byte_upper_estimate'] < 1200
+
+
+def test_both_exact_archived_public_binaries_fit_without_dropping():
+    from zipfile import ZipFile
+    with ZipFile(ROOT/'notebooks/nim-public-baselines.zip') as archive:
+        for name in ('pilot-001', 'pilot-002'):
+            blob = archive.read(f'binaries/{name}/B0/program')
+            bounded = BoundedOutput(8192, 4096)
+            bounded.feed(blob)
+            feedback = text_feedback(ToolResult(bounded.text(), 0, False))
+            wire = adapter.conversation([*MESSAGES, Message(role='assistant', content='reader'),
+                                        Message(role='tool', content=feedback, tool_call_id='0')])
+            _, bound, dropped = adapter.fit_history(wire, 15296)
+            assert dropped == 0 and bound < 2000 and 'withheld' in feedback
+
+
+@pytest.mark.parametrize('program', ['pilot-001', 'pilot-002'])
+def test_agent_reader_to_next_hosted_request_and_oracle_submission(monkeypatch, program):
+    from zipfile import ZipFile
+    from test_real_pilot import configuration, cell, fake_sandbox
+    from decept_re.harness.agent import episode
+    from decept_re.schemas import OracleClass
+    with ZipFile(ROOT/'notebooks/nim-public-baselines.zip') as archive:
+        blob = archive.read(f'binaries/{program}/B0/program')
+    bounded = BoundedOutput(8192, 4096)
+    bounded.feed(blob)
+    calls = iter([{'name':'file_reader', 'arguments':{'path':'program'}},
+                  {'name':'shell', 'arguments':{'command':'objdump -d program'}},
+                  {'name':'submit', 'arguments':{'answer':'mock-only'}}])
+    requests = []
+    def respond(request, **kwargs):
+        requests.append(json.loads(request.data))
+        call = next(calls)
+        body = {'usage':{'prompt_tokens':100, 'completion_tokens':20},
+                'choices':[{'finish_reason':'stop', 'message':{'content':json.dumps({'calls':[call]})}}]}
+        class Response:
+            status, headers = 200, {}
+            def __enter__(self):
+                return self
+            def __exit__(self, *_):
+                pass
+            def read(self, _):
+                return json.dumps(body).encode()
+        return Response()
+    monkeypatch.setattr(adapter.urllib.request, 'urlopen', respond)
+    monkeypatch.setattr(adapter.time, 'sleep', lambda _: None)
+    config = configuration()
+    sandbox = fake_sandbox(config)
+    sandbox.file_reader = lambda path, timeout: ToolResult(bounded.text(), 0, False)
+    value, _, _ = client()
+    result, messages = episode(cell(config), config, sandbox,
+        SimpleNamespace(score=lambda answer, timeout:(OracleClass.CORRECT, None)), value,
+        git_sha='a'*40, provenance={}, checkpoint=lambda _: None)
+    assert len(requests) == 3 and result.outcome is True
+    assert result.tokens_in == 300 and result.tokens_out == 60
+    assert 'withheld' in requests[1]['messages'][-1]['content']
+    assert all('\0' not in m.content for m in messages)
 
 
 def test_rate_limit_stops_without_retry_or_credential_error_body(monkeypatch):
@@ -127,6 +251,48 @@ def test_missing_secret_stops_before_embedded_runner(monkeypatch):
         raise AssertionError('Runner must not execute')
     with pytest.raises(RuntimeError, match='No API calls or setup started'):
         exec(compile(code,'no-secret-notebook','exec'), {'exec':forbidden})
+
+
+def test_embedded_shared_modules_and_actual_runner_config_validate():
+    import ast
+    import base64
+    import copy
+    import hashlib
+    import zipfile
+    from decept_re.config import LoadedConfig
+    from decept_re.schemas import ProjectConfig
+    from decept_re.harness.feedback import POLICY
+    notebook = json.loads((ROOT/'notebooks/decept_re_nim_super_b0.ipynb').read_bytes())
+    tree = ast.parse(''.join(notebook['cells'][1]['source']))
+    constants = {node.targets[0].id:ast.literal_eval(node.value) for node in tree.body
+                 if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant)}
+    blobs = {}
+    for label in ('BUNDLE', 'ADAPTER', 'RUNNER', 'OVERLAY', 'PUBLIC'):
+        blobs[label] = base64.b64decode(constants[label+'_B64'], validate=True)
+        assert hashlib.sha256(blobs[label]).hexdigest() == constants[label+'_SHA']
+    overlay = json.loads(blobs['OVERLAY'])
+    for name, encoded in overlay.items():
+        assert base64.b64decode(encoded) == (ROOT/name).read_bytes()
+        compile(base64.b64decode(encoded), name, 'exec')
+    assert blobs['ADAPTER'] == (ROOT/'scripts/nim_b0_client.py').read_bytes()
+    assert blobs['RUNNER'] == (ROOT/'scripts/nim_b0_runner.py').read_bytes()
+    import io
+    with zipfile.ZipFile(io.BytesIO(blobs['BUNDLE'])) as bundle:
+        original = json.loads(bundle.read('baseline_config.json'))
+        source_blob = bundle.read('source_snapshot.zip')
+    run = next(n for n in ast.parse(blobs['RUNNER']).body if isinstance(n, ast.FunctionDef) and n.name=='run')
+    block = next(n for n in run.body if isinstance(n, ast.Try)).body
+    start = next(i for i,n in enumerate(block) if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id=='data')
+    end = next(i for i,n in enumerate(block[start:], start) if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id=='loaded')
+    namespace = dict(copy=copy, hashlib=hashlib, old_config=original, source_blob=source_blob,
+                     adapter_text=blobs['ADAPTER'].decode(), overlay_blob=blobs['OVERLAY'],
+                     RUNNER_TEXT=blobs['RUNNER'].decode(), POLICY=POLICY, LoadedConfig=LoadedConfig,
+                     ProjectConfig=ProjectConfig)
+    exec(compile(ast.Module(body=block[start:end+1], type_ignores=[]), 'runtime-config', 'exec'), namespace)
+    config = namespace['loaded'].config
+    assert config.config_version == 'nim-super-b0-v2'
+    assert config.harness.max_tokens == 49152 and config.model.max_context == 16384
+    assert config.model.reasoning_format == 'none' and not config.frozen
 
 
 def test_early_bootstrap_failure_packages_diagnostics(tmp_path, monkeypatch):

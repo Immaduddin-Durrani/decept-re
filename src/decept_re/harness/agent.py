@@ -1,14 +1,14 @@
 """Real model loop shared by independent pilot workers; no model-specific logic."""
 
 from datetime import datetime, timezone
-import json
 import time
 
-from ..llm.local import ContextFull, ModelUnavailable
+from ..llm.local import AdapterStop, ContextFull, ModelUnavailable
 from ..oracle.runner import OracleError
 from ..schemas import EpisodeCheckpoint, InfraError, Message, ResultRow, derived_outcome
 from .sandbox import SandboxUnavailable, ToolRejected
 from .tools import AgentTools
+from .feedback import text_feedback
 
 
 def now():
@@ -79,13 +79,7 @@ def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, check
                                     else "submitted_wrong"
                                 )
                         else:
-                            output = json.dumps(
-                                {
-                                    "output": result.output,
-                                    "returncode": result.returncode,
-                                    "timed_out": result.timed_out,
-                                }
-                            )
+                            output = text_feedback(result)
                     except ToolRejected:
                         output = "Tool request rejected."
                     messages.append(Message(role="tool", content=output, tool_call_id=call.id))
@@ -104,6 +98,9 @@ def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, check
             )
             if termination.startswith("submitted_"):
                 break
+    except AdapterStop:
+        termination = "infra_error"
+        infra = InfraError(error_class="other", message="adapter_guard_stop: see admission diagnostics; excluded from model outcomes.")
     except ContextFull:
         termination = "budget_tokens"
     except (ModelUnavailable, SandboxUnavailable, OracleError, OSError):

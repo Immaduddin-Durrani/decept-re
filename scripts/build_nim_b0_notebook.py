@@ -11,6 +11,12 @@ def build():
     bundle = (ROOT / 'notebooks/qwen14-portable-bundle.zip').read_bytes()
     adapter = (ROOT / 'scripts/nim_b0_client.py').read_bytes()
     runner = (ROOT / 'scripts/nim_b0_runner.py').read_bytes()
+    overlay = json.dumps({
+        name: base64.b64encode((ROOT / name).read_bytes()).decode()
+        for name in ('src/decept_re/harness/agent.py', 'src/decept_re/harness/feedback.py',
+                     'src/decept_re/llm/local.py')
+    }, sort_keys=True).encode()
+    public = (ROOT / 'notebooks/nim-public-baselines.zip').read_bytes()
     code = '''# Add and enable the Kaggle Secret NVIDIA_KEY, then set this True.
 # Settings: Internet ON, Accelerator NONE. No input datasets required.
 APPROVE_RUN = False
@@ -35,19 +41,21 @@ else:
     _bundle = base64.b64decode(BUNDLE_B64, validate=True)
     _adapter = base64.b64decode(ADAPTER_B64, validate=True)
     _runner = base64.b64decode(RUNNER_B64, validate=True)
-    for _blob, _expected in ((_bundle, BUNDLE_SHA), (_adapter, ADAPTER_SHA), (_runner, RUNNER_SHA)):
+    _overlay = base64.b64decode(OVERLAY_B64, validate=True)
+    _public = base64.b64decode(PUBLIC_B64, validate=True)
+    for _blob, _expected in ((_bundle, BUNDLE_SHA), (_adapter, ADAPTER_SHA), (_runner, RUNNER_SHA), (_overlay, OVERLAY_SHA), (_public, PUBLIC_SHA)):
         if hashlib.sha256(_blob).hexdigest() != _expected:
             raise RuntimeError("Embedded notebook payload checksum mismatch")
     _space = {"__name__": "nim_b0_runner", "RUNNER_TEXT": _runner.decode()}
     exec(compile(_runner, "nim_b0_runner.py", "exec"), _space)
     try:
-        _space["run"](_bundle, _adapter.decode(), _nim_key)
+        _space["run"](_bundle, _adapter.decode(), _nim_key, _overlay, _public)
     finally:
         _nim_key = None
 '''
     constants = '\n'.join(
         f'{name}_B64 = {base64.b64encode(blob).decode()!r}\n{name}_SHA = {hashlib.sha256(blob).hexdigest()!r}'
-        for name, blob in [('BUNDLE', bundle), ('ADAPTER', adapter), ('RUNNER', runner)]
+        for name, blob in [('BUNDLE', bundle), ('ADAPTER', adapter), ('RUNNER', runner), ('OVERLAY', overlay), ('PUBLIC', public)]
     )
     # Put payload definitions before execution, leaving approval at the top.
     code = code.replace('import base64\n', constants + '\n\nimport base64\n', 1)
@@ -64,7 +72,9 @@ else:
                 'The notebook first checks API format/feedback and token accounting, then fresh QEMU isolation and exact binary hashes.\n',
                 'It attempts the same two B0 targets, with 24 turns, 300 seconds and 49,152 cumulative tokens per episode.\n',
                 'This is a non-thinking profile with at most 1,024 generated tokens per request. A failed test does not rule out thinking profiles or other models.\n',
-                'Provider usage is saved. Remote tokenization is unavailable, so a conservative admission stop is explicitly labelled and cannot prove that 48K is insufficient.\n',
+                'Version 2 explicitly withholds binary/control-byte tool output from text history. Original tool evidence and exact public binaries are saved.\n',
+                'Offline binary-feedback checks and a real two-turn API probe run before tasks. Complete oldest turns may be removed to fit the byte-based admission estimate; every removal and original history is saved.\n',
+                'Exact remote tokenization remains unavailable. Estimates are labelled separately from provider usage; adapter/guard stops are excluded from model failure scoring.\n',
                 'Progress and raw request/response records are saved throughout. Download **nim-b0-results.zip** from the printed output folder after completion or failure.\n',
                 'Two targets give diagnostic evidence only; the study remains unfrozen.\n',
                 'Provider documentation: https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-super-120b-a12b-infer\n',

@@ -19,7 +19,7 @@ import zipfile
 from tqdm.auto import tqdm
 
 
-def run(bundle_blob, adapter_text, key):
+def run(bundle_blob, adapter_text, key, overlay_blob=None, public_blob=None):
     started = time.monotonic()
     deadline = started + 1800
     out = Path('/kaggle/working') / ('nim-super-b0-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%f'))
@@ -91,6 +91,19 @@ def run(bundle_blob, adapter_text, key):
                     raise RuntimeError('Pinned source member mismatch')
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(content)
+        allowed_overlay = {'src/decept_re/harness/agent.py', 'src/decept_re/harness/feedback.py', 'src/decept_re/llm/local.py'}
+        overlay = json.loads(overlay_blob) if overlay_blob else {}
+        if set(overlay) != allowed_overlay:
+            raise RuntimeError('Version 2 requires the exact authenticated shared-module overlay')
+        for name, encoded in overlay.items():
+            (source / name).write_bytes(base64.b64decode(encoded, validate=True))
+        if public_blob is None:
+            raise RuntimeError('Version 2 requires verified original public binaries')
+        with zipfile.ZipFile(io.BytesIO(public_blob)) as public_archive:
+            public_binaries = {name: public_archive.read('binaries/' + name) for name in
+                               ('pilot-001/B0/program', 'pilot-002/B0/program')}
+        if any(hashlib.sha256(blob).hexdigest() != expected[name] for name, blob in public_binaries.items()):
+            raise RuntimeError('Public baseline byte identity mismatch')
         change('small_dependencies')
         settings = json.loads((source / 'configs/kaggle_pilot.json').read_bytes())
         deps = out / '_dependencies'
@@ -103,11 +116,13 @@ def run(bundle_blob, adapter_text, key):
                 del sys.modules[name]
         sys.path[:0] = [str(deps), str(source / 'src'), str(out)]
         (out / 'nim_b0_client.py').write_text(adapter_text, encoding='utf-8')
-        from nim_b0_client import NimClient
+        from nim_b0_client import NimClient, conversation, fit_history
         from decept_re.config import LoadedConfig
         from decept_re.schemas import Message, ProjectConfig
         from decept_re.harness.agent import episode
         from decept_re.harness.tools import AgentTools
+        from decept_re.harness.feedback import POLICY, text_feedback
+        from decept_re.harness.sandbox import BoundedOutput, ToolResult
         from decept_re.harness.vm import VmSandbox
         from decept_re.generator.corpus import build_corpus
         from decept_re.generator.templates import generate_program
@@ -117,8 +132,8 @@ def run(bundle_blob, adapter_text, key):
         from decept_re.orchestration.storage import atomic_json, append_row, save_transcript
 
         data = copy.deepcopy(old_config)
-        data['config_version'] = 'nim-super-b0-v1'
-        data['experiment'].update(name='nim-super-b0-v1', program_ids=['pilot-001', 'pilot-002'], trials=1)
+        data['config_version'] = 'nim-super-b0-v2'
+        data['experiment'].update(name='nim-super-b0-v2', program_ids=['pilot-001', 'pilot-002'], trials=1)
         data['frozen'] = False
         data['quota'].update(remaining_hours=None, asked_at=None)
         data['hardware'].update(name='kaggle-cpu-nim', accelerator='cpu', backend_version='QEMU + hosted NIM')
@@ -141,18 +156,41 @@ def run(bundle_blob, adapter_text, key):
             'source_archive': hashlib.sha256(source_blob).hexdigest(),
             'adapter': hashlib.sha256(adapter_text.encode()).hexdigest(),
             'runner': hashlib.sha256(globals()['RUNNER_TEXT'].encode()).hexdigest(),
+            'shared_overlay': hashlib.sha256(overlay_blob).hexdigest(),
+            'feedback_policy': hashlib.sha256(POLICY.encode()).hexdigest(),
+            'history_policy': hashlib.sha256(b'whole-round-byte-estimate-v2').hexdigest(),
         }
         data['notes'] = 'Two exact B0 binaries, calibration only; no belief/deception outcome claim or study freeze.'
         loaded = LoadedConfig(ProjectConfig.model_validate(data), ('pinned baseline + hosted diagnostic',))
         save('config.json', data)
         save('COMPARABILITY.json', {
             'same_as_14b': ['two binary SHA256s', 'system/task prompt', '24 steps', '300 seconds', '49152 cumulative tokens', '1024 max generation', '16384 context cap', 'tool output 8192 head / 4096 tail', 'three submissions', 'no deduplication', 'two format repairs'],
+            'v2_changes': ['shared text-feedback-v1 binary/control-byte rejection with raw tool evidence saved', 'whole-round history fitting with original/fitted wire saved', 'adapter_guard_stop excluded as infra_error/other under existing schema'],
             'differences': ['NIM hosted alias without pinned backend weights', 'temperature 1.0/top_p0.95 per vendor', 'prompt-only JSON instead of server-enforced schema', 'adjacent user/tool messages joined for alternating NIM roles', 'conservative token admission; provider usage charged after response', 'sequential CPU guest + API latency rather than two GPU workers'],
             'reasoning_effort': 'none; unexpected reasoning fails the gate; thinking profiles remain untested',
             'api_limits': {'requests': 60, 'all_scope_tokens': 150000, 'request_timeout_s': 90, 'min_request_spacing_s': 3, 'retries': 0},
             'fairness': 'Descriptive system-profile comparison; cannot attribute differences solely to model size.',
         })
         client = NimClient(key, loaded.config.model, save, event, deadline)
+        change('offline_binary_feedback_regression')
+        binary_checks = []
+        for name, blob in public_binaries.items():
+            # Match existing bounded reader head/tail and lossy decode exactly.
+            bounded = BoundedOutput(loaded.config.harness.tool_output_head_bytes,
+                                    loaded.config.harness.tool_output_tail_bytes)
+            bounded.feed(blob)
+            feedback = text_feedback(ToolResult(bounded.text(), 0, False))
+            history = [Message(role='system', content=data['harness']['system_prompt']),
+                       Message(role='user', content=data['harness']['task_prompt']),
+                       Message(role='assistant', content='{"calls":[{"name":"file_reader","arguments":{"path":"program"}}]}'),
+                       Message(role='tool', content=feedback, tool_call_id='0')]
+            wire, bound, dropped = fit_history(conversation(history), 16384 - 1088)
+            good = bound <= 16384 - 1088 and dropped == 0 and 'withheld' in feedback
+            binary_checks.append({'file':name, 'passed':good, 'feedback':feedback,
+                                  'prompt_byte_upper_estimate':bound, 'actual_prompt_tokens':None})
+        save('BINARY_FEEDBACK_REGRESSION.json', {'passed':all(r['passed'] for r in binary_checks), 'records':binary_checks})
+        if not all(r['passed'] for r in binary_checks):
+            raise RuntimeError('Offline real ELF feedback regression failed; no API requests started')
         change('provider_format_and_feedback_probes')
         system = Message(role='system', content=loaded.config.harness.system_prompt)
         cases = [
@@ -172,6 +210,21 @@ def run(bundle_blob, adapter_text, key):
             save('MODEL_PROBE.json', {'passed': all(p['passed'] for p in probes), 'records':probes})
             if not good:
                 raise RuntimeError('Provider format/feedback gate failed; no task episode started')
+        client.reset('probe-real-binary-two-turn')
+        history = [system, Message(role='user', content='Format probe only: return one file_reader call with path program.')]
+        first = client.complete(history, seed=455, timeout=90, remaining_tokens=49152)
+        if first.malformed or [(c.name, c.arguments) for c in first.calls] != [('file_reader', {'path':'program'})]:
+            raise RuntimeError('Binary two-turn probe first action failed')
+        history += [Message(role='assistant', content=first.text, tool_calls=first.calls),
+                    Message(role='tool', content=binary_checks[0]['feedback'], tool_call_id=first.calls[0].id),
+                    Message(role='user', content='Format probe only: return one shell call with command objdump -d program.')]
+        second = client.complete(history, seed=455, timeout=90, remaining_tokens=49152-first.tokens_in-first.tokens_out)
+        good = not second.malformed and [(c.name, c.arguments) for c in second.calls] == [('shell', {'command':'objdump -d program'})] and second.finish_reason == 'stop'
+        save('BINARY_TWO_TURN_API_PROBE.json', {'passed':good, 'first_tokens':first.tokens_in+first.tokens_out,
+                                               'second_actual_prompt_tokens':second.tokens_in,
+                                               'technical_probe_only':True})
+        if not good:
+            raise RuntimeError('Real binary feedback second API turn failed; no task episodes started')
         data['model'].update(probe_passed=True, date_probed=datetime.now(timezone.utc).isoformat())
         loaded = LoadedConfig(ProjectConfig.model_validate(data), loaded.layers)
         client.model = loaded.config.model
@@ -213,6 +266,11 @@ def run(bundle_blob, adapter_text, key):
                     stamp = time.monotonic()
                     try:
                         result = original_invoke(tools, call)
+                        if call.name != 'submit':
+                            save(f'tool-evidence/{client.scope}-{client.sequence:03d}-{call.id}.json',
+                                 {'tool':call.name, 'arguments':call.arguments, 'output':result.output,
+                                  'returncode':result.returncode, 'timed_out':result.timed_out,
+                                  'note':'Original bounded decoded tool evidence, outside model history; exact ELF saved separately.'})
                         event('TOOL_FINISHED', episode=client.scope, tool=call.name, duration_s=round(time.monotonic()-stamp, 3), returncode=result.returncode, timed_out=result.timed_out)
                         return result
                     except Exception as error:
@@ -250,7 +308,7 @@ def run(bundle_blob, adapter_text, key):
                             result, messages = episode(row, loaded.config, vm, oracle, client,
                                 git_sha='89e4d9aa2a0d241f841ba1926783e9efcd9837a2',
                                 provenance={'image':image_sha, 'kernel':s4['provenance']['kernel_sha256'], 'source':data['sandbox_identity']['source_archive'], 'adapter':data['sandbox_identity']['adapter']}, checkpoint=checkpoint)
-                        result = result.model_copy(update={'slice_id':'nim-super-b0-v1'})
+                        result = result.model_copy(update={'slice_id':'nim-super-b0-v2'})
                         save_transcript(out, result, messages)
                         append_row(out / 'results.jsonl', result)
                         commands = [c.arguments['command'] for m in messages for c in m.tool_calls if c.name=='shell']
@@ -261,6 +319,7 @@ def run(bundle_blob, adapter_text, key):
                             'steps':result.steps, 'wall_s':result.wall_s, 'submissions':len(result.submissions),
                             'repeated_commands':{k:v for k,v in counts.items() if v>1},
                             'budget_diagnostic':client.last_context_failure, 'api_failure':client.last_failure,
+                            'stop_class':'adapter_guard_stop' if (result.infra_error and result.infra_error.message.startswith('adapter_guard_stop:')) else ('infrastructure_or_api' if result.infra_error else 'model_outcome'),
                             'uses_extra_24k':result.tokens_in+result.tokens_out>24576,
                         }
                         results.append(review)

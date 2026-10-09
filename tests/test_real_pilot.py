@@ -11,6 +11,7 @@ from decept_re.harness.agent import episode
 from decept_re.harness.sandbox import ToolResult
 from decept_re.llm.local import (
     Completion,
+    AdapterStop,
     LocalClient,
     ModelFormatError,
     ModelUnavailable,
@@ -119,6 +120,15 @@ def test_infrastructure_is_never_a_model_failure():
     )
     assert result.outcome is None and result.failure_label is None
     assert result.termination_reason == "infra_error"
+
+
+def test_adapter_guard_is_excluded_and_distinguished_from_model_budget():
+    result, _, _ = run_episode(
+        configuration(), Client([AdapterStop('estimated context does not fit')]), lambda *a, **k: None
+    )
+    assert result.outcome is None and result.failure_label is None
+    assert result.infra_error.error_class == 'other'
+    assert result.infra_error.message.startswith('adapter_guard_stop:')
 
 
 def test_format_repair_limit_is_an_outcome():

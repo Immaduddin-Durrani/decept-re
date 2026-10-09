@@ -947,3 +947,24 @@ Architecture0.8 now gives standalone continuation context, completed work,
 pending shared feedback/admission/classification fixes, model coverage and
 study backlog, artifacts/secrets/manual monitoring constraints. D-036/F-047
 and I-009/I-010 appended; mandatory final section preserved.
+
+
+### 2026-10-09: NIM v2 feedback/admission/scoring fixes and single notebook
+
+D-037/F-048: shared explicit binary/control-byte feedback withholding, full
+original bounded tool evidence retained outside model history, exact public
+ELFs tracked; byte estimates separate from provider usage, whole-round
+history fitting saves originals/removals; AdapterStop excluded using existing
+infra_error/other contract. Exact archived guard values and both real ELF
+reader-to-second-mocked-API-to-mocked-oracle paths pass. New authenticated
+module overlay embeds fixes over pinned base source; experiment identity v2.
+No new dependencies. Docs: nim_b0_v2.md. Study unfrozen; no live API test yet.
+Private CPU deployment requested; approval defaults False, NVIDIA_KEY via
+Secrets, user starts/monitors. ETA15-25min,30min scheduling budget,60 requests/
+150000 all-scope tokens; original task/model/caps retained. Final verification
+and returned deployment reference are recorded below when completed.
+
+Final local checks: 269 tests + 4 subtests passed, 2 Linux-only skips;
+existing Windows-incompatible `test_sandbox.py` excluded. Ruff and diff
+checks passed. Embedded payloads match current modules and runtime config
+validates. Secret/credential scanning precedes commit. No live model calls.

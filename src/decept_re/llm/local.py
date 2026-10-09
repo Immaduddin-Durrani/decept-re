@@ -15,6 +15,10 @@ class ModelUnavailable(RuntimeError):
     pass
 
 
+class AdapterStop(ModelUnavailable):
+    """Admission/configuration stop, excluded from model outcome scoring."""
+
+
 class ModelFormatError(ValueError):
     pass
 

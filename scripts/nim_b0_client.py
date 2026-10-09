@@ -7,7 +7,7 @@ import urllib.error
 import urllib.request
 
 from decept_re.llm.local import (
-    Completion, ContextFull, ModelFormatError, ModelUnavailable, parse_calls,
+    AdapterStop, Completion, ModelFormatError, ModelUnavailable, parse_calls,
 )
 
 
@@ -38,6 +38,28 @@ def prompt_bound(wire, previous_wire=None, previous_tokens=None):
     return 512 + sum(len(m["content"].encode()) + 128 for m in wire)
 
 
+def fit_history(wire, limit, previous_wire=None, previous_tokens=None):
+    """Keep system/task and latest action/feedback; drop whole oldest rounds.
+
+    Original history is never mutated. Bounds are byte-based estimates,
+    not exact tokenizer counts. Recompute from scratch after any removal.
+    """
+    fitted = [dict(message) for message in wire]
+    dropped = 0
+    while True:
+        bound = prompt_bound(fitted, previous_wire, previous_tokens)
+        if bound <= limit:
+            return fitted, bound, dropped
+        starts = [i for i, m in enumerate(fitted) if m['role'] == 'assistant']
+        if len(starts) < 2:
+            return fitted, bound, dropped
+        # First system/task messages and latest complete round stay intact.
+        first, following = starts[:2]
+        del fitted[first:following]
+        dropped += 1
+        previous_wire = previous_tokens = None
+
+
 class NimClient:
     endpoint = "https://integrate.api.nvidia.com/v1/chat/completions"
 
@@ -59,10 +81,20 @@ class NimClient:
 
     def complete(self, messages, *, seed, timeout, remaining_tokens):
         self.last_context_failure = None
-        wire = conversation(messages)
-        bound = prompt_bound(wire, self.previous_wire, self.previous_tokens)
+        original_wire = conversation(messages)
+        limit = min(remaining_tokens, self.model.max_context - 64) - 1024
+        wire, bound, dropped = fit_history(original_wire, limit, self.previous_wire, self.previous_tokens)
+        admission = {
+            'policy': 'whole-round-byte-estimate-v2',
+            'prompt_byte_upper_estimate': bound, 'actual_next_prompt_tokens': None,
+            'previous_provider_prompt_tokens': self.previous_tokens,
+            'dropped_oldest_rounds': dropped,
+            'original_wire': original_wire, 'fitted_wire': wire,
+            'remaining_tokens': remaining_tokens, 'context_cap': self.model.max_context,
+        }
+        self.save(f'admission/{self.scope}-{self.sequence + 1:03d}.json', admission)
         allowance = min(1024, remaining_tokens - bound, self.model.max_context - bound - 64)
-        if allowance <= 0:
+        if bound > limit or allowance <= 0:
             self.last_context_failure = {
                 "reason": "conservative_admission_guard",
                 "prompt_upper_estimate": bound,
@@ -70,13 +102,15 @@ class NimClient:
                 "context_cap": self.model.max_context,
                 "actual_next_prompt_tokens": None,
                 "not_proof_of_actual_budget_exhaustion": True,
+                "stop_class": "adapter_guard_stop",
+                "dropped_oldest_rounds": dropped,
             }
             self.save(f"budget-diagnostics/{self.scope}.json", self.last_context_failure)
             self.event("ADMISSION_STOP", scope=self.scope, **self.last_context_failure)
-            raise ContextFull("Conservative admission guard; actual next count unknown")
+            raise AdapterStop("Admission estimate cannot fit protected history; actual next count unknown")
         if self.sequence >= 60 or self.total_tokens + bound + allowance > 150000:
             self.last_failure = "global_request_or_token_reserve"
-            raise ModelUnavailable("Global diagnostic API reserve reached")
+            raise AdapterStop("Global diagnostic API reserve reached")
         spacing = max(0.0, 3.0 - (time.monotonic() - self.last_request))
         available = min(timeout, self.deadline - time.monotonic() - 5) - spacing
         if available <= 1:
@@ -92,9 +126,10 @@ class NimClient:
             "reasoning_effort": "none",
         }
         self.save(name + "-request.json", {
-            "payload": payload, "prompt_upper_estimate": bound,
+            "payload": payload, "prompt_byte_upper_estimate": bound,
+            "actual_prompt_tokens": None, "dropped_oldest_rounds": dropped,
             "remaining_tokens": remaining_tokens,
-            "conversation_policy": "tool-to-user; adjacent user messages joined, no dedup",
+            "conversation_policy": "tool-to-user; whole oldest rounds fitted; original history saved, no dedup",
         })
         request = urllib.request.Request(
             self.endpoint, data=json.dumps(payload).encode(),
@@ -139,7 +174,9 @@ class NimClient:
             if not isinstance(text, str) or message.get("tool_calls"):
                 raise ModelUnavailable("Unexpected provider response protocol")
             if incoming > bound or outgoing > allowance:
-                raise ModelUnavailable("Provider exceeded admission estimate/generation cap")
+                raise AdapterStop("Provider exceeded admission estimate/generation cap")
+            if incoming + outgoing > remaining_tokens or incoming + outgoing + 64 > self.model.max_context:
+                raise AdapterStop("Observed provider usage exceeded configured task/context cap")
             self.previous_wire, self.previous_tokens = wire, incoming
             try:
                 calls, malformed = parse_calls(text), False

@@ -106,30 +106,35 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
       All8 responses explicitly report0 reasoning tokens. Hosted alias
       returned, exact deployed weight/backend revision still unspecified.
 
-    Implemented vs pending fix:
-    Current NIM adapter STILL has byte-as-token admission and no history
-    fitting; binary file_reader output is decoded as text then JSON-escaped.
-    Common agent maps ContextFull to budget_tokens/outcome=false. Those
-    are known diagnostic limitations, NOT fixed by this documentation.
-    Synthetic probes/tests passed but missed a real binary-reader second
-    turn. NIM capability, longer-context adequacy, thinking profile benefit
-    and comparative model performance remain unmeasured.
+    Implemented vs live validation (nim-super-b0-v2 / D-037):
+    Shared text-feedback-v1 explicitly withholds binary/control-byte or
+    replacement-character output from text history for reader AND shell.
+    Original bounded decoded tool evidence and exact public ELFs are saved
+    separately. Hosted adapter fits complete oldest rounds, protects task
+    and latest action/feedback, saves original/fitted wire and removals.
+    Byte-based estimates are explicitly separate from observed provider
+    usage; exact remote tokenizer remains unavailable. Estimates can still
+    stop a request that would actually fit. AdapterStop now yields excluded
+    infra_error/other with adapter_guard_stop diagnostic, not model failure.
+    Local ContextFull behavior remains unchanged. Exact archived feedback,
+    both original ELFs and reader -> second mocked API request -> oracle
+    submission are regression targets. New notebook embeds authenticated
+    shared-module overlay and public ELF bundle, with offline binary checks
+    and real two-turn API gate before tasks. Live v2 compatibility/task
+    success, longer-context adequacy and thinking benefit remain unmeasured.
 
     Immediate next work, in order:
-    1. Offline reproduce exact archived binary-reader feedback and guard;
-       add real two-turn binary/escaped/control-byte regression coverage.
-    2. Choose/version a shared binary-aware reader/feedback policy (text
-       tool should not flood history with raw ELF). Keep original binaries,
-       archived feedback/transcripts and relevant readable evidence. Do
-       not silently strip evidence, deduplicate or patch only one condition.
-    3. Implement trustworthy token/context admission and bounded history
-       handling, distinguishing estimates, real context limits, cumulative
-       limits, API errors and adapter stops. Correct diagnostic scoring so
-       admission/configuration stops are not normal capability failures.
-       Preserve old artifacts; new policy requires new identities/config.
-    4. Verify saved-wire format, actual token accounting and meaningful
-       next request offline/probes, then repeat same two B0 programs with
-       same Nemotron non-thinking profile. Success must be an accepted
+    1. V2 implementation/offline regressions are complete; guarded notebook
+       prepared for requested main push/private CPU deployment. See
+       docs/nim_b0_v2.md for behavior, limits and artifact contracts.
+    2. User enables NVIDIA_KEY and APPROVE_RUN=True and monitors the single
+       notebook. Offline ELF feedback, provider format/real two-turn API
+       gates and fresh CPU isolation must pass before task episodes.
+    3. Same two B0 programs and same non-thinking Super profile then run
+       automatically inside that approved notebook, with original task
+       caps/prompts and explicit new feedback/history/config identities.
+    4. Review saved wire, provider usage, stop classes and submissions
+       after user reports completion/failure. Success must be an accepted
        oracle submission, not valid JSON/working disassembly/completion.
     5. Only then compare thinking mode and other suitable free text/code/
        reasoning NIM models, record all exclusions/access limits, and use
@@ -146,10 +151,13 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     scripts/nim_b0_client.py: hosted adapter; nim_b0_runner.py: isolated
     two-B0 pipeline; build_nim_b0_notebook.py: embedded artifact builder;
     deploy_nim_b0_notebook.py: private CPU guarded deployment, no polling.
-    notebooks/decept_re_nim_super_b0.ipynb: deployed v1, known above issue.
+    notebooks/decept_re_nim_super_b0.ipynb: prepared v2, guarded upload
+    pending this checkpoint. Historical deployed v1 cannot assess capability.
+    notebooks/nim-public-baselines.zip tracks the small public ELF bundle.
     configs/models/nemotron3_super_nim_calibration.yaml: unfrozen profile.
-    tests/test_nim_b0.py:8 scoped adapter/guard/package tests; portable
-    recovery suite adds5 (13 passed before deployment, not real capability).
+    tests/test_nim_b0.py adds exact archive/ELF two-turn, fitting and
+    embedded-module/runtime-config checks. tests/fixtures/
+    nim_binary_feedback.json.gz stores public first-reader feedback only.
     docs/nim_b0_archive_audit.json: compact measured archive review.
     Original archive C:/Users/immad/Downloads/nim-b0-results.zip (53245B);
     original address archive and pilot-results.zip / pilot-results (1).zip
@@ -185,8 +193,9 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     output/time/resources. No weaker host shell fallback. Avoid large local
     model/runtime copies; reuse shared global CUDA/torch if local debug
     later needed. Preserve unrelated user .gitignore modification and
-    notebooks/decept_re_debug_pilot.ipynb. This turn authorizes archive
-    review/documentation/main push; no new test/deployment was started.
+    notebooks/decept_re_debug_pilot.ipynb. Current user request authorizes
+    implementing these fixes, main push and guarded Kaggle deployment.
+    No automatic inference launch or monitoring; user starts the notebook.
 
 ---------------------------------------------------------------------
 1. PROJECT SUMMARY
@@ -370,6 +379,7 @@ decept-re/
   data/                         gitignored except small fixtures
     binaries/ (built), manifests/, results/ (merged), transcripts/
   tests/                        unit + integration (mock LLM) tests
+    fixtures/nim_binary_feedback.json.gz  public archived reader regression
   docs/                         article notes, paper figures, AgentRE-Bench
                                 PR notes
     orchestration/              manifest builder, sharder, runner, merger,
@@ -642,6 +652,9 @@ Rules: one place for each thing. If you add a directory, add it here.
     admission plus diagnostic classification before repeating same model.
     Archive confirms ELF NUL-to-JSON expansion (~13KB to70KB), actual
     next prompt tokens still unknown. Exact public binaries salvaged.
+    V2 implementation now adds shared binary feedback, history fitting and
+    excluded adapter-stop scoring; live validation/rerun remains pending.
+    Original v1 data stay unchanged. See D-037 and docs/nim_b0_v2.md.
     API works; hosted solving capability remains untested. Study unfrozen.
     Section0.8 has current handoff, paths, constraints and ordered next work.
 
@@ -1096,6 +1109,12 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      model_format_error_limit, infra_error. Only infra_error is
      excluded and rerun; all others count as outcomes.
 10.6 Full transcripts saved (gz JSONL) per episode for later coding.
+     D-037 adds shared text-feedback-v1: reader/shell control-byte or
+     replacement-character output is explicitly withheld from model text
+     history; trusted hosted runner retains original bounded decoded output
+     separately and exact public ELF bytes. No path/sandbox weakening.
+     Hosted AdapterStop is infra_error/other with adapter_guard_stop and
+     null outcome/failure_label; local ContextFull behavior is unchanged.
 10.7 Per-episode isolated temp dir, resource limits (CPU time, memory,
      process count), no network.
 
@@ -2378,6 +2397,41 @@ D-036 | 2026-10-09 | Codex | related: F-047 / continuation handoff
 
 ---------------------------------------------------------------------
 ---------------------------------------------------------------------
+D-037 | 2026-10-09 | Codex | ACTIVE | related: nim-super-b0-v2 / base 2c61cdc
+  Area: shared feedback / hosted admission / diagnostic scoring
+  Decision: Shared text-feedback-v1 withholds binary control/replacement
+    characters for reader and shell, explicitly reporting withholding.
+    Keep original bounded decoded tool evidence outside model history and
+    exact public ELF bytes separately. Hosted adapter preserves system/task
+    and latest action/feedback, removes only complete oldest rounds, logs
+    original/fitted wire/removals, reserves1024 completion/64 context tokens.
+    Provider-count anchors plus added UTF8 byte/framing estimates remain
+    explicitly estimates, not exact tokenization; actual usage is checked
+    and charged. Unfit protected history/config guards raise AdapterStop,
+    recorded as infra_error/other with adapter_guard_stop, null outcomes.
+    Existing schema already supports this classification; no silent row
+    migration. Local ContextFull behavior and old evidence remain unchanged.
+  Reason: F-047 confirms actual70KB escaped feedback and byte-based stop.
+    User requests all fixes/tests plus same-profile rerun in one notebook,
+    main push and Kaggle deployment. Exact remote tokenizer unavailable;
+    conservative false stops remain possible and must stay excluded.
+  Alternatives: silently discard bytes, deduplicate, patch one arm, assume
+    bytes are observed tokens, increase cap, or count guard as model failure
+    (rejected). Byte-preserving binary-text representation deferred.
+  Impact: shared agent/feedback/exception module, NIM adapter/runner/builder,
+    tracked small public bundle and archived-feedback regression fixture.
+    New config v2 hashes base source plus authenticated allowlisted module
+    overlay and policies. No new dependency or private material committed.
+    Same model/non-thinking profile, two exact B0s, task prompt/caps preserved;
+    feedback/history policy changes prevent pooling old/new outcomes.
+    Guarded CPU notebook runs offline ELF checks, six probes plus two-turn
+    binary-feedback API probe, fresh isolation and two tasks. Defaults False;
+    user adds NVIDIA_KEY/runs/monitors. No automatic inference or GPU usage.
+    ETA15-25min,30min scheduling budget (not external whole-notebook kill),
+    max60 calls/150000 reported tokens,90s requests, no retry/fallback.
+    Actual API/task behavior remains unmeasured; study unfrozen.
+
+---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -3507,6 +3561,27 @@ F-047 | 2026-10-09 | Codex | related: F-046/D-036 / NIM archive review
     model/provider lookup, large transfer or monitoring performed.
 
 ---------------------------------------------------------------------
+---------------------------------------------------------------------
+F-048 | 2026-10-09 | Codex | related: D-037 / nim-super-b0-v2 / base 2c61cdc
+  Finding: Implemented shared binary-text feedback, explicit estimated vs
+    actual hosted usage, whole-round history fitting and excluded guard
+    scoring. Offline fixture reproduces archived70750/70734 guard estimates;
+    normalized feedback fits without dropping protected/latest turns.
+    Both exact public ELF mock episodes read binary, issue next hosted
+    request and receive mocked accepted oracle submission. These verify
+    plumbing only, not model solving. Embedded source/overlay/hash/config
+    validation, guard/missing-key and failure packaging are regression gates.
+  Evidence: tests/test_nim_b0.py, test_real_pilot.py and portable recovery;
+    tests/fixtures/nim_binary_feedback.json.gz; docs/nim_b0_v2.md. Local
+    Windows verification:269 tests +4 subtests passed,2 Linux-only skips;
+    existing Windows-incompatible test_sandbox.py excluded. Ruff/diff checks
+    passed; final details in docs/run_log.md. New v2 notebook has
+    one instructions cell and one guarded code cell; no large weights.
+  Consequence: Ready for requested main push/private CPU deployment after
+    final checks. Real two-turn API probe and baseline run remain user-run
+    gates. No API inference, GPU run, monitoring or capability claim here.
+    Existing v1 archive/results preserved, study remains unfrozen.
+
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------

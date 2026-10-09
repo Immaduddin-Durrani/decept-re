@@ -19,7 +19,8 @@ model:
     - Prompt-only JSON; strict parser and two shared format repairs, no hidden parser fallback.
     - Tool feedback becomes user content; adjacent user messages are joined for NIM alternation.
     - Hosted backend revision unavailable; raw response identity/usage recorded.
-    - Conservative admission estimate; a guard stop is not actual measured token exhaustion.
+    - Version 2 uses explicit binary/control-byte feedback rejection and whole-round history fitting.
+    - Byte-based admission estimates are distinct from actual provider usage; guard stops are excluded infrastructure outcomes.
     - API trial access and rate limits are account-specific and unverified until user launch.
   date_probed: null
   license: NVIDIA Nemotron Open Model License
