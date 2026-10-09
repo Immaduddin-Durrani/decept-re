@@ -264,7 +264,9 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     but actualcompiler emitsxor $0xbd,%al plusadd $0x6c,%eax. No modelepisode.
     V4parser supportsal/eax, actualguest-output regression passes. Reporting
     fix overwrites stalecompletedSUMMARY withsetup_failed/run_failed andpending
-    manifestIDs on exception.31relevanttests pass. Redeployment in progress.
+    manifestIDs on exception.31relevanttests pass. Fixpushedmain2f37c72,
+    Kaggleacceptedupdatedv4privateCPU notebook. No inference/monitoring;
+    userrerun required for actualscriptedguest/oracle and modeloutcomes.
     Defaultinference disabled, no monitoring; Linux/modelresults pending.
     Do not launch large matrix until real positive control
     and traces are reviewed. User unrelated.gitignore/debugnotebook untouched.
@@ -4240,6 +4242,15 @@ F-066 | 2026-10-10 | Codex | related: v3 realLinux callback failure / D-045
     explicitderivationfailedstatus and failureSUMMARY/pending reconstruction.
     Localvirtual success proves assistedinversion, not ELFdiscovery; thisrun
     cannot test modelability because scriptedgate failed first. Livepending.
+
+F-067 | 2026-10-10 | Codex | related: accepted v4 deployment / D-045
+  Finding: Fixpushedmain2f37c72; KaggleacceptedupdatedsameprivateCPU notebook,
+    inference disabled, no monitoring. Notebook467328bytes SHA256
+    45f7f7cb8b3fa746027a750ac131ccf3d4dc5ce0f5fe3a722508b0c3c9459ee7.
+    Realpublic-output parser regression and failure-summary tests passed,
+    31relatedtests total; secret/frozenSec24/Ruff/diffchecks pass. No live
+    Linux solve or model success inferred; user enablesSecret/cap60/approval,
+    reports nextsmallZIP. Deployedstage remainedpre-model in lastfailedrun.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

@@ -104,3 +104,7 @@ and missed actualALxor. No model attempt occurred. Supports bothforms, actual
 guest-output regression passed. Bootstrap also replaces stalecompletedsummary
 onfailure and preserves pendingepisodes.31relevanttests passed; actualmodel
 ELFcapability still unmeasured. No source/answer hints or isolation changes.
+
+V4 deployment accepted from main2f37c72: same privateCPU notebook, inference
+disabled, no monitoring. SHA256 45f7f7cb8b3fa746027a750ac131ccf3d4dc5ce0f5fe3a722508b0c3c9459ee7.
+Actual Linux/control/model results pending userrerun.
