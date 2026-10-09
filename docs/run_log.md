@@ -920,3 +920,16 @@ APPROVE_RUN=False, no attached datasets, no GPU and no NIM calls. User
 adds/enables NVIDIA_KEY and runs manually. No status/output polling.
 Returned title-derived slug used as authoritative; helper URL normalization
 fixed and future metadata id aligned. Architecture F-045 records deployment.
+
+
+### 2026-10-09: NIM pipeline completes, capability screen admission-confounded
+
+User console reports826.18s,8 API calls,6016 tokens. Six probes and fresh
+isolation passed. Both tasks read program with file_reader, then byte-based
+guard stopped the next call at upper estimates70750/70734 vs16K context.
+Only357 task tokens per episode used;48795 cumulative remained; next actual
+prompt count unknown. No analysis commands/submissions. Raw summary0/2
+is preserved but must not count as measured model incapability. Binary
+JSON escaping likely contributes; full ZIP/payload tokenization pending.
+D-035/F-046 require admission/feedback/classification regression fixes before
+same-profile repeat. No new run, deployment or monitoring performed.

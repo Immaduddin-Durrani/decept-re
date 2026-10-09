@@ -503,11 +503,15 @@ Rules: one place for each thing. If you add a directory, add it here.
     Unassisted adaptation, analysis/submission ability and format causality
     remain unmeasured. No new full pilot; study remains unfrozen.
 
-    Next deployed test (D-034/F-044/F-045): self-contained Nemotron Super NIM
-    two-B0 notebook, CPU-only, no attached datasets or weight download.
-    Deployed disabled; user attaches NVIDIA_KEY and approves manual run.
-    Six probes, same exact binaries/prompt/episode caps; hosted profile
-    differences recorded.13 offline checks pass; NIM capability untested.
+    Latest hosted diagnostic (F-046/D-035): user ran Nemotron Super NIM
+    CPU-only notebook in826.18s. Six probes and isolation passed; both
+    tasks stopped after file_reader and one339+18-token request, before
+    any analysis/submission. Byte-based admission estimates~70750 blocked
+    next calls despite48795 cumulative tokens remaining; actual next
+    prompt count unknown. Raw0/2 summary is admission-confounded, not a
+    valid capability finding. Inspect saved feedback and fix token/context
+    admission plus diagnostic classification before repeating same model.
+    API works; hosted solving capability remains untested. Study unfrozen.
 
     Earlier baseline (F-035/F-036): corrected six-B0 run finished ~16m10s
     with 0/6, cumulative-budget stops, repeated commands and no submissions.
@@ -2204,6 +2208,27 @@ D-034 | 2026-10-09 | Codex | related: nim-super-b0-v1
     This diagnostic is not main-study eligibility or the full probe suite.
 
 ---------------------------------------------------------------------
+D-035 | 2026-10-09 | Codex | related: F-046 / nim-super-b0-v1
+  Decision: Treat both first NIM task episodes as admission-confounded
+    diagnostic attempts, not evidence of model incapability or scored
+    capability failures. Preserve original0/2 rows/summary and annotate
+    exclusion from capability comparisons; do not silently rewrite history.
+    No inference about 24K/48K adequacy, model size or deception effects.
+    Before the next meaningful comparison, inspect saved reader feedback
+    and actual wire tokenization; distinguish byte/JSON escaping expansion
+    from genuine provider context/cumulative-token limits. Fix trustworthy
+    token admission/context fitting and any feedback representation policy
+    under explicit shared/versioned rules; preserve full original evidence.
+    Guard/adapter stops must have a distinct diagnostic/infrastructure
+    classification, not be presented as ordinary model budget failures.
+    Add regression coverage for binary reader -> escaped JSON -> next
+    model request, not merely synthetic plain-text feedback.
+    Repeat this same model/profile after those checks before changing
+    models, raising caps or declaring the programs too hard. Any later
+    thinking-profile comparison is separate/versioned. No new run or
+    notebook deployment authorized/performed by this documentation update.
+
+---------------------------------------------------------------------
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -3268,6 +3293,42 @@ F-045 | 2026-10-09 | Codex | related: D-034 / main f4df8f4
     Accelerator None and sets APPROVE_RUN=True to run. ETA15-25min with
    30min scheduling budget. API-created version can run guard only.
     Actual hosted task capability still unknown; study remains unfrozen.
+
+---------------------------------------------------------------------
+F-046 | 2026-10-09 | Codex | related: D-034/D-035 / NIM user run
+  Finding: User-pasted completed nim-super-b0-20261009T025941464226 log
+    reports826.18s (~13m46s runner; ~14m09s platform/export finish),8 API
+    requests and6016 reported tokens across probes+episodes. All six
+    format/feedback/long-output/repeat probes passed; fresh CPU isolation
+    checks passed. No malformed JSON or API failure appears in this log.
+    Each actual task made exactly one model request (339 input+18 output),
+    chose separate file_reader path program, and got returncode0 without
+    timeout. Before the second request, conservative_admission_guard
+    blocked both: prompt upper estimates70750/70734,context cap16384,
+    remaining cumulative48795 in each. Actual next prompt tokens are null:
+    provider never received either second request. No submissions, analysis
+    commands or repeated commands occurred. Core episode handler labelled
+    these ContextFull exceptions budget_tokens/outcome=false; summary
+    consequently reports scored2/successes0 despite adapter-driven stops.
+  Evidence: data/kaggle-pilot-results/nim-super-b0-20261009T025941/PASTED_CONSOLE.txt;
+    Kaggle output nim-super-b0-20261009T025941464226/nim-b0-results.zip
+    (not downloaded/reviewed yet). scripts/nim_b0_client.py prompt_bound
+    treats added UTF-8 bytes as a conservative token upper estimate and
+    has no history fitting. Reader cats binary and decodes replacement
+    characters; common agent JSON serialization can expand escaped binary
+    text. Expansion is a code-based plausible mechanism, not yet verified
+    against this run's full saved payload/tokenizer. Genuine next-request
+    context fit remains unknown. These were only357 measured task tokens
+    per episode, not observed exhaustion of the49152 cumulative cap.
+  Consequence: pipeline/API/isolation operational; meaningful capability
+    screen blocked by conservative admission/feedback representation.
+    Do not compare0/2 as valid model failure rates, rank NIM below Qwen,
+    or conclude large models also cannot solve easy binaries. Guard may
+    overestimate; actual prompt could also genuinely exceed local context:
+    must measure before claiming either. Main unknown remains reasoning/
+    task success. Fix adapter admission/classification and inspect feedback
+    before repeating same profile; study unfrozen. Most elapsed time was
+    setup/VM packing/boots, not model reasoning. No agent monitoring done.
 
 ---------------------------------------------------------------------
 ---------------------------------------------------------------------
