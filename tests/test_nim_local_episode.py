@@ -73,4 +73,3 @@ def test_adapter_stop_is_excluded_not_solver_failure():
     result = module.run_episode(Client(),'history',lambda *args:None)
     assert result['expected_result_passed'] is None
     assert result['termination'] == 'adapter_or_transport_stop'
-

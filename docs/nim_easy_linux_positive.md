@@ -62,3 +62,9 @@ skips; existing Windows-incompatible sandbox tests excluded. Latest12focused
 tests pass after clean-clone probe fallback. Ruff and release secret/frozen
 section checks passed. Publication/deployment follows validation. Real
 Linux procedure/model capability is unverified until a user-run report arrives.
+
+Deployment accepted2026-10-10 from main1ed0df2: private CPU/InternetON,
+inference disabled, no monitoring. URL:
+https://www.kaggle.com/code/zalzalakhan/decept-re-nim-easy-linux-positive-control
+Notebook 461260bytes, SHA256 6d909f0cc9508dd55ab5515461bdbd46fc93cb535d8fa8ee75fbb691bfccad05.
+User live run and results review remain pending.

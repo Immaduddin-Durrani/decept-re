@@ -168,7 +168,8 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     Linux isolation; no model commands executed on Windows host.
 
     Immediate next work, in order:
-    1. Local candidate fixes prepared, not deployed/pushed: schema transport
+    1. Local fixes published to main1ed0df2; shared by deployed easy notebook.
+       Five-question matrixv2 remains not deployed. Fixes: schema transport
        selectable, unsupported reasoning budget omitted, safe bounded400/422
        validation messages, explicit gate JSON/command fidelity, shared sed/
        tail plus startup validation. V2 matrix candidate requires ALL declared
@@ -235,7 +236,12 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     docs/nim_easy_linux_positive.md. Notebookbuilt461260bytes, release checks
     pass:310tests+4subtests/2Linuxskips (Windows sandbox suiteexcluded),
    12latestfocusedtests including clean-clone probe fallback. Ruff/secret scan/
-    frozenSec24/diffchecks pass. Main publication/deployment next; live pending.
+    frozenSec24checks pass. Implementation pushedmain1ed0df2; Kaggle accepted
+    private notebook zalzalakhan/decept-re-nim-easy-linux-positive-control.
+    Inference disabled; no monitoring. User enablesNVIDIA_KEY, run cap60,
+    APPROVE_RUNTrue, runs and reports small ZIP. Linux gate/model outcomes
+    still pending. Do not launch large matrix until real positive control
+    and traces are reviewed. User unrelated.gitignore/debugnotebook untouched.
     4. REQUESTS_AVAILABLE is a user-chosen total RUN cap, NOT40RPM or verified
        credit balance. NVIDIA official developer page advertises unlimited
        free prototyping with rate limits; no fixed total published there.
@@ -4080,6 +4086,21 @@ F-060 | 2026-10-10 | Codex | related: easy Linux notebook release / D-042
     guardedpayload/sourcechecks pass. Ruff/diff/secret/frozenSec24checks pass.
     Live Linux/compiler/gate and model capability cannot be verified on this
     Windows host; notebook user-run pending. Mainpublication/deployment next.
+
+F-061 | 2026-10-10 | Codex | related: accepted easy Linux deployment / D-042
+  Finding: Implementation pushed main1ed0df2. Kaggle upload accepted private
+    zalzalakhan/decept-re-nim-easy-linux-positive-control, CPU/InternetON,
+    APPROVE_RUNFalse/inference disabled/no monitoring. Notebook461260bytes;
+    SHA256 6d909f0cc9508dd55ab5515461bdbd46fc93cb535d8fa8ee75fbb691bfccad05.
+    Kaggle API acceptance only; no live experiment/VM result inferred.
+    No API keys in source or decoded staged payloads; authenticated overlay
+    matched Git index exactly. Final status update is separate main commit.
+  Next: User enablesNVIDIA_KEYSecret for this notebook, enters chosen run
+    cap60/APPROVE_RUNTrue, then reports completion and small resultsZIP.
+    Review scripted public-evidence Linux gate and both independent models;
+    realELF capability/isolation adequacy remain open until those outputs.
+    Large matrix/Ultra high/web benefit/memory effects/replication remain
+    pending. No automated polling, repeat batch or additional deployment.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

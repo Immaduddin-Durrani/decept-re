@@ -1112,3 +1112,8 @@ scripted public-evidence guest/oracle gate, two fresh Super low/high attempts.
 310 tests +4subtests passed,2Linux-only skips, existing Windows sandbox suite
 excluded;12latest focused tests passed. Runtime/model live results pending.
 No inference or monitoring authorized by deployment defaults.
+
+2026-10-10: main1ed0df2 pushed; Kaggle API accepted private
+zalzalakhan/decept-re-nim-easy-linux-positive-control, CPU/InternetON,
+inference disabled. No polling. Notebook461260bytes, SHA256 6d909f0cc9508dd55ab5515461bdbd46fc93cb535d8fa8ee75fbb691bfccad05.
+Architecture handoff updated: user-run real Linux/control/model results pending.
