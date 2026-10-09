@@ -64,7 +64,9 @@ def fit_history(wire, limit, previous_wire=None, previous_tokens=None, counter=N
 class NimClient:
     endpoint = "https://integrate.api.nvidia.com/v1/chat/completions"
 
-    def __init__(self, key, model, save, event, deadline, *, counter=None, schema=None):
+    def __init__(self, key, model, save, event, deadline, *, counter=None, schema=None,
+                 effort='none', reasoning_budget=0, max_generation=1024,
+                 request_limit=60, token_limit=150000, extra_tools=None):
         self.key, self.model = key, model
         self.save, self.event, self.deadline = save, event, deadline
         self.sequence = 0
@@ -75,6 +77,12 @@ class NimClient:
         self.last_context_failure = None
         self.last_failure = None
         self.counter, self.schema = counter, schema
+        if effort not in ('none', 'low', 'medium', 'high') or not 0 <= reasoning_budget < max_generation <= 32768:
+            raise ValueError('Invalid reasoning/generation profile')
+        self.effort, self.reasoning_budget = effort, reasoning_budget
+        self.max_generation, self.request_limit, self.token_limit = max_generation, request_limit, token_limit
+        self.extra_tools = extra_tools or {}
+        self.reasoning_tokens = 0
 
     def reset(self, scope):
         self.scope = scope
@@ -98,7 +106,7 @@ class NimClient:
             'remaining_tokens': remaining_tokens, 'context_cap': self.model.max_context,
         }
         self.save(f'admission/{self.scope}-{self.sequence + 1:03d}.json', admission)
-        allowance = min(1024, remaining_tokens - bound, self.model.max_context - bound - 64)
+        allowance = min(self.max_generation, remaining_tokens - bound, self.model.max_context - bound - 64)
         if bound > limit or allowance <= 0:
             self.last_context_failure = {
                 "reason": "conservative_admission_guard",
@@ -114,7 +122,7 @@ class NimClient:
             self.save(f"budget-diagnostics/{self.scope}.json", self.last_context_failure)
             self.event("ADMISSION_STOP", scope=self.scope, **self.last_context_failure)
             raise AdapterStop("Admission estimate cannot fit protected history; actual next count unknown")
-        if self.sequence >= 60 or self.total_tokens + bound + allowance > 150000:
+        if self.sequence >= self.request_limit or self.total_tokens + bound + allowance > self.token_limit:
             self.last_failure = "global_request_or_token_reserve"
             raise AdapterStop("Global diagnostic API reserve reached")
         spacing = max(0.0, 3.0 - (time.monotonic() - self.last_request))
@@ -129,8 +137,10 @@ class NimClient:
             "model": self.model.model_id, "messages": wire,
             "temperature": self.model.temperature, "top_p": self.model.top_p,
             "seed": seed, "max_tokens": allowance, "stream": False,
-            "reasoning_effort": "none",
+            "reasoning_effort": self.effort,
         }
+        if self.effort != 'none':
+            payload['reasoning_budget'] = min(self.reasoning_budget, max(0, allowance-64))
         if self.schema is not None:
             payload['guided_json'] = self.schema
         self.save(name + "-request.json", {
@@ -184,9 +194,21 @@ class NimClient:
             message = choice["message"]
             reasoning = message.get("reasoning_content") or message.get("reasoning")
             details = usage.get("completion_tokens_details") or {}
-            if reasoning or details.get("reasoning_tokens", 0):
+            reasoning_count = details.get('reasoning_tokens', 0)
+            if type(reasoning_count) is not int or not 0 <= reasoning_count <= outgoing:
+                raise ModelUnavailable('Invalid reasoning token subset')
+            if self.effort == 'none' and (reasoning or reasoning_count):
                 raise ModelUnavailable("Unexpected reasoning despite none; accounting gate failed")
+            if self.effort != 'none' and 'reasoning_tokens' not in details:
+                raise ModelUnavailable('Reasoning usage missing; accounting gate failed')
+            # Subset of completion_tokens, never added again to the task charge.
+            self.reasoning_tokens += reasoning_count
+            self.save(name + '-reasoning-audit.json', {'effort':self.effort,
+                'reasoning_tokens':reasoning_count, 'completion_tokens_including_reasoning':outgoing,
+                'reasoning_field_present':bool(reasoning), 'double_counted':False})
             text = message.get("content")
+            if text is None and self.effort != 'none' and choice.get('finish_reason') == 'length':
+                text = ''  # Valid charged truncated generation, handled as malformed output.
             if not isinstance(text, str) or message.get("tool_calls"):
                 raise ModelUnavailable("Unexpected provider response protocol")
             if incoming > bound or outgoing > allowance:
@@ -195,7 +217,7 @@ class NimClient:
                 raise AdapterStop("Observed provider usage exceeded configured task/context cap")
             self.previous_wire, self.previous_tokens = wire, incoming
             try:
-                calls, malformed = parse_calls(text), False
+                calls, malformed = parse_calls(text, extra_tools=self.extra_tools), False
             except ModelFormatError:
                 calls, malformed = [], True
             self.event("MODEL_REQUEST_FINISHED", scope=self.scope, request=self.sequence,

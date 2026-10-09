@@ -37,7 +37,7 @@ class Completion:
     finish_reason: str = "stop"
 
 
-def parse_calls(text):
+def parse_calls(text, *, extra_tools=None):
     """Fixed policy: plain JSON or one complete JSON code fence; no guessing."""
     value = text.strip()
     fence = re.fullmatch(r"```(?:json)?[ \t]*\r?\n([\s\S]*?)\r?\n```", value)
@@ -64,6 +64,7 @@ def parse_calls(text):
                 raise ValueError()
             normalized = ToolCall(id=str(index), **call)
             fields = {"shell": "command", "file_reader": "path", "submit": "answer"}
+            fields.update(extra_tools or {})
             if normalized.name not in fields or set(normalized.arguments) != {
                 fields[normalized.name]
             }:

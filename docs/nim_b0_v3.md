@@ -73,3 +73,26 @@ migrated checkpoint, provider usage audits, requests/responses and task results.
 Only an oracle-accepted submission demonstrates a solution. Offline checks and
 deployment do not establish live hosted compatibility or capability; study
 remains unfrozen.
+
+## Completed continuation review (2026-10-10)
+
+The user-reported successful run completed in 600.46 seconds. Seven format
+probes, including nested quotes, the binary two-turn API probe and all 22
+isolation/tool checks passed. Ten requests used 10,948 new tokens; all ten local
+prompt counts matched provider counts exactly. Valid JSON samples do not prove
+universal hosted schema enforcement.
+
+The first parent result remained unchanged. The second resumed at step 12 with
+4,680 tokens left. One valid `readelf -x .rodata program` call cost 4,348 input
+plus 29 output tokens, leaving 303. Cumulative episode usage was 48,849/49,152
+at step 13. The protected minimum next prompt needed 488 tokens locally, or
+552 with margin. The next request could not fit and stopped, correctly excluded
+as an adapter stop. There were no submissions or new solving demonstrations.
+This was remaining cumulative-budget pressure, not a 16K context limit or timeout.
+
+Only the 254,840-byte, 74-member reports ZIP and console were retrieved after
+the user reported completion. The preserved parent archive is unchanged. A public
+kernel/base-image recovery manifest is saved on Kaggle; large assets were not
+downloaded or independently verified locally. Cache restoration remains future
+work. The next experiment is the separate fresh
+[diagnostic matrix](nim_diagnostic_matrix.md), with no inherited task budgets.

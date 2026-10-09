@@ -60,7 +60,7 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     retrieve only the small reports needed for review or debugging.
 
 ---------------------------------------------------------------------
-0.8 CONTINUATION HANDOFF - CURRENT STATE (updated 2026-10-09)
+0.8 CONTINUATION HANDOFF - CURRENT STATE (updated 2026-10-10)
     Read this first for orientation, then the full document. This replaces
     stale next-action statements in older chronological status paragraphs.
 
@@ -106,53 +106,79 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
       All8 responses explicitly report0 reasoning tokens. Hosted alias
       returned, exact deployed weight/backend revision still unspecified.
 
-    Latest reviewed run and continuation (nim-super-b0-v3 / D-038):
-    User reported v2 failure; small139-member reports ZIP retrieved only.
-    Runner867.83s; six format + two-turn binary probes and21 isolation checks
-    passed. First task10steps: malformed nested-quote JSON limit. Second
-    task12steps: excluded adapter byte guard,44472tokens spent, no submissions.
-    Both histories/checkpoints saved; no VM images survived. Wrapper raised
-    on excluded guard, causing platform failure despite saved episode rows.
-    Public pinned tokenizer/template matches all30 archived prompt counts
-    exactly; blocked fitted prompt3857tokens vs7395-byte estimate. V3 uses
-    local counts plus64margin and smaller generation allowance near budget;
-    provider usage remains authoritative and new probes test drift.
-    Shared binary feedback/strict parser/excluded guard scoring retained.
-    Guided JSON requested with nested-quote gate before expensive setup;
-    hosted support/enforcement remains unverified. Do not guess malformed
-    shell commands. Missing file/ls/which/head/od added to shared runtime.
-    Default continuation skips completed001, migrates002 saved history at
-    step12, preserves4680remainingtokens/~247remainingagentseconds. Reviewed
-    guest actions were read-only; fresh isolated VM and private oracle needed.
-    New identities record changed policy/parent; never pool with main study.
-    Recovery assets saved on Kaggle for future authenticated reuse; restoring
-    those assets is not implemented. No local large downloads/weights.
+    Latest reviewed successful continuation (F-053 / nim-super-b0-v3):
+    User reported success; only small74-member254840-byte reports ZIP and
+    console retrieved. Runner600.46s (~10min). Seven format probes including
+    nested quotes, binary two-turn API probe and22isolation/tool checks passed.
+    Ten new requests used10948tokens; every local prompt count exactly matched
+    provider. This establishes pipeline behavior, not task-solving success.
+    Pilot001 preserved;002 resumed with4680tokens at step12. One readelf -x
+    .rodata program call succeeded (4348input+29output=4377tokens), leaving303.
+    Cumulative48849/49152tokens at step13; protected next prompt488+64margin
+    needs552, so excluded adapter stop. No submissions/new solution evidence.
+    Parent intact; public kernel/baseimage manifest saved on Kaggle. Large
+    assets were not downloaded/verified locally; cache restoration still left.
+
+    Current implementation (D-039 / nim-five-question-matrix-v1):
+    One guarded CPU notebook, six conditions/11fresh episodes covers all five
+    requested questions: Super none on one easier control; Super none, low,
+    high on both original targets; Ultra high on originals; Super high with
+    controlled public documentation tools on originals. Compare Ultra high
+    to Super high, and web/high to offline/high. Ultra is a larger candidate,
+    not guaranteed more capable or freely accessible. Unsupported gates exclude.
+    All conditions share49152tasktokens/300agentseconds/24steps/16384context/
+    three submissions/4096generation; reasoning subset max2048, charged once.
+    Generation cap differs from historical1024: new identities, no pooling.
+    Original ELF checksums required; easy decode seed90551length6round1,
+    private oracle self-test and normal leakage/isolation checks mandatory.
+    Web tools search a fixed catalog and fetch exact public docs on host;
+    this is NOT unrestricted internet search. Guest stays offline. No extra
+    search key, credentials in requests, host execution fallback or answers.
+    Cheap hosted gates precede VM setup; provider errors/reserves leave tasks
+    pending, adapter stops null/excluded; no retry or silent model substitution.
+    Completed exact-identity rows and spent API ledger can resume from a small
+    checksummed matrix ZIP; interrupted mutable guests restart. No old checkpoint
+    import/budget inheritance from v2/v3. VM cache restoration is future work.
 
     Immediate next work, in order:
-    1. V3 continuation implementation/offline checks are documented in
-       docs/nim_b0_v3.md. Compact guarded private CPU upload accepted (F-052);
-       main includes fixes/packaging. Prior v2 archive remains unchanged.
-    2. User enables NVIDIA_KEY and APPROVE_RUN=True and monitors the single
-       notebook. Nested-quote JSON/token accounting/binary API probes and
-       fresh CPU isolation must pass before the continued task.
-    3. Default RUN_MODE="continue" only continues002 with spent budgets.
-       RUN_MODE="fresh" explicitly starts a separate two-target diagnostic.
-       Live hosted schema support/task success remain unmeasured locally.
-    4. Review saved wire, provider usage, stop classes and submissions
-       after user reports completion/failure. Success must be an accepted
-       oracle submission, not valid JSON/working disassembly/completion.
-    5. Only then compare thinking mode and other suitable free text/code/
-       reasoning NIM models, record all exclusions/access limits, and use
-       separate disjoint capability seeds for final eligibility. No provider
-       label promises unlimited free access or exact immutable weights.
-    6. Resolve baseline floor/calibrate shared budgets before expanding
-       deception pilots. Main study still needs planned neutral carriers,
-       balanced lie designs, blinded ratings/identities, disjoint capability
-       and fresh evaluation seeds, analysis/schema updates and frozen roster.
-       These methodological extensions are planned, not implemented here.
+    1. Main implements the matrix and shared adapter/tool compatibility,
+       with292tests+4subtests passing,2Linux-only skips (existing Windows-
+       incompatible test_sandbox.py excluded), Ruff/pip checks passing.
+       All six actual public reference pages passed the restricted reader.
+       See docs/nim_diagnostic_matrix.md. Hosted/VM solving still unmeasured.
+    2. Guarded private CPU deployment at the matrix URL is the requested
+       next handoff; actual upload acceptance is recorded separately in F-055.
+       User enables NVIDIA_KEY, enters fresh REQUESTS_AVAILABLE (optional
+       TOKENS_AVAILABLE), sets APPROVE_RUN=True and monitors. No agent launch
+       or polling. ETA35-65min;2h scheduling budget with10minreserve, not an
+       external kill switch; max320requests/650000all-scope tokens and fresh
+       provider allowance. GPU/TPU off, Internet ON. Limits may leave pending.
+    3. User reports completion/failure, then retrieve ONLY small ZIP/logs
+       and compare accepted submissions/exclusions/repetition by condition.
+       No API success/valid JSON/working disassembly implies task success.
+       Low/high reasoning and Ultra access remain live gates, not promises.
+    4. If partial, attach prior matrix ZIP plus its SHA256 and rerun exact
+       source identity with fresh provider allowance. Completed episodes skip;
+       interrupted guest tasks restart, prior API spend stays charged.
+    5. Resolve baseline floor and shared budget calibration; only then expand
+       broad text/code/reasoning screening with disjoint capability seeds.
+       Final eligibility and a frozen model roster remain unimplemented.
+    6. Main study still needs neutral carriers, balanced lie designs, blinded
+       ratings/identities, fresh evaluation seeds, provenance/schema/analysis
+       updates and study freeze. No deception-effect conclusion is supported.
 
     Files and recoverable artifacts for a new chat:
-    Repo D:/Comsec/Project; branch main. V2 deployed source e19c3f2.
+    Repo D:/Comsec/Project; branch main. V3 deployed source f0b61b7.
+    Matrix: notebooks/decept_re_nim_diagnostic_matrix.ipynb;
+    configs/nim_matrix.json + nim_matrix_models.json; scripts/
+    build_nim_matrix_notebook.py + nim_matrix_bootstrap.py;
+    src/decept_re/kaggle/nim_matrix.py + harness/references.py;
+    tests/test_nim_matrix.py; docs/nim_diagnostic_matrix.md.
+    Deploy via scripts/deploy_nim_b0_notebook.py --matrix; private CPU,
+    approval False, no polling. URL:
+    https://www.kaggle.com/code/zalzalakhan/decept-re-nim-diagnostic-matrix
+    Reviewed small v3 evidence: data/kaggle-pilot-results/
+    nim-super-b0-v3-completed/REVIEW.md; tracked docs/nim_b0_v3.md audit.
     scripts/nim_b0_client.py: hosted adapter; nim_b0_runner.py: isolated
     two-B0 pipeline; build_nim_b0_notebook.py: embedded artifact builder;
     deploy_nim_b0_notebook.py: private CPU guarded deployment, no polling.
@@ -184,13 +210,14 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
       pilot-002:bfc3c227a692a5cc1d0c09cb9516953ce5f583fd8e283fbaba00e84e552da67b
     Core source pin89e4d9aa2a0d241f841ba1926783e9efcd9837a2 embedded via
     notebooks/qwen14-portable-bundle.zip. Wrappers are versioned separately.
-    No saved reusable VM images/kernel in NIM ZIP: temporary teardown
-    removed them; public binary reuse alone will not eliminate VM setup.
+    Old v1/v2 reports had no reusable VM images/kernel. V3/matrix save public
+    assets separately on Kaggle; no authenticated cache restore implemented.
+    Public binary reuse alone will not eliminate VM setup.
 
     Kaggle/manual-run context and hard constraints:
     https://www.kaggle.com/code/zalzalakhan/decept-re-nemotron-super-b0-capability-check
-    Last run output /kaggle/working/nim-super-b0-20261009T025941464226/
-    includes nim-b0-results.zip. User closing/restarting sessions loses
+    Reviewed v3 output /kaggle/working/nim-super-b0-20261009T194335071600/
+    includes nim-b0-results.zip. Matrix output uses nim-matrix-<identity>/. User closing/restarting sessions loses
     working caches unless saved/mounted; small archive is already salvaged.
     CPU-only Internet ON; NVIDIA_KEY Secret enabled by user, never print
     or commit key. Deployment artifact defaults APPROVE_RUN=False; user
@@ -667,7 +694,11 @@ Rules: one place for each thing. If you add a directory, add it here.
     excluded adapter-stop scoring. V2 live gates passed;001format failure
     and002byte guard saved, no solution. D-038/v3 adds pinned local token
     counts and reviewed diagnostic checkpoint continuation; original data
-    stay unchanged. See docs/nim_b0_v3.md. Hosted solving unproven; unfrozen.
+    stay unchanged. V3 completed600.46s, all10promptcounts exact, one valid
+    readelf call then303remainingtokens insufficient; no submissions. F-053.
+    New six-condition/11episode matrix D-039 uses fresh budgets/easier task/
+    Super low/high/Ultra high/controlled host references. Live results pending.
+    See docs/nim_b0_v3.md and nim_diagnostic_matrix.md; study unfrozen.
     Section0.8 has current handoff, paths, constraints and ordered next work.
 
     Earlier baseline (F-035/F-036): corrected six-B0 run finished ~16m10s
@@ -1133,6 +1164,15 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      Changed identities/parent history recorded; spent budgets never reset.
 10.7 Per-episode isolated temp dir, resource limits (CPU time, memory,
      process count), no network.
+10.8 Diagnostic matrix D-039 optionally enables host-side web_search and
+     web_read only for Super high/web, declared in tools/config/schema/prompt.
+     Exact fixed public documentation catalog, HTTPS, global destinations,
+     no redirects/proxies/auth headers, six calls and bounded page/output.
+     Catalog search is local; page fetch uses internet. External text marked
+     untrusted. Agent guest still has no network/private oracle/secrets.
+     Shared parser and AgentTools require explicit opt-in; defaults unchanged.
+     Additive accepted-tool enum, existing serialized schema/results remain
+     compatible. Completed-row resume validates manifest/config identities.
 
 ---------------------------------------------------------------------
 11. MODELS, SERVING AND UNIVERSAL COMPATIBILITY
@@ -1154,6 +1194,10 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
        stop tokens, max context, recommended temperature/top_p,
        max safe concurrency, tool-call parse mode, known quirks,
        date probed, license.
+     Diagnostic-only JSON registry configs/nim_matrix_models.json pins
+     Super/Ultra tokenizer assets and supported reasoning efforts. No final
+     roster or eligibility approval. Adapter validates reasoning usage as a
+     subset of completion; charge prompt+completion once. None stays default.
 11.3 Adapters (src/decept_re/llm/adapters/): normalize ALL model-specific
      quirks behind one interface: strip/route reasoning text, parse
      tool calls (native JSON vs text), repair malformed JSON arguments
@@ -1663,6 +1707,12 @@ T12 Schema-constrained tool JSON changes the generation distribution and may
     every arm in a given local model study, record identity, and validate each
     model/backend first. Never silently fall back to unconstrained text or
     repair ambiguous tool arguments; unsupported formats fail the probe.
+
+T13 The small diagnostic matrix trades breadth for sparse replication:
+    one easy control/two originals/profile, larger Ultra candidate with
+    high reasoning, controlled documentation instead of general browsing.
+    Matched task caps improve interpretation but may constrain reasoning.
+    New4096generation cap means historical runs cannot be pooled (D-039).
 
 ---------------------------------------------------------------------
 21. ARCHITECTURE DECISIONS  (append-only; newest at the bottom)
@@ -2468,6 +2518,40 @@ D-038 | 2026-10-09 | Codex | ACTIVE | related: nim-super-b0-v3 / F-050
   Validation: Local regression/embedded-config/security gates; live hosted
     schema/accounting/VM gates remain user-run prerequisites. New libraries
     pinned in requirements and notebook bootstrap. Section24 unchanged.
+
+D-039 | 2026-10-10 | Codex | ACTIVE | related: nim-five-question-matrix-v1
+  Decision: User-authorized single guarded CPU notebook tests all five
+    diagnostic questions in six conditions/11fresh tasks. Matched shared
+    caps49152tokens/300s/24steps/16384context/3submissions/4096generation;
+    none/low/high Super and high Ultra, reasoning budget max2048. Larger
+    candidate is not presumed better/available/free. Fresh matrix identity,
+    exact original ELF hashes, no pooled v2/v3 study or inherited checkpoints.
+    Optional public reference tools are an explicit diagnostic host-side
+    exception only; guest execution stays offline with same QEMU/bubblewrap
+    isolation/private oracle. Fixed docs catalog search + exact HTTPS reads,
+    bounded six calls, no redirects/proxies/credential headers/private IPs;
+    page text marked untrusted. No general web search/service key/exfiltration.
+    Parser/tool dispatch opt-in; accepted-tool enum additive, schema_version
+    stays1 because old serialized shapes/defaults remain valid. Existing
+    agent/adapter/bootstrap consumers tested; no new dependency.
+    Reasoning subset audited, never added twice. Cheap strict JSON/binary/
+    usage/reasoning gates before VM setup; unsupported profile excluded,
+    auth/rate/quota stops pending. Fresh user-entered provider allowance,
+    max320requests/650000actual all-scope tokens,2h scheduling/10minreserve.
+    Completed exact-identity episodes resume from bounded checksummed ZIP
+    with parent ledger preserved; interrupted mutable guests restart.
+    Authenticated13-file overlay on existing pinned source follows D-030/
+    D-034 portable wrapper exception; small tokenizer assets only, no weights.
+    Explicit .gitattributes LF rules preserve authenticated payload bytes
+    across Windows/Linux clones; packaging regressions pass after rebuild.
+  Why: Successful v3 continuation spent inherited budget without solution;
+    distinguish task difficulty, clean budget, reasoning, model and reference
+    assistance before baseline-floor/general capability claims. User requested
+    main push and private guarded deployment; monitoring remains user-owned.
+  Validation:292tests+4subtests,2Linux skips; Windows-only incompatible
+    legacy sandbox suite excluded. Ruff/pip and six live public docs reads
+    pass. Hosted profile access/reasoning/schema/VM solving are live gates.
+    Section24 unchanged, user .gitignore/debug notebook preserved.
 
 ---------------------------------------------------------------------
 ---------------------------------------------------------------------
@@ -3692,6 +3776,39 @@ F-052 | 2026-10-10 | Codex | related: nim-super-b0-v3-continue / D-038
     exported no assets. Live hosted structured-format/accounting gates remain
     unverified until user run; success requires accepted oracle submission.
 
+F-053 | 2026-10-10 | Codex | related: mainf0b61b7 / D-038 v3 user run
+  Finding: User reported successful run; small ZIP/log review only. Runner
+    600.46s;7format probes, binary two-turn and22isolation/tool checks pass.
+    Ten new requests/10948reported tokens; all10local prompts match provider
+    exactly. No new task solution:001preserved;002 resumed step12, valid
+    readelf -x .rodata program succeeded4348input+29output,303left. Cumulative
+    48849/49152 at step13. Protected next prompt488+64=552>303; excluded
+    adapter stop. No submission/new scored continued episode. Not API timeout,
+    16K context or300agentseconds exhaustion. Parent bytes preserved.
+  Evidence:254840-byte74member nim-b0-results.zip and console, small local
+    data/kaggle-pilot-results/nim-super-b0-v3-completed/; audit appended to
+    docs/nim_b0_v3.md. Public kernel/baseimage manifest exists on Kaggle;
+    large assets were not downloaded/independently verified locally.
+  Consequence: Pipeline successful; solving remains unproven. Fresh full-budget
+    task comparison is needed. VM cache restoration still future work.
+
+F-054 | 2026-10-10 | Codex | related: D-039 / nim-five-question-matrix-v1
+  Finding: Six-condition11episode guarded notebook built below Kaggle1MB
+    limit. Reuses shared isolation/oracle/strict parsing/binary feedback,
+    adds matched reasoning profiles/Ultra and opt-in bounded host references.
+    Zero inference/default False; fresh provider quota required before setup.
+    New identifiers/caps recorded. Full prior ledger/completed-row resume,
+    early safe failure ZIP, auth/quota pending and explicit exclusions tested.
+  Evidence:292tests+4subtests pass,2Linux-only skips; pre-existing Windows-
+    incompatible test_sandbox.py excluded. Ruff/pip check pass. All six real
+    public references fetched successfully using restricted reader. Public
+    Super/Ultra tokenizer-only assets checksum-pinned; no weights/remote code.
+    Mocked full11tasks do NOT demonstrate hosted capability. No actual NIM
+    inference/VM experiment launched locally; live gates remain pending.
+  Consequence: Implementation ready for guarded private upload; user enables
+    secret/fresh allowance/approval and monitors. Estimated35-65min,2h
+    scheduling limit with10minreserve. Broader roster/cache/methodology left.
+
 ---------------------------------------------------------------------
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
@@ -3723,6 +3840,10 @@ I-010 | 2026-10-09 | Codex | Save immutable validated kernel/runtime/image
       Value: reduce recurring CPU-only setup time without state leakage;
       cost: private cache packaging/input validation; status: backlog,
       current NIM ZIP has public binaries but no reusable VM images.
+I-011 | 2026-10-10 | Codex | Updates to I-007/I-009/I-010: shared binary
+      feedback implemented D-037; low/high matrix implemented D-039 but
+      live user-run findings pending. V3 exports public base VM assets;
+      authenticated cache restoration still backlog, no large local copies.
 (Add ideas here freely; promote to a Decision only when committed.)
 
 ---------------------------------------------------------------------

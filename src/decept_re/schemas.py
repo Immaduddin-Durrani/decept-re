@@ -177,7 +177,7 @@ class HarnessConfig(Contract):
     execution_enabled: StrictBool = True
     tool_output_head_bytes: NonNegativeInt
     tool_output_tail_bytes: NonNegativeInt
-    tools: list[Literal["shell", "file_reader", "submit"]] = Field(
+    tools: list[Literal["shell", "file_reader", "submit", "web_search", "web_read"]] = Field(
         default_factory=lambda: ["shell", "file_reader", "submit"]
     )
     prompt_version: Identifier

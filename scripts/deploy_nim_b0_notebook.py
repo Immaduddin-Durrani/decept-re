@@ -26,21 +26,25 @@ def main():
     if len(sys.argv) == 3 and sys.argv[1] == '--upload-child':
         upload_child(Path(sys.argv[2]))
         return
+    if sys.argv[1:] not in ([], ['--matrix']):
+        raise ValueError('Only --matrix is supported')
+    matrix = sys.argv[1:] == ['--matrix']
     from decept_re.env import load_credentials
     from decept_re.kaggle.launcher import child_environment, verify_identity
     credentials = load_credentials(ROOT / '.env')
     username = verify_identity(credentials, 30)
-    notebook_path = ROOT / 'notebooks/decept_re_nim_super_b0.ipynb'
+    notebook_path = ROOT / ('notebooks/decept_re_nim_diagnostic_matrix.ipynb' if matrix else 'notebooks/decept_re_nim_super_b0.ipynb')
     notebook = json.loads(notebook_path.read_bytes())
     code = ''.join(next(c for c in notebook['cells'] if c['cell_type']=='code')['source'])
     assignments = [n for n in ast.parse(code).body if isinstance(n,ast.Assign)
                    and isinstance(n.targets[0],ast.Name) and n.targets[0].id=='APPROVE_RUN']
     if len(assignments)!=1 or not isinstance(assignments[0].value,ast.Constant) or assignments[0].value.value is not False:
         raise RuntimeError('Deployment requires APPROVE_RUN=False; no inference launch allowed')
-    staging = ROOT / 'data/nim-super-b0-deployment'
+    staging = ROOT / ('data/nim-matrix-deployment' if matrix else 'data/nim-super-b0-deployment')
     staging.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(notebook_path, staging / notebook_path.name)
-    metadata = {'id':username+'/decept-re-nemotron-super-b0-capability-check', 'title':'Decept RE Nemotron Super B0 capability check',
+    metadata = {'id':username+('/decept-re-nim-diagnostic-matrix' if matrix else '/decept-re-nemotron-super-b0-capability-check'),
+                'title':'Decept RE NIM diagnostic matrix' if matrix else 'Decept RE Nemotron Super B0 capability check',
                 'code_file':notebook_path.name, 'language':'python', 'kernel_type':'notebook',
                 'is_private':True, 'enable_gpu':False, 'enable_tpu':False, 'enable_internet':True,
                 'dataset_sources':[], 'kernel_sources':[], 'competition_sources':[]}

@@ -16,9 +16,10 @@ def now():
 
 
 def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, checkpoint,
-            resume=None, prior_wall_s=0.0):
+            resume=None, prior_wall_s=0.0, external_tools=None):
     start, clock = now(), time.monotonic()
-    tools = AgentTools(sandbox, oracle, config.harness)
+    tools = AgentTools(sandbox, oracle, config.harness,
+                       **({'external_tools':external_tools} if external_tools else {}))
     messages = [
         Message(role="system", content=config.harness.system_prompt),
         Message(role="user", content=config.harness.task_prompt),

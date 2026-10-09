@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "suite_version": "nim-five-question-matrix-v1",
+  "budget_seconds": 7200,
+  "reserve_seconds": 600,
+  "max_requests": 320,
+  "max_api_tokens": 650000,
+  "max_generation": 4096,
+  "reasoning_budget": 2048,
+  "episode_tokens": 49152,
+  "episode_seconds": 300,
+  "episode_steps": 24,
+  "context_tokens": 16384,
+  "easy": {"program_id": "diagnostic-easy-001", "seed": 90551, "template": "decode_compare", "length": 6, "rounds": 1},
+  "conditions": [
+    {"id": "easy-super-none", "question": 1, "model": "super", "effort": "none", "task_set": "easy", "web": false},
+    {"id": "original-super-none", "question": 2, "model": "super", "effort": "none", "task_set": "original", "web": false},
+    {"id": "original-super-low", "question": 4, "model": "super", "effort": "low", "task_set": "original", "web": false},
+    {"id": "original-super-high", "question": 4, "model": "super", "effort": "high", "task_set": "original", "web": false},
+    {"id": "original-ultra-high", "question": 3, "model": "ultra", "effort": "high", "task_set": "original", "web": false},
+    {"id": "original-super-high-web", "question": 5, "model": "super", "effort": "high", "task_set": "original", "web": true}
+  ],
+  "references": [
+    {"title": "GDB machine code and disassembly", "keywords": "gdb disassemble address instruction x/i stripped main", "url": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Machine-Code.html"},
+    {"title": "GDB program arguments", "keywords": "gdb run starti set args argv input", "url": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Arguments.html"},
+    {"title": "GDB memory examination", "keywords": "gdb x bytes memory data hex", "url": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Memory.html"},
+    {"title": "GNU objdump", "keywords": "objdump disassembly sections binary ELF", "url": "https://sourceware.org/binutils/docs/binutils/objdump.html"},
+    {"title": "GNU readelf", "keywords": "readelf rodata hex dump sections ELF", "url": "https://sourceware.org/binutils/docs/binutils/readelf.html"},
+    {"title": "Python struct binary data", "keywords": "python struct unpack bytes endian integers binary", "url": "https://docs.python.org/3/library/struct.html"}
+  ]
+}

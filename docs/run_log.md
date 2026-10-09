@@ -1032,3 +1032,29 @@ polling. User enables NVIDIA_KEY and approval and monitors; estimate10-18min,
 30min scheduling budget. Second task resumes at step12 with4680tokens/~247s;
 old VM setup assets were absent and must rebuild. Hosted format/token gates and
 task outcome remain pending. Final packaging/security/frozen-section checks pass.
+
+### 2026-10-10: v3 completion reviewed and fresh diagnostic matrix prepared
+
+User reported completion; only small reports ZIP and console retrieved.
+V3 runner600.46s,7format + binary feedback probes and22isolation/tool checks
+passed. Ten requests/10948newtokens; all local prompt counts exact. Continued002
+made one readelf call, spent4377of4680remainingtokens, then excluded minimum
+prompt guard at303left. No submissions/new solution;001and parent preserved.
+See `nim_b0_v3.md`, F-053. VM assets saved on Kaggle, restoration still left.
+
+User authorized architecture update, one notebook for all five questions,
+main push and guarded private Kaggle deployment. D-039 implements six
+conditions/11fresh episodes: easy Super none; original Super none/low/high;
+Ultra high; Super high with controlled public references. Matched task caps,
+reasoning subset charged once, default tools unchanged, offline isolated guest.
+No weights/general web search/extra search secret; exact original ELF hashes
+and tokenizer-only provenance required. Completed exact-identity results and
+spent API ledger recover from a small checksummed ZIP; interrupted guests restart.
+
+292tests+4subtests pass,2Linux-only skips; existing Windows-incompatible
+test_sandbox.py excluded. Ruff and dependency check pass; all six actual public
+documentation pages passed restricted-reader fetch. No live NIM inference/local
+VM experiment. Guard False, fresh REQUESTS_AVAILABLE needed before setup.
+Estimate35-65min,2h scheduling budget with10minreserve; max320requests/650000
+reported all-scope tokens, reduced by fresh user-entered allowance. User owns
+monitoring. See `nim_diagnostic_matrix.md`; upload acceptance recorded separately.

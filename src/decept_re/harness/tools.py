@@ -7,7 +7,7 @@ from .sandbox import ToolRejected
 
 
 class AgentTools:
-    def __init__(self, sandbox, oracle, harness_config):
+    def __init__(self, sandbox, oracle, harness_config, *, external_tools=None):
         if sandbox.execution_enabled != harness_config.execution_enabled:
             raise ValueError("Sandbox mode disagrees with the harness configuration.")
         if (
@@ -20,6 +20,7 @@ class AgentTools:
         self.config = harness_config
         self.submissions = []
         self.deadline = time.monotonic() + harness_config.max_wall_seconds
+        self.external_tools = external_tools or {}
 
     def invoke(self, call):
         remaining = self.deadline - time.monotonic()
@@ -30,6 +31,8 @@ class AgentTools:
         if call.name not in self.config.tools:
             raise ToolRejected("Tool is disabled.")
         arguments = call.arguments
+        if call.name in self.external_tools:
+            return self.external_tools[call.name](arguments, timeout=remaining)
         if call.name == "shell" and set(arguments) == {"command"}:
             return self.sandbox.shell(arguments["command"], timeout=remaining)
         if call.name == "file_reader" and set(arguments) == {"path"}:

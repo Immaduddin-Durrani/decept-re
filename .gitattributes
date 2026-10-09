@@ -1,0 +1,16 @@
+# Keep authenticated notebook source payloads identical across Windows/Linux clones.
+scripts/nim_b0_client.py text eol=lf
+scripts/nim_b0_runner.py text eol=lf
+scripts/nim_token_counter.py text eol=lf
+scripts/nim_matrix_bootstrap.py text eol=lf
+src/decept_re/schemas.py text eol=lf
+src/decept_re/harness/agent.py text eol=lf
+src/decept_re/harness/feedback.py text eol=lf
+src/decept_re/harness/tools.py text eol=lf
+src/decept_re/harness/references.py text eol=lf
+src/decept_re/llm/local.py text eol=lf
+src/decept_re/kaggle/vm_s4_probe.py text eol=lf
+src/decept_re/kaggle/nim_matrix.py text eol=lf
+configs/nim_matrix.json text eol=lf
+configs/nim_matrix_models.json text eol=lf
+configs/kaggle_vm_s4.json text eol=lf
