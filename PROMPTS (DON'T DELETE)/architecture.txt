@@ -2017,6 +2017,37 @@ D-028 | 2026-10-09 | Codex | ACTIVE | related: baseline-tools-v2 / F-034
     calculated weight-memory floors and unresolved account entitlements.
 
 ---------------------------------------------------------------------
+D-029 | 2026-10-09 | Codex | ACTIVE | related: qwen14-b0-48k-v1
+  Area: next user-owned local-model calibration / budget diagnosis
+  Decision: User chose Qwen2.5-Coder-14B-Instruct Q4_K_M rather than a
+    hosted ceiling model. Provide a complete follow-up cell for the same
+    Kaggle session. Reuse two existing B0 binaries (pilot-001/pilot-002,
+    original seed, trial 0) and authenticated serving backend; no corpus
+    recompilation, output deduplication, CPU-offload fallback or native-tool
+    protocol switch. Fresh VM isolation and private-oracle equivalence
+    checks remain mandatory. Clarify reader as a separate API tool; gate
+    14B on full CUDA offload and real tool-feedback/reader format probes.
+    Set total episode budget 49152, retain 16384 context, 24 turns,
+    1024 completion cap, 300s episode limit and original output handling.
+    Pin official HF revision d0a692ef765eefbf2fabb130b3cb2e8917e3d225;
+    single Q4_K_M file is 8988110272 bytes, SHA256
+    c1e659736d89ac1065fb495330fb824d94001974a4bfa78e7270e43476a8d940.
+    New weights download on Kaggle only, resumable with progress and hash
+    checks. User supplies fresh quota/90min approval; assistant does not
+    start or monitor it. Estimate 20-35min after download; transfer may add
+    5-30+min. Retain checkpoints, transcripts, exact per-request old-cap
+    eligibility and budget/behaviour comparison in separate timestamped
+    output. Record the pasted cell hash as additional experiment identity.
+  Reason: Archive proves looping and cumulative-budget exhaustion. A
+    doubled cap can permit another request but cannot prove success.
+  Impact: scripts/qwen14_48k_followup_cell.py; no automatic freeze or main
+    roster change. This changes model, prompt and cap together, so cannot
+    isolate their causal effects. Success below the old cap suggests a
+    lower-cap retest; success above supports extra budget for that observed
+    path only. Failure/repetition cannot establish a universally adequate
+    cap. No real 14B memory fit, model probe or outcomes measured locally.
+
+---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -2828,6 +2859,30 @@ F-035 | 2026-10-09 | Codex | related: baseline-tools-v2 / D-028
     is a possible future calibration, not an approved/launched experiment
     or a demonstrated fix. Preserve identical policies across conditions.
   Confidence: pasted run evidence measured; root cause/cap adequacy unresolved.
+
+---------------------------------------------------------------------
+F-036 | 2026-10-09 | Codex | related: baseline f46b2d6b129f / D-029
+  Finding: Reviewed the actual user-downloaded baseline pilot-results.zip.
+    All six budget reports explicitly say cumulative_token_budget, with
+    rejected prompts 5993-14435 tokens, below the configured context limit.
+    All six trajectories repeat shell commands. Two repeat strings five
+    times, three repeat full disassembly three times, one repeats GDB run
+    plus mappings four times after the inferior has exited. Three mistakenly
+    run file_reader as a shell command (exit127). No recovered inputs.
+    User's read-only audit reports 24 identical repeated results and that
+    49152 would permit the first blocked request in every trajectory.
+    Adapter inspection confirms tool-role messages become user-role in the
+    current text-JSON protocol; its behavioural effect is still unproven.
+    Correct JSON/shell returncode0 does not establish useful analysis.
+  Evidence: Downloads/pilot-results.zip matched config
+    f46b2d6b129f7e26568be0f74329372430b7ecb00bddc11c368bb0405b601477;
+    six archived transcripts and budget-diagnostics; user-pasted read-only
+    audit. New cell passed syntax/lint, strict config validation and mocked
+    old-cap eligibility/token accumulation checks; no GPU run performed.
+  Consequence: D-029 follows user's choice to test a 14B local calibration;
+    larger model/budget success remains unproven. Budget cap is a proximate
+    stop; repetition/tool confusion are observed contributing behaviours.
+  Confidence: archive/audit measured; proposed fixes and 14B fit unmeasured.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

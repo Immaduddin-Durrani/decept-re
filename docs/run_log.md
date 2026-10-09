@@ -754,3 +754,16 @@ tokens 116656; mean agent time 22.495s, mean boot 83.652s. Source evidence
 retained in data/kaggle-pilot-results/baseline-f46b2d6b129f. Actual transcripts
 and budget-diagnostics remain on Kaggle and must be reviewed before deciding
 whether higher caps or a different model will help. No new run launched.
+
+## 2026-10-09 — Actual archive audit and user-owned 14B/48K cell
+
+Archive confirms six cumulative-budget blocks, all-six looping, three shell
+file_reader mistakes. Prepared scripts/qwen14_48k_followup_cell.py: official
+pinned 8.99 GB Qwen14 Q4_K_M, recovered backend, identical two saved B0
+binaries, fresh isolation/equivalence, stronger separate-reader instructions,
+16K context/49,152 cumulative cap, unchanged outputs/other budgets. Logs old-cap
+request eligibility, repeats, submissions and outcomes; no automatic decision
+or study freeze. Model, prompt and budget changed together: confounded
+calibration, not a pure model-size comparison. User runs/monitors; no launch or
+large local download. Syntax/Ruff, strict config and mocked accounting checks
+passed; actual model offload/format/outcomes require the user's Kaggle run.
