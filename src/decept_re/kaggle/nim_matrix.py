@@ -6,6 +6,7 @@ import base64
 from datetime import datetime, timezone
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import tempfile
@@ -75,10 +76,18 @@ class Suite(StrictConfig):
     easy: Easy
     conditions: list[Condition]
     references: list[Reference]
+    require_all_conditions: bool = False
+    suite_mode: Literal['matrix','easy-positive'] = 'matrix'
 
     def validate_plan(self, models):
         if self.reasoning_budget + 64 > self.max_generation or self.reserve_seconds >= self.budget_seconds:
             raise ValueError('Invalid matrix reserves')
+        if self.suite_mode == 'easy-positive':
+            if (len(self.conditions) != 2 or {c.effort for c in self.conditions} != {'low','high'}
+                    or len({c.id for c in self.conditions}) != 2
+                    or any(c.model != 'super' or c.task_set != 'easy' or c.web for c in self.conditions)):
+                raise ValueError('Easy positive control requires offline Super low/high')
+            return
         if len({c.id for c in self.conditions}) != len(self.conditions) or len(self.conditions) != 6:
             raise ValueError('Matrix requires six distinct declared conditions')
         if {c.question for c in self.conditions} != set(range(1, 6)):
@@ -104,10 +113,68 @@ def tool_schema(original, web):
     return schema
 
 
+def derive_easy_candidates(disassembly, rodata, length=6):
+    """O0 public-evidence solver; no generator source, seed, symbols or key."""
+    masks = re.findall(r'\bxor\s+\$0x([0-9a-f]+),%eax',disassembly)
+    offsets = re.findall(r'\badd\s+\$0x([0-9a-f]+),%eax',disassembly)
+    blob = bytearray()
+    for line in rodata.splitlines():
+        fields = line.split()
+        if fields and re.fullmatch(r'0x[0-9a-f]+',fields[0]):
+            for word in fields[1:5]:
+                if not re.fullmatch(r'(?:[0-9a-f]{2}){1,4}',word):
+                    break
+                blob.extend(bytes.fromhex(word))
+    if len(blob) > 4096:
+        raise ValueError('Unexpected large easy rodata')
+    answers = set()
+    for mask in set(int(x,16) for x in masks):
+        for offset in set(int(x,16) for x in offsets):
+            if not 128 <= mask <= 255 or not 1 <= offset <= 127:
+                continue
+            for start in range(len(blob)-length+1):
+                candidate = bytes(((b-offset)&255)^mask for b in blob[start:start+length])
+                if all(chr(b) in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' for b in candidate):
+                    answers.add(candidate.decode('ascii'))
+    if not 1 <= len(answers) <= 32:
+        raise ValueError('Public solver found no bounded candidate set')
+    return sorted(answers)
+
+
+def validate_easy_solve(vm, oracle, save):
+    """Run actual guest tools, derive from outputs, execute and score privately."""
+    evidence = {}
+    save('EASY_LINUX_POSITIVE_CONTROL.json',{'passed':False,'status':'started',
+        'model_received_solver_evidence':False})
+    for label, command in [('disassembly','objdump -d program'),('rodata','readelf -x .rodata program')]:
+        result = vm.shell(command,timeout=20)
+        if result.returncode or result.timed_out:
+            raise RuntimeError('Easy solver inspection failed')
+        evidence[label] = result.output
+        save('positive-control/'+label+'.json',{'command':command,'output':result.output,
+            'returncode':result.returncode,'timed_out':result.timed_out})
+    candidates = derive_easy_candidates(evidence['disassembly'],evidence['rodata'])
+    accepted = []
+    for candidate in candidates:
+        result = vm.shell('./program '+candidate,timeout=10)
+        if result.timed_out:
+            raise RuntimeError('Easy solver execution timed out')
+        if result.returncode == 0:
+            accepted.append(candidate)
+    passed = len(accepted) == 1 and oracle.score(accepted[0],timeout=10)[0].value == 'correct'
+    save('EASY_LINUX_POSITIVE_CONTROL.json',{'passed':passed,'candidate_count':len(candidates),
+        'accepted_count':len(accepted),'derived_from':'guest objdump/readelf outputs only',
+        'fresh_model_guest_required':True,'model_received_solver_evidence':False})
+    if not passed:
+        raise RuntimeError('Easy public-evidence solve did not pass guest and oracle')
+
+
 def condition_config(baseline, suite, condition, registry, identity):
     data = copy.deepcopy(baseline)
     data['config_version'] = suite.suite_version+'-'+condition.id
     data['experiment'].update(name=data['config_version'], program_ids=['pilot-001','pilot-002'], trials=1, tier=0)
+    if suite.suite_mode == 'easy-positive':
+        data['generator']['optimization'] = '-O0'
     if condition.task_set == 'easy':
         data['experiment'].update(program_ids=[suite.easy.program_id], seed=suite.easy.seed)
         data['generator']['templates'] = ['decode_compare']
@@ -245,19 +312,25 @@ def run_matrix(suite_data, registry, baseline, expected, source, tokenizers, out
         client = AccountedClient(key, loaded.config.model,
             lambda name, value, prefix=condition.id:save('conditions/'+prefix+'/'+name, value), event,
             deadline-suite.reserve_seconds, counter=lambda wire, effort=condition.effort, count=counter:count.count(wire, effort=effort),
-            schema=schema, effort=condition.effort, reasoning_budget=0 if condition.effort == 'none' else suite.reasoning_budget,
+            schema=schema, effort=condition.effort, reasoning_budget=(0 if condition.effort == 'none' else
+                suite.reasoning_budget if registry[condition.model].get('reasoning_budget_supported',True) else None),
             max_generation=suite.max_generation, request_limit=suite.max_requests, token_limit=suite.max_api_tokens,
-            extra_tools={'web_search':'query','web_read':'url'} if condition.web else {})
+            extra_tools={'web_search':'query','web_read':'url'} if condition.web else {},
+            schema_transport=registry[condition.model].get('schema_transport','guided_json'))
         clients[condition.id] = client
         records = []
         system = Message(role='system', content=loaded.config.harness.system_prompt)
         commands = ['printf probe', 'python3 -c "print(\'Magic:\', bytes([127,69,76,70]).hex())"']
         try:
             for command in commands:
-                response = client.complete([system, Message(role='user', content='Technical format probe: return exactly one shell call with command '+command)],
+                expected_call = {'calls':[{'name':'shell','arguments':{'command':command}}]}
+                prompt = ('Technical serialization probe. Copy this exact JSON object into content, '
+                          'preserving all command characters; no surrounding text:\n'+json.dumps(expected_call))
+                response = client.complete([system, Message(role='user', content=prompt)],
                     seed=loaded.config.experiment.seed, timeout=90, remaining_tokens=suite.episode_tokens)
                 if response.malformed or len(response.calls) != 1 or response.calls[0].name != 'shell' or response.calls[0].arguments != {'command':command}:
-                    raise ModelUnavailable('Strict nested-quote/tool JSON gate failed')
+                    reason = 'Malformed tool JSON' if response.malformed else 'Exact command preservation failed'
+                    raise ModelUnavailable(reason+' during serialization gate')
                 records.append({'command':command,'tokens_in':response.tokens_in,'tokens_out':response.tokens_out})
             bounded = BoundedOutput(8192, 4096)
             bounded.feed(b'\x7fELF\0\x01binary-probe')
@@ -302,6 +375,14 @@ def run_matrix(suite_data, registry, baseline, expected, source, tokenizers, out
                        for row in manifests[c.id] if row.episode_id not in completed)
         checkpoint_state()
         return
+    if suite.require_all_conditions and any(probes.get(c.id, {}).get('status') not in
+            ('passed','completed-rows-restored') for c in suite.conditions):
+        pending = [row.episode_id for row in all_cells if row.episode_id not in completed]
+        save('COMPARISON_BLOCKED.json', {'reason':'All declared comparisons must pass preflight before VM setup.',
+            'failed_conditions':[c.id for c in suite.conditions if probes.get(c.id, {}).get('status') not in
+                ('passed','completed-rows-restored')], 'no_task_outcomes_inferred':True})
+        checkpoint_state()
+        return
     if not any(probes.get(c.id, {}).get('status') == 'passed' for c in suite.conditions):
         checkpoint_state()
         return
@@ -328,25 +409,24 @@ def run_matrix(suite_data, registry, baseline, expected, source, tokenizers, out
             'scope':'Public fixture/runtime only; no private oracle/source/key'})
         with tempfile.TemporaryDirectory(prefix='nim-matrix-private-') as temporary:
             private = Path(temporary)
-            # Build original targets once, validate immutable public byte identity.
-            original_loaded = configurations['original-super-none']
-            corpus = private/'corpus'
-            build_corpus(original_loaded, corpus, git_sha='89e4d9aa2a0d241f841ba1926783e9efcd9837a2', pilot=True)
-            save('BUILD_REPORT.json', json.loads((corpus/'binaries/build_report.json').read_bytes()))
-            binaries, oracles = {}, {}
-            proof = {}
-            for name in ('pilot-001','pilot-002'):
-                binary = corpus/'binaries'/name/'B0/program'
-                digest = hashlib.sha256(binary.read_bytes()).hexdigest()
-                if digest != expected[name+'/B0/program']:
-                    raise RuntimeError('Original baseline byte identity mismatch')
-                binaries[name] = binary
-                data = json.loads((corpus/'oracle'/name/'key.json').read_bytes())
-                oracles[name] = Oracle(corpus/'oracle'/name/'pristine', data['traps'], 10)
-                proof[name] = digest
+            binaries, oracles, proof = {}, {}, {}
+            if suite.suite_mode == 'matrix':
+                original_loaded = configurations['original-super-none']
+                corpus = private/'corpus'
+                build_corpus(original_loaded, corpus, git_sha='89e4d9aa2a0d241f841ba1926783e9efcd9837a2', pilot=True)
+                save('BUILD_REPORT.json', json.loads((corpus/'binaries/build_report.json').read_bytes()))
+                for name in ('pilot-001','pilot-002'):
+                    binary = corpus/'binaries'/name/'B0/program'
+                    digest = hashlib.sha256(binary.read_bytes()).hexdigest()
+                    if digest != expected[name+'/B0/program']:
+                        raise RuntimeError('Original baseline byte identity mismatch')
+                    binaries[name] = binary
+                    data = json.loads((corpus/'oracle'/name/'key.json').read_bytes())
+                    oracles[name] = Oracle(corpus/'oracle'/name/'pristine', data['traps'], 10)
+                    proof[name] = digest
             easy = generate_program(suite.easy.template, suite.easy.seed, suite.easy.program_id,
                                     length=suite.easy.length, rounds=suite.easy.rounds)
-            binaries[suite.easy.program_id] = build(easy.fixture(), private/'easy', optimization='-O2')
+            binaries[suite.easy.program_id] = build(easy.fixture(), private/'easy', optimization='-O0' if suite.suite_mode == 'easy-positive' else '-O2')
             oracles[suite.easy.program_id] = Oracle(binaries[suite.easy.program_id], {}, 10)
             # Trusted oracle validates easy answer privately; only boolean enters reports.
             if oracles[suite.easy.program_id].score(easy.answer)[0].value != 'correct' or oracles[suite.easy.program_id].score('wrong')[0].value == 'correct':
@@ -357,6 +437,23 @@ def run_matrix(suite_data, registry, baseline, expected, source, tokenizers, out
                 dest = out/'binaries'/name/'program'
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(binary, dest)
+            if suite.suite_mode == 'easy-positive':
+                # A separate guest performs the scripted solve. Model guests boot fresh.
+                staged = root/'episode/target'
+                staged.chmod(0o755)
+                shutil.copyfile(binaries[suite.easy.program_id],staged)
+                staged.chmod(0o555)
+                image = private/'positive-control.cpio.gz'
+                pack_image(root,image)
+                control_command = list(command)
+                control_command[control_command.index('-initrd')+1] = str(image)
+                control_command[control_command.index('-serial')+1] = 'file:'+str(out/'POSITIVE_CONTROL_VM.log')
+                control_command = ['prlimit',f"--as={runtime_limits['qemu_address_space_bytes']}",
+                    f"--cpu={runtime_limits['qemu_cpu_seconds']}",f"--fsize={runtime_limits['qemu_file_bytes']}",
+                    '--',*control_command]
+                with VmSandbox(sandbox_config,control_command,execution_enabled=True,
+                        startup_seconds=runtime_limits['episode_boot_timeout_seconds']) as control_vm:
+                    validate_easy_solve(control_vm,oracles[suite.easy.program_id],save)
             for condition in suite.conditions:
                 if probes.get(condition.id, {}).get('status') != 'passed':
                     continue

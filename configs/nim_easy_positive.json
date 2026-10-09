@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "suite_version": "nim-easy-linux-positive-v1",
+  "require_all_conditions": true,
+  "budget_seconds": 1800,
+  "reserve_seconds": 180,
+  "max_requests": 60,
+  "max_api_tokens": 150000,
+  "max_generation": 4096,
+  "reasoning_budget": 2048,
+  "episode_tokens": 49152,
+  "episode_seconds": 300,
+  "episode_steps": 24,
+  "context_tokens": 16384,
+  "easy": {
+    "program_id": "linux-positive-easy-001",
+    "seed": 90552,
+    "template": "decode_compare",
+    "length": 6,
+    "rounds": 1
+  },
+  "conditions": [
+    {
+      "id": "easy-super-low",
+      "question": 1,
+      "model": "super",
+      "effort": "low",
+      "task_set": "easy",
+      "web": false
+    },
+    {
+      "id": "easy-super-high",
+      "question": 1,
+      "model": "super",
+      "effort": "high",
+      "task_set": "easy",
+      "web": false
+    }
+  ],
+  "references": [],
+  "suite_mode": "easy-positive"
+}

@@ -26,14 +26,17 @@ def main():
     if len(sys.argv) == 3 and sys.argv[1] == '--upload-child':
         upload_child(Path(sys.argv[2]))
         return
-    if sys.argv[1:] not in ([], ['--matrix']):
-        raise ValueError('Only --matrix is supported')
+    if sys.argv[1:] not in ([], ['--matrix'], ['--easy-positive']):
+        raise ValueError('Only --matrix or --easy-positive is supported')
     matrix = sys.argv[1:] == ['--matrix']
+    easy_positive = sys.argv[1:] == ['--easy-positive']
     from decept_re.env import load_credentials
     from decept_re.kaggle.launcher import child_environment, verify_identity
     credentials = load_credentials(ROOT / '.env')
     username = verify_identity(credentials, 30)
     notebook_path = ROOT / ('notebooks/decept_re_nim_diagnostic_matrix.ipynb' if matrix else 'notebooks/decept_re_nim_super_b0.ipynb')
+    if easy_positive:
+        notebook_path = ROOT/'notebooks/decept_re_nim_easy_positive.ipynb'
     notebook = json.loads(notebook_path.read_bytes())
     code = ''.join(next(c for c in notebook['cells'] if c['cell_type']=='code')['source'])
     assignments = [n for n in ast.parse(code).body if isinstance(n,ast.Assign)
@@ -41,6 +44,8 @@ def main():
     if len(assignments)!=1 or not isinstance(assignments[0].value,ast.Constant) or assignments[0].value.value is not False:
         raise RuntimeError('Deployment requires APPROVE_RUN=False; no inference launch allowed')
     staging = ROOT / ('data/nim-matrix-deployment' if matrix else 'data/nim-super-b0-deployment')
+    if easy_positive:
+        staging = ROOT/'data/nim-easy-positive-deployment'
     staging.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(notebook_path, staging / notebook_path.name)
     metadata = {'id':username+('/decept-re-nim-diagnostic-matrix' if matrix else '/decept-re-nemotron-super-b0-capability-check'),
@@ -48,6 +53,9 @@ def main():
                 'code_file':notebook_path.name, 'language':'python', 'kernel_type':'notebook',
                 'is_private':True, 'enable_gpu':False, 'enable_tpu':False, 'enable_internet':True,
                 'dataset_sources':[], 'kernel_sources':[], 'competition_sources':[]}
+    if easy_positive:
+        metadata.update(id=username+'/decept-re-nim-easy-linux-positive-control',
+                        title='Decept RE NIM easy Linux positive control')
     (staging / 'kernel-metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
     with tempfile.TemporaryDirectory(prefix='nim-kaggle-credential-home-') as empty_home:
         result = subprocess.run([sys.executable,str(Path(__file__).resolve()),'--upload-child',str(staging)],

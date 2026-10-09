@@ -1,6 +1,7 @@
 """Bounded hosted text-JSON adapter for exploratory B0 calibration only."""
 
 import json
+import re
 import threading
 import time
 import urllib.error
@@ -9,6 +10,20 @@ import urllib.request
 from decept_re.llm.local import (
     AdapterStop, Completion, ModelFormatError, ModelUnavailable, parse_calls,
 )
+
+
+def safe_validation_error(blob, secret):
+    """Extract bounded JSON validation fields; never save whole bodies/headers."""
+    try:
+        data = json.loads(blob)
+        error = data.get('error', data)
+        if isinstance(error, str):
+            error = {'message':error}
+        result = {k:str(error[k]) for k in ('message','type','code','param','detail') if k in error}
+    except (ValueError, TypeError, AttributeError):
+        return {'message':'Non-JSON provider error; body withheld'}
+    return {name:re.sub(r'(?:nvapi-|KGAT_|sk-)[A-Za-z0-9_-]+','[REDACTED]',
+                       value.replace(secret,'[REDACTED]'))[:1000] for name,value in result.items()}
 
 
 def conversation(messages):
@@ -66,7 +81,8 @@ class NimClient:
 
     def __init__(self, key, model, save, event, deadline, *, counter=None, schema=None,
                  effort='none', reasoning_budget=0, max_generation=1024,
-                 request_limit=60, token_limit=150000, extra_tools=None):
+                 request_limit=60, token_limit=150000, extra_tools=None,
+                 schema_transport='guided_json'):
         self.key, self.model = key, model
         self.save, self.event, self.deadline = save, event, deadline
         self.sequence = 0
@@ -77,11 +93,14 @@ class NimClient:
         self.last_context_failure = None
         self.last_failure = None
         self.counter, self.schema = counter, schema
-        if effort not in ('none', 'low', 'medium', 'high') or not 0 <= reasoning_budget < max_generation <= 32768:
+        if (effort not in ('none', 'low', 'medium', 'high') or not 1 <= max_generation <= 32768
+                or (reasoning_budget is not None and not 0 <= reasoning_budget < max_generation)
+                or schema_transport not in ('guided_json','response_format')):
             raise ValueError('Invalid reasoning/generation profile')
         self.effort, self.reasoning_budget = effort, reasoning_budget
         self.max_generation, self.request_limit, self.token_limit = max_generation, request_limit, token_limit
         self.extra_tools = extra_tools or {}
+        self.schema_transport = schema_transport
         self.reasoning_tokens = 0
 
     def reset(self, scope):
@@ -139,10 +158,14 @@ class NimClient:
             "seed": seed, "max_tokens": allowance, "stream": False,
             "reasoning_effort": self.effort,
         }
-        if self.effort != 'none':
+        if self.effort != 'none' and self.reasoning_budget is not None:
             payload['reasoning_budget'] = min(self.reasoning_budget, max(0, allowance-64))
         if self.schema is not None:
-            payload['guided_json'] = self.schema
+            if self.schema_transport == 'guided_json':
+                payload['guided_json'] = self.schema
+            else:
+                payload['response_format'] = {'type':'json_schema',
+                    'json_schema':{'name':'react_tools','schema':self.schema,'strict':True}}
         self.save(name + "-request.json", {
             "payload": payload, "prompt_byte_upper_estimate": bound if self.counter is None else None,
             "local_tokenizer_count": local_count, "admission_token_estimate": bound,
@@ -226,9 +249,14 @@ class NimClient:
                        finish_reason=choice.get("finish_reason"), actual_prompt_tokens=incoming)
             return Completion(text, incoming, outgoing, calls, malformed, choice.get("finish_reason", "unknown"))
         except urllib.error.HTTPError as error:
-            # Never persist request headers, key or provider error bodies.
+            # Validation details only, bounded/redacted; no whole error bodies.
             safe = {"http_status": error.code, "retry_after": error.headers.get("Retry-After") if error.headers else None,
                     "action": "stopped; no retries/fallback"}
+            if error.code in (400,422):
+                try:
+                    safe['validation'] = safe_validation_error(error.read(16384),self.key)
+                except (OSError, AttributeError, TypeError):
+                    safe['validation'] = {'message':'Validation detail unavailable'}
             self.last_failure = safe
             self.save(name + "-error.json", safe)
             raise ModelUnavailable(f"NIM rejected request (HTTP {error.code}); see API error report") from None

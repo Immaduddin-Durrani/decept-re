@@ -129,7 +129,7 @@ def run(bundle_blob, overlay_blob, key, *, requests_available, tokens_available=
     thread.start()
     try:
         if type(requests_available) is not int or requests_available < 1:
-            raise ValueError('Enter fresh remaining provider request allowance before starting')
+            raise ValueError('Choose a positive API call allowance for this run before starting')
         if tokens_available is not None and (type(tokens_available) is not int or tokens_available < 1):
             raise ValueError('Provider token allowance must be positive or unknown')
         if shutil.disk_usage(out).free < 3_000_000_000:
@@ -164,7 +164,8 @@ def run(bundle_blob, overlay_blob, key, *, requests_available, tokens_available=
         tokenizers = {}
         # Cache identical checksummed tokenizer members across model profiles.
         cache = {}
-        for model, profile in registry.items():
+        for model in sorted({condition.model for condition in suite.conditions}):
+            profile = registry[model]
             proof = profile['tokenizer']
             base = 'https://huggingface.co/'+proof['repository']+'/resolve/'+proof['revision']+'/'
             def fetch(name):

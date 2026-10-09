@@ -224,7 +224,7 @@ class GeneratorConfig(Contract):
         ]
     )
     compiler: Literal["gcc"] = "gcc"
-    optimization: Literal["-O2"] = "-O2"
+    optimization: Literal["-O0", "-O2"] = "-O2"
     architecture: Literal["x86-64-elf"] = "x86-64-elf"
     compiler_version: StrictStr | None = None
     difficulty: dict[Template, dict[Identifier, NonNegativeInt]] = Field(default_factory=dict)

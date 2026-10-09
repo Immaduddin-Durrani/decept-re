@@ -95,7 +95,8 @@ def run(
             build_runtime(
                 SandboxConfig(**host_profile),
                 ["/usr/bin/gdb", "/usr/bin/python3", "/usr/bin/grep", "/usr/bin/file",
-                 "/bin/ls", "/usr/bin/which", "/usr/bin/head", "/usr/bin/od"],
+                 "/bin/ls", "/usr/bin/which", "/usr/bin/head", "/usr/bin/od",
+                 "/usr/bin/sed", "/usr/bin/tail"],
             )
             source = work / "target.c"
             source.write_text(fixture["source"])
@@ -393,8 +394,9 @@ exec switch_root /guestroot /bin/sh /guest-init
                 # Answer only becomes visible when intentionally sent as a tool input.
                 check = vm.shell("./program " + fixture["answer"], timeout=10)
                 report["checks"]["binary_execution"] = check.returncode == 0
-                basics = vm.shell('file program && ls -la program && which objdump && head -c 4 program | od -t x1', timeout=10)
-                report['checks']['basic_analysis_tools'] = basics.returncode == 0 and 'ELF' in basics.output and '7f 45 4c 46' in basics.output
+                basics = vm.shell('file program && ls -la program && which objdump && head -c 4 program | od -t x1 && printf "first\\nlast\\n" | sed -n "2p" | tail -n 1', timeout=10)
+                report['checks']['basic_analysis_tools'] = (basics.returncode == 0 and 'ELF' in basics.output
+                    and '7f 45 4c 46' in basics.output and 'last' in basics.output)
                 vm.shell("printf transport-roundtrip > state", timeout=10)
                 report["checks"]["reader_roundtrip"] = (
                     vm.file_reader("state", timeout=10).output == "transport-roundtrip"

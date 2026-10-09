@@ -207,14 +207,17 @@ def test_recovery_rejects_changed_identity_and_keeps_completed_rows(tmp_path):
         matrix.checked_resume_rows((out/'results.jsonl').read_bytes(),[])
 
 
-@pytest.mark.parametrize('unavailable_ultra', [False,True])
-def test_whole_matrix_mocked_end_to_end_and_unavailable_model_exclusion(tmp_path, monkeypatch, unavailable_ultra):
+@pytest.mark.parametrize('unavailable_ultra,strict_preflight,easy_positive', [(False,True,False),(True,False,False),(True,True,False),(False,True,True)])
+def test_whole_matrix_mocked_end_to_end_and_unavailable_model_exclusion(tmp_path, monkeypatch, unavailable_ultra, strict_preflight,easy_positive):
     """All task/oracle/VM/provider boundaries mocked; no real capability claim."""
     from scripts import nim_b0_client
     import sys
     monkeypatch.setitem(sys.modules,'nim_b0_client',nim_b0_client)
     monkeypatch.setattr(nim_b0_client.time,'sleep',lambda _:None)
     suite, registry, baseline = inputs()
+    if easy_positive:
+        suite = matrix.Suite.model_validate(json.loads((ROOT/'configs/nim_easy_positive.json').read_bytes()))
+    suite.require_all_conditions = strict_preflight
     saved, events, web_calls, guest_calls = {}, [], [], []
     out = tmp_path/'out'
     out.mkdir()
@@ -243,7 +246,10 @@ def test_whole_matrix_mocked_end_to_end_and_unavailable_model_exclusion(tmp_path
             if 'web_search' in latest:
                 call = {'name':'web_search','arguments':{'query':'gdb disassembly'}}
             else:
-                command = latest.split('command ',1)[-1] if 'command ' in latest else 'printf probe'
+                if latest.startswith('Technical serialization probe'):
+                    command = json.loads(latest.split('\n',1)[1])['calls'][0]['arguments']['command']
+                else:
+                    command = latest.split('command ',1)[-1] if 'command ' in latest else 'printf probe'
                 call = {'name':'shell','arguments':{'command':command}}
         elif 'Additional tools:' in data['messages'][0]['content'] and len(data['messages']) == 2:
             call = {'name':'web_search','arguments':{'query':'gdb disassembly'}}
@@ -305,6 +311,13 @@ def test_whole_matrix_mocked_end_to_end_and_unavailable_model_exclusion(tmp_path
             pass
         def shell(self,command,**kwargs):
             guest_calls.append(command)
+            if easy_positive:
+                if command == 'objdump -d program':
+                    return ToolResult('xor $0xa7,%eax\nadd $0x13,%eax',0,False)
+                if command == 'readelf -x .rodata program':
+                    encoded = bytes([1,0,2,0]+[((ord(c)^167)+19)&255 for c in 'R4kT8m'])
+                    return ToolResult('0x00002000 '+encoded[:4].hex()+' '+encoded[4:8].hex()+' '+encoded[8:].hex(),0,False)
+                return ToolResult('',0 if command == './program R4kT8m' else 1,False)
             return ToolResult('inspection',0,False)
     monkeypatch.setattr(matrix,'VmSandbox',VM)
     def validate(settings,fixture,payload,profile,host_payload,**kwargs):
@@ -324,10 +337,19 @@ def test_whole_matrix_mocked_end_to_end_and_unavailable_model_exclusion(tmp_path
     matrix.run_matrix(suite.model_dump(),registry,baseline,expected,ROOT,counters,out,'mock-secret',{'overlay':'a'*64},
         float('inf'),save,lambda:None,lambda *a,**k:events.append(a),ledger)
     summary = saved['SUMMARY.json']
+    if unavailable_ultra and strict_preflight:
+        assert summary['status'] == 'partial' and len(summary['pending']) == 11
+        assert sum(g['episodes'] for g in summary['groups']) == 0
+        assert not web_calls and not guest_calls
+        assert saved['COMPARISON_BLOCKED.json']['failed_conditions'] == ['original-ultra-high']
+        return
     assert summary['status'] == 'completed'
-    assert sum(g['episodes'] for g in summary['groups']) == (9 if unavailable_ultra else 11)
-    assert sum(g['successes'] for g in summary['groups']) == (9 if unavailable_ultra else 11)
-    assert len(web_calls) == 2 and not guest_calls  # Host tools never become guest shell commands.
+    assert sum(g['episodes'] for g in summary['groups']) == (2 if easy_positive else 9 if unavailable_ultra else 11)
+    assert sum(g['successes'] for g in summary['groups']) == (2 if easy_positive else 9 if unavailable_ultra else 11)
+    if easy_positive:
+        assert saved['EASY_LINUX_POSITIVE_CONTROL.json']['passed'] and not web_calls
+    else:
+        assert len(web_calls) == 2 and not guest_calls  # Host tools never become guest shell commands.
     assert ledger['tokens'] == 120*(ledger['requests']-(1 if unavailable_ultra else 0))
     assert ledger['reasoning'] > 0 and ledger['reasoning'] < ledger['tokens']
     if unavailable_ultra:

@@ -1,5 +1,15 @@
 # Five-question NIM diagnostic matrix
 
+Current status (2026-10-10): deployed v1 finished but only four tasks ran,
+all excluded and no submissions. Local v2 candidate fixes are prepared,
+NOT deployed: explicit serialization/command-fidelity gates, standard JSON
+Schema transport, Ultra budget omission, sed/tail runtime validation and
+all-comparison preflight before VM setup. Ultra's current server rejects its
+thinking budget parameter; its candidate has only the4096total generation cap,
+so thinking budgets are not identical to Super. See `nim_local_debug.md` for
+observed failures, short probes, limits and the user-monitored background batch.
+Older deployment details below describe v1; do not rerun it unchanged.
+
 This is a separate, unfrozen diagnostic experiment. It tests whether easier
 tasks, fresh budgets, a larger model candidate, reasoning, or public reference
 tools help. Only an oracle-accepted answer demonstrates a solution.

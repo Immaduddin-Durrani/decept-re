@@ -1,5 +1,7 @@
 {
   "super": {
+    "schema_transport": "response_format",
+    "reasoning_budget_supported": true,
     "model_id": "nvidia/nemotron-3-super-120b-a12b",
     "license": "NVIDIA Nemotron Open Model License",
     "tokenizer": {
@@ -18,6 +20,8 @@
     ]
   },
   "ultra": {
+    "schema_transport": "response_format",
+    "reasoning_budget_supported": false,
     "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
     "license": "OpenMDW-1.1",
     "tokenizer": {

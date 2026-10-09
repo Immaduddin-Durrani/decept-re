@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
-  "suite_version": "nim-five-question-matrix-v1",
+  "suite_version": "nim-five-question-matrix-v2-preflight",
+  "require_all_conditions": true,
   "budget_seconds": 7200,
   "reserve_seconds": 600,
   "max_requests": 320,

@@ -1073,3 +1073,42 @@ Secret scan and frozen-section checks pass; unrelated user files preserved.
 User enables NVIDIA_KEY, enters fresh allowance, approves and monitors. Estimate
 35-65min,2h scheduling budget with10minreserve. Live hosted compatibility and
 solutions remain pending; small matrix ZIP supports completed-episode recovery.
+
+### 2026-10-10: completed matrix reviewed; local debugging before redeployment
+
+User-reported matrix runner1505.32s. Retrieved only521715-byte361-member
+reports ZIP and console.54requests/197296tokens/16873reasoning subset.
+All22isolation checks,53prompt audits within64margin. Only four tasks ran
+(Super none and high/web), no submissions, all excluded remaining-budget
+admission stops. Easy malformed JSON, offline low/high wrong probe command,
+UltraHTTP400. Web tools never used in episodes; sed/tail missing. F-056.
+
+User placed NVIDIA_KEY in project .env and authorized bounded local probes
+and user-owned monitoring before another long Kaggle run.18shortrequests,
+8204reported successful-response tokens. Ultra's unsupported thinking_token_
+budget parameter reproduced; none/no-budget valid. High/no-budget overloaded
+or timed out. Super explicit prompts/response_format improved none/low;
+high256reasoning and native tools still changed arguments. JSON alone does
+not prove command correctness. WSL inaccessible/timed out, Docker/QEMU absent;
+user selected Windows API/static checks, no fake isolated ELF execution.
+
+D-040 candidate fixes: optional response_format and unsupported budget
+omission, redacted bounded400/422 validation details, exact command gate,
+sed/tail with runtime checks, all-comparison preflight skipping expensive VM
+when any profile fails. REQUESTS_AVAILABLE now chosen total run cap, notRPM
+or invented remaining credit balance. No new dependency or Kaggle deployment.
+Full298tests+4subtests passed,2Linux skips; legacy Windows sandbox suite
+excluded. Final49scoped tests, Ruff/pip checks pass. Section24 unchanged.
+
+Readiness22calls started hidden PID3712:16command checks,4synthetic byte
+controls (not ELF/oracle outcomes),2reference dispatch checks. ETA1-4min,
+10min scheduling limit,20srequests/100000token reserve. User monitors via
+scripts/watch_nim_local_debug.ps1 and reports completion. No agent polling.
+Outputs data/nim-local-debug/readiness; details docs/nim_local_debug.md.
+
+2026-10-10: User authorized main publication and private Kaggle deployment
+of the easy Linux positive-control notebook. New O0 stripped single-pass ELF,
+scripted public-evidence guest/oracle gate, two fresh Super low/high attempts.
+310 tests +4subtests passed,2Linux-only skips, existing Windows sandbox suite
+excluded;12latest focused tests passed. Runtime/model live results pending.
+No inference or monitoring authorized by deployment defaults.

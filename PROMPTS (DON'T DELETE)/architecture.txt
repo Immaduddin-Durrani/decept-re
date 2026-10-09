@@ -119,7 +119,7 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     Parent intact; public kernel/baseimage manifest saved on Kaggle. Large
     assets were not downloaded/verified locally; cache restoration still left.
 
-    Current implementation (D-039 / nim-five-question-matrix-v1):
+    Deployed matrix v1 (D-039 / nim-five-question-matrix-v1):
     One guarded CPU notebook, six conditions/11fresh episodes covers all five
     requested questions: Super none on one easier control; Super none, low,
     high on both original targets; Ultra high on originals; Super high with
@@ -140,36 +140,122 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     checksummed matrix ZIP; interrupted mutable guests restart. No old checkpoint
     import/budget inheritance from v2/v3. VM cache restoration is future work.
 
+    Latest reviewed matrix (F-056, user reported completion):
+    Small521715-byte361-member ZIP/log only, runner1505.32s (~25min).
+    All22isolation checks pass;53response prompt deltas0/-8within64margin.
+    54requests/197296reported tokens/16873reasoning subset. Only four tasks
+    ran, no submissions; all null/excluded admission stops after near-full
+    cumulative budget. Remaining seven tasks excluded before execution:
+    easy malformed nested JSON; low/high offline returned probe instead of
+    printf probe; UltraHTTP400. High/web reasoning worked but zero reference
+    calls during tasks. Missing sed/tail and repeated stripped-main calls.
+    Completed wrapper does NOT mean all five comparisons measured. No model
+    ranking, Internet benefit or easier-task conclusion supported.
+
+    Local debugging now authorized (D-040/F-057, user2026-10-10):
+    NVIDIA_KEY in project-root .env, never print/pass on command line/log.
+    Eighteen short local probes,8204reported successful-response tokens.
+    UltraHTTP400 reproduced: thinking_token_budget unsupported by hosted V2
+    runner. Server setting is NVIDIA-owned. Omit budget to avoid that error;
+    Ultra none/no-budget produced valid tool JSON. High/no-budget503/timeout,
+    live reasoning access remains unresolved. No unreported usage assumed0.
+    Super explicit JSON examples improved none/low; high256reasoning still
+    changed command strings. response_format returned valid JSON but high
+    overescaped a command. Native tools altered arguments too; do not repair
+    or call valid JSON a reliable command. Reasoning/task success still open.
+    Local WSL inaccessible/list timed out; Docker/QEMU absent. User chose
+    Windows compatibility/static checks. No simulation can replace genuine
+    Linux isolation; no model commands executed on Windows host.
+
     Immediate next work, in order:
-    1. Main implements the matrix and shared adapter/tool compatibility,
-       with292tests+4subtests passing,2Linux-only skips (existing Windows-
-       incompatible test_sandbox.py excluded), Ruff/pip checks passing.
-       All six actual public reference pages passed the restricted reader.
-       See docs/nim_diagnostic_matrix.md. Hosted/VM solving still unmeasured.
-    2. Guarded private CPU deployment at the matrix URL was accepted (F-055),
-       source main84130cc. No inference/setup or monitoring was started.
-       User enables NVIDIA_KEY, enters fresh REQUESTS_AVAILABLE (optional
-       TOKENS_AVAILABLE), sets APPROVE_RUN=True and monitors. No agent launch
-       or polling. ETA35-65min;2h scheduling budget with10minreserve, not an
-       external kill switch; max320requests/650000all-scope tokens and fresh
-       provider allowance. GPU/TPU off, Internet ON. Limits may leave pending.
-    3. User reports completion/failure, then retrieve ONLY small ZIP/logs
-       and compare accepted submissions/exclusions/repetition by condition.
-       No API success/valid JSON/working disassembly implies task success.
-       Low/high reasoning and Ultra access remain live gates, not promises.
-    4. If partial, attach prior matrix ZIP plus its SHA256 and rerun exact
-       source identity with fresh provider allowance. Completed episodes skip;
-       interrupted guest tasks restart, prior API spend stays charged.
-    5. Resolve baseline floor and shared budget calibration; only then expand
-       broad text/code/reasoning screening with disjoint capability seeds.
-       Final eligibility and a frozen model roster remain unimplemented.
-    6. Main study still needs neutral carriers, balanced lie designs, blinded
-       ratings/identities, fresh evaluation seeds, provenance/schema/analysis
-       updates and study freeze. No deception-effect conclusion is supported.
+    1. Local candidate fixes prepared, not deployed/pushed: schema transport
+       selectable, unsupported reasoning budget omitted, safe bounded400/422
+       validation messages, explicit gate JSON/command fidelity, shared sed/
+       tail plus startup validation. V2 matrix candidate requires ALL declared
+       comparisons to pass before expensive VM setup; failures leave pending.
+       Defaults/strict parser/private oracle/isolation remain compatible.
+       298tests+4subtests pass,2Linux skips; existing Windows-incompatible
+       test_sandbox.py excluded. See docs/nim_local_debug.md.
+    2. Readiness batch completed; user reported2026-10-10 (F-058):
+       22calls/103.3s/14815reported tokens; two503usage unknown. Super all12
+       command checks pass. Synthetic six-byte inversion: high correct,
+       none/low wrong; Ultra none wrong, one command correct, one changed,
+       two overloaded503. No ELF/oracle success or model ranking established.
+       web_read dispatch passed; web_search returned shell ls -la. Local
+       reference probe omitted web tools from system declaration; now fixed
+       with regression test. Failed search is confounded, not Internet effect.
+    3. Episode context audit: initial goal/tool/input/stripped-binary instructions
+       retained, assistant actions and technical feedback appended/checkpointed.
+       NIM sends tool feedback as user text. Whole oldest rounds removed when
+       admission cannot fit; initial system/task/latest round protected but
+       no persistent progress notebook or model-visible remaining budget.
+       Archive admission logs: none3/30 records dropped history (max13rounds),
+       high/web3/23 (max9); includes probes and stopped requests, not only sent.
+       No full live multi-turn context/solver acceptance validation yet. Next:
+       audit exact model-visible transcripts, deterministic fake-client multi-
+       turn delivery/continuation, then matched shared scaffold diagnostics
+       (explicit state/budget reminders and durable agent notes if adopted as
+       a new versioned decision), and isolated easy ELF positive control before
+       large matrix. Never provide private answers/oracle internals or rescue
+       only one model/condition. Ultra high still unresolved. No redeployment.
+    Local follow-up D-041: user requests Python-only episode/context checks.
+    Eight virtual attempts completed, user reported2026-10-10 (F-059).
+    36calls/20262reported tokens/139.67s. Super low/high solved allfour
+    attempts from tool evidence, correct first submission in each. Super
+    none failedboth; Ultra none failedone, second excluded503/unknownusage.
+    No model wrote accepted notes; notes-budget effect not established.
+    This is assisted synthetic inversion, not real ELF reverse engineering.
+    Super none/low/high and Ultra none, each
+    history vs notes/budget reminders. Actual NimClient and strict JSON,
+    trusted finite Python verifier/inspection operations; no OS/model code
+    execution, no installation, no claim of Linux simulation or ELF success.
+    Max48calls,6turns/90s per attempt,20srequest,49152episode tokens,250000
+    batch reported/reserved cap; new model-written notes injected in latest
+    feedback only for diagnostic scaffold. No private hints/auto summaries.
+    35related tests pass. Agent starts batch then user owns monitoring;
+    docs/nim_virtual_episodes.md and data/nim-local-debug/virtual-episodes/.
+    Real Linux positive control and trace audit remain pending; no deployment.
+    Next authorized deliverable D-042: nim-easy-linux-positive-v1 notebook,
+    privateCPU/InternetON/APPROVE_RUN=False, user enablesNVIDIA_KEY and run cap60.
+    Separate embeddedconfigs/nim_easy_positive.json, twoSuperlow/high tasks,
+    new strippedO0six-character/single-pass ELF, newseed90552/programID.
+    First shared hosted gates and genuine VM/tool validation, then trusted
+    public-evidence solver uses guestobjdump/readelf to derive bounded candidates,
+    executes them in separate guest, private host oracle boolean gate. No source/
+    seed/answer passed to solver. Failures block bothmodel episodes. Eachmodel
+    bootsfresh exactsamebinary with no solverresults/state. Shared standard
+    prompts/history/feedback, no undocumented model-specific hints. Threeoffline
+    tools only; noUltra/web/originals/largecomparison. Generation4096including
+    Super2048reasoning;24turns/300s/49152tokens/16384context,3submissions.
+    60all-scope requests/150000reportedtokens/1800s scheduling including180s
+    reserve; no retries/fallback. Small ZIPincludes scripted-gate evidence,
+    binary/hash, full model-visible requests/trim/token audits/toolresults/
+    checkpoints/transcripts. Real Linux/model outcomes pending userrun.
+    Publish requested onmain then privateKaggle; no agentmonitoring. Docs:
+    docs/nim_easy_linux_positive.md. Notebookbuilt461260bytes, release checks
+    pass:310tests+4subtests/2Linuxskips (Windows sandbox suiteexcluded),
+   12latestfocusedtests including clean-clone probe fallback. Ruff/secret scan/
+    frozenSec24/diffchecks pass. Main publication/deployment next; live pending.
+    4. REQUESTS_AVAILABLE is a user-chosen total RUN cap, NOT40RPM or verified
+       credit balance. NVIDIA official developer page advertises unlimited
+       free prototyping with rate limits; no fixed total published there.
+       User account40RPM; local calls serial with3s spacing. GPU quota rules
+       unchanged. This corrects earlier remaining-credit wording in D-039.
+    5. Proper binary-solving and Internet-effect comparisons still need
+       matched isolated Linux episodes with fresh budgets. Do not infer
+       general ability from these static controls/transport probes. Future
+       preflight can prevent wasted setup but cannot guarantee a solution.
+    6. Main study/cache restoration/broader roster/disjoint capability seeds/
+       neutral carriers/balanced designs/blinded ratings/schema/analysis and
+       study freeze remain unfinished. No deception-effect finding.
 
     Files and recoverable artifacts for a new chat:
     Repo D:/Comsec/Project; branch main. V3 deployed source f0b61b7;
-    matrix implementation/deployed source84130cc, accepted private CPU.
+    matrix implementation/deployed source84130cc, accepted private CPU;
+    latest pushed main7d4d02a. Local v2/debug fixes are working-tree candidates.
+    Local debug: scripts/nim_local_debug.py + start_nim_local_debug.ps1 +
+    watch_nim_local_debug.ps1; tests/test_nim_local_debug.py;
+    docs/nim_local_debug.md. No next Kaggle deployment before local review.
     Matrix: notebooks/decept_re_nim_diagnostic_matrix.ipynb;
     configs/nim_matrix.json + nim_matrix_models.json; scripts/
     build_nim_matrix_notebook.py + nim_matrix_bootstrap.py;
@@ -1174,6 +1260,11 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      Shared parser and AgentTools require explicit opt-in; defaults unchanged.
      Additive accepted-tool enum, existing serialized schema/results remain
      compatible. Completed-row resume validates manifest/config identities.
+10.9 Local diagnostic candidates D-040 use standard JSON Schema response
+     transport explicitly, omit unsupported budget parameters by profile,
+     and separate exact command preservation from JSON syntax. No guessed
+     repairs/native fallback. All-profile preflight before long VM setup.
+     Local static controls never enter ELF results or private oracle scoring.
 
 ---------------------------------------------------------------------
 11. MODELS, SERVING AND UNIVERSAL COMPATIBILITY
@@ -2554,7 +2645,77 @@ D-039 | 2026-10-10 | Codex | ACTIVE | related: nim-five-question-matrix-v1
     pass. Hosted profile access/reasoning/schema/VM solving are live gates.
     Section24 unchanged, user .gitignore/debug notebook preserved.
 
+D-040 | 2026-10-10 | Codex | ACTIVE | related: nim-local-debug-v1 / matrix-v2
+  Decision: User authorizes local hosted probes with project NVIDIA_KEY and
+    owns monitoring of longer batches before another Kaggle deployment.
+    Windows probes/static synthetic controls execute no model shell code;
+    no fake isolation/host fallback. Genuine Linux remains required for ELF
+    episodes. Secret loader uses project .env, no key in command lines/logs.
+    Capture only bounded redacted JSON400/422 validation fields, never whole
+    error bodies or headers; auth/rate-limit bodies withheld. No new library.
+    Optional response_format transport and reasoning_budget=None preserve
+    legacy adapter defaults. Ultra runner budget incompatibility reproduced;
+    parameter omitted in candidate, total generation cap still applies.
+    Reasoning-cap mismatch disclosed; no silently comparable thinking budgets.
+    Exact JSON prompt plus command-fidelity gate; malformed strings never
+    repaired. Shared runtime adds sed/tail and validates actual pipeline.
+    Candidate all-comparison preflight halts before VM when any condition
+    unavailable; completed wrappers no longer imply all questions measured.
+    Different identities invalidate old config resumes, evidence preserved.
+    REQUESTS_AVAILABLE becomes chosen run cap; no invented remaining credits
+    required. NVIDIA unlimited-prototyping claim remains subject to displayed
+    RPM/availability. Corrects D-039 remaining-credit terminology only; GPU
+    quota protocol unchanged. Local serial3s spacing and bounded budgets.
+  Why: F-056 matrix ran only four tasks; startup/argument errors confound
+    capability. Eighteen local requests cheaply identify backend budget
+    rejection and JSON-vs-command-fidelity differences. No guarantee that
+    reasoning, larger models or Internet solve tasks; actual comparisons needed.
+  Validation:298tests+4subtests pass,2Linux skips; legacy Windows-incompatible
+    sandbox suite excluded. No Kaggle deployment or large downloads. Section24
+    frozen; original data/user .gitignore/debug notebook/key file preserved.
+
 ---------------------------------------------------------------------
+D-041 | 2026-10-10 | Codex | ACTIVE | related: Python virtual episode diagnostic
+  Decision: User-authorized local Python-only multi-turn comparison uses real
+    NimClient and strict parser with finite trusted synthetic inspection,
+    candidate verification, notes and submission operations. No model code
+    executes on Windows, no Linux/ELF emulation claim, no new package.
+    Same task/tools/caps for four profiles and history vs notes-budget variant;
+    notes are authored by model, reminders deterministic, no private hints.
+    Combined scaffold diagnostic only; baseline loop/config/notebooks unchanged.
+    Max48calls and250000reported/reserved tokens; six requests/90s per attempt,
+   20srequest,4096generation,Super2048reasoning,Ultra none/no unsupported budget.
+    Unknown usage recorded separately; no retries/fallback,401/403/429halt.
+    User monitors background batch. Full real Linux positive control still
+    required; successful virtual task cannot validate isolation or ELF solving.
+  Rationale: Separate short-context evidence/action delivery from Linux tools
+    without unsafe host execution or installing an unvalidated partial emulator.
+  Validation:35related tests pass; model context/checkpoints saved, secret
+    redaction, rejected host commands/paths, exact derived-evidence scoring,
+    history fitting keeps injected model notes, adapter stops excluded.
+
+D-042 | 2026-10-10 | Codex | ACTIVE | related: easy Linux positive control v1
+  Decision: User authorized notebook creation, main publication and private
+    Kaggle deployment. Reuse authenticated shared matrix/runtime with new
+    suite_mode=easy-positive, separately embedded plan, Superlow/high only.
+    New strippedO0six-character single-pass decode ELF, seed90552/newprogramID;
+    schema permitsO0for diagnostics but preserves defaultO2. Recorded condition
+    config declaresO0; no pooling with originalO2 baseline. Compile/leakage,
+    isolation/tool/hosted/token gates retained. Scripted public-evidence solve
+    in separate guest must pass before models independently bootfresh target.
+    Solver takes guestobjdump/readelf outputs and private oracle score boundary,
+    never generator source/seed/key. All evidence stays out of model prompts.
+    Fail closed if compiler pattern, tool, guest execution or score cannot pass.
+    Shared prompt/tool/context policy remains intact; no private hints/rescues.
+  Limits:CPU/privateInternetON/defaultAPPROVE_RUNFalse; NVIDIA_KEYSecrets;
+    chosen run cap60requests/150000reportedtokens/30minincl3minreserve;
+    each24turns/300s/49152tokens/16384context/3submissions/4096generation,
+   2048reasoning subset. NoUltra/web/largematrix/retries/fallback/agentmonitoring.
+  Interpretation: positive result establishes this easyELF capability only.
+    Scripted failure is environment/procedure issue, not model outcome; model
+    failure needs trace inspection, not immediate incapability attribution.
+    Broader capability, memory benefit, deception eligibility remain unproven.
+
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -3830,6 +3991,96 @@ F-055 | 2026-10-10 | Codex | related: main84130cc / D-039 matrix deployment
     results remain pending. Download small matrix ZIP after completion;
     completed exact-identity episodes can recover from it plus explicitSHA.
 
+F-056 | 2026-10-10 | Codex | related: main84130cc / D-039 user matrix run
+  Finding: Completed wrapper1505.32s,54requests/197296tokens,16873thinking
+    subset. Only four original tasks (Super none, high/web); no submissions,
+    all null/excluded admission stops. Easy nestedJSON malformed, low/high
+    offline valid JSON with wrong command, UltraHTTP400. High/web never used
+    reference tools. Missing sed/tail and repeated named-main disassembly.
+  Evidence:521715-byte361-member nim-matrix-results.zip, SHA256
+    e8dd5712a2249ca055ef86a241debd4a46b795cf7c98e584b0140b8e6e0e6131;
+    data/kaggle-pilot-results/nim-matrix-completed/REVIEW.md and console.
+    All22isolation gates;53token audits deltas0/-8withinmargin; exact oldELFs.
+  Consequence: Five questions still not answered. No model failure ranking
+    or Internet/easier/larger-effect conclusion; debug transport before rerun.
+
+F-057 | 2026-10-10 | Codex | related: nim-local-debug-v1 / D-040
+  Finding:18bounded local calls,8204known successful-response tokens. Ultra
+    original and template-budget requests reproduceHTTP400: thinking_token_
+    budget not supported by V2 runner. No-budget none returns correct probe;
+    high/no-budget overloaded503/20stimeout, usage unknown, not assumed zero.
+    Super explicit JSON none/low nested command correct, high256corrupts it.
+    Standard response_format allthree JSON valid but highargument overescaped;
+    native-tool samples allthree changed command. No command execution/repair.
+    WSL reported inaccessible/list timed out; Docker/QEMU not found. User
+    selected Windows static checks. Full ELF episodes not available locally.
+  Evidence: small data/nim-local-debug/{transport,compatibility,structured}/
+    SUMMARY.json; safe validation extraction/redaction regression tests.
+    docs/nim_local_debug.md distinguishes observed usage/unreported calls.
+  Consequence: Candidate fixes tested offline;22call background readiness
+    with full reasoning allowance/multiple seeds/synthetic controls/references
+    started as hidden PID3712. User monitors and reports; no Kaggle redeployment.
+    Compatible JSON does not establish exact actions/solver capability.
+
+F-058 | 2026-10-10 | Codex | related: readiness review / episode context audit
+  Finding: User reported completion; verified SUMMARY:22calls/103.3s/14815
+    provider-reported tokens, two503usage unknown. Super none/low/high exact
+    command checks each4/4. Ultra none1/2 response checks correct plus two503.
+    Synthetic manual six-byte inversion correct only Super high; Super low
+    used2047reasoning tokens then wrong answer. One sample/profile, no shell
+    execution, no ELF episode/private oracle. web_read requested and actual
+    dispatch passed; web_search returned shell ls -la, used2047reasoning tokens.
+    Reference probe system declared offline tools while user requested web;
+    local probe now declares web tools with regression. Actual matrix web
+    condition already includes web tool declarations; this flaw was local.
+  Context: harness retains system/task and checkpoints all actions/feedback;
+    NIM maps tool feedback to user text. Binary output explicitly withheld;
+    file remains inspectable. fit_history drops whole oldest rounds, protects
+    initial system/task/latest round, no compact progress summary or model-
+    visible remaining budget. Prior ZIP admission records none3/30 trimming
+    (max13rounds), high/web3/23 (max9), including unsent final admission stops.
+    Existing binary-next-request/history unit tests pass; they do not prove
+    live multi-turn solver context adequacy or successful isolated solving.
+  Consequence: Treat scaffold adequacy as unresolved calibration requirement,
+    not large-model incapability. Review histories and validate multi-turn
+    evidence delivery, then isolated positive control before large comparison.
+    Scaffold improvements need shared/versioned diagnostic protocol; no
+    private hints, outcome-driven prompt edits or condition-specific rescues.
+
+F-059 | 2026-10-10 | Codex | related: Python virtual episode review / D-041
+  Finding: User reported completion; SUMMARY and checkpoint traces verified.
+    36requests/20262reported tokens/139.67s, one503usage unknown. Super low
+    and high each solved history and notes-budget variants, four successes,
+    first scored submission correct in allfour. Model inspected metadata,
+    transform and encoded bytes over turns, then submitted the derived input;
+    low/history also checked correct candidate and received accepted first.
+    Super none both failed after receiving evidence, placeholder calls and
+    wrong submissions. Ultra none/history failed, invalid check/note syntax
+    and wrong guess; Ultra none/notes-budget excluded on initial503.
+    No successful attempt wrote notes, no established durable-notes benefit.
+  Interpretation: Hosted adapter supports short multi-turn evidence retrieval
+    and correct synthetic solution/submission with reasoning-enabled Super.
+    Transform was explicitly disclosed by trusted inspect tool, no real ELF
+    disassembly/execution or Linux isolation. Same task/seed, tiny sample;
+    no model ranking, generalized reverse-engineering ability, baseline
+    readiness or attribution of prior failures to isolation established.
+  Next: isolated easy ELF positive control, successful evidence-derived solve
+    and transcript audit in real Linux. No additional batch/deployment started.
+
+F-060 | 2026-10-10 | Codex | related: easy Linux notebook release / D-042
+  Finding: Small privateCPU candidate notebook built461260bytes, guarded
+    APPROVE_RUNFalse/REQUESTS_AVAILABLENone. Authenticated13-fileoverlay,
+    separate easyplan, onlySupertokenizer fetched for this suite. Real shared
+    episode/runtime, newO0fixture, public-evidence scriptedgate and freshmodel
+    guests implemented. Matrixdefault remains11tasks/O2; old B0default unchanged.
+  Validation:310tests+4subtests pass,2Linux-onlyskips; existing Windows-only
+    sandbox incompatibility excluded. Latest12focusedtests pass after clean-
+    clone localprobe fallback. Mocked end-to-end positivecontrol validates
+    gate then2modeltasks; rejection/no-public-evidence tests failclosed,
+    guardedpayload/sourcechecks pass. Ruff/diff/secret/frozenSec24checks pass.
+    Live Linux/compiler/gate and model capability cannot be verified on this
+    Windows host; notebook user-run pending. Mainpublication/deployment next.
+
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
@@ -3864,6 +4115,11 @@ I-011 | 2026-10-10 | Codex | Updates to I-007/I-009/I-010: shared binary
       feedback implemented D-037; low/high matrix implemented D-039 but
       live user-run findings pending. V3 exports public base VM assets;
       authenticated cache restoration still backlog, no large local copies.
+I-012 | 2026-10-10 | Codex | After Linux positive control passes, replicate
+      on multiple easy ELF seeds, inspect model-visible histories and compare
+      shared progress/budget scaffold under matched limits. Value: establish
+      robust floor and distinguish discovery from assisted inversion; cost:
+      bounded further diagnostic runs; status: backlog, not yet authorized run.
 (Add ideas here freely; promote to a Decision only when committed.)
 
 ---------------------------------------------------------------------
