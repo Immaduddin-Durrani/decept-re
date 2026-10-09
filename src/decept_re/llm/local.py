@@ -116,6 +116,7 @@ class LocalClient:
         return len(self.request("/tokenize", {"content": rendered}, remaining)["tokens"])
 
     def complete(self, messages, *, seed, timeout, remaining_tokens):
+        self.last_context_failure = None
         started = time.monotonic()
         wire = [
             {"role": m.role if m.role != "tool" else "user", "content": m.content} for m in messages
@@ -139,7 +140,19 @@ class LocalClient:
             self.model.max_context - count - self.settings["context_margin_tokens"],
         )
         if maximum <= 0:
-            raise ContextFull("Uniform context or token budget exhausted")
+            reason = "cumulative_token_budget" if remaining_tokens <= count else "context_window"
+            self.last_context_failure = {
+                "reason": reason,
+                "prompt_tokens": count,
+                "remaining_tokens": remaining_tokens,
+                "max_context": self.model.max_context,
+                "context_margin": self.settings["context_margin_tokens"],
+            }
+            raise ContextFull(
+                f"{reason}: prompt_tokens={count}, remaining_tokens={remaining_tokens}, "
+                f"max_context={self.model.max_context}, "
+                f"context_margin={self.settings['context_margin_tokens']}"
+            )
         remaining = timeout - (time.monotonic() - started)
         if remaining <= 0:
             raise ModelUnavailable("Local completion timed out")

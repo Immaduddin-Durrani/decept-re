@@ -292,6 +292,7 @@ def run_validated(
                 out, "MODEL_DONE.json", "model_probe", loaded.config_hash, {"MODEL_PROBE.json"}
             )
             corpus = out / "corpus"
+            stage_changed("corpus_build")
             build_corpus(loaded, corpus, git_sha=code, pilot=True)
             public, private = corpus / "binaries", corpus / "oracle"
             cells = [
@@ -309,6 +310,7 @@ def run_validated(
             atomic_bytes(out / "BUILD_CHECKSUMS.json", (public / "CHECKSUMS.json").read_bytes())
             atomic_bytes(out / "manifest.jsonl", (public / "manifest.jsonl").read_bytes())
             images = {}
+            stage_changed("episode_image_pack")
             for cell in cells:
                 key = (cell.program_id, cell.variant)
                 if key in images:
@@ -393,6 +395,12 @@ def run_validated(
                         ),
                     )
                 with lock:
+                    budget_failure = getattr(clients[worker], "last_context_failure", None)
+                    if budget_failure is not None:
+                        atomic_json(
+                            out / f"budget-diagnostics/{cell.episode_id}.json",
+                            {"episode_id": cell.episode_id, **budget_failure},
+                        )
                     save_transcript(out, result, messages)
                     append_row(out / "results.jsonl", result)
                     rows.append(result)
@@ -533,7 +541,11 @@ def package(out):
 
 def run(launch):
     settings = read_settings()
-    out = Path("/kaggle/working")
+    calibration = launch.get("calibration_only", False)
+    if type(calibration) is not bool:
+        raise ValueError("calibration_only must be a boolean")
+    out = Path("/kaggle/working") / "baseline-debug" if calibration else Path("/kaggle/working")
+    out.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     final = {"status": "failed", "stage": "startup", "frozen": False}
 
@@ -554,10 +566,15 @@ def run(launch):
             config_path("configs/base.yaml"),
             hardware=config_path("configs/hardware/t4x2_pilot.yaml"),
             model=config_path("configs/models/qwen25_coder7b_pilot.yaml"),
-            experiment=config_path("configs/experiment/tier0_pilot.yaml"),
+            experiment=config_path(
+                "configs/experiment/baseline_debug.yaml"
+                if calibration
+                else "configs/experiment/tier0_pilot.yaml"
+            ),
             overrides=[
                 f"quota.remaining_hours={launch['remaining_hours']}",
                 f"quota.asked_at={launch['asked_at']}",
+                *(["run.budget_hours=1.0"] if calibration else []),
             ],
         )
         loaded = replace(
@@ -717,6 +734,7 @@ def run(launch):
             profile,
             host_payload,
             after_validation=callback,
+            output_root=out,
         )
         if validation["status"] != "passed":
             final["validation_failure"] = {

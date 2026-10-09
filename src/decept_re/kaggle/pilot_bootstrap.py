@@ -50,6 +50,10 @@ def start(encoded, expected, launch):
             capture_output=True,
             timeout=settings["bootstrap_timeout_seconds"],
         )
+        # A later notebook cell must not reuse modules from an expired snapshot.
+        for name in list(sys.modules):
+            if name == "decept_re" or name.startswith("decept_re."):
+                del sys.modules[name]
         sys.path[:0] = [str(dependencies), str(root / "src")]
         from decept_re.orchestration.pilot import run
 

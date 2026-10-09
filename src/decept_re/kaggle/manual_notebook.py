@@ -11,7 +11,7 @@ from ..paths import config_path, project_root
 from .snapshot import create_snapshot
 
 
-def create(destination):
+def create(destination, *, calibration=False):
     with tempfile.TemporaryDirectory(prefix="decept-manual-snapshot-") as temporary:
         archive = Path(temporary) / "code.bin"
         revision = create_snapshot(project_root(), archive)
@@ -34,10 +34,20 @@ launch = {
     "reuse_sha256": "dac6249f36e13f874d1f2f2074193df43f282ba1b163d2b648f28004a07929cd",
 }
 """
-    source += bootstrap + "\nresult = start(" + repr(base64.b64encode(blob).decode())
+    progress = config_path("src/decept_re/kaggle/live_progress.py").read_text()
+    output_root = "/kaggle/working/baseline-debug" if calibration else "/kaggle/working"
+    source += bootstrap + "\n" + progress
+    source += f"\nstart = wrap_start(start, output_root={output_root!r})\n"
+    source += "result = start(" + repr(base64.b64encode(blob).decode())
     source += ", " + repr(hashlib.sha256(blob).hexdigest()) + ", launch)\n"
     source += 'if result != 0:\n    raise RuntimeError("Pilot stopped; inspect saved diagnostic reports in Output.")\n'
     source += 'print("Pilot finished; inspect saved reports and results in Output.")\n'
+    if calibration:
+        source = source.replace("APPROVE_TWO_HOUR_RUN", "APPROVE_ONE_HOUR_RUN")
+        source = source.replace("2-hour maximum", "1-hour scheduling budget")
+        source = source.replace(
+            '"budget_hours": 2.0,', '"budget_hours": 1.0,\n    "calibration_only": True,'
+        )
     instructions = f"""# Recovered pilot with startup diagnostics
 Source: `{revision}`. Estimated **30–60 minutes**, hard cap **2 hours**, 15-minute reserve.
 
@@ -57,6 +67,22 @@ Partial reports/results are packaged in pilot-results.zip. Never treat the CPU v
 gpu_enabled=false field as proof that Kaggle lacks GPUs; inspect serving reports.
 You monitor the run and send the final results. No automatic freeze or next run.
 """
+    if calibration:
+        instructions = instructions.replace("30–60 minutes", "20–35 minutes")
+        instructions = instructions.replace("hard cap **2 hours**", "scheduling budget **1 hour**")
+        instructions = instructions.replace("APPROVE_TWO_HOUR_RUN", "APPROVE_ONE_HOUR_RUN")
+        instructions = instructions.replace("18 pilot episodes", "six B0 calibration episodes")
+        instructions += (
+            "\nCorrected shared tool contract; unchanged difficulty and episode budgets.\n"
+        )
+        instructions += (
+            "Results are isolated in /kaggle/working/baseline-debug; prior outputs are preserved.\n"
+        )
+        instructions += (
+            "Fresh QEMU validation/image builds remain necessary for the changed runtime.\n"
+        )
+        instructions += "Budget failures save exact counts in budget-diagnostics/*.json.\n"
+        instructions += "The scheduling budget is not an external wall-clock kill switch.\n"
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -89,8 +115,9 @@ You monitor the run and send the final results. No automatic freeze or next run.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", default="data/manual-notebook/decept_re_debug_pilot.ipynb")
+    parser.add_argument("--baseline-only", action="store_true")
     args = parser.parse_args()
-    create(config_path(args.output))
+    create(config_path(args.output), calibration=args.baseline_only)
 
 
 if __name__ == "__main__":

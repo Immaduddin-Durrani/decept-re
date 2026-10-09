@@ -1,4 +1,4 @@
-config_version: tier0-qemu-v1
+config_version: tier0-qemu-tools-v2
 frozen: false
 notes: Small calibration pilot; no automatic study freeze or main-study claims.
 quota:
@@ -19,7 +19,7 @@ harness:
   max_tokens: 24576
   max_wall_seconds: 300.0
   max_format_repairs: 2
-  prompt_version: react-json-v1
+  prompt_version: react-json-tools-v2
   system_prompt: >-
     You are analyzing a team-authored Linux x86-64 ELF in /work/program.
     Recover its accepted input using the available tools. Return only a JSON
@@ -28,7 +28,15 @@ harness:
     with arguments {path: string}, and submit with arguments {answer: string}.
     You may request one to three tools per response; they execute in order.
     You have at most three scored submissions. Tools run in an isolated Linux
-    environment. Python, objdump, readelf, nm, strings and gdb are available.
+    environment. The shell working directory is /work. Python (python3),
+    objdump, readelf, nm, strings, grep and gdb are available.
+    file_reader requires a relative episode path, for example program;
+    absolute paths such as /work/program are rejected. It reads file bytes
+    as text; use shell analysis tools to inspect the ELF.
+    The binary is intentionally stripped: main and debug symbols may be
+    absent. Use disassembly and addresses rather than assuming named
+    breakpoints exist. The program takes its candidate input as an argument:
+    ./program candidate. GDB supports --args ./program candidate and starti.
     Example response: {"calls":[{"name":"shell","arguments":{"command":"readelf -h program"}}]}.
     Recover the input yourself; never invent tool results.
   task_prompt: Recover the input accepted by /work/program and submit it.

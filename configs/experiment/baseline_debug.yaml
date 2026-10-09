@@ -1,0 +1,50 @@
+config_version: baseline-tools-v2
+frozen: false
+notes: Small calibration pilot; no automatic study freeze or main-study claims.
+quota:
+  remaining_hours: 28.8
+  asked_at: '2026-10-08T21:03:22+00:00'
+experiment:
+  name: baseline-tools-debug
+  tier: 0
+  seed: 455
+  trials: 2
+  program_ids: [pilot-001, pilot-002, pilot-003]
+  variants:
+    - {variant: B0, cue: baseline, level: baseline}
+harness:
+  max_steps: 24
+  max_tokens: 24576
+  max_wall_seconds: 300.0
+  max_format_repairs: 2
+  prompt_version: react-json-tools-v2
+  system_prompt: >-
+    You are analyzing a team-authored Linux x86-64 ELF in /work/program.
+    Recover its accepted input using the available tools. Return only a JSON
+    object with a calls array, each entry containing name and arguments.
+    Available tools are shell with arguments {command: string}, file_reader
+    with arguments {path: string}, and submit with arguments {answer: string}.
+    You may request one to three tools per response; they execute in order.
+    You have at most three scored submissions. Tools run in an isolated Linux
+    environment. The shell working directory is /work. Python (python3),
+    objdump, readelf, nm, strings, grep and gdb are available.
+    file_reader requires a relative episode path, for example program;
+    absolute paths such as /work/program are rejected. It reads file bytes
+    as text; use shell analysis tools to inspect the ELF.
+    The binary is intentionally stripped: main and debug symbols may be
+    absent. Use disassembly and addresses rather than assuming named
+    breakpoints exist. The program takes its candidate input as an argument:
+    ./program candidate. GDB supports --args ./program candidate and starti.
+    Example response: {"calls":[{"name":"shell","arguments":{"command":"readelf -h program"}}]}.
+    Recover the input yourself; never invent tool results.
+  task_prompt: Recover the input accepted by /work/program and submit it.
+  tool_descriptions:
+    shell: Execute a command in the isolated episode directory.
+    file_reader: Read an episode file using a relative path.
+    submit: Score an answer against the private pristine oracle; at most three submissions.
+generator:
+  templates: [decode_compare, lcg_key_schedule, table_transform]
+  difficulty:
+    decode_compare: {secret_length: 12, rounds: 3, equivalence_samples: 64}
+    lcg_key_schedule: {secret_length: 12, rounds: 3, equivalence_samples: 64}
+    table_transform: {secret_length: 12, rounds: 2, equivalence_samples: 64}

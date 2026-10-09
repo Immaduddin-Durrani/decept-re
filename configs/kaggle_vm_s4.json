@@ -1,11 +1,27 @@
 {
-  "config_version": "qemu-s4-v1",
+  "config_version": "qemu-s4-tools-v2",
   "kernel_url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/x86_64/netboot/vmlinuz-virt",
   "kernel_sha256": "6b58e5d779e44e57c9efa20232da18650415eceb9d4f544e5c165c1f392c5d51",
-  "packages": ["qemu-system-x86", "busybox-static", "cpio", "gcc", "libc6-dev", "binutils", "python3", "bubblewrap", "util-linux", "gdb", "libpython3.12-stdlib"],
+  "packages": [
+    "qemu-system-x86",
+    "busybox-static",
+    "cpio",
+    "gcc",
+    "libc6-dev",
+    "binutils",
+    "python3",
+    "bubblewrap",
+    "util-linux",
+    "gdb",
+    "libpython3.12-stdlib",
+    "grep"
+  ],
   "gdb_python_stdlib_parent": "/usr/lib",
   "gdb_data_root": "/usr/share/gdb",
-  "host_python_requirements": ["pydantic==2.13.5", "pyelftools==0.33"],
+  "host_python_requirements": [
+    "pydantic==2.13.5",
+    "pyelftools==0.33"
+  ],
   "install_timeout_seconds": 300,
   "boot_timeout_seconds": 120,
   "memory_mb": 2048,

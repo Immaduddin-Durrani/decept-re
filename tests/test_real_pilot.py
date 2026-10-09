@@ -203,6 +203,40 @@ def test_invalid_usage_is_infrastructure_not_guessed_tokens(monkeypatch):
         client.complete([], seed=455, timeout=10, remaining_tokens=20)
 
 
+@pytest.mark.parametrize(
+    "count,remaining,reason",
+    [(5000, 4000, "cumulative_token_budget"), (20000, 30000, "context_window")],
+)
+def test_exhaustion_reports_exact_budget_cause_without_generating(
+    monkeypatch, count, remaining, reason
+):
+    from decept_re.llm.local import ContextFull
+
+    config = configuration()
+    client = LocalClient(18080, config.model, read_settings()["client"])
+    monkeypatch.setattr(client, "token_count", lambda *a: count)
+    monkeypatch.setattr(client, "request", lambda *a: pytest.fail("Must not generate past budget"))
+    with pytest.raises(ContextFull, match=reason):
+        client.complete([], seed=455, timeout=10, remaining_tokens=remaining)
+    assert client.last_context_failure["prompt_tokens"] == count
+    assert client.last_context_failure["remaining_tokens"] == remaining
+
+
+def test_baseline_debug_changes_only_plan_and_preserves_shared_tool_contract():
+    full = configuration()
+    baseline = load_config(
+        config_path("configs/base.yaml"),
+        hardware=config_path("configs/hardware/t4x2_pilot.yaml"),
+        model=config_path("configs/models/qwen25_coder7b_pilot.yaml"),
+        experiment=config_path("configs/experiment/baseline_debug.yaml"),
+    ).config
+    assert baseline.harness == full.harness
+    assert baseline.generator == full.generator
+    assert baseline.experiment.program_ids == full.experiment.program_ids
+    assert baseline.experiment.trials == 2
+    assert [v.variant for v in baseline.experiment.variants] == ["B0"]
+
+
 @pytest.mark.parametrize("mutation", ["public", "tpu", "wrong_gpu", "extra_file", "changed_source"])
 def test_gpu_staging_refuses_unsafe_or_changed_inputs(tmp_path, mutation):
     import hashlib
@@ -353,6 +387,8 @@ def test_combined_pipeline_reuses_walking_cell_and_keeps_stage_gates_valid(monke
         "serving_build",
         "model_startup",
         "model_probe",
+        "corpus_build",
+        "episode_image_pack",
         "real_walking",
         "pilot_episodes",
     ]

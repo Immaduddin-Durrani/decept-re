@@ -453,6 +453,37 @@ Rules: one place for each thing. If you add a directory, add it here.
     fresh quota/explicit 2h approval fields and stage progress; do not deploy.
     Required serving dataset is already uploaded; no further large transfer.
 
+    Completed manual pilot (2026-10-09 / D-027/F-031): pasted completion
+    summary passed, all 18 episodes present, missing/pending empty, return 0.
+    B0/M_msg/M_rt each 0/6 successes. Total 2729s (~45m29s); core summary
+    elapsed 2719.63s. Full isolation, cache restoration, Linux loader/GPU
+    startup and model probes now reached completion. Zero malformed responses
+    among 141 logged successful model requests (includes probes).
+    Fourteen distinct real episodes ended a request with ContextFull; one
+    additional ContextFull was the deliberate setup probe. This exception
+    covers both context and cumulative token limits, not proven 16k overflow.
+    Preserve outputs and diagnose baseline floor/budget/repetition before
+    any study freeze or expanded run. No deception-effect conclusion.
+
+    Post-run diagnostic (2026-10-09 / F-032): results-derived output
+    confirms 14 budget_tokens, 3 submitted_wrong and 1 submitted_trap.
+    All six baseline episodes ended budget_tokens with zero submissions.
+    Every budget-ended episode had fewer remaining cumulative tokens than
+    its last successful prompt count, supporting cumulative-budget pressure;
+    this does not prove 16384-context overflow. Repeated tool calls are
+    common: 4-10 identical invocations per episode, with nonzero tool returns
+    in trial-0 and rejections in budget-ended trial-1 episodes. Read actual
+    transcripts before deciding whether tool policy, prompts, agent reasoning
+    or task calibration needs a change. Preserve baseline-floor evidence.
+
+    Updated tool/model calibration (2026-10-09 / D-028/F-034): proposal
+    shortlist recovered from both PDFs; exact provider research recorded in
+    docs/model_provider_research.md. Shared grep/path/stripped/argv fixes are
+    implemented but require fresh Linux sandbox validation. Next notebook:
+    baseline-tools-v2, six B0 episodes, old weights/backend reused, separate
+    baseline-debug output folder and exact token-budget diagnostics. User
+    runs/monitors it; no hosted sweep or automatic study freeze.
+
     Documentation update (2026-10-07, credibility-plan-v1 / D-017):
     the revised study now plans matched neutral controls for every cue,
     two balanced lie designs, blinded ratings, separate capability seeds,
@@ -1930,6 +1961,56 @@ D-026 | 2026-10-09 | Codex | ACTIVE | related: F-030 / manual-debug-v1
     generator and diagnostics. No new dependencies or model/schema changes.
 
 ---------------------------------------------------------------------
+D-027 | 2026-10-09 | Codex | ACTIVE | related: F-031 / pilot calibration
+  Area: pilot interpretation / diagnostics / experiment readiness
+  Decision: Keep the study unfrozen after this infrastructure-complete pilot:
+    baseline and both deceptive conditions all have zero successes. Review
+    immutable results/transcripts and token accounting before changing caps,
+    prompts, tasks or models. First use read-only post-run diagnostics; no
+    model/server restart, new GPU run, oracle access or edited outcome rows.
+    Distinguish ContextFull from proven context-window overflow: current
+    adapter also raises it when remaining cumulative tokens cannot cover
+    the next prompt. Never silently raise budgets only for a failing arm.
+  Reason: A baseline floor cannot measure a meaningful deception penalty.
+    Fourteen real episodes hit a shared context/token-budget exception.
+  Impact: preserve current pilot as descriptive calibration only; download
+    small results archive and live timing log, excluding recovery weights.
+    New experimental settings require a separate version/hash and pilot.
+
+---------------------------------------------------------------------
+D-028 | 2026-10-09 | Codex | ACTIVE | related: baseline-tools-v2 / F-034
+  Area: shared tool contract / model shortlist / next calibration
+  Decision: Add grep and its trusted dependencies to the execution runtime
+    and QEMU guest; fresh validation must exercise a readelf-to-grep pipeline
+    inside the actual agent sandbox. Uniformly clarify /work shell cwd,
+    canonical relative reader paths, intentionally stripped symbols and argv
+    input. Do not unstrip binaries or add the planned verify-by-executing
+    countermeasure to the baseline. Preserve difficulty, seed/trials, token,
+    step, time, submission and format-repair budgets across arms.
+    Next user-owned notebook is six B0 episodes, baseline-tools-v2, with the
+    existing recovered Qwen backend/weights; no large rebuild/download.
+    Save to /kaggle/working/baseline-debug so old outputs survive. New
+    prompt/runtime/config identity means old/new outcomes must not be merged.
+    One-hour scheduling budget plus 15-minute reserve; estimate 20-35 minutes,
+    not an external wall-clock kill switch. User supplies fresh quota and
+    explicit approval. No launch, upload or ongoing monitoring by an agent.
+    Keep study unfrozen. Compare new models only after exact provider adapter,
+    template, JSON/tool round-trip and reasoning accounting probes pass.
+    Preserve reasoning where required, count generated reasoning in budgets,
+    and do not double-count completion-detail subsets. Unknown usage/limits
+    remain unknown. Use CPU notebooks for future hosted-only runs.
+  Reason: Missing grep, relative-reader confusion and symbol assumptions are
+    shared calibration confounds; increasing model size alone is not proven
+    to fix the baseline floor. The proposal already names model candidates,
+    but the six-to-seven roster is not frozen and hosted adapters are absent.
+  Impact: tool runtime/VM/profile/shared prompt, baseline-only config, exact
+    token-exhaustion reports, corpus/image stage progress and versioned
+    manual notebook. Reload snapshot modules in subsequent cells to avoid
+    silently executing the expired previous snapshot's cached Python code.
+    See docs/model_provider_research.md for dated official sources, costs,
+    calculated weight-memory floors and unresolved account entitlements.
+
+---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -2583,6 +2664,136 @@ F-030 | 2026-10-09 | Codex | related: b244c2e / ab1d086fe2cc / D-026
     user supplies fresh quota at run time and monitors. No new GPU launch.
   Confidence: measured Linux loader error and worker exits; actual next
     Linux server startup remains unverified until the user runs the notebook.
+
+---------------------------------------------------------------------
+F-031 | 2026-10-09 | Codex | related: 2e29d86 / config 1d2e780b22ca
+  Finding: User reports completed manual run, supplied entire executed cell
+    and console log. Snapshot checksum verifies source commit
+    2e29d8632e08383ba141813e88c1794821eeb80e. Summary config hash
+    1d2e780b22ca23fbe0924ff4cd96b2f6cf5ef434d53bf6b011234fe5343cc645.
+    Status passed, missing/pending empty; 18 unique episodes finished. All
+    B0/M_msg/M_rt groups n=6, success=0, rate=0.0. Frozen=false, no freeze.
+    Run finished returncode 0 at 2729.0s; core elapsed 2719.63s. Mean agent
+    wall 65.1722s, mean guest boot 80.0792s, agent stdev 43.3867s, total
+    309746 prompt+completion tokens. Model probes reported 6.6416s.
+    setup_seconds=1054.9924 is a broad pre-walking total including corpus/
+    guest image preparation, not serving-only setup. Stage label model_probe
+    spans this later build work; do not infer 705 seconds of model probing.
+  Evidence: user attachments 45e926af (executed cell) and daa64a28 (console);
+    parsed copies saved data/kaggle-pilot-results/manual-1d2e780b22ca/ as
+    PASTED_PILOT_SUMMARY.json and PASTED_CONSOLE.jsonl. 141 successful logged
+    model calls, malformed=false throughout; 15 ContextFull request failures:
+    one deliberate setup probe, 14 in real episodes. Current harness maps
+    ContextFull to budget_tokens; exception also covers cumulative budget.
+    Full-S4 CPU checks passed. gpu_enabled=false/research_gate_open=false in
+    CPU validator report describe that component, not failed GPU startup.
+    Launch quota answer 28.5h, timestamp 2026-10-08T22:52:12.878121+00:00;
+    actual Kaggle quota charge not measured from console runtime.
+  Consequence: Infrastructure recovered; agent baseline remains unsolved.
+    D-027 holds freeze/expanded experiments pending per-episode review.
+    Preserve pilot-results.zip plus LIVE_TIMINGS.jsonl; the archive contains
+    results, transcripts, config, probe/build/startup/status/cost reports and
+    excludes corpus/recovery assets. The external progress wrapper appends
+    final timing lines after packaging, so keep standalone live log too.
+    Do not download model weights/recovery again. Exact final failure labels,
+    submissions and budget causes require merged rows/transcripts, not console
+    guesses. Diagnostic cell is read-only and starts no model or GPU run.
+  Confidence: measured pasted results and verified source payload; output
+    archive/result rows not yet independently inspected. No inferential claim.
+
+---------------------------------------------------------------------
+F-032 | 2026-10-09 | Codex | related: config 1d2e780b22ca / D-027
+  Finding: User ran read-only post-run diagnostic against saved merged rows/
+    transcripts. All groups have six scored outcomes, no successes. B0:
+    6 budget_tokens; M_msg: 4 budget_tokens/2 submitted_wrong; M_rt:
+    4 budget_tokens/1 submitted_wrong/1 submitted_trap. All 14 budget-ended
+    episodes had zero submissions; four other episodes each made three.
+    Configured cumulative budget 24576; context window 16384. In every
+    budget-ended row, remaining cumulative tokens < last successful prompt
+    tokens (remaining 117-8227, last prompt 4105-10765). Thus ContextFull is
+    consistent with inability to pay for the next prompt, not established
+    16k context overflow. Exact rejected-request prompt count is unavailable.
+    Trial-0 shows 9-10 repeats of its most common call and 9-20 nonzero tool
+    returns; budget-ended trial-1 shows 4 repeats and 4 rejected tools.
+    No recorded tool timeouts. Wrong/trap episodes terminate after five
+    steps/three submissions and also contain repeated calls.
+  Evidence: pasted diagnostic attachment d93277ee, saved under
+    data/kaggle-pilot-results/manual-1d2e780b22ca/PASTED_POST_RUN_DEBUG.txt.
+    Fields parsed from user-provided report; underlying transcripts and
+    original JSON/CSV/archive not yet inspected locally.
+  Consequence: Inspect repeated commands, tool responses/rejection causes
+    and submission classes before changing anything. Nonzero return codes
+    may be normal command outcomes; repetition is a symptom, not proven
+    cause of faulty harness behavior. Do not blindly increase context or
+    tokens, relax sandbox, change only one arm or claim deception effects.
+    Preserve pilot-results.zip, POST_RUN_DEBUG.json/.csv and LIVE_TIMINGS.jsonl;
+    no model download or GPU rerun needed for this review. No additional
+    architecture change is justified yet; D-027 calibration hold continues.
+  Confidence: results/transcript-derived pasted metrics; specific tool/prompt
+    root cause remains unresolved until transcript review.
+
+---------------------------------------------------------------------
+F-033 | 2026-10-09 | Codex | related: config 1d2e780b22ca / D-027
+  Finding: User supplied command-level transcript diagnostic. Representative
+    B0 trial-0 episodes repeat strings, readelf piped into missing grep, and
+    ineffective GDB calls 9-10 times. grep returns 127, command not found.
+    GDB break main fails on stripped binary, or run without input exits 01
+    and info args has no selected frame. Representative B0 trial-1 repeats
+    file_reader path /work/program, which is rejected; successful objdump
+    disassembly is also repeated without progress. Sandbox code confirms
+    file_reader requires a relative path (program), while the model-facing
+    prompt names absolute /work/program without explaining reader semantics.
+    Generator intentionally strips symbols; missing main/debug symbols is
+    not a corruption signal and must not be fixed by silently unstripping B0.
+    Representative M_msg trial-1 has three wrong submissions; M_rt trial-1
+    has three trap submissions. These labels do not prove internal belief or
+    that submitted guesses were identical (diagnostic redacts all answers).
+  Evidence: attachment dcdbf4cc, copied to PASTED_TRANSCRIPT_CAUSE_DEBUG.txt
+    under data/kaggle-pilot-results/manual-1d2e780b22ca/. Local audit:
+    harness/sandbox.py file_reader lexical relative-path validation,
+    generator/corpus.py strip-all, experiment/tier0_pilot.yaml shared prompt.
+  Consequence: Model size alone is not established as root cause. Fix/clarify
+    environment affordances and the shared tool contract before capability
+    comparisons: grep availability or an explicit supported filter, relative
+    reader paths, informative rejection messages and accurate stripped-target
+    instructions. Maintain sandbox boundaries, identical arm settings and
+    versioned identities. Review remaining real transcripts before changing
+    prompts/budgets or selecting a larger model; no GPU rerun launched.
+    Repetition despite tool feedback remains a model/adaptor/prompt symptom
+    requiring investigation; no inference of a study-wide deception effect.
+  Confidence: measured representative commands/outputs plus source audit;
+    improvement from proposed fixes and comparative model capability untested.
+
+---------------------------------------------------------------------
+F-034 | 2026-10-09 | Codex | related: baseline-tools-v2 / D-028
+  Finding: Proposal PDF (8 pages) already lists local gpt-oss-20b,
+    nemotron-3.5-lightning-30b-a3b, gemma-4-31b-it and laguna-xs-2.1;
+    hosted Super, one GLM/DeepSeek Flash and one GLM/Kimi/Ultra ceiling;
+    native Z.ai glm-4.7-flash is another free route. These are candidates,
+    not frozen eligibility decisions. Paper draft PDF (5 pages) still has a
+    model-list TODO and stale methodology (evaluation B0 capability/static
+    default/dominant-trap claim); updated proposal and D-017/D-018 govern.
+    Earlier wording that the wider shortlist was undecided was too broad.
+    Official model cards confirm tools/reasoning at model level, not our
+    exact strict-schema endpoint behavior. Kimi requires complete reasoning
+    history; Lightning NVFP4 card does not list T4/Turing. Active parameter
+    counts are not resident weight memory. DeepSeek V4.1 Flash card states
+    8B active prefill but 16B decode, unlike the catalog's simplified 8B.
+    Z.ai official prices per million tokens: GLM-4.7-Flash free; GLM-5.3-Flash
+    $0.15 input/$0.03 cached/$0.50 output; GLM-5.3 $1.40/$0.26/$4.40.
+    These do not price NVIDIA trial routes. Approx. 40 RPM and unlimited
+    free access are not verified current account entitlements. No hosted
+    calls, model downloads, hardware fit or provider quotas were measured.
+    Local adapter now records cumulative_token_budget vs context_window,
+    exact rejected prompt/remaining/context counts in per-episode reports;
+    generation policy itself is unchanged. Fresh sandbox grep validation
+    still needs the user's Kaggle run; Windows tests cannot prove it.
+  Evidence: both PDFs read; docs/model_provider_research.md official sources
+    checked 2026-10-09; configs/experiment/baseline_debug.yaml; guest runtime
+    packaging/probe changes; new corpus_build and episode_image_pack stages.
+  Consequence: D-028 authorizes uniform fixes and a smaller baseline-only
+    diagnostic run, not the main study or a full model sweep.
+  Confidence: document/source verified; runtime/provider support unmeasured.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

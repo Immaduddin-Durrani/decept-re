@@ -37,8 +37,11 @@ GDB_PROBE_COMMAND = (
 )
 
 
-def run(settings, fixture, payload, profile, host_payload, *, after_validation=None):
-    out = Path("/kaggle/working")
+def run(
+    settings, fixture, payload, profile, host_payload, *, after_validation=None, output_root=None
+):
+    out = Path(output_root) if output_root is not None else Path("/kaggle/working")
+    out.mkdir(parents=True, exist_ok=True)
     report = {
         "schema_version": 1,
         "config_version": settings["config_version"],
@@ -89,7 +92,10 @@ def run(settings, fixture, payload, profile, host_payload, *, after_validation=N
                 raise ValueError("Kernel checksum mismatch")
             kernel.write_bytes(content)
             host_profile = {**profile, "runtime_root": str(work / "runtime")}
-            build_runtime(SandboxConfig(**host_profile), ["/usr/bin/gdb", "/usr/bin/python3"])
+            build_runtime(
+                SandboxConfig(**host_profile),
+                ["/usr/bin/gdb", "/usr/bin/python3", "/usr/bin/grep"],
+            )
             source = work / "target.c"
             source.write_text(fixture["source"])
             binary = work / "pristine"
@@ -154,6 +160,7 @@ def run(settings, fixture, payload, profile, host_payload, *, after_validation=N
                 "/usr/bin/readelf",
                 "/usr/bin/nm",
                 "/usr/bin/strings",
+                "/usr/bin/grep",
             ):
                 executable(path)
             python_lib = subprocess.check_output(
@@ -366,6 +373,7 @@ exec switch_root /guestroot /bin/sh /guest-init
                     "objdump": "objdump -d program",
                     "nm": "nm program",
                     "strings": "strings program",
+                    "grep": "readelf -h program | grep -q ELF",
                     "gdb": GDB_PROBE_COMMAND,
                 }
                 for tool, command_text in commands.items():

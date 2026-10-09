@@ -685,3 +685,61 @@ with existing private serving dataset directions, fresh quota and explicit
 2h approval fields. Same 18 cells, two T4s, 15min reserve. Estimated 30-60min
 if all gates pass; startup dependency failures should stop before slow guest
 setup. No agent deployment/monitoring or new large upload.
+
+
+## 2026-10-09: Manual pilot completes; zero-success calibration floor
+
+User-supplied cell snapshot verifies source 2e29d86. Config hash
+1d2e780b22ca23fbe0924ff4cd96b2f6cf5ef434d53bf6b011234fe5343cc645.
+All 18 episodes finished, no missing/pending, summary passed/return 0;
+B0/M_msg/M_rt each 0/6. Run 2729s (~45m29s), core 2719.63s, mean agent
+65.1722s, mean boot 80.0792s, total tokens 309746, model probe 6.6416s.
+Zero malformed responses across 141 successful logged model calls;
+14 real episode ContextFull failures plus one expected probe exception.
+ContextFull includes cumulative-token exhaustion; no proven 16k overflow.
+Study remains unfrozen: inspect results/transcripts before another experiment
+or budget change. Read-only post-run diagnostic requested; no GPU/server
+restart, polling or fresh launch. Preserve pilot-results.zip and standalone
+LIVE_TIMINGS.jsonl, not model/recovery files. Console evidence copied under
+data/kaggle-pilot-results/manual-1d2e780b22ca; actual output archive pending.
+
+
+## 2026-10-09: Read-only diagnostic confirms budget/repetition symptoms
+
+Results-derived pasted diagnostics: B0 6 budget_tokens; M_msg 4 budget_tokens
+and 2 submitted_wrong; M_rt 4 budget_tokens, 1 submitted_wrong, 1 submitted_trap.
+All 14 budget-ended episodes made no submission and had remaining cumulative
+tokens below their last successful prompt count (24576 budget, 16384 context).
+Repeated calls/nonzero tool returns/rejections are observed; no tool timeouts.
+Exact repeated commands and rejection reasons still require actual transcripts.
+No budget/model/prompt/sandbox change or GPU run yet. Keep study unfrozen;
+preserve results archive, debug JSON/CSV and standalone live timing log.
+
+
+## 2026-10-09: Command-level diagnostic identifies environment/prompt friction
+
+Representative baseline loops invoke unavailable grep (exit 127), ineffective
+GDB break-main/run-without-input, absolute file_reader paths (rejected by the
+relative-path contract), and repeated objdump/strings despite feedback.
+Stripped symbols are intentional, not broken binaries. Representative M_msg
+submissions are wrong; M_rt submissions are trap. Redacted diagnostic cannot
+establish identical guesses or belief. Record F-033; model-size-only cause
+unproven. Shared tool/prompt/environment fixes need versioned uniform review
+before a new calibration or stronger-model comparison; no GPU run launched.
+
+## 2026-10-09 — Shared tool fixes and model/provider research (D-028/F-034)
+
+Read both PDFs; recovered the proposal's candidate shortlist and recorded stale
+paper-methodology differences. Official-source research and unresolved adapter,
+reasoning-accounting and account-limit checks are in model_provider_research.md.
+Added trusted grep to guest/runtime plus an actual sandbox pipeline probe; clarified
+shared relative reader paths, stripped symbols and argv input uniformly. Unchanged
+episode budgets and difficulty. Added exact cumulative-budget/context diagnostics,
+corpus/image stage progress, and a six-B0 baseline-only profile saving separately to
+/kaggle/working/baseline-debug. Previous pilot outcomes remain separate and unfrozen.
+User-owned notebook estimate 20–35 minutes; one-hour scheduling budget, 15-minute
+reserve. No hosted requests, model downloads, Kaggle launch or monitoring performed.
+
+Validation: 244 passed, 2 skipped, 4 subtests passed with existing Windows sandbox
+test exclusion; Ruff passed. Linux guest grep and real model outcomes require the
+user's fresh run. Final mandatory architecture section preserved byte-for-byte.
