@@ -494,6 +494,15 @@ Rules: one place for each thing. If you add a directory, add it here.
     Error adaptation remains weak under tested scaffold; format causality,
     actual task difficulty and general model capability remain unresolved.
 
+    Address-execution check (F-043): fresh isolation passed; numeric
+    objdump/GDB controls worked on both targets. With explicit diagnostic
+    guidance and ELF header, 14B chose objdump -d program and executed it
+    successfully on both first attempts (134/132 instruction lines).
+    This is assisted tool access/recovery, not recovered task solutions:
+    original pilot already used objdump successfully before its GDB loop.
+    Unassisted adaptation, analysis/submission ability and format causality
+    remain unmeasured. No new full pilot; study remains unfrozen.
+
     Earlier baseline (F-035/F-036): corrected six-B0 run finished ~16m10s
     with 0/6, cumulative-budget stops, repeated commands and no submissions.
     Shared grep/path/stripped/argv fixes were validated on Kaggle but did
@@ -3150,6 +3159,32 @@ F-042 | 2026-10-09 | Codex | related: D-032 / model research refresh
   Consequence: do bounded technical execution check now; a stronger hosted
     comparison is a recommendation requiring its adapter/access probes,
     not a declared fix or main-study run. Study remains unfrozen.
+
+---------------------------------------------------------------------
+F-043 | 2026-10-09 | Codex | related: D-032 / address-execution-debug
+  Finding: User's completed diagnostic passed fresh CPU isolation and
+    numeric-address objdump/GDB controls on both original B0 targets.
+    With public ELF header and explicit symbol-independent guidance,
+    model chose objdump -d program on first attempt for each target.
+    Both commands executed in guests, returncode0, no timeout, with
+    134 and132 instruction lines; no main/_start dependency or repair.
+    Last command finished at571.73s (~9m32s); full packaging time absent.
+  Evidence: user-pasted console retained at
+    data/kaggle-pilot-results/address-execution-20261009T022448/PASTED_CONSOLE.txt
+    Kaggle address-execution-debug-20261009T022448091921;
+    address-execution-debug.zip available there, not yet reviewed locally.
+  Consequence: stripped targets have working symbol-independent analysis
+    paths; missing main is not a general disassembly/tool failure. Tested
+    model can choose and execute an alternative with explicit assistance.
+    It selected unrestricted objdump, not the bounded numeric controls.
+    Original pilot already ran this command before looping, so diagnostic
+    does not establish new evidence extraction, solution recovery, lasting
+    loop avoidance, 48K sufficiency or independent error recovery.
+    No submissions/outcomes measured; no general small-model incapability
+    or conversation-format fault established. Keep study unfrozen; small
+    matched capability comparisons remain appropriate before full pilots.
+  Confidence: console confirms observed control/actions; full saved prompt,
+    server and execution archive verification still pending download.
 
 ---------------------------------------------------------------------
 ---------------------------------------------------------------------

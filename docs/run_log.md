@@ -886,3 +886,14 @@ both pasted catalog pages, with task-fit exclusions and endpoint/access,
 format and token-accounting verification before small B0 tests. Catalog
 labels do not establish account entitlement. Screening remains exploratory;
 study roster stays unfrozen. No API calls, launches or monitoring performed.
+
+
+### 2026-10-09: assisted address-execution diagnostic passed
+
+User console shows fresh isolation and all four numeric objdump/GDB
+controls passed. 14B chose objdump -d program on both first attempts,
+executed successfully with134/132 instruction lines. Last action571.73s.
+Explicit hint/header assistance means this is tool access and assisted
+recovery, not unassisted task success; original pilot already used objdump.
+No submissions, solution recovery or 48K sufficiency established.
+Console retained; full diagnostic ZIP pending. F-043/current status logged.
