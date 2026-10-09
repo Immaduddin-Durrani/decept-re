@@ -249,7 +249,8 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     remain. Low/high live failed-gate reproductions bothpass (2calls895tokens),
    49related regressionspass. Sharedreal-task prompt/isolation unchanged.
     Suiteversionnim-easy-linux-positive-v2-probe-context; fresh identity/run.
-    Fixpublish/redeployment in progress, defaultinference disabled.
+    Fixpushedmainbcdaec6; KaggleacceptedupdatedsameprivateCPU notebook.
+    Defaultinference disabled, no monitoring; userrerun/results pending.
     Do not launch large matrix until real positive control
     and traces are reviewed. User unrelated.gitignore/debugnotebook untouched.
     4. REQUESTS_AVAILABLE is a user-chosen total RUN cap, NOT40RPM or verified
@@ -4140,6 +4141,16 @@ F-062 | 2026-10-10 | Codex | related: first easy Linux user run / D-042
     Next fix should explicitly scope technical transport mode and preserve
     exact-call validation, not loosen parser/accept unsolicited commands.
     No newdeployment or inference started during review.
+
+F-063 | 2026-10-10 | Codex | related: accepted probe-context redeployment
+  Finding: Fixpushedmainbcdaec6, KaggleAPIaccepted updated privateCPU notebook
+    zalzalakhan/decept-re-nim-easy-linux-positive-control. Inference disabled,
+    no monitoring; newv2suiteidentity. Notebook463672bytes SHA256
+    b094d3e35df1a0df7057d9ade903e9d2df572a29e214fa98f654e532ab9c2a43.
+    Low/high correctedbinaryfeedback livechecks bothpassed (2calls895tokens),
+   49related regressionspass, release secretscan/frozenSec24checks pass.
+    Userrerun withNVIDIA_KEY/run cap60/APPROVE_RUNTrue pending. RealLinuxgate
+    and independentELFsolving outcomes still unmeasured; no success inferred.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

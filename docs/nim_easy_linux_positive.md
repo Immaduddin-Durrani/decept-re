@@ -75,3 +75,7 @@ Dedicated technical startup system context and explicit latest-user JSON
 request remove that competing goal. Strictvalidation preserved; actualmodel
 task prompts/isolation/scoring unchanged.49related tests and2live probe
 checks passed (895reported tokens). New suite identity; redeployment follows.
+
+V2 deployment accepted from mainbcdaec6: same privateCPU notebook, inference
+disabled, no monitoring. Userrerun pending. Notebook463672bytes;
+SHA256 b094d3e35df1a0df7057d9ade903e9d2df572a29e214fa98f654e532ab9c2a43.
