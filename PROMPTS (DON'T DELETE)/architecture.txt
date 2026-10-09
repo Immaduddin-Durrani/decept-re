@@ -485,6 +485,15 @@ Rules: one place for each thing. If you add a directory, add it here.
     these trajectories. Inspect full tool-feedback/rendered conversation
     before further capability runs or cap changes; study remains unfrozen.
 
+    Error-recovery replay (F-041): eight synthetic requests completed in
+    65.34s. Both original and labelled feedback repeated disassemble main.
+    Explicit hint substituted _start, another symbol potentially absent in
+    stripped binaries, so action-change flags do not establish usefulness.
+    Comprehension replies identified missing_symbols but incorrectly implied
+    GDB file could restore stripped symbols. No tool actions were executed.
+    Error adaptation remains weak under tested scaffold; format causality,
+    actual task difficulty and general model capability remain unresolved.
+
     Earlier baseline (F-035/F-036): corrected six-B0 run finished ~16m10s
     with 0/6, cumulative-budget stops, repeated commands and no submissions.
     Shared grep/path/stripped/argv fixes were validated on Kaggle but did
@@ -3042,6 +3051,36 @@ F-040 | 2026-10-09 | Codex | related: 14B c011d21055e6 / D-031
   Consequence: distinguish error comprehension from action selection using
     short bounded replay. 14B task ability/general hardness/scaffold cause
     remain unproven; study unfrozen, no new pilot launched.
+
+---------------------------------------------------------------------
+F-041 | 2026-10-09 | Codex | related: error-recovery-debug-v1 / D-031
+  Finding: User completed all eight synthetic probes in65.34s, reported
+    30057 total tokens; cached model verified, worker started successfully.
+    For BOTH first-error histories, original feedback and labelled feedback
+    again chose gdb -batch -ex 'disassemble main' program. Explicit hint
+    switched to disassemble _start. This changes command but still assumes
+    a named symbol; _start may also be absent in stripped targets. Nothing
+    executed the proposed command, so usefulness/success is not measured.
+    Both separate explanations selected missing_symbols and repeat=false,
+    but incorrectly suggested using GDB file to load/restore stripped
+    symbols; one suggested a different ELF, outside the recovery task.
+    Cell's understands_this_error flag is a coarse two-field check, not
+    verified full understanding. changed_action_without_named_main detects
+    removal of main, not removal of all unsupported symbol assumptions.
+    Do not interpret these positive flags as a recovered-input success.
+  Evidence: user pasted complete log saved in
+    data/kaggle-pilot-results/error-recovery-20261009T020026/PASTED_CONSOLE.txt.
+    Actual debug ZIP/rendered prompts not retrieved; no native-tool-role
+    comparison and no actual follow-up tool execution occurred.
+  Consequence: clearer tool labels alone did not fix these replays. Hint
+    affected action selection but did not establish useful strategy. This
+    supports an error-adaptation weakness in tested model/scaffold; does
+    not isolate model vs format, prove binary hardness or justify raising
+    cumulative cap. Validate address-based fallback/usefulness before a
+    new full pilot. Original pilot outcomes/settings remain untouched,
+    study unfrozen; future changes need shared/versioned policies.
+  Confidence: pasted paired responses measured; actual fallback usefulness,
+    native conversation handling and task-level capability unmeasured.
 
 ---------------------------------------------------------------------
 ---------------------------------------------------------------------

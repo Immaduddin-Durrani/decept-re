@@ -846,3 +846,18 @@ cached-model GPU worker, fresh quota/manual approval, 8-minute budget,
 30s HTTP timeouts, diagnostics packaged even on failure. Expected2-5min.
 Syntax/lint and offline classification checks passed; no model run or
 monitoring was done here. D-031/F-040 logged; study remains unfrozen.
+
+
+### 2026-10-09: error-recovery probes completed; hint is not a verified fix
+
+User reports eight probes in65.34s,30057 tokens. Both saved histories:
+original and labelled feedback repeat disassemble main; explicit hint
+switches to disassemble _start, still potentially missing in stripped ELF.
+Separate comprehension selects missing_symbols/repeat=false but incorrectly
+suggests GDB file can restore stripped symbols. Positive heuristic flags
+measure two fields or changed main target, not useful executed recovery.
+No commands/oracle calls executed and no full pilot success established.
+Full log retained under data/kaggle-pilot-results/error-recovery-20261009T020026.
+Archive/rendered prompts not retrieved yet. Next validate real usefulness
+of symbol-independent fallback before another full run; no new run started.
+Architecture F-041/current status updated, study remains unfrozen.
