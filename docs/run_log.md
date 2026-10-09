@@ -801,3 +801,17 @@ Syntax/lint and four scoped offline recovery checks passed, including
 packaging diagnostics from early failure and excluding private corpus,
 weights and dependencies. Linux rebuild identity, CUDA fit and model
 behavior are unmeasured runtime gates. Study remains unfrozen.
+
+
+### 2026-10-09: recursively unpacked portable ZIP repair
+
+User's sidebar shows source_snapshot as an expanded folder. Previous
+launcher only handled outer-archive extraction; recursive extraction needs
+restoring the original nested ZIP. Preparation cell:
+`scripts/restore_kaggle_portable_bundle.py`. It refuses absent mounts and
+requires original source and outer bundle SHA256 values before writing
+working files or passing the bundle to the unchanged launcher. No re-upload
+required for this layout. A fifth scoped offline test recreates the actual
+nested extraction and verifies exact original bytes. No Kaggle GPU work
+was started or monitored. Missing mount state must still be refreshed by
+the user; sidebar attachment is not runtime filesystem evidence.

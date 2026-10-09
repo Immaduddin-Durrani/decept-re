@@ -2943,6 +2943,33 @@ F-037 | 2026-10-09 | Codex | related: qwen14-b0-48k-v1 / D-030
     checked; real portable-run behavior unmeasured until user executes.
 
 ---------------------------------------------------------------------
+F-038 | 2026-10-09 | Codex | related: portable qwen14 v2 / D-030
+  Finding: User's filesystem listing initially showed only backend dataset,
+    while later sidebar screenshot showed the portable dataset with a
+    source_snapshot DIRECTORY, not source_snapshot.zip. Uploaded private
+    datasets are input mounts, not writable output folders; sidebar state
+    alone does not prove a running session sees a newly attached mount.
+    Prior loader supported unpacking the outer ZIP but did not handle
+    recursive extraction of the nested source ZIP. Path substitutions alone
+    cannot fix either a missing mount or missing nested archive.
+  Fix: scripts/restore_kaggle_portable_bundle.py reads the named input mount,
+    reconstructs the original source ZIP (sorted members, pinned timestamp
+    and ZIP creator metadata), then the original outer bundle. Require BOTH
+    original complete SHA256 pins before saving to working or exposing the
+    bundle to the launcher. Never bypass member/archive hash checks. If the
+    mount is absent, report that condition before changing files; refresh
+    the session/input attachment. Do not re-upload merely to fix ZIP layout.
+  Evidence: user sidebar image and pasted filesystem/errors; new offline
+    test recursively unpacks both ZIPs and reconstructs byte-for-byte the
+    source bundle, with five scoped recovery tests passing overall.
+    No model download/inference/monitoring or Kaggle execution performed.
+  Consequence: run the small preparation cell before the existing main cell
+    for recursively unpacked inputs; its verified in-memory bundle prevents
+    further path edits. Input recovery does not change model/study settings.
+  Confidence: recursive layout and offline exact reconstruction verified;
+    actual mount availability and Kaggle run still user-verified gates.
+
+---------------------------------------------------------------------
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------

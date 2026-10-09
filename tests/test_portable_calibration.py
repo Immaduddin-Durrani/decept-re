@@ -95,3 +95,30 @@ def test_embedded_notebook_matches_pinned_bundle():
     blob = base64.b64decode(values["PORTABLE_BUNDLE_B64"], validate=True)
     assert hashlib.sha256(blob).hexdigest() == values["BUNDLE_SHA"]
     assert blob == (ROOT / "notebooks/qwen14-portable-bundle.zip").read_bytes()
+
+
+def test_recursive_kaggle_zip_unpack_restores_exact_original_bundle(tmp_path):
+    input_root = tmp_path / "input"
+    with zipfile.ZipFile(ROOT / "notebooks/qwen14-portable-bundle.zip") as archive:
+        archive.extractall(input_root)
+    source_archive = input_root / "source_snapshot.zip"
+    with zipfile.ZipFile(source_archive) as archive:
+        archive.extractall(input_root / "source_snapshot")
+    source_archive.unlink()
+    output_zip = tmp_path / "working/bundle.zip"
+
+    def fake_path(value):
+        value = str(value)
+        if value == "/kaggle/input/datasets/zalzalakhan/qwen14-portable-bundle":
+            return input_root
+        if value == "/kaggle/working/qwen14-portable-bundle.zip":
+            return output_zip
+        return Path(value)
+
+    code = (ROOT / "scripts/restore_kaggle_portable_bundle.py").read_text(encoding="utf-8")
+    code = code.replace("from pathlib import Path", "Path = FAKE_PATH")
+    namespace = {"FAKE_PATH": fake_path}
+    exec(compile(code, "restore", "exec"), namespace)
+    expected = (ROOT / "notebooks/qwen14-portable-bundle.zip").read_bytes()
+    assert output_zip.read_bytes() == expected
+    assert base64.b64decode(namespace["PORTABLE_BUNDLE_B64"]) == expected
