@@ -476,6 +476,12 @@ Rules: one place for each thing. If you add a directory, add it here.
     transcripts before deciding whether tool policy, prompts, agent reasoning
     or task calibration needs a change. Preserve baseline-floor evidence.
 
+    Latest baseline result (2026-10-09 / F-035): corrected six-B0 run
+    finished in ~16m10s; infrastructure/grep/JSON checks passed but 0/6
+    recovered inputs, six ContextFull endings and no submissions. Tool
+    fixes alone did not remove the floor. Review actual saved transcripts
+    and exact budget diagnostics before another GPU run; study unfrozen.
+
     Updated tool/model calibration (2026-10-09 / D-028/F-034): proposal
     shortlist recovered from both PDFs; exact provider research recorded in
     docs/model_provider_research.md. Shared grep/path/stripped/argv fixes are
@@ -2794,6 +2800,34 @@ F-034 | 2026-10-09 | Codex | related: baseline-tools-v2 / D-028
   Consequence: D-028 authorizes uniform fixes and a smaller baseline-only
     diagnostic run, not the main study or a full model sweep.
   Confidence: document/source verified; runtime/provider support unmeasured.
+
+---------------------------------------------------------------------
+F-035 | 2026-10-09 | Codex | related: baseline-tools-v2 / D-028
+  Finding: User completed corrected six-B0 pilot, config
+    f46b2d6b129f7e26568be0f74329372430b7ecb00bddc11c368bb0405b601477.
+    Pipeline passed with six completed, no missing/pending, but B0 success
+    remains 0/6. All six real episodes ended after a ContextFull exception;
+    no real submit tool events. Twenty-four successful real model responses
+    had zero malformed JSON. Sandbox grep pipeline and other fresh isolation
+    checks passed. Cached serving artifacts were restored successfully.
+    Total core runtime 962.48 seconds; wrapper 970.10 seconds (~16m10s).
+    Mean agent episode 22.495s, mean VM boot 83.652s, model probes 6.895s,
+    setup 556.144s, reported total tokens 116656. Fresh user launch quota
+    was 27h at 2026-10-09T00:08:25.590343Z; actual quota charge not measured.
+    Fixing tool availability/instructions alone did not remove the floor.
+    Request logs show large accumulated prompts and repeated shell activity,
+    but commands, return codes and exact rejected-prompt budget reports have
+    not yet been reviewed. Do not equate TOOL_FINISHED with command success,
+    or pipeline status=passed with successful recovered inputs.
+  Evidence: user pasted completion log retained under
+    data/kaggle-pilot-results/baseline-f46b2d6b129f/PASTED_CONSOLE.txt and
+    PASTED_SUMMARY.json. Actual Kaggle results/transcripts not retrieved yet.
+  Consequence: study remains unfrozen. Review saved transcripts and
+    budget-diagnostics before choosing higher cumulative caps, different
+    output handling, difficulty or a stronger model. A 24K-vs-48K comparison
+    is a possible future calibration, not an approved/launched experiment
+    or a demonstrated fix. Preserve identical policies across conditions.
+  Confidence: pasted run evidence measured; root cause/cap adequacy unresolved.
 
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)

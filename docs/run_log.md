@@ -743,3 +743,14 @@ reserve. No hosted requests, model downloads, Kaggle launch or monitoring perfor
 Validation: 244 passed, 2 skipped, 4 subtests passed with existing Windows sandbox
 test exclusion; Ruff passed. Linux guest grep and real model outcomes require the
 user's fresh run. Final mandatory architecture section preserved byte-for-byte.
+
+## 2026-10-09 — Corrected baseline completed, still at floor (F-035)
+
+User-pasted report: config f46b2d6b129f, six completed B0 episodes, 0/6
+successes, six real ContextFull exceptions, no real submissions. All 24
+successful real requests produced valid JSON. Sandbox grep and isolation
+checks passed. Runtime ~16m10s including wrapper (core 962.48s), reported
+tokens 116656; mean agent time 22.495s, mean boot 83.652s. Source evidence
+retained in data/kaggle-pilot-results/baseline-f46b2d6b129f. Actual transcripts
+and budget-diagnostics remain on Kaggle and must be reviewed before deciding
+whether higher caps or a different model will help. No new run launched.
