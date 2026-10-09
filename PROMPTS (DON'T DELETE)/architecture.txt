@@ -503,9 +503,9 @@ Rules: one place for each thing. If you add a directory, add it here.
     Unassisted adaptation, analysis/submission ability and format causality
     remain unmeasured. No new full pilot; study remains unfrozen.
 
-    Next prepared test (D-034/F-044): self-contained Nemotron Super NIM
+    Next deployed test (D-034/F-044/F-045): self-contained Nemotron Super NIM
     two-B0 notebook, CPU-only, no attached datasets or weight download.
-    Deploy disabled; user attaches NVIDIA_KEY and approves manual run.
+    Deployed disabled; user attaches NVIDIA_KEY and approves manual run.
     Six probes, same exact binaries/prompt/episode caps; hosted profile
     differences recorded.13 offline checks pass; NIM capability untested.
 
@@ -3251,6 +3251,23 @@ F-044 | 2026-10-09 | Codex | related: F-043 / D-034
     capability finding. Trial entitlement/rate limits/exact served revision
     and actual task success await user-supplied Secret/manual run.
     Study remains unfrozen; no GPU-class-wide conclusion is justified.
+
+---------------------------------------------------------------------
+F-045 | 2026-10-09 | Codex | related: D-034 / main f4df8f4
+  Finding: Verified project Kaggle account and uploaded self-contained
+    private CPU notebook. Kaggle push returned the actual notebook path:
+    https://www.kaggle.com/code/zalzalakhan/decept-re-nemotron-super-b0-capability-check
+    APPROVE_RUN=False, GPU/TPU disabled, internet enabled, no input datasets.
+    Initial title-derived slug differed from requested id; returned actual
+    path is authoritative. Deployment helper now normalizes /code/ refs
+    and aligns metadata id with that slug for future updates.
+  Evidence: data/nim-super-b0-deployment/DEPLOYMENT_RESPONSE.txt and generated
+    notebook/metadata; official API push response. No NVIDIA key loaded,
+    inference requests, status polling or runtime output monitoring.
+  Consequence: user opens notebook, attaches/enables NVIDIA_KEY, keeps
+    Accelerator None and sets APPROVE_RUN=True to run. ETA15-25min with
+   30min scheduling budget. API-created version can run guard only.
+    Actual hosted task capability still unknown; study remains unfrozen.
 
 ---------------------------------------------------------------------
 ---------------------------------------------------------------------

@@ -16,7 +16,8 @@ def upload_child(staging):
     result = api.kernels_push(str(staging), timeout=180)
     if getattr(result, 'error', None):
         raise RuntimeError('Kaggle rejected notebook deployment')
-    print(json.dumps({'kernel': result.ref, 'url': 'https://www.kaggle.com/code/'+result.ref,
+    reference = result.ref.removeprefix('/code/').strip('/')
+    print(json.dumps({'kernel': reference, 'url': 'https://www.kaggle.com/code/'+reference,
                       'gpu':False, 'inference_enabled':False, 'monitoring':False}))
 
 
@@ -38,7 +39,7 @@ def main():
     staging = ROOT / 'data/nim-super-b0-deployment'
     staging.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(notebook_path, staging / notebook_path.name)
-    metadata = {'id':username+'/decept-re-nim-super-b0', 'title':'Decept RE Nemotron Super B0 capability check',
+    metadata = {'id':username+'/decept-re-nemotron-super-b0-capability-check', 'title':'Decept RE Nemotron Super B0 capability check',
                 'code_file':notebook_path.name, 'language':'python', 'kernel_type':'notebook',
                 'is_private':True, 'enable_gpu':False, 'enable_tpu':False, 'enable_internet':True,
                 'dataset_sources':[], 'kernel_sources':[], 'competition_sources':[]}

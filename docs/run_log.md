@@ -910,3 +910,13 @@ adds NVIDIA_KEY and runs manually. ETA15-25min,30min scheduling budget.
 13 scoped offline checks/lint/config validation passed; no NIM/VM calls
 or monitoring here. Uploaded address ZIP confirms49/49 layers and assisted
 objdump success only. Kaggle upload pending main commit.
+
+
+### 2026-10-09: private guarded NIM notebook deployed
+
+Main f4df8f4 was pushed before Kaggle upload. Account verified; push
+accepted CPU-only notebook at https://www.kaggle.com/code/zalzalakhan/decept-re-nemotron-super-b0-capability-check
+APPROVE_RUN=False, no attached datasets, no GPU and no NIM calls. User
+adds/enables NVIDIA_KEY and runs manually. No status/output polling.
+Returned title-derived slug used as authoritative; helper URL normalization
+fixed and future metadata id aligned. Architecture F-045 records deployment.
