@@ -1,0 +1,170 @@
+"""Bounded hosted text-JSON adapter for exploratory B0 calibration only."""
+
+import json
+import threading
+import time
+import urllib.error
+import urllib.request
+
+from decept_re.llm.local import (
+    Completion, ContextFull, ModelFormatError, ModelUnavailable, parse_calls,
+)
+
+
+def conversation(messages):
+    """Keep content/order; join adjacent user/tool results for NIM alternation."""
+    wire = []
+    for message in messages:
+        role = "user" if message.role == "tool" else message.role
+        if wire and wire[-1]["role"] == role and role == "user":
+            wire[-1]["content"] += "\n\n" + message.content
+        else:
+            wire.append({"role": role, "content": message.content})
+    if not wire or wire[-1]["role"] != "user":
+        raise ModelUnavailable("Conversation must end with user/tool feedback")
+    return wire
+
+
+def prompt_bound(wire, previous_wire=None, previous_tokens=None):
+    """Conservative byte admission guard; provider usage is the actual charge.
+
+    Exact remote tokenization/template is unavailable. With an unchanged
+    prefix, anchor to the previous provider count and bound added UTF-8 bytes.
+    This is deliberately labelled an estimate, never an observed ContextFull.
+    """
+    if previous_wire and wire[:len(previous_wire)] == previous_wire:
+        added = wire[len(previous_wire):]
+        return previous_tokens + sum(len(m["content"].encode()) + 128 for m in added)
+    return 512 + sum(len(m["content"].encode()) + 128 for m in wire)
+
+
+class NimClient:
+    endpoint = "https://integrate.api.nvidia.com/v1/chat/completions"
+
+    def __init__(self, key, model, save, event, deadline):
+        self.key, self.model = key, model
+        self.save, self.event, self.deadline = save, event, deadline
+        self.sequence = 0
+        self.last_request = 0.0
+        self.total_tokens = 0
+        self.scope = "probes"
+        self.previous_wire = self.previous_tokens = None
+        self.last_context_failure = None
+        self.last_failure = None
+
+    def reset(self, scope):
+        self.scope = scope
+        self.previous_wire = self.previous_tokens = None
+        self.last_context_failure = self.last_failure = None
+
+    def complete(self, messages, *, seed, timeout, remaining_tokens):
+        self.last_context_failure = None
+        wire = conversation(messages)
+        bound = prompt_bound(wire, self.previous_wire, self.previous_tokens)
+        allowance = min(1024, remaining_tokens - bound, self.model.max_context - bound - 64)
+        if allowance <= 0:
+            self.last_context_failure = {
+                "reason": "conservative_admission_guard",
+                "prompt_upper_estimate": bound,
+                "remaining_tokens": remaining_tokens,
+                "context_cap": self.model.max_context,
+                "actual_next_prompt_tokens": None,
+                "not_proof_of_actual_budget_exhaustion": True,
+            }
+            self.save(f"budget-diagnostics/{self.scope}.json", self.last_context_failure)
+            self.event("ADMISSION_STOP", scope=self.scope, **self.last_context_failure)
+            raise ContextFull("Conservative admission guard; actual next count unknown")
+        if self.sequence >= 60 or self.total_tokens + bound + allowance > 150000:
+            self.last_failure = "global_request_or_token_reserve"
+            raise ModelUnavailable("Global diagnostic API reserve reached")
+        spacing = max(0.0, 3.0 - (time.monotonic() - self.last_request))
+        available = min(timeout, self.deadline - time.monotonic() - 5) - spacing
+        if available <= 1:
+            raise ModelUnavailable("Insufficient request time reserve")
+        if spacing:
+            time.sleep(spacing)
+        self.sequence += 1
+        name = f"api/{self.sequence:03d}-{self.scope}"
+        payload = {
+            "model": self.model.model_id, "messages": wire,
+            "temperature": self.model.temperature, "top_p": self.model.top_p,
+            "seed": seed, "max_tokens": allowance, "stream": False,
+            "reasoning_effort": "none",
+        }
+        self.save(name + "-request.json", {
+            "payload": payload, "prompt_upper_estimate": bound,
+            "remaining_tokens": remaining_tokens,
+            "conversation_policy": "tool-to-user; adjacent user messages joined, no dedup",
+        })
+        request = urllib.request.Request(
+            self.endpoint, data=json.dumps(payload).encode(),
+            headers={"Authorization": "Bearer " + self.key, "Content-Type": "application/json",
+                     "Accept": "application/json"},
+        )
+        self.event("MODEL_REQUEST_STARTED", scope=self.scope, request=self.sequence,
+                   max_tokens=allowance, prompt_upper_estimate=bound)
+        done = threading.Event()
+
+        def heartbeat():
+            while not done.wait(15):
+                self.event("MODEL_REQUEST_WAITING", scope=self.scope, request=self.sequence)
+
+        worker = threading.Thread(target=heartbeat, daemon=True)
+        worker.start()
+        stamp = time.monotonic()
+        self.last_request = stamp
+        try:
+            with urllib.request.urlopen(request, timeout=min(90, available)) as response:
+                if response.status != 200:
+                    raise ModelUnavailable("Asynchronous response unsupported; request stopped")
+                blob = response.read(1048577)
+                headers = {k: response.headers[k] for k in
+                           ("x-request-id", "x-model-version", "retry-after") if k in response.headers}
+            if len(blob) > 1048576:
+                raise ModelUnavailable("Oversized provider response")
+            data = json.loads(blob)
+            self.save(name + "-response.json", {"body": data, "headers": headers})
+            usage = data["usage"]
+            incoming, outgoing = usage["prompt_tokens"], usage["completion_tokens"]
+            if type(incoming) is not int or type(outgoing) is not int or min(incoming, outgoing) < 1:
+                raise ModelUnavailable("Missing/invalid provider token usage")
+            self.total_tokens += incoming + outgoing
+            choice = data["choices"][0]
+            message = choice["message"]
+            reasoning = message.get("reasoning_content") or message.get("reasoning")
+            details = usage.get("completion_tokens_details") or {}
+            if reasoning or details.get("reasoning_tokens", 0):
+                raise ModelUnavailable("Unexpected reasoning despite none; accounting gate failed")
+            text = message.get("content")
+            if not isinstance(text, str) or message.get("tool_calls"):
+                raise ModelUnavailable("Unexpected provider response protocol")
+            if incoming > bound or outgoing > allowance:
+                raise ModelUnavailable("Provider exceeded admission estimate/generation cap")
+            self.previous_wire, self.previous_tokens = wire, incoming
+            try:
+                calls, malformed = parse_calls(text), False
+            except ModelFormatError:
+                calls, malformed = [], True
+            self.event("MODEL_REQUEST_FINISHED", scope=self.scope, request=self.sequence,
+                       duration_s=round(time.monotonic() - stamp, 2), tokens_in=incoming,
+                       tokens_out=outgoing, malformed=malformed,
+                       finish_reason=choice.get("finish_reason"), actual_prompt_tokens=incoming)
+            return Completion(text, incoming, outgoing, calls, malformed, choice.get("finish_reason", "unknown"))
+        except urllib.error.HTTPError as error:
+            # Never persist request headers, key or provider error bodies.
+            safe = {"http_status": error.code, "retry_after": error.headers.get("Retry-After") if error.headers else None,
+                    "action": "stopped; no retries/fallback"}
+            self.last_failure = safe
+            self.save(name + "-error.json", safe)
+            raise ModelUnavailable(f"NIM rejected request (HTTP {error.code}); see API error report") from None
+        except ModelUnavailable as error:
+            self.last_failure = str(error)
+            self.save(name + "-error.json", {"error": str(error)})
+            raise
+        except (OSError, ValueError, KeyError, TypeError, IndexError):
+            self.last_failure = "Provider connection or response contract failed"
+            self.save(name + "-error.json", {"error": self.last_failure})
+            raise ModelUnavailable(self.last_failure) from None
+        finally:
+            done.set()
+            worker.join(timeout=1)

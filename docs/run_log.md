@@ -897,3 +897,16 @@ Explicit hint/header assistance means this is tool access and assisted
 recovery, not unassisted task success; original pilot already used objdump.
 No submissions, solution recovery or 48K sufficiency established.
 Console retained; full diagnostic ZIP pending. F-043/current status logged.
+
+
+### 2026-10-09: guarded CPU-only Nemotron Super notebook prepared
+
+D-034/F-044 and I-007/I-008 record the requested hosted next baseline.
+Self-contained notebook embeds pinned source/config, no datasets/weights.
+Six probes then two exact B0 binaries, same prompts and episode limits;
+non-thinking mode and provider sampling/protocol/admission differences
+explicitly logged. Private deployment defaults APPROVE_RUN=False; user
+adds NVIDIA_KEY and runs manually. ETA15-25min,30min scheduling budget.
+13 scoped offline checks/lint/config validation passed; no NIM/VM calls
+or monitoring here. Uploaded address ZIP confirms49/49 layers and assisted
+objdump success only. Kaggle upload pending main commit.

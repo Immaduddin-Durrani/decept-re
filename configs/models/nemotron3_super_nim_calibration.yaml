@@ -1,0 +1,28 @@
+model:
+  model_id: nvidia/nemotron-3-super-120b-a12b
+  provider: nvidia
+  served_as: hosted
+  backend: openai_compat
+  endpoint_env: NVIDIA_ENDPOINT
+  api_key_env: NVIDIA_KEY
+  provider_model_version: unreported-hosted-alias
+  chat_format: text_react
+  reasoning_format: none
+  stop_tokens: []
+  max_context: 16384
+  temperature: 1.0
+  top_p: 0.95
+  max_safe_concurrency: 1
+  parse_mode: text_react
+  known_quirks:
+    - Exploratory non-thinking profile; reasoning_effort none, not general model capability.
+    - Prompt-only JSON; strict parser and two shared format repairs, no hidden parser fallback.
+    - Tool feedback becomes user content; adjacent user messages are joined for NIM alternation.
+    - Hosted backend revision unavailable; raw response identity/usage recorded.
+    - Conservative admission estimate; a guard stop is not actual measured token exhaustion.
+    - API trial access and rate limits are account-specific and unverified until user launch.
+  date_probed: null
+  license: NVIDIA Nemotron Open Model License
+  fallback: []
+  role: mid
+  probe_passed: false

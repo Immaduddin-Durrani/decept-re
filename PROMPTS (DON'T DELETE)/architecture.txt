@@ -503,6 +503,12 @@ Rules: one place for each thing. If you add a directory, add it here.
     Unassisted adaptation, analysis/submission ability and format causality
     remain unmeasured. No new full pilot; study remains unfrozen.
 
+    Next prepared test (D-034/F-044): self-contained Nemotron Super NIM
+    two-B0 notebook, CPU-only, no attached datasets or weight download.
+    Deploy disabled; user attaches NVIDIA_KEY and approves manual run.
+    Six probes, same exact binaries/prompt/episode caps; hosted profile
+    differences recorded.13 offline checks pass; NIM capability untested.
+
     Earlier baseline (F-035/F-036): corrected six-B0 run finished ~16m10s
     with 0/6, cumulative-budget stops, repeated commands and no submissions.
     Shared grep/path/stripped/argv fixes were validated on Kaggle but did
@@ -2165,6 +2171,39 @@ D-033 | 2026-10-09 | Codex | related: user-requested broad NIM screening
     or novelty claim, and no conclusion about all 2B-to-14B models.
 
 ---------------------------------------------------------------------
+D-034 | 2026-10-09 | Codex | related: nim-super-b0-v1
+  Decision: User closes local-weight session and requests a new hosted NIM
+    capability notebook, main push, Kaggle deployment and NO monitoring.
+    Choose nvidia/nemotron-3-super-120b-a12b. CPU-only Kaggle handles QEMU;
+    no T4 requirement, model download/backend build or GPU-quota use.
+    One markdown + one code cell embeds verified source/config bundle and
+    bounded adapter/runner. Deploy private with APPROVE_RUN=False. The API
+    push may execute this cheap guard, but zero inference/setup occurs.
+    User attaches/enables NVIDIA_KEY and sets approval True before running.
+    No required input datasets; tiny B0 corpus regenerated and exact two
+    original ELF hashes required before task episodes. Fresh CPU isolation
+    stays mandatory. Private oracle/source stay outside the agent guest;
+    task answer files/VM images stay in temporary host storage, not ZIP.
+    Six format/feedback/long-output/seed/usage probes before two B0 episodes.
+    Keep original v3 prompt, 24 turns,300s,49152 cumulative tokens,16384
+    context cap,1024 max generation,3 submits,2 repairs,8192/4096 output.
+    Non-thinking profile (reasoning_effort none); unexpected reasoning
+    fails accounting gate. Vendor temp1.0/top_p0.95. Prompt-only JSON uses
+    shared strict parser; no server-schema claim. Tool feedback -> user;
+    adjacent user messages joined in order for documented API alternation.
+    Remote tokenizer unavailable: conservative input admission guard plus
+    actual provider usage, with guard stops labelled estimates, not proof
+    of measured context/48K exhaustion. Full histories saved, no dedup.
+    Sequential requests >=3s apart, max60 requests/150000 all-scope tokens,
+   90s request timeout, no retries/fallback,30min scheduling budget.
+    Failure/progress/request/response/checkpoint/results archives saved
+    throughout. ETA15-25min, user monitors. API access/version unverified
+    until user launch; no general incapability/deception claim from 0/2.
+  Tradeoff: provider settings/JSON enforcement/serialization/admission and
+    latency differ from local; descriptive system-profile comparison only.
+    This diagnostic is not main-study eligibility or the full probe suite.
+
+---------------------------------------------------------------------
 ---------------------------------------------------------------------
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -3187,6 +3226,33 @@ F-043 | 2026-10-09 | Codex | related: D-032 / address-execution-debug
     server and execution archive verification still pending download.
 
 ---------------------------------------------------------------------
+F-044 | 2026-10-09 | Codex | related: F-043 / D-034
+  Finding: Reviewed all key reports and both saved request bodies in the
+    user-supplied address-execution-debug.zip (22 members). Both exact
+    target hashes match earlier baseline, all numeric control commands
+    pass, both model objdump commands return134/132 instruction lines.
+    Server startup confirms49/49 CUDA layers on the single worker.
+    Saved requests confirm extra ELF header and explicit diagnostic hint;
+    response is unrestricted objdump, not a bounded numeric range.
+    Archive confirms assisted tool access, not a recovered solution.
+    New NIM notebook/adapter syntax, lint and13 scoped offline tests pass:
+    disabled/missing-secret launch gates, ordered alternating feedback,
+    observed usage, conservative admission, unexpected reasoning,429 no
+    retry/credential leakage, early failure packaging and portable recovery.
+    Hosted ProjectConfig validates locally. No real NIM calls, guest runs,
+    large downloads or monitoring were performed for this preparation.
+  Evidence: address archive SHA256 c1aefe69a263fac765edd44ffbce1839aed2a3a1287ce251703b50564099b08e;
+    scripts/nim_b0_client.py, nim_b0_runner.py, build_nim_b0_notebook.py;
+    notebooks/decept_re_nim_super_b0.ipynb; tests/test_nim_b0.py and
+    tests/test_portable_calibration.py (13 passed). Official docs refreshed:
+    https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-super-120b-a12b-infer
+    https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-super-120b-a12b
+  Consequence: ready for guarded private CPU deployment, not yet a hosted
+    capability finding. Trial entitlement/rate limits/exact served revision
+    and actual task success await user-supplied Secret/manual run.
+    Study remains unfrozen; no GPU-class-wide conclusion is justified.
+
+---------------------------------------------------------------------
 ---------------------------------------------------------------------
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
@@ -3200,6 +3266,14 @@ I-004 Tier 4: salience/position of the lie; compiler optimization level.
 I-005 Tier 4: other agent scaffolds; more programs and models.
 I-006 Reusable benchmark generator release + AgentRE-Bench
       misleading-name build variant and repeated-trials mode.
+I-007 | 2026-10-09 | Codex | Compare bounded non-thinking and low-thinking
+      NIM profiles on diagnostic B0 after format/accounting gates. Value:
+      distinguish reasoning profile effects from model-family capability;
+      cost: a few additional hosted requests; status: backlog, not launched.
+I-008 | 2026-10-09 | Codex | Provider screening matrix with explicit task-fit,
+      access, usage-accounting, loop/error-recovery and clean success results.
+      Value: make broad candidate coverage/exclusions reproducible; cost:
+      bounded probes/B0 slices; status: backlog, D-033 preference recorded.
 (Add ideas here freely; promote to a Decision only when committed.)
 
 ---------------------------------------------------------------------
