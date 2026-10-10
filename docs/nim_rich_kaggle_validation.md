@@ -58,3 +58,19 @@ traces, tool/S4/platformdiagnostics and oracleacceptedresults; images/source
 excluded fromsmallreportZIP. Same-filesystem identicalresume skipscompletedrows,
 interruptedguestfreshrestart withspentledgers. Newsessionrecoveryneeds explicit
 review, notclaimautomaticcontinuation. No extra modelroster/studyfreeze yet.
+
+
+Publication correction (2026-10-11): Kaggle returned403 when checking the absent
+new dataset, so the original upload neverstarted. Publisher now enumerates the
+account's private inventory before creation. Existingprivate403stillstops;
+creationreceipt preventsduplicateupload afteranuncertainresult. No inference
+or assetchanges. Run foreground tosee uploadprogress directly:
+
+```powershell
+Set-Location -LiteralPath "D:\Comsec\Project"
+& ".\.venv\Scripts\python.exe" -u ".\scripts\publish_nim_rich_assets.py" | Tee-Object -FilePath ".\data\nim-rich-kaggle-publication\PUBLICATION.log"
+```
+
+Keep this terminal open for the upload. Ifdatasetprocessing isreported, no
+notebookwasdeployed; reportstatus before repeating. Successfuldeploymentprints
+itsURL andrecordsDEPLOYMENT.json; notebookinference remainsdisabled.

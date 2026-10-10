@@ -13,25 +13,64 @@ sys.path.insert(0, str(ROOT / "src"))
 STAGING = ROOT / "data/nim-rich-kaggle-publication"
 
 
-def child():
-    from kaggle import api
-    from requests.exceptions import HTTPError
+def owned_dataset_exists(api, reference):
+    """Use the authenticated private inventory, not missing-dataset HTTP codes."""
+    for page in range(1, 51):
+        datasets = api.dataset_list(mine=True, page=page)
+        if not isinstance(datasets, list):
+            raise RuntimeError("Owned dataset inventory unavailable; no upload attempted")
+        if any(dataset.ref == reference for dataset in datasets):
+            return True
+        if not datasets:
+            return False
+    raise RuntimeError("Owned inventory pagination limit; no upload attempted")
 
-    assets = STAGING / "assets"
-    metadata = json.loads((assets / "dataset-metadata.json").read_bytes())
-    ref = metadata["id"]
-    try:
-        status = api.dataset_status(ref)
-    except HTTPError as error:
-        if error.response is None or error.response.status_code != 404:
-            raise
+
+def ensure_dataset(api, assets, reference):
+    receipt = STAGING / "DATASET_CREATION.json"
+    prior = json.loads(receipt.read_bytes()) if receipt.exists() else None
+    if prior and prior["dataset"] != reference:
+        raise ValueError("Dataset creation receipt does not match account")
+    exists = owned_dataset_exists(api, reference)
+    if not exists and not prior:
         print("Uploading immutable private offline assets (about1.2GB).", flush=True)
+        # A failed creation may still have reached Kaggle. Preserve the attempt
+        # to prevent blind duplicate uploads after network interruptions.
+        receipt.write_text(json.dumps({"dataset": reference, "status": "creation_requested"}))
         result = api.dataset_create_new(
             str(assets), public=False, quiet=False, convert_to_csv=False, dir_mode="skip"
         )
         if getattr(result, "error", None):
             raise RuntimeError("Private asset publication rejected")
-        status = api.dataset_status(ref)
+        receipt.write_text(json.dumps({"dataset": reference, "status": "creation_accepted"}))
+    try:
+        return api.dataset_status(reference)
+    except Exception as error:
+        response = getattr(error, "response", None)
+        if not exists and receipt.exists() and getattr(response, "status_code", None) in (403, 404):
+            print(
+                json.dumps(
+                    {
+                        "action": "dataset_readiness_pending",
+                        "http_status": response.status_code,
+                        "dataset": reference,
+                        "next": "Creation receipt preserved; no duplicate upload. Report this status for review.",
+                    }
+                ),
+                flush=True,
+            )
+            return "processing"
+        raise
+
+
+def child():
+    from kaggle import api
+
+    assets = STAGING / "assets"
+    metadata = json.loads((assets / "dataset-metadata.json").read_bytes())
+    ref = metadata["id"]
+    print(json.dumps({"action": "checking_owned_private_datasets", "dataset": ref}), flush=True)
+    status = ensure_dataset(api, assets, ref)
     if status.lower() != "ready":
         print(
             json.dumps(
@@ -177,7 +216,13 @@ if __name__ == "__main__":
         main()
     except Exception as error:
         print(
-            json.dumps({"status": "publication_failed", "error_type": type(error).__name__}),
+            json.dumps(
+                {
+                    "status": "publication_failed",
+                    "error_type": type(error).__name__,
+                    "http_status": getattr(getattr(error, "response", None), "status_code", None),
+                }
+            ),
             flush=True,
         )
         raise SystemExit(1) from None

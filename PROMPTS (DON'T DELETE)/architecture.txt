@@ -64,6 +64,15 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     Read this first for orientation, then the full document. This replaces
     stale next-action statements in older chronological status paragraphs.
 
+    Publication correction (2026-10-11/F-096): initial publisher failed before
+    uploading because Kaggle missingdataset status returned403, not404. Account
+    verified; owned20dataset inventory has no newrichvalidation dataset. Fixed
+    publisher enumerates ownprivateinventory first and createsonlyifabsent;
+    existingprivate403stillfatal, notpermissionbypass. Creationreceiptprevents
+    duplicate upload onuncertaincreation/pendingprocessing.11focusedtests pass.
+    Userwill runforeground publisher command; no automaticrestart/monitoring.
+    Assets/notebook already staged; mainupdated, actualupload/deploy pending.
+
     Completed richer local comparison (2026-10-11, F-094/D-062): rich-v7-429
     completed8/9 correct, including the restarted429 episode; combining three
     preserved rich-v2 successes gives11/12 over the SAME three easy ELF hashes.
@@ -5198,6 +5207,19 @@ F-095 | 2026-10-11 | Codex | related: nim-kaggle-rich-validation-v1 / D-062
   Imagesreuse toolversions/SYSTEM_V2/privateoracle/modelbudgets; onlyhosttransport
   differs(KVM/TCGversusWindowsWHPX), recorded explicitly. Fulltools/S4 gates
   beforeAPI; perbinaryoracle/publicsolve andadaptergates beforeepisodes.
+
+F-096 | 2026-10-11 | Codex | related: nim-kaggle-rich-validation-v1 publisher correction / D-062
+  Userreported publicationfailure audited: dataset_status returnedHTTP403,
+  datasets.get permissiondenied forabsentnewdataset. Verifiedprojectaccount,
+  authenticatedownedinventory20datasets excludesnewslug; uploadbranch never
+  started, no assets/guardednotebookpublished. No model/runtime failure.
+  Publisher now pagesownprivateinventory, createsonly confirmedmissingdataset;
+  realexistingprivateaccess403remainsfatal. Creationrequested/acceptedreceipt
+  avoidsblindduplicate creation afternetwork ambiguity/processing. One readiness
+  check remains, no polling/monitorloop. Errors nowreport safeHTTPstatus.
+ 11publication/Kagglegate tests pass, Ruffpasses; archive/source/inferenceguard
+  unchanged. Userrequests uploadcommands and ownsforeground uploadmonitoring;
+  norestartbyagent. Actualuploadacceptance/readiness/deployment pending.
 
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
