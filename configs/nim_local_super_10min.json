@@ -1,0 +1,36 @@
+{
+  "version": "nim-local-super-time-v2",
+  "qemu": "D:/qemu/qemu-system-x86_64.exe",
+  "archive": "data/kaggle-pilot-results/nim-easy-positive-v4-review/nim-matrix-8bc3b680f1915239/nim-matrix-results.zip",
+  "assets": "data/nim-local-linux/assets/nim-matrix-8bc3b680f1915239/recovery",
+  "output": "data/nim-local-linux/comparison-v2/super-10min",
+  "profiles": [
+    {
+      "id": "super-low-10min-repeat-1",
+      "model": "super",
+      "effort": "low",
+      "budget": 200000,
+      "trial": 1
+    },
+    {
+      "id": "super-low-10min-repeat-2",
+      "model": "super",
+      "effort": "low",
+      "budget": 200000,
+      "trial": 2
+    }
+  ],
+  "episode_steps": 24,
+  "episode_seconds": 600,
+  "context_tokens": 16384,
+  "generation_tokens": 4096,
+  "reasoning_tokens": 2048,
+  "boot_seconds": 180,
+  "batch_seconds": 3600,
+  "max_requests": 60,
+  "max_api_tokens": 600000,
+  "memory_mb": 2048,
+  "process_memory_bytes": 6442450944,
+  "process_cpu_seconds": 480,
+  "continue_after_provider_stop": true
+}

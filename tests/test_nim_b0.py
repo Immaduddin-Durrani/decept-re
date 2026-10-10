@@ -391,3 +391,23 @@ def test_resume_preserves_messages_steps_token_and_time_budgets():
         with pytest.raises(ValueError):
             episode(row, config, fake_sandbox(config), None, Client(), git_sha='a'*40,
                     provenance={}, checkpoint=lambda _:None, resume=changed, prior_wall_s=wall)
+
+
+@pytest.mark.parametrize('caller_timeout,elapsed,deadline_stop', [(20,20,True),(120,90,False),(20,2,False)])
+def test_deadline_timeout_distinguished_from_provider_and_early_timeouts(monkeypatch, caller_timeout, elapsed, deadline_stop):
+    from decept_re.llm.local import ModelDeadlineExceeded
+    value, saved, _ = client()
+    clock = [0.0]
+    value.last_request = -100
+    monkeypatch.setattr(adapter.time, 'monotonic', lambda: clock[0])
+    def timeout_response(*args, **kwargs):
+        assert kwargs['timeout'] == min(90, caller_timeout)
+        clock[0] = elapsed
+        raise TimeoutError('timed out')
+    monkeypatch.setattr(adapter.urllib.request, 'urlopen', timeout_response)
+    with pytest.raises(ModelUnavailable) as caught:
+        value.complete(MESSAGES, seed=455, timeout=caller_timeout, remaining_tokens=49152)
+    assert isinstance(caught.value, ModelDeadlineExceeded) == deadline_stop
+    audit = saved['api/001-probes-error.json']
+    assert (audit.get('stop_class') == 'budget_time') == deadline_stop
+    assert audit['usage_unknown'] is True and value.total_tokens == 0

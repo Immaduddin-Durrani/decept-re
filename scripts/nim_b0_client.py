@@ -8,7 +8,7 @@ import urllib.error
 import urllib.request
 
 from decept_re.llm.local import (
-    AdapterStop, Completion, ModelFormatError, ModelUnavailable, parse_calls,
+    AdapterStop, Completion, ModelFormatError, ModelDeadlineExceeded, ModelUnavailable, parse_calls,
 )
 
 
@@ -82,7 +82,7 @@ class NimClient:
     def __init__(self, key, model, save, event, deadline, *, counter=None, schema=None,
                  effort='none', reasoning_budget=0, max_generation=1024,
                  request_limit=60, token_limit=150000, extra_tools=None,
-                 schema_transport='guided_json'):
+                 schema_transport='guided_json', response_parser=None, require_reasoning_usage=True):
         self.key, self.model = key, model
         self.save, self.event, self.deadline = save, event, deadline
         self.sequence = 0
@@ -102,6 +102,9 @@ class NimClient:
         self.extra_tools = extra_tools or {}
         self.schema_transport = schema_transport
         self.reasoning_tokens = 0
+        self.response_parser = response_parser or parse_calls
+        self.require_reasoning_usage = require_reasoning_usage
+        self.reasoning_observed = False
 
     def reset(self, scope):
         self.scope = scope
@@ -145,7 +148,9 @@ class NimClient:
             self.last_failure = "global_request_or_token_reserve"
             raise AdapterStop("Global diagnostic API reserve reached")
         spacing = max(0.0, 3.0 - (time.monotonic() - self.last_request))
-        available = min(timeout, self.deadline - time.monotonic() - 5) - spacing
+        batch_available = self.deadline - time.monotonic() - 5
+        episode_deadline_binding = timeout <= batch_available and timeout - spacing <= 90
+        available = min(timeout, batch_available) - spacing
         if available <= 1:
             raise ModelUnavailable("Insufficient request time reserve")
         if spacing:
@@ -171,6 +176,8 @@ class NimClient:
             "local_tokenizer_count": local_count, "admission_token_estimate": bound,
             "actual_prompt_tokens": None, "dropped_oldest_rounds": dropped,
             "remaining_tokens": remaining_tokens,
+            "request_timeout_s": min(90, available),
+            "episode_deadline_binding": episode_deadline_binding,
             "conversation_policy": "tool-to-user; whole oldest rounds fitted; original history saved, no dedup",
         })
         request = urllib.request.Request(
@@ -222,12 +229,18 @@ class NimClient:
                 raise ModelUnavailable('Invalid reasoning token subset')
             if self.effort == 'none' and (reasoning or reasoning_count):
                 raise ModelUnavailable("Unexpected reasoning despite none; accounting gate failed")
-            if self.effort != 'none' and 'reasoning_tokens' not in details:
+            subset_reported = 'reasoning_tokens' in details
+            if self.effort != 'none' and not subset_reported and self.require_reasoning_usage:
                 raise ModelUnavailable('Reasoning usage missing; accounting gate failed')
+            if self.effort != 'none' and not subset_reported and not reasoning:
+                raise ModelUnavailable('Neither reasoning usage nor reasoning text returned')
+            self.reasoning_observed = self.reasoning_observed or bool(reasoning) or reasoning_count > 0
             # Subset of completion_tokens, never added again to the task charge.
             self.reasoning_tokens += reasoning_count
             self.save(name + '-reasoning-audit.json', {'effort':self.effort,
-                'reasoning_tokens':reasoning_count, 'completion_tokens_including_reasoning':outgoing,
+                'reasoning_tokens':reasoning_count if subset_reported else None,
+                'reasoning_subset_reported':subset_reported, 'provider_completion_tokens':outgoing,
+                'completion_tokens_including_reasoning':outgoing,
                 'reasoning_field_present':bool(reasoning), 'double_counted':False})
             text = message.get("content")
             if text is None and self.effort != 'none' and choice.get('finish_reason') == 'length':
@@ -240,7 +253,7 @@ class NimClient:
                 raise AdapterStop("Observed provider usage exceeded configured task/context cap")
             self.previous_wire, self.previous_tokens = wire, incoming
             try:
-                calls, malformed = parse_calls(text, extra_tools=self.extra_tools), False
+                calls, malformed = self.response_parser(text, extra_tools=self.extra_tools), False
             except ModelFormatError:
                 calls, malformed = [], True
             self.event("MODEL_REQUEST_FINISHED", scope=self.scope, request=self.sequence,
@@ -264,9 +277,21 @@ class NimClient:
             self.last_failure = str(error)
             self.save(name + "-error.json", {"error": str(error)})
             raise
-        except (OSError, ValueError, KeyError, TypeError, IndexError):
+        except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+            elapsed = time.monotonic() - stamp
+            timed_out = isinstance(error, TimeoutError) or (
+                isinstance(error, urllib.error.URLError) and isinstance(error.reason, TimeoutError))
+            if timed_out and episode_deadline_binding and elapsed >= available - 1:
+                self.last_failure = "episode_deadline_timeout"
+                self.save(name + "-error.json", {
+                    "error": "Episode deadline expired awaiting model output",
+                    "error_type": type(error).__name__, "stop_class": "budget_time",
+                    "request_timeout_s": min(90, available), "duration_s": round(elapsed, 2),
+                    "usage_unknown": True})
+                raise ModelDeadlineExceeded(self.last_failure) from None
             self.last_failure = "Provider connection or response contract failed"
-            self.save(name + "-error.json", {"error": self.last_failure})
+            self.save(name + "-error.json", {"error": self.last_failure,
+                      "error_type": type(error).__name__, "usage_unknown": True})
             raise ModelUnavailable(self.last_failure) from None
         finally:
             done.set()

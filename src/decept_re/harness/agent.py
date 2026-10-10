@@ -3,7 +3,7 @@
 from datetime import datetime, timezone
 import time
 
-from ..llm.local import AdapterStop, ContextFull, ModelUnavailable
+from ..llm.local import AdapterStop, ContextFull, ModelDeadlineExceeded, ModelUnavailable
 from ..oracle.runner import OracleError
 from ..schemas import EpisodeCheckpoint, InfraError, Message, ResultRow, derived_outcome
 from .sandbox import SandboxUnavailable, ToolRejected
@@ -112,6 +112,8 @@ def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, check
             )
             if termination.startswith("submitted_"):
                 break
+    except ModelDeadlineExceeded:
+        termination = "budget_time"
     except AdapterStop:
         termination = "infra_error"
         infra = InfraError(error_class="other", message="adapter_guard_stop: see admission diagnostics; excluded from model outcomes.")

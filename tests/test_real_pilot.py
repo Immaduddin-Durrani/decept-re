@@ -408,3 +408,12 @@ def test_combined_pipeline_reuses_walking_cell_and_keeps_stage_gates_valid(monke
         ("VM_DONE.json", "vm_validation", {"VM_GATE.json"}),
     ]:
         verify_done(out, marker, stage, loaded.config_hash, required)
+
+
+
+def test_episode_deadline_exception_is_time_budget_stop_not_infrastructure():
+    from decept_re.llm.local import ModelDeadlineExceeded
+    result, _, _ = run_episode(configuration(), Client([ModelDeadlineExceeded('episode expired')]), None)
+    assert result.termination_reason == 'budget_time'
+    assert result.infra_error is None
+    assert result.failure_label == 'budget_exhausted'

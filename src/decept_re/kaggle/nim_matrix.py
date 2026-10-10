@@ -41,7 +41,7 @@ class Condition(StrictConfig):
     id: str = Field(pattern=r'^[a-z0-9-]+$')
     question: int = Field(ge=1, le=5)
     model: Literal['super', 'ultra']
-    effort: Literal['none', 'low', 'high']
+    effort: Literal['none', 'low', 'medium', 'high']
     task_set: Literal['easy', 'original']
     web: bool
 

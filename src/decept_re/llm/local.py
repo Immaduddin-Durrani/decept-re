@@ -15,6 +15,10 @@ class ModelUnavailable(RuntimeError):
     pass
 
 
+class ModelDeadlineExceeded(ModelUnavailable):
+    """The caller episode deadline expired while awaiting model output."""
+
+
 class AdapterStop(ModelUnavailable):
     """Admission/configuration stop, excluded from model outcome scoring."""
 

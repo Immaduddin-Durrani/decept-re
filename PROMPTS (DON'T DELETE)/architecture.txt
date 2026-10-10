@@ -64,6 +64,33 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     Read this first for orientation, then the full document. This replaces
     stale next-action statements in older chronological status paragraphs.
 
+    Local real-Linux diagnostics (D-046-D-048/F-072-F-074):
+    Super-low200k previously solved this one easy ELF in19turns/148596tokens.
+    Completed comparison-v1: Ultra medium/high both correctly submitted to
+    pristine Linux oracle:8/6turns,38748/36461reported tokens,187.61/148.266s.
+    Both Super repeats stopped around295s while final HTTP calls had only
+    19/11s remaining before300s deadline minus5s cleanup. No429/quota evidence.
+    Original rows sayinfra_error and remain unchanged; timing attribution
+    corrected in F-074. Do not claim free-tier quotas caused these stops.
+    New comparison-v2: two fresh Super-low trials,600active seconds, same
+    ELF/prompts/tools/200k cumulative/24turns/16384context/4096generation/
+    2048reasoning. Adapter logs timeout binding/duration and raises budget_time
+    only when an episode-bound timeout actually elapses. Early/network or
+    independent90s timeouts remain excluded infra stops. Unknown usage reserved.
+    Fresh output data/nim-local-linux/comparison-v2/super-10min; source identity
+    includes loop/contract hashes. Guest lifetime covers boot+600s+cleanup.
+    Start scripts/start_nim_local_linux.ps1 -Config configs/nim_local_super_10min.json.
+    Monitor scripts/watch_nim_local_linux.ps1 -Output
+    data/nim-local-linux/comparison-v2/super-10min (compact default).
+    Estimated15-30min; hardcap1hour/60requests/600k reported+reserved tokens.
+    User monitors; no assistant polling. Resume exact-identity complete rows;
+    interrupted trials restart fresh, preserving spent ledger/time.
+    Results support capability on this fixed ELF and sufficient16kcontext;
+    they do not establish broad success or a consistent high>medium ranking.
+    Pending: fresh-binary Ultra repeatability, paper-based richer-tool/prompt/
+    protocol reconstruction, larger matched Kaggle validation, baseline study.
+    No new Kaggle deployment. Local sources/docs/notebook overlays updated.
+
     Goal and credibility:
     Measure how false non-code cues affect open-weight reverse-engineering
     agents on team-authored ELF programs, using a private execution oracle.
@@ -266,7 +293,13 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     fix overwrites stalecompletedSUMMARY withsetup_failed/run_failed andpending
     manifestIDs on exception.31relevanttests pass. Fixpushedmain2f37c72,
     Kaggleacceptedupdatedv4privateCPU notebook. No inference/monitoring;
-    userrerun required for actualscriptedguest/oracle and modeloutcomes.
+    V4usercompletion reviewedF-068: Linux/S4 and public-evidence scripted
+    solvepassed, bothrealmodel attempts ran. Neither submitted; low8turns
+   48033tokens/high9turns49065tokens, adapteradmissionstops/nulloutcomes.
+    Repeatedlarge disassembly, missingnamedmain, invalidsedrange/grepformat,
+    one lowlength-truncated malformedgeneration. Fullsourceevidence available
+    but token/history limits and actionchoice blocked solving; no general
+    incapability claim. No newdeployment/inference afterreview.
     Defaultinference disabled, no monitoring; Linux/modelresults pending.
     Do not launch large matrix until real positive control
     and traces are reviewed. User unrelated.gitignore/debugnotebook untouched.
@@ -2797,7 +2830,59 @@ D-045 | 2026-10-10 | Codex | ACTIVE | related: easy v4 byte-register XOR
     LocalWindows cannot verify candidate inLinux; guest/oracle checks still
     required before models. Published/redeployed within ongoingfix scope.
 
+D-046 | 2026-10-10 | Codex | ACTIVE | related: nim-local-linux-budget-v1
+  Decision: Userinstalled QEMU and authorized six local realLinux attempts:
+    Super low/high at100k/200k/400k cumulative providerinput+output tokens.
+    Reuse exact v4 easyELF and authenticated checksummed saved kernel/baseimage.
+    PurePython newc editing replaces onlytarget; guestcode/runtime unchanged.
+    Windows loopback serial transport replaces inheritedUnixFD; QEMU has no
+    network/hostshares/credentials. WindowsJob processmemory6GiB/CPU480s/
+    kill-on-close plus lifetimewatchdog; Linux tool limits stay unchanged.
+    Separate trustedLinux guest scores pristineELF exitcodes because Windows
+    cannot executeELF. Scoringguest inaccessible to agent; no private answer/
+    source mounted. Scripted solver uses separatefreshguest, no solverhints
+    in modelhistory. S4/tools/oracle acceptance andAPIreasoning/binaryfeedback
+    gates block episodes on technicalfailure. Recordvalidprobe mismatches.
+    Hold24turns/300active seconds/16kcontext/4096generation/2048reasoning,
+    originaltask prompts, temperature1/top_p.95, offline three tools fixed.
+    Batch160requests/1.5Mreported-reserved tokens/2h; no quota entitlement
+    inferred, no retry/fallback. User ownsmonitoring; exactwire/returned
+    reasoning/content/feedback/token/history audits preserved. Completed
+    exactidentity rows skip on explicitlyrequested restart; interruptedguest
+    restarts fresh, spentledger/time retained. Keep separate localdiagnostics,
+    notpooled B0: Windowshost transport/resources andoracleplacement differ.
+  Validation:35relevanttests pass inclimage fidelity, injection-safeoracle,
+    independent scoringerrors andmatchedsix-plan identities; Ruff passes.
+    QEMUWindowsJob resource launch passed; downloadedasset hashes match.
+    Live Linuxgates/modelresults pending, backgroundbatch started PID4348.
+
 ---------------------------------------------------------------------
+D-047 | 2026-10-10 | Codex | ACTIVE | related: nim-local-comparison-v1
+  Decision: Repeat Super-low twice at200k, then Ultra medium/high on the same
+    offline real ELF/current tools. Preserve24turns/300active seconds/16kcontext,
+    4096generation. Ultra rejects explicit reasoning_budget on its hosted V2
+    runner; omit it in a separate explicit profile. Missing reasoning subset
+    is allowed only with observed reasoning text; charge actual provider total
+    once, record unavailable subset as null. Other profiles retain strict gate.
+    Reserve unknown provider usage, exclude infrastructure stops, no fallback.
+    Compact viewer bounds display while full evidence stays on disk. Paper
+    prompt/protocol/tool reconstruction is pending, not represented by this run.
+    Accept medium in common schema, enforce each model's registry efforts and
+    test construction of all real comparison profiles before provider requests.
+    Migrate only this verified zero-request startup identity; keep failed evidence.
+
+D-048 | 2026-10-10 | Codex | ACTIVE | related: nim-local-super-time-v2
+  Decision: Run two fresh Super-low trials on the same ELF with600s episodes;
+    retain200k/24turns/16kcontext/4096generation/2048reasoning and original
+    prompts/tools. Keep old comparison evidence unchanged. Use a new output
+    and identity including agent loop/model contract. Extend VM lifetime to
+    boot+episode+60s; retain offline isolation, process/command resource bounds.
+    Classify a TimeoutError as budget_time only if episode time is the binding
+    HTTP timeout and measured elapsed time reaches it. Early/provider90s
+    timeouts remain infra_error. Record binding and duration, preserve unknown
+    usage reserve, no automatic retry/fallback. Regression-test both cases.
+    User authorized local launch and main push, not a new Kaggle deployment.
+
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -4252,7 +4337,124 @@ F-067 | 2026-10-10 | Codex | related: accepted v4 deployment / D-045
     Linux solve or model success inferred; user enablesSecret/cap60/approval,
     reports nextsmallZIP. Deployedstage remainedpre-model in lastfailedrun.
 
+F-068 | 2026-10-10 | Codex | related: completed v4 realELF review
+  Finding: Userreportedcompletion; reviewedsmallZIP/checkpoints/log.23APIcalls,
+   99529reportedtokens,986.08srunner(~16.4min). All22Linuxchecks passed.
+    EASY_LINUX_POSITIVE_CONTROL passed, singlecandidate derivedfrom guest
+    objdump/readelf, guestexecutionaccepted, privateoraclereportedcorrect.
+    Modelsbootedfreshwithoutsolverhints. Low8turns48033tokens, no submissions;
+    high9turns49065tokens, no submissions. Bothadapteradmissionstops, remaining
+   1119/87tokens, protectednextprompt estimates5524/1794; outcomesnull/excluded.
+    Lowrequested full200linedisassembly/repeatedtext, namedmainabsent, one
+    malformedlength4096generation, recoverythen largeoutput. High gotdecode
+    instructions/rodata but usedinvalid hexsedlineaddress, interactiveGDB,
+    grepsearch spacedbytes not matchinggroupedhex. Multiple2047reasoning
+    generations and cumulative re-senthistory charges limited availableturns.
+    Originalcheckpoint preservesactions/evidence; fitting droppedolderrounds.
+  Interpretation: infrastructure and scriptedpublic-evidence solve nowwork on
+    thisELF; neitherSuperprofile independentlysolved it under thesecaps.
+    Shortassistedvirtual inversion did not establish ELFdiscovery capability.
+    Do not labelguardstops modelincapability or claim acceptance withoutsubmit.
+    Nextdiagnostic: tighterpublicanalysis outputs, inspectreasoning/action
+    loops, sharedversioned state/budget scaffold; matchedlimits, no private
+    hints/condition-specificrescue. No newruns/deployment started duringreview.
+
+F-069 | 2026-10-10 | Codex | related: D-046 / nim-local-linux-budget-v1
+  Finding:49k cumulative budget limited actualv4 models to8/9turns, below
+    24turncap. PublishedCrackMeBench S02encodedstring solves used47905/72932/
+    97594tokens; S03byteconstraint solves36860/88655/168059. Theseobserved
+    counts are notideal thresholds or directSuper predictions; tools/models
+    differ. Reference https://arxiv.org/html/2605.10597v1 AppendixB.
+    Reveree largerbudget/persistence knobs rescued10-15%selectedfailures,
+    notproof Superloops persist: https://arxiv.org/html/2609.01185v1 .
+    Current100k/200k/400k diagnostic budgets are recommendations to test,
+    notestablished floor/ceiling. Extra walltime alone doesnot remove tokencap.
+  Local validation: QEMU11.1 executable atD:/qemu; WindowsJoblaunch passed.
+    Saved kernel11813888B SHA6b58e5d779e44e57c9efa20232da18650415eceb9d4f544e5c165c1f392c5d51;
+    baseimage97957157B SHA5e393f10065c2dcd63eeaffc1e243322fa81cb23a90298f68c3bac63d5754dfa.
+    Reuse exact easyELF SHAeaed1aef8d41e6ab4654232982b2108781066b2cdfbddd8c3b6154edae5683ce.
+    35tests pass; Windows sandboxTEMP initially blocked4existingmocktests,
+    rerun using projectTEMP passedall. No newpackage needed.
+    Backgroundbatch PID4348 started; initialstatusrunning/preparingguest,
+    zeroAPIcalls at startupcheck. Live S4/control/model outcomes PENDING.
+    Viewer scripts/watch_nim_local_linux.ps1 -FullContext shows actualsent
+    context, returnedreasoning whenavailable, actions/feedback/dropcounts.
+    Userreports completion before assistantresult retrieval; no ongoingpolling.
+
+F-070 | 2026-10-10 | Codex | related: D-046 local pre-model startup repair
+  Finding: Shared ResultRow requires40-64hex commitSHA; newlocal launcher
+    initially supplied label local-diagnostic. Foundduring sourcevalidation
+    before anyrealmodel episode request, corrected to actualgitHEAD with
+    sourcehashes retained in provenance. Added realepisode serialization
+    regression;36relevanttests nowpass. VM startupdiagnostics preserved.
+    Stopped onlyownnewbatch; WindowsJob closes QEMU on supervisor exit.
+    Retained4completed hostedpreflightcalls/1686reportedtokens, prior elapsed
+    time and all evidence; SOURCE_FIX.json records explicitidentitymigration
+    before anymodelrequest/result existed. Restarted PID240, sameoutputpath.
+    APIusage/scaffolding/budgets unchanged. Linux gates andsixmodel outcomes
+    remain PENDING; no claim of acceptance or generalcapability.
+
+F-071 | 2026-10-10 | Codex | related: D-046 local tools-gate correction
+  Finding: Userreported localsetup failure;SUMMARY286.59elapsedseconds,
+    4requests/1686reportedtokens, zeroepisode rows. Guest S4 isolationpassed
+    and public-evidence scriptedELF solvepassed (oneacceptedcandidate).
+    Additionalhost GDBprobe used doublequoted x/i $pc, shell expandedpc to
+    empty. Zero-API realLinuxdiagnostic reproducedexit1 with Argumentrequired
+    (startingdisplayaddress); samecommand singlequoted passedexit0 and showed
+    currentinstruction. Basics/sed/tail/privatepathchecks/reader also passed.
+    This was launcherpreflight error, not model capability or isolationfailure.
+  Fix: Share exact GDB_PROBE_COMMAND with Kaggle; preserve eachtool command,
+    output/exit/timeout/pass flag before failure. Regression catchesquote
+    preservation andmissingdiagnostics;37relevanttests pass, Ruffpasses.
+    SOURCE_FIX_GDB.json records pre-model sourceidentity migration; no real
+    episodeAPIrequest existed. Retain4calls/1686tokens andbatchtime; restart
+    PID29292 sameoutputpath. Linuxgate reruns thenfreshsixmodel episodes.
+    No claim of modelsolve yet; user monitors and reports completion.
+
 ---------------------------------------------------------------------
+F-072 | 2026-10-10 | Codex | related: D-046/D-047 local diagnostics
+  Finding: Prior Super-low200k achieved a correct pristine-oracle submission:
+    19turns/148596reported tokens/256.875seconds. Guard/provider interruptions
+    in other trials do not establish incorrect answers or general incapability.
+    Ultra current medium/high short two-turn probes passed (581reported tokens)
+    after omitting reasoning_budget and allowing absent reasoning subset only
+    when reasoning text was present. Earlier explicit-budget probes HTTP400:
+    hosted V2 runner does not support thinking_token_budget. Account total is
+    available while reasoning subset is not; do not invent token counts.
+    New comparison startup failed at7.08s with zero model requests/tokens/rows:
+    generic Condition rejected medium although Ultra registry permits it.
+    This was our schema bug, not model performance. Full-plan regression now
+    covers all four profiles and rejects medium for Super. Preserve old failure
+    and migrate only verified pre-model source identity, adding matrix source hash.
+  Sources: data/nim-local-linux/budget-v1/SUMMARY.json;
+    data/nim-local-linux/comparison-v1/{ultra-probes,ultra-compatible}/SUMMARY.json;
+    current-tools/SOURCE_FIX_MEDIUM.json;
+    https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-ultra-550b-a55b-infer
+
+F-073 | 2026-10-10 | Codex | related: nim-local-comparison-v1 / D-047
+  Finding: Batch completed in1236.31s,55requests/310630reported tokens and
+    40960unknown-usage reserve (reserve is not an actual token count).
+    Ultra medium correctly submitted in8turns/38748tokens/187.61s;
+    Ultra high in6turns/36461tokens/148.266s. Both answers verified by separate
+    pristine Linux oracle. Current tools/isolation/evidence delivery allow a
+    successful solve; larger context/richer tools were unnecessary for these
+    trials. Single trial each on one fixed binary is not general capability
+    or statistically established profile superiority. Fresh binaries pending.
+  Evidence: data/nim-local-linux/comparison-v1/current-tools/SUMMARY.json.
+
+F-074 | 2026-10-10 | Codex | related: comparison-v1 timeout attribution / D-048
+  Finding: Super repeats completed13/18turns,100181/132092reported tokens,
+    295.125/295.156s. Final requests began276.29/283.83s after EPISODE_READY,
+    leaving18.71/11.17s under300s minus5s cleanup. Recorded TimeoutError,
+    no429/quota rejection. Thus timings support deadline-bound interruption,
+    not a demonstrated free-tier limit. Prior generic infra_error labels are
+    retained as original evidence; new adapter explicitly separates deadline
+    expiry. Super also repeated guesses and syntax mistakes, so a longer
+    allowance does not guarantee success. Earlier timeout descriptions were
+    incomplete; distinguish time, cumulative tokens and account entitlement.
+  Evidence: comparison-v1/current-tools/PROGRESS.jsonl and api error records;
+    configs/nim_local_super_10min.json; tests/test_nim_b0.py.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -4291,6 +4493,11 @@ I-012 | 2026-10-10 | Codex | After Linux positive control passes, replicate
       shared progress/budget scaffold under matched limits. Value: establish
       robust floor and distinguish discovery from assisted inversion; cost:
       bounded further diagnostic runs; status: backlog, not yet authorized run.
+I-013 | 2026-10-10 | Codex | After matchedtoken comparisons, vary turn/time
+      limits only if theybind; compare persistentmodel-written notes and
+      focusedpublictool outputs separately to distinguish budgeteffects from
+      scaffoldeffects. No privatehints or condition-specificrescue. Status:
+      backlog; current D-046 authorizes token-only sixepisode diagnostic.
 (Add ideas here freely; promote to a Decision only when committed.)
 
 ---------------------------------------------------------------------
