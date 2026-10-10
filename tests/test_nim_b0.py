@@ -411,3 +411,35 @@ def test_deadline_timeout_distinguished_from_provider_and_early_timeouts(monkeyp
     audit = saved['api/001-probes-error.json']
     assert (audit.get('stop_class') == 'budget_time') == deadline_stop
     assert audit['usage_unknown'] is True and value.total_tokens == 0
+
+
+def test_response_reserved_before_history_fitting(monkeypatch):
+    value,saved,_=client()
+    value.reserve_output=True
+    seen=[]
+    original=adapter.fit_history
+    def fitting(wire,limit,*args):
+        seen.append(limit)
+        return original(wire,limit,*args)
+    monkeypatch.setattr(adapter,'fit_history',fitting)
+    mock_response(monkeypatch)
+    value.complete(MESSAGES,seed=455,timeout=90,remaining_tokens=49152)
+    assert seen == [16384-value.max_generation-64]
+    assert saved['api/001-probes-request.json']['payload']['max_tokens']==value.max_generation
+
+
+def test_long_history_drops_rounds_and_preserves_full_generation(monkeypatch):
+    value,saved,_=client()
+    value.reserve_output=True
+    value.max_generation=4096
+    mock_response(monkeypatch)
+    messages=[*MESSAGES]
+    for i in range(6):
+        messages += [Message(role='assistant',content='x'*1800),
+                     Message(role='tool',content='y'*1800,tool_call_id=str(i))]
+    value.complete(messages,seed=455,timeout=90,remaining_tokens=200000)
+    req=saved['api/001-probes-request.json']
+    assert req['dropped_oldest_rounds']>0
+    assert req['payload']['max_tokens']==4096
+    assert req['payload']['messages'][:2]==adapter.conversation(MESSAGES)
+    assert req['payload']['messages'][-2:]==adapter.conversation(messages)[-2:]

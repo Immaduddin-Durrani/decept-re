@@ -25,8 +25,15 @@ def render(record, out, full_context, compact=False):
             data = json.loads(path.read_bytes())
             print(f"\n{record['elapsed_s']:.0f}s | {case} | turn {data['step']} | "
                   f"tokens {data['tokens_in'] + data['tokens_out']:,} / remaining {record['tokens_remaining']:,}")
-            responses = [p for p in (path.parent / 'api').glob(f"{data['step']:03d}-*-response.json")
-                         if '-probes-' not in p.name]
+            # Retries consume request IDs without advancing the agent turn.
+            assistant_texts = {m['content'] for m in data['messages'] if m['role'] == 'assistant'}
+            responses = []
+            for candidate in sorted((path.parent / 'api').glob('*-response.json')):
+                if '-probes-' in candidate.name:
+                    continue
+                response_message = json.loads(candidate.read_bytes())['body']['choices'][0]['message']
+                if response_message.get('content') in assistant_texts:
+                    responses.append(candidate)
             if responses:
                 body = json.loads(responses[-1].read_bytes())['body']['choices'][0]['message']
                 reasoning = body.get('reasoning_content') or body.get('reasoning')
@@ -41,7 +48,7 @@ def render(record, out, full_context, compact=False):
                         commands = [c['arguments'] for c in body.get('calls', [])] or [body]
                         print('  Action: ' + clean(json.dumps(commands))[:420])
                     except ValueError:
-                        print('  Response: ' + clean(message['content'])[:300])
+                        print('  Response: ' + ' '.join(clean(message['content']).split())[:300])
                 else:
                     try:
                         feedback = json.loads(message['content'])
@@ -57,7 +64,9 @@ def render(record, out, full_context, compact=False):
             print(f"  Context: {record.get('local_tokenizer_count', '?')} local input tokens; "
                   f"{record.get('dropped_rounds', 0)} older rounds omitted", flush=True)
         elif action in {'EPISODE_BOOT','EPISODE_READY','EPISODE_FINISHED','BATCH_FINISHED',
-                        'BATCH_STOPPED','ADMISSION_STOP','LOCAL_LINUX_VALIDATED','PREPARING_GUEST'}:
+                        'BATCH_STOPPED','ADMISSION_STOP','LOCAL_LINUX_VALIDATED','PREPARING_GUEST',
+                        'PREPARATION_STAGE','DOWNLOAD_PROGRESS','PREPARATION_FAILED',
+                        'PROVIDER_RETRY','PROVIDER_STOP','PROVIDER_RECOVERED','RETRY_POLICY_AMENDMENT'}:
             print(f"\n{record['elapsed_s']:.0f}s | {case} | {action} | " + clean(json.dumps({
                 k:v for k,v in record.items() if k not in ('case','elapsed_s','action','guest')}))[:500], flush=True)
         return
@@ -108,29 +117,37 @@ def main():
     out = (ROOT / args.output).resolve()
     if not out.is_relative_to((ROOT / 'data').resolve()):
         raise ValueError('Viewer output must stay inside project data')
-    cursor = 0
+    cursors = {}
     print('Live local Linux traces. Ctrl+C stops this viewer only. Existing stages replay once.', flush=True)
     try:
         while True:
-            progress = out / 'PROGRESS.jsonl'
-            if progress.exists():
-                with progress.open(encoding='utf-8') as stream:
+            progress_paths = [out / 'PROGRESS.jsonl', *sorted(p for p in out.rglob('PROGRESS.jsonl') if p != out / 'PROGRESS.jsonl')]
+            for progress in progress_paths:
+                try:
+                    stream = progress.open(encoding='utf-8')
+                except FileNotFoundError:
+                    continue
+                cursor = cursors.get(progress, 0)
+                with stream:
                     stream.seek(cursor)
                     while True:
                         position = stream.tell()
                         line = stream.readline()
                         if not line.endswith('\n'):
-                            cursor = position
+                            cursors[progress] = position
                             break
-                        render(json.loads(line), out, args.full_context,
+                        render(json.loads(line), progress.parent, args.full_context,
                                compact=not (args.verbose or args.full_context))
-                        cursor = stream.tell()
+                        cursors[progress] = stream.tell()
             summary = out / 'SUMMARY.json'
             if summary.exists():
                 try:
                     state = json.loads(summary.read_bytes())
                 except (OSError, ValueError):
                     state = {'status': 'running'}
+                if state.get('children'):
+                    from decept_re.kaggle.local_reliability import collect
+                    state.update(collect(out,state['children']))
                 if state['status'] != 'running':
                     print('\nBATCH STATUS: ' + state['status'])
                     print('case | outcome | termination | turns | cumulative tokens')
@@ -141,7 +158,7 @@ def main():
                     if state.get('error'):
                         print(clean(state['error']))
                     return
-            if not progress.exists():
+            if not any(progress.exists() for progress in progress_paths):
                 print('Preparing assets/startup. Transfer log: data/nim-local-linux/DOWNLOAD.log', flush=True)
             time.sleep(3)
     except KeyboardInterrupt:

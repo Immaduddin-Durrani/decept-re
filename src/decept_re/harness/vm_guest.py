@@ -25,6 +25,11 @@ def main():
         channel.write(json.dumps(value, ensure_ascii=True).encode() + b"\n")
 
     try:
+        from .runtime import verify_runtime
+
+        print("GUEST_STAGE: verify immutable public runtime", flush=True)
+        verify_runtime(Path(config.runtime_root), seal_immutable_guest=True)
+        print("GUEST_STAGE: isolation probes", flush=True)
         s4 = probe(config, prepared_binary="/s4-probe")
         Path("/tmp/S4.json").write_text(json.dumps(s4))
         with LinuxSandbox(config, "/episode/target", execution_enabled=enabled) as sandbox:

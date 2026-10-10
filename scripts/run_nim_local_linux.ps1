@@ -7,5 +7,11 @@ if ($AssetDownloadPid -gt 0) {
     $download = Get-Process -Id $AssetDownloadPid -ErrorAction SilentlyContinue
     if ($download) { Wait-Process -Id $AssetDownloadPid -Timeout 1800 }
 }
-& (Join-Path $projectRoot '.venv/Scripts/python.exe') -u -m decept_re.kaggle.local_linux --config $Config
+$settings = Get-Content -LiteralPath $Config -Raw | ConvertFrom-Json
+$runner = 'decept_re.kaggle.local_linux'
+if ($settings.runner) {
+    if ($settings.runner -notin @('decept_re.kaggle.local_reliability','decept_re.kaggle.paper_prepare','decept_re.kaggle.followup')) { throw 'Unsupported local runner.' }
+    $runner = $settings.runner
+}
+& (Join-Path $projectRoot '.venv/Scripts/python.exe') -u -m $runner --config $Config
 exit $LASTEXITCODE

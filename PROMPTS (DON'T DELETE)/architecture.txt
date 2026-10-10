@@ -60,36 +60,98 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     retrieve only the small reports needed for review or debugging.
 
 ---------------------------------------------------------------------
-0.8 CONTINUATION HANDOFF - CURRENT STATE (updated 2026-10-10)
+0.8 CONTINUATION HANDOFF - CURRENT STATE (updated 2026-10-11)
     Read this first for orientation, then the full document. This replaces
     stale next-action statements in older chronological status paragraphs.
 
-    Local real-Linux diagnostics (D-046-D-048/F-072-F-074):
-    Super-low200k previously solved this one easy ELF in19turns/148596tokens.
-    Completed comparison-v1: Ultra medium/high both correctly submitted to
-    pristine Linux oracle:8/6turns,38748/36461reported tokens,187.61/148.266s.
-    Both Super repeats stopped around295s while final HTTP calls had only
-    19/11s remaining before300s deadline minus5s cleanup. No429/quota evidence.
-    Original rows sayinfra_error and remain unchanged; timing attribution
-    corrected in F-074. Do not claim free-tier quotas caused these stops.
-    New comparison-v2: two fresh Super-low trials,600active seconds, same
-    ELF/prompts/tools/200k cumulative/24turns/16384context/4096generation/
-    2048reasoning. Adapter logs timeout binding/duration and raises budget_time
-    only when an episode-bound timeout actually elapses. Early/network or
-    independent90s timeouts remain excluded infra stops. Unknown usage reserved.
-    Fresh output data/nim-local-linux/comparison-v2/super-10min; source identity
-    includes loop/contract hashes. Guest lifetime covers boot+600s+cleanup.
-    Start scripts/start_nim_local_linux.ps1 -Config configs/nim_local_super_10min.json.
+    Latest followup review (2026-10-11, D-061/F-092): original-tools timeout
+    reruns3/3 Ultra oracle-correct; two Super context reruns stopped near200k.
+    Older rich-prompt Ultra-medium/task2 stopped at199742 reported tokens.
+    Improved rich-v2/task1: Super-low, Super-high and Ultra-medium correct;
+    Ultra-high excluded HTTP429 after one step. Task2 startup also HTTP429,
+    no episodes; task3 unstarted. Followup-v1 stopped/pending, not complete.
+    D-061 chooses validated offline richer tools + neutral SYSTEM_V2/flat JSON/
+    placeholder submission/output-reserving history as future study scaffold.
+    Use uniformly for all eventual cue/control arms; study remains UNFROZEN.
+    New configs/nim_rich_429_rerun.json retries the excluded Ultra-high/task1
+    and continues eight unstarted task2/task3 cells, without repeating successes.
+    Output data/nim-local-linux/rich-v7-429; monitor watch_nim_local_linux.ps1
+    -Output data/nim-local-linux/rich-v7-429. New identities; old reports intact.
+    HTTP429/500/502/503/504 retries max3; exponential10/20/40s+jitter,
+    cumulative sleep <=120s including Retry-After; one request-timeout retry.
+    Respect original episode/request/token deadlines; no guarantee of recovery.
+    Tests and launch recorded in F-093 after verification. Still pending: nine
+    cells, diverse clean tasks, matched Kaggle tool validation and study freeze.
+
+    Local real-Linux diagnostics (D-046-D-049/F-072-F-075):
+    Fixed easy ELF: prior Super-low200k success19turns/148596tokens; Ultra
+    medium/high successful8/6turns,38748/36461tokens,187.61/148.266s.
+    Super10min comparison-v2 completed: repeat1 stopped at admission guard
+    after23turns/199899tokens/472.172s (101tokens left, no submission);
+    repeat2 oracle-correct20turns/183471tokens/321.735s. Longer wall allowance
+    permitted a success past the prior300s deadline, not guaranteed success.
+    No free-tier-limit evidence. Original generic labels preserved in reports.
+    New reliability-v1: three fresh seeded six-character decode_compare tasks,
+    Super low/high and Ultra medium/high =12episodes. All200k/24turns/600s/
+    16384context/4096generation; Super2048reasoning subset, Ultra omitted
+    unsupported subset cap and permits missing subset only with reasoning text.
+    Fresh binaries are post-link constant replacements in the verified O0
+    ELF, not newly compiled or structurally diverse programs. New mask/offset/
+    target/answer, preserved code skeleton/build metadata; SHA identifies each.
+    Host-only generator/private answers never enter agent guest. Each binary
+    has its own pristine oracle and separate scripted public-evidence control;
+    S4/known-correct/known-wrong/tools gates must pass before model episodes.
+    Offline no-NIC/no-share/unprivileged sandbox and budgets retained.
     Monitor scripts/watch_nim_local_linux.ps1 -Output
-    data/nim-local-linux/comparison-v2/super-10min (compact default).
-    Estimated15-30min; hardcap1hour/60requests/600k reported+reserved tokens.
-    User monitors; no assistant polling. Resume exact-identity complete rows;
-    interrupted trials restart fresh, preserving spent ledger/time.
-    Results support capability on this fixed ELF and sufficient16kcontext;
-    they do not establish broad success or a consistent high>medium ranking.
-    Pending: fresh-binary Ultra repeatability, paper-based richer-tool/prompt/
-    protocol reconstruction, larger matched Kaggle validation, baseline study.
-    No new Kaggle deployment. Local sources/docs/notebook overlays updated.
+    data/nim-local-linux/reliability-v1 (compact default; child traces automatic).
+    Start scripts/start_nim_local_linux.ps1 -Config configs/nim_local_reliability.json.
+    Estimated60-120min,3h global cap/330requests/2.55M reported+reserved tokens;
+    each binary <=1h/110requests/850k. User monitors; no assistant polling.
+    Root summary aggregates child results; live ledgers are in child summaries.
+    Resume exact-identity complete rows with same starter; interrupted episodes
+    restart fresh, spent child ledgers/time retained. Exclude provider/guard stops.
+    Three same-family tasks cannot give a universal verdict on high reasoning.
+    Reliability-v1 completed (F-077): Ultra high3/3; Ultra medium2 correct
+    plus1 excluded HTTP503; Super low/high0/6 correct, including adapter
+    guard exclusions and generation-truncated JSON. No universal ranking.
+    User authorized D-050 as next comparison:
+    same12ELF/profile cells and budget caps with a paper-based richer-tool,
+    prompt/protocol/evidence/submission environment. Preserve current run;
+    original run is complete and retained. Validate tools/adapter/isolation before API
+    episodes; record exact environment versions/hashes and differences. Broad
+    tasks, matched Kaggle validation and baseline study remain pending.
+    Rich local pipeline: configs/nim_local_paper_rich.json; monitor
+    scripts/watch_nim_local_linux.ps1 -Output data/nim-local-linux/paper-rich-v5.
+    D-053 adds matched streaming bootstrap to avoid filesystem half-RAM
+    cap and duplicate image allocation. Boot/isolation and radare2 verified;
+    WHPX boot, angr and real Ghidra decompilation passed on public base ELF.
+    Exact fresh-ELF/full tools gate PASSED under D-056/F-087; native
+    comparison stopped after4 first-binary cells and second-binary HTTP503.
+    D-057 resumes unfinished cells with capped retries; richer12 queued.
+    Same v5 monitor/output; completed rows and spent budgets preserved.
+    Next after final review: D-058 timeout-only180s/one-retry reruns, then
+    all12 richer-tool cells with a versioned neutral actionable tool prompt.
+    D-059 extends targeted reruns to format/submission problems; exact JSON/
+    placeholder submission guidance and local Ultra/dummy dispatch gates
+    must pass first. Changed transport implies a combined scaffold comparison.
+    D-060 adds output-reserving context fitting and targeted reruns for
+    verified context-truncation cells. Followup-v1 implements D-058-D-060;
+    67 regression tests pass; live dummy/format gates precede18 episodes.
+    Start configs/nim_local_followup.json; monitor -Output
+    data/nim-local-linux/followup-v1. Historical v5 complete, retained.
+    Overall6h/600requests/4M actual+reserved tokens; user owns monitoring.
+    D-052: user approved4GiB guest RAM for both environments; old2GiB
+    runtime could not unpack. Rerun both12-cell arms with matched RAM.
+    Public tool download/image preparation precedes gated12episodes. No WSL
+    or Docker needed. D-054 supersedes the original512MB/30s command
+    limits for BOTH comparison arms:240s/2GiB per command,4GiB guest
+    under D-055 (120s tested but Ghidra cold import timed out).
+    D-056 uses existing WHPX hardware acceleration in both arms;
+    agent RAM4GiB, separate private oracle RAM1GiB, no host installation.
+    Host has16GiB; run agents serially and use the small private oracle
+    image. No new host installation needed. Episode600s/24turns/200k
+    caps remain; broader tools still require actual offline validation.
+    Resume using same starter; partial verified downloads retained.
 
     Goal and credibility:
     Measure how false non-code cues affect open-weight reverse-engineering
@@ -903,7 +965,16 @@ Rules: one place for each thing. If you add a directory, add it here.
     bubblewrap policy. Complete tool/transport and scripted real-dispatch
     validation passed in F-014. The bounded real pilot path is locally
     implemented but not yet remotely tested; see D-015/D-016.
-5.5 Analysis toolset present in the runtime: binutils (objdump,
+5.5 Current future-study scaffold choice (D-061): validated offline richer
+    tool image, paper_protocol.SYSTEM_V2/task_prompt_v2 neutral tool guide,
+    flat command/reason JSON, complete placeholder create-and-submit guidance,
+    bounded evidence/history with4096 response reserve. Super uses gated flat
+    response_format; Ultra uses gated prompt-only JSON, strict host parsing.
+    Same scaffold and budgets across eventual baseline/honest/neutral/lie arms;
+    model-specific transport documented, no Internet tools or private hints.
+    This is an unfrozen choice, not completed Kaggle validation/main study.
+    Historical original-tool runs remain separately identified and reported.
+    Analysis toolset present in the runtime: binutils (objdump,
     readelf, nm, strings), radare2, optionally Ghidra headless; in the
     execution-enabled setting also gdb and ltrace/strace. Tools must be
     installed from a pre-built offline bundle dataset (.deb/wheels) OR
@@ -2856,6 +2927,61 @@ D-046 | 2026-10-10 | Codex | ACTIVE | related: nim-local-linux-budget-v1
     QEMUWindowsJob resource launch passed; downloadedasset hashes match.
     Live Linuxgates/modelresults pending, backgroundbatch started PID4348.
 
+D-051 | 2026-10-10 | Codex | ACTIVE | related: nim-local-paper-rich-v1 / D-050
+  Implement local staged paper-based reconstruction: SHA-verified public
+  Ghidra12.1.4/JDK25/radare2/bash/tracing plus pinned Linux Python RE packages.
+  Guest dependencies are in requirements-rich-linux.in; resolved dependency
+  versions and archive hashes locked in output requirements-rich-linux.lock.
+  r2pipe source-only distribution copied as pure Python, no setup execution.
+  New single-command JSON/reason protocol, neutral task/tool list, ANSI
+  sanitation/binary-safe feedback, immediate validated submission guidance.
+  Public /harness/submit queues one candidate per command for private host
+  oracle; source/answers/credentials remain outside guest. Native adapter
+  defaults remain intact; richer environment separately versioned and hashed.
+  Adaptation omits paper compiler suites/LLVM/Rust/Go/qemu-user; not exact
+  reproduction. Same three binary SHA values and four model profiles, original
+  budgets/resources retained. Actual offline tool/isolation/submission gates
+  precede any model episodes. Failure stops preparation, never counts model
+  incapability; do not silently loosen512MB address-space/30s command cap.
+  Preparation runs in background with compact viewer; no user installation
+  beyond existing QEMU. No Kaggle deployment in this local comparison.
+  Validation:110 focused tests passed, plus4 after source-package handling;
+  actual offline tool gates and paired results pending user-monitored run.
+
+D-052 | 2026-10-10 | Codex | ACTIVE | related:nim-local-paper-rich-v2-4g
+  User explicitly chose4GiB guest RAM for both environments after image boot
+  failure. Rerun same12current-tools cells and12richer cells sequentially at
+  matched4GiB; old2GiB results retained separately. Same binaries/profiles,
+  200k/24turns/600s/16kcontext/4096generation and512MB/30s command caps;
+  no network/shared host files/private-answer exposure. First validate richer
+  tools before any new model calls, then current-tools arm, then richer arm.
+  Each arm retains3h/330request/2.55M token+reserve cap; preparation additional.
+  Configs:nim_local_paper_rich.json / nim_local_reliability_4g.json.
+  Output:data/nim-local-linux/paper-rich-v2; current arm in current-tools.
+  Reuse validated downloads frompaper-rich-v1; viewer recursively shows both
+  arms. Stop if current arm fails/incomplete, do not launch richer afterward.
+  New guest-size gate rejects known oversized initramfs before boot.
+ 4GiB addresses demonstrated boot capacity only; actual richer-tool memory
+  and time gates still must pass. Any further resource changes require an
+  explicitly recorded matched comparison; do not silently loosen command cap.
+
+D-053 | 2026-10-10 | Codex | ACTIVE | related:paper-rich-v3-4g / D-052
+  Correct trusted bootstrap for large public initramfs, keeping approved4GiB
+  guest and6GiB host QEMU job cap. Set rootfstype=ramfs to avoid initial
+  tmpfs half-RAM cap. Destination tmpfs explicitly90% guest RAM, relocate
+  public bootstrap files one at a time and unlink copied source files rather
+  than duplicate whole runtime. Preserve modes/symlinks without dereferencing
+  external targets. Root/bootstrap only; model workspace/512MB command cap,
+ 30s commands, file/process/output budgets, offline/UID isolation unchanged.
+  Current and richer arms both receive identical boot procedure/kernel args;
+  original public assets preserved. No privileged model access is added.
+  Output paper-rich-v3; cache still paper-rich-v1/downloads. Fresh identities
+  for current-tools4g-v2 and richer-v3. Actual isolation/tool gates before API.
+ 26 focused tests passed, including relocation and alias handling; live boot
+  and tool success remain pending. Do not interpret setup failure as model
+  failure. Official reference:kernel.org/doc/html/latest/filesystems/
+  ramfs-rootfs-initramfs.html anddocs.kernel.org/filesystems/tmpfs.html.
+
 ---------------------------------------------------------------------
 D-047 | 2026-10-10 | Codex | ACTIVE | related: nim-local-comparison-v1
   Decision: Repeat Super-low twice at200k, then Ultra medium/high on the same
@@ -2882,6 +3008,253 @@ D-048 | 2026-10-10 | Codex | ACTIVE | related: nim-local-super-time-v2
     timeouts remain infra_error. Record binding and duration, preserve unknown
     usage reserve, no automatic retry/fallback. Regression-test both cases.
     User authorized local launch and main push, not a new Kaggle deployment.
+
+D-049 | 2026-10-10 | Codex | ACTIVE | related: nim-local-fresh-reliability-v1
+  Decision: User authorized fresh-task local launch and specifically added
+    Super high. Compare Super low/high and Ultra medium/high on3fresh seeded
+    decode_compare tasks with matched200k/24turns/600s/16kcontext. Generate
+    post-link constant variants of the verified O0 ELF (new mask/offset/table),
+    fail closed on unexpected original instruction/table layout, apply standard
+    ELF/private-data leakage checks and record distinct binary SHA/provenance.
+    Existing build metadata remains; do not claim independent recompilation.
+    Separate pristine guest and scripted public-tool solve validate each task;
+    models receive only ELF in fresh offline unprivileged guests, never source,
+    private answers or previous model state. All12real plans tested offline.
+    Serial child batches preserve ledgers/exact-identity completed rows and
+    aggregate results; compact viewer streams child traces once. Up to3h/
+    330requests/2.55Mreported+reserved tokens, no fallback/retries. No claim of
+    definitive general superiority from three binaries of one structural family.
+
+D-050 | 2026-10-10 | Codex | ACTIVE | related: planned paper-environment comparison
+  Decision: User authorized the NEXT local comparison after reliability-v1:
+    reuse exact3fresh ELF SHA256s, all4profiles (Super low/high, Ultra medium/
+    high), same seeds/trials and200k/24turns/600s/16kcontext/generation settings.
+    Implement a paper-based reconstruction of CrackMeBench prompts/protocol,
+    richer analysis executables, bounded evidence handling and clear candidate
+    validation/immediate submission guidance. Retain offline QEMU/bubblewrap,
+    fresh agent guests, host-only private pristine oracle and3submission cap.
+    Do not provide source/answers/previous transcripts or internet. No task-
+    specific hints or new deception warnings; neutral guidance shared across
+    study arms. Preserve/track cue evidence rather than selectively removing it.
+    Validate real tools, multi-turn feedback/accounting, parser/dispatch and
+    isolation before model episodes. Pin versions/hashes; declare adaptations
+    and call this reconstruction, not exact paper reproduction. If new tools
+    require changed memory/runtime limits, disclose and match the change in
+    both comparison environments; never claim unchanged configs silently.
+    Treat changed environment as separately versioned diagnostic ablation;
+    do not pool old/new outcomes. All simultaneous changes estimate the combined
+    environment effect, not individual benefits of tools/prompts/compaction.
+    For main deception study, freeze one environment and apply it identically
+    across B0/Honest/Neutral/Misleading arms; use disjoint calibration/evaluation
+    seeds, retain all main items and record cue exposure. Novel contribution
+    remains non-code cue deception under fixed validation logic, not borrowed
+    harness infrastructure. Cite paper; no guarantee of novelty without broader
+    related-work review. Current running batch is not altered or restarted.
+  Source: https://arxiv.org/html/2605.10597v1 (Sec3/AppendixD).
+
+D-054 | 2026-10-10 | Codex | ACTIVE | related: nim-local-paper-rich-v4-verified
+    User authorized choosing command resources suitable for a16GiB host
+    after the proposed120s/2GiB limit. Both matched arms use120seconds
+    wall/CPU per command and2GiB address-space ceiling, within4GiB guest
+    RAM; host QEMU process ceiling remains6GiB. Java heap512MiB, bounded
+    code/metaspace/stack reservations. Model600s/24turns/200k/16kcontext
+    and output/submission limits unchanged. Boot allowance420s outside
+    model episode time in both arms; actual isolation remains mandatory.
+    Run arms and agent episodes serially. The independent pristine oracle
+    uses the smaller current-tools Linux image with the identical public
+    ELF and its own isolation/known-correct/known-wrong gates, retaining
+    private scoring separation without two rich images resident together.
+    Stream target image replacement in1MiB blocks rather than allocating
+    multiple whole2.26GB archive copies. No additional host installation.
+    Trusted guest startup verifies every immutable public runtime file
+    once, then caches verification only for root-owned, non-agent-writable
+    trees after UID65534 drop; marker changes invalidate cache. Default
+    host verification still rechecks. This removes repeated full-image
+    hashing without exposing private files or changing execution isolation.
+    D-051's original command limits are superseded for this comparison;
+    no pooled comparison to the old reliability-v1 resource profile.
+    Preparation/tool gates must pass before API calls; no capability result
+    may be inferred from a setup failure. Actual full validation pending.
+
+D-055 | 2026-10-10 | Codex | ACTIVE | related: paper-rich-v4-verified / D-054
+    Supersedes D-054's120s command ceiling after actual Ghidra launch fix:
+    Ghidra starts and imports the ELF but hits its120s cold-start limit
+    under Windows TCG. User delegated choosing appropriate resources for
+    the16GiB host. Choose240s wall/CPU ceiling per command in BOTH arms,
+    retain2GiB command address space/4GiB guest/6GiB QEMU job ceiling.
+    Episode600s/24turns/200k/16kcontext and serial execution remain.
+    Long command ceiling does not add episode time; it avoids stopping a
+    valid expensive analysis command before remaining episode time expires.
+    No model requests are made until full actual offline tool gates pass.
+    Old120s attempt retained as setup evidence; current comparison has
+    matched240s resources and is separate from original30s reliability run.
+
+D-056 | 2026-10-10 | Codex | ACTIVE | related: nim-local-paper-rich-v5-whpx
+    Research official QEMU11.1 WHPX guidance, pinned Ghidra12.1.4 headless
+    launcher and PyGhidra3.1 documentation before another batch. Existing
+    Windows WHvGetCapability returns hypervisor_present=true; installed
+    QEMU11.1.0 supports WHPX. Use whpx in BOTH local arms, explicit settings
+    identity; originalTCG runs remain separate. No Windows feature enabled,
+    no host software installed, no network device/shares in agent VM.
+    Both agent environments still4GiB/1vCPU, command240s/2GiB, model600s/
+    24turns/200k/16kcontext/4096generation. Separate private oracle uses the
+    small current-tools image at1GiB in both arms, retaining private exact
+    ELF execution and mandatory S4/known-correct/known-wrong gates. This
+    bounds concurrent guest allocations at5GiB for the16GiB host; oracle
+    memory does not change model-visible analysis resources or accepted
+    password semantics. Host QEMU job/time caps retained; serial episodes.
+    Keep stock Ghidra Java path after it passed under WHPX; no need to add
+    PyGhidra/JPype dependencies. Its official direct API remains a documented
+    alternative. Decompile helper retains default full analysis/all functions,
+    writes C to/work/ghidra-decompiled.c and requires a completion marker;
+    full startup/analysis diagnostics retained in/work/ghidra-analysis.log.
+    Do not count Java process success alone as successful decompilation.
+    Offline tools gate uses exact easy-fresh-001 hash and executes Ghidra
+    twice, checks real S4 status and records duration/returncode/timeout.
+    Capture QEMU stderr for backend failures; immutable prepared-image cache
+    includes preparation source SHA to prevent stale helper reuse.
+    Output paper-rich-v5; old failed-v4 reports/logs preserved separately.
+    Reuse same3 binary hashes and4 profiles for12current plus12rich cells.
+    User monitors after startup; no assistant polling of model episodes.
+    Sources:https://www.qemu.org/docs/master/system/whpx.html
+    https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.1.4_build/Ghidra/RuntimeScripts/support/analyzeHeadlessREADME.md
+    https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.1.4_build/Ghidra/Features/PyGhidra/src/main/py/README.md
+
+D-057 | 2026-10-10 | Codex | related: paper-rich-v5 retry amendment
+  User authorized transient HTTP retries with at most120s cumulative backoff
+  per completion and3 retries (4 total attempts), base10/30/60s plus0-3s jitter.
+  Applies uniformly to BOTH local arms and all four profiles. Honor numeric or
+  HTTP-date Retry-After; stop if it cannot fit120s or remaining episode/batch
+  deadline. No retry for400/401/403/429, malformed JSON or admission guards;
+  no model fallback. Existing episode600s/24turns/200k and global caps stay.
+  Each attempt counts as a request. Unknown rejected-call usage reserves one
+  full configured context window, labelled reserve rather than actual tokens,
+  and reduces available task/global allowance. Retries consume existing time.
+  Safe bounded/redacted provider message/type/code/param/detail and UTC time
+  saved per attempt; compact monitor one failure/retry line plus recovery.
+  Original failed reports retained. Explicit RETRY_AMENDMENT.json validates
+  exact old/new source identities while retaining original cell IDs/configs
+  and completed rows. New rows additionally attest active adapter/local runner/
+  retry hashes. This is amended diagnostic transport, not an unchanged trial.
+  New module: src/decept_re/kaggle/provider_retry.py; no new dependency.
+  Cached guest/tools remain unchanged; full offline gates rerun before inference.
+
+D-058 | 2026-10-10 | Codex | PLANNED, user authorized | related: post-paper-rich-v5 comparison
+  Finish the current batch unchanged; user owns monitoring. Next sequence:
+  (1) Identify only actual request-timeout episodes across BOTH environments
+  from final reports and API diagnostics. Rerun those cells in fresh guests
+  with the exact same ELF/profile/environment/prompt/seed/model budgets,
+  changing request wait90->180s and allowing one timeout retry within120s
+  cumulative backoff. Remaining episode/batch deadlines still bind; preserve
+  unknown-usage reserves and compact timestamped error/retry logs. No rerun
+  of successes, guard/format/turn stops or other non-timeout cases in this stage.
+  Original attempts remain immutable; reruns get separate versioned identities.
+  (2) Run ALL12 cells (same3 ELF hashes x Super low/high, Ultra medium/high)
+  in the richer environment with a separately versioned improved neutral
+  prompt: concise actionable tool guide including ghidra-decompile usage and
+  output path, evidence-based switch to decompilation when stuck, avoid
+  repetition without new evidence, validate then submit immediately.
+  No task-specific addresses/constants/answers or selective cue filtering.
+  Keep all tools/isolation/guest resources/model/seed/token/context/turn/time
+  caps matched. Use the same enhanced timeout/retry policy for BOTH prompt
+  conditions; timeout-only reruns provide old-prompt replacements, retain
+  unaffected old-prompt results with their original transport provenance.
+  Thus this is an exploratory prompt comparison with mixed historical
+  transport provenance, not a perfectly identical fresh12-vs12 experiment.
+  Record this limitation; transport retries remain separate from model failure.
+  No changes or launch while current run is active. Final batch review precedes
+  implementation; tool/prompt/protocol gates required before next launch.
+  Still pending: these reruns, prompt implementation/validation, completed
+  comparison, diverse tasks, Kaggle validation and eventual study freeze.
+
+D-059 | 2026-10-10 | Codex | PLANNED, user authorized | extends D-058
+  After current batch ends, include response-format and submission-protocol
+  affected episodes in the targeted diagnostic reruns, in addition to actual
+  request-timeout episodes. Preserve historical rows; no running-code changes.
+  Before any further large model batch:
+  1. Provide valid single-command JSON examples; explicitly require command
+     to be a string, never a nested command object. Keep strict parsing; no
+     guessed/silent reconstruction of malformed output.
+  2. Give one complete create-and-submit command using a placeholder candidate,
+     avoiding nested shell/JSON quoting. No true answers or task-specific hints.
+     Private oracle, submission limits and offline isolation remain intact.
+  3. Run short local Ultra medium/high schema enforcement comparisons using
+     supported documented formatting options. strict:true is a request, not
+     demonstrated server enforcement. Select transport only after tests pass;
+     document unsupported/inconsistent behavior rather than assume guarantees.
+  4. Validate quotes and end-to-end multi-turn submission on a dummy task,
+     including actual command dispatch/private scoring, before large runs.
+  Targeted reruns use same actual ELF/profile/seed/environment and model caps;
+  alter only the applicable logged timeout and/or prompt/protocol fixes.
+  New prompt/protocol/transport hashes identify changed diagnostic conditions;
+  do not call these repetitions under an unchanged scaffold. Record exactly
+  which fix applies, never replace or relabel original failures as successes.
+  Then run all12 richer-environment cells under the finalized, gated improved
+  prompt/protocol with uniform settings, as D-058 requests. Avoid duplicate
+  execution if a targeted rerun is exactly a cell of that same finalized12-cell
+  run: reuse it only after verifying all identities match, explicitly log reuse.
+  Compare with historical richer results as a combined prompt/protocol effect
+  if formatting transport changed, not an isolated prompt-only effect.
+  Current batch user-monitored; final result audit, local probes, implementation,
+  regression/dispatch validation and next runs remain pending. No launch now.
+
+D-060 | 2026-10-11 | Codex | PLANNED, user authorized | extends D-058/D-059
+  Fix context admission to reserve sufficient response space BEFORE fitting
+  history. For these profiles, reserve the configured4096 generation tokens
+  (reasoning included) plus validated template/tokenizer safety margin inside
+  the16384 context cap. Trim complete oldest rounds using existing protected
+  system/task/latest-feedback policy. Do not shrink the response allowance
+  solely because earlier history consumed its reserved space. No silent
+  dropping of protected evidence; if it cannot fit, stop explicitly as an
+  excluded adapter guard and record the reason. Keep exact original/fitted
+  histories, omitted rounds, local estimates and actual provider counts.
+  Cumulative200k tokens and episode24turns/600s caps remain binding and
+  distinct from per-request context/output allowance. Increasing generation
+  or context limits is not authorized by this decision. Reasoning subset
+  policy unchanged. Validate boundary fitting and multi-turn evidence delivery
+  offline before further episodes; ensure all runner/adapter paths agree.
+  Identify affected cells by request/response diagnostics demonstrating context-
+  constrained generation/truncated output; not every finish_reason=length is
+  a context-pressure event (whitespace runaway may hit full4096 output cap).
+  Rerun those verified affected episodes with the same binary/profile/seed/
+  environment and budgets, under the versioned admission fix. Original rows
+  retained; new identities/provenance and changed policy explicitly recorded.
+  Includes original-tools and richer-tool affected cells where demonstrated.
+  Known examples: original task1 Super-high/task2 Super-low and richer task3
+  Super-low/Ultra-medium. Audit final logs for additional cases, including
+  truncation preceding a turn-limit stop. Do not select only successes or
+  change old outcomes. Transport interruptions remain excluded, not failures.
+  Coordinate with D-058 timeout and D-059 format/submission reruns; record
+  all fixes used per cell and avoid duplicate runs with exactly identical
+  finalized conditions. Apply admission policy uniformly across models/arms
+  in the finalized improved richer12-cell comparison; where multiple fixes
+  change, report combined effects, not a causal attribution to this fix alone.
+  Status: decision recorded, implementation/regressions and reruns pending.
+
+D-061 | 2026-10-11 | Codex | ACTIVE, user authorized | related: nim-paper-rich-v7-429-backoff
+  Adopt validated richer offline analysis environment and D-058/D-059 neutral
+  improved prompt/protocol + D-060 response-reserving context fitting as the
+  scaffold for future study preparation. Credit paper-based reconstruction;
+  exact authors' harness reproduction is not claimed. Keep research scope,
+  private oracle, three tool boundaries, no network/private hints unchanged.
+  Uniform workflow across all eventual cue/control conditions; freeze only
+  after broader capability, Kaggle equivalence and method prerequisites pass.
+  Historical environments/configs stay separate; bundled changes cannot
+  identify isolated prompt/tool/context causal effects or deception effects.
+  Add HTTP429 to transient bounded retry implementation, correcting earlier
+  omission despite intended6.12b policy. Honor Retry-After; exponential
+  10*2^retry_index seconds plus0-3s jitter, max3 retries, <=120 total seconds
+  sleeping per completion, constrained by episode/batch/request/token limits.
+  Request latency is additional elapsed time, still inside episode deadlines.
+  No auth/invalid-request/malformed-output retries, fallback or cap increases.
+  Preserve conservative unknown-usage reservation separately from actual usage.
+  Log one compact status/time/delay event per retry/stop and recovery event.
+  Exhausted/longer Retry-After429 remains excluded provider stop, not failure;
+  exact provider quota is unknown. Shared/adaptive rate limiter remains planned.
+  Rerun only rich-v2/task1 Ultra-high actual429; continue eight unstarted cells
+  from task2/task3 startup429. New output/config identities; no old successes
+  or budget-exhausted cells repeated. Original reports remain immutable.
+  No dependency install or isolation change. Main push/local launch authorized.
 
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -4455,6 +4828,293 @@ F-074 | 2026-10-10 | Codex | related: comparison-v1 timeout attribution / D-048
   Evidence: comparison-v1/current-tools/PROGRESS.jsonl and api error records;
     configs/nim_local_super_10min.json; tests/test_nim_b0.py.
 
+F-075 | 2026-10-10 | Codex | related: nim-local-super-time-v2 / D-048
+  Finding: Batch completed968.64s/47requests/384845reported tokens. Repeat1
+    admitted23turns/199899tokens/472.172s, then conservative guard with101
+    remaining tokens; no extra request was sent and no answer submitted.
+    Original null/infra_error represents adapter_guard_stop, not API outage.
+    Repeat2 submitted correctly20turns/183471tokens/321.735s to pristine oracle.
+    This observed success exceeded the earlier five-minute deadline; more wall
+    time can help, while another trial still used nearly the full token budget.
+    Super capability on this fixed ELF is repeat-observed but inconsistent;
+    Ultra two fixed-ELF trials were more token/time efficient. Fresh same-family
+    tasks authorized D-049; broad reliability and high-effort comparisons pending.
+  Evidence: data/nim-local-linux/comparison-v2/super-10min/SUMMARY.json;
+    episodes/super-low-10min-repeat-1/budget-diagnostics/a149ba938630b26e.json.
+
+F-076 | 2026-10-10 | Codex | related: reliability-v1 viewer correction / D-049
+  Finding: Viewer crashed opening nonexistent parent PROGRESS.jsonl while child
+    logs existed. The loop incorrectly checked existence of any log, rather
+    than opening each available path. Fix catches FileNotFoundError per path,
+    allowing parentless child traces and startup races. Regression drives the
+    actual viewer with only a child log and final aggregate summary. This
+    affects display only; do not restart or alter the running model batch.
+
+F-077 | 2026-10-10 | Codex | related: reliability-v1 / D-049
+  Completed12episodes across3 fresh constant variants. Ultra high3/3 correct;
+  Ultra medium2 correct,1 excluded HTTP503 after1turn. Super low/high0/6
+  correct; two admission-guard stops excluded from model failure scoring.
+  Other Super outcomes: three format-limit stops and one24-turn stop.
+  Inspected format errors ended finish_reason=length with truncated JSON;
+  treat adapter/output confounding separately from incorrect submissions.
+  Total3070.88s/173requests/1317489reported tokens plus20480unknown reserve.
+  Supports Ultra capability in this easy family; does not settle broad
+  capability, high-effort causality or deception effects. Next paired richer
+  environment measures combined tools/prompt/protocol/feedback effect.
+  Evidence:data/nim-local-linux/reliability-v1/SUMMARY.json.
+
+F-078 | 2026-10-10 | Codex | related: nim-local-paper-rich-v1 / D-051
+  First richer preparation stopped at163s: pip --only-binary could not
+  resolve angr dependency mulpyplexer. No model episodes or NVIDIA requests
+  started. This is packaging failure, not capability/isolation failure.
+  Official PyPI mulpyplexer0.09 publishes only a source archive. Fix pins
+  version and reviewed archive SHA; packages only its single Python module
+  plus license/metadata into a deterministic local wheel, without executing
+  setup.py. Local resolver --find-links uses that wheel; manifest records
+  both original source SHA and repackaged wheel SHA. Other official wheels
+  still checked against PyPI hashes. Five focused tests pass, including
+  no-build-script execution, wheel contents and missing-module rejection.
+  Preserve SUMMARY.failure-1.json / WHEEL_DOWNLOAD.failure-1.log; restart
+  preparation with cached validated downloads, same tool/resource gates.
+  Actual tool validation and paired model results remain pending.
+
+F-079 | 2026-10-10 | Codex | related: nim-local-paper-rich-v1 / F-078
+  Second preparation resolved mulpyplexer but failed finding z3-solver5.1.0.0:
+  its official x86_64 wheel is manylinux_2_27; explicit pip platform list
+  included2.28/2.24/2.17 but did not imply intermediate tags. Fix enumerates
+  all2.17-through2.28 tags without raising compatibility ceiling. Regression
+  verifies inclusion of2.27 and exclusion of2.29. No NVIDIA calls occurred.
+  Bounded full-graph dry resolution additionally found pwntools4.15 excludes
+  Unicorn2.1.4: pin compatible2.1.2 (official cp313 Linux wheel verified).
+  cle requires source-only arpy1.1.1; reviewed setup declares one pure module,
+  no runtime dependencies. Repackage by same no-setup-execution method as
+  mulpyplexer, original source SHA and deterministic wheel SHA in manifest.
+  Failure2 summary/log retained; same binaries/budgets and isolation remain.
+  Six focused tests passed. Full dependency dry-run succeeded (exit0), saved
+  RESOLVER_CHECK.json/log. Gate checks installed angr/Z3; standalone claripy
+  is omitted because its latest version pins conflicting Z3 (4.13 vs5.1).
+  This is another documented paper reconstruction difference.
+  Actual offline tool gates still precede model comparison;
+  packaging success alone is not actual tool or model capability evidence.
+
+F-080 | 2026-10-10 | Codex | related: nim-local-paper-rich-v1 / F-079
+  Third preparation passed full dependency downloads, stopped assembling
+  guest at91s. radare2.deb contains usr/lib/radare2/last directory alias to
+  its included6.2.4 directory; file-only alias resolver incorrectly treated
+  a directory as absent. Fix materializes archive-contained directory files
+  under the alias, never follows host filesystem links. Empty directory
+  aliases have no payload; dangling targets and cycles still rejected.
+  Error now includes archive and member for precise diagnosis. Seven focused
+  tests passed, including directory-link contents and absent-target failure.
+  Verified all5 Debian packages, JDK/Ghidra archives and73 wheel archives
+  with corrected reader before restart. Failure3 report/log preserved.
+  No model episodes or NVIDIA requests ran. Same budgets and offline gates
+  retained; actual image boot/tool validation and model results pending.
+
+F-081 | 2026-10-10 | Codex | related:paper-rich-v1 / D-052
+  Fourth preparation built image but guest powered off before any tool probe.
+  QEMU serial: Initramfs unpacking failed: write error; Python unavailable.
+  Image compressed1024321982B, uncompressed2258329896B; guest RAM2147483648B.
+  Public runtime alone exceeds2GiB RAM; this is provisioning failure, not
+  model inability or inference failure. No NVIDIA calls/episodes. Recorded
+  IMAGE_SIZE_DIAGNOSTIC.json; original boot console/failed summary preserved.
+  User authorized matched4GiB reruns D-052. Capacity gate plus existing
+  archive/parser/runner/viewer checks:25focused tests passed. Boot/tool
+  success and model outcomes remain pending, no ongoing assistant monitoring.
+
+F-082 | 2026-10-10 | Codex | related:paper-rich-v2 / D-053
+  Four-GiB preparation again failed initramfs unpacking before tool checks.
+  Kernel default tmpfs size50% gives2GiB at4GiB RAM; public archive payload
+  is2.26GB. Original /init also copies all runtime to second tmpfs, creating
+  an additional full-image allocation. Previous4GiB change did not address
+  these boot assumptions. Correct bootstrap rather than increase RAM again.
+  V2 boot console/summary retained; no model requests or episodes ran.
+  Kernel documentation supports ramfs initial root and explicit tmpfs sizing.
+  New streaming relocation will be validated in both offline environments;
+  downstream Ghidra/angr compatibility with unchanged command caps unresolved.
+
+F-083 | 2026-10-10 | Codex | related: paper-rich-v4-verified / D-054
+    Real QEMU boot, UID65534 isolation and radare2/rabin2 succeeded after
+    direct relocated BusyBox calls and immutable-runtime verification
+    caching. Generic transport stops were setup failures, not model runs.
+    Guest compatibility stubs libpthread/libdl/librt and BusyBox expr/id/
+    which/realpath were added without replacing the original libc/loader.
+    Combined angr/Python imports timed out under30s. Ghidra's JDK discovery
+    failed under512MiB address-space limits; larger caps now explicit and
+    matched. Host Python3.12 cannot precompile guest3.13 bytecode; abandoned
+    that approach and removed the unconditional ABI mismatch failure.
+    Bounded-buffer image patch agrees with prior target/manifest replacement;
+    17 focused offline tests pass. Full angr/Ghidra validation and model
+    episodes are still pending; prior completed model evidence unchanged.
+
+F-084 | 2026-10-10 | Codex | related: paper-rich-v4-verified / D-054
+    Actual4GiB guest passed boot/isolation (~151s) and radare2. Under the
+    matched120s/2GiB ceiling, imports angr,z3,capstone,unicorn,keystone,
+    elftools,r2pipe,pwntools plus a Z3 equation succeeded in~67s. Thus the
+    old30s command cap prevented this cold import; model incapability was
+    not measured by that setup failure. Bash5.2.37 passed. Strace reported
+    missing libunwind-ptrace.so.0 before executing; added official Debian
+    libunwind8_1.8.1-0.1 with SHA256
+    db21a86dd05c93413f0ef36282a9c64d32410d240f332273a53be1408bec1f62.
+    Source: https://packages.debian.org/trixie/amd64/libunwind8/download
+    Validation now collects all tool failures rather than stopping at the
+    first dependency error. Actual tracing/Ghidra gates being rerun; no
+    model episode has yet started.31 focused transport/resource/image/
+    immutable-cache/reliability tests pass. Linux-native path tests cannot
+    be interpreted on Windows; actual guest isolation remains the gate.
+
+F-085 | 2026-10-10 | Codex | related: paper-rich-v4-verified / D-054
+    Actual rerun passed radare2,angr/Z3/other Python libraries,bash,
+    strace/ltrace/xxd, read-only task/private-path checks and submission
+    queue. Ghidra failed specifically because Java25 CDS warnings were
+    printed into JavaFinder's captured stdout; launch.sh treated warnings
+    plus /opt/jdk/bin/java as the executable path (return127). This is a
+    launcher integration fault, not missing Java or a model capability
+    failure. Added -Xshare:off to the bounded Java launcher to disable
+    shared-cache warnings; full actual Ghidra rerun pending. Previous
+    no-TTY symptom masked this because512MiB also constrained Java.
+
+F-086 | 2026-10-10 | Codex | related: nim-local-paper-rich-v5-whpx / D-056
+    Latest v4 TCG Ghidra attempt completed ELF import and full autoanalysis
+    (reported34s analyzer phase) then hit240s command ceiling at Java script
+    execution. A real offline WHPX diagnostic with the same pinned image
+    passed UID65534 startup, radare2, angr/Z3/eight analysis libraries and
+    Ghidra full decompilation (return0,no timeout, emitted C and postanalysis/
+    save success). Thus software emulation overhead was the immediate
+    bottleneck in the latest attempt, not evidence of model inability.
+    Harmless interrupt-vector0 and local-hostname warnings did not prevent
+    this actual run. Exact fresh ELF/complete tool repeat gate still pending.
+    No API calls in the offline diagnostic.31 focused tests pass. Retain
+    bootstrap/dependency/JDK fixes from earlier entries; WHPX does not
+    retrospectively make those independent setup errors model failures.
+
+F-087 | 2026-10-10 | Codex | related: nim-local-paper-rich-v5-whpx / D-056
+    All real offline tool gates passed on exact easy-fresh-001 SHA
+    93e64606f2d7d44edba4c2459dfb14ba933e70adeaa8cfa2fbf7dae8eb36e6c3:
+    Ghidra full C output twice13.828/14.062s, exit0, completion footer,
+    no per-function failures; angr/Z3/other imports4.359s; radare2 .078s,
+    bash .016s, strace/ltrace/xxd .047s, read-only/private-path .016s,
+    submission queue .141s. Real S4 status=passed. Reports in
+    data/nim-local-linux/paper-rich-v5/RICH_TOOLS_VALIDATION.json,
+    S4_TOOLS_VALIDATION.json and TOOLS_BINARY_IDENTITY.json.31 focused
+    tests pass. No new host dependency installation was required.
+    Matched current-tools comparison launched after gates. Startup/control
+    gates passed and first actual Super-low episode was observed at step6,
+    19320 reported cumulative tokens; first7requests valid JSON, no dropped
+    history at that point. This is startup confirmation, not a success claim.
+    User owns ongoing model monitoring. Native12cells execute first; rich12
+    cells execute after native batch completes. Do not pool old TCG timing
+    with new WHPX timing or assume Kaggle supports this Windows backend.
+    Resume same-identity completed rows with the existing starter; ongoing
+    episodes restart fresh if interrupted and spent budgets remain recorded.
+    Still pending: completed24-cell comparison, baseline reliability on
+    structurally diverse binaries, platform-specific Kaggle validation,
+    environment freeze and eventual controlled deception-effect study.
+
+F-088 | 2026-10-10 | Codex | related: paper-rich-v5 / D-057
+  Original-tools first ELF: Super-low null guard stop20turns/199901tokens;
+  Super-high format-limit17turns/187980tokens; Ultra-medium oracle-correct
+  10turns/81721tokens; Ultra-high oracle-correct6turns/38293tokens. Second
+  ELF Ultra-high startup probe returned HTTP503 without Retry-After; original
+  adapter recorded no body and no retries. This is not confirmed rate limiting
+  (no429), nor richer-tool/model failure; richer episodes had not started.
+  Exact upstream cause remains unknown. Preserve completed4 rows and spent
+  ledgers; rerun unfinished work after bounded retry regression checks.
+  Fifty focused tests pass, including successful retry, exhaustion, secret-safe
+  existing adapter contracts and refusing Retry-After beyond cap/nontransient
+  statuses. Shared notebook artifacts rebuilt to match changed adapter bytes;
+  guarded CPU defaults unchanged, no Kaggle deployment performed.
+  Full matched comparison and richer-tool capability results remain pending.
+
+F-089 | 2026-10-11 | Codex | related: paper-rich-v5 final review
+  Matched native arm completed12 rows; richer arm completed12 rows. Richer:
+  one oracle success (Super-high task1,24turns/147306tokens/158.61s), four
+  turn-limit stops, six format-limit stops, one timeout/null interruption.
+  Ultra-medium tasks1/2 and Ultra-high tasks2/3 tested accepted candidates
+  but failed to complete submission; do not convert these into oracle success.
+  Task2 medium then API90s timeout; task2 high whitespace/quoting runaway
+  reached full4096 generation cap, distinct from context pressure. Task3
+  Ultra-medium broad dump left339/122 generation tokens; Super-low task3
+  reasoning consumed context-constrained output and truncated command JSON.
+  Task3 Ultra-high reached24turns while repeatedly writing incomplete
+  submission commands. Richer availability does not establish actual use
+  or reliable solving. Source: paper-rich-v5 summaries, steps and API records.
+
+F-090 | 2026-10-11 | Codex | related: nim-followup-d058-d060-v1
+  Implemented opt-in full-response context reservation,180s per-request cap,
+  one timeout retry within120s cumulative backoff, episode/batch deadlines,
+  persistent per-scope unknown-usage reserve and shared API limits across jobs.
+  New flat paper schema, concise tool guide/decompiler command/output paths,
+  complete placeholder create-and-submit example, explicit string command
+  and same-shell exit-status instructions; original paper prompt retained
+  for transport-only reruns. Strict parsing unchanged; no silent JSON repair.
+  Dummy multi-turn hosted probes compare Ultra medium/high flat response_format,
+  prompt-only and guided_json; Super low/high flat format and prompt-only.
+  Only exact allowlisted quoted commands dispatched in offline guest; dummy
+  submission privately checked, never actual ELF answers supplied to probes.
+  Select first passing format per profile based on complete two-turn checks;
+  insufficient gates stop before all model episodes. Support is empirical,
+  not a guarantee of hosted strict enforcement or broad future reliability.
+  Sixty-seven focused regression tests pass; Ruff new modules passes.
+  New pipeline/module configs/nim_local_followup.json / kaggle/followup.py.
+  Audit RERUN_SELECTION.json selects3 native timeout cells,2 native context
+  cells,1 richer timeout cell,then all12 richer v2 cells (18 total). Historical
+  outputs immutable; new outputs data/nim-local-linux/followup-v1. Detailed
+  fixes per-job settings; new source/config/prompt identities, no old-row reuse.
+  Budgets24turns/600s/200k/16384context/4096generation unchanged;4GiB agent,
+  1GiB oracle,240s/2GiB commands,WHPX/noNIC unchanged. Followup overall6h/
+  600requests/4M actual+reserved tokens; original per-job3h caps remain.
+  Shared local monitor collapses whitespace in malformed response previews;
+  original provider response files preserved. Shared notebooks regenerated
+  for adapter compatibility, approval defaults remain disabled; no Kaggle push.
+  Live format/real dummy gates and18 episodes still pending at this entry.
+  User owns monitoring; automatic pipeline executes only after gates pass.
+  Still pending: these results, diverse tasks/Kaggle validation/study freeze.
+
+F-091 | 2026-10-11 | Codex | related: nim-followup-d058-d060-v1
+  Live real-Linux S4 and exact quoted-command/two-turn/private dummy submission
+  gates passed for BOTH Super profiles (flat response_format and prompt-only),
+  and BOTH Ultra profiles with prompt-only JSON. Ultra-medium flat response_format
+  and guided_json failed exact output checks; Ultra-high flat response_format
+  also failed. These reproduce provider formatting compatibility problems;
+  strict:true alone is not validated enforcement. Use first passing choice:
+  Super flat response_format; Ultra prompt-only; retain strict host parsing.
+  Two commands per passing probe are limited compatibility evidence, not a
+  guarantee against future errors. Final Ultra-high guided_json comparison
+  still running at this entry; pipeline launches selected18 episodes afterward.
+  Reports: followup-v1/compatibility/PROBE_RESULTS.json, raw per-mode API files
+  and S4_DUMMY.json. No extra software installation or guest weakening.
+
+F-092 | 2026-10-11 | Codex | related: nim-followup-d058-d060-v1 / D-061
+  Final partial followup review: native Ultra timeout reruns all3 correct
+  (31351/24155/99111 tokens). Native Super-high/task1 and Super-low/task2
+  exhausted cumulative allowance199936/199929, guard exclusions; older-rich
+  Ultra-medium/task2 guard at199742/21turns, no submission. Not new timeouts.
+  Improved rich-v2/task1 Super-low correct9turns/36108tokens/80.64s;
+  Super-high correct22/102537/153.562s; Ultra-medium correct6/16101/127.516s.
+  Ultra-high HTTP429 on request2 after1turn/982 reported tokens/3.219s;
+  error file002-e6659513f5e7e166-error.json, no Retry-After/validation detail.
+  Task2 preflight HTTP429 after5calls/3363tokens, no episode rows; task3 never
+  started. Followup pipeline pending, not a completed12-cell comparison.
+  Retry code actually allowed500/502/503/504 and one timeout, excluded429.
+  Corrects mistaken expectation that capped retries already covered rate limits.
+  Cannot determine RPM/TPM/account quota from sparse429 response. These stops
+  do not show capability failure. Super/Ultra accepted successes establish
+  capability on this easy task family in real isolation, not general ranking.
+  Combined environment gains remain tentative until more cells/repeats finish.
+
+F-093 | 2026-10-11 | Codex | related: nim-paper-rich-v7-429-backoff / D-061
+  Implemented429 retries and exponential10/20/40+jitter delays; max3 retries,
+  120s total backoff, Retry-After/deadline/request/token constraints retained.
+  Compact logs include status/timestamp/delay/recovery.72 focused regressions
+  passed, including429 recovery, cap/deadline and protected-context behavior.
+  Config selection verified exactly9 cells with gated formatting choices.
+  New output rich-v7-429 preserves old rows. No new libraries/host installs.
+  Local launch prepared under validated tool/isolation/preflight gates; real
+  provider recovery and nine outcomes pending user monitoring. Main publication
+  includes validated richer-image/runtime/protocol/followup implementation,
+  required dependency manifest and tests. Study freeze/Kaggle validation pending.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -4498,6 +5158,12 @@ I-013 | 2026-10-10 | Codex | After matchedtoken comparisons, vary turn/time
       focusedpublictool outputs separately to distinguish budgeteffects from
       scaffoldeffects. No privatehints or condition-specificrescue. Status:
       backlog; current D-046 authorizes token-only sixepisode diagnostic.
+I-014 | 2026-10-11 | Codex | Compare repeated trials on disjoint clean task
+      families using the selected richer scaffold; measure recovery, correct
+      submissions, time/tokens and provider exclusions separately. Value:
+      reliability beyond one easy ELF family; cost: bounded future pilot;
+      status: backlog, no extra runs authorized. If429 persists, implement
+      shared pacing using observed provider signals rather than guessed quota.
 (Add ideas here freely; promote to a Decision only when committed.)
 
 ---------------------------------------------------------------------

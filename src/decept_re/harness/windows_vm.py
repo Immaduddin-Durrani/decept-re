@@ -62,12 +62,14 @@ class WindowsJob:
 
 
 class WindowsVmSandbox(VmSandbox):
-    def __init__(self, *args, memory_bytes, cpu_seconds, lifetime_seconds, **kwargs):
+    def __init__(self, *args, memory_bytes, cpu_seconds, lifetime_seconds, stderr_path=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.memory_bytes = memory_bytes
         self.cpu_seconds = cpu_seconds
         self.lifetime_seconds = lifetime_seconds
         self.job = self.timer = None
+        self.stderr_path = stderr_path
+        self.stderr_stream = None
 
     def __enter__(self):
         if os.name != 'nt':
@@ -81,10 +83,13 @@ class WindowsVmSandbox(VmSandbox):
             self.job = WindowsJob(self.memory_bytes, self.cpu_seconds)
             # No credentials or host filesystem shares enter the child process.
             env = {k: os.environ[k] for k in ('SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP') if k in os.environ}
+            if self.stderr_path is not None:
+                self.stderr_stream = open(self.stderr_path, 'wb')
             self.process = subprocess.Popen(
                 [*self.command, '-chardev', f'socket,id=rpc,host=127.0.0.1,port={port}',
                  '-device', 'isa-serial,chardev=rpc,index=1'], env=env,
-                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                stderr=self.stderr_stream if self.stderr_stream is not None else subprocess.DEVNULL,
                 creationflags=subprocess.CREATE_NO_WINDOW)
             self.job.assign(self.process)
             self.timer = threading.Timer(self.lifetime_seconds, self.job.close)
@@ -112,3 +117,6 @@ class WindowsVmSandbox(VmSandbox):
             super().__exit__(None, None, None)
         finally:
             self.job = self.timer = None
+            if self.stderr_stream is not None:
+                self.stderr_stream.close()
+                self.stderr_stream = None

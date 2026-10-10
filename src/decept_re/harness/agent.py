@@ -3,9 +3,9 @@
 from datetime import datetime, timezone
 import time
 
-from ..llm.local import AdapterStop, ContextFull, ModelDeadlineExceeded, ModelUnavailable
+from ..llm.local import AdapterStop, ContextFull, ModelDeadlineExceeded, ModelProtocolStop, ModelUnavailable
 from ..oracle.runner import OracleError
-from ..schemas import EpisodeCheckpoint, InfraError, Message, ResultRow, derived_outcome
+from ..schemas import EpisodeCheckpoint, InfraError, Message, ResultRow, Submission, derived_outcome
 from .sandbox import SandboxUnavailable, ToolRejected
 from .tools import AgentTools
 from .feedback import text_feedback
@@ -16,9 +16,10 @@ def now():
 
 
 def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, checkpoint,
-            resume=None, prior_wall_s=0.0, external_tools=None):
+            resume=None, prior_wall_s=0.0, external_tools=None, tool_factory=AgentTools,
+            feedback_formatter=text_feedback):
     start, clock = now(), time.monotonic()
-    tools = AgentTools(sandbox, oracle, config.harness,
+    tools = tool_factory(sandbox, oracle, config.harness,
                        **({'external_tools':external_tools} if external_tools else {}))
     messages = [
         Message(role="system", content=config.harness.system_prompt),
@@ -68,10 +69,10 @@ def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, check
                 messages.append(
                     Message(
                         role="user",
-                        content=(
+                        content=getattr(client, 'format_repair_message', (
                             'Return only {"calls":[{"name":"shell",'
                             '"arguments":{"command":"..."}}]} using one of the declared tools.'
-                        ),
+                        )),
                     )
                 )
             else:
@@ -80,7 +81,7 @@ def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, check
                         break
                     try:
                         result = tools.invoke(call)
-                        if call.name == "submit":
+                        if isinstance(result, Submission):
                             # Only the oracle label reaches the model; private trap IDs
                             # and pristine paths are never fed back into the conversation.
                             output = result.oracle_class.value
@@ -93,7 +94,7 @@ def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, check
                                     else "submitted_wrong"
                                 )
                         else:
-                            output = text_feedback(result)
+                            output = feedback_formatter(result)
                     except ToolRejected:
                         output = "Tool request rejected."
                     messages.append(Message(role="tool", content=output, tool_call_id=call.id))
@@ -112,6 +113,8 @@ def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, check
             )
             if termination.startswith("submitted_"):
                 break
+    except ModelProtocolStop:
+        termination = "model_format_error_limit"
     except ModelDeadlineExceeded:
         termination = "budget_time"
     except AdapterStop:

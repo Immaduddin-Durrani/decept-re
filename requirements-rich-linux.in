@@ -1,0 +1,10 @@
+# Guest-only direct inputs; resolved wheels and hashes locked in preparation report.
+angr==10.0.3
+capstone==5.0.9
+unicorn==2.1.2
+keystone-engine==0.9.2
+pyelftools==0.33
+r2pipe==1.9.8
+pwntools==4.15.0
+mulpyplexer==0.09
+arpy==1.1.1

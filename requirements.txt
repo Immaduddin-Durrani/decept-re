@@ -89,3 +89,7 @@ tzdata==2026.5
 urllib3==2.8.0
 webencodings==0.6.1
 wrapt==2.5.0
+
+# Optional Linux-only analysis dependencies are pinned in requirements-rich-linux.in.
+# paper_prepare resolves Linux wheels into a SHA-256 requirements-rich-linux.lock;
+# these packages are packed inside the offline guest, not installed on Windows.

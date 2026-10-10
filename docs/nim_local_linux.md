@@ -109,3 +109,134 @@ stay on disk. Rerun the same starter to resume completed exact-identity rows;
 interrupted episodes restart fresh and spent ledger/time is preserved.
 Paper-based richer-tool comparisons and fresh-binary Ultra repeats remain
 pending. This command does not deploy a Kaggle notebook.
+
+
+Fresh reliability comparison (D-049):
+Three new seeded constant variants retain the verified stripped O0 code
+structure. Each replaces the XOR mask, additive offset and encoded six-byte
+target; these are post-link variants, not newly compiled programs. The
+original build metadata remains and distinct SHA-256 identifies each variant.
+Each has a separate pristine-oracle and public-evidence scripted-solver gate.
+The four profiles are Super low/high and Ultra medium/high: twelve fresh
+model episodes, all 200k cumulative tokens, 24 turns, 600 active seconds and
+16k context. Super keeps its 2048 reasoning subset; Ultra omits the unsupported
+subset cap, retains 4096 total generation, and reports unavailable subset as null.
+
+```powershell
+& .\scripts\start_nim_local_linux.ps1 -Config configs/nim_local_reliability.json
+& .\scripts\watch_nim_local_linux.ps1 -Output data/nim-local-linux/reliability-v1
+```
+
+Estimated 60–120 minutes, three-hour global cap (each child at most one hour),
+330 requests and 2.55M reported/reserved tokens. The viewer streams child traces
+compactly and prints the aggregate final table. Child summaries contain live
+ledgers; root totals update between binaries. Run the same starter to resume
+completed exact-identity rows; interrupted episodes restart fresh with spent
+ledgers and time retained. Three related tasks measure family-specific
+reliability, not a definitive general ranking of reasoning effort.
+
+
+Richer paired environment (D-050/D-051):
+The completed reliability run is preserved. This pipeline downloads verified
+public Linux tools, builds the offline guest, and checks the tools under the
+original resource limits before starting the same twelve binary/profile cells.
+This is a paper-based reconstruction, with compiler suites and qemu-user omitted.
+No WSL or Docker installation is required. Preparation may fail if a richer tool
+cannot fit the unchanged resource limits; that stops before API episodes.
+
+```powershell
+& "D:\Comsec\Project\scripts\start_nim_local_linux.ps1" -Config configs/nim_local_paper_rich.json
+& "D:\Comsec\Project\scripts\watch_nim_local_linux.ps1" -Output data/nim-local-linux/paper-rich-v1
+```
+
+Preparation duration depends on download speed and image construction. Model
+phase estimated60-120minutes, with3h hard cap; preparation time is additional.
+Same starter resumes verified downloads/completed exact-identity episodes;
+interrupted episodes restart fresh with spent budget retained. Reports and
+compact progress are under data/nim-local-linux/paper-rich-v1. Full model/tool
+records remain on disk. User owns monitoring; no automatic assistant polling.
+
+
+D-052 matched4GiB update: the richer initramfs exceeded2GiB guest RAM.
+The user approved4GiB for both arms. The same starter now validates richer
+boot/tools, then reruns12current-tools cells followed by12richer cells.
+Each arm retains3h/330requests/2.55M reported+reserved-token cap; estimated
+2-4hours total plus preparation, at most6h model phase. Original2GiB reports
+remain intact. Watch both phases through the recursively collected trace:
+
+```powershell
+& "D:\Comsec\Project\scripts\watch_nim_local_linux.ps1" -Output data/nim-local-linux/paper-rich-v2
+```
+
+
+D-053 bootstrap correction:4GiB remains unchanged. Both environments use
+ramfs for initial unpacking and a90%-RAM tmpfs root, relocating files one
+at a time to avoid allocating a second full image. Original model workspace
+and command limits remain intact. Watch the new identity/run directory:
+
+```powershell
+& "D:\Comsec\Project\scripts\watch_nim_local_linux.ps1" -Output data/nim-local-linux/paper-rich-v3
+```
+
+Actual guest startup/isolation/tool validation must pass before either model
+arm starts. Estimates remain2-4hours plus preparation,3h cap per arm.
+
+D-054 (16GiB host): matched120s/2GiB command ceilings inside4GiB guests;
+Java heap512MiB. Episode600s/24turns/200k/16kcontext unchanged.
+Arms and agent episodes run serially; rich private oracle uses the smaller
+verified original-tools image with identical ELF and independent scoring gates.
+Target replacement streams1MiB buffers. No host3.12 bytecode for guest3.13.
+Boot420s is outside model episode time. Real tool gates remain mandatory.
+
+```powershell
+& "D:\Comsec\Project\scripts\watch_nim_local_linux.ps1" -Output "data/nim-local-linux/paper-rich-v4"
+```
+
+Same starter resumes exact-identity completed rows; interrupted episodes restart
+fresh with spent budgets retained. Up to6h for both arms plus preparation;
+2-4h is an estimate. Old resources/results remain separately reported.
+
+D-055 supersedes120s command ceiling: real Ghidra cold startup/import exceeded
+120s in TCG. Both arms now240s/2GiB commands,4GiB guests, unchanged600s
+episodes. Actual decompilation validation remains mandatory before model runs.
+
+D-056/v5: existing Windows WHPX hardware acceleration passed real Linux/angr/
+Ghidra diagnostic. Use WHPX in both arms; no host installation or feature change.
+Agent4GiB/private oracle1GiB in both arms. Keep matched command240s/2GiB
+and model600s/24turns/200k limits. Offline gate now uses exact fresh ELF,
+checks S4, decompiles twice and requires actual C completion. Model helper
+returns C; full analysis logs stay in/work/ghidra-analysis.log. QEMU stderr
+is captured. Old TCG failures stay separate; no silent backend fallback.
+
+```powershell
+& "D:\Comsec\Project\scripts\watch_nim_local_linux.ps1" -Output "data/nim-local-linux/paper-rich-v5"
+```
+
+Starter/config unchanged. Same-identity completed rows resume; interrupted
+episodes restart fresh with spent budgets retained. Up to3h per arm.
+
+
+2026-10-11: D-061 selects the validated richer offline environment and neutral
+v2 prompt/protocol for future study preparation; study freeze and Kaggle
+validation remain pending. Super uses flat response_format, Ultra prompt-only
+JSON with strict parsing. HTTP 429 now joins capped transient retries:
+10/20/40 seconds plus jitter, at most three retries and 120 seconds total
+backoff, honoring Retry-After and original deadlines. Request latency is
+additional, bounded by episode time. Compact retry/stop events identify status,
+timestamp and delay. Unknown usage reserves are distinct from reported tokens.
+
+`configs/nim_rich_429_rerun.json` restarts excluded task1 Ultra-high and runs
+eight previously unstarted task2/task3 cells. It preserves three task1 successes
+and all original followup reports. Nine episodes, serial, unchanged 24 turns,
+600 active seconds, 200k cumulative tokens, 16k context/4096 generation,
+4GiB offline guest/1GiB private oracle. Estimate 45-120 minutes, 3h hard cap.
+
+```powershell
+& "D:\Comsec\Project\scripts\watch_nim_local_linux.ps1" -Output "data/nim-local-linux/rich-v7-429"
+```
+
+Resume the same config with `scripts/start_nim_local_linux.ps1 -Config
+configs/nim_rich_429_rerun.json` after the process stops. Completed same-identity
+rows are skipped; interrupted episodes restart fresh with spent ledgers retained.
+Persistent throttling can still stop startup or leave excluded episode rows;
+inspect reports before authorizing another selective retry. No unlimited retry.

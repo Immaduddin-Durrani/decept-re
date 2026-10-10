@@ -15,6 +15,10 @@ class ModelUnavailable(RuntimeError):
     pass
 
 
+class ModelProtocolStop(ModelUnavailable):
+    """Model voluntarily stopped without an accepted submission."""
+
+
 class ModelDeadlineExceeded(ModelUnavailable):
     """The caller episode deadline expired while awaiting model output."""
 

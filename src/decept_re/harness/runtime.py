@@ -4,6 +4,9 @@ Never run ldd on an agent binary. This builder runs before any agent exists.
 """
 
 import argparse
+import copy
+import os
+import stat
 import hashlib
 import json
 from pathlib import Path
@@ -16,8 +19,21 @@ from ..paths import resolve_inside
 from .sandbox import SandboxConfig, SandboxUnavailable
 
 
-def verify_runtime(root):
+_IMMUTABLE_GUEST_RUNTIME = {}
+
+
+def verify_runtime(root, *, seal_immutable_guest=False):
     marker = root / "SANDBOX_RUNTIME.json"
+    cache_key = str(root.resolve())
+    if cache_key in _IMMUTABLE_GUEST_RUNTIME:
+        uid, marker_signature, manifest = _IMMUTABLE_GUEST_RUNTIME[cache_key]
+        current = marker.stat()
+        if (
+            os.getuid() == uid
+            and (current.st_ino, current.st_size, current.st_mtime_ns) == marker_signature
+        ):
+            return copy.deepcopy(manifest)
+        _IMMUTABLE_GUEST_RUNTIME.pop(cache_key, None)
     try:
         manifest = json.loads(marker.read_text())
         if set(manifest) != {"schema_version", "files"} or manifest["schema_version"] != 1:
@@ -35,6 +51,27 @@ def verify_runtime(root):
             raise ValueError("Host/private trees are forbidden")
     except (OSError, ValueError, TypeError, KeyError):
         raise SandboxUnavailable("Sandbox runtime failed integrity validation.") from None
+    if seal_immutable_guest:
+        # Only a privilege-dropped supervisor may seal a root-owned tree.
+        # No process with that UID can replace entries or change their bytes.
+        paths = [root, *root.rglob("*")]
+        if (
+            not hasattr(os, "getuid")
+            or os.getuid() == 0
+            or any(
+                p.lstat().st_uid != 0
+                or p.lstat().st_mode & 0o022
+                or stat.S_ISLNK(p.lstat().st_mode)
+                for p in paths
+            )
+        ):
+            raise SandboxUnavailable("Runtime is not immutable to the guest UID.")
+        value = marker.stat()
+        _IMMUTABLE_GUEST_RUNTIME[cache_key] = (
+            os.getuid(),
+            (value.st_ino, value.st_size, value.st_mtime_ns),
+            copy.deepcopy(manifest),
+        )
     return manifest
 
 

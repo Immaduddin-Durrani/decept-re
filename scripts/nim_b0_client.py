@@ -82,7 +82,8 @@ class NimClient:
     def __init__(self, key, model, save, event, deadline, *, counter=None, schema=None,
                  effort='none', reasoning_budget=0, max_generation=1024,
                  request_limit=60, token_limit=150000, extra_tools=None,
-                 schema_transport='guided_json', response_parser=None, require_reasoning_usage=True):
+                 schema_transport='guided_json', response_parser=None, require_reasoning_usage=True,
+                 request_timeout=90, reserve_output=False):
         self.key, self.model = key, model
         self.save, self.event, self.deadline = save, event, deadline
         self.sequence = 0
@@ -105,16 +106,26 @@ class NimClient:
         self.response_parser = response_parser or parse_calls
         self.require_reasoning_usage = require_reasoning_usage
         self.reasoning_observed = False
+        if not 1 <= request_timeout <= 180:
+            raise ValueError('Invalid request timeout')
+        self.request_timeout = request_timeout
+        self.reserve_output = reserve_output
+        self.scope_unknown_reserved = 0
 
     def reset(self, scope):
         self.scope = scope
         self.previous_wire = self.previous_tokens = None
         self.last_context_failure = self.last_failure = None
+        self.scope_unknown_reserved = 0
 
     def complete(self, messages, *, seed, timeout, remaining_tokens):
         self.last_context_failure = None
         original_wire = conversation(messages)
         limit = min(remaining_tokens, self.model.max_context - 64) - (64 if self.counter else 1024)
+        if self.reserve_output:
+            # Context and cumulative allowances are separate: reserve full output
+            # against context, while retaining the existing cumulative-token guard.
+            limit = min(limit, self.model.max_context - self.max_generation - 64)
         wire, bound, dropped = fit_history(original_wire, limit, self.previous_wire, self.previous_tokens, self.counter)
         local_count = self.counter(wire) if self.counter else None
         admission = {
@@ -126,6 +137,7 @@ class NimClient:
             'dropped_oldest_rounds': dropped,
             'original_wire': original_wire, 'fitted_wire': wire,
             'remaining_tokens': remaining_tokens, 'context_cap': self.model.max_context,
+            'reserved_context_output_tokens': self.max_generation if self.reserve_output else 0,
         }
         self.save(f'admission/{self.scope}-{self.sequence + 1:03d}.json', admission)
         allowance = min(self.max_generation, remaining_tokens - bound, self.model.max_context - bound - 64)
@@ -149,7 +161,7 @@ class NimClient:
             raise AdapterStop("Global diagnostic API reserve reached")
         spacing = max(0.0, 3.0 - (time.monotonic() - self.last_request))
         batch_available = self.deadline - time.monotonic() - 5
-        episode_deadline_binding = timeout <= batch_available and timeout - spacing <= 90
+        episode_deadline_binding = timeout <= batch_available and timeout - spacing <= self.request_timeout
         available = min(timeout, batch_available) - spacing
         if available <= 1:
             raise ModelUnavailable("Insufficient request time reserve")
@@ -176,7 +188,7 @@ class NimClient:
             "local_tokenizer_count": local_count, "admission_token_estimate": bound,
             "actual_prompt_tokens": None, "dropped_oldest_rounds": dropped,
             "remaining_tokens": remaining_tokens,
-            "request_timeout_s": min(90, available),
+            "request_timeout_s": min(self.request_timeout, available),
             "episode_deadline_binding": episode_deadline_binding,
             "conversation_policy": "tool-to-user; whole oldest rounds fitted; original history saved, no dedup",
         })
@@ -198,7 +210,7 @@ class NimClient:
         stamp = time.monotonic()
         self.last_request = stamp
         try:
-            with urllib.request.urlopen(request, timeout=min(90, available)) as response:
+            with urllib.request.urlopen(request, timeout=min(self.request_timeout, available)) as response:
                 if response.status != 200:
                     raise ModelUnavailable("Asynchronous response unsupported; request stopped")
                 blob = response.read(1048577)
@@ -264,8 +276,9 @@ class NimClient:
         except urllib.error.HTTPError as error:
             # Validation details only, bounded/redacted; no whole error bodies.
             safe = {"http_status": error.code, "retry_after": error.headers.get("Retry-After") if error.headers else None,
+                    "timestamp_utc": __import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat(),
                     "action": "stopped; no retries/fallback"}
-            if error.code in (400,422):
+            if error.code in (400,422,429,500,502,503,504):
                 try:
                     safe['validation'] = safe_validation_error(error.read(16384),self.key)
                 except (OSError, AttributeError, TypeError):
@@ -286,13 +299,16 @@ class NimClient:
                 self.save(name + "-error.json", {
                     "error": "Episode deadline expired awaiting model output",
                     "error_type": type(error).__name__, "stop_class": "budget_time",
-                    "request_timeout_s": min(90, available), "duration_s": round(elapsed, 2),
+                    "request_timeout_s": min(self.request_timeout, available), "duration_s": round(elapsed, 2),
                     "usage_unknown": True})
                 raise ModelDeadlineExceeded(self.last_failure) from None
-            self.last_failure = "Provider connection or response contract failed"
-            self.save(name + "-error.json", {"error": self.last_failure,
-                      "error_type": type(error).__name__, "usage_unknown": True})
-            raise ModelUnavailable(self.last_failure) from None
+            diagnostic = {"error": "Provider connection or response contract failed",
+                          "error_type": type(error).__name__, "usage_unknown": True,
+                          "request_timeout": timed_out,
+                          "timestamp_utc": __import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat()}
+            self.last_failure = diagnostic
+            self.save(name + "-error.json", diagnostic)
+            raise ModelUnavailable(diagnostic['error']) from None
         finally:
             done.set()
             worker.join(timeout=1)

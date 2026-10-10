@@ -1,0 +1,68 @@
+{
+  "version": "nim-local-fresh-reliability-v1",
+  "qemu": "D:/qemu/qemu-system-x86_64.exe",
+  "archive": "data/kaggle-pilot-results/nim-easy-positive-v4-review/nim-matrix-8bc3b680f1915239/nim-matrix-results.zip",
+  "assets": "data/nim-local-linux/assets/nim-matrix-8bc3b680f1915239/recovery",
+  "output": "data/nim-local-linux/reliability-v1",
+  "profiles": [
+    {
+      "id": "super-low",
+      "model": "super",
+      "effort": "low",
+      "budget": 200000
+    },
+    {
+      "id": "super-high",
+      "model": "super",
+      "effort": "high",
+      "budget": 200000
+    },
+    {
+      "id": "ultra-medium",
+      "model": "ultra",
+      "effort": "medium",
+      "budget": 200000,
+      "reasoning_budget": null,
+      "require_reasoning_usage": false
+    },
+    {
+      "id": "ultra-high",
+      "model": "ultra",
+      "effort": "high",
+      "budget": 200000,
+      "reasoning_budget": null,
+      "require_reasoning_usage": false
+    }
+  ],
+  "episode_steps": 24,
+  "episode_seconds": 600,
+  "context_tokens": 16384,
+  "generation_tokens": 4096,
+  "reasoning_tokens": 2048,
+  "boot_seconds": 180,
+  "batch_seconds": 10800,
+  "max_requests": 330,
+  "max_api_tokens": 2550000,
+  "memory_mb": 2048,
+  "process_memory_bytes": 6442450944,
+  "process_cpu_seconds": 480,
+  "continue_after_provider_stop": true,
+  "runner": "decept_re.kaggle.local_reliability",
+  "tokenizers": {
+    "ultra": "data/nim-local-linux/assets/ultra-tokenizer.zip"
+  },
+  "fresh_tasks": [
+    {
+      "program_id": "easy-fresh-001",
+      "seed": 90601
+    },
+    {
+      "program_id": "easy-fresh-002",
+      "seed": 90602
+    },
+    {
+      "program_id": "easy-fresh-003",
+      "seed": 90603
+    }
+  ]
+}
