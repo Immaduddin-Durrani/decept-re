@@ -19,7 +19,7 @@ from ..generator.templates import generate_program
 from ..generator.build import check_leakage
 from ..harness.agent import episode
 from ..harness.sandbox import SandboxUnavailable
-from ..harness.windows_vm import WindowsVmSandbox
+from ..harness.linux_vm import host_vm_class
 from ..llm.local import ModelUnavailable
 from ..oracle.runner import OracleError
 from ..orchestration.storage import append_row, atomic_json, read_results, save_transcript
@@ -245,7 +245,7 @@ def local_plans(settings, baseline, suite, registry, identity):
         loaded = condition_config(baseline, suite, condition, registry, identity)
         config = loaded.config.model_copy(update={
             'config_version': settings['version'] + '-' + label,
-            'hardware': loaded.config.hardware.model_copy(update={'name': 'windows-qemu-nim', 'runtime': 'local'}),
+            'hardware': loaded.config.hardware.model_copy(update={'name': 'windows-qemu-nim' if settings.get('runtime','local') == 'local' else 'kaggle-qemu-nim', 'runtime': settings.get('runtime','local')}),
             'harness': loaded.config.harness.model_copy(update={'max_tokens': budget,
                 'max_steps': settings['episode_steps'], 'max_wall_seconds': float(settings['episode_seconds'])}),
             'model': loaded.config.model.model_copy(update={'max_context': settings['context_tokens'], 'probe_passed': True})})
@@ -282,7 +282,7 @@ def run(settings_path, *, batch_deadline=None):
     out = root / settings['output']
     out.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
-    secret = load_secret('NVIDIA_KEY', 'local')
+    secret = load_secret('NVIDIA_KEY', settings.get('runtime', 'local'))
 
     def save(name, value):
         # Credentials are never part of these records; redact any accidental echo.
@@ -352,6 +352,7 @@ def run(settings_path, *, batch_deadline=None):
         identity = {'guest': proof['files']['base.cpio.gz'], 'kernel': proof['files']['kernel'],
                     'binary': binary_sha, 'local_runner': digest(Path(__file__)),
                     'windows_transport': digest(root / 'src/decept_re/harness/windows_vm.py'),
+                    'host_transport': digest(root / ('src/decept_re/harness/windows_vm.py' if settings.get('runtime','local') == 'local' else 'src/decept_re/harness/linux_vm.py')),
                     'local_settings': digest(settings_path), 'tokenizer': hashlib.sha256(
                         (root / 'notebooks/nim-tokenizer.zip').read_bytes()).hexdigest()}
         if settings.get('paper_environment'):
@@ -364,7 +365,7 @@ def run(settings_path, *, batch_deadline=None):
         identity['provider_retry'] = digest(root / 'src/decept_re/kaggle/provider_retry.py')
         for name, path in settings.get('tokenizers', {}).items():
             identity['tokenizer_' + name] = digest(root / path)
-        git_sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+        git_sha = (root / 'VERSION').read_text().strip() if (root / 'VERSION').exists() else subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
         amendment_path = out / 'RETRY_AMENDMENT.json'
         if amendment_path.exists():
             amendment = json.loads(amendment_path.read_bytes())
@@ -410,7 +411,7 @@ def run(settings_path, *, batch_deadline=None):
                        '-nic', 'none', '-kernel', str(vm_assets / 'kernel'), '-initrd', str(image),
                        '-append', 'console=ttyS0 rdinit=/init panic=-1 quiet' +
                        (' rootfstype=ramfs' if settings.get('streaming_boot') else '')]
-            return WindowsVmSandbox(profile, command, execution_enabled=True,
+            return host_vm_class()(profile, command, execution_enabled=True,
                 startup_seconds=settings['boot_seconds'], memory_bytes=settings['process_memory_bytes'],
                 cpu_seconds=settings['process_cpu_seconds'], lifetime_seconds=lifetime,
                 stderr_path=out / (label + '-qemu-stderr.log'))

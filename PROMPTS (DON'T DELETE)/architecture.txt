@@ -64,6 +64,32 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     Read this first for orientation, then the full document. This replaces
     stale next-action statements in older chronological status paragraphs.
 
+    Completed richer local comparison (2026-10-11, F-094/D-062): rich-v7-429
+    completed8/9 correct, including the restarted429 episode; combining three
+    preserved rich-v2 successes gives11/12 over the SAME three easy ELF hashes.
+    Super-low2/3; Super-high/Ultra-medium/Ultra-high3/3 each. Not a universal
+    model ranking or evidence on structurally diverse ELFs/deception effects.
+    Super-low/task3 recovered correct input and executed exit0 onturn24 but
+    failed to submit before turn cap; validbudget_steps, no selective rescue.
+    Eight actual429 rejections recovered with bounded backoff; all9 cells
+    completed, no provider exclusion in new batch. Retain old exclusions.
+    D-062 prepares private CPU Kaggle replication: same guest image/tool versions,
+    task hashes, v2prompt/protocol, formatting choices and model/resource caps.
+    Host differs: POSIX resource limits/socket transport, KVM if available or
+    explicitTCG instead of localWHPX; exact timing reproduction not claimed.
+    Full offline gates before API calls; no silent budget increase if slow.
+    Notebook notebooks/decept_re_nim_rich_validation.ipynb, inference disabled,
+    config configs/nim_kaggle_rich_validation.json,330calls/2.55Mreported+reserved
+    tokens/four-hour scheduling cap. Estimated90-180min IF tool gates pass.
+    Exact1.164GB assets staged by hardlinks for private dataset publication;
+    no rebuild/downloads/host keys/private answer files in upload. User monitors
+    long upload, then reports completion; publisher makes one readiness check,
+    deploys only with ready private inventory or records processing/pending.
+    Publication log data/nim-rich-kaggle-publication/PUBLICATION.log.
+    Desired kernel /decept-re-nim-rich-kaggle-validation; acceptance still pending.
+    Main study remainsunfrozen: diverse clean tasks/additional model compatibility,
+    matched Kaggle validation, revised controls and analysis prerequisites remain.
+
     Latest followup review (2026-10-11, D-061/F-092): original-tools timeout
     reruns3/3 Ultra oracle-correct; two Super context reruns stopped near200k.
     Older rich-prompt Ultra-medium/task2 stopped at199742 reported tokens.
@@ -3256,6 +3282,32 @@ D-061 | 2026-10-11 | Codex | ACTIVE, user authorized | related: nim-paper-rich-v
   or budget-exhausted cells repeated. Original reports remain immutable.
   No dependency install or isolation change. Main push/local launch authorized.
 
+D-062 | 2026-10-11 | Codex | ACTIVE, user authorized | related: nim-kaggle-rich-validation-v1
+  Cross-platform Kaggle validation uses exact immutable local guest images,
+  tool manifest, three ELF hashes and fourprofiles (Superlow/high, Ultramedium/
+  high). Same neutralv2prompt, flatJSON/gated transport, output reserve and
+  oracle scoring.24turns/600active seconds/200k/16384context/4096generation;
+  Super2048reasoning subset, Ultra subset omitted as unsupported.4GiBguest,
+  1GiBoracle,240s/2GiBcommands,180srequest and120sbackoff retain local settings.
+  Adopt POSIXsocket/resource transport for Kaggle host; keep original guest
+  noNIC/nohostshare/unprivileged boundary. Record QEMUversion/host accelerator,
+  KVMifaccessible otherwiseexplicitTCG. WindowsWHPX cannot be replicated on
+  Kaggle; host performance difference is a declared confound, not tool change.
+  Verify checksum-pinned images, S4, realGhidra twice, radare2/Python/tracing/
+  queue/read-only gates BEFORE provider calls. Each task separately validates
+  exact ELF, fresh oracle and public evidence solver before fresh episodes.
+  Stop on gate failure under unchanged limits; no weakening or fabricated
+  performance comparison. No KaggleGPU or training; trustedhost inference only.
+  Publish private immutable ~1.164GB assets with allowlisted files/hashes and
+  source-authenticated notebook<1MB, APPROVE_RUNFalse. UserenablesNVIDIA_KEY;
+  no automatic inference.330request/2.55Mreported+reserved/four-hour total
+  scheduling cap. Each binary<=onehour. ETA90-180minconditional ongates.
+  User owns longtransfer/run monitoring; compactpublicationlog. One remote
+  readiness/privacy/inventorycheck before deploy, no backgroundpolling loop.
+  Finished local results remaincalibration. Preserve Superlowturn24failure;
+  no extra turn onlyfor failed cell. Futuremodelroster screened by uniform
+  predefined capability/compatibility gates, not assumedsizeincapability.
+
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -5115,6 +5167,38 @@ F-093 | 2026-10-11 | Codex | related: nim-paper-rich-v7-429-backoff / D-061
   includes validated richer-image/runtime/protocol/followup implementation,
   required dependency manifest and tests. Study freeze/Kaggle validation pending.
 
+F-094 | 2026-10-11 | Codex | related: nim-paper-rich-v7-429-backoff / D-062
+  Userreported completion verified root/child summaries and full Superlow/task3
+  trace.8/9newcorrect; previous3rich-v2correct retained separately=11/12cells.
+  Superlow2/3, Superhigh3/3, Ultramedium3/3, Ultrahigh3/3 over3same-familyELFs.
+  Newrun2398.25s/130requests/661418actual reported tokens +131072unknownusage
+  reserve. Eight429responses each recovered afterone10.96-12.98sbackoff.
+  Superlow/task3 incorrectmanual reorderNwcN66 despite correct per-byte decode;
+  repeated extraction/symbol queries and unavailabledd wastedturns. Atturn23
+  printedcorrectNwc6N6,turn24executedexit0, no privateoracle submission.
+  Validbudget_steps at24turns/183234tokens/272.625s, nottime/token/transportstop.
+  Preservefailure; no selectiveextra turns. Does notprove lowreasoningcausality.
+  Capability demonstrated for this easyfamily in realofflineLinux; richer
+  bundledprompt/protocol/context changes promising, individualcausalityunresolved.
+  Local data rich-v7-429 and followup-v1/rich-v2 immutable/separate provenance.
+  Next requested Kaggle validation prepared D-062; not yet remote toolsuccess.
+
+F-095 | 2026-10-11 | Codex | related: nim-kaggle-rich-validation-v1 / D-062
+  Kaggle notebook/source/bootstrap/publisher implemented.79 focused tests pass,
+  Ruffpasses, exact12cell/modelbudget/imagehashcontract, securePOSIXhostlaunch
+  resource/environment/socket boundary and gatefailurepreventsmodelrun verified
+  offline. ActualKaggletool/isolationperformance remainsunverified untiluser run.
+  Notebook~508KB<1MB, APPROVE_RUNFalse/privateCPUInternetON. Immutable1,163,536,969
+  byteassetstaging useshardlinks, checksums/allowlist, no key/sourceanswers;
+  archivefiles uploaded asopaque.bin to prevent Kaggleautomaticunpacking.
+  Datasetprivateinventoryverification precedes guardednotebooksubmission.
+  Publication scripts start_nim_rich_publication.ps1/publish_nim_rich_assets.py;
+  compactlog PUBLICATION.log. Userownsuploadmonitoring. Source/mainpublication
+  andlongassettransferprepared; remoteacceptance/resultspending, no claimdone.
+  Imagesreuse toolversions/SYSTEM_V2/privateoracle/modelbudgets; onlyhosttransport
+  differs(KVM/TCGversusWindowsWHPX), recorded explicitly. Fulltools/S4 gates
+  beforeAPI; perbinaryoracle/publicsolve andadaptergates beforeepisodes.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -5164,6 +5248,12 @@ I-014 | 2026-10-11 | Codex | Compare repeated trials on disjoint clean task
       reliability beyond one easy ELF family; cost: bounded future pilot;
       status: backlog, no extra runs authorized. If429 persists, implement
       shared pacing using observed provider signals rather than guessed quota.
+I-015 | 2026-10-11 | Codex | Use matched Kaggle pilot timings and disjoint
+      clean task families to set capability eligibility before freeze; screen
+      additional open-weight NIM families cheaply, retain historical7B/14B
+      calibration without claiming allT4-fit models incapable. Value: diverse
+      defensible roster, avoid outcome-basedselection. Status: backlog; current
+      launch only verifies existing threeELFs/fourprofiles. No newmodel sweep.
 (Add ideas here freely; promote to a Decision only when committed.)
 
 ---------------------------------------------------------------------
