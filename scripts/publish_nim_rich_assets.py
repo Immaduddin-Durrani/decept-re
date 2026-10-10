@@ -13,6 +13,19 @@ sys.path.insert(0, str(ROOT / "src"))
 STAGING = ROOT / "data/nim-rich-kaggle-publication"
 
 
+def validate_metadata(metadata):
+    reference = metadata.get("id", "")
+    parts = reference.split("/")
+    title = metadata.get("title", "")
+    if len(parts) != 2 or not parts[0] or not 6 <= len(parts[1]) <= 50:
+        raise ValueError("Dataset slug must contain 6-50 characters")
+    if not 6 <= len(title) <= 50:
+        raise ValueError("Dataset title must contain 6-50 characters")
+    licenses = metadata.get("licenses", [])
+    if len(licenses) != 1 or not licenses[0].get("name"):
+        raise ValueError("Exactly one named dataset license is required")
+
+
 def owned_dataset_exists(api, reference):
     """Use the authenticated private inventory, not missing-dataset HTTP codes."""
     for page in range(1, 51):
@@ -27,6 +40,12 @@ def owned_dataset_exists(api, reference):
 
 
 def ensure_dataset(api, assets, reference):
+    metadata_path = assets / "dataset-metadata.json"
+    if metadata_path.exists():
+        metadata = json.loads(metadata_path.read_bytes())
+        validate_metadata(metadata)
+        if metadata["id"] != reference:
+            raise ValueError("Dataset metadata account/reference mismatch")
     receipt = STAGING / "DATASET_CREATION.json"
     prior = json.loads(receipt.read_bytes()) if receipt.exists() else None
     if prior and prior["dataset"] != reference:
@@ -133,12 +152,13 @@ def main():
         json.dumps(
             {
                 "id": ref,
-                "title": "Decept RE immutable offline richer validation assets v1",
+                "title": "Decept RE offline richer validation assets v1",
                 "licenses": [{"name": "other"}],
             },
             indent=2,
         )
     )
+    validate_metadata(json.loads((STAGING / "assets/dataset-metadata.json").read_bytes()))
     # Explicit allowlist prevents stale staging files from being uploaded.
     manifest = json.loads((STAGING / "assets/ASSET_CHECKSUMS.json").read_bytes())
     if {p.name for p in (STAGING / "assets").iterdir()} != set(manifest) | {
@@ -220,6 +240,7 @@ if __name__ == "__main__":
                 {
                     "status": "publication_failed",
                     "error_type": type(error).__name__,
+                    "detail": str(error)[:160] if type(error) is ValueError else None,
                     "http_status": getattr(getattr(error, "response", None), "status_code", None),
                 }
             ),

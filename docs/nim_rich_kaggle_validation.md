@@ -74,3 +74,9 @@ Set-Location -LiteralPath "D:\Comsec\Project"
 Keep this terminal open for the upload. Ifdatasetprocessing isreported, no
 notebookwasdeployed; reportstatus before repeating. Successfuldeploymentprints
 itsURL andrecordsDEPLOYMENT.json; notebookinference remainsdisabled.
+
+A second pre-upload failure was the55-character title, aboveKaggle's50-character
+limit. Publisher title isnow45characters and metadata isvalidatedbefore any
+receipt/networkoperation. The knownfailedpre-upload receiptwaspreserved as
+DATASET_CREATION.title-failure.json so thesameforegroundcommand can runagain.
+No fileswere uploadedby eitherfailure; no model/notebooksettings changed.

@@ -80,3 +80,19 @@ def test_owned_inventory_paginates_and_fails_closed(tmp_path, monkeypatch):
     api.dataset_list = lambda **k: None
     with pytest.raises(RuntimeError, match="unavailable"):
         module.owned_dataset_exists(api, "owner/new")
+
+
+@pytest.mark.parametrize("length,valid", [(6, True), (50, True), (51, False), (55, False)])
+def test_metadata_title_limits_before_network_calls(tmp_path, monkeypatch, length, valid):
+    module = publisher(tmp_path, monkeypatch)
+    metadata = {"id": "owner/new-dataset", "title": "x" * length, "licenses": [{"name": "other"}]}
+    if valid:
+        module.validate_metadata(metadata)
+    else:
+        (tmp_path / "dataset-metadata.json").write_text(json.dumps(metadata))
+        api = SimpleNamespace(
+            dataset_list=lambda **k: pytest.fail("No API calls for invalid metadata")
+        )
+        with pytest.raises(ValueError, match="title"):
+            module.ensure_dataset(api, tmp_path, "owner/new-dataset")
+        assert not (tmp_path / "DATASET_CREATION.json").exists()

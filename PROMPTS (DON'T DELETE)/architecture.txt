@@ -64,6 +64,13 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     Read this first for orientation, then the full document. This replaces
     stale next-action statements in older chronological status paragraphs.
 
+    Latest publication fix (2026-10-11/F-097): manualretry reachedcreation but
+    KaggleSDK rejected55charactertitle(max50) beforeupload. Title shortened45;
+    metadata validated before anyrequest/receipt, safeValueError detail added.
+    Preserve failedcreationreceipt asDATASET_CREATION.title-failure.json;
+    onlythis knownpre-uploadreceipt cleared, no remotefiles sent.15focusedtests
+    pass. Userreruns sameforegroundcommand; no agentrestart/monitoring.
+
     Publication correction (2026-10-11/F-096): initial publisher failed before
     uploading because Kaggle missingdataset status returned403, not404. Account
     verified; owned20dataset inventory has no newrichvalidation dataset. Fixed
@@ -5220,6 +5227,18 @@ F-096 | 2026-10-11 | Codex | related: nim-kaggle-rich-validation-v1 publisher co
  11publication/Kagglegate tests pass, Ruffpasses; archive/source/inferenceguard
   unchanged. Userrequests uploadcommands and ownsforeground uploadmonitoring;
   norestartbyagent. Actualuploadacceptance/readiness/deployment pending.
+
+F-097 | 2026-10-11 | Codex | related: D-062 / richassetpublisher metadata validation
+  Manualretry ValueError diagnosed from installedofficialSDK dataset_create_new:
+  title55characters exceeded50limit before uploadcontext/network/filetransfer.
+  Slug35characters valid. Title changed to45characters; checktitle/slug/license
+  metadata beforecreationreceipt orremotechecks. SafeValueErrordetail nowlogged.
+  Preserve knownfailedpre-uploadcreation_requested receipt as .title-failure.json,
+  clearonlythisreceipt afterprovingSDKrejectionprecededupload. No partialasset
+  recovery needed, no broadreceiptreset.15publication/validationtests pass,
+  including6/50accepted and51/55rejected beforeAPI/receipt; Ruffpasses.
+  Userrunsuploadforeground, noagentrestart. No guest/notebook/modelconfigchange.
+  Upload/privateinventory/deploymentstillpending; oldfailurelogs preserved.
 
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
