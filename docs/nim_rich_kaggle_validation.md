@@ -80,3 +80,8 @@ limit. Publisher title isnow45characters and metadata isvalidatedbefore any
 receipt/networkoperation. The knownfailedpre-upload receiptwaspreserved as
 DATASET_CREATION.title-failure.json so thesameforegroundcommand can runagain.
 No fileswere uploadedby eitherfailure; no model/notebooksettings changed.
+
+PowerShell progressfix: parentcp1252 couldnotrelay childUTF8 blockbars.
+ASCII-safe progressnowretainspercent/rate, preservescredentialredaction;
+finallycleanup preventsorphanuploader trees. Failedchildrenstopped, no dataset
+published, failedreceiptpreserved .encoding-failure.json. Same manualcommand.

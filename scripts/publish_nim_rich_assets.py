@@ -1,6 +1,7 @@
 """User-monitored upload; one readiness check, then guarded notebook deployment."""
 
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -11,6 +12,33 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 STAGING = ROOT / "data/nim-rich-kaggle-publication"
+
+
+def safe_progress_line(line, secret):
+    line = re.sub(r"https?://\S+\?\S+", "[SIGNED URL REDACTED]", line.replace(secret, "[REDACTED]"))
+    for bar in "█▏▎▍▌▋▊▉":
+        line = line.replace(bar, "#")
+    # The isolated child emits UTF-8, while Windows PowerShell pipes may use
+    # cp1252. ASCII output preserves progress without an encoding exception.
+    return line.encode("ascii", errors="backslashreplace").decode("ascii")
+
+
+def cleanup_child(process):
+    if process.poll() is not None:
+        return
+    if os.name == "nt":
+        # A venv launcher may spawn the actual interpreter: stop this Popen
+        # tree only, never other Python uploads or unrelated user processes.
+        subprocess.run(
+            ["taskkill", "/PID", str(process.pid), "/T", "/F"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=10,
+            check=False,
+        )
+    else:
+        process.terminate()
+        process.wait(timeout=10)
 
 
 def validate_metadata(metadata):
@@ -219,14 +247,12 @@ def main():
             encoding="utf-8",
             errors="replace",
         )
-        for line in process.stdout:
-            line = re.sub(
-                r"https?://\S+\?\S+",
-                "[SIGNED URL REDACTED]",
-                line.replace(credentials.token, "[REDACTED]"),
-            )
-            print(line, end="", flush=True)
-        code = process.wait()
+        try:
+            for line in process.stdout:
+                print(safe_progress_line(line, credentials.token), end="", flush=True)
+            code = process.wait()
+        finally:
+            cleanup_child(process)
         if code:
             raise RuntimeError("Publication stopped; see safe output above")
 

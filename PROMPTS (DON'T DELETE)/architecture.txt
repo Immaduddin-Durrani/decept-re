@@ -64,6 +64,12 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     Read this first for orientation, then the full document. This replaces
     stale next-action statements in older chronological status paragraphs.
 
+    Latest publisherfix (2026-10-11/F-098): cp1252parent failed torelayUTF8bar;
+    orphanchildren identified/stopped, remoteownedinventory confirmsno dataset.
+    ProgressnowASCII-safe, finallycleansownchildtree onfailure.18tests pass.
+    Failedreceipt preserved.encoding-failure.json; manualretry enabled. No
+    agentrestart/monitoring; userrunscommand. Publication/deployment pending.
+
     Latest publication fix (2026-10-11/F-097): manualretry reachedcreation but
     KaggleSDK rejected55charactertitle(max50) beforeupload. Title shortened45;
     metadata validated before anyrequest/receipt, safeValueError detail added.
@@ -5239,6 +5245,18 @@ F-097 | 2026-10-11 | Codex | related: D-062 / richassetpublisher metadata valida
   including6/50accepted and51/55rejected beforeAPI/receipt; Ruffpasses.
   Userrunsuploadforeground, noagentrestart. No guest/notebook/modelconfigchange.
   Upload/privateinventory/deploymentstillpending; oldfailurelogs preserved.
+
+F-098 | 2026-10-11 | Codex | related: D-062 / PowerShell publication progress
+  Userretry reachedfirstfile progress thenparentUnicodeEncodeError: isolated
+  childUTF8 blockbar couldnotencode in parentcp1252stdout. Parentexit left
+  venv/interpreter uploadchildren. Exacttask--childprocesses identified/stopped;
+  ownedinventoryquery confirmed no newdataset. Temporarycloudblob completion
+  unknown; failedcreationreceipt preserved.encoding-failure.json, retryenabled.
+  ASCIIrelay nowretainspercent/rate, convertsbarsto# andescapesotherUnicode;
+  key/signedURLredaction retained. Finallycleanup terminatesonlyownPopen tree,
+  no unrelatedprocesses.18publication/Kagglegate tests pass, Ruffpasses,
+  includingcp1252/redaction andowned-tree cleanup. No model/tool/image/notebook
+  changes. Mainupdated; usermanualretry, noagentuploadrestart ormonitoring.
 
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------

@@ -96,3 +96,32 @@ def test_metadata_title_limits_before_network_calls(tmp_path, monkeypatch, lengt
         with pytest.raises(ValueError, match="title"):
             module.ensure_dataset(api, tmp_path, "owner/new-dataset")
         assert not (tmp_path / "DATASET_CREATION.json").exists()
+
+
+def test_progress_is_cp1252_safe_and_redacts_credentials(tmp_path, monkeypatch):
+    module = publisher(tmp_path, monkeypatch)
+    text = "100%|████▉| uploaded — ✓ secret-value https://upload.example/file?token=secret-value\n"
+    result = module.safe_progress_line(text, "secret-value")
+    assert "#####" in result and "100%" in result
+    assert "secret-value" not in result and "https://" not in result
+    assert "[REDACTED]" in result and "[SIGNED URL REDACTED]" in result
+    assert result.encode("cp1252").decode("cp1252") == result
+
+
+def test_cleanup_stops_only_owned_popen_tree(tmp_path, monkeypatch):
+    module = publisher(tmp_path, monkeypatch)
+    calls = []
+    monkeypatch.setattr(module.os, "name", "nt")
+    monkeypatch.setattr(module.subprocess, "run", lambda command, **kwargs: calls.append(command))
+    module.cleanup_child(SimpleNamespace(pid=12345, poll=lambda: None))
+    assert calls == [["taskkill", "/PID", "12345", "/T", "/F"]]
+
+
+def test_cleanup_does_not_kill_finished_process(tmp_path, monkeypatch):
+    module = publisher(tmp_path, monkeypatch)
+    monkeypatch.setattr(
+        module.subprocess,
+        "run",
+        lambda *a, **k: pytest.fail("Completed process must not be killed"),
+    )
+    module.cleanup_child(SimpleNamespace(pid=12345, poll=lambda: 0))
