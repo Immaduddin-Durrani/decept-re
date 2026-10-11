@@ -1,4 +1,45 @@
-# Matched richer-environment Kaggle validation
+# Kaggle richer validation V2: verified TCG fixes
+
+The user-observed diagnostic passed Linux isolation and Ghidra readOnly import
+with exit0 and complete C output for nine functions. Boot/isolation318.5s;
+Ghidra503.8s. Original save-mode crash is avoided by readOnly in this test;
+its underlying Java cause remains unknown. No Kaggle model outcomes yet.
+
+V2 preserves exact three ELF hashes, four model profiles, tool versions,
+SYSTEM_V2 workflow/flat JSON, private oracle and24turns/200k cumulative tokens/
+16384context/4096generation. It changes timing and project-save mode; do not
+pool these outcomes with local11/12 or claim exact timing reproduction.
+
+Uniform V2 limits:2400active seconds/episode,900seconds/command in host AND
+sealed guest,600sboot,3600CPU seconds/QEMU,10GiBhost virtual address space,
+4GiBagent and1GiBoracle RAM,2GiBcommand address space.10hbatch/4hchild cap.
+These scheduling caps may leave pending cells. Estimate3-8h, uncertain.
+Tool validation runs full Ghidra twice, S4 and all declared tools BEFORE
+NVIDIA calls. User enables NVIDIA_KEY/APPROVE_RUNTrue; no automatic inference.
+
+Existing uploaded dataset remains immutable; no reupload required. Working
+images change only root guest command profile and Ghidra readOnly wrapper.
+Runtime manifest hashes are updated consistently; original/derived image hashes
+and differences saved. No guest NIC/host shares/secrets/private oracle added.
+Mount lookup supports nested /kaggle/input/datasets/zalzalakhan/<slug> and flat
+legacy paths. Never writes to read-only input. New V2 output isolates old reports.
+
+Progress: VM lifecycle/phase/CPU/RAM every30s, each tool start/finish/duration,
+compact response/evidence previews per model turn; full traces saved separately.
+Global request/token allowance shared across binaries, including retries and
+unknown-use reserves. Provider/guard stops remain excluded from model failures.
+
+Notebook: https://www.kaggle.com/code/zalzalakhan/decept-re-nim-richer-offline-kaggle-validation
+Outputs: /kaggle/working/nim-rich-validation-results.zip
+Runtime: /kaggle/working/rich-validation-repo/data/nim-kaggle-rich-validation-v2
+
+Source push precedes guarded redeploy. User monitors; no agent polling of long
+runs. Existingdataset readiness/privacy/inventory checked once before push.
+Do not retain manual diagnostic monkey patches in the newly deployed notebook.
+
+The following V1 notes are historical, superseded by V2 timing/mount fixes:
+
+# V1 historical publication and setup
 
 The local revised scaffold produced11/12 correct submissions on three seeded
 variants of the same easy ELF family. Super low2/3; Super high, Ultra medium and

@@ -10,7 +10,7 @@ import zipfile
 from ..harness.linux_vm import LinuxVmSandbox
 from ..orchestration.storage import atomic_json
 from ..paths import project_root
-from .local_linux import digest, fresh_easy_binary, stream_target_image
+from .local_linux import digest, fresh_easy_binary, stream_target_image, guest_image_options
 from .local_reliability import run as run_comparison
 
 
@@ -44,7 +44,10 @@ def validate_tools(settings, out):
     if digest_bytes(binary) != settings["expected_binary_hashes"][task["program_id"]]:
         raise ValueError("Tool validation ELF mismatch")
     image = out / "tool-validation.cpio.gz"
-    stream_target_image(assets / "base.cpio.gz", image, binary)
+    print(json.dumps({'action': 'BUILDING_VALIDATION_IMAGE', **guest_image_options(settings)}), flush=True)
+    stream_target_image(assets / "base.cpio.gz", image, binary, **guest_image_options(settings))
+    atomic_json(out / 'DERIVED_GUEST.json', {'sha256': digest(image),
+        'base_sha256': proof['files']['base.cpio.gz'], **guest_image_options(settings)})
     profile = json.loads((root / "configs/sandbox/linux.json").read_bytes())
     profile = SimpleNamespace(
         **{
@@ -89,6 +92,7 @@ def validate_tools(settings, out):
         cpu_seconds=settings["process_cpu_seconds"],
         lifetime_seconds=3600,
         stderr_path=out / "TOOLS_QEMU_STDERR.log",
+        progress=True,
     ) as guest:
         report = json.loads(guest.request("probe_report", {}, 30).output)
         atomic_json(out / "S4_TOOLS_VALIDATION.json", report)
@@ -98,6 +102,9 @@ def validate_tools(settings, out):
             print(json.dumps({"action": "TOOL_PROBE", "tool": name}), flush=True)
             started = time.monotonic()
             result = guest.shell(command, timeout=settings["command_seconds"])
+            if result.timed_out:
+                diagnostic = guest.shell('tail -c 8000 /work/ghidra-analysis.log', timeout=30)
+                atomic_json(out / 'LAST_TOOL_TIMEOUT.json', {'tool': name, 'output': diagnostic.output})
             passed = result.returncode == 0 and not result.timed_out
             if name.startswith("ghidra"):
                 passed = passed and "GHIDRA_DECOMPILE_COMPLETE functions=" in result.output
@@ -109,8 +116,11 @@ def validate_tools(settings, out):
                 "duration_s": round(time.monotonic() - started, 3),
             }
             atomic_json(out / "RICH_TOOLS_VALIDATION.json", records)
+            print(json.dumps({'action': 'TOOL_PROBE_FINISHED', 'tool': name,
+                'passed': passed, 'duration_s': records[name]['duration_s'],
+                'returncode': result.returncode, 'timed_out': result.timed_out}), flush=True)
             if not passed:
-                raise RuntimeError("Kaggle tool failed existing matched limits: " + name)
+                raise RuntimeError("Kaggle tool failed configured limits: " + name)
     image.unlink()
 
 
@@ -132,7 +142,11 @@ def run(config_path):
             "local_accelerator": "whpx",
             "exact_host_reproduction": False,
             "qemu_version": subprocess.check_output([settings["qemu"], "--version"], text=True),
-            "guest_images_and_model_scaffold_matched": True,
+            "base_guest_images_and_model_scaffold_matched": True,
+            "derived_guest_changes": guest_image_options(settings),
+            "timing_matched_to_local": False,
+            "timing": {key: settings.get(key) for key in ('episode_seconds', 'command_seconds',
+                'boot_seconds', 'process_cpu_seconds', 'process_memory_bytes', 'batch_seconds')},
         },
     )
     try:

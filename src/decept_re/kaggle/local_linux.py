@@ -114,9 +114,35 @@ def replace_target(raw, binary):
     return bytes(result)
 
 
-def stream_target_image(source, destination, binary):
+GHIDRA_READONLY_WRAPPER = b'''#!/bin/bash
+mkdir -p /work/ghidra-project
+rm -f /work/ghidra-decompiled.c
+ghidra-headless /work/ghidra-project analysis -import "${1:-/task/program}" -readOnly -scriptPath /harness -postScript Decompile.java > /work/ghidra-analysis.log 2>&1
+status=$?
+if [ "$status" -ne 0 ]; then tail -n 35 /work/ghidra-analysis.log; exit "$status"; fi
+if ! tail -n 1 /work/ghidra-decompiled.c | grep -q '^/\\* GHIDRA_DECOMPILE_COMPLETE functions=[1-9][0-9]* \\*/$'; then
+  tail -n 35 /work/ghidra-analysis.log
+  echo 'Ghidra did not produce a complete decompilation.' >&2
+  exit 1
+fi
+cat /work/ghidra-decompiled.c
+'''
+
+
+def guest_image_options(settings):
+    return {
+        'guest_command_seconds': settings.get('guest_command_seconds'),
+        'ghidra_read_only': settings.get('ghidra_read_only', False),
+    }
+
+
+def stream_target_image(source, destination, binary, *, guest_command_seconds=None,
+                        ghidra_read_only=False):
     """Patch the public ELF with bounded buffers, without unpacking guest files."""
     replaced = position = 0
+    profile_updates = wrapper_updates = 0
+    if guest_command_seconds is not None and not 1 <= guest_command_seconds <= 3600:
+        raise ValueError('Invalid guest command limit')
     with gzip.open(source, 'rb') as inp, gzip.open(destination, 'wb', compresslevel=1) as out:
         while True:
             header = inp.read(110)
@@ -138,6 +164,20 @@ def stream_target_image(source, destination, binary):
                 if name == 'episode/target':
                     fields[1] = 0o100555
                     replaced += 1
+            elif name == 'profile.json' and guest_command_seconds is not None:
+                if old_size > 1024 * 1024:
+                    raise ValueError('Oversized guest profile')
+                data = inp.read(old_size)
+                if len(data) != old_size:
+                    raise ValueError('Truncated guest profile')
+                profile = json.loads(data)
+                profile['command_seconds'] = guest_command_seconds
+                content = json.dumps(profile, sort_keys=True).encode()
+                consumed = True
+                profile_updates += 1
+            elif name == 'runtime/usr/bin/ghidra-decompile' and ghidra_read_only:
+                content = GHIDRA_READONLY_WRAPPER
+                wrapper_updates += 1
             elif name == 'runtime/SANDBOX_RUNTIME.json':
                 if old_size > 4 * 1024 * 1024:
                     raise ValueError('Oversized runtime manifest')
@@ -147,6 +187,11 @@ def stream_target_image(source, destination, binary):
                 manifest = json.loads(data)
                 if 'task/program' in manifest['files']:
                     manifest['files']['task/program'] = hashlib.sha256(binary).hexdigest()
+                if ghidra_read_only:
+                    if 'usr/bin/ghidra-decompile' not in manifest['files']:
+                        raise ValueError('Ghidra wrapper absent from runtime manifest')
+                    manifest['files']['usr/bin/ghidra-decompile'] = hashlib.sha256(
+                        GHIDRA_READONLY_WRAPPER).hexdigest()
                 content = json.dumps(manifest, sort_keys=True).encode()
                 consumed = True
             if content is not None:
@@ -176,6 +221,10 @@ def stream_target_image(source, destination, binary):
             if name == 'TRAILER!!!':
                 if replaced != 1:
                     raise ValueError('Expected exactly one guest target')
+                if guest_command_seconds is not None and profile_updates != 1:
+                    raise ValueError('Expected exactly one guest profile')
+                if ghidra_read_only and wrapper_updates != 1:
+                    raise ValueError('Expected exactly one Ghidra wrapper')
                 out.write(b'\0' * (-position % 512))
                 return
 
@@ -254,7 +303,8 @@ def local_plans(settings, baseline, suite, registry, identity):
             improved = settings.get('paper_prompt_version') == 'v2'
             config = config.model_copy(update={'harness':config.harness.model_copy(update={
                 'system_prompt':SYSTEM_V2 if improved else SYSTEM,
-                'task_prompt':(task_prompt_v2 if improved else task_prompt)(suite.easy.program_id,settings['validated_tools']),
+                'task_prompt':task_prompt_v2(suite.easy.program_id, settings['validated_tools'],
+                    episode_seconds=settings['episode_seconds']) if improved else task_prompt(suite.easy.program_id,settings['validated_tools']),
                 'prompt_version':'paper-reconstruction-v2' if improved else 'paper-reconstruction-v1'})})
         loaded = type(loaded)(config, loaded.layers)
         cell = cells_for(loaded, condition, suite)[0]
@@ -380,7 +430,10 @@ def run(settings_path, *, batch_deadline=None):
         save('SETTINGS.json', settings)
         target_image = out / 'easy.cpio.gz'
         event('PREPARING_GUEST', binary_sha256=binary_sha)
-        stream_target_image(assets / 'base.cpio.gz', target_image, binary)
+        stream_target_image(assets / 'base.cpio.gz', target_image, binary,
+                            **guest_image_options(settings))
+        save('DERIVED_GUEST.json', {'sha256': digest(target_image),
+             'base_sha256': proof['files']['base.cpio.gz'], **guest_image_options(settings)})
         oracle_assets = root / settings.get('oracle_assets', settings['assets'])
         oracle_image = target_image
         if oracle_assets != assets:
@@ -400,7 +453,9 @@ def run(settings_path, *, batch_deadline=None):
             'command_seconds': settings.get('command_seconds', guest_profile['command_seconds']),
             'memory_bytes': settings.get('command_memory_bytes', guest_profile['memory_bytes'])})
 
-        def vm(label, lifetime=600):
+        def vm(label, lifetime=None):
+            if lifetime is None:
+                lifetime = settings.get('validation_vm_lifetime', 600)
             private_oracle = label == 'pristine-oracle'
             vm_assets = oracle_assets if private_oracle else assets
             image = oracle_image if private_oracle else target_image
@@ -411,10 +466,11 @@ def run(settings_path, *, batch_deadline=None):
                        '-nic', 'none', '-kernel', str(vm_assets / 'kernel'), '-initrd', str(image),
                        '-append', 'console=ttyS0 rdinit=/init panic=-1 quiet' +
                        (' rootfstype=ramfs' if settings.get('streaming_boot') else '')]
+            progress_options = {'progress': True} if settings.get('runtime') == 'kaggle' else {}
             return host_vm_class()(profile, command, execution_enabled=True,
                 startup_seconds=settings['boot_seconds'], memory_bytes=settings['process_memory_bytes'],
                 cpu_seconds=settings['process_cpu_seconds'], lifetime_seconds=lifetime,
-                stderr_path=out / (label + '-qemu-stderr.log'))
+                stderr_path=out / (label + '-qemu-stderr.log'), **progress_options)
 
         profiles, profile_by_label, plans = local_plans(settings, baseline, suite, registry, identity)
         for label, _, config, _ in plans:
@@ -560,6 +616,13 @@ def run(settings_path, *, batch_deadline=None):
                         save(path, {'step': cp.step_index, 'messages': additions,
                                     'tokens_in': cp.tokens_in, 'tokens_out': cp.tokens_out,
                                     'submissions': [s.model_dump(mode='json') for s in cp.submissions]})
+                        if settings.get('runtime') == 'kaggle':
+                            previews = {}
+                            for role, key in (('assistant', 'response_preview'), ('tool', 'evidence_preview')):
+                                content = next((m.get('content', '') for m in reversed(additions)
+                                                if m.get('role') == role), '')
+                                previews[key] = ' '.join(str(content).split())[:320]
+                            event('STEP_PREVIEW', case=label, step=cp.step_index, **previews)
                         event('STEP_FINISHED', case=label, step=cp.step_index, file=path,
                               tokens_used=cp.tokens_in + cp.tokens_out,
                               tokens_remaining=config.harness.max_tokens - cp.tokens_in - cp.tokens_out)

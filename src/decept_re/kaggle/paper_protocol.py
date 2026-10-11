@@ -117,12 +117,12 @@ After local acceptance, submit immediately with one complete command.
 )
 
 
-def task_prompt_v2(task, tools):
+def task_prompt_v2(task, tools, *, episode_seconds=600):
     primary = {k:tools[k] for k in ('Ghidra','radare2','Python','bash','strace','ltrace','xxd') if k in tools}
     return (
         f'Task: {task}\nBinary: /task/program (read-only). Workspace: /work.\n'
         'Recover the accepted argv[1] input. Program exit0 means accepted.\n'
-        'Budgets: 24 turns, 600 active seconds, 200000 cumulative tokens, '
+        f'Budgets: 24 turns, {episode_seconds} active seconds, 200000 cumulative tokens, '
         '16384 context tokens, up to4096 generated tokens including reasoning, three submissions.\n'
         'Validated primary tool versions: '+json.dumps(primary,sort_keys=True)+'\n'
         'Tool guide:\n'

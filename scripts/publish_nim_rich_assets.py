@@ -222,7 +222,7 @@ def main():
     target.mkdir(exist_ok=True)
     shutil.copyfile(notebook, target / notebook.name)
     metadata = {
-        "id": username + "/decept-re-nim-rich-kaggle-validation",
+        "id": username + "/decept-re-nim-richer-offline-kaggle-validation",
         "title": "Decept RE NIM richer offline Kaggle validation",
         "code_file": notebook.name,
         "language": "python",

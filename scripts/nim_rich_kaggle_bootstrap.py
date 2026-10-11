@@ -30,16 +30,21 @@ def restore_source(blob, destination):
             path.write_bytes(archive.read(member))
 
 
+def find_assets(input_root=Path('/kaggle/input')):
+    slug = 'decept-re-rich-validation-assets-v1'
+    for source in (input_root / 'datasets/zalzalakhan' / slug, input_root / slug):
+        if source.is_dir():
+            return source
+    raise RuntimeError('Attach the private rich-validation assets dataset; no API calls started')
+
+
 def run(blob, manifest, *, requests_available):
     work = Path("/kaggle/working")
     root = work / "rich-validation-repo"
     restore_source(blob, root)
     sys.path.insert(0, str(root / "src"))
-    source = Path("/kaggle/input") / "decept-re-rich-validation-assets-v1"
-    if not source.is_dir():
-        raise RuntimeError(
-            "Attach the private rich-validation assets dataset; no API calls started"
-        )
+    source = find_assets()
+    print(json.dumps({'action': 'VERIFYING_INPUT_ASSETS', 'path': str(source)}), flush=True)
     for name, expected in manifest.items():
         path = source / name
         if path.stat().st_size != expected["bytes"]:
@@ -85,7 +90,7 @@ def run(blob, manifest, *, requests_available):
     if not shutil.which("qemu-system-x86_64"):
         subprocess.run(["apt-get", "update", "-qq"], check=True, timeout=180)
         subprocess.run(
-            ["apt-get", "install", "-y", "-qq", "qemu-system-x86"], check=True, timeout=300
+            ["apt-get", "install", "-y", "-qq", "--no-install-recommends", "qemu-system-x86"], check=True, timeout=300
         )
     settings = json.loads((root / "configs/nim_kaggle_rich_validation.json").read_bytes())
     for key in ("assets", "oracle_assets", "archive"):

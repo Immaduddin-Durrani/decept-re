@@ -2,14 +2,14 @@
   "accelerator": "tcg",
   "archive": "ASSET_ROOT/base-elf.zip",
   "assets": "ASSET_ROOT/rich",
-  "batch_seconds": 14400,
-  "boot_seconds": 420,
+  "batch_seconds": 36000,
+  "boot_seconds": 600,
   "command_memory_bytes": 2147483648,
-  "command_seconds": 240,
+  "command_seconds": 900,
   "context_tokens": 16384,
   "continue_after_provider_stop": true,
   "download_cache": "data/nim-local-linux/paper-rich-v1/downloads",
-  "episode_seconds": 600,
+  "episode_seconds": 2400,
   "episode_steps": 24,
   "expected_binary_hashes": {
     "easy-fresh-001": "93e64606f2d7d44edba4c2459dfb14ba933e70adeaa8cfa2fbf7dae8eb36e6c3",
@@ -37,11 +37,11 @@
   "oracle_assets": "ASSET_ROOT/oracle",
   "oracle_memory_mb": 1024,
   "original_assets": "data/nim-local-linux/assets/nim-matrix-8bc3b680f1915239/recovery",
-  "output": "data/nim-kaggle-rich-validation",
+  "output": "data/nim-kaggle-rich-validation-v2",
   "paper_environment": true,
   "paper_prompt_version": "v2",
-  "process_cpu_seconds": 480,
-  "process_memory_bytes": 6442450944,
+  "process_cpu_seconds": 3600,
+  "process_memory_bytes": 10737418240,
   "profiles": [
     {
       "budget": 200000,
@@ -193,7 +193,11 @@
     "strace": "6.13",
     "xxd": "9.1"
   },
-  "version": "nim-kaggle-rich-validation-v1",
+  "version": "nim-kaggle-rich-validation-v2-tcg",
   "runner": "decept_re.kaggle.local_reliability",
-  "runtime": "kaggle"
+  "runtime": "kaggle",
+  "child_batch_seconds": 14400,
+  "guest_command_seconds": 900,
+  "ghidra_read_only": true,
+  "validation_vm_lifetime": 1800
 }

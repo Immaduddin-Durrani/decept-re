@@ -60,9 +60,39 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     retrieve only the small reports needed for review or debugging.
 
 ---------------------------------------------------------------------
+0.9 Kaggle input immutability (mandatory user constraint, F-100):
+    Attached datasets under /kaggle/input are read-only. Resolve actual mounts;
+    never write or create links there. Modifications must use separate copies
+    or derived assets under /kaggle/working, with runtime paths updated to them.
+    A working symlink to an input is only for read-only reuse, not edits.
+
 0.8 CONTINUATION HANDOFF - CURRENT STATE (updated 2026-10-11)
     Read this first for orientation, then the full document. This replaces
     stale next-action statements in older chronological status paragraphs.
+
+    Latest Kaggle status (2026-10-11/F-099/D-063): uploaded private dataset
+    and notebook publication succeeded. User diagnostics confirm real Linux
+    isolation and Ghidra full decompilation on Kaggle TCG: exit0, functions9,
+    Ghidra503.8s, boot/isolation318.5s. No model episodes tested on Kaggle yet.
+    Earlier missing-input, host address-space/CPU, nested240s guest timeout,
+    plain-Java probe and unavailable timeout utility failures were setup issues.
+    Ghidra reached complete C output but crashed saving its temporary project;
+    readOnly import avoided that crash in the subsequent validated run.
+    V2 uses same pinned base images/threeELFs/fourprofiles, with derived guest
+    profile900s + readOnly wrapper, updated runtime hashes and derived SHA.
+    Actual budget text2400s;24turns/200k/16kcontext/4096generation unchanged.
+    Command900s/2GiB, guest4GiB, host10GiB virtualAS/3600CPU/600sboot;
+    batch10h/perbinary4h. Declared timing/procedure adjustment, not an exact
+    reproduction or pooled local/Kaggle outcome. New output path preserves v1.
+    Mount resolver handles /kaggle/input/datasets/zalzalakhan/<slug> and legacy
+    flat mount without writing into read-only input. VM CPU/RAM30s heartbeat,
+    tool start/finish and bounded step previews added.65 regressions pass.
+    Done: user-observed Ghidra/S4 diagnostic, integration/config/provenance
+    changes. Pending: updated source push/guarded redeploy, full gates including
+    repeated Ghidra, twelve model outcomes and comparison. No dataset reupload:
+    existing immutable base reused; patches applied only to working images.
+    ETA3-8hours uncertain,10h scheduling cap; user owns all long monitoring.
+    Earlier publisher paragraphs below are historical and superseded here.
 
     Latest publisherfix (2026-10-11/F-098): cp1252parent failed torelayUTF8bar;
     orphanchildren identified/stopped, remoteownedinventory confirmsno dataset.
@@ -3330,6 +3360,30 @@ D-062 | 2026-10-11 | Codex | ACTIVE, user authorized | related: nim-kaggle-rich-
   no extra turn onlyfor failed cell. Futuremodelroster screened by uniform
   predefined capability/compatibility gates, not assumedsizeincapability.
 
+D-063 | 2026-10-11 | Codex | ACTIVE, user authorized | related: nim-kaggle-rich-validation-v2-tcg
+  Supersedes D-062 only for Kaggle timing and project-save procedure. TCG
+  diagnostic boot318.5s/Ghidra503.8s proves old240scommand/600sepisode caps
+  hinder usable richer tools. Adopt uniformly for all twelve cells:900scommand
+  in BOTH host and guest,2400sactiveepisode,600sboot,3600sQEMUCPU,10GiBhost
+  virtualAS; guest4GiB/oracle1GiB/command2GiB retained.10hglobal and4hchild
+  scheduling caps; may leave pending cells, no fabricated completion.
+  Ghidra readOnly import retains full analysis/Decompile.java/C output and
+  avoids observed project-save NullPointerException. Update only trusted
+  derived wrapper/profile, rehash runtime manifest and record derived-imageSHA;
+  authenticate original immutable images before derivation. Never bypass S4.
+  No network, mounts, private hints, answer changes or tool removal introduced.
+  Uniform24turn/200ktoken/16384context/4096output caps and model profiles,
+  neutralSYSTEM_V2/JSON protocol preserved; task prompt reports2400s honestly.
+  Same exact3ELF hashes; local results kept separate. Combined platform/timing/
+  save-mode change prevents exact matched or isolated causal claims; no freeze.
+  Existing dataset reused without reupload; nested/flat mounts resolved read-only.
+  Shared request/token ledger enforces user cap across all3children and retries.
+  Compact30sVM CPU/RAM/phase progress, tool duration/status and bounded step
+  response/evidence previews; full traces preserved, credential redaction kept.
+  Tests verify derived profile, wrapper hash consistency, original preservation,
+  actual budget prompt/mounts, existing isolation/protocol/retry contracts.
+  Deploy privateCPU with APPROVE_RUNFalse, user enables key/runs/monitors.
+
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -5258,6 +5312,40 @@ F-098 | 2026-10-11 | Codex | related: D-062 / PowerShell publication progress
   includingcp1252/redaction andowned-tree cleanup. No model/tool/image/notebook
   changes. Mainupdated; usermanualretry, noagentuploadrestart ormonitoring.
 
+F-099 | 2026-10-11 | Codex | related: nim-kaggle-rich-validation-v2-tcg / D-063
+  Uploaded assets accepted/private inventory verified; notebook URL actually
+  resolved decept-re-nim-richer-offline-kaggle-validation. Runtime dataset uses
+  nested /kaggle/input/datasets/zalzalakhan/decept-re-rich-validation-assets-v1.
+  User diagnostic reports saved in attachments; latest dfa5ae11-148f-4f1b-9712-
+  7f00ecf374c0. Initial6GiBQEMUAS failed initrd mmap;10GiB allowed boot.
+  QEMU480CPU hardcap strongly implicated in VMkill;3600CPU retained VM alive.
+  Changing hostcommand900 alone left sealed guest240s limit, requiring derived
+  profile update. PlainJava probe reserved1GiBcompressedclass space; existing
+  bounded Ghidra JAVA_TOOL_OPTIONS succeeded. Diagnostic timeout utility was
+  absent; removed test-only invocation, no missing declaredtool inference.
+  Original Ghidra completed analysis/decompile9functions at522.1s but exited1
+  with NPE in DBRecord/IndexedLocalFileSystem while saving project. Cause of
+  underlying Java error remains unknown; no confirmed TCG/JIT bug claim.
+  readOnly import run: boot/S4pass318.5s, boundedJavaexit0/4s, Ghidraexit0/
+  503.8s, complete9functions; deprecation/hostname warnings nonfatal. Runtime
+  memory ~6.2GiB RSS;10GiB is virtualaddress ceiling, not guestphysical RAM.
+  This proves tested Ghidra/TCG operation and isolation, not future tool or
+  model reliability. No Kaggle model outcomes yet. Main integration has65
+  focused regressions passing; live repeatedGhidra/alltools/12cells pending.
+  New outputnim-kaggle-rich-validation-v2; preserve prior small reports/logs.
+  No new dependencies/assets upload; no model-specific rescue or score change.
+
+F-100 | 2026-10-11 | Codex | user-mandated standing constraint | related: D-063
+  Kaggle attached dataset inputs are read-only under /kaggle/input. Actual
+  mount may be nested datasets/<owner>/<slug> or legacy flat<slug>; resolve
+  and validate before use rather than assuming one layout. No edits, writes
+  or new symlinks inside /kaggle/input. If uploaded assets need modification,
+  copy or derive them into /kaggle/working and point runtime code there.
+  Symlinks created under working can reference immutable input for read-only
+  reuse; they do NOT make the target writable. Use separate derived files
+  for actual edits, preserve uploaded originals/checksums and record derived
+  hashes/settings. Applies to all future Kaggle notebooks and assistants.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -5313,6 +5401,12 @@ I-015 | 2026-10-11 | Codex | Use matched Kaggle pilot timings and disjoint
       calibration without claiming allT4-fit models incapable. Value: diverse
       defensible roster, avoid outcome-basedselection. Status: backlog; current
       launch only verifies existing threeELFs/fourprofiles. No newmodel sweep.
+I-016 | 2026-10-11 | Codex | Measure cold/warm Ghidra cost under TCG and
+      hardware acceleration before study freeze; consider efficient immutable
+      runtime verification only with equivalent integrity guarantees. Value:
+      distinguish setup/analysis time from model capability; cost: bounded
+      future profiling. Status: backlog; current V2 preserves fresh isolation
+      and full verification, no cached task-specific decompilation for agents.
 (Add ideas here freely; promote to a Decision only when committed.)
 
 ---------------------------------------------------------------------

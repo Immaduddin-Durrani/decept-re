@@ -34,9 +34,20 @@ def prepare_assets():
         ROOT
         / "data/kaggle-pilot-results/nim-easy-positive-v4-review/nim-matrix-8bc3b680f1915239/nim-matrix-results.zip"
     )
-    with zipfile.ZipFile(base) as original, zipfile.ZipFile(assets / "base-elf.bin", "w") as dest:
-        for name in ("binaries/linux-positive-easy-001/program", "BASELINE_BINARY_IDENTITY.json"):
-            dest.writestr(name, original.read(name))
+    names = ("binaries/linux-positive-easy-001/program", "BASELINE_BINARY_IDENTITY.json")
+    # Preserve already-uploaded bytes, including ZIP timestamps, on notebook rebuild.
+    with zipfile.ZipFile(base) as original:
+        target = assets / 'base-elf.bin'
+        if target.exists():
+            with zipfile.ZipFile(target) as existing:
+                if set(existing.namelist()) != set(names) or any(
+                    existing.read(name) != original.read(name) for name in names
+                ):
+                    raise ValueError('Existing public ELF asset differs; do not silently replace uploaded assets')
+        else:
+            with zipfile.ZipFile(target, 'w') as dest:
+                for name in names:
+                    dest.writestr(name, original.read(name))
     manifest = {}
     for path in sorted(assets.iterdir()):
         if path.name in ("dataset-metadata.json", "ASSET_CHECKSUMS.json"):
@@ -97,16 +108,18 @@ else:
     namespace['run'](source,ASSET_MANIFEST,requests_available=REQUESTS_AVAILABLE)
 """
     ast.parse(code)
-    description = """# Matched richer-environment Kaggle validation
+    description = """# Richer-environment Kaggle validation with TCG timing adjustments
 Private CPU-only notebook. Enable NVIDIA_KEY in Secrets, Internet ON, Accelerator None.
 Set APPROVE_RUN=True to run. REQUESTS_AVAILABLE=330 is a run cap, not a claimed remaining balance.
-Same three ELF hashes, offline guest images/tools, neutral v2 prompt, formatting choices and private scoring as the local comparison.
-Super low/high and Ultra medium/high: 12 independent fresh episodes. Each: 24 turns, 600 active seconds, 200k cumulative tokens, 16,384 context, 4,096 generation. Super reasoning subset 2,048; Ultra unsupported subset omitted.
-4GiB guest, separate 1GiB oracle, commands240s/2GiB, no guest network/shares. Hosted API calls occur only on the trusted host. HTTP429/5xx bounded retries, 120s total backoff; one request-timeout retry, 180s request cap.
-Kaggle host acceleration differs from local WHPX: KVM if available, otherwise explicitly recorded TCG. Exact host/timing reproduction is not claimed. Real isolation, Ghidra decompilation twice and other tool gates precede model calls. Gate failure produces diagnostics and no capability conclusion.
-Estimate:90–180 minutes if tool gates pass; four-hour scheduling ceiling including startup, each binary up to one hour. Slow software emulation can fail existing limits; no automatic limit increase.
-Download nim-rich-validation-results.zip after completion/failure. This is cross-platform pilot validation, not a frozen deception experiment. Same-filesystem reruns skip completed identical rows; new sessions need separate recovery review.
+Same three ELF hashes, tool versions, neutral v2 workflow/JSON protocol and private scoring as local. Timing and Ghidra project-save mode differ, so this is adjusted cross-platform validation.
+Super low/high and Ultra medium/high: 12 independent episodes. Each: 24 turns, 2400 active seconds, 200k cumulative tokens, 16384 context, 4096 generation. Super reasoning subset 2048; Ultra unsupported subset omitted.
+4GiB guest, separate 1GiB oracle, commands900s/2GiB, no guest network/shares. Derived guest profile900s and readOnly Ghidra wrapper are hash-recorded; uploaded base images remain pinned and unchanged. Model prompt reports the actual time allowance.
+QEMU host:10GiB address-space ceiling,3600 CPU seconds,600s boot cap. Host API request180s; HTTP429/5xx retries capped at120s total backoff, one timeout retry. Guest credentials and private oracle remain inaccessible.
+KVM if available, otherwise recorded TCG. Real isolation, Ghidra full decompilation twice and other tool gates precede model requests. Live VM CPU/RAM heartbeats and tool start/finish records explain progress; episode traces retain full evidence.
+Estimate:3-8hours, uncertain under TCG;10-hour batch cap,4-hour per-binary scheduling cap. Caps can leave pending cells; do not score infrastructure interruptions as model failure.
+Download nim-rich-validation-results.zip after completion/failure. Local11/12 remains a separate calibration result. This is not a frozen deception experiment. Same-filesystem identical reruns can skip completed rows; new sessions need recovery review.
 """
+
     nb = {
         "nbformat": 4,
         "nbformat_minor": 5,

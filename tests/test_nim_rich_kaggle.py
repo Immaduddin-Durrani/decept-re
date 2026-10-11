@@ -85,18 +85,89 @@ def test_matched_twelve_cells_preserve_model_settings_and_hashes():
         "context_tokens",
         "generation_tokens",
         "episode_steps",
-        "episode_seconds",
         "reasoning_tokens",
         "reserve_context_output",
         "request_timeout",
         "provider_retry",
         "memory_mb",
         "oracle_memory_mb",
-        "command_seconds",
         "command_memory_bytes",
     ):
         assert local[key] == kaggle[key], key
+    assert kaggle['episode_seconds'] == 2400
+    assert kaggle['command_seconds'] == kaggle['guest_command_seconds'] == 900
+    assert kaggle['ghidra_read_only'] is True
+    assert kaggle['child_batch_seconds'] == 14400 and kaggle['batch_seconds'] == 36000
     assert sum(len(child_settings(kaggle, t)["profiles"]) for t in kaggle["fresh_tasks"]) == 12
+
+
+def test_asset_mount_paths_and_missing_dataset(tmp_path):
+    module = load_bootstrap()
+    slug = 'decept-re-rich-validation-assets-v1'
+    old = tmp_path / slug
+    old.mkdir()
+    assert module.find_assets(tmp_path) == old
+    nested = tmp_path / 'datasets/zalzalakhan' / slug
+    nested.mkdir(parents=True)
+    assert module.find_assets(tmp_path) == nested
+    with pytest.raises(RuntimeError, match='Attach'):
+        module.find_assets(tmp_path / 'missing')
+
+
+def test_runtime_prompt_reports_adjusted_time():
+    from decept_re.kaggle.paper_protocol import task_prompt_v2
+    assert '2400 active seconds' in task_prompt_v2('task', {}, episode_seconds=2400)
+    assert '600 active seconds' in task_prompt_v2('task', {})
+
+
+def test_guest_amendments_preserve_integrity_and_private_boundary(tmp_path):
+    import gzip
+    import hashlib
+    from decept_re.kaggle.local_linux import stream_target_image, GHIDRA_READONLY_WRAPPER
+
+    def entry(name, data):
+        encoded = name.encode() + b'\0'
+        fields = [1, 0o100555, 0, 0, 1, 0, len(data), 0, 0, 0, 0, len(encoded), 0]
+        result = b'070701' + ''.join(f'{v:08x}' for v in fields).encode() + encoded
+        result += b'\0' * (-len(result) % 4)
+        result += data
+        return result + b'\0' * (-len(result) % 4)
+
+    original_profile = {'command_seconds': 240, 'memory_bytes': 2147483648, 'processes': 64}
+    entries = {
+        'profile.json': json.dumps(original_profile).encode(),
+        'episode/target': b'old',
+        'runtime/task/program': b'old',
+        'runtime/usr/bin/ghidra-decompile': b'original',
+        'runtime/SANDBOX_RUNTIME.json': json.dumps({'schema_version': 1, 'files': {
+            'task/program': hashlib.sha256(b'old').hexdigest(),
+            'usr/bin/ghidra-decompile': hashlib.sha256(b'original').hexdigest()}}).encode(),
+        'TRAILER!!!': b'',
+    }
+    source, target = tmp_path/'base.gz', tmp_path/'derived.gz'
+    source.write_bytes(gzip.compress(b''.join(entry(n, d) for n, d in entries.items())))
+    before = source.read_bytes()
+    stream_target_image(source, target, b'new-elf', guest_command_seconds=900, ghidra_read_only=True)
+    data = gzip.decompress(target.read_bytes())
+    parsed, offset = {}, 0
+    while True:
+        fields = [int(data[offset+6+i*8:offset+14+i*8],16) for i in range(13)]
+        name = data[offset+110:offset+110+fields[11]-1].decode()
+        start = offset+110+fields[11]
+        start += -start % 4
+        parsed[name] = data[start:start+fields[6]]
+        offset = start+fields[6]
+        offset += -offset % 4
+        if name == 'TRAILER!!!':
+            break
+    assert source.read_bytes() == before
+    assert json.loads(parsed['profile.json']) == {**original_profile, 'command_seconds':900}
+    assert parsed['runtime/usr/bin/ghidra-decompile'] == GHIDRA_READONLY_WRAPPER
+    manifest = json.loads(parsed['runtime/SANDBOX_RUNTIME.json'])['files']
+    for name, digest in manifest.items():
+        assert hashlib.sha256(parsed['runtime/'+name]).hexdigest() == digest
+    assert b'-readOnly' in GHIDRA_READONLY_WRAPPER
+    assert parsed['episode/target'] == b'new-elf'
 
 
 @pytest.mark.parametrize("name", ["../escape.py", "D:/escape.py", "src\\escape.py"])

@@ -13,7 +13,7 @@ def child_settings(settings, task):
     child.pop('runner', None)
     child.pop('fresh_tasks')
     child.update(fresh_task=task, output=settings['output']+'/'+task['program_id'],
-                 batch_seconds=3600, max_requests=110, max_api_tokens=850000)
+                 batch_seconds=settings.get('child_batch_seconds', 3600), max_requests=110, max_api_tokens=850000)
     profiles = settings.get('task_profiles',{}).get(task['program_id'],settings['profiles'])
     child['profiles'] = [{**profile, 'id':task['program_id']+'-'+profile['id']} for profile in profiles]
     return child
@@ -59,6 +59,11 @@ def run(path, *, batch_deadline=None):
     if identity_path.exists() and json.loads(identity_path.read_bytes()) != identity:
         raise ValueError('Reliability source/config identity changed; use new output')
     atomic_json(identity_path, identity)
+    if settings.get('runtime') == 'kaggle':
+        ledger_path = out / 'SHARED_API_LEDGER.json'
+        if not ledger_path.exists():
+            atomic_json(ledger_path, {'requests': 0, 'tokens': 0, 'reasoning': 0,
+                                     'unknown_usage_reserved': 0})
     def summary(status, **extra):
         atomic_json(summary_path, {'status':status, 'children':children,
             'elapsed_s':round(prior+time.monotonic()-started,2), **collect(out,children), **extra})
@@ -72,13 +77,17 @@ def run(path, *, batch_deadline=None):
             name = task['program_id']
             child_path = out/(name+'-settings.json')
             child = child_settings(settings,task)
+            if settings.get('runtime') == 'kaggle':
+                child.update(shared_api_ledger=str(ledger_path.relative_to(root)),
+                             shared_max_requests=settings['max_requests'],
+                             shared_max_api_tokens=settings['max_api_tokens'])
             if child_path.exists():
                 existing = json.loads(child_path.read_bytes())
                 if {k:v for k,v in existing.items() if k!='batch_seconds'} != {k:v for k,v in child.items() if k!='batch_seconds'}:
                     raise ValueError('Saved child settings mismatch')
                 child = existing
             else:
-                child['batch_seconds'] = min(3600,int(remaining))
+                child['batch_seconds'] = min(settings.get('child_batch_seconds', 3600),int(remaining))
                 atomic_json(child_path, child)
             # Each child independently validates binary, S4, oracle and public-tool solve.
             summary('running', stage=name)
