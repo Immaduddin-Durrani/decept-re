@@ -88,8 +88,9 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     flat mount without writing into read-only input. VM CPU/RAM30s heartbeat,
     tool start/finish and bounded step previews added.65 regressions pass.
     Done: user-observed Ghidra/S4 diagnostic, integration/config/provenance
-    changes. Pending: updated source push/guarded redeploy, full gates including
-    repeated Ghidra, twelve model outcomes and comparison. No dataset reupload:
+    changes, main push and guarded Kaggle redeployment completed (F-101).
+    Pending: full gates including repeated Ghidra, twelve model outcomes and
+    comparison. No dataset reupload:
     existing immutable base reused; patches applied only to working images.
     ETA3-8hours uncertain,10h scheduling cap; user owns all long monitoring.
     Earlier publisher paragraphs below are historical and superseded here.
@@ -5345,6 +5346,23 @@ F-100 | 2026-10-11 | Codex | user-mandated standing constraint | related: D-063
   reuse; they do NOT make the target writable. Use separate derived files
   for actual edits, preserve uploaded originals/checksums and record derived
   hashes/settings. Applies to all future Kaggle notebooks and assistants.
+
+F-101 | 2026-10-11 | Codex | related: source29393b0 / notebook3a29702 / D-063
+  Source/config/architecture fixes committed29393b0; guarded notebook embeds
+  that exact checkpoint. Generated notebook511019bytes and ASSET_CHECKSUMS
+  unchanged byte-for-byte (1,163,536,969 asset bytes); no dataset upload needed.
+ 65 focused regressions and Ruff pass after notebook rebuild, including source/
+  bootstrap/config payload matches, immutable originals and derived hashes.
+  Main pushed3a29702. Existing dataset confirmed ready/private/exactinventory;
+  Kaggle kernels_push accepted updated same notebook URL:
+  https://www.kaggle.com/code/zalzalakhan/decept-re-nim-richer-offline-kaggle-validation
+  Deployment receipt records deployed/privateCPU/inference_enabledfalse. No
+  model requests or long-run monitoring initiated by agent. User must open
+  fresh deployed notebook version, enableNVIDIA_KEY and APPROVE_RUNTrue then
+  Save&RunAll; old manually patched draft is not the updated source.
+  Gate repeatedGhidra/S4/alltools first, then12cells; runtime results pending.
+  Estimated3-8h uncertain, hard10hbatch cap. F-100 input-readonly rule recorded
+  as mandatory0.9 for future assistants. No further installation required.
 
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
