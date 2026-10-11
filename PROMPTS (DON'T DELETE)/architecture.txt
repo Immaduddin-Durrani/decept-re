@@ -70,30 +70,103 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     Read this first for orientation, then the full document. This replaces
     stale next-action statements in older chronological status paragraphs.
 
-    Latest Kaggle status (2026-10-11/F-099/D-063): uploaded private dataset
-    and notebook publication succeeded. User diagnostics confirm real Linux
-    isolation and Ghidra full decompilation on Kaggle TCG: exit0, functions9,
-    Ghidra503.8s, boot/isolation318.5s. No model episodes tested on Kaggle yet.
-    Earlier missing-input, host address-space/CPU, nested240s guest timeout,
-    plain-Java probe and unavailable timeout utility failures were setup issues.
-    Ghidra reached complete C output but crashed saving its temporary project;
-    readOnly import avoided that crash in the subsequent validated run.
-    V2 uses same pinned base images/threeELFs/fourprofiles, with derived guest
-    profile900s + readOnly wrapper, updated runtime hashes and derived SHA.
-    Actual budget text2400s;24turns/200k/16kcontext/4096generation unchanged.
-    Command900s/2GiB, guest4GiB, host10GiB virtualAS/3600CPU/600sboot;
-    batch10h/perbinary4h. Declared timing/procedure adjustment, not an exact
-    reproduction or pooled local/Kaggle outcome. New output path preserves v1.
-    Mount resolver handles /kaggle/input/datasets/zalzalakhan/<slug> and legacy
-    flat mount without writing into read-only input. VM CPU/RAM30s heartbeat,
-    tool start/finish and bounded step previews added.65 regressions pass.
-    Done: user-observed Ghidra/S4 diagnostic, integration/config/provenance
-    changes, main push and guarded Kaggle redeployment completed (F-101).
-    Pending: full gates including repeated Ghidra, twelve model outcomes and
-    comparison. No dataset reupload:
-    existing immutable base reused; patches applied only to working images.
-    ETA3-8hours uncertain,10h scheduling cap; user owns all long monitoring.
-    Earlier publisher paragraphs below are historical and superseded here.
+    CURRENT RESULT (D-065/F-104): real Kaggle TCG Ultra high task001 smoke
+    completed with private-oracle submitted_correct,8turns,19183episode tokens,
+    583.11s active episode. Whole notebook~2240s (~37m20s). Actual wrapper
+    gate passed458.25s; agent independently invoked the same wrapper again,
+    derived candidate, fixed byte wraparound, tested exit0 and submitted.
+    S4/positive controls passed; recorded cgroup OOM kill counters stayed0.
+    Success establishes this one ELF/profile/scaffold capability on Kaggle;
+    it does not establish all-model reliability or resolve intermittent crashes.
+    Earlier smoke failed JavaSIGSEGV exit134 after418.825s, not a timeout.
+    No -Xint fix, Java downgrade or memory increase was used in this success.
+
+    DONE: fresh wrapper gate + one independently scored model episode;
+    checksum-pinned payload/asset restoration, nested/flat read-only mounts,
+    offline fresh analysis guests and separate oracle, live30sVM heartbeats,
+    compact model/tool previews, checkpoints, unique per-invocation outputs.
+    Source-backed smoke notebook and build/publish helpers committed with this
+    handoff. Private dataset already ready; no dataset reupload required.
+    Notebook: https://www.kaggle.com/code/zalzalakhan/decept-re-nim-wrapper-and-single-episode
+    Full-batch notebook: https://www.kaggle.com/code/zalzalakhan/decept-re-nim-richer-offline-kaggle-validation
+    Dataset: zalzalakhan/decept-re-rich-validation-assets-v1
+    Actual mount: /kaggle/input/datasets/zalzalakhan/decept-re-rich-validation-assets-v1
+    Work root: /kaggle/working/rich-validation-repo
+    Successful output: data/nim-kaggle-wrapper-smoke-v1-20261011T144458341635
+    Report download: /kaggle/working/nim-wrapper-smoke-results.zip
+    Local supplied ZIP: C:/Users/immad/Downloads/nim-wrapper-smoke-results.zip
+    SHA256: 7cfeeb7588d015875ad28078dd7e8dbe50dbc144c0f1b6db387d7d4703cdc664
+    Small extracted reports: data/kaggle-pilot-results/nim-wrapper-smoke-success-20261011
+    Data is gitignored; these numerical findings/hashes are retained here so
+    another checkout does not depend on local Downloads or untracked reports.
+
+    Reproduction source: notebooks/decept_re_nim_wrapper_smoke.ipynb,
+    scripts/build_nim_wrapper_smoke_notebook.py,
+    scripts/publish_nim_wrapper_smoke.py,
+    src/decept_re/kaggle/wrapper_smoke.py and rich_validation.py/local_linux.py.
+    Build: .venv/Scripts/python.exe scripts/build_nim_wrapper_smoke_notebook.py
+    Publish: .venv/Scripts/python.exe -u scripts/publish_nim_wrapper_smoke.py
+    Publisher attaches existing private assets and publishes APPROVE_RUNFalse.
+    User enables NVIDIA_KEY in Kaggle Secrets, sets APPROVE_RUNTrue, saves/runs
+    version and monitors Logs. .env is host-only; never print/ship credentials.
+    Encoded SOURCE/BOOTSTRAP payloads authenticated before executing. Build
+    provenance lists original source SHA and overlay hashes; old VERSION/git_sha
+    alone is not the identity of the patched notebook. Check full runtime hashes.
+
+    CURRENT SETTINGS: actual ghidra-decompile readOnly wrapper,JDK25.0.4.1,
+    richer paper prompt/protocolv2, no internet tools in agent, no task hints.
+    Guest4GiB; command2GiB/900s and guest internal900s; QEMU host virtualAS10GiB,
+    CPU3600s, boot600s, one vCPU, acceleratorTCG (KVM unavailable here).
+    Private scoring VM1GiB. Episode2400s/24turns/200k cumulative tokens,
+    16k context/4096 generation, output reservation enabled. NVIDIA requests
+    timeout180s, retry3/timeoutretry1/backoff-totalcap120s; global caps count
+    attempts. Smoke40requests/400k all-scope tokens/2h excluding setup.
+    Reasoning high is configured; summary reported reasoning0, so do not infer
+    actual thinking-token usage from profile name or treat missing usage as proof
+    reasoning was disabled. Reported episode tokens are input+output usage.
+    Legacy budget_hours/est_cost fields are not observed billing or effective
+    2400s limits; audit metadata before paper reporting, not an actual $300 fee.
+
+    USER DRAFT LOGGING PATCH: install_vm_diagnostics before notebook run;
+    inject _install_diagnostics(out) immediately before code=validate(config)
+    AFTER original payload SHA verification, passing helper through namespace.
+    It collects Ghidra log/hs_err reports in4096byte base64 transport chunks,
+    maximum1MiB/file and120s export cap, records completeness/SHA, snapshots
+    memory.events/current/max around cleanup. Saves diagnostics/*.log/*.json
+    included by report ZIP packager. Visible VM_EXIT_DIAGNOSTIC confirms active.
+    This extra helper was user-applied in Kaggle and is NOT yet incorporated
+    into the committed notebook builder. Do not claim fresh publication preserves
+    it automatically. Baseline source saves a bounded crash excerpt only.
+    Avoid rerunning all stages just to retrieve evidence from a still-live guest.
+    Capture before cleanup; a whole-container kill can prevent final ZIP saving.
+    Snapshot OOM counters do not retroactively explain previous failed sessions.
+
+    NEXT WORK, NOT LAUNCHED: prepare twelve-episode comparison of EXACT three
+    task hashes/seeds and Superlow/Superhigh/Ultramedium/Ultrahigh profiles from
+    configs/nim_kaggle_rich_validation.json. Integrate reviewed chunked diagnostic
+    export into source; preserve/check same Java flags, wrapper, S4 and scoring;
+    no -Xint/JDK/memory change without a separate documented diagnostic/profile.
+    Retain gates; examine intermittent actual-wrapper failures, do not skip failed
+    validation or score infrastructure/provider stops as model incapability.
+    Audit full-batch logging/provenance and resume behavior before deploy. Partial
+    success records kept; source/config/assets mismatch needs distinct output,
+    not deletion/reuse of incompatible histories. Persisted outputs across new
+    Kaggle sessions require explicit restore, not assumed session persistence.
+    Prior full-batch defaults: 330request cap/10h global/perbinary4h. Cap is
+    NOT an NVIDIA entitlement estimate; account only exposes RPM so personal
+    remaining total allowance unknown. User may choose smaller allowance.
+    ETA12episodes~3-5h if many solve similarly,5-8h if slower,10h hardbatchcap;
+    estimate from one smoke only, not measured full-batch duration.
+    Keep local WHPX and Kaggle TCG timings separate; results are not exact host
+    reproduction. Existing TCG command/episode allowances differ from local.
+    No new batch/deployment authorized by this documentation-only request.
+    After user approval/deploy hand off link/ETA; user owns all long monitoring.
+    Then review twelve outcomes before freezing deception-study environment.
+    Broader scope: task-family/model reliability, freeze one neutral scaffold
+    across B0/honest/neutral/misleading cues, then controlled paper study. One
+    easy ELF success is not paper-wide novelty/effect/robustness evidence.
+
+    Historical publisher context below is superseded by this current handoff.
 
     Latest publisherfix (2026-10-11/F-098): cp1252parent failed torelayUTF8bar;
     orphanchildren identified/stopped, remoteownedinventory confirmsno dataset.
@@ -3385,6 +3458,35 @@ D-063 | 2026-10-11 | Codex | ACTIVE, user authorized | related: nim-kaggle-rich-
   actual budget prompt/mounts, existing isolation/protocol/retry contracts.
   Deploy privateCPU with APPROVE_RUNFalse, user enables key/runs/monitors.
 
+D-064 | 2026-10-11 | Codex | ACTIVE, user authorized | wrapper-smoke-v1
+  Suspend full Kaggle batches. Gate the actual readOnly ghidra-decompile
+  wrapper on the first verified fresh ELF in a new offline VM, then attempt
+  exactly one Ultra high episode with existing paper prompt v2, richer tools,
+  positive controls, S4 and independent private oracle. This is a diagnostic,
+  not a deception study or a claim of exact WHPX/TCG performance replication.
+  Preserve Java25, guest4GiB, command2GiB/900s, host10GiB virtualAS/3600CPU,
+  boot600s, episode2400s/24turns/200k tokens/16k context/4096 generation.
+  Smoke cap40requests/400k all-scope tokens/2h includes retries and gates;
+  these are local spending caps, not asserted provider account entitlements.
+  Reuse immutable attached dataset; derived working images and unique output
+  folder per invocation. Failed gate starts no API calls; failure diagnostics
+  and compact live logs preserved. Cleanup must not mask startup exceptions.
+  Publish guarded private notebook; user enables secret/APPROVE_RUN and owns
+  monitoring. Review the one-episode outcome before any full-batch return.
+
+D-065 | 2026-10-11 | Codex | REVIEWED, user authorized handoff | D-064/F-103/F-104
+  D-064 smoke succeeded on user-run attempt. Retain existing Java/memory/limits
+  for current capability evidence; do not apply proposed -Xint merely because
+  an earlier attempt crashed. Further crash diagnosis is separate and changes
+  must be versioned. One accepted oracle answer supports this exact profile/ELF,
+  not all twelve profiles/tasks, broader reliability or a causal tool-effect.
+  Next comparison remains three fixed ELFs x four profiles, same scaffold,
+  separate TCG timing report, unchanged cue-neutral offline oracle isolation.
+  Persist full failure diagnostics before cleanup; user-applied patch is not
+  silently equivalent to committed builder. Integrate it before new publication.
+  No full batch launched by documentation update. No secrets/private reports
+  committed; source-backed smoke and its offline contract checks are included.
+
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -5364,6 +5466,55 @@ F-101 | 2026-10-11 | Codex | related: source29393b0 / notebook3a29702 / D-063
   Estimated3-8h uncertain, hard10hbatch cap. F-100 input-readonly rule recorded
   as mandatory0.9 for future assistants. No further installation required.
 
+F-102 | 2026-10-11 | Codex | related: java-ghidra-diagnostics.zip / D-064
+  User-supplied diagnostic archive confirms S4 and Java25 startup/javac,
+  three Hello compile/execute probes39.10/37.81/38.04s, tiny Ghidra script
+  loading427.43s and two full direct decompilations543.70/496.28s with9functions.
+  These successful direct probes justify testing the actual wrapper next,
+  not a blind Java downgrade, memory increase or full model batch. Prior
+  wrapper SIGSEGV/script-load failures remain unexplained by these successes.
+  Implemented fresh actual-wrapper gate followed by one Ultra high task001
+  episode, existing private scoring/control gates, bounded live logs and
+  report ZIP. Source overlays have checksum provenance; dataset unchanged.
+  Thirteen offline checks pass, including failed-gate/no-provider ordering,
+  exactly-one-task handoff, payload authentication and existing VM contracts.
+  Kaggle wrapper/model outcomes pending; no inferred success from unit checks.
+  Publication accepted: private notebook with existing private dataset attached,
+  https://www.kaggle.com/code/zalzalakhan/decept-re-nim-wrapper-and-single-episode
+  Guard APPROVE_RUNFalse; user enables NVIDIA_KEY and sets APPROVE_RUNTrue,
+  then Save Version/Run All. No model requests or long-run polling performed.
+
+F-103 | 2026-10-11 | Codex | related: wrapper-smoke-v1 failed user attempt
+  Actual wrapper gate boot/S4 passed, but Java crashed after418.825s with
+  SIGSEGV, exit134, timed_outfalse. Problem frame ciReceiverTypeData::
+  translate_receiver_data_from inside libjvm. No model episode/provider calls
+  started because gate failed. Frame suggests compilation/profiling diagnostic,
+  not definitive root cause, model incapability, rate limit or token/time stop.
+  Subsequent success used existing Java configuration; no -Xint tested here.
+
+F-104 | 2026-10-11 | Codex | related: smoke-v1 / episode93f11b240ac21b8e
+  Evidence: user ZIP SHA7cfeeb7588d015875ad28078dd7e8dbe50dbc144c0f1b6db387d7d4703cdc664,
+  output nim-kaggle-wrapper-smoke-v1-20261011T144458341635, source baseline29393b0
+  with authenticated overlays/runtime config identity. Private outcome true,
+  termination submitted_correct, first submission correct,8steps; model alias
+  nvidia/nemotron-3-ultra-550b-a55b, high configured, taskeasy-fresh-001 seed90601,
+  ELF SHA93e64606f2d7d44edba4c2459dfb14ba933e70adeaa8cfa2fbf7dae8eb36e6c3.
+  Active episode583.110083s, tokens_in17283/out1900=19183, remaining180817.
+  Episode request8 plus startup2=10 overall; reported all-scope20420tokens,
+  reasoning0 (reported usage limitation, not evidence high-effort disabled).
+  Whole notebook~2240s; smoke runner2171.1s includes wrapper/preparation,
+  child runner1342.41s includes controls/boot; do not conflate with active time.
+  Fresh actual wrapper458.25s exit0 completed C, readonlytaskcheck passed.
+  Agent triaged file/strings, independently decompiled via actual wrapper,
+  read6comparison bytes withxxd, corrected byte arithmetic after one error,
+  locally tested exit0 and submitted via/harness/submit. Private oracle correct.
+  S4 and positive control passed; cgroup memory.events oom/oom_kill stayed0
+  in successful session snapshots. Additional logging patch active, no fatal
+  crash triggered report export on this success; cannot claim exporter itself
+  proved on a crashing run. This is the first confirmed end-to-end scored
+  Kaggle success in this continuation, not proof intermittent JVM issue fixed.
+  Next12estimate3-5h typical/5-8h slow/10h cap is conditional, not measured.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -5425,6 +5576,11 @@ I-016 | 2026-10-11 | Codex | Measure cold/warm Ghidra cost under TCG and
       distinguish setup/analysis time from model capability; cost: bounded
       future profiling. Status: backlog; current V2 preserves fresh isolation
       and full verification, no cached task-specific decompilation for agents.
+I-017 | 2026-10-11 | Codex | Isolate intermittent Java/TCG wrapper instability
+      with full crash files and repeated identical wrapper tests before changing
+      JDK/JIT settings. Also profile startup and Ghidra separately, preserve
+      fresh episode isolation. Value: distinguish reliable agent capability
+      from platform interruptions. Status: backlog, no new run launched.
 (Add ideas here freely; promote to a Decision only when committed.)
 
 ---------------------------------------------------------------------

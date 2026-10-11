@@ -88,6 +88,9 @@ class LinuxVmSandbox(VmSandbox):
             self.timer.daemon = True
             self.timer.start()
             self.startup_report = self._receive(time.monotonic() + self.startup_seconds)
+            if self.progress:
+                print(json.dumps({'action': 'VM_STARTUP_RESPONSE',
+                    'pid': self.process.pid, 'response': self.startup_report}), flush=True)
             if self.startup_report != {
                 "ready": True,
                 "execution_enabled": self.execution_enabled,
@@ -102,7 +105,12 @@ class LinuxVmSandbox(VmSandbox):
                 print(json.dumps({'action': 'VM_ISOLATION_READY', 'pid': self.process.pid}), flush=True)
             return self
         except BaseException:
-            self.__exit__(None, None, None)
+            try:
+                self.__exit__(None, None, None)
+            except Exception as cleanup_error:
+                if self.progress:
+                    print(json.dumps({'action': 'VM_STARTUP_CLEANUP_FAILED',
+                        'error_type': type(cleanup_error).__name__}), flush=True)
             raise
         finally:
             child.close()

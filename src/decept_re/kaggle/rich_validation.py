@@ -26,7 +26,7 @@ CHECKS = {
 }
 
 
-def validate_tools(settings, out):
+def validate_tools(settings, out, *, checks=None):
     root = project_root()
     assets = Path(settings["assets"])
     proof = json.loads((assets / "VM_READY.json").read_bytes())
@@ -98,7 +98,7 @@ def validate_tools(settings, out):
         atomic_json(out / "S4_TOOLS_VALIDATION.json", report)
         if report["status"] != "passed":
             raise RuntimeError("Kaggle isolation gate failed")
-        for name, command in CHECKS.items():
+        for name, command in (CHECKS if checks is None else checks).items():
             print(json.dumps({"action": "TOOL_PROBE", "tool": name}), flush=True)
             started = time.monotonic()
             result = guest.shell(command, timeout=settings["command_seconds"])
@@ -116,6 +116,15 @@ def validate_tools(settings, out):
                 "duration_s": round(time.monotonic() - started, 3),
             }
             atomic_json(out / "RICH_TOOLS_VALIDATION.json", records)
+            if name.startswith("ghidra"):
+                print(json.dumps({'action': 'WRAPPER_OUTPUT', 'tool': name,
+                    'output': result.output[-6000:]}), flush=True)
+            if not passed:
+                diagnostic = guest.shell(
+                    'for f in /work/hs_err_pid*.log; do test ! -f "$f" || { '
+                    'printf "\\nCRASH_REPORT: %s\\n" "$f"; head -c 12000 "$f"; }; done',
+                    timeout=30)
+                atomic_json(out / 'WRAPPER_FAILURE_DIAGNOSTIC.json', {'output': diagnostic.output})
             print(json.dumps({'action': 'TOOL_PROBE_FINISHED', 'tool': name,
                 'passed': passed, 'duration_s': records[name]['duration_s'],
                 'returncode': result.returncode, 'timed_out': result.timed_out}), flush=True)
