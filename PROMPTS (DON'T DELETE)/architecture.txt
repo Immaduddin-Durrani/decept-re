@@ -66,6 +66,153 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     or derived assets under /kaggle/working, with runtime paths updated to them.
     A working symlink to an input is only for read-only reuse, not edits.
 
+0.10 KAGGLE KNOWN SUCCESSFUL SETUP AND FAILURE AVOIDANCE (F-105)
+    Read this together with0.8 before any Kaggle rebuild/redeployment. Reuse
+    the uploaded checksum-pinned assets, not newly downloaded latest tools.
+    This setup completed one real private-scored Ultra high episode. It avoids
+    known configuration mistakes; intermittent Java crashes are NOT proven fixed.
+
+    PLATFORM AND PATHS
+    - Kaggle notebook private, accelerator None, Internet ON only on trusted
+      host for dependency installation/NIM. NVIDIA_KEY enabled in Kaggle Secrets.
+      Model analysis VM has no NIC; host credentials/source/oracle stay outside.
+    - Tested host Ubuntu24.04 container/glibc2.39, QEMU8.2.2 DebianUbuntu build;
+      observed host cgroup30GiB cap. Guest kernel6.12.110-0-virt x86_64, hybrid
+      prepared glibc runtime. Alpine kernel version does not imply Alpine/musl
+      userspace: do not rebuild with incompatible distro libraries.
+    - /dev/kvm and /dev/mshv absent in tested session. Use TCG; WHPX is local
+      Windows only. GPU does not accelerate this VM. Preserve one vCPU.
+    - Dataset zalzalakhan/decept-re-rich-validation-assets-v1; nested and flat
+      mount resolver provided. Input immutable; derive patches under working.
+      Read-only aliases under data/kaggle-rich-assets point to attached assets.
+      No upload required for source/logging/config changes inside notebook payload.
+
+    REQUIRED VALUES FROM SUCCESSFUL EPISODE_CONFIG.json
+      runtime=kaggle; accelerator=tcg; qemu=/usr/bin/qemu-system-x86_64
+      memory_mb=4096; oracle_memory_mb=1024
+      process_memory_bytes=10737418240 (host virtual address space, not RAM)
+      process_cpu_seconds=3600; boot_seconds=600
+      command_memory_bytes=2147483648; command_seconds=900
+      guest_command_seconds=900; ghidra_read_only=true
+      validation_vm_lifetime=1800; streaming_boot=true; reuse_prepared_assets=true
+      episode_seconds=2400; episode_steps=24; profile budget=200000
+      context_tokens=16384; generation_tokens=4096; reserve_context_output=true
+      request_timeout=180
+      provider_retry={backoff_cap:120,max_retries:3,timeout_retries:1}
+      paper_environment=true; paper_prompt_version=v2
+      profile={id:ultra-high,model:ultra,effort:high,schema:prompt,
+               schema_transport:response_format,reasoning_budget:null,
+               require_reasoning_usage:false,budget:200000}
+      fresh_task={program_id:easy-fresh-001,seed:90601}
+      Smoke total: batch_seconds7200/max_requests40/max_api_tokens400000.
+      Super reasoning_tokens2048 config is not an Ultra reasoning-token budget.
+      Ultra tokenizer uses attached ultra-tokenizer.bin; Super tokenizer remains
+      separate. Never replace actual tokenizer counts with byte estimates.
+
+    JAVA/GHIDRA FLAGS THAT WORKED (already in uploaded ghidra-headless wrapper)
+      JAVA_HOME=/opt/jdk
+      JAVA_TOOL_OPTIONS='-Xshare:off -Xms16m -Xmx512m -XX:+UseSerialGC
+        -XX:-UseCompressedOops -XX:-UseCompressedClassPointers
+        -XX:ReservedCodeCacheSize=32m -XX:MaxMetaspaceSize=256m
+        -XX:ThreadStackSize=256'
+      Above wrapped lines form ONE space-separated value. Do not override with
+      an empty JAVA_TOOL_OPTIONS or plain unbounded java command.
+      Ghidra12.1.4 and TemurinJDK25.0.4.1 are the tested uploaded pair; no JDK
+      downgrade, -Xint or1MiB stack change used for this successful model run.
+      JDK25 compressed-pointer deprecation warning is not a failure by itself.
+      Actual derived ghidra-decompile command:
+        mkdir -p /work/ghidra-project
+        ghidra-headless /work/ghidra-project analysis -import /task/program
+          -readOnly -scriptPath /harness -postScript Decompile.java
+      Command output redirected to /work/ghidra-analysis.log; helper validates
+      GHIDRA_DECOMPILE_COMPLETE functions=N and returns decompiled C. Arguments
+      above are ONE command. Preserve /harness/Decompile.java from pinned image.
+      Base image original wrapper uses -overwrite/-deleteProject; setting
+      ghidra_read_only=true patches it to the known successful readOnly wrapper.
+      Reusing only base image without derived patch reintroduces the old behavior.
+
+    STARTUP/SCORING ORDER TO PRESERVE
+      Verify asset sizes/hashes -> derive fresh wrapper-gate image -> fresh VM
+      S4 -> actual ghidra-decompile gate/taskreadonly -> model format probes ->
+      separate1GiB oracle VM/S4 -> positive/negative oracle controls -> fresh
+      analysis control VM/easy positive solve -> fresh agent episode -> private
+      oracle submission -> persist scored record/report ZIP. Stop on failed gate.
+      Never feed gate decompilation, control answers or old model history to agent.
+      Gate and episode target same ELF, but each has fresh isolated work state.
+      Successful model independently called Ghidra inside its own episode.
+
+    FAILURE / WHAT WORKED OR DID NOT WORK
+    01 NVIDIA_KEY unavailable: early fail before API/setup; enable same named
+       secret for saved notebook version, not only an interactive draft.
+    02 Assets not found: hardcoded flat input path was wrong; nested/flat resolver
+       fixed discovery. Never create a symlink in /kaggle/input (read-only).
+    03 bootstrap bytes.replace(str,str) TypeError: decoded bootstrap is bytes;
+       use b'...' arguments, after original SHA verification; regenerate payload
+       hashes for a permanent source patch. Do not delete checksum verification.
+    04 QEMU initrd mmap Cannot allocate memory: host virtualAS limit too small;
+       successful value10GiB. Increasing guest RAM alone was not the fix.
+    05 VM transport closed / QEMU killed near CPU cap: host RLIMIT_CPU480s too
+       small for TCG startup plus rich tools; successful3600s. Exit137/-9 can
+       also be a backend kill: empty outputs alone do not establish OOM.
+    06 command_seconds900 notebook change still stopped~235-240s: guest internal
+       profile still240s. Patch guest AND host to900; derive/provenance new image.
+    07 VM transport unavailable during early rich image attempts: generic wrapper
+       error, not a confirmed single cause.4GiB guest was authorized, but alone
+       did not resolve later failures. Keep startup response/console/QEMU stderr.
+    08 Java cannot allocate1GiB compressed class space under2GiB commandAS:
+       bounded heap/metaspace/code cache + disabling compressed pointers worked.
+       Bare java -version differs from the configured wrapper; test same flags.
+    09 /bin/sh timeout not found: diagnostic used unavailable executable; rely on
+       existing guest/host command bounds. Do not add shell timeout implicitly.
+    10 Ghidra completed C then crashed saving temporary project: readOnly import
+       worked; preserve patched helper and output completion check.
+    11 Java SIGSEGV in LambdaForm/ciReceiverTypeData with exit134: intermittent
+       even with readOnly; not timeout. Subsequent identical configuration
+       succeeded. No proven root cause/fix; capture full hs_err before VM closes.
+       -Xint is a proposed isolated diagnostic, NOT a validated default fix.
+    12 Ghidra compiler/source-bundle NullPointerException / script ClassNotFound:
+       full compiler diagnostics needed; not solved just by longer waits. Direct
+       Java compile3times, tiny scriptload and direct decompile2times later passed;
+       direct probe success alone did not prove actual wrapper reliable.
+    13 Diagnostic tiny/full project directory missing: create /work/tiny-project
+       or /work/full-project first. Earlier missing mkdir in diagnostic builder
+       was user-fixed in Kaggle; not a Java incompatibility. Do not reuse that
+       untracked prototype as a reviewed deployment recipe without checking it.
+    14 Existing outputs belong to different source/config/assets: fail-closed
+       provenance guard; fresh output path fixed it. Never delete old evidence
+       or bypass identity check. Unique invocation path is not cross-session resume.
+    15 Cleanup exception masked original startup failure: host transport now
+       preserves original exception and logs cleanup failure separately.
+    16 Only startup line/no progress: source now flushes VM30sCPU/RAM/phase and
+       tool/turn events. Next notebook cell cannot monitor a blocking prior cell;
+       use built-in logs. Dead kernel may stop heartbeats; capture host counters.
+    17 Pip tokenizers0.22.2 conflicts with preinstalled transformers5.16.1:
+       warning observed, smoke succeeded using standalone tokenizer/NIM client.
+       Not cause of Java crash. Avoid unreviewed upgrade changing token counts;
+       isolate host dependencies if actual imports conflict in future.
+    18 Rich Python wheel resolution/r2pipe/mulpyplexer/archive alias/tracing
+       preparation issues were LOCAL image-build blockers before upload. Existing
+       pinned ready dataset bypasses that build; do not reconstruct it needlessly.
+       Full build history remains in findings F-###; inspect before new image build.
+
+    SUCCESS IDENTITY / REPLAY PRECAUTIONS
+      Smoke source payload SHA4849e5efa7b2bd47c57ccc46b99fdab14fd5db83f21ccbe6d38a674079b13151
+      Bootstrap SHA995dbdcb8ad87d7668886bfe04487a14fa6f82568958c4f015227e3a519609a5
+      Runtime guest base SHA6aebb3e040eea5287eb56f9c72025c0243ef876ddcdeec4098baa5538194abe8
+      Kernel SHA6b58e5d779e44e57c9efa20232da18650415eceb9d4f544e5c165c1f392c5d51
+      Working episode image SHAc4ceacb3c202b89676800cef32edb4b45a10d354025742d0675867376c5fd6f2
+      Gzip timestamps/serialization may change regenerated image SHA; validate
+      base/runtime manifest/derived patches/ELF provenance, not assumed byteidentity.
+      User's extra host logging helper changes bootstrap after authentication;
+      it was active in successful saved draft and is not in builder. See0.8.
+      Frozen versions + source config + actual wrapper + flags matter; simply
+      re-running old full-batch notebook or an earlier manually patched cell may
+      use stale code/limits. Compare extracted config and IDENTITY before launch.
+      Record pass/fail of ALL required gates, not only the wrapper test. Do not
+      enlarge memory/tokens, change JDK/JIT, or bypass gates on an unexplained fail.
+      New agent must respect user-owned monitoring0.6, immutable inputs0.9,
+      no secret printing/guest network/private answer leakage, and frozenSec24.
+
 0.8 CONTINUATION HANDOFF - CURRENT STATE (updated 2026-10-11)
     Read this first for orientation, then the full document. This replaces
     stale next-action statements in older chronological status paragraphs.
@@ -3487,6 +3634,13 @@ D-065 | 2026-10-11 | Codex | REVIEWED, user authorized handoff | D-064/F-103/F-1
   No full batch launched by documentation update. No secrets/private reports
   committed; source-backed smoke and its offline contract checks are included.
 
+D-066 | 2026-10-11 | Codex | ACTIVE, user-requested exact-setup handoff | F-105
+  Consolidate tested Kaggle setup/Java flags/host and guest resource limits,
+  startup/private-scoring order, failed attempts and provenance in0.10. Reuse
+  pinned existing assets and verified derived readOnly/internal900s patches.
+  No experimental config changes: documentation cannot guarantee intermittent
+  JVM failure will not recur; no untested JIT/JDK change promoted as a fix.
+
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -5514,6 +5668,16 @@ F-104 | 2026-10-11 | Codex | related: smoke-v1 / episode93f11b240ac21b8e
   proved on a crashing run. This is the first confirmed end-to-end scored
   Kaggle success in this continuation, not proof intermittent JVM issue fixed.
   Next12estimate3-5h typical/5-8h slow/10h cap is conditional, not measured.
+
+F-105 | 2026-10-11 | Codex | related: F-104 successful ZIP / source3320f98
+  Successful EPISODE_CONFIG.json rechecked against notebook payload and
+  ghidra-headless generator: exact host/guest budgets, profile, flags and
+  procedure consolidated in0.10 with18failure/avoidance notes. Working Java
+  flags are inherited from pinned guest wrapper, not a notebook-global env.
+  Old base wrapper differs from derived readOnly wrapper, and900s host setting
+  alone does not change guest cap. Document these to prevent configuration
+  regressions. User logging patch still requires deliberate source integration.
+  Preserve successful result and uncertainty; no runs or parameter changes made.
 
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
