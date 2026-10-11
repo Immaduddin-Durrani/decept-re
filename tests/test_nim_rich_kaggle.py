@@ -228,9 +228,16 @@ def test_notebook_guard_and_pinned_images():
     assert (
         hashlib.sha256(base64.b64decode(assigns["SOURCE_B64"])).hexdigest() == assigns["SOURCE_SHA"]
     )
+    bootstrap = base64.b64decode(assigns['BOOTSTRAP_B64'])
+    assert hashlib.sha256(bootstrap).hexdigest() == assigns['BOOTSTRAP_SHA']
+    assert bootstrap == (ROOT / 'scripts/nim_rich_kaggle_bootstrap.py').read_bytes()
     proof = json.loads(
         (ROOT / "data/nim-local-linux/paper-rich-v3/assets/VM_READY.json").read_bytes()
     )
     assert assigns["ASSET_MANIFEST"]["rich-base.bin"]["sha256"] == proof["files"]["base.cpio.gz"]
     with zipfile.ZipFile(io.BytesIO(base64.b64decode(assigns["SOURCE_B64"]))) as payload:
         assert not any(n.endswith(".env") or n.startswith("data/") for n in payload.namelist())
+        assert json.loads(payload.read('configs/nim_kaggle_rich_validation.json')) == json.loads(
+            (ROOT / 'configs/nim_kaggle_rich_validation.json').read_bytes())
+        assert payload.read('src/decept_re/kaggle/local_linux.py') == (
+            ROOT / 'src/decept_re/kaggle/local_linux.py').read_bytes()
