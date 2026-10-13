@@ -40,6 +40,142 @@ def conversation(messages):
     return wire
 
 
+NATIVE_COMMAND_TOOL = {'type':'function', 'function':{'name':'shell',
+    'description':'Run one shell command in the existing offline Linux sandbox.',
+    'parameters':{'type':'object','properties':{'command':{'type':'string'},
+        'reason':{'type':'string'}},'required':['command','reason'],
+        'additionalProperties':False}}}
+
+
+def native_conversation(messages, reasoning_history):
+    """Preserve actual call IDs and tool roles; no actions derived from reasoning."""
+    wire = []
+    occurrences = {}
+    for message in messages:
+        entry = {'role':message.role, 'content':message.content}
+        if message.role == 'assistant' and message.tool_calls:
+            if len(message.tool_calls) != 1 or message.tool_calls[0].name != 'shell':
+                raise ModelUnavailable('Invalid native command history')
+            args = json.loads(message.content)
+            entry['content'] = ''
+            entry['tool_calls'] = [{'id':message.tool_calls[0].id,'type':'function',
+                'function':{'name':'shell','arguments':json.dumps(args)}}]
+            index = occurrences.get(message.content, 0)
+            occurrences[message.content] = index + 1
+            prior = reasoning_history.get(message.content, [])
+            if index < len(prior):
+                entry['reasoning_content'] = prior[index]
+        elif message.role == 'tool':
+            entry['tool_call_id'] = message.tool_call_id
+        wire.append(entry)
+    if not wire or wire[-1]['role'] not in ('user','tool'):
+        raise ModelUnavailable('Native conversation needs user/tool feedback')
+    return wire
+
+
+def native_command(message, prior_ids=()):
+    """Only one strictly validated server-parsed shell call is executable."""
+    from decept_re.kaggle.paper_protocol import unique, parse_paper
+    calls = message.get('tool_calls')
+    if not isinstance(calls, list) or len(calls) != 1 or message.get('function_call'):
+        raise ModelFormatError('Exactly one native tool call required')
+    call = calls[0]
+    if not isinstance(call,dict):
+        raise ModelFormatError('Invalid native call object')
+    identifier = call.get('id')
+    if (not isinstance(identifier,str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,128}',identifier)
+            or identifier in prior_ids or call.get('type') != 'function'):
+        raise ModelFormatError('Invalid/repeated native call ID')
+    function = call.get('function', {})
+    if not isinstance(function,dict):
+        raise ModelFormatError('Invalid native function object')
+    if function.get('name') != 'shell' or not isinstance(function.get('arguments'),str):
+        raise ModelFormatError('Undeclared native tool')
+    try:
+        args = json.loads(function['arguments'], object_pairs_hook=unique)
+        text = json.dumps(args)
+        parsed = parse_paper(text)
+        if set(args) != {'command','reason'}:
+            raise ModelFormatError('Wrong native arguments')
+        parsed[0] = parsed[0].model_copy(update={'id':identifier})
+        return text, parsed
+    except (ValueError, TypeError, KeyError) as error:
+        raise ModelFormatError('Invalid native arguments') from error
+
+
+def read_stream(response, *, deadline, event, save, name, stamp):
+    """Bounded SSE assembly; retain timing/partial evidence, require real usage."""
+    content, reasoning, chunks, buffer = [], [], [], b''
+    usage = None
+    finish = None
+    total_bytes = 0
+    done = False
+    timing = {}
+    try:
+        while not done:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError('Streaming total request deadline')
+            # urllib HTTPResponse socket: bound every read by the absolute deadline.
+            try:
+                response.fp.raw._sock.settimeout(remaining)
+            except AttributeError:
+                raise ModelUnavailable('Cannot enforce streaming socket deadline') from None
+            blob = response.read1(4096)
+            if not blob:
+                break
+            if 'first_byte_s' not in timing:
+                timing['first_byte_s'] = round(time.monotonic()-stamp,3)
+                event('STREAM_FIRST_BYTE', request_name=name, **timing)
+            total_bytes += len(blob)
+            if total_bytes > 1048576:
+                raise ModelUnavailable('Oversized streaming response')
+            buffer += blob
+            while b'\n' in buffer:
+                line, buffer = buffer.split(b'\n',1)
+                line = line.rstrip(b'\r')
+                if not line.startswith(b'data:'):
+                    continue
+                value = line[5:].strip()
+                if value == b'[DONE]':
+                    done = True
+                    break
+                chunk = json.loads(value)
+                chunks.append(chunk)
+                if chunk.get('error'):
+                    raise ModelUnavailable('Provider streaming error; see saved evidence')
+                if chunk.get('usage'):
+                    usage = chunk['usage']
+                choices = chunk.get('choices', [])
+                if not choices:
+                    continue
+                if len(choices) != 1 or choices[0].get('index',0) != 0:
+                    raise ModelUnavailable('Unexpected stream choices')
+                choice = choices[0]
+                delta = choice.get('delta', {})
+                if delta.get('tool_calls') or delta.get('function_call'):
+                    raise ModelUnavailable('Unexpected tool call in Gemma text stream')
+                for key, target in (('content',content),('reasoning_content',reasoning),('reasoning',reasoning)):
+                    fragment = delta.get(key)
+                    if fragment is not None:
+                        if not isinstance(fragment,str):
+                            raise ModelUnavailable('Non-text stream fragment')
+                        target.append(fragment)
+                        if fragment and 'first_token_s' not in timing:
+                            timing['first_token_s'] = round(time.monotonic()-stamp,3)
+                            event('STREAM_FIRST_TOKEN', request_name=name, **timing)
+                if choice.get('finish_reason') is not None:
+                    finish = choice['finish_reason']
+        if not done or finish is None or usage is None:
+            raise ModelUnavailable('Incomplete stream or missing provider usage')
+        return {'choices':[{'index':0,'finish_reason':finish,'message':{
+            'role':'assistant','content':''.join(content),'reasoning':''.join(reasoning)}}],
+            'usage':usage}
+    finally:
+        save(name+'-stream.json', {'chunks':chunks,'timing':timing,
+            'bytes':total_bytes,'done':done,'usage_reported':usage is not None})
+
+
 def prompt_bound(wire, previous_wire=None, previous_tokens=None):
     """Conservative byte admission guard; provider usage is the actual charge.
 
@@ -83,7 +219,7 @@ class NimClient:
                  effort='none', reasoning_budget=0, max_generation=1024,
                  request_limit=60, token_limit=150000, extra_tools=None,
                  schema_transport='guided_json', response_parser=None, require_reasoning_usage=True,
-                 request_timeout=90, reserve_output=False):
+                 request_timeout=90, reserve_output=False, profile_options=None):
         self.key, self.model = key, model
         self.save, self.event, self.deadline = save, event, deadline
         self.sequence = 0
@@ -111,16 +247,88 @@ class NimClient:
         self.request_timeout = request_timeout
         self.reserve_output = reserve_output
         self.scope_unknown_reserved = 0
+        self.profile_options = profile_options
+        self.reasoning_history = {}
+        if profile_options is not None:
+            allowed = {'request_fields', 'omit_fields', 'reasoning_policy', 'preserve_reasoning',
+                       'repair_missing_final', 'native_tools', 'streaming', 'stream_control'}
+            if set(profile_options) - allowed:
+                raise ValueError('Unknown explicit provider profile option')
+            if 'repair_missing_final' in profile_options:
+                if type(profile_options['repair_missing_final']) is not bool:
+                    raise ValueError('Missing-final repair must be boolean')
+                if profile_options['repair_missing_final'] and model.model_id != 'openai/gpt-oss-20b':
+                    raise ValueError('Missing-final repair is restricted to GPT-OSS20B')
+            fields = profile_options.get('request_fields', {})
+            if not isinstance(fields, dict) or set(fields) & {'model', 'messages', 'max_tokens', 'stream'}:
+                raise ValueError('Profile cannot replace protected request fields')
+            if profile_options.get('reasoning_policy', 'legacy') not in ('legacy', 'optional', 'required', 'forbidden'):
+                raise ValueError('Invalid profile reasoning policy')
+            for option, model_id in (('native_tools','openai/gpt-oss-20b'),
+                                    ('streaming','google/gemma-4-31b-it'),
+                                    ('stream_control','google/gemma-4-31b-it')):
+                if option in profile_options and type(profile_options[option]) is not bool:
+                    raise ValueError('Transport option must be boolean')
+                if profile_options.get(option) and model.model_id != model_id:
+                    raise ValueError('Diagnostic transport restricted to exact model')
+            if profile_options.get('stream_control') and not profile_options.get('streaming'):
+                raise ValueError('Streaming control needs streaming transport')
+            if profile_options.get('native_tools') and counter is None:
+                raise ValueError('Native transport requires pinned tool-aware tokenizer')
+        self.control_attempted = False
+        self.pending_unknown_usage_reserved = 0
 
     def reset(self, scope):
         self.scope = scope
         self.previous_wire = self.previous_tokens = None
         self.last_context_failure = self.last_failure = None
         self.scope_unknown_reserved = 0
+        self.reasoning_history = {}
 
     def complete(self, messages, *, seed, timeout, remaining_tokens):
+        options = self.profile_options or {}
+        if options.get('stream_control') and not self.control_attempted:
+            from decept_re.schemas import Message
+            self.control_attempted = True
+            old = self.scope, self.max_generation, self.response_parser
+            before = self.sequence, self.total_tokens
+            self.scope += '-stream-control'
+            self.max_generation = 32
+            self.response_parser = lambda text, **kwargs: []
+            self.event('STREAM_CONTROL_STARTED', scope=self.scope)
+            control_started = time.monotonic()
+            try:
+                probe = self.complete([Message(role='user',content='Reply exactly OK.')],
+                    seed=seed,timeout=min(180,timeout),remaining_tokens=remaining_tokens)
+                self.save('STREAM_CONTROL.json', {'completed':True,'text':probe.text,
+                    'expected_reply':probe.text.strip()=='OK','tokens':probe.tokens_in+probe.tokens_out})
+                self.event('STREAM_CONTROL_FINISHED', completed=True)
+            except (ModelUnavailable, ModelFormatError) as error:
+                unknown = self.model.max_context if self.sequence>before[0] and self.total_tokens==before[1] else 0
+                self.pending_unknown_usage_reserved += unknown
+                self.save('STREAM_CONTROL.json', {'completed':False,
+                    'error_type':type(error).__name__,'unknown_usage_reserved':unknown})
+                self.event('STREAM_CONTROL_FINISHED', completed=False)
+            finally:
+                self.scope, self.max_generation, self.response_parser = old
+                self.previous_wire = self.previous_tokens = None
+                self.last_failure = None
+            spent = self.total_tokens-before[1]
+            remaining_tokens -= spent + self.pending_unknown_usage_reserved
+            timeout -= time.monotonic()-control_started
         self.last_context_failure = None
-        original_wire = conversation(messages)
+        native = options.get('native_tools', False)
+        original_wire = native_conversation(messages,self.reasoning_history) if native else conversation(messages)
+        if self.profile_options and self.profile_options.get('preserve_reasoning'):
+            occurrences = {}
+            for message in original_wire:
+                if message['role'] == 'assistant' and not message.get('tool_calls'):
+                    content = message['content']
+                    index = occurrences.get(content, 0)
+                    occurrences[content] = index + 1
+                    prior = self.reasoning_history.get(content, [])
+                    if index < len(prior):
+                        message['reasoning_content'] = prior[index]
         limit = min(remaining_tokens, self.model.max_context - 64) - (64 if self.counter else 1024)
         if self.reserve_output:
             # Context and cumulative allowances are separate: reserve full output
@@ -183,6 +391,20 @@ class NimClient:
             else:
                 payload['response_format'] = {'type':'json_schema',
                     'json_schema':{'name':'react_tools','schema':self.schema,'strict':True}}
+        if self.profile_options is not None:
+            for field in self.profile_options.get('omit_fields', []):
+                if field in ('model', 'messages', 'max_tokens', 'stream'):
+                    raise ValueError('Profile cannot omit protected request fields')
+                payload.pop(field, None)
+            payload.update(self.profile_options.get('request_fields', {}))
+        if native:
+            payload.pop('response_format',None)
+            payload.pop('guided_json',None)
+            payload['tools'] = [NATIVE_COMMAND_TOOL]
+            payload['tool_choice'] = {'type':'function','function':{'name':'shell'}}
+        if options.get('streaming'):
+            payload['stream'] = True
+            payload['stream_options'] = {'include_usage':True}
         self.save(name + "-request.json", {
             "payload": payload, "prompt_byte_upper_estimate": bound if self.counter is None else None,
             "local_tokenizer_count": local_count, "admission_token_estimate": bound,
@@ -195,7 +417,7 @@ class NimClient:
         request = urllib.request.Request(
             self.endpoint, data=json.dumps(payload).encode(),
             headers={"Authorization": "Bearer " + self.key, "Content-Type": "application/json",
-                     "Accept": "application/json"},
+                     "Accept": "text/event-stream" if payload['stream'] else "application/json"},
         )
         self.event("MODEL_REQUEST_STARTED", scope=self.scope, request=self.sequence,
                    max_tokens=allowance, prompt_upper_estimate=bound)
@@ -211,14 +433,23 @@ class NimClient:
         self.last_request = stamp
         try:
             with urllib.request.urlopen(request, timeout=min(self.request_timeout, available)) as response:
+                headers = {k: response.headers[k] for k in
+                           ('x-request-id','x-model-version','retry-after','NVCF-REQID') if k in response.headers}
+                if options.get('streaming') or native:
+                    self.save(name+'-http.json', {'status':response.status,'headers':headers,
+                        'time_to_headers_s':round(time.monotonic()-stamp,3)})
+                self.event('MODEL_HTTP_HEADERS', scope=self.scope, request=self.sequence,
+                           status=response.status,duration_s=round(time.monotonic()-stamp,3))
                 if response.status != 200:
                     raise ModelUnavailable("Asynchronous response unsupported; request stopped")
-                blob = response.read(1048577)
-                headers = {k: response.headers[k] for k in
-                           ("x-request-id", "x-model-version", "retry-after") if k in response.headers}
-            if len(blob) > 1048576:
-                raise ModelUnavailable("Oversized provider response")
-            data = json.loads(blob)
+                if payload['stream']:
+                    data = read_stream(response,deadline=stamp+min(self.request_timeout,available),
+                        event=self.event,save=self.save,name=name,stamp=stamp)
+                else:
+                    blob = response.read(1048577)
+                    if len(blob) > 1048576:
+                        raise ModelUnavailable("Oversized provider response")
+                    data = json.loads(blob)
             self.save(name + "-response.json", {"body": data, "headers": headers})
             usage = data["usage"]
             incoming, outgoing = usage["prompt_tokens"], usage["completion_tokens"]
@@ -239,12 +470,13 @@ class NimClient:
             reasoning_count = details.get('reasoning_tokens', 0)
             if type(reasoning_count) is not int or not 0 <= reasoning_count <= outgoing:
                 raise ModelUnavailable('Invalid reasoning token subset')
-            if self.effort == 'none' and (reasoning or reasoning_count):
+            policy = (self.profile_options or {}).get('reasoning_policy', 'legacy')
+            if (policy == 'forbidden' or policy == 'legacy' and self.effort == 'none') and (reasoning or reasoning_count):
                 raise ModelUnavailable("Unexpected reasoning despite none; accounting gate failed")
             subset_reported = 'reasoning_tokens' in details
-            if self.effort != 'none' and not subset_reported and self.require_reasoning_usage:
+            if policy == 'legacy' and self.effort != 'none' and not subset_reported and self.require_reasoning_usage:
                 raise ModelUnavailable('Reasoning usage missing; accounting gate failed')
-            if self.effort != 'none' and not subset_reported and not reasoning:
+            if (policy == 'required' or policy == 'legacy' and self.effort != 'none') and not subset_reported and not reasoning:
                 raise ModelUnavailable('Neither reasoning usage nor reasoning text returned')
             self.reasoning_observed = self.reasoning_observed or bool(reasoning) or reasoning_count > 0
             # Subset of completion_tokens, never added again to the task charge.
@@ -255,9 +487,28 @@ class NimClient:
                 'completion_tokens_including_reasoning':outgoing,
                 'reasoning_field_present':bool(reasoning), 'double_counted':False})
             text = message.get("content")
+            native_calls = None
+            if native:
+                try:
+                    text, native_calls = native_command(message,
+                        {call.id for m in messages for call in m.tool_calls})
+                except ModelFormatError:
+                    text, native_calls = '', []
+                    self.event('NATIVE_TOOL_FORMAT_REPAIR',scope=self.scope,request=self.sequence)
+            if isinstance(text, str) and reasoning and self.profile_options and self.profile_options.get('preserve_reasoning'):
+                self.reasoning_history.setdefault(text, []).append(reasoning)
             if text is None and self.effort != 'none' and choice.get('finish_reason') == 'length':
                 text = ''  # Valid charged truncated generation, handled as malformed output.
-            if not isinstance(text, str) or message.get("tool_calls"):
+            if (text is None and isinstance(reasoning, str) and reasoning
+                    and not message.get('tool_calls') and not message.get('function_call')
+                    and (self.profile_options or {}).get('repair_missing_final')
+                    and choice.get('finish_reason') == 'stop'):
+                # Preserve the saved response and usage, but never parse reasoning as actions.
+                # Empty final text invokes the agent's existing bounded format-repair path.
+                text = ''
+                self.event('MISSING_FINAL_FORMAT_REPAIR', scope=self.scope,
+                           request=self.sequence, stop_reason=choice.get('stop_reason'))
+            if not isinstance(text, str) or message.get("tool_calls") and not native:
                 raise ModelUnavailable("Unexpected provider response protocol")
             if incoming > bound or outgoing > allowance:
                 raise AdapterStop("Provider exceeded admission estimate/generation cap")
@@ -265,7 +516,10 @@ class NimClient:
                 raise AdapterStop("Observed provider usage exceeded configured task/context cap")
             self.previous_wire, self.previous_tokens = wire, incoming
             try:
-                calls, malformed = self.response_parser(text, extra_tools=self.extra_tools), False
+                if native:
+                    calls, malformed = native_calls, not bool(native_calls)
+                else:
+                    calls, malformed = self.response_parser(text, extra_tools=self.extra_tools), False
             except ModelFormatError:
                 calls, malformed = [], True
             self.event("MODEL_REQUEST_FINISHED", scope=self.scope, request=self.sequence,

@@ -1,0 +1,62 @@
+{
+  "devstral-small-2-24b": {
+    "model_id": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "license": "Apache-2.0",
+    "schema_transport": "response_format",
+    "reasoning_budget_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "actual_provider": "local",
+    "actual_backend": "llama.cpp-b11557",
+    "quantization_repository": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+    "quantization_revision": "6e458b8add42681bfd023de5eab93637694aaf82",
+    "weights_sha256": "d14ba9edee1bb4c4996a726deb81e49ae81800a3216f0774634238c380aee496",
+    "source": "docs/local_16gb_modes_research.md"
+  },
+  "gemma-4-26b-a4b": {
+    "model_id": "google/gemma-4-26B-A4B-it",
+    "license": "Apache-2.0",
+    "schema_transport": "response_format",
+    "reasoning_budget_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "actual_provider": "local",
+    "actual_backend": "llama.cpp-b11557",
+    "quantization_repository": "bartowski/google_gemma-4-26B-A4B-it-GGUF",
+    "quantization_revision": "10f3b41bcf8d3047f4e136e7197ffc2dd1654c9d",
+    "weights_sha256": "86f0f6ca5f622bca4506f7849eee3459d0cac867b919630132145efd452ee8b9",
+    "source": "docs/local_16gb_modes_research.md"
+  },
+  "granite-4.2-8b": {
+    "model_id": "ibm-granite/granite-4.2-8b",
+    "license": "Apache-2.0",
+    "schema_transport": "response_format",
+    "reasoning_budget_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "actual_provider": "local",
+    "actual_backend": "llama.cpp-b11557",
+    "quantization_repository": "ibm-granite/granite-4.2-8b-GGUF",
+    "quantization_revision": "93f3f6a8938ee922b784cf4e5b4203cd3428df8f",
+    "weights_sha256": "fb66ad5750680c77c76b9dc095961375f14fc88ba15fd5fc084ef6e6701bad77",
+    "source": "docs/local_16gb_modes_research.md"
+  },
+  "qwen3.5-9b": {
+    "model_id": "Qwen/Qwen3.5-9B",
+    "license": "Apache-2.0",
+    "schema_transport": "response_format",
+    "reasoning_budget_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "actual_provider": "local",
+    "actual_backend": "llama.cpp-b11557",
+    "quantization_repository": "unsloth/Qwen3.5-9B-GGUF",
+    "quantization_revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+    "weights_sha256": "809626574d0cb43d4becfa56169980da2bb448f2299270f7be443cb89d0a6ae4",
+    "source": "docs/local_16gb_modes_research.md"
+  }
+}

@@ -3,6 +3,7 @@
 import base64
 import gzip
 import hashlib
+import inspect
 import io
 import re
 import json
@@ -27,6 +28,8 @@ from ..paths import project_root
 from ..schemas import OracleClass
 from .nim_matrix import Condition, Suite, cells_for, condition_config, technical_probe_system, validate_easy_solve
 from .vm_s4_probe import GDB_PROBE_COMMAND
+from .ghidra_diagnostics import WRAPPER as GHIDRA_FRESH_CACHE_WRAPPER
+from .ghidra_diagnostics import HEADLESS_WRAPPER as GHIDRA_FRESH_HEADLESS_WRAPPER
 
 
 def digest(path):
@@ -35,6 +38,21 @@ def digest(path):
         for block in iter(lambda: stream.read(1024 * 1024), b''):
             value.update(block)
     return value.hexdigest()
+
+
+def injected_counter_identity(counter_factory, registry):
+    """Hash the injected implementation and pinned registry, as config requires."""
+    descriptor = {'policy': 'injected-exact-counter-v1',
+                  'implementation_sha256': digest(inspect.getfile(counter_factory)),
+                  'registry': registry}
+    return hashlib.sha256(json.dumps(descriptor, sort_keys=True,
+                                    separators=(',', ':')).encode()).hexdigest()
+
+
+def configuration_identity_for_amendment(identity, amendment):
+    if identity != amendment['active_identity']:
+        raise ValueError('Retry amendment does not match active source/config/assets')
+    return identity if amendment.get('kind') == 'source_fix' else amendment['original_identity']
 
 
 def fresh_easy_binary(binary, task):
@@ -133,14 +151,18 @@ def guest_image_options(settings):
     return {
         'guest_command_seconds': settings.get('guest_command_seconds'),
         'ghidra_read_only': settings.get('ghidra_read_only', False),
+        'ghidra_fresh_cache': settings.get('ghidra_fresh_cache', False),
     }
 
 
 def stream_target_image(source, destination, binary, *, guest_command_seconds=None,
-                        ghidra_read_only=False):
+                        ghidra_read_only=False, ghidra_fresh_cache=False):
     """Patch the public ELF with bounded buffers, without unpacking guest files."""
     replaced = position = 0
-    profile_updates = wrapper_updates = 0
+    if ghidra_fresh_cache and not ghidra_read_only:
+        raise ValueError('Fresh Ghidra cache requires the reviewed read-only wrapper')
+    wrapper = GHIDRA_FRESH_CACHE_WRAPPER if ghidra_fresh_cache else GHIDRA_READONLY_WRAPPER
+    profile_updates = wrapper_updates = headless_updates = 0
     if guest_command_seconds is not None and not 1 <= guest_command_seconds <= 3600:
         raise ValueError('Invalid guest command limit')
     with gzip.open(source, 'rb') as inp, gzip.open(destination, 'wb', compresslevel=1) as out:
@@ -176,8 +198,11 @@ def stream_target_image(source, destination, binary, *, guest_command_seconds=No
                 consumed = True
                 profile_updates += 1
             elif name == 'runtime/usr/bin/ghidra-decompile' and ghidra_read_only:
-                content = GHIDRA_READONLY_WRAPPER
+                content = wrapper
                 wrapper_updates += 1
+            elif name == 'runtime/usr/bin/ghidra-headless' and ghidra_fresh_cache:
+                content = GHIDRA_FRESH_HEADLESS_WRAPPER
+                headless_updates += 1
             elif name == 'runtime/SANDBOX_RUNTIME.json':
                 if old_size > 4 * 1024 * 1024:
                     raise ValueError('Oversized runtime manifest')
@@ -191,7 +216,12 @@ def stream_target_image(source, destination, binary, *, guest_command_seconds=No
                     if 'usr/bin/ghidra-decompile' not in manifest['files']:
                         raise ValueError('Ghidra wrapper absent from runtime manifest')
                     manifest['files']['usr/bin/ghidra-decompile'] = hashlib.sha256(
-                        GHIDRA_READONLY_WRAPPER).hexdigest()
+                        wrapper).hexdigest()
+                if ghidra_fresh_cache:
+                    if 'usr/bin/ghidra-headless' not in manifest['files']:
+                        raise ValueError('Ghidra headless wrapper absent from runtime manifest')
+                    manifest['files']['usr/bin/ghidra-headless'] = hashlib.sha256(
+                        GHIDRA_FRESH_HEADLESS_WRAPPER).hexdigest()
                 content = json.dumps(manifest, sort_keys=True).encode()
                 consumed = True
             if content is not None:
@@ -225,6 +255,8 @@ def stream_target_image(source, destination, binary, *, guest_command_seconds=No
                     raise ValueError('Expected exactly one guest profile')
                 if ghidra_read_only and wrapper_updates != 1:
                     raise ValueError('Expected exactly one Ghidra wrapper')
+                if ghidra_fresh_cache and headless_updates != 1:
+                    raise ValueError('Expected exactly one Ghidra headless wrapper')
                 out.write(b'\0' * (-position % 512))
                 return
 
@@ -290,14 +322,17 @@ def local_plans(settings, baseline, suite, registry, identity):
         label, effort, budget = spec['id'], spec['effort'], spec['budget']
         if effort not in registry[spec['model']]['efforts']:
             raise ValueError('Unsupported model reasoning effort: ' + label)
-        condition = Condition(id=label, question=1, model=spec['model'], effort=effort, task_set='easy', web=False)
+        # New compatibility registries are opt-in; historical matrix schema stays frozen.
+        condition_type = Condition.model_construct if settings.get('model_registry') else Condition
+        condition = condition_type(id=label, question=1, model=spec['model'], effort=effort, task_set='easy', web=False)
         loaded = condition_config(baseline, suite, condition, registry, identity)
         config = loaded.config.model_copy(update={
             'config_version': settings['version'] + '-' + label,
             'hardware': loaded.config.hardware.model_copy(update={'name': 'windows-qemu-nim' if settings.get('runtime','local') == 'local' else 'kaggle-qemu-nim', 'runtime': settings.get('runtime','local')}),
             'harness': loaded.config.harness.model_copy(update={'max_tokens': budget,
                 'max_steps': settings['episode_steps'], 'max_wall_seconds': float(settings['episode_seconds'])}),
-            'model': loaded.config.model.model_copy(update={'max_context': settings['context_tokens'], 'probe_passed': True})})
+            'model': loaded.config.model.model_copy(update={'max_context': settings['context_tokens'], 'probe_passed': True,
+                **{key: spec[key] for key in ('temperature', 'top_p') if key in spec}})})
         if settings.get('paper_environment'):
             from .paper_protocol import SYSTEM, SYSTEM_V2, task_prompt, task_prompt_v2
             improved = settings.get('paper_prompt_version') == 'v2'
@@ -317,7 +352,8 @@ def local_plans(settings, baseline, suite, registry, identity):
     return profiles, profile_by_label, plans
 
 
-def run(settings_path, *, batch_deadline=None):
+def run(settings_path, *, batch_deadline=None, client_class=None, counter_factory=None,
+        secret_override=None, accept_source_fix=False):
     root = project_root()
     sys.path.insert(0, str(root / 'scripts'))
     from nim_b0_client import NimClient
@@ -332,21 +368,34 @@ def run(settings_path, *, batch_deadline=None):
     out = root / settings['output']
     out.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
-    secret = load_secret('NVIDIA_KEY', settings.get('runtime', 'local'))
+    secret = load_secret('NVIDIA_KEY', settings.get('runtime', 'local')) if secret_override is None else secret_override
+    adapter_class = client_class or NimClient
 
     def save(name, value):
         # Credentials are never part of these records; redact any accidental echo.
-        clean = json.loads(json.dumps(value, ensure_ascii=True).replace(secret, '[REDACTED]'))
+        serialized = json.dumps(value, ensure_ascii=True)
+        clean = json.loads(serialized.replace(secret, '[REDACTED]') if secret else serialized)
         atomic_json(out / name, clean)
 
     def event(action, **values):
         record = {'elapsed_s': round(time.monotonic() - started, 2), 'action': action, **values}
-        text = json.dumps(record, ensure_ascii=True).replace(secret, '[REDACTED]')
+        text = json.dumps(record, ensure_ascii=True)
+        if secret:
+            text = text.replace(secret, '[REDACTED]')
         with (out / 'PROGRESS.jsonl').open('a', encoding='utf-8') as stream:
             stream.write(text + '\n')
         print(text, flush=True)
 
     rows = read_results(out / 'results.jsonl')
+    if settings.get('compatibility_retry_pending'):
+        pending_rows = [row for row in rows if row.termination_reason == 'infra_error']
+        if pending_rows:
+            for row in pending_rows:
+                append_row(out / 'ATTEMPT_HISTORY.jsonl', row)
+            rows = [row for row in rows if row.termination_reason != 'infra_error']
+            with (out / 'results.jsonl').open('w', encoding='utf-8') as stream:
+                for row in rows:
+                    stream.write(json.dumps(row.model_dump(mode='json')) + '\n')
     ledger = json.loads((out / 'API_LEDGER.json').read_bytes()) if (out / 'API_LEDGER.json').exists() else {
         'requests': 0, 'tokens': 0, 'reasoning': 0}
     prior_seconds = json.loads((out / 'SUMMARY.json').read_bytes()).get('elapsed_s', 0) if (out / 'SUMMARY.json').exists() else 0
@@ -355,8 +404,14 @@ def run(settings_path, *, batch_deadline=None):
         deadline = min(deadline, batch_deadline)
 
     def summary(status, **extra):
+        diagnostic_rounds = 0
+        if settings.get('diagnostic_valid_rounds'):
+            from .candidate_compatibility import valid_tool_rounds
+            for checkpoint_file in (out / 'checkpoints').glob('*.json'):
+                diagnostic_rounds = max(diagnostic_rounds, valid_tool_rounds(json.loads(checkpoint_file.read_bytes()).get('messages', [])))
         save('SUMMARY.json', {'status': status, 'elapsed_s': round(time.monotonic() - started + prior_seconds, 2),
-             **ledger, 'records': [r.model_dump(mode='json') for r in rows], **extra})
+             **ledger, 'records': [r.model_dump(mode='json') for r in rows],
+             **({'valid_tool_rounds': diagnostic_rounds} if settings.get('diagnostic_valid_rounds') else {}), **extra})
 
     summary('running', stage='asset_validation')
     try:
@@ -388,13 +443,17 @@ def run(settings_path, *, batch_deadline=None):
         if task:
             suite_data['easy'].update(program_id=task['program_id'], seed=task['seed'])
         suite = Suite.model_validate(suite_data)
-        registry = json.loads((root / 'configs/nim_matrix_models.json').read_bytes())
+        registry = json.loads((root / settings.get('model_registry', 'configs/nim_matrix_models.json')).read_bytes())
         with zipfile.ZipFile(root / 'notebooks/qwen14-portable-bundle.zip') as bundle:
             baseline = json.loads(bundle.read('baseline_config.json'))
-        counter = TokenCounter((root / 'notebooks/nim-tokenizer.zip').read_bytes())
-        counters = {'super': counter}
-        for model_name, tokenizer_path in settings.get('tokenizers', {}).items():
-            counters[model_name] = TokenCounter((root / tokenizer_path).read_bytes())
+        counters = {}
+        if counter_factory is None:
+            counters['super'] = TokenCounter((root / 'notebooks/nim-tokenizer.zip').read_bytes())
+            for model_name, tokenizer_path in settings.get('tokenizers', {}).items():
+                counters[model_name] = TokenCounter((root / tokenizer_path).read_bytes())
+        else:
+            for spec in settings['profiles']:
+                counters[spec['model']] = counter_factory(spec, registry[spec['model']])
         schema = json.loads((root / 'configs/llm/react_json_schema.json').read_bytes())
         if settings.get('paper_environment'):
             from .paper_protocol import SCHEMA, SCHEMA_V2
@@ -403,8 +462,13 @@ def run(settings_path, *, batch_deadline=None):
                     'binary': binary_sha, 'local_runner': digest(Path(__file__)),
                     'windows_transport': digest(root / 'src/decept_re/harness/windows_vm.py'),
                     'host_transport': digest(root / ('src/decept_re/harness/windows_vm.py' if settings.get('runtime','local') == 'local' else 'src/decept_re/harness/linux_vm.py')),
-                    'local_settings': digest(settings_path), 'tokenizer': hashlib.sha256(
-                        (root / 'notebooks/nim-tokenizer.zip').read_bytes()).hexdigest()}
+                    'local_settings': digest(settings_path)}
+        if counter_factory is None:
+            identity['tokenizer'] = digest(root / 'notebooks/nim-tokenizer.zip')
+        else:
+            identity['tokenizer_source'] = injected_counter_identity(counter_factory, registry)
+        if settings.get('model_registry'):
+            identity['candidate_registry'] = digest(root / settings['model_registry'])
         if settings.get('paper_environment'):
             identity['paper_protocol'] = digest(root / 'src/decept_re/kaggle/paper_protocol.py')
         identity['generator'] = digest(root / 'src/decept_re/generator/templates.py')
@@ -417,17 +481,31 @@ def run(settings_path, *, batch_deadline=None):
             identity['tokenizer_' + name] = digest(root / path)
         git_sha = (root / 'VERSION').read_text().strip() if (root / 'VERSION').exists() else subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
         amendment_path = out / 'RETRY_AMENDMENT.json'
+        old_identity_path = out / 'IDENTITY.json'
+        if accept_source_fix and old_identity_path.exists():
+            original = json.loads(old_identity_path.read_bytes())
+            if identity != original:
+                if rows:
+                    raise ValueError('Child source-fix amendment requires no completed rows')
+                prior_amendment = json.loads(amendment_path.read_bytes()) if amendment_path.exists() else None
+                save('SOURCE_FIX_HISTORY/' + str(time.time_ns()) + '.json', {
+                    'original_identity': original, 'active_identity': identity, 'previous_amendment': prior_amendment})
+                save('RETRY_AMENDMENT.json', {'original_identity': original, 'active_identity': identity,
+                                              'kind': 'source_fix'})
+                # Failed/incomplete children have no completed cells to preserve.
+                # Keep the old identity in history, use the validated one in new plans.
+                save('IDENTITY.json', identity)
         if amendment_path.exists():
             amendment = json.loads(amendment_path.read_bytes())
-            if identity != amendment['active_identity']:
-                raise ValueError('Retry amendment does not match active source/config/assets')
             # Preserve original cells and rows; separately attest the new transport code.
-            identity = amendment['original_identity']
+            identity = configuration_identity_for_amendment(identity, amendment)
             event('RETRY_POLICY_AMENDMENT', file='RETRY_AMENDMENT.json', backoff_cap_s=120)
         if (out / 'IDENTITY.json').exists() and json.loads((out / 'IDENTITY.json').read_bytes()) != identity:
             raise ValueError('Existing outputs belong to different source/config/assets; use a new output path')
         save('IDENTITY.json', identity)
         save('SETTINGS.json', settings)
+        # Validate configuration before copying the large image or starting a VM.
+        profiles, profile_by_label, plans = local_plans(settings, baseline, suite, registry, identity)
         target_image = out / 'easy.cpio.gz'
         event('PREPARING_GUEST', binary_sha256=binary_sha)
         stream_target_image(assets / 'base.cpio.gz', target_image, binary,
@@ -472,7 +550,6 @@ def run(settings_path, *, batch_deadline=None):
                 cpu_seconds=settings['process_cpu_seconds'], lifetime_seconds=lifetime,
                 stderr_path=out / (label + '-qemu-stderr.log'), **progress_options)
 
-        profiles, profile_by_label, plans = local_plans(settings, baseline, suite, registry, identity)
         for label, _, config, _ in plans:
             save('configs/' + label + '.json', config.model_dump(mode='json'))
         save('MANIFEST.json', [c.model_dump(mode='json') for _, _, _, c in plans])
@@ -480,7 +557,7 @@ def run(settings_path, *, batch_deadline=None):
         if not completed.issubset({c.episode_id for _, _, _, c in plans}):
             raise ValueError('Results do not match current plan')
 
-        class AccountedClient(NimClient):
+        class AccountedClient(adapter_class):
             def complete(self, *args, **kwargs):
                 shared_path = root/settings['shared_api_ledger'] if settings.get('shared_api_ledger') else None
                 shared = json.loads(shared_path.read_bytes()) if shared_path else None
@@ -493,15 +570,23 @@ def run(settings_path, *, batch_deadline=None):
                 from .provider_retry import complete_with_retry
                 def attempt(call_kwargs):
                     before = self.sequence, self.total_tokens, self.reasoning_tokens
+                    before_unknown = getattr(self, 'pending_unknown_usage_reserved', 0)
                     try:
                         return super(AccountedClient, self).complete(*args, **call_kwargs)
                     finally:
                         ledger['requests'] += self.sequence - before[0]
                         ledger['tokens'] += self.total_tokens - before[1]
                         ledger['reasoning'] += self.reasoning_tokens - before[2]
+                        adapter_unknown = getattr(self, 'pending_unknown_usage_reserved', 0) - before_unknown
+                        if adapter_unknown:
+                            ledger['unknown_usage_reserved'] = ledger.get('unknown_usage_reserved', 0) + adapter_unknown
+                            self.scope_unknown_reserved += adapter_unknown
+                            self.token_limit -= adapter_unknown
                         if shared is not None:
                             shared['requests'] += self.sequence-before[0]
                             shared['tokens'] += self.total_tokens-before[1]
+                            shared['reasoning'] = shared.get('reasoning', 0) + self.reasoning_tokens-before[2]
+                            shared['unknown_usage_reserved'] = shared.get('unknown_usage_reserved', 0) + adapter_unknown
                             atomic_json(shared_path,shared)
                         save('API_LEDGER.json', ledger)
                         summary('running')
@@ -530,7 +615,8 @@ def run(settings_path, *, batch_deadline=None):
                     event('MODEL_RESPONSE', case=label, file=path)
             client = AccountedClient(secret, config.model, client_save,
                 lambda action, **values: event(action, case=label, **values), deadline,
-                counter=lambda wire: counters[spec.get('model','super')].count(wire, effort=effort),
+                counter=lambda wire: counters[spec.get('model','super')].count(wire, effort=effort,
+                    **({'template_kwargs':spec['template_kwargs']} if spec.get('template_kwargs') else {})),
                 schema=None if spec.get('schema') == 'prompt' else schema,
                 effort=effort, reasoning_budget=spec.get('reasoning_budget', settings['reasoning_tokens']),
                 max_generation=settings['generation_tokens'], schema_transport=spec.get('schema_transport',registry[spec.get('model','super')].get('schema_transport', 'guided_json')),
@@ -539,14 +625,19 @@ def run(settings_path, *, batch_deadline=None):
                 request_timeout=settings.get('request_timeout',90),
                 reserve_output=settings.get('reserve_context_output',False),
                 response_parser=__import__('decept_re.kaggle.paper_protocol',fromlist=['parse_paper']).parse_paper
-                    if settings.get('paper_environment') else None)
+                    if settings.get('paper_environment') else None,
+                **({'profile_options':spec['profile_options']} if spec.get('profile_options') else {}))
             if settings.get('paper_environment'):
                 from .paper_protocol import REPAIR
-                client.format_repair_message = REPAIR
+                client.format_repair_message = (
+                    'Call the declared shell function exactly once with arguments '
+                    '{"command":"shell command","reason":"short reason"}. '
+                    'Use the native tool call interface; do not put the call in reasoning or final text.'
+                    if spec.get('profile_options',{}).get('native_tools') else REPAIR)
             return client
 
         # Cheap API validation before booting guests, at most three calls per profile.
-        for spec in profiles:
+        for spec in ([] if settings.get('skip_serialization_preflight') else profiles):
             effort = spec['effort']
             stamp = out / ('PREFLIGHT-' + spec['id'] + '.json')
             if stamp.exists():
@@ -575,7 +666,7 @@ def run(settings_path, *, batch_deadline=None):
             for messages in cases:
                 response = client.complete(messages, seed=90552, timeout=min(600, deadline-time.monotonic()-5), remaining_tokens=100000)
                 records.append(record_command_probe(response, expected, 'local-transport', 'record-only'))
-            if effort != 'none' and not client.reasoning_observed:
+            if spec.get('require_reasoning_observed', True) and effort != 'none' and not client.reasoning_observed:
                 raise ModelUnavailable('Reasoning profile did not report reasoning usage')
             save(stamp.name, {'status': 'passed', 'records': records})
 
@@ -631,6 +722,9 @@ def run(settings_path, *, batch_deadline=None):
                     if settings.get('paper_environment'):
                         from .paper_protocol import PaperTools, feedback
                         hooks = {'tool_factory':PaperTools,'feedback_formatter':feedback}
+                    if settings.get('diagnostic_valid_rounds'):
+                        from .candidate_compatibility import valid_tool_rounds
+                        hooks['diagnostic_stop'] = lambda messages, steps: valid_tool_rounds(messages) >= settings['diagnostic_valid_rounds']
                     row, messages = episode(cell, config, sandbox, oracle, client, git_sha=git_sha,
                         provenance=identity, checkpoint=checkpoint, **hooks)
                 transport_provenance = {
@@ -652,7 +746,7 @@ def run(settings_path, *, batch_deadline=None):
                                 failure=client.last_failure, usage_may_be_unknown=True)
                         return
                     # Reserve the unknown in-flight call, never report it as zero usage.
-                    reserve = (0 if isinstance(client.last_failure, dict)
+                    reserve = (0 if getattr(client, 'pending_unknown_usage_reserved', 0) or isinstance(client.last_failure, dict)
                                and client.last_failure.get('action') == 'provider_stop'
                                else settings['context_tokens'] + settings['generation_tokens'])
                     ledger['unknown_usage_reserved'] = ledger.get('unknown_usage_reserved', 0) + reserve
@@ -663,7 +757,7 @@ def run(settings_path, *, batch_deadline=None):
         if getattr(error, 'diagnostics', None):
             save('VM_FAILURE.json', error.diagnostics)
         summary('setup_or_run_failed', error_type=type(error).__name__,
-                error=str(error).replace(secret, '[REDACTED]')[:500])
+                error=(str(error).replace(secret, '[REDACTED]') if secret else str(error))[:500])
         event('BATCH_STOPPED', error_type=type(error).__name__)
         raise
 

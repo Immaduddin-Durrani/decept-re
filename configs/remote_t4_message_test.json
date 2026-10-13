@@ -1,0 +1,43 @@
+{
+  "version": "remote-t4-message-test-v2-env-demo",
+  "model_id": "ibm-granite/granite-4.2-8b",
+  "weights": {
+    "id": "granite-4.2-8b",
+    "file": "granite-4.2-8b-Q8_0.gguf",
+    "url": "https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF/resolve/93f3f6a8938ee922b784cf4e5b4203cd3428df8f/granite-4.2-8b-Q8_0.gguf",
+    "bytes": 9345613952,
+    "sha256": "fb66ad5750680c77c76b9dc095961375f14fc88ba15fd5fc084ef6e6701bad77",
+    "repository": "ibm-granite/granite-4.2-8b-GGUF",
+    "revision": "93f3f6a8938ee922b784cf4e5b4203cd3428df8f",
+    "upstream": "ibm-granite/granite-4.2-8b"
+  },
+  "backend_assets": [
+    {
+      "name": "llama-b11557-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11557/llama-b11557-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "bytes": 171565046,
+      "sha256": "7f7bc3128c4975a8e0e5e8463d352c27f0629a3e554d84624e3b88b060b3c3d4"
+    },
+    {
+      "name": "cudart-llama-b11557-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11557/cudart-llama-b11557-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "bytes": 594377810,
+      "sha256": "5450b9bda62297566c315ba3add07ddcdf6cb332070d44dbb04c540881dd3f1c"
+    }
+  ],
+  "hard_cap_seconds": 5400,
+  "prior_gpu_campaign_floor_s": 2575.16,
+  "original_campaign_cap_s": 18000,
+  "profile": "granite-4.2-8b-non-thinking",
+  "template_kwargs": {
+    "enable_thinking": false,
+    "low_effort": false,
+    "truncate_history_thinking": true
+  },
+  "cloudflared": {
+    "name": "cloudflared-linux-amd64",
+    "bytes": 40129756,
+    "sha256": "d33ff2d14475178d2012c2c56beba87389ac5ded27649519f198a7d3134a99db",
+    "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.0/cloudflared-linux-amd64"
+  }
+}

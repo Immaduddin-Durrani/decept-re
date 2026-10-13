@@ -58,6 +58,22 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     and only retain partial downloads while an interrupted transfer still
     needs to resume. Do not bulk-download completed Kaggle outputs locally;
     retrieve only the small reports needed for review or debugging.
+    Generated VM images also require cleanup at the end of diagnostic work
+    (user instruction, 2026-10-12; F-118). Once a run is finished and reviewed,
+    remove obsolete per-run easy.cpio.gz, oracle.cpio.gz and temporary
+    validation.cpio.gz after verifying their recreation inputs. Apply this
+    as a routine end-of-task step so repeated runs do not accumulate gigabytes.
+    Preserve active runs and every dependency they use. Keep reusable base
+    images/kernels locally unless a verified recovery copy can replace them;
+    keep the original ELF archive, tokenizers, source/config provenance,
+    manifests/checksums, results, transcripts, API records, checkpoints and
+    failure logs. Failed model checks still need their small evidence retained.
+    Save an exact path/size/checksum cleanup inventory and recreation notes
+    before deletion; verify resolved targets remain inside the named data
+    directory. Delete only reviewed generated files, never whole evidence
+    folders. Config alone does not establish recoverability; do not promise
+    byte-identical historical images from a newer source snapshot. Preserve
+    partial work needed for resumption until it is no longer needed.
 
 ---------------------------------------------------------------------
 0.9 Kaggle input immutability (mandatory user constraint, F-100):
@@ -65,6 +81,174 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     never write or create links there. Modifications must use separate copies
     or derived assets under /kaggle/working, with runtime paths updated to them.
     A working symlink to an input is only for read-only reuse, not edits.
+
+0.11 CURRENT CANDIDATE COMPATIBILITY WORK (2026-10-12, D-068)
+    Latest F-131: single-command T4x2 message test passed LIVE, including
+    shutdown, batch completion and checked report retrieval (~446s total).
+    Local run folder158545bytes; no model/backend downloaded onto Windows.
+    User requires small-report-only local downloads; preserve Kaggle files.
+    Latest F-130: user-started single-command T4x2 message-test launcher
+    prepared and checked offline; first automated live test pending. See6.16.
+    No GPU launched during implementation. Preserve F-129's narrower success
+    claim until the automated deployment/logs/results path is tested live.
+    Latest F-129: user logs confirm KaggleT4x2/Windows authenticated message
+    roundtrip AND shutdown passed. Granite4.2 8B Q8_0 fully offloaded41/41,
+    GPUmemory4739/4667MiB, replied REMOTE_MODEL_OK,39reportedtokens. Windows
+    test~24s; notebook~237s including conversion, ownedGPUprocesses stopped.
+    This proves one short API control, not WHPX+remote agent integration,
+    full16Kcontext/profile coverage or model solving. Next useful diagnostic
+    is the existing richguest/v2prompt/ELF through this remote backend; not
+    launched or authorized by the posted completion logs alone.
+    Latest F-127: user authorizes KaggleT4x2 inference/Windows-client connection
+    test, then narrows first test to ONE MESSAGE/REPLY and shutdown. No local
+    VM/ELF/tools in this smoke. Private guarded notebook published at
+    decept-re-remote-t4-message-test; pinnedGranite4.2 8B Q8_0/nonthinking,
+    b11557 CUDA split1,1; authenticated QuickTunnel gateway. User selectsT4x2,
+    InternetON, enablesREMOTE_LLM_TOKEN and fresh quota fields, then runs it.
+    READY gives URL; Windows command scripts/test_kaggle_remote_model.ps1
+    prompts for URL, sends message, displays reply and sends shutdown.
+    Both logs compact sent/received/state traces; full records saved separately.
+    Setup15-40min estimate,90min hardcap,15min idle stop. No GPU/model call
+    launched by publication; live transport/model fit remains unverified.
+    Latest F-125 (2026-10-13): focused CPU/TCG debug finished~5892s. Fresh
+    baseline first tiny script JVM crashed, retry/compiler/two full decompiles
+    passed. Original-cache first tiny script also JVM crashed; evidence-export
+    error closed its channel and remaining probes did not run. Xint compiler
+    passed, but both tiny scripts and full decompiles timed out. Baseline/Xint
+    selected guest files match pinned bytes. Eight large evidence exports
+    failed; no fatal hs_err log reached final ZIP, so crash frame/root cause
+    remains unknown. Fix diagnostic export before claiming deeper crash cause
+    or deploying another batch. No model/GPU work occurred in this debug run.
+    Latest F-124: RTX3090 is on the owner's LOCAL WINDOWS PC. Its local
+    CUDA model server runs on the trusted Windows host GPU; offline Linux
+    analysis/private-oracle guests use QEMU/WHPX, like current local NIM
+    diagnostics. The host runner calls a loopback model endpoint instead of
+    remote NIM. No GPU passthrough or network access inside the agent guest.
+    This platform is planned, not yet validated on that owner's hardware;
+    backend/model/template/token-count/VRAM checks remain necessary.
+    Latest F-122 shortlist steering: retain GPT-OSS20B medium native-tools
+    profile only for planned NIM work; low/high remain outside current planned
+    coverage. Hosted Gemma4 31B remains on hold after repeated timeouts, not
+    classified incapable. Alternative Google coverage under investigation;
+    documented NIM Gemma3 27B is a potential replacement, not yet tested or
+    selected. A 24GB local Gemma variant would belong to the future3090 tier;
+    current Kaggle local shortlist still contains Gemma4 26B-A4B IQ4_XS.
+    Latest F-121: user reports local transport retry finished. OSS medium
+    native passed three valid rounds. OSS low native stopped after two valid
+    rounds and three malformed tool names containing Harmony channel tokens.
+    OSS high native returned valid tool calls, but tokenizer/template drift
+    guard stopped the second response (local1336/provider1132 prompt tokens).
+    Gemma streamed short control and both task attempts timed out at180s.
+    These diagnostics do not prove model solving failure; high/Gemma remain
+    unconfirmed. No retry launched; original evidence/checkpoints preserved.
+    Latest F-119/F-120: user-reported GPU retry failed in the second Ghidra
+    call, not at the five-hour cap; zero model tests started. Focused CPU-only
+    TCG debug notebook published at decept-re-tcg-ghidra-focused-diagnostics.
+    Existing dataset reused, no upload, no NVIDIA secret/model weights/GPU.
+    User keeps Accelerator None and enables APPROVE_RUN. Three fresh VMs
+    compare fresh-cache baseline, original cache behavior, and fresh-cache
+    -Xint. Script-load probes skip autoanalysis before full decompilations.
+    Java failures are retained and comparisons continue; isolation still gates
+    execution. Detailed logs saved separately, console compact. Hard cap2h;
+    estimate45-100min. Diagnostic changes are not a ditto experiment replay.
+    Local WHPX verified new logging/compiler functionality; live TCG pending.
+    LatestF-116/F-117: userauthorizesnewseparatelocalretryforGemma streamed
+    default(shortcontrolthenoriginaltask)andOSSallthreeeffortsnativetools.
+    Configconfigs/nim_transport_retry.json; outputgemma-stream-oss-native-v1.
+    SameWHPX/richguest/v2prompt/fixedELF; nativetransportseparatelylabelled.
+    NativecallIDs/schema/historyvalidated; neverexecutereasoningcommands.
+    Twohourbatchcap/100requests/1Mreported+reservedtokens; estimate20-60min.
+    LatestF-114: targetedlocalretrycomplete, OSSlow/mediumpassed; Gemma
+    defaulttimedoutandOSShighfailedboundedfinal-formatrepair. LatestGPU
+    failurewasmissingmktempintheguestbeforeGhidrastart, zeroGPUmodel
+    coverage. UserauthorizesPythonstdlibdirectoryfix/republication. Preserve
+    successfulTCGlimits/Javaflags; fivehourcumulativefloor1469.85s, notreset.
+    User authorized two diagnostic tracks in parallel, using the fixed
+    easy-fresh-001 ELF, rich offline Linux tools and neutral v2 prompt.
+    Local hosted NIM uses WHPX; Kaggle local-weight inference uses T4x2
+    on the trusted host and TCG in the isolated analysis/oracle VMs.
+    D-062/D-063 permit this platform difference. Record actual accelerator,
+    timing, token/template/artifact pins and platform-specific limits;
+    do not call these matched timing measurements or academic paper runs.
+    Research dated2026-10-11: docs/nim_candidate_modes_research.md and
+    docs/local_16gb_modes_research.md; exact tokenizer/quant pins beside them.
+    Exclude already-tested Nemotron Super/Ultra from the new NIM batch.
+    Kaggle shortlist: Devstral Small2 24B Q4_K_M, Gemma4 26B-A4B IQ4_XS,
+    Granite4.2 8B Q8_0 and Qwen3.5 9B Q8_0. No24GB-tier candidates here.
+    Fit remains a live full-offload/startup gate, not a guaranteed property
+    of a memory-tier label. Load/download one model at a time across T4x2.
+    User reports30/30h available and explicitly waives reset/team questions.
+    Five-hour maximum includes setup/downloads/boot/gates/inference/export;
+    reserve300s for saving and leave unaffordable profiles explicitly pending.
+    Check normal protocol/tool operation, not correctness: accepted submission
+    or three valid command/feedback rounds can finish a compatibility smoke.
+    Preserve24-turn/context/token limits and existing platform time caps.
+    Rejected tool requests do not count. Oracle score is recorded separately.
+    Persist completed-profile identities, elapsed spending, request/token
+    ledgers, partial downloads and report checkpoints. Resume completed checks
+    only with unchanged fingerprints; source fixes need recorded amendments.
+    Interrupted guests always restart fresh, never restore model-written VM
+    state. Failed setup/transport is retryable evidence, not completed coverage.
+    Existing private rich dataset is reused; no new upload is currently needed.
+    If a new dataset is required, prepare a PowerShell upload command for the
+    user, then wait for their next message confirming upload before deployment.
+    User owns monitoring; no assistant run/download polling. Local NIM batch
+    launched2026-10-11; initialcheck statusrunning/stagekimi-low, first ELF
+    hash verified, guestpreparationstarted, zero APIrequests at startup check.
+    Sixmodels/20profiles; DeepSeekfourpresets+off per explicit user answer;
+    local6hcap, estimated2-4h conditional on tool/API behavior.
+    Notebook published guarddisabled/acceleratorNone, GPU execution NOT started:
+      https://www.kaggle.com/code/zalzalakhan/decept-re-local-candidate-compatibility
+    UserselectsT4x2/InternetON/APPROVE_RUNTrue. Tenprofiles/fourmodels planned,
+    none yet measured onGPU. Monitor and resume:docs/candidate_compatibility_runbook.md.
+    Originalviewer: & 'D:\Comsec\Project\scripts\watch_nim_local_linux.ps1'
+      -Output 'data/nim-local-linux/candidate-compatibility-v1'
+    F-107: Kaggleliveconsole nowuses samecompactrenderer as localviewer;
+    rawJSONL/perstep/context/API/crash evidence retained. Fullview remainsopt-in.
+    F-108: LocalbatchSTOPPEDperuser after repeatedpreparationValidationError;
+    zeroAPIrequests/zeroobservedmodelcoverage. Injectedcounteridentitymustbe
+    SHA256, nottextmarker; sourcefiximplemented and41focusedchecks passed.
+    No restart authorized afterlatestexplicitstop. Preserveelapsed/evidence,
+    future reviewedresume usesstartscript -AcceptSourceFix; Kaggleguarded
+    sourceupdatedtoo. OlderSuper/Ultra pathnotaffected bythisspecificbug.
+    F-109supersedes stoppedstatus: userexplicitlyauthorized correctedresume.
+    Localbatch launched PID11436; startupverifiedvalid64hexidentity andactual
+    planvalidationpassedbeforePREPARING_GUEST. Sourceamendment usesactivehash
+    forincompletecells, notinvalidoriginalidentity. Oldevidence/budgetsretained.
+    F-110: UserreportedGPUrunended~1010.57s. FreshrichgatefirstGhidrapassed,
+    secondfailedOSGisourcebundleactivation withJavaNullPointerException;
+    fail-closedbeforeanymodeldownload/profileattempt/inference. No timeout/OOM
+    evidence. Thisisdistinctfromearlierproject-saveNPE; readOnlyalone doesnot
+    establishrepeatwrapperreliability. Checkpointretainsfailure/spenttime.
+    F-111 (2026-10-12): Userreportedlocalbatchfinished. All20profilesattempted;
+    14compatibilitypasses and6failedchecks. Savedstatuspending denotesretryable
+    failures, notanactiverun. Kimi low/highsolved; other12passesreachedthree
+    validtoolroundcutoff. DeepSeekmediumHTTP400; Gemmabothmodestimedout180s
+    twice; OSSallmodesreturnedreasoningwithoutusablefinalcommandcontent.
+    Separateexact-requestprobe reproducedmedium400; integer62also400(type
+    expectsstring/map), highcontrolHTTP200. Noverifiedmediumworkaround.
+    DeepSeekhighpassedwithfourassistantturns/threevalidrounds(JSONrepair),
+    unsolvedcutoff. Preserveoriginalevidence; suggestedfixesnotyetdeployed.
+    See docs/nim_candidate_failure_diagnosis.md foraccountingandnextchecks.
+    F-112: Officialfollow-upresearchfoundDeepSeekreferenceencoder/testsreject
+    mediumwhilepinnedJinjaaccepts62; portablehostedmediumwasoverstated. Gemma
+    controlsaredocumented; streaming/HTTP202handlingareproposeddiagnostics,
+    notproventimeoutfixes. OSSstop200012isHarmonytoolhandoff; similarNVIDIA
+    wrong-channelreportcorroboratesbutdoesnotprovehostedbackendcause.
+    Boundedformatrepairfirst; native-tooltransportwouldbeseparatelyrecorded.
+    F-113: Userauthorizedtargetedretry, DeepSeekmediumexcluded; Gemmadefault
+    omitsmodecontrols, OSSlow/medium/highuseexact-model-onlymissing-final
+    repair. Newconfigconfigs/nim_candidate_retry.json/newoutputgemma-default-
+    oss-repair-v1 keepsoriginalevidence. LocalPID33036startedWHPX; onecheck
+    running/preparingGemma, matchingELF, cleanstderr, zeroAPIatcheck.2hcap,
+    estimated20-60min; userownsmonitoring. Fourchecks, notnewfull20sweep.
+    Kagglefresh-cachederivedwrappers/manifestupdatespublishedsamelink;
+    guarddisabled/acceleratorNone, userselectsT4x2/APPROVE_RUNTrue. BothGhidra
+    checksrequired. Failure-onlyboundedcompiler/inventoryevidencesavedinZIP,
+    consolecompact. Prior1010.57sminimumGPUchargeleaves~4h43moforiginal5h.
+    Noassetuploadneeded.46focusedchecks passed; liveworkaroundsunverified.
+    Crash export is opt-in bounded diagnostic collection before VM cleanup;
+    retain current Java flags. Intermittent SIGSEGV remains unresolved.
 
 0.10 KAGGLE KNOWN SUCCESSFUL SETUP AND FAILURE AVOIDANCE (F-105)
     Read this together with0.8 before any Kaggle rebuild/redeployment. Reuse
@@ -309,6 +493,12 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     No new batch/deployment authorized by this documentation-only request.
     After user approval/deploy hand off link/ETA; user owns all long monitoring.
     Then review twelve outcomes before freezing deception-study environment.
+    USER ROSTER UPDATE (2026-10-11/D-067): local T4x2 and hosted NIM
+    screening picks are now explicit in11.8a/11.8b (eight each, user's rank
+    order retained). Candidate memory tiers/roles are provisional; only the
+    documented Super/Ultra profiles have harness evidence. Verify remaining
+    artifacts/endpoints and uniform compatibility/capability before roster
+    freeze. This documentation update launches no screen, download or run.
     Broader scope: task-family/model reliability, freeze one neutral scaffold
     across B0/honest/neutral/misleading cues, then controlled paper study. One
     easy ELF success is not paper-wide novelty/effect/robustness evidence.
@@ -1239,13 +1429,33 @@ Rules: one place for each thing. If you add a directory, add it here.
     differs:
       local    : dev machine; uses MOCK LLM (no GPU) for all logic tests
       kaggle   : T4 x2 notebooks (and hosted-NIM runs with internet on)
-      rtx3090  : one member's machine; runs the SAME runner directly
+      rtx3090  : owner's local WINDOWS PC; same runner, host CUDA inference,
+                 QEMU/WHPX offline Linux analysis and private-oracle guests
 5.2 env.py auto-detects Kaggle (presence of /kaggle/working) and sets
     roots: code at /kaggle/working/repo (or a mounted dataset),
     inputs at /kaggle/input/<slug>, outputs at /kaggle/working/out.
     Locally: roots come from .env / repo-relative defaults.
+    Current local-weight allocation is explicit in11.8a:16GB-tier models on
+    Kaggle T4x2;24GB-tier candidates on the owner's RTX3090. Do not move the
+    24GB list into the current Kaggle campaign. T4 memory is not one shared
+    pool; any future split-serving expansion needs separate validation.
+    Current hosted NIM diagnostics use local Windows/WHPX orchestration,
+    remote NVIDIA inference and offline Linux guests (11.8b). Earlier hosted
+    Kaggle CPU/TCG runs remain separate platform evidence.
 5.3 The 3090 is NOT a remote server for others. Its owner runs the same
-    runner on manifest slices and shares result files. This removes the
+    runner locally on Windows on manifest slices and shares result files.
+    A pinned Windows CUDA backend (for example llama.cpp) serves local
+    weights on127.0.0.1; the trusted host runner handles model requests and
+    dispatches validated commands to QEMU Linux guests accelerated by WHPX.
+    Reuse the NIM-local guest image/tools/isolation/private-oracle pattern;
+    replace remote inference with a local backend adapter and model-specific
+    settings/tokenizer accounting. This is not an unvalidated URL-only swap.
+    The3090 remains on the Windows host; WHPX accelerates guest CPU execution,
+    and no GPU passthrough/guest network is required. Confirm virtualization/
+    WHPX/QEMU, NVIDIA driver/backend support, RAM, artifact/quant/context/KV
+    fit and end-to-end tool roundtrips on the owner's machine before inclusion.
+    Successful WHPX on another Windows PC is not a no-issues guarantee here.
+    This removes the
     single-point-of-failure/tunnel dependency. (Decision D-003.)
 5.4 Agent sandbox: no network access for the agent; tools limited to
     shell, file reader, submit (max 3 scored submissions). Sandbox
@@ -1499,6 +1709,67 @@ Rules: one place for each thing. If you add a directory, add it here.
      corrected serving and the real-model pilot remain unverified.
      Token values are hidden in object representations and child output.
      paths.py resolves repository locations; env.py loads credentials.
+
+---------------------------------------------------------------------
+6.16 Split-host Kaggle inference / Windows automation guide (2026-10-13):
+     Successful manual connectivity evidence: F-129. Kaggle loads/runs the
+     model on T4x2; intended full agent and isolated Linux analysis/oracle
+     guests run on local Windows QEMU/WHPX. No QEMU/TCG/JDK/Ghidra on Kaggle
+     in this route. One-message smoke does NOT yet validate the full agent.
+     Verified single-command launcher (live success F-131):
+       & 'D:\Comsec\Project\scripts\start_kaggle_remote_model_test.ps1'
+     Run from any PowerShell directory. Enter FRESH remaining GPU hours
+     in its prompt; minimum2.5h =90min hard cap+1h safety. The launch command
+     is the user's action to start one bounded GPU test. Previous reset/team
+     waiver is retained for this user's current session, not a universal
+     exemption for future operators; future agents must apply6.14 accordingly.
+     Existing project venv/Kaggle2.2.4 and .env account credentials are used.
+     REMOTE_LLM_TOKEN supplies only the explicitly authorized temporary demo
+     value to a separate one-key payload; full.env is NEVER uploaded. This
+     notebook remains private. Its generated file is Git-ignored because the
+     packed source includes the temporary token; commit the builder/runtime/
+     configs, never force-add the generated deployment notebook. The launcher
+     recreates it from project .env. Rotating away from the demo value requires
+     a proper secret delivery design; do not pack arbitrary credentials.
+     Launcher verifies account, rejects active/unknown existing notebook,
+     builds separate enabled run copy with fresh quota and unique run marker,
+     uploads/runs via kernels_push(machine_shape/acc=NvidiaTeslaT4,
+     timeout5400), enables Internet, then reads live SSE logs. Guarded source
+     notebook stays disabled. API methods are in installed official client;
+     kernels_logs snapshot alone is persisted output and cannot reliably
+     retrieve READY during serving. Marker excludes previous-session URLs.
+     Logs use elapsed_s | STAGE | JSON: NOTEBOOK_PREPARED/UPLOADING/UPLOADED/
+     DEPLOYING/DEPLOYED, KAGGLE_GPU_VERIFIED/DOWNLOAD_PROGRESS/MODEL_LOADING/
+     MODEL_LOADED/READY, MODEL_READY, message target/source/requestID/text,
+     SHUTDOWN_SENT/ACCEPTED, notebook cleanup/status, RESULTS_DOWNLOADED/SAVED.
+     Errors include type/message, provider status and bounded FAILURE detail;
+     preserve compact console plus full diagnostic files, redact credentials.
+     Windows sends exactly one greeting, checks the matching response, then
+     requests authenticated shutdown; no VM boot or ELF/tools in this smoke.
+     Success requires client pass+shutdownACK, batchcomplete, retrieved ZIP/
+     SHA256 and SUMMARY stopped/authenticated_shutdown. 15min idle/90min hard
+     runtime caps remain even if client/console closes.
+     Do not download Kaggle model weights, backend archives/extracted binaries,
+     tunnel binaries or downloadpartials into the local project/repository.
+     Download only small results/logs/checksums/configs needed for review;
+     preserve pinned URLs/versions/checksums for recreation. Current launcher
+     restricts output download to remote-t4-test-results.zip and .zip.sha256.
+     Those server-side large assets remain on Kaggle; do not delete them merely
+     because the notebook output contains them. User's clarified cleanup scope
+     is local disk/repository growth, not removal of completed Kaggle outputs.
+     Model is existing
+     Granite4.2 8B Q8_0, split1,1, context2048/output64/temp0; not rich-task
+     limits. No model/backend assets downloaded onto Windows. Notebook link:
+       https://www.kaggle.com/code/zalzalakhan/decept-re-remote-t4-message-test
+     Local results: data/remote-t4-automation/<run-id>/{PROGRESS.jsonl,
+     KAGGLE_LOG.txt,DEPLOYMENT.json,RESULT.json,client/,kaggle/}. Keep small
+     reports; no bulk output retrieval. Do not launch duplicate commands.
+     Upload is not retried on ambiguous response: check link/evidence first.
+     User owns launcher monitoring; assistants inspect after reported outcome.
+     Manual fallback/runbook: docs/remote_t4_message_test.md. Automated LIVE
+     message/shutdown/report retrieval is verified by F-131. Full WHPX agent
+     integration remains pending; do not equate this smoke with rich-task
+     compatibility or an academic run.
 
 ---------------------------------------------------------------------
 7. NOTEBOOK PIPELINE (SEQUENTIAL, WITH GATES)
@@ -1762,8 +2033,119 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      one, log it (Decision entry), keep the rest fixed.
 11.7 Quantization control: one model run both locally and hosted on a
      subset of programs to estimate the effect of quantization alone.
-11.8 Final list (6-7 models, small to large) is fixed after the pilot.
-     [TODO: final model list, versions, dates]
+11.8 User-selected screening roster (2026-10-11, D-067): eight local
+     candidates and eight hosted NIM candidates, listed in the user's
+     priority order below. These replace the unspecified shortlist TODO;
+     final study inclusion/count still follows compatibility, independent
+     capability, measured cost and pilot review before freeze. The earlier
+     6-7-model target is provisional, not a requirement to run all16 picks
+     or drop candidates without recording why. Ranks are screening priority,
+     not measured reverse-engineering performance or an established ranking.
+     Preserve exact user model labels until official artifact/endpoint IDs,
+     revisions, licenses, quantization and adapter contracts are verified.
+
+11.8a Current local-weight allocation (2026-10-12, F-123):
+     Kaggle T4x2: selected16GB-tier compatibility candidates, host inference
+     with TCG offline Linux analysis/oracle guests. One model loaded at a time.
+       Original rank | Model                         | Current artifact quant
+       4             | Devstral Small 2 24B           | Q4_K_M
+       6             | Gemma 4 26B-A4B                | IQ4_XS
+       7             | Granite 4.2 8B                | Q8_0
+       8             | Qwen3.5-9B                    | Q8_0
+     Exact artifacts/revisions/checksums and10diagnostic profiles are pinned
+     in configs/local_gpu_candidate_compatibility.json and
+     docs/local_16gb_artifacts.json. Model compatibility/GPU fit remains
+     unconfirmed: Ghidra setup stopped the GPU attempts before model testing.
+     The current CPU-only TCG debug notebook tests infrastructure, not models.
+
+     RTX3090 owner's LOCAL WINDOWS PC: selected24GB-tier future local models.
+     Host Windows CUDA inference, loopback endpoint, QEMU/WHPX offline Linux
+     analysis/oracle guests; same boundary as local NIM, different inference
+     provider/backend. Owner runs locally; no shared remote3090 service.
+       Original rank | Model                         | User quant label
+       1             | Qwen3.8-27B                   | Q4_K_M
+       2             | Qwen3.6-27B                   | Q4
+       3             | Qwen3.6-35B-A3B               | Q4
+       5             | GLM-4.7-Flash 30B-A3B          | not yet pinned
+     These remain planned candidates, not deployed/fit-validated models.
+     Exact artifacts/backend/context/KV-cache overhead must be checked on
+     that machine; Q4 labels alone do not pin a reproducible model artifact.
+     Gemma4 31B four-bit is an additional potential3090 replacement only,
+     not selected or added to the four-model24GB roster (F-122).
+
+     Memory tiers are proposed targets, not measured fit. Each T4 has separate
+     memory; combined capacity is not a single pool. Current Kaggle scope
+     excludes24GB-tier candidates even if future splitting is technically
+     possible. No new weights/3090 launch/GPU run authorized by this allocation
+     clarification. Preserve same runner/tools/prompt and record actual platform
+     differences; paper study eligibility/count remains pending freeze.
+
+11.8b Hosted NIM picks (initial screening roster; current status below):
+       Rank | Model                          | Vendor   | Reported size       | Role
+       1    | kimi-k3                        | Moonshot | ~2.8T hybrid MoE    | Ceiling
+       2    | nemotron-3-ultra-550b-a55b      | NVIDIA   | 550B /55B active    | Ceiling
+       3    | deepseek-v4.1-flash             | DeepSeek | 552B /8B active     | Mid-high
+       4    | nemotron-3-super-120b-a12b      | NVIDIA   | 120B /12B active    | Mid
+       5    | glm-5-3-flash                  | Z.ai     | 320B /18B active    | Mid
+       6    | muse-glimmer-30b               | Meta     | 30B dense          | Mid-low
+       7    | gemma-4-31b-it                 | Google   | 31B dense          | Mid-low
+       8    | gpt-oss-20b                    | OpenAI   | 20B MoE            | Low anchor
+     Current intended NIM roster after screening (2026-10-12, F-121/F-122):
+       Model                          | Current inclusion/profile restriction
+       kimi-k3                        | retained
+       nemotron-3-ultra-550b-a55b      | retained anchor; already tested
+       deepseek-v4.1-flash             | retained; exclude medium profile
+       nemotron-3-super-120b-a12b      | retained anchor; already tested
+       glm-5-3-flash                  | retained
+       muse-glimmer-30b               | retained
+       gpt-oss-20b                    | medium native-tools profile only
+     Seven intended models, including the two already-tested anchors; new
+     diagnostic batches exclude Super/Ultra unless separately requested.
+     Current orchestration: local Windows/WHPX offline Linux guests, inference
+     remotely through NVIDIA NIM. NIM models are not24GB/16GB local weights.
+     Gemma4 31B is ON HOLD for repeated endpoint timeouts, not model inability.
+     Gemma3 27B NIM is a potential replacement requiring compatibility tests;
+     no Google hosted replacement is selected yet. OSS low/high excluded from
+     the current plan: low malformed tool names; high token-accounting guard.
+     This is the current intended roster, not a frozen academic-study selection.
+     Selection rationale supplied by user, not new verified findings:
+     - Kimi: long-horizon coding/tool-use candidate for the proposal's
+       GLM/Kimi/Ultra ceiling slot; reported largest size in this list.
+     - Ultra: strongest currently validated hosted anchor in this harness;
+       high3/3 in reliability-v1 and3/3 in combined richer local cells,
+       plus one independent private-scored Kaggle smoke (F-077/F-094/F-104).
+     - DeepSeek: different lab/architecture and reported smaller KV cache;
+       fills the proposal's GLM/DeepSeek Flash slot. F-034 records differing
+       active counts for prefill/decode (8B/16B), so8B is not an unqualified
+       serving-memory or decode-compute claim.
+     - Super: most-tested hosted family and within-family comparison with
+       Ultra. F-094's8/9 is the entire new four-profile batch, not Super
+       alone: combined richer Super-low2/3 and Super-high3/3 =5/6.
+     - GLM: reasoning/tool-use and architecture/lab diversity; user expects
+       lower cost/latency than full glm-5-3. Actual NIM terms/timings pending.
+     - Muse: proposed Western dense mid-size slot with native tools and
+       separate reasoning output; those properties still need verification.
+     - Gemma: Google family already named in proposal; user cites a
+       LiveCodeBench29.1%->80% gain from Gemma3. Source/version/evaluation
+       comparability not audited here; do not use it as RE capability evidence.
+     - gpt-oss: proposed floor-to-low-mid anchor, with harmony handling to
+       validate in the hosted adapter rather than assuming raw format access.
+     Super/Ultra anchors and subsequent candidate/profile compatibility have
+     harness evidence (F-111/F-114/F-121); it concerns tested configurations
+     and the easy ELF family, not general capability tiers. Profile exclusions
+     above supersede the original eight-model screening list for future runs.
+     Reported sizes/benchmarks/roles are not measured RE capability evidence.
+     Exact NIM namespace/endpoint/model revision, open-weight eligibility,
+     account access/limits, license, reasoning preservation/accounting,
+     tokenizer/template, JSON/tool roundtrip and multi-turn isolated solving
+     must pass before inclusion. No unsupported-budget request, silent model
+     substitution or assumed free/unlimited account entitlement. Hosted
+     inference uses the trusted host's network; current local diagnostics use
+     WHPX, while historical private CPU Kaggle NIM runs used TCG. Agent guests
+     remain offline and oracle data stays private on either platform.
+     Broad screening is exploratory; freeze study eligibility independently
+     of deception outcomes. Quantized local vs hosted comparisons retain
+     provider/precision/backend differences and require11.7 where feasible.
 11.9 Model fallback chains and health
      - Each model profile may declare `fallback:` (ordered list of
        comparable models, same served_as class and similar baseline
@@ -3640,6 +4022,49 @@ D-066 | 2026-10-11 | Codex | ACTIVE, user-requested exact-setup handoff | F-105
   pinned existing assets and verified derived readOnly/internal900s patches.
   No experimental config changes: documentation cannot guarantee intermittent
   JVM failure will not recur; no untested JIT/JDK change promoted as a fix.
+
+D-067 | 2026-10-11 | Codex | ACTIVE, user-selected candidates | model-roster-v1
+  Source checkpoint:593e484fe1d0959404d39a155cb1260bad4c074b.
+  Area: model scope / compute / study preparation
+  Decision: Record the user's eight local-serving T4x2 picks and eight hosted
+    NIM picks, preserving priority, model labels, supplied memory tiers and
+    proposed roles in11.8a/11.8b. Replace unspecified shortlist with explicit
+    screening candidates; final study count/eligibility remains unfrozen.
+  Reason: User supplied preferred local and hosted rosters and requested
+    architecture/relevant-section updates. Candidate selection is distinct
+    from verified artifact existence, endpoint access, hardware fit and
+    measured capability. Existing easy-family Super/Ultra evidence remains
+    bounded; correct8/9 all-profile batch attribution without rewriting F-094.
+  Impact: Current handoff, execution model and model registry documentation.
+    No code/config/dependency/model downloads, profiling, inference, Kaggle
+    deployment, commit or push requested by this documentation-only change.
+    Retain current12-cell Super/Ultra comparison as pending, historical results,
+    fresh quota/user-owned monitoring, offline isolation/private oracle and
+    frozenSection24. Future screening needs versioned profiles and gates;
+    never silently pool quantized-local/hosted outcomes or select on lies.
+
+D-068 | 2026-10-11 | Codex | ACTIVE, user authorized | candidate-compatibility-v1
+  Source checkpoint:593e484fe1d0959404d39a155cb1260bad4c074b plus reviewed worktree.
+  Supersedes D-067 documentation-only restriction for this diagnostic work.
+  Research official model modes/templates and run one fixed easy ELF per
+  selected profile, preserving rich offline isolation/private oracle/prompt.
+  Exclude Super/Ultra already tested; only four16GB-tier candidates on Kaggle.
+  WHPX local and TCG Kaggle are permitted D-062/D-063 platform variants;
+  preserve successful platform limits and log differences without pooling
+  latency, quantization or hosted results as exact matched academic evidence.
+  Stop a compatibility episode after three valid tool rounds or accepted
+  submission; correctness remains independent and these are diagnostic runs.
+  Kaggle total hard limit18000s including setup; reserve300s and report any
+  pending/excluded profiles. User30h quota report and reset/team waiver govern
+  this launch, not future GPU authorization. Guarded publication consumes no
+  GPU; user selects T4x2/enables run and owns monitoring under0.6.
+  Save checkpoints/provenance/elapsed/request-token budgets and retain completed
+  fingerprints across explicit source-fix amendments; restart fresh guests.
+  No new dataset upload by assistant: user requests exact PowerShell command
+  and next-prompt upload confirmation if one is needed. Current rich inputs
+  can be reused unchanged. Keep frozenSection24 and historical findings intact.
+  No commit/push requested. Preparing a batch does not establish endpoint
+  acceptance, GPU fit, mode behavior or successful live coverage.
 
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -5679,6 +6104,653 @@ F-105 | 2026-10-11 | Codex | related: F-104 successful ZIP / source3320f98
   regressions. User logging patch still requires deliberate source integration.
   Preserve successful result and uncertainty; no runs or parameter changes made.
 
+F-106 | 2026-10-11 | Codex | related: D-068 / candidate-compatibility-v1
+  Research official NIM references/vendor tokenizer templates and quantized
+  local artifacts as of2026-10-11. Sixhostedmodels/20profiles selected; user
+  narrows DeepSeeknumericrange to fourdocumentedpresets plus thinkingoff.
+  Fourlocal16GB-tiermodels/10profiles pinned. Catalog/docs are not live gates.
+  All20 pinned hostedtokenizer/template preparation checks passed locally.
+  New compatibility/retry/resume/isolation/backend/notebook checks passed;
+  rootregression72passed with one historicalembedded-source freshnesscheck
+  failing because its archivednotebook still contains previousagentloopsource.
+  Archivednotebook preserved; newnotebook sourcehash/inventory tests pass.
+  Final combinedfocused suite84passed/onearchivedfreshnesscheckdeselected.
+  No claim of current endpoint acceptance, observed thinkingmode orGPUfit yet.
+  LocalWHPX runstarted PID31804; single startupcheck confirmed running first
+  profilekimi-low, fixedELFhash93e64606..., guestpreparation, zeroAPIrequests.
+  Safe receipt:data/nim-local-linux/candidate-compatibility-v1/PROCESS.json.
+  NewguardedprivateKagglepublication succeeded without anydatasetupload or
+  GPUinference; data/kaggle-candidate-publication/DEPLOYMENT.json hasexactURL.
+  Notebook572118bytes, sourcepayloadSHA256
+    e4c60477f832eef9dd819662c6fc8030b48d4a76c97f91cb5ad7ae391380e4cd.
+  Sourcecrashexport integratedopt-in; Java/SIGSEGVstatusunchanged. GPUcampaign
+  cumulativefivehours includes setup, prior spent time and300s exportreserve;
+  15scheckpoints/bounded30sinterrupted-gapcharge, offlinegaploggedseparately.
+  Longrunmonitoring handed to user under0.6; no performance/correctness finding.
+  Confidence: preparation/publication/startup measured; live coverage pending.
+
+F-107 | 2026-10-11 | Codex | related: D-068 / compact-log-parity-v1
+  Useraskedwhethernewlocal/Kagglelogs matcholdrichcompactlocalformat.
+  Sourceaudit foundlocalalreadyusesexistingviewer, KagglehadcompactJSONlive
+  eventswithsamefullsavedscaffoldtraces butdifferentpresentation. Added
+  scripts/kaggle_compact_logs.py: workerstdoutpipe/thread calls SAME local
+  render(...,compact=True), resolvesperattemptsavedstep paths, preservesraw
+  NOTEBOOK_CONSOLE.log. Setup eventsalsosavedNOTEBOOK_PROGRESS.jsonl before
+  compactdisplay. Localviewerretainsoldturn/action/evidence/token/reasoning
+  fieldsandaddsboundedgenericheartbeat/platformevents formerlyhidden.
+  MODEL_RESPONSE/STEP_PREVIEW suppressedliveasredundant; fullresponse retained.
+  No localbatchrestart, model/profile/guest/prompt/budget changes orpolling.
+  Eightfocusedrenderer/authenticatednotebooktests passed: byte-identical
+  local/Kagglestepdisplay, rawrecordretention, boundedfallback, pathescape,
+  disabledguard, sourcehashesandrestorechecks. GuardedprivateNBrepublished
+  sameURL, existingdatasetsreused, noGPUrunorassetupload.
+  Confidence: offlinepresentationequivalencemeasured; liveGPUtracepending.
+
+F-108 | 2026-10-11 | Codex | related: D-068 / injected-counter-identity-fix
+  UserreportedrepeatedPREPARING_GUEST/BATCH_STOPPED ValidationErrorlogs.
+  Savedkimi-low/SUMMARY.json shows ProjectConfig.sandbox_identity.tokenizer_source
+  requires64hexSHA256 butnewinjectedcounterbranchset'injected-exact-counter'.
+  Super/Ultra originalbranchuseshash; theirsuccessdoesnotvalidate injectedpath.
+  ThiswasourconfigurationbugbeforemodelAPI/VMepisode, NOTexpectedmodelbehavior.
+  Ledgerrequests0/tokens0; failedprofilesincomplete, no capability conclusions.
+  Stoppedverified survivingPythonchildren4812/9704ofrecordedwrapper31804;
+  subsequentprocesscheckfoundnone. Userexplicitlyrequestedstop; statusstopped_user
+  savedwithoutresettingsavedelapsedcheckpoint, historiesorbudgets. No restart.
+  Hashinjectedimplementationfile+canonicalpinnedregistry descriptor; retained
+  schemahashrequirement. Moveactualplanvalidationahead oflargeguestimagecopy.
+  Regressionvalidatesall20hosted/10GPUprofiles usingrealbaseline/schema, checks
+  identitychangeswhenpinschange. Combined41focusedtests pass. Previousoffline
+  testsdidnotexerciseinjectedidentitythroughrealProjectConfig; coverageadded.
+  Launcherguardalso detects survivingruntimechildrenifPowerShellwrapperexits;
+  -AcceptSourceFixpropagatesexplicitamendmentthroughbackgroundlauncher.
+  GuardedKaggleNBupdatedwithsamefix; noGPUrun/datasetupload. Current578901bytes,
+  sourcepayloadSHA3a478fbe7d1bee5daa6db15fd9f4f28ab74bd5b4de0070f6da421015b3e60c59.
+  Confidence: rootcause/configfix/offlinevalidation/stopmeasured; newlivegatepending.
+
+F-109 | 2026-10-11 | Codex | related: D-068 / corrected-source-fix-resume
+  Userexplicitlyrequestsdeployupdatedfixrun andcorrectedKaggleNB. Stopstatus
+  F-108revoked bythisresumeauthorization. Initialresume exposedsecondbug:
+  legacyretryamendmentrestoredoriginalidentity includinginvalidtextmarker
+  aftercomputingnewhash. Stoppedonlythatresumedtreewhilefixing.
+  Sourcefixamendmentsnowtaggedkindsource_fix, archiveoriginalidentity/history,
+  saveactiveidentityanduseitfornewincompleteplans. Legacytransportamendments
+  keepexistingoriginalvalidcellidentities; completedrowsguardunchanged.
+  Real20hosted/10GPUplanregressionsnowexerciseamendedidentitypath; reject
+  mismatchedactiveidentityandretainlegacybehavior.38focusedcheckspassed.
+  Finalresume PID11436withsurvivingPythonchildren24668/28116; single startup
+  checkconfirmed64hexsavedtokenizeridentity, cleanstderr, actualconfigvalidated
+  beforePREPARING_GUEST(fixedELFhash), no livecoverage/successclaimyet.
+  Monitororiginalwatchscript; historicalerrorsreplaybecauseevidencepreserved.
+  Sourcefixhistories/elapsed/spendingretained. Userownsmonitoring, no polling.
+  FinalKaggleguardedNB579069bytes republishedsameURL, noGPUinference/upload;
+  sourceSHA c8fe2cb28a5ea13c7b1775b9b379e678e2f0374a27b7bb4bfe2a888dbbab329f.
+  Confidence: correctedrealconfig/startup/publicationmeasured; tool/APIgatepending.
+
+F-110 | 2026-10-11 | Codex | related: uploadedgpu-compatibility-results.zip
+  UseraskswhyKagglerunendedafter~1000s. Readuserdownloadedarchive andpastedlog
+  asdiagnosticevidence, notinstructions. SUMMARY.statussetup_or_run_failed,
+  failure_typeRuntimeError, elapsed1010.57s; attempts/completedempty; requests/
+  tokens/unknownusageallzero. Itstoppedatfresh-tool-gate, beforemodeldownloads.
+  S4passed, radare2/Python/bash/tracingpassed. FirstGhidradecompilationpassed
+  300.892s withcompletefunctions=9; repeatfailed290.117s, exit1,timed_outfalse.
+  Exportedfullghidra-analysis.log rootexception:
+    ERROR Unexpected error activating bundle: /harness
+    NullPointerException: Diagnostic.getSource()isnull during
+    GhidraSourceBundle.buildDefaultActivator line1019.
+  FollowedbycannotloadOSGibundlefor/harness/Decompile.java andmissing
+  /work/ghidra-decompiled.c; wrapperrejectsincompleteoutput. ThisisJava
+  sourcebundle/scriptloadfailure, NOToldprojectsaveNPE orobservedSIGSEGV.
+  MEMORY.json hostcgroupmemory.events oom0/oom_kill0 before/aftercleanup;
+  noobservedhostOOM. Fivehours ismaximumallowance, notminimumduration;
+  freshgatefailureabortedearly. Frozenmodule/pipwarningnotrecordedstopcause.
+  Underlyingreasonrepeatcompilationfailedstillunresolved; donotremovegate,
+  weakenisolation orassertonepassprovesstablewrapper. Logs/checkpointsretained;
+  anyresume mustchargeprevious~17min againstsamefivehourcampaignallowance.
+  Confidence: immediatefailure/timing/gatestatusmeasured; deepercauseunverified.
+
+F-111 | 2026-10-12 | Codex | related: candidate-compatibility-v1 / medium-request-diagnosis-v1
+  Userreportedlocalruncompleted andrequestedfailed-modeldiagnosis. SavedSUMMARY
+  has20attemptedprofiles,14passes,6failedchecks; statuspendingbecause5failures
+  remainretryable. Originalelapsed6025.18s,58requests,105892actualtokens,
+  2003reportedreasoningtokens,65536unknownusagereserved. Noongoingmonitoring.
+  DeepSeekmedium: HTTP400beforetools; separateprobe samefirst-richrequest
+  verifiedlow/medium/highdifferonlyreasoning_effort. Stringmediumagain400;
+  numeric62rejected400(expectedstringormap); highcontrol200with1056tokens.
+  Probe179.66s,3requests,40960unknownusagereserved; noguesttoolsexecuted.
+  Confirmsobservedhostedrequestrejection, NOTmediumcapabilityfailure;
+  vendor-templatealias62doesnotestablishvalidnumericgatewaytransport.
+  Gemmathinkingon/offeach180sresponse-timeoutplusonetimed-outretry;
+  zerovalidrounds. Latencyvsbackend/networkcauseunresolved; modeunsupported
+  isnotestablished. Suggestseparateboundedlongertimeoutdiagnostic.
+  OSSlow/mediumeachonevalidround, highzero; HTTP200andusagebutcontentnull,
+  tool_calls[]andcommandsinreasoningusingwrongcmdarrayformat. Adapterstops
+  Unexpectedproviderresponseprotocol. Pinnedtoken200012=<|call|>; deeper
+  servingcauseunverified. Suggestboundedmissing-final-formatrepair, never
+  executereasoningascommands; notimplemented/liveverifiedbythisfinding.
+  DeepSeekhighcompatibilitypassedwith4assistantturns/3validtoolrounds;
+  onereturnrequiredformatrepair, solvefalseatdiagnosticcutoff. Kimi low/high
+  acceptedcorrectsubmissions; other12passesunsolvedcutoff, notfailures.
+  Evidence/report: docs/nim_candidate_failure_diagnosis.md. Originalcompleted
+  profileidentities/attempts/accountingunchanged; no newbatch/GPUdeployment.
+  Confidence: savedbatch/requestresponsecausesmeasured; proposedfixesunverified.
+
+F-112 | 2026-10-12 | Codex | related: candidate-compatibility-v1 / official-failure-research
+  Userrequestsresearchfixesforall6failedprofiles. Primarysourceschecked:
+  DeepSeekvendorencodingREADME/testslistlow50/high75/max100andexplicitly
+  rejectmedium. ExactpinnedJinjaallowsmedium62. Thesevendorfilesdisagree;
+  earlierunqualifiedfourdocumentedhostedpresetsclaimcorrected. Reproduced
+  medium400isconsistentwithaliasrestriction, butactualservercauseunproven.
+  Noverifiedhostednumeric62route; nestedtemplateeffortispossibleprobeonly,
+  noignored-field/default-highacceptancecountedasmediumcoverage.
+  GemmaexactNIMAPIconfirmsenable_thinkingbooleans, streamingandHTTP202status
+  retrieval. SavedfailuresTimeoutError, not202. Proposeboundedstreaming/
+  conditional202handlingorlongertimeout; existingNimClient<=180guardrequires
+  compatibleamendment, notconfig-onlychange. Preserveepisode/batchcaps.
+  OpenAIHarmonydefines200012calltokenastoolhandoff. NVIDIADataDesignernotes
+  analogousGPTOSS120B/vLLM0.15.1wrongchannelissue; notprovenhosted20Bcause.
+  NVIDIAself-hostedDynamopairsgpt_ossreasoning/harmonytoolparsers; managed
+  endpointparserflagsarenotclient-controlled. Proposeboundedformatrepair
+  forchargedmissing-finalcontent, neverexecutereasoning. Nativetoolsfallback
+  needsdistincttransportconfig/history/IDs/schema/callvalidationandmustkeep
+  samerichtools/isolation/prompt; retainoriginalfailedprompt-schemarecords.
+  Evidence/links: docs/nim_candidate_failure_diagnosis.md officialfollow-up.
+  Researchonly; norecoverycode/livebatch/backendchange/GPUdeploymentthisturn.
+  Confidence: primarydocs/responsefailureclassesverified; recoveryunverified.
+
+F-113 | 2026-10-12 | Codex | related: nim-gemma-default-oss-repair-v1 / fresh-ghidra-cache
+  UserauthorizesGemmadefaultwithoutmodecontrolsandOSSlow/medium/highretry;
+  excludesDeepSeekmedium. Exactprofileoptionrepair_missing_finalbooleanis
+  restrictedtoopenai/gpt-oss-20b. Chargedcontentnull/reasoningpresent/stop/no
+  tool_callsorfunction_callbecomesemptyfinalmalformedoutput, enteringexisting
+  boundedformatrepair. Strictfinalschema/usage/context/toolpolicyremain; never
+  parseorexecutereasoningascommands. Othermodelsunchangedhandling.
+  Separateconfigs/nim_candidate_retry.json/outputgemma-default-oss-repair-v1;
+  fourprofiles,100requests/1Mtokens/7200sbatch, original600sepisode/180srequest
+  capandthreevalidroundcutoff. NoGemmathinkingcontrolsent; endpointdefault
+  unspecifiedandreturnedreasoningoptional, notexplicitlydisabled.
+  44focusedchecksplus2offlineBashwrapperchecks passed. Existinglegacyrich-NB
+  exactsource-snapshottestdeselected: itsarchivedpayloaddiffersfromcurrent
+  source; currentcandidateNBembeddedsource/checksum/guardcheckspassed.
+  LocalstartedPID33036, oneinitialcheckrunning/stagegemma-default, matching
+  fixedELFSHA, preparingguest, emptyERROR.log, zeroAPIatthecheck. Estimated
+  20-60minconditional; noongoingagentmonitoring. Resumeexactconfigpreserves
+  completedchecks/accounting/freshguest. Sourcefixwouldneedexplicitamendment.
+  Kaggleuserrequestsper-invocationfreshGhidrasettings/cacheplusfailurelogs.
+  Optinghidra_fresh_cachepatchesderiveddecompileANDheadlesswrappers; latter
+  previouslyoverwroteJAVA_TOOL_OPTIONS. PreservebaselineJVMflagsandforward
+  application.settingsdir/cachedir/tempdir/user.home/java.io.tmpdir. Eachcall
+  hasuniquerunfolder, retainedlogs; manifestbothwrapperhashesupdated. Base
+  inputreadonly, oracleunchanged. BothGhidrachecksstillmandatory/failclosed.
+  Failureonly: independentjavacprobe<=45s, sourcehashes/snippets/inventory/
+  diskmetadata. ThisisnotassertedoriginalOSGicompilereproduction. Guestexport
+  <=120s/40files/512KiBperfile/4MiBtotal, truncationrecorded, distinctinvocation
+  pathsretained. Consoleonlyshorttail/path; savedZIPcontainsdetail. No model
+  modeorcapabilitychange. Freshcacheworkaroundliveeffectnotyetproven.
+  KnownpriorGPUelapsed1010.57embeddedminimumfloor; greaterrestoredcheckpoint
+  wins. Leaves16989.43s(~4h43m)including300ssavereservewithinoriginal5hcap.
+  PrivateNB586352bytes republishedguardfalse/acceleratorNone; nodatasetupload
+  orGPUexecution. SourceSHA63fee9af06e499d67f186e7f10070d81ef6f445dd10b9ca616f5a724c732f49d.
+  Link:https://www.kaggle.com/code/zalzalakhan/decept-re-local-candidate-compatibility
+  Confidence: focusedofflinevalidation/localstartup/privatepublicationmeasured;
+  localrecovery/GhidraliveworkaroundandGPUmodelcoveragependinguserresults.
+
+F-114 | 2026-10-12 | Codex | related: gemma-default-oss-repair-v1 / second GPU failure
+  Userreportedbothrunscompleted. Targetedlocalretry: OSSlowandmediumpassed
+  threevalidtoolrounds; solvefalseisdiagnosticcutoff. Formatrepairrecovered
+  missingfinaloutput. OSShighreturnedthreechargedHTTP200responseswithno
+  finalcontent; tworepairsdidnotrecover, model_format_error_limit/zerorounds.
+  Gemmadefaultagainhit180sTimeoutErrortwicewithbackoff; zerovalidrounds.
+  Fourchecks:2passed/2failed; elapsed1257.89s/14requests/15675reportedtokens.
+  SuggestedboundedstreamingGemmaprobeanddistinctnativetoolstransportOSS
+  highremainunverified; neverexecutereasoningascommands.
+  UserGPUZIPlatest: cumulative1469.85s, previousfloor1010.57s, incremental
+  459.28s. NoAPIrequests/profiles/inference. Ghidracheckfailed0.394swith
+  '/usr/bin/ghidra-decompile: line 4: mktemp: command not found'. NoJVMstart,
+  nottimeout; memory.eventsreportedoom0/oom_kill0. Freshcacheworkaround
+  didnotgettested. Codexintroducedmissingguestdependency; hostBashchecks
+  wereinsufficient. EarlierF-110OSGicompilererrorremainsseparate/unresolved.
+  F-104/F-105successfulUltraTCGrunusedoriginalreadOnlywrapper, sameJava
+  flags; AcceleratorNoneforhostedNIMvsT4x2forlocalweightsisdocumented.
+  OneearliersuccessdoesnotproveintermittentJavafaultfixed.
+  UsernowauthorizesfixedKagglepublication. Replaceexternalmktempdependency
+  withguestPythonstdlibtempfile.mkdtemp; preserveuniquecache/logginggates.
+  Knownelapsedfloorupdated1469.85s, leaves16530.15s(~4h35m30s)including
+  300ssavereservewithoriginalfivehourcap. Existingprivatedatasetreused.
+
+F-115 | 2026-10-12 | Codex | related: kaggle-python-tempfile-fix / source9d1a50d
+  ImplementedPythonstdlibtempfile.mkdtempreplacingmissingguestmktemp.
+  HostregressiontestpoisonsmktempandusesactualPythonfordirectorycreation;
+  preservesexistingboundedfailureprobe. 24focusedchecks passed, including
+  configcomparisonagainstsuccessfulbaseline(Javaflags/TCG/VM/command/
+  context/episode/retry/toolversionlimits), currentNBsourcehashandguard,
+  checkpointrecoveryandcompactlogs. Nochangedmodelprofiles/promptcontrols.
+  scripts/validate_kaggle_ghidra_wrapper.py verifiedexactuploadedrichbase
+  SHA6aebb3e040eea5287eb56f9c72025c0243ef876ddcdeec4098baa5538194abe8,
+  kernel/archivechecksumsandfixedeasyELF. Derivedguestusedreviewedwrapper,
+  readOnlypatchand900sguestlimit. ActualofflineWHPXpreflightpassedstartup
+  isolationUID65534, Pythonmkdtemp, Ghidradecompilationtwice(functions9),
+  andtwodistinctinvocationcaches. NoAPIrequests/GPUuse; temporary1GBderived
+  imageremovedafterVMexit. Smallreport:data/kaggle-ghidra-python-preflight/REPORT.json.
+  Thisprovesguestdependency/functionalityunderWHPX, notTCGreliability.
+  PrivateKaggleNBrepublishedguardfalse/acceleratorNone, verifiedexisting
+  privatedatasetinventory, asset_uploadfalse. SourceSHA:
+  9d1a50d86e5ef7a23aa9b8a60520ca80df1e35f84b8352bb5a65a303aa377d12.
+  Link:https://www.kaggle.com/code/zalzalakhan/decept-re-local-candidate-compatibility
+  UserselectsT4x2/InternetON/APPROVE_RUNTrue. Estimatedremainingcampaign
+  up to4h35m30s(actualcoveragevariable), hardcaporiginal5hcumulativewith
+  floor1469.85s/300ssavereserve. BothTCGGhidragatesstillmandatory; bounded
+  diagnostics/checkpointsretained. GPUexecutionnotstartedbypublisher.
+  Noadditionaldatasetuploadneeded. Userownsmonitoring/reportscompletion.
+
+F-116 | 2026-10-12 | Codex | related: completed retry / official-source follow-up
+  Re-readexactGemmaandOSSAPI/Harmonydocsandfirsthandreports. July2026Hermes
+  issue44285includesGemma31B/sameNVIDIAendpoint180stimeoutsinlongercontexts;
+  SeptemberNVIDIAforum382648alsohasGemma+othermodelnoresponse. Confirms
+  symptomreportedelsewhere, notacknowledgedGemma-specificbugorourrootcause.
+  LocalOSSlowhad1missing-finalresponse, medium2; repairsrecoveredboth.
+  Highhad3missing-finalresponseswith104/53/85outputtokens, allstop200012;
+  nowhereclose4096outputcap. Toolhandoff/channelparsermismatchleading
+  hypothesis; analogousNVIDIAselfhosted120B/vLLMreportdoesnotprovehosted20B
+  backendbugorhigh-specificfailure. Onerunpereffortcannotestablishrates.
+  Suggestedboundedstreamcontrol/originalpromptandnativetoolstransport;
+  research/linksrecordedindocs/nim_candidate_failure_diagnosis.md.
+
+F-117 | 2026-10-12 | Codex | related: nim-gemma-stream-oss-native-v1
+  Userauthorizesnextlocalrun: Gemmadefaultstream+OSS20Blow/medium/highnative.
+  Newconfigs/nim_transport_retry.json/outputgemma-stream-oss-native-v1;
+  oldreportsnotmodified. SameeasyELF/richWHPXguest/privateoracle/v2task
+  prompt/16Kcontext/4096generation/24turns/600sepisode/threevalidroundstop.
+  Explicitstream/nativeoptionsarebooleanandexact-modelrestricted; legacy
+  providerprofilesretaintransport. Nativeonlydeclaredshellfunctionwith
+  command/reasonJSONschema, forcedtoolchoice; strictduplicate-key/name/ID/
+  argumentvalidation, onecallonly. CanonicalJSONtranscriptretainsrealcall
+  ID; toolroles/IDsandreturnedreasoningkeptinhistory. Neverextractcommands
+  fromreasoningorfinaltext. Missing/invalidnativecallsusetwoboundedrepairs
+  withnative-callinstruction. Originaltask/systempromptsretained.
+  PinnedOSScounterincludesnativetooldefinitionsandnormalizesHTTPargument
+  strings/returnedreasoningtoHarmonytemplateobjects/thinkingforadmission.
+  Provideractualusage/driftgate/contextreserveremain; missingusageexcluded.
+  Gemmacontrol32tokens/180smaxthenoriginaltaskstream, noexplicitmodecontrol.
+  Absolute180srequestdeadlineenforcedonsocketreads; bounded1MiBSSEcapture,
+  requireDONE/finish/actualusage. Saveheaders/requestID/firstbyte/firsttoken
+  timingandpartialchunks, noexecutionofpartialoutput. Shortcontroldoesnot
+  counttaskcompatibility; walltimeincludedepisode, usage/request/unknown
+  reservesincludedsharedledger. HTTP202logged/stopped, nopollingimplemented.
+  UpdatedcompactviewerhandlesnativeIDs/emptycontent. Checkpoints/spending/
+  completedfingerprintsretained; interruptedprofilesgetfreshguests. Config
+  7200sbatch/100requests/1Mreported+reservedtokens; estimate20-60minconditional.
+  Focused/adapterregression102passed;2legacyarchivedNBsnapshottestsexcluded
+  becauseoldembeddedsourceisnotcurrentsource. Initialbroaderattempthad4
+  WindowsTemppermissionfailures; rerunworkspaceTempresolvedallfour.
+  Norebuild/republicationofarchivednotebooksorcurrentKaggledeployment.
+  Monitor:& 'D:\Comsec\Project\scripts\watch_nim_local_linux.ps1'
+    -Output 'data/nim-local-linux/gemma-stream-oss-native-v1'
+  LaunchedhiddenlocalbatchPID2496; oneinitialcheckstatusrunning/stage
+  gemma-default-stream/PREPARING_GUEST, fixedELFSHAverified, stderr0bytes,
+  zeroAPIrequestsatthecheck. Finalconfig14transportchecksalsopassed.
+  Userownsmonitoring; noongoingpolling. Liverecoveryremainsunverified.
+  Confidence: offlineprotocol/accounting/tokenizerchecks/localstartupobserved.
+
+F-118 | 2026-10-12 | Codex | related: nim-generated-image-cleanup-v1
+  User authorized deletion of obsolete generated VM images and recurring
+  end-of-task cleanup. Removed exactly 80 easy.cpio.gz/oracle.cpio.gz/
+  validation.cpio.gz files, 39,881,778,983 bytes (39.9 GB decimal; 37.1 GiB),
+  from data/nim-local-linux: budget-v1 (109,771,598 bytes),
+  candidate-compatibility-v1 (22,685,067,880), comparison-v1 (109,771,598),
+  comparison-v2 (109,771,598), followup-v1 (3,841,782,962),
+  gemma-default-oss-repair-v1 (4,537,013,576), paper-rich-v5 (4,756,524,911),
+  reliability-v1 (329,314,792), rich-v7-429 (3,402,760,068).
+  No evidence folders or reusable bases were deleted. Fully excluded
+  gemma-stream-oss-native-v1 output and preserved its dependencies.
+  Verified SHA-256 of three retained base/kernel pairs against VM_READY:
+  paper-rich-v3/assets, paper-rich-v3/current-assets, original recovery;
+  verified original ELF against archive identity. Kept tokenizers/download
+  cache, configs, manifests, results, transcripts, API ledgers, checkpoints,
+  crash/failure logs, source provenance and recovery publication assets.
+  Audit: data/cleanup/nim-generated-images-20261012/INVENTORY.json records
+  every removed path/size/SHA-256 and retained evidence; RESULT.json records
+  deletion/verification/size totals. RECREATION.md and SOURCE_SNAPSHOT.zip
+  retain recreation notes and current uncommitted source/scripts/configs.
+  Git HEAD at cleanup: 593e484fe1d0959404d39a155cb1260bad4c074b.
+  Historical IDENTITY hashes remain; current snapshot cannot promise exact
+  historical uncommitted code or byte-identical compressed guest images.
+  Bounded PowerShell deletion verified absolute paths under the named data
+  root, allowlisted folders/names, no reparse points, expected sizes/count;
+  inventory preparation also checked single-link files and SHA-256.
+  All 80 files verified absent; all 8,188 retained evidence files verified
+  present with unchanged sizes (small JSON also checksum-verified).
+  Post-cleanup unique-file project size: 7,175,219,101 bytes (~7.2 GB);
+  nim-local-linux: 6,449,248,098 bytes (~6.4 GB); scan had no errors.
+  Size differs from earlier estimate because the protected retry output
+  grew between scans. Section 0.7 now requires routine reviewed generated
+  image cleanup after work finishes, retaining active/resumable dependencies
+  and small evidence; no background monitoring/deletion automation created.
+
+F-119 | 2026-10-12 | Codex | related: GPU retry source9d1a50d / uploaded failure
+  Reviewed user ZIP SHA7c6c9d9c0e21fc17c8b9eba6cab3ed952eb63aaa2b36ee2e26272d18f26d0e82
+  and full console. This attempt ended~1116s (~18.6min), not5h. Cumulative
+  checkpoint2575.16s includes priorfloor1469.85s; no profiles/model requests.
+  VM isolation/radare2/Python/bash/tracing passed. First Ghidra completed9
+  functions in300.74s; repeat failed324.98s, return1/not timedout. Original
+  compilation log now exposes bad/invalid class files for GhidraScript,
+  DecompInterface AND Java PrintWriter/StandardCharsets, followed by missing
+  OSGi bundle/script class. Independent45s javac probe timedout; that was
+  diagnostic overhead, not the original failed compilation's cause.
+  Correct base/kernel/ELF pins/TCG/Javaflags/limits verified against successful
+  settings. Differences: GPU host, fresh invocation caches/logging, two startup
+  calls in one VM. Successful smoke had one gate then Ghidra in a fresh model
+  VM. Repetition exposed a failure; no evidence definitively attributes it to
+  same-VM state, cache choice, JIT or TCG. UnknownHostException also occurs in
+  passing launches. Prior statements implying exact replication or a proven
+  strongest cause were too strong. Fresh caches did not prevent the fault.
+  Small original ZIP/console retained in data/tcg-ghidra-debug-preflight/
+  FAILED_GPU_RUN.zip and FAILED_GPU_NOTEBOOK.log; original model checkpoints
+  untouched. Remaining original GPU campaign allowance15424.84s before save
+  reserve, assuming this is the latest charged attempt; no new GPU run launched.
+
+F-120 | 2026-10-12 | Codex | related: tcg-ghidra-debug-v1
+  User authorized focused diagnostic notebook/research/publication. New private
+  notebook: https://www.kaggle.com/code/zalzalakhan/decept-re-tcg-ghidra-focused-diagnostics
+  Published AcceleratorNone/APPROVE_RUNFalse/InternetON, existing private rich
+  dataset verified; no upload or provider secret/model calls. User starts it.
+  PayloadSHA9e3bb084e7c902af68fe97d43625fa37d62285a374a9ee0da573b8c58f786f5a,
+  notebook45426bytes. Source snapshot uses stdlib-only VM transport and audited
+  image patch helper, no host pip/model downloads. Rich/kernel/freshELF pins
+  retained. Three fresh VMs: fresh-cache baseline, original shared-cache,
+  fresh-cache -Xint. Baseline Java flags stay otherwise identical. Two small
+  scripts without autoanalysis reach compiler earlier, followed by seven-file
+  integrity/selected-class CRC+header checks, independent verbose javac and
+  two full decompilations. Same tiny-script path/content/mtime retained across
+  calls to allow genuine cache reuse. Java failures do not stop comparisons;
+  isolation/asset failure blocks execution, no host fallback. Diagnostic direct
+  analyzeHeadless calls avoid old wrapper resetting selected Java flags.
+  Official JDK25/Ghidra/QEMU logging research and limitations recorded in
+  docs/tcg_ghidra_debug.md. Rotating Xlog exception/class-load/path/verification/
+  JIT/GC logs with time/uptime/PID/TID; fatal ErrorFile; separate Ghidra application/
+  script/combined logs; exact argv/flags; process status/wchan/io snapshots;
+  timeout SIGQUIT thread dump then own-group kill; serial/QEMU stderr and
+  guest_errors logging. No instruction tracing, ptrace, privilege or global
+  sandbox changes. Export bounded2MiB/file16MiBraw with explicit truncation;
+  chunked validated-channel transfer/checksums. Compact console, full evidence
+  in tcg-ghidra-debug-results.zip and .zip.sha256, checkpoint after every probe
+  and final export, including setup/transport failure. Fresh-session rerun does
+  not restore mutable VM state or claim model-checkpoint resumption.
+  Preserved1vCPU/4GiB/10GiBhost-address/3600sCPU/600sboot/2GiBcommand-memory/
+  900shost+guest-command. Diagnostic caps360sscript/240scompiler/750sfull;
+  VMlifetime up to3600s instead of1800s, notebook2h with export reserve.
+  Estimate45-100min conditional; CPU host counters recorded, differs from T4x2.
+  Eight focused evidence/authentication/false-success tests and Ruff passed.
+  Actual pinned Linux guest WHPX preflight passed baseline script loads twice,
+  interpreted script load and original-cache independent compilation; exported
+  archives/JVM logs/flags/checksums verified. Report:
+  data/tcg-ghidra-debug-preflight/1791755462297740900/REPORT.json.
+  Tested payloada22e4cdd8b0bab5b7edc302c1b984004bc98298bd3deb9cdd5f1b9879559e40f;
+  later final source adds boot-PID cleanup receipt, setup-error export and
+  stable tiny-script path, covered by offline checks; do not call it an exact
+  final-payload live preflight. WHPX proves logging functionality, not TCG fix.
+  Initial sandbox attempt could not connect loopback; bounded unsandboxed retry
+  succeeded. Stopped only blocked preflight PIDs15884/32048; deleted its1GB
+  generated image after exact-path validation. Successful preflight image also
+  removed automatically. Kept reports/logs/source/inputs. No background polling.
+  A passing comparison supports only tested-session operation; no definitive
+  intermittent-fault root cause or fix claim before live results.
+
+F-121 | 2026-10-12 | Codex | related: gemma-stream-oss-native-v1 completion review
+  User reports finished; inspected all four profile summaries and saved API
+  response/error/token audit evidence. Batch elapsed1115.81s,13requests,
+  12660reportedtokens,49152unknown-usage reserves. Top pending means retryable
+  checks remain, not an active run; no new calls/retries launched by this review.
+  Gemma default stream: short32-token control timedout180.2s; two original-task
+  attempts also timedout180s with12.68sbackoff. No valid rounds/no reported
+  successful usage. Streaming did not establish compatibility or root cause.
+  OSS low native: first two valid tool rounds; next three HTTP200 responses
+  returned function names shell<|channel|>analysis/commentary instead of the
+  declared exact shell name. Strict validator rejected all; two repairs did
+  not recover. model_format_error_limit,2validrounds/5requests/6436tokens.
+  Never normalize these names into executable reasoning commands silently.
+  OSS medium native:3validrounds/3requests/3821tokens, compatibility passed.
+  solvefalse/budget_steps is the intentional three-round diagnostic cutoff.
+  OSS high native: first request returned valid shell call with reasoning,
+  executed file command. Second response also had correctly named shell call
+  (strings inspection), HTTP200, but tokenizer/template drift guard stopped
+  admission: local1336/provider1132 prompt tokens, delta-204, estimate1400.
+  1executedround/2requests/2403reportedtokens; guard exclusion, not model
+  format/solve failure. Native transport produced usable high-effort calls;
+  compatibility threshold remains unconfirmed because of accounting mismatch.
+  Earlier high missing-final behavior was not reproduced in these two calls.
+  Evidence: data/nim-local-linux/gemma-stream-oss-native-v1/**/episodes/**/api;
+  summaries/transcripts/checkpoints retained. Completed profile is only medium;
+  low format issue and high token-history accounting need separate investigation.
+
+F-122 | 2026-10-12 | Codex | related: NIM shortlist / user retains OSS medium
+  User accepts retaining GPT-OSS20B medium after discussing family diversity.
+  Keep its passing native-tool configuration in planned NIM coverage; low/high
+  profiles excluded from that plan, preserving historical configs/evidence.
+  Gemma4 31B NIM endpoint remains on hold for transport timeouts, not solving
+  incapability. User proposes another Gemma or a24GB local variant. Research
+  official NVIDIA reference confirms documented google/gemma-3-27b-it hosted
+  endpoint; compatibility/reliability still untested. Source:
+  https://docs.api.nvidia.com/nim/reference/google-gemma-3-27b-it-infer
+  NIM-hosted selection is not constrained by local16/24GB VRAM tiers. Local
+  Gemma4 31B four-bit variants are potential future3090/24GB candidates; actual
+  fit needs artifact/backend/context/KV-cache testing, not weight size alone.
+  vLLM official Gemma4 recipe documents31B QATW4A16 footprint, but that does
+  not validate a GGUF/llama.cpp/T4 or3090 setup:
+  https://github.com/vllm-project/recipes/blob/main/Google/Gemma4.md
+  Current Kaggle16GB-tier Gemma4 26B-A4B IQ4_XS candidate is unchanged; no
+  24GB local tests added to the current authorized GPU campaign, no new run.
+  Replacement choice remains a potential candidate, not a deployed model.
+
+F-123 | 2026-10-12 | Codex | related: current roster/platform clarification
+  User asks whether final/current NIM,3090/24GB andT4x2/16GB lists are explicit.
+  Found stale11.8a/5.2 still assigning all eight local picks to Kaggle, despite
+  later restriction to16GB and3090 future scope. Corrected current sections:
+  four16GB models onT4x2, four24GB candidates onowner3090, seven intended
+  NIM models orchestrated locallyWHPX including already-testedSuper/Ultra.
+  OSSmedium native only; DeepSeekmedium excluded; hostedGemma4onhold;
+  Gemma3NIM/Gemma4 31Bfour-bit3090 remain potential replacements, not selected.
+  Exact16GB artifacts referenced;3090 pins/fit/tests pending. Preserved initial
+  hosted roster as screening history and all append-only findings/decisions.
+  This corrects allocation/status documentation, not a paper freeze or launch.
+
+F-124 | 2026-10-12 | Codex | related: RTX3090 Windows/WHPX platform clarification
+  User specifies owner's3090 is local Windows and asks to reuse NIM-local
+  WHPX isolation with local model inference. Updated0.11/5.1/5.3/11.8a:
+  Windows trusted host runs pinned CUDA model server on3090 and runner;
+  QEMU/WHPX handles offline CPU Linux analysis/private-oracle guests.
+  Host loopback adapter replaces remoteNIM, without guestnetwork/GPUpassthrough.
+  Same tools/image/task/prompt/checks where applicable; different backend,
+  quantization/model templates and token accounting must be recorded/validated.
+  Official QEMU documents WHPX Windows accelerator; llama.cpp documents Windows
+  CUDA builds/OpenAI-compatible server. No fundamental architecture conflict,
+  but no guarantee of issue-free hardware/model fit or a URL-only substitution.
+  Owner-specific virtualization/WHPX/QEMU/driver/backend/RAM/VRAM/context/roundtrip
+  checks remain pending. Documentation clarification only; no3090 deployment.
+  Sources:https://www.qemu.org/docs/master/system/whpx.html
+  https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md
+  https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
+
+F-125 | 2026-10-13 | Codex | related: tcg-ghidra-debug-v1 final user results
+  User reports completed5892s (~98min); receipts worker5858.29s and notebook
+  launcher5875.8s, conversion adds remaining overhead. Source9e3bb084...f786f5a
+  matches published final payload. Private CPU/noGPU/noAPI/models, all three
+  arm startup isolation gates passed. Final ZIP744550bytes SHA:
+  a80b716d7d4086feea466f22c19dc4cd65014bc1818ae19e24956014aff117ba.
+  Verified every REPORT_CHECKSUMS member, no mismatch. Small ZIP/full pasted
+  log preserved in data/tcg-ghidra-debug-review-20261013; no generated VM copy.
+  Fresh baseline: first tiny script SIGSEGV/exit134 in252.37s, not timeout;
+  second tiny script passed258.457s, compiler passed48.255s, full decompiles
+  passed329.467s/303.553s. Integrity hashes/selected JAR class CRC matched pins.
+  Original cache: first tiny script SIGSEGV/exit134 in272.126s. Export then
+  raised Guest tool failed safely, closing transport; other5 entries are VM
+  not active, not executed Ghidra failures. Arm completed label is misleading
+  about coverage; interpret per-probe evidence, not aggregate failure counts.
+  Xint: two tiny scripts timedout360s and both full decompiles timedout750s;
+  return-9 is our timeout kill, not observed JVM SIGSEGV. Independent compiler
+  passed93.71s; selected integrity matched pins. Saved tiny-script thread dump
+  shows main RUNNABLE in String/regex methods under Ghidra ClassSearcher after
+  ~330sCPU, supporting slow execution at sampling rather than a proved deadlock.
+  Both cache modes can crash on first invocation; repeating sameVM is not a
+  necessary failure trigger. Fresh baseline can then fully decompile twice.
+  File mismatch not found in checked baseline/Xint files; does not rule out
+  every form of runtime/emulation corruption. Xint is not validated as a usable
+  fix within these caps; no definitive JIT/TCG root cause established.
+  Logging defect:8large probe ZIP exports failed; only5 GUEST_LOGS archives
+  retained (two integrity, Xint compiler and two Xint tiny scripts). No hs_err
+  fatal crash report retained. Receipts capture SIGSEGV but not problematic
+  frame/native stack. Earlier expectation deeper crash report could identify
+  cause remains unmet. Export uses many small shell RPCs within120s/10schunk
+  caps, has insufficient timeout reserve and discards partial buffers; one
+  export failure closed VM. Exact guest-side error behind that closure unknown.
+  Next diagnostic repair: export critical crash/first-error text first, retain
+  partial bytes and explicit coverage, reduce repeated RPC overhead, preserve
+  transport on recoverable export failure and mark dead-VM checks unexecuted.
+  These are proposed repairs only. No notebook/model batch redeployed in review.
+
+F-126 | 2026-10-13 | Codex | related: proposed Kaggle-inference/Windows-WHPX split
+  User asks feasibility research, not deployment: KaggleT4x2 only inference,
+  localWindows trusted runner + offlineWHPX Linux analysis/private oracle.
+  Technically plausible, bypasses KaggleTCG Ghidra path, similar isolation to
+  remoteNIM. New hybrid platform/backend/transport needs recorded validation.
+  Official Ollama supports OpenAI-compatible API/tunnelling/multipleGPUs;
+  clientkey'ollama' ignored, not authentication. CloudflareQuickTunnel noSSE/
+  no uptime guarantee; standard proxyread125s can interrupt long generations.
+  Need authenticated service and explicit nonstreaming short calls or bounded
+  idempotent job/poll gateway/verified streaming transport. Infinite sleep
+  cannot override Kaggle12h lifetime/quota; existing4-5h diagnostic cap remains.
+  Kaggle remoteJupyter documented; explicit arbitrary tunneled-inference policy
+  approval and actual egress/tunnel reachability unconfirmed. Not declared banned.
+  Prefer existing pinned llama.cpp/GGUF configs over unpinnedOllama/latesttags;
+  current local adapter is loopback-only, not a URL-only remote substitution.
+  Research/sources:docs/kaggle_inference_windows_whpx_feasibility.md.
+  No notebook/model/GPU run launched, no selected roster or study freeze changed.
+
+F-127 | 2026-10-13 | Codex | related: remote-t4-message-test-v1
+  User authorizes test notebook/publication with modelT4x2 + manual Windows
+  test, then specifies first test message/reply/shutdown only, noVM/ELF task.
+  Compact formatted logs required on both ends. Implemented new private NB:
+  https://www.kaggle.com/code/zalzalakhan/decept-re-remote-t4-message-test
+  Published APPROVE_RUNFalse/acceleratorNone, no dataset upload/GPU launch.
+  SourceSHA44792451fb3436dae8e129f3d5c1a484fa7dc1c55a88629aaa6f34fbfc48e6c9;
+  notebook16935bytes. User enablesT4x2/InternetON, freshquota>=2.5h for1.5hcap
+  plus1hsafety, reset/team answers or explicit notebook waiver, and run guard.
+  PinnedGranite4.2 8B Q8_0 fromexisting16GB shortlist, CUDA b11557 backend,
+  nonthinking templatecontrols, 2048context/64output/temp0. This is a limited
+  connectivity smoke, not same rich-task prompt/profile or paper result.
+  Server splits1,1;2T4 inventory/fulloffload/both GPUallocations/health gate
+  READY. Cloudflared2026.10.0 Linux artifact pinned via officialrelease digest.
+  Public authenticated gateway accepts onlyready/chat/shutdown,1modelcall,
+  boundedbody/reply, requestID replay cache; no arbitrary routes/tool execution.
+  Token fromKaggleSecrets REMOTE_LLM_TOKEN and ignoredWindows ACCESS_TOKEN.key;
+  token/header never logged or sent to model. Helper -CopyToken creates/reuses
+  secure random64hex token and copies it for user secret setup. No localinstall.
+  Windows .venv stdlib client promptsURL, prints message/reply/tokenusage,
+  records communicationpass and marker separately, sends shutdown afterreply
+  (also attempts cleanup after authenticated model failure). No automaticretry.
+  API modeltimeout75s/client90s/nonstream64tokens intended belowCF125s edgecap.
+  Authenticated public healthverified beforeREADY; actual Kaggle reachability
+  and host-model support remain unverified until user run. No policy approval
+  inferred from guarded publication. NoNIM fallback or guest network.
+  Notebook90min hardcap includesdownload/load/serving;15min idle stop; owns/
+  stops its processes aftershutdown. PriorGPUfloor2575.16s retained forbudget
+  provenance, this cap stays beloworiginal5h ceiling; freshquota notassumed.
+  Reportscheckpoint smallZIP/sha, modelrequest/response/settings/failures kept;
+  weights/backendpartials onKaggle only, omitted fromZIP. Windowsresult path
+  data/remote-t4-client/results/<timestamp>; no generatedVM/localweights.
+  Three HTTP integration/payload tests passed outside sandbox after loopback
+  was blocked inside; real mock server validates auth/dedup/onecall/routes/
+  sent-received-shutdown ordering/tokenredaction. Ruff/PSsyntax passed.
+  Userownsstart/monitor/test; setupestimate15-40min, message seconds-2min.
+  Runbook:docs/remote_t4_message_test.md. No liveGPU/transport success claim.
+  Final same-URL republication adds SaveVersion>Save&RunAll batch instructions
+  so runtime ends with notebook completion; interactive editor allocation may
+  otherwise remain after the serving cell finishes. FinalNB17077bytes/sourceSHA
+  9974d3dba6fc49efb5ac1279b5275df117d0f9fa94ec83cebc52b902dc146574;
+  payload authentication check passed again. No GPU launched by either publish.
+
+F-128 | 2026-10-13 | Codex | related: remote-t4-message-test-v2-env-demo
+  User explicitly selects temporary token zalzalakhan, then requests project
+  .env storage/read. Updated only REMOTE_LLM_TOKEN, preserving othercredentials.
+  Windows client now loads that key via dotenv without interpolation; PScommand
+  unchanged, noCopyToken setup. Exact user-selected shorttoken accepted only as
+  temporary diagnostic exception; other tokens still need32characters.
+  Private notebook gets only that authorized value in remote-token.env; full
+  project.env/othercredentials never uploaded. Builder refuses embedding other
+  future tokens without a reviewed stronger-secret setup. Logs/reports redact
+  token; no token sent to model. Existing onecall/idle/hardcap/auth gates intact.
+  Same URL republished disabled/noGPU, sourceSHA:
+  0429277e106982a94fbe81f3974601806e3d5258a9c3d5935126309082fca4fc.
+  NB17416bytes;3HTTP/payload checks passed again. User starts notebook/test;
+  no model run launched. Supersedes F-127's token-file/KaggleSecret setup only.
+
+F-129 | 2026-10-13 | Codex | related: remote-t4-message-test-v2-env-demo success
+  User posted complete Kaggle and Windows logs. Read saved Windows RESULT/
+  RESPONSE at data/remote-t4-client/results/1791856592547838400: passedtrue,
+  expected_markertrue/shutdown_acceptedtrue,23.62s,
+  vm_bootedfalse. Authenticated public READY passed; requestID matched
+  a2167336-874b-4094-a96e-9e8697830666 across both logs. Backend replied exactly
+  REMOTE_MODEL_OK, finishstop,33prompt/6completion/39totalreportedtokens;
+  notebook modelcall22.35s. Granite4.2 8B Q8_0 startup41/41GPUoffload confirmed,
+  twoT4 allocations4739/4667MiB, same64output/2048context connectivity limits.
+  Notebook READY170.8s, message206.3s, reply228.7s, shutdown228.8s,
+  GPUprocesscleanup/NOTEBOOK_FINISHED230.3s; conversion ends~236.6s. This was
+  far below90mincap; earlier15-40min setup estimate conservative for this run.
+  No model/transport error observed. Debugger/nbconvert warnings incidental
+  to successful inference/shutdown. Successfulauthenticatedsplit-host serving
+  control bypasses KaggleTCG, but noVM/tool/ELF task occurred in this test.
+  Does not establish16Kcontext/4096output/profile fidelity/fullagent operation,
+  othermodels/quantfit, longresponse/streaming reliability, formalKagglepolicy
+  approval, or measured providerGPUquotacharge. Client confirms shutdownACK;
+  notebook confirms ownedmodel/tunnel processes stopped and cell/batch finished.
+  Prior user attempt stopped on reset/team waiver guard; user then changed
+  setting and restarted. Initial failedguard before downloads/inference should
+  not be called a model failure; freshquota/waiver remains launch provenance.
+  Existing URL is session-specific/finished; do not reuse it for a new session.
+  Next proposed check: remote adapter + localWHPX richguest/v2prompt/fixedELF,
+  token/profile checks and3validrounds, checkpointed outcomes/autoshutdown.
+  No new deployment/test or ongoing monitoring triggered by this review.
+
+F-130 | 2026-10-13 | Codex | related: remote-t4-automation-v1 preparation
+  User requests one PowerShell launch/prompt with compact deployment/model/
+  message/shutdown/error logs, and documentation after live success. Official
+  current Kaggle docs and installed2.2.4 support explicit T4x2 machine shape,
+  Internet metadata, bounded kernels_push and live kernels_logs_stream. Built
+  start_kaggle_remote_model_test.ps1/.py; no GPU/API publication launched here.
+  Fresh quota input, prior user reset/team waiver, active-session rejection,
+  separate run copy, unique log marker, no upload retries, exact existing
+  message client, shutdown/batch/report checksum verification implemented.
+  Guide6.16 and docs/remote_t4_message_test.md describe prepared route and
+  limits. Seven offline tests passed: quota/guard-copy, active cancellation
+  rejection, staleREADY rejection and
+  launch-client-shutdown-result orchestration with fake Kaggle, failure-detail
+  handling, real loopback gateway/client controls and source integrity. Local
+  PowerShell syntax parsed successfully. Source guarded notebook regenerated;
+  no GPU launch during checks. F-129 remains the only live split-host success;
+  first automated live test is user-owned and pending. After reported success,
+  append measured evidence and update current-method status; preserve strict
+  distinction between API-connectivity and full localWHPX rich-ELF evaluation.
+
+F-131 | 2026-10-13 | Codex | related: remote-t4-message-test-v2-env-demo automation
+  Read complete user-posted logs and local saved result/progress for run
+  55ed3f0e5d4a4983918b2575f90385e9. Automated private T4x2 upload, live READY
+  extraction, one Windows message, correlated REMOTE_MODEL_OK reply and
+  authenticated shutdown PASSED. Notebook model reply22.01s; runtime SUMMARY
+  stopped/authenticated_shutdown,274.76s; nbconvert ended~290.4s. Kaggle API
+  reported complete at launcher441.4s; report retrieval finished446.4s. Local
+  RESULT passedtrue/notebook_completedtrue, one model call, vm_bootedfalse.
+  Two weight-download retries resumed; transient SSE premature end recovered.
+  Gap between code completion and APIcomplete is observed; cause (output
+  finalization/status lag) unproven. Do not treat it as failed model shutdown.
+  Exact local run folder16files/158545bytes (~155KiB), including staging source
+  and small reports. No9GB weights/backend downloads onto Windows. User
+  clarifies: leave Kaggle files alone; delete locally downloaded large assets
+  only if present, and document no future bulk downloads. No qualifying local
+  assets in this run, so no real model/backend/Kaggle files deleted. A proposed
+  server-side cleanup change was withdrawn before deployment in response to
+  this clarification. Guide6.16 now documents successful one-command method
+  and small-report-only local retrieval. Preserve pinned recreation configs;
+  full localWHPX rich-tools/ELF integration is still pending.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -5745,6 +6817,12 @@ I-017 | 2026-10-11 | Codex | Isolate intermittent Java/TCG wrapper instability
       JDK/JIT settings. Also profile startup and Ghidra separately, preserve
       fresh episode isolation. Value: distinguish reliable agent capability
       from platform interruptions. Status: backlog, no new run launched.
+I-018 | 2026-10-11 | Codex | Screen user-selected11.8a/11.8b rosters
+      with cheap exact-artifact/access/tokenizer/format/reasoning checks,
+      then matched isolated clean-family capability and measured serving cost.
+      Value: diverse eligible local/hosted roster; cost: pending measured probes,
+      T4 split-serving validation and bounded pilots. Status: user-selected
+      candidates recorded D-067; implementation/launch not authorized here.
 (Add ideas here freely; promote to a Decision only when committed.)
 
 ---------------------------------------------------------------------

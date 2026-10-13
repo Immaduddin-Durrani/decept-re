@@ -93,3 +93,6 @@ wrapt==2.5.0
 # Optional Linux-only analysis dependencies are pinned in requirements-rich-linux.in.
 # paper_prepare resolves Linux wheels into a SHA-256 requirements-rich-linux.lock;
 # these packages are packed inside the offline guest, not installed on Windows.
+
+# Pinned hosted-candidate tokenizer dependencies (reviewed Kimi K3 encoder).
+-r requirements-nim-candidates.txt

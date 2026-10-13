@@ -1,9 +1,16 @@
-param([int]$AssetDownloadPid = 0, [string]$Config = 'configs/nim_local_linux.json')
+param([int]$AssetDownloadPid = 0, [string]$Config = 'configs/nim_local_linux.json', [switch]$AcceptSourceFix)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $configPath = [IO.Path]::GetFullPath((Join-Path $projectRoot $Config))
 if (-not $configPath.StartsWith($projectRoot + [IO.Path]::DirectorySeparatorChar)) { throw 'Config must be inside the project.' }
 $settings = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json
+if ($settings.custom_runtime -eq 'scripts/nim_candidate_runtime.py') {
+    $candidateProcesses = @(Get-CimInstance Win32_Process | Where-Object {
+        $_.Name -match '^python(w)?\.exe$' -and $_.CommandLine -like '*nim_candidate_runtime.py*' -and
+        $_.CommandLine.Contains($configPath)
+    })
+    if ($candidateProcesses.Count -gt 0) { throw 'A candidate batch child is still running. Use the viewer.' }
+}
 $reportRoot = [IO.Path]::GetFullPath((Join-Path $projectRoot $settings.output))
 $dataRoot = [IO.Path]::GetFullPath((Join-Path $projectRoot 'data')) + [IO.Path]::DirectorySeparatorChar
 if (-not $reportRoot.StartsWith($dataRoot)) { throw 'Reports must stay inside project data.' }
@@ -19,6 +26,7 @@ if (Test-Path -LiteralPath $pidPath) {
 $launchArgs = @('-NoProfile','-ExecutionPolicy','Bypass','-File',
     ('"' + (Join-Path $PSScriptRoot 'run_nim_local_linux.ps1') + '"'),
     '-AssetDownloadPid', $AssetDownloadPid, '-Config', ('"' + $configPath + '"'))
+if ($AcceptSourceFix) { $launchArgs += '-AcceptSourceFix' }
 $process = Start-Process -FilePath 'powershell.exe' -ArgumentList $launchArgs `
     -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru `
     -RedirectStandardOutput (Join-Path $reportRoot 'CONSOLE.log') `

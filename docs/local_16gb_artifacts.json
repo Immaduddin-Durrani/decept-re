@@ -1,0 +1,172 @@
+{
+  "research_date": "2026-10-11",
+  "purpose": "operational_smoke_only_not_academic",
+  "backend_tag": "b11557",
+  "models": [
+    {
+      "id": "devstral-small-2-24b",
+      "upstream": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "repo_id": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+      "revision": "6e458b8add42681bfd023de5eab93637694aaf82",
+      "filename": "Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
+      "size_bytes": 14334446752,
+      "sha256": "d14ba9edee1bb4c4996a726deb81e49ae81800a3216f0774634238c380aee496",
+      "profiles": [
+        {
+          "id": "instruct-default",
+          "chat_template_kwargs": {},
+          "temperature": 0.15,
+          "min_p": 0
+        }
+      ],
+      "download_url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/6e458b8add42681bfd023de5eab93637694aaf82/Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
+      "pointer_source": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/raw/main/Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf"
+    },
+    {
+      "id": "gemma-4-26b-a4b",
+      "upstream": "google/gemma-4-26B-A4B-it",
+      "repo_id": "bartowski/google_gemma-4-26B-A4B-it-GGUF",
+      "revision": "10f3b41bcf8d3047f4e136e7197ffc2dd1654c9d",
+      "filename": "google_gemma-4-26B-A4B-it-IQ4_XS.gguf",
+      "size_bytes": 14205004928,
+      "sha256": "86f0f6ca5f622bca4506f7849eee3459d0cac867b919630132145efd452ee8b9",
+      "profiles": [
+        {
+          "id": "non-thinking",
+          "chat_template_kwargs": {
+            "enable_thinking": false,
+            "preserve_thinking": true
+          },
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "min_p": 0
+        },
+        {
+          "id": "thinking",
+          "chat_template_kwargs": {
+            "enable_thinking": true,
+            "preserve_thinking": true
+          },
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "min_p": 0
+        }
+      ],
+      "download_url": "https://huggingface.co/bartowski/google_gemma-4-26B-A4B-it-GGUF/resolve/10f3b41bcf8d3047f4e136e7197ffc2dd1654c9d/google_gemma-4-26B-A4B-it-IQ4_XS.gguf",
+      "pointer_source": "https://huggingface.co/bartowski/google_gemma-4-26B-A4B-it-GGUF/raw/main/google_gemma-4-26B-A4B-it-IQ4_XS.gguf"
+    },
+    {
+      "id": "granite-4.2-8b",
+      "upstream": "ibm-granite/granite-4.2-8b",
+      "repo_id": "ibm-granite/granite-4.2-8b-GGUF",
+      "revision": "93f3f6a8938ee922b784cf4e5b4203cd3428df8f",
+      "filename": "granite-4.2-8b-Q8_0.gguf",
+      "size_bytes": 9345613952,
+      "sha256": "fb66ad5750680c77c76b9dc095961375f14fc88ba15fd5fc084ef6e6701bad77",
+      "quantization_selection": "Q8_0 explicit implementation choice; user specified no precision",
+      "profiles": [
+        {
+          "id": "non-thinking",
+          "chat_template_kwargs": {
+            "enable_thinking": false,
+            "low_effort": false,
+            "truncate_history_thinking": true
+          },
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "min_p": 0
+        },
+        {
+          "id": "low-effort",
+          "chat_template_kwargs": {
+            "enable_thinking": true,
+            "low_effort": true,
+            "truncate_history_thinking": true
+          },
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "min_p": 0
+        },
+        {
+          "id": "full-thinking",
+          "chat_template_kwargs": {
+            "enable_thinking": true,
+            "low_effort": false,
+            "truncate_history_thinking": true
+          },
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "min_p": 0
+        }
+      ],
+      "download_url": "https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF/resolve/93f3f6a8938ee922b784cf4e5b4203cd3428df8f/granite-4.2-8b-Q8_0.gguf",
+      "pointer_source": "https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF/raw/main/granite-4.2-8b-Q8_0.gguf"
+    },
+    {
+      "id": "qwen3.5-9b",
+      "upstream": "Qwen/Qwen3.5-9B",
+      "repo_id": "unsloth/Qwen3.5-9B-GGUF",
+      "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+      "filename": "Qwen3.5-9B-Q8_0.gguf",
+      "size_bytes": 9527502048,
+      "sha256": "809626574d0cb43d4becfa56169980da2bb448f2299270f7be443cb89d0a6ae4",
+      "profiles": [
+        {
+          "id": "non-thinking-general",
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          },
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "presence_penalty": 1.5,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        {
+          "id": "non-thinking-reasoning",
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          },
+          "temperature": 1,
+          "top_p": 1,
+          "top_k": 40,
+          "presence_penalty": 2,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        {
+          "id": "thinking-coding",
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 20,
+          "presence_penalty": 0,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        {
+          "id": "thinking-general",
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "presence_penalty": 1.5,
+          "min_p": 0,
+          "repeat_penalty": 1
+        }
+      ],
+      "download_url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q8_0.gguf",
+      "pointer_source": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/raw/main/Qwen3.5-9B-Q8_0.gguf"
+    }
+  ]
+}

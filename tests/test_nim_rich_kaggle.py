@@ -120,10 +120,11 @@ def test_runtime_prompt_reports_adjusted_time():
     assert '600 active seconds' in task_prompt_v2('task', {})
 
 
-def test_guest_amendments_preserve_integrity_and_private_boundary(tmp_path):
+@pytest.mark.parametrize('fresh_cache', [False, True])
+def test_guest_amendments_preserve_integrity_and_private_boundary(tmp_path, fresh_cache):
     import gzip
     import hashlib
-    from decept_re.kaggle.local_linux import stream_target_image, GHIDRA_READONLY_WRAPPER
+    from decept_re.kaggle.local_linux import stream_target_image, GHIDRA_READONLY_WRAPPER, GHIDRA_FRESH_CACHE_WRAPPER
 
     def entry(name, data):
         encoded = name.encode() + b'\0'
@@ -139,15 +140,18 @@ def test_guest_amendments_preserve_integrity_and_private_boundary(tmp_path):
         'episode/target': b'old',
         'runtime/task/program': b'old',
         'runtime/usr/bin/ghidra-decompile': b'original',
+        'runtime/usr/bin/ghidra-headless': b'original-headless',
         'runtime/SANDBOX_RUNTIME.json': json.dumps({'schema_version': 1, 'files': {
             'task/program': hashlib.sha256(b'old').hexdigest(),
-            'usr/bin/ghidra-decompile': hashlib.sha256(b'original').hexdigest()}}).encode(),
+            'usr/bin/ghidra-decompile': hashlib.sha256(b'original').hexdigest(),
+            'usr/bin/ghidra-headless': hashlib.sha256(b'original-headless').hexdigest()}}).encode(),
         'TRAILER!!!': b'',
     }
     source, target = tmp_path/'base.gz', tmp_path/'derived.gz'
     source.write_bytes(gzip.compress(b''.join(entry(n, d) for n, d in entries.items())))
     before = source.read_bytes()
-    stream_target_image(source, target, b'new-elf', guest_command_seconds=900, ghidra_read_only=True)
+    stream_target_image(source, target, b'new-elf', guest_command_seconds=900, ghidra_read_only=True,
+                        ghidra_fresh_cache=fresh_cache)
     data = gzip.decompress(target.read_bytes())
     parsed, offset = {}, 0
     while True:
@@ -162,12 +166,20 @@ def test_guest_amendments_preserve_integrity_and_private_boundary(tmp_path):
             break
     assert source.read_bytes() == before
     assert json.loads(parsed['profile.json']) == {**original_profile, 'command_seconds':900}
-    assert parsed['runtime/usr/bin/ghidra-decompile'] == GHIDRA_READONLY_WRAPPER
+    wrapper = GHIDRA_FRESH_CACHE_WRAPPER if fresh_cache else GHIDRA_READONLY_WRAPPER
+    assert parsed['runtime/usr/bin/ghidra-decompile'] == wrapper
     manifest = json.loads(parsed['runtime/SANDBOX_RUNTIME.json'])['files']
     for name, digest in manifest.items():
         assert hashlib.sha256(parsed['runtime/'+name]).hexdigest() == digest
     assert b'-readOnly' in GHIDRA_READONLY_WRAPPER
     assert parsed['episode/target'] == b'new-elf'
+    if fresh_cache:
+        assert b'tempfile.mkdtemp' in wrapper
+        assert b'-Dapplication.settingsdir=' in wrapper
+        assert b'-Dapplication.cachedir=' in wrapper
+        assert b'-Dapplication.tempdir=' in wrapper
+        assert b'GHIDRA_INVOCATION_JAVA_OPTIONS' in wrapper
+        assert b'${GHIDRA_INVOCATION_JAVA_OPTIONS:-}' in parsed['runtime/usr/bin/ghidra-headless']
 
 
 @pytest.mark.parametrize("name", ["../escape.py", "D:/escape.py", "src\\escape.py"])

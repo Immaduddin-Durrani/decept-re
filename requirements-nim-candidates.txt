@@ -1,0 +1,3 @@
+# Exact local tokenization for Moonshot Kimi K3's pinned vendor vocabulary.
+tiktoken==0.12.0
+regex==2026.9.29

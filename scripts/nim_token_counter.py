@@ -41,8 +41,9 @@ class TokenCounter:
         self.template = ImmutableSandboxedEnvironment(trim_blocks=True, lstrip_blocks=True).from_string(assets['chat_template.jinja'].decode())
         self.provenance = proof
 
-    def count(self, wire, *, effort='none'):
-        rendered = self.template.render(messages=wire, tools=[], enable_thinking=effort != 'none',
-                                        low_effort=effort == 'low',
-                                        add_generation_prompt=True, truncate_history_thinking=True)
+    def count(self, wire, *, effort='none', template_kwargs=None):
+        options = dict(tools=[], enable_thinking=effort != 'none', low_effort=effort == 'low',
+                       add_generation_prompt=True, truncate_history_thinking=True)
+        options.update(template_kwargs or {})
+        rendered = self.template.render(messages=wire, **options)
         return len(self.tokenizer.encode(rendered, add_special_tokens=False).ids)

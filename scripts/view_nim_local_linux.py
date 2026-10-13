@@ -27,12 +27,15 @@ def render(record, out, full_context, compact=False):
                   f"tokens {data['tokens_in'] + data['tokens_out']:,} / remaining {record['tokens_remaining']:,}")
             # Retries consume request IDs without advancing the agent turn.
             assistant_texts = {m['content'] for m in data['messages'] if m['role'] == 'assistant'}
+            assistant_ids = {c['id'] for m in data['messages'] if m['role']=='assistant'
+                             for c in m.get('tool_calls',[])}
             responses = []
             for candidate in sorted((path.parent / 'api').glob('*-response.json')):
                 if '-probes-' in candidate.name:
                     continue
                 response_message = json.loads(candidate.read_bytes())['body']['choices'][0]['message']
-                if response_message.get('content') in assistant_texts:
+                if (response_message.get('content') in assistant_texts or any(
+                        c.get('id') in assistant_ids for c in response_message.get('tool_calls') or [])):
                     responses.append(candidate)
             if responses:
                 body = json.loads(responses[-1].read_bytes())['body']['choices'][0]['message']
@@ -69,6 +72,9 @@ def render(record, out, full_context, compact=False):
                         'PROVIDER_RETRY','PROVIDER_STOP','PROVIDER_RECOVERED','RETRY_POLICY_AMENDMENT'}:
             print(f"\n{record['elapsed_s']:.0f}s | {case} | {action} | " + clean(json.dumps({
                 k:v for k,v in record.items() if k not in ('case','elapsed_s','action','guest')}))[:500], flush=True)
+        elif action not in {'MODEL_RESPONSE', 'STEP_PREVIEW'}:
+            print(f"\n{record.get('elapsed_s', 0):.0f}s | {case} | {action} | " + clean(json.dumps({
+                k:v for k,v in record.items() if k not in ('case','elapsed_s','action')}))[:500], flush=True)
         return
     print(f"\n{'=' * 72}\n{record['elapsed_s']:>8.1f}s | {case} | {action}", flush=True)
     path = out / record.get('file', '_missing')
@@ -78,7 +84,7 @@ def render(record, out, full_context, compact=False):
         print(f"Remaining cumulative tokens: {data['remaining_tokens']:,}; "
               f"local input count: {data['local_tokenizer_count']:,}; "
               f"older rounds removed: {data['dropped_oldest_rounds']}")
-        print('Visible messages: ' + ' -> '.join(f"{m['role']}({len(m['content']):,} chars)" for m in wire))
+        print('Visible messages: ' + ' -> '.join(f"{m['role']}({len(m.get('content') or ''):,} chars)" for m in wire))
         print(f'Exact sent context: {path}')
         for i, message in enumerate(wire if full_context else wire[-1:]):
             print(f"\n--- {message['role'].upper()} / sent context {i + 1} ---\n{clean(message['content'])}")
@@ -93,6 +99,8 @@ def render(record, out, full_context, compact=False):
         else:
             print('Reasoning text was not returned; usage may still report reasoning tokens.')
         print('\n--- MODEL TOOL-CALL RESPONSE ---\n' + clean(message.get('content')))
+        if message.get('tool_calls'):
+            print('Native calls: ' + clean(json.dumps(message['tool_calls']))[:1000])
         print('Finish reason: ' + str(choice.get('finish_reason')))
     elif action == 'STEP_FINISHED' and path.is_file():
         data = json.loads(path.read_bytes())
@@ -150,8 +158,12 @@ def main():
                     state.update(collect(out,state['children']))
                 if state['status'] != 'running':
                     print('\nBATCH STATUS: ' + state['status'])
-                    print('case | outcome | termination | turns | cumulative tokens')
+                    print('case | compatibility | solve | termination' if state.get('purpose') == 'compatibility-only-not-paper'
+                          else 'case | outcome | termination | turns | cumulative tokens')
                     for row in state.get('records', []):
+                        if 'compatibility' in row:
+                            print(f"{row['id']} | {row['compatibility']} | {row.get('solve')} | {row.get('termination', row.get('reason', 'pending'))}")
+                            continue
                         print(f"{row['slice_id']} | {row['outcome']} | {row['termination_reason']} | "
                               f"{row['steps']} | {row['tokens_in'] + row['tokens_out']:,}")
                     print(f"Report: {summary}")

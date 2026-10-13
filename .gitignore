@@ -22,6 +22,12 @@ venv/
 # Notebooks
 .ipynb_checkpoints/
 *.nbconvert.ipynb
+# Generated private deployment payload contains the temporary remote token.
+/notebooks/decept_re_remote_t4_message_test.ipynb
+
+# Local scratch output, including a literal Windows environment-path artifact.
+/tmp/
+/%SystemDrive%/
 
 # OS / editor
 .DS_Store
@@ -34,3 +40,4 @@ Thumbs.db
 /Comsec_Project_Proposal.pdf
 
 /Comsec_Project_Proposal (1).pdf
+/Comsec_Paper Draft.pdf

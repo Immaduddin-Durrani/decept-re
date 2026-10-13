@@ -17,7 +17,7 @@ def now():
 
 def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, checkpoint,
             resume=None, prior_wall_s=0.0, external_tools=None, tool_factory=AgentTools,
-            feedback_formatter=text_feedback):
+            feedback_formatter=text_feedback, diagnostic_stop=None):
     start, clock = now(), time.monotonic()
     tools = tool_factory(sandbox, oracle, config.harness,
                        **({'external_tools':external_tools} if external_tools else {}))
@@ -112,6 +112,11 @@ def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, check
                 )
             )
             if termination.startswith("submitted_"):
+                break
+            if diagnostic_stop is not None and diagnostic_stop(messages, steps):
+                # Opt-in compatibility checks stop after observed tool roundtrips.
+                # This row is diagnostic evidence, never a study capability row.
+                termination = "budget_steps"
                 break
     except ModelProtocolStop:
         termination = "model_format_error_limit"

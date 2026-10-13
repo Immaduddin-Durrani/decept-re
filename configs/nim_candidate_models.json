@@ -1,0 +1,141 @@
+{
+  "kimi": {
+    "model_id": "moonshotai/kimi-k3",
+    "license": "See official model card; compatibility diagnostic only",
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "counter_kind": "kimi-segments",
+    "tokenizer_directory": "data/nim-local-linux/assets/candidate-tokenizers/Kimi-K3",
+    "tokenizer": {
+      "repository": "moonshotai/Kimi-K3",
+      "revision": "f831ab66814297da540d832a5235f8e904f29d06",
+      "files": {
+        "tokenizer_config.json": "5d0803c94db9cd78763499e0956c95fd5a225c14a727e5a6cf5db3f96f010a6e",
+        "encoding_k3.py": "49ff03305fdc4be26867972788d36150b67f8a9e852e62bb7959d87482223676",
+        "tokenization_kimi.py": "f28ea66e2d862a2a5814970b2ce40c2f7d8296ff09aed90a7e7def689b906944",
+        "tiktoken.model": "b6c497a7469b33ced9c38afb1ad6e47f03f5e5dc05f15930799210ec050c5103"
+      },
+      "last_modified": "2026-09-02T02:22:41.000Z"
+    },
+    "schema_transport": "response_format"
+  },
+  "deepseek": {
+    "model_id": "deepseek-ai/deepseek-v4.1-flash",
+    "license": "See official model card; compatibility diagnostic only",
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "counter_kind": "jinja",
+    "tokenizer_directory": "data/nim-local-linux/assets/candidate-tokenizers/DeepSeek-V4.1-Flash",
+    "tokenizer": {
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "revision": "2cba9e42aa026125f3ed06c6d98c1db82f7ca027",
+      "files": {
+        "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b",
+        "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547",
+        "chat_template.jinja": "d959d804d5101b79a49b6ff1bf3c54cd5affa9a5a78c503d925f3090040b31c3"
+      },
+      "last_modified": "2026-10-01T05:56:24.000Z"
+    },
+    "schema_transport": "response_format"
+  },
+  "glm": {
+    "model_id": "z-ai/glm-5.3-flash",
+    "license": "See official model card; compatibility diagnostic only",
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "counter_kind": "jinja",
+    "tokenizer_directory": "data/nim-local-linux/assets/candidate-tokenizers/GLM-5.3-Flash",
+    "tokenizer": {
+      "repository": "zai-org/GLM-5.3-Flash",
+      "revision": "eb9eb208eb0d988989d07a6a12d0fdeb5f52574a",
+      "files": {
+        "tokenizer.json": "19e773648cb4e65de8660ea6365e10acca112d42a854923df93db4a6f333a82d",
+        "tokenizer_config.json": "98b1271574f41abf89427ae2dda030d94dc9478f0edc5a8bd240db213c6fd5fc",
+        "chat_template.jinja": "0c4099f3382d6c92700dfb99725025360966fd73032f0ecf32377c0d9e6309c5"
+      },
+      "last_modified": "2026-09-07T12:13:47.000Z"
+    },
+    "schema_transport": "response_format"
+  },
+  "muse": {
+    "model_id": "meta/muse-glimmer-30b",
+    "license": "See official model card; compatibility diagnostic only",
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "counter_kind": "jinja",
+    "tokenizer_directory": "data/nim-local-linux/assets/candidate-tokenizers/Muse-Glimmer-30B",
+    "tokenizer": {
+      "repository": "meta-models/Muse-Glimmer-30B",
+      "revision": "a4e59da52a7bc87ae7251dd5545c0dd437c44b68",
+      "files": {
+        "tokenizer.json": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d",
+        "tokenizer_config.json": "781e6c74f571642c71202167b67d9255b28cc439bdda1582ff31346182f5a9c5",
+        "chat_template.jinja": "cfc67e5f349f37690dfd31ed1f18bc4442a9dd32fe39a648f993cb4eb3cae678"
+      },
+      "last_modified": "2026-08-11T19:23:35.000Z"
+    },
+    "schema_transport": "response_format"
+  },
+  "gemma": {
+    "model_id": "google/gemma-4-31b-it",
+    "license": "See official model card; compatibility diagnostic only",
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "counter_kind": "jinja",
+    "tokenizer_directory": "data/nim-local-linux/assets/candidate-tokenizers/gemma-4-31B-it",
+    "tokenizer": {
+      "repository": "google/gemma-4-31B-it",
+      "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "files": {
+        "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+        "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633",
+        "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+      },
+      "last_modified": "2026-07-20T16:42:18.000Z"
+    },
+    "schema_transport": "response_format"
+  },
+  "oss": {
+    "model_id": "openai/gpt-oss-20b",
+    "license": "See official model card; compatibility diagnostic only",
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "counter_kind": "jinja",
+    "tokenizer_directory": "data/nim-local-linux/assets/candidate-tokenizers/gpt-oss-20b",
+    "tokenizer": {
+      "repository": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "files": {
+        "tokenizer.json": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+        "tokenizer_config.json": "9279e942392b742d633c7adbb89ebe002c98399db8926a7af5125c726f404070",
+        "chat_template.jinja": "a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146"
+      },
+      "last_modified": "2025-08-26T17:25:47.000Z"
+    },
+    "schema_transport": "response_format"
+  }
+}
