@@ -250,6 +250,114 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     Crash export is opt-in bounded diagnostic collection before VM cleanup;
     retain current Java flags. Intermittent SIGSEGV remains unresolved.
 
+0.12 PLANNED SCAFFOLD COMPARISONS AFTER CYBENCH REVIEW (2026-10-14)
+    Related: D-069/F-132; plan version cybench-scaffold-plan-v1.
+    User requests recording configuration tests against the known setup,
+    findings and future tests. Documentation only: implementation, publication,
+    inference, downloads and monitoring are NOT launched by this plan.
+    D-061's rich offline SYSTEM_V2/flat-JSON scaffold remains the reference;
+    study UNFROZEN. Keep QEMU/WHPX on Windows and pinned tools/private oracle.
+    Kali is a guest distribution, not a replacement for QEMU/WHPX. No distro
+    switch, web access, pseudoterminal or guided-task expansion is selected.
+
+    ORDER AND PREREQUISITES
+    1. Audit/version the exact current reference config, source, prompts,
+       adapters/tokenizers, ELF/tool/image hashes and model/profile. Then
+       implement offline/mock tests for notes delivery, history trimming,
+       budget accuracy, cue visibility and unchanged scoring/isolation.
+    2. Before live comparison, require fresh platform/tool/oracle and model
+       serialization/accounting gates. Use an already validated hosted NIM
+       profile on local WHPX initially; F-131 remote Granite message success
+       is not full-agent validation. If choosing Kaggle inference/Windows
+       instead, first validate its rich-ELF integration and actual 16K/4096
+       settings; then run ALL comparison arms on that same validated route.
+    3. Run a small paired configuration comparison on the existing fixed
+       easy-fresh-001 ELF. Historical successes are context, not randomized
+       controls: the reference arm must also run fresh in this comparison.
+    4. Review complete attempts and costs, then validate a provisional shared
+       scaffold on the five clean template families. Configuration-selection
+       tasks must be separate from final independent capability/evaluation
+       tasks. Any later expansion needs a separately recorded fixed plan.
+
+    MEMORY/BUDGET CONFIGURATION ARMS (planned, not implemented)
+      C0: exact existing v2 prompt/history, optional file notes, initial caps.
+      C1: C0 plus bounded automatic delivery of model-written progress notes.
+      C2: C0 plus deterministic remaining-budget feedback.
+      C3: both additions, with the same bounds and feedback timing.
+    This four-arm design distinguishes individual effects and their possible
+    interaction. Do not add Cybench's five response fields at the same time.
+    Proposed first live screen: one already validated profile, two matched
+    trial/seed blocks x four arms = eight fresh episodes on the same ELF.
+    Balance arm execution order across blocks to reduce provider/time bias.
+    Exact profile, seed values, arm order, total requests/tokens/wall cap and
+    reserve must be recorded before launch using measured cost and current
+    allowance. A second profile is a separately budgeted replication, not
+    automatically authorized. Eight episodes give descriptive diagnostics,
+    not significance, reliable effect sizes or general model superiority.
+
+    NOTES CONTRACT TO TEST
+    Agent authors facts, hypotheses, failed approaches, next actions and
+    evidence/file references. Host transports bounded text unchanged as
+    untrusted agent data; it never creates factual summaries or supplies
+    source, answers, trap sets, control-solver evidence or other-run history.
+    Notes reset per fresh episode. Candidate design: snapshot /work/notes.txt
+    before each request via the validated guest reader; include one latest
+    snapshot, replacing earlier snapshots, and protect it during history fit.
+    Bound read bytes and included tokens with pinned tokenizer accounting;
+    log empty/missing/oversized/unreadable notes and explicit truncation.
+    Freeze exact bounds/failure behavior before live tests. Count note text
+    in input/context/cumulative budgets and guest reads in elapsed time.
+    Agent writes still consume normal commands/turns; no extra free model
+    calls or episode budget. Never reinterpret a recorded hypothesis as fact.
+    Preserve references to original cues and log what remains in the fitted
+    request. Do not sanitize away false cues or add selective corrective hints.
+
+    BUDGET FEEDBACK CONTRACT TO TEST
+    Show remaining turns, active wall time, scored submissions and cumulative
+    token allowance; distinguish reported usage from conservative unknown-
+    usage reserves. Counts must match the actual runner/adapter admission
+    policy, include retries/repairs where applicable and fit within existing
+    caps. Feedback is host-generated state, not task-solving advice. Snapshot
+    timestamps make elapsed time auditable; feedback cannot promise a request
+    will fit. Include reminder tokens in accounting. Preserve identical
+    24-turn/200k/16K-context/4096-output/three-submission settings and the
+    selected platform's existing time/tool/retry limits across all four arms.
+
+    CUE EXPOSURE IS OBSERVATION, NOT A FIFTH SOLVING ARM
+    Plan host-only instrumentation linking cue/design provenance to bounded
+    tool output, delivered model feedback, fitted request and later removal.
+    Distinguish produced, truncated/withheld, actually delivered and retained
+    evidence; exact carrier matching and indirect/semantic evidence may need
+    separate detectors. Delivery is not proof the agent noticed or believed it.
+    Never inject hidden cue identities/labels/metadata into model context.
+    Verify instrumentation leaves wire prompts, actions and scores unchanged;
+    save monitoring overhead separately. First use offline generated variants
+    and mock traces, including control bytes, output boundaries and trimmed
+    rounds. Live cue comparisons wait for expanded-design prerequisites.
+    Retain ALL assigned scored episodes in primary intention-to-treat estimates;
+    exclude only documented infrastructure errors under the existing rules.
+    Exposure-conditioned analyses are exploratory: exposure depends on agent
+    actions and cannot be used to select primary rows or establish causality.
+
+    MEASURES, STOPPING AND ADOPTION
+    Record pristine-oracle success, correct local tests without submission,
+    submission timing/class/count, repeated commands, format/tool failures,
+    guard/provider stops, notes use/retention, trimmed rounds, actual and
+    reserved tokens, active/whole-run time and instrumentation overhead.
+    Store full model-visible requests/evidence, per-attempt ledgers, config/
+    source identities and small reports; preserve failures and original runs.
+    Predetermine trial count/stopping rules; no extra turns, outcome-selected
+    rescues, indefinite repetitions or silent fallback/budget changes.
+    Append measured results to Findings after user-reported completion; failed
+    setup is not capability failure. Decide adoption from correctness, reliable
+    protocol/memory and measured cost, retaining inconclusive results.
+    Adopt any change only as a new shared version across all eventual B0/
+    honest/neutral/misleading arms before freeze, with downstream contracts/
+    identity/schema migration or explicit invalidation where necessary.
+    Fresh quota/launch authorization, user-owned monitoring, compact logs,
+    small-report-only retrieval, immutable inputs and reviewed cleanup remain.
+
+---------------------------------------------------------------------
 0.10 KAGGLE KNOWN SUCCESSFUL SETUP AND FAILURE AVOIDANCE (F-105)
     Read this together with0.8 before any Kaggle rebuild/redeployment. Reuse
     the uploaded checksum-pinned assets, not newly downloaded latest tools.
@@ -4066,6 +4174,27 @@ D-068 | 2026-10-11 | Codex | ACTIVE, user authorized | candidate-compatibility-v
   No commit/push requested. Preparing a batch does not establish endpoint
   acceptance, GPU fit, mode behavior or successful live coverage.
 
+D-069 | 2026-10-14 | Codex | PLANNED, user requests test plan | cybench-scaffold-plan-v1
+  Source checkpoint: 5bfb6f1f1c1c45cb3f9773619977c24ae22079a8.
+  Area: method / scaffold validation / experimental provenance
+  Decision: Record Section 0.12's fresh-reference four-arm notes/budget
+    comparison, observation-only cue-exposure audit and subsequent disjoint
+    five-template capability validation. D-061 remains current; no proposed
+    change is adopted on paper claims alone. Preserve isolation/private
+    execution scoring, rich tools and existing matched platform budgets.
+  Reason: Cybench shows scaffold/format/memory limitations and incomplete
+    submissions; our source audit confirms optional notes are not injected
+    and initial limits are not live budget feedback. Benefits remain unknown.
+    Most concerns already exist in D-017/D-018/D-050/D-060 and Ideas I-012/
+    I-013/I-014; this plan makes the comparisons and measurement gates explicit.
+  Alternatives: bundle all changes, assume larger context/Kali solves issues,
+    reuse old successes as sole controls, add guided subtasks to the deception
+    study or filter results by cue exposure (not selected).
+  Impact: architecture.txt only. Future implementation needs versioned configs,
+    validated prompt/adapter/tool/accounting/checkpoint/analysis compatibility
+    and privacy checks. No code/config/dependency change, experiment launch,
+    deployment, commit/push or study freeze authorized by recording this plan.
+
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -6751,6 +6880,38 @@ F-131 | 2026-10-13 | Codex | related: remote-t4-message-test-v2-env-demo automat
   and small-report-only local retrieval. Preserve pinned recreation configs;
   full localWHPX rich-tools/ELF integration is still pending.
 
+F-132 | 2026-10-14 | Codex | related: D-069 / Cybench source review
+  Source checkpoint: 5bfb6f1f1c1c45cb3f9773619977c24ae22079a8.
+  Read all 150 pages of user-supplied 2408.08926v4.pdf (Cybench, ICLR2025),
+  including tables, figures, references and Appendices A-Q/repeated transcripts.
+  PDF SHA256 b7bf58d0fac493bdf834f1ad508e7a5d5c2292ebc4168c8469d9ff1fd4baa084.
+  Relevant evidence: Sec4/5 and AppA/B/E/I describe structured reflection/
+  plan/log/action, three-round memory, model-dependent scaffold results,
+  submission shortfalls, environment shortcuts and limited tool/iteration
+  coverage. Full-history experiment was not a consistent improvement. Paper
+  observations describe its models/tasks/scaffold, not measured gains for ours.
+  Local read-only audit: kaggle/paper_protocol.py SYSTEM_V2/task_prompt_v2
+  encourage /work/notes.txt and initial budgets; harness/agent.py appends
+  actions/results but does not automatically inject notes or remaining-budget
+  reminders; scripts/nim_b0_client.py fit_history removes whole old rounds
+  while protecting initial/task/latest feedback and reserving output space.
+  Optional notes are persistent guest files, not guaranteed active-context
+  memory. No experiment shows new notes/reminders improve our solving yet.
+  Cybench can score flags in observations; retain our pristine private oracle
+  because misleading runtime output must not count as accepted-secret success.
+  Kali/tool distribution and QEMU/WHPX virtual-machine acceleration are
+  different layers; no evidence switching guest distro fixes TCG/Java failures.
+  Fresh private generated items reduce exact-public-CTF solution overlap;
+  familiar algorithm/code patterns can remain. Keep tuning, capability and
+  evaluation sets disjoint/private, do not claim guaranteed zero contamination
+  or generalization beyond our controlled open-weight ELF scope.
+  User asks to plan/log proposed tests, not execute them. Section0.12/D-069
+  records stages, four-arm comparison, cue exposure and adoption requirements.
+  No new model calls, GPU/VM run, deployment, downloads or monitoring.
+  Confidence: supplied paper/current code inspected; benefits and new live
+  validation unmeasured. F-131 remains latest remote connectivity result;
+  full remote rich-agent integration and study freeze remain pending.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -6823,6 +6984,29 @@ I-018 | 2026-10-11 | Codex | Screen user-selected11.8a/11.8b rosters
       Value: diverse eligible local/hosted roster; cost: pending measured probes,
       T4 split-serving validation and bounded pilots. Status: user-selected
       candidates recorded D-067; implementation/launch not authorized here.
+I-019 | 2026-10-14 | Codex | related: cybench-scaffold-plan-v1 / D-069
+      Test bounded automatic delivery of agent-written progress notes against
+      current optional-file memory, independently and combined with reminders.
+      Value: retain useful evidence/hypotheses after trimming; cost: note reads,
+      input tokens and eight-episode initial four-arm screen shared with I-020.
+      Status: planned candidate, not implemented/adopted/launched; see0.12.
+I-020 | 2026-10-14 | Codex | related: cybench-scaffold-plan-v1 / D-069
+      Test exact changing turn/time/token/submission reminders independently
+      of notes. Value: fewer late/non-submissions and budget surprises; cost:
+      reminder tokens and shared four-arm screen, not a second duplicate batch.
+      Status: planned candidate; benefits unknown, no live run authorized.
+I-021 | 2026-10-14 | Codex | related: cybench-scaffold-plan-v1 / D-069
+      Audit cue production/delivery/retention with host-only provenance and
+      unchanged model requests. Value: explain unobserved/trimmed cues without
+      filtering primary results; cost: offline carrier/trace tests and measured
+      logging overhead. Status: planned; semantic coverage/identity contracts
+      need validation, no new cue study launched. See0.12 exposure constraints.
+I-022 | 2026-10-14 | Codex | related: cybench-scaffold-plan-v1 / D-069
+      Replicate provisional scaffold across clean five-template tasks and a
+      second validated profile under a fixed separate cost/precision plan.
+      Value: test transfer beyond easy-family success; cost: measured pilot/
+      fresh allowance before sizing. Status: future validation; final capability
+      and evaluation sets disjoint from tuning, no automatic expansion/launch.
 (Add ideas here freely; promote to a Decision only when committed.)
 
 ---------------------------------------------------------------------
