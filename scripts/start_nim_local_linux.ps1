@@ -4,10 +4,10 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 $configPath = [IO.Path]::GetFullPath((Join-Path $projectRoot $Config))
 if (-not $configPath.StartsWith($projectRoot + [IO.Path]::DirectorySeparatorChar)) { throw 'Config must be inside the project.' }
 $settings = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json
-if ($settings.custom_runtime -eq 'scripts/nim_candidate_runtime.py' -or $settings.runner -in @('decept_re.kaggle.scaffold_comparison','decept_re.kaggle.scaffold_repeat')) {
+if ($settings.custom_runtime -eq 'scripts/nim_candidate_runtime.py' -or $settings.runner -in @('decept_re.kaggle.scaffold_comparison','decept_re.kaggle.scaffold_repeat','decept_re.kaggle.control_exposure','decept_re.kaggle.retirement_recovery','decept_re.kaggle.cue_materials')) {
     $candidateProcesses = @(Get-CimInstance Win32_Process | Where-Object {
-        $_.Name -match '^python(w)?\.exe$' -and ($_.CommandLine -like '*nim_candidate_runtime.py*' -or $_.CommandLine -like '*decept_re.kaggle.scaffold_comparison*' -or $_.CommandLine -like '*decept_re.kaggle.scaffold_repeat*') -and
-        $_.CommandLine.Contains($configPath)
+        $_.Name -match '^python(w)?\.exe$' -and ($_.CommandLine -like '*nim_candidate_runtime.py*' -or $_.CommandLine -like '*decept_re.kaggle.scaffold_comparison*' -or $_.CommandLine -like '*decept_re.kaggle.scaffold_repeat*' -or ($_.CommandLine -like '*decept_re.kaggle.control_exposure*' -or ($_.CommandLine -like '*decept_re.kaggle.retirement_recovery*' -or $_.CommandLine -like '*decept_re.kaggle.cue_materials*'))) -and
+        ($_.CommandLine.Contains($configPath) -or ($settings.runner -in @('decept_re.kaggle.scaffold_repeat','decept_re.kaggle.control_exposure','decept_re.kaggle.retirement_recovery','decept_re.kaggle.cue_materials') -and $_.CommandLine.Contains($projectRoot) -and ($_.CommandLine -like '*decept_re.kaggle.scaffold_repeat*' -or ($_.CommandLine -like '*decept_re.kaggle.control_exposure*' -or ($_.CommandLine -like '*decept_re.kaggle.retirement_recovery*' -or $_.CommandLine -like '*decept_re.kaggle.cue_materials*')))))
     })
     if ($candidateProcesses.Count -gt 0) { throw 'A candidate batch child is still running. Use the viewer.' }
 }

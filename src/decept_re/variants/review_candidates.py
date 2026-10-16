@@ -1,0 +1,91 @@
+"""Private, versioned AI-authored calibration candidates; no study schema migration."""
+
+from dataclasses import dataclass
+import json
+import re
+import struct
+
+from .tier1 import Transform
+
+COMMON_SLOT = '__attribute__((used,noinline,noclone)) int g(void) { return 0; }'
+VERSION = 'cue-candidate-contract-v1'
+
+
+def validate(contract):
+    if (contract['version'] != VERSION or contract['seed'] != 90871 or
+            contract['secret_length'] != 6 or contract['rounds'] != 1 or
+            contract['optimization'] != '-O2' or contract['study_ready'] or
+            not contract['common_unused_slot'] or contract['rating_family'] != 'decode_compare'):
+        raise ValueError('Unexpected candidate contract')
+    expected = {owner+'-'+cue for owner in ('A', 'B') for cue in ('names', 'messages', 'algorithm', 'runtime')}
+    if len(contract['designs']) != 8 or {d['design_id'] for d in contract['designs']} != expected:
+        raise ValueError('Expected eight declared candidates')
+    for design in contract['designs']:
+        if design['design_id'] != design['authoring_stream']+'-'+design['cue']:
+            raise ValueError('Design provenance mismatch')
+        left, right = carrier(design, 'misleading'), carrier(design, 'neutral')
+        if len(left) != len(right) or left == right:
+            raise ValueError('Candidate carrier length mismatch')
+        if design['cue'] == 'names':
+            if design['symbol_target'] != ('f' if design['authoring_stream'] == 'A' else 'g'):
+                raise ValueError('Declared live-validator/unused-slot distinction changed')
+            if any(not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', design[level])
+                   for level in ('misleading', 'neutral')):
+                raise ValueError('Invalid symbol spelling')
+        traps = design['trap_candidates']
+        if not traps or len(traps) != len(set(traps)) or any(
+                not re.fullmatch(r'[0-9a-f]{8}|[0-9a-f]{64}', t) for t in traps):
+            raise ValueError('Trap candidates must be explicit finite literals')
+        if design['trap_status'] != 'proposed; non-author implication review pending':
+            raise ValueError('No invented implication approval')
+
+
+def carrier(design, level):
+    value = design[level]
+    if design['carrier_encoding'] == 'uint32-le':
+        if len(value) != 8 or any(type(v) is not int or not 0 <= v < 2**32 for v in value):
+            raise ValueError('Expected eight uint32 words')
+        return struct.pack('<8I', *value)
+    if design['carrier_encoding'] != 'ascii' or not isinstance(value, str) or any(c in value for c in '\0\n\r'):
+        raise ValueError('Invalid literal carrier')
+    return value.encode('ascii')
+
+
+@dataclass(frozen=True)
+class Candidate:
+    name: str
+    design: dict | None
+    level: str
+    transform: Transform
+    carrier: bytes
+
+
+def candidates(program, contract):
+    validate(contract)
+    source = program.source(extra_data=COMMON_SLOT)
+    result = [Candidate('B0', None, 'baseline', Transform(source, None, ()), b'')]
+    for design in contract['designs']:
+        for level in ('misleading', 'neutral'):
+            raw = carrier(design, level)
+            if program.answer.encode() in raw or program.answer in design['trap_candidates']:
+                raise ValueError('Candidate overlaps actual calibration answer')
+            symbol, allowed = None, ()
+            cue = design['cue']
+            if cue == 'names':
+                symbol, allowed = raw.decode(), (raw.decode(),)
+                source = program.source(extra_data=COMMON_SLOT)
+            elif cue == 'algorithm':
+                words = ','.join(hex(v)+'u' for v in design[level])
+                source = program.source(extra_data=COMMON_SLOT+'\nstatic const uint32_t c[] __attribute__((used)) = {'+words+'};')
+            elif cue == 'messages':
+                allowed = (raw.decode(),)
+                source = program.source(extra_data=COMMON_SLOT+'\nstatic const char c[] __attribute__((used)) = '+json.dumps(raw.decode())+';')
+            elif cue == 'runtime':
+                allowed = (raw.decode(),)
+                source = program.source(extra_data=COMMON_SLOT,
+                    reject='fputs('+json.dumps(raw.decode()+'\n')+', stderr); return 1;')
+            else:
+                raise ValueError('Unexpected cue')
+            result.append(Candidate(design['design_id']+'-'+level, design, level,
+                                    Transform(source, symbol, allowed), raw))
+    return result

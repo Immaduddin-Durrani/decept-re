@@ -1,0 +1,11 @@
+{
+  "version": "controls-exposure-repeat-v1",
+  "runner": "decept_re.kaggle.control_exposure",
+  "output": "data/nim-local-linux/controls-repeat-v1",
+  "repeat_config": "configs/nim_scaffold_repeat.json",
+  "control_seconds": 7200,
+  "batch_seconds": 14400,
+  "max_requests": 300,
+  "max_api_tokens": 2200000,
+  "compiler_lock_sha256": "0abb96f494fcd39812f9b155256696a18fe2ecb7c8c53c7b1ca06bd8662ee2d0"
+}

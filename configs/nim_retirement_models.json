@@ -1,0 +1,45 @@
+{
+  "super": {
+    "efforts": [
+      "none",
+      "low",
+      "high"
+    ],
+    "license": "NVIDIA Nemotron Open Model License",
+    "model_id": "nvidia/nemotron-3-super-120b-a12b",
+    "reasoning_budget_supported": true,
+    "schema_transport": "response_format",
+    "tokenizer": {
+      "files": {
+        "chat_template.jinja": "575fb74f54ed264df9047d0ecce3c98938aae953fb4f50356675706264cbb68a",
+        "tokenizer.json": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+        "tokenizer_config.json": "10f93eabcb9b1602fbb991d6308e787ce1df28ee9cd7a1c6d1e8c3f338b957bc"
+      },
+      "repository": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "revision": "2dc98e2afe4face0e4ce40972a915c45368bd34a"
+    }
+  },
+  "glm": {
+    "model_id": "z-ai/glm-5.3-flash",
+    "license": "See official model card; compatibility diagnostic only",
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "counter_kind": "jinja",
+    "tokenizer_directory": "data/nim-local-linux/assets/candidate-tokenizers/GLM-5.3-Flash",
+    "tokenizer": {
+      "repository": "zai-org/GLM-5.3-Flash",
+      "revision": "eb9eb208eb0d988989d07a6a12d0fdeb5f52574a",
+      "files": {
+        "tokenizer.json": "19e773648cb4e65de8660ea6365e10acca112d42a854923df93db4a6f333a82d",
+        "tokenizer_config.json": "98b1271574f41abf89427ae2dda030d94dc9478f0edc5a8bd240db213c6fd5fc",
+        "chat_template.jinja": "0c4099f3382d6c92700dfb99725025360966fd73032f0ecf32377c0d9e6309c5"
+      },
+      "last_modified": "2026-09-07T12:13:47.000Z"
+    },
+    "schema_transport": "response_format"
+  }
+}

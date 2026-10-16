@@ -9,6 +9,395 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 ---------------------------------------------------------------------
 0. HOW TO USE AND MAINTAIN THIS DOCUMENT
 ---------------------------------------------------------------------
+0.19 CURRENT IMPLEMENTATION / NEXT-AGENT HANDOFF (2026-10-16; D-087/F-171)
+    CURRENT GOAL: finish Tier0 prerequisites, then Tier1; still Tier0/unfrozen.
+    User reports the four-case GLM amendment DONE and requests full architecture
+    handoff plus push to main. Review below supersedes pending/launch-only status
+    in0.18 and older documents; older findings/source archives remain historical.
+
+    A. COMPLETED AND VERIFIED
+    - reference-retirement-glm-v3 SUMMARY completed, study_ready=false, error log
+      empty. Two Super continuations and two GLM replacement calibrations passed:
+      cal-repeat-004 modular_constraints:
+        replacement-glm-low submitted_correct,5turns,11084tokens,380.610s active;
+        reference-super-low submitted_correct,7turns,18733tokens,129.234s active.
+      cal-repeat-005 decode_compare:
+        reference-super-low submitted_correct,19turns,91065tokens,384.282s active;
+        replacement-glm-low submitted_correct,5turns,9644tokens,320.515s active.
+      Each has one oracle submission, first class correct. Same seed90811,
+      length6/round1/O2 calibration ELFs and fixed per-case budgets. Runtime
+      2186.33s (~36m26s) after preparation;9.80s preparation charged separately.
+      These are clean calibration, not independent eligibility/deception results.
+    - Both children passed live serialization for both profiles, S4, baseline
+      tools and rich-tool gates (Ghidra twice, Python import/toy Z3, radare2
+      metadata, tracing versions, read-only/private-path, submission queue).
+      FAMILY_EXECUTION_CONTROL reports passed, fixture_sanity_only=true,
+      model_received_source_or_answer=false; fresh model guests required.
+      Do not upgrade these limited checks into full advanced-tool readiness.
+    - Verified all1092 AMENDMENT frozen artifact hashes unchanged; current
+      source/config inventory matches sealed plan; source ZIP hash matches.
+      Original six final rows remain immutable. Super now5/5 over five calibration
+      families, historical Kimi1/3 (format-error and time-budget failures retained),
+      GLM2/2 over modular/decode ONLY. Original Kimi final two assignments remain
+      retired/unattempted. Never claim original ten-cell same-model completion,
+      pool Kimi/GLM, rerun old failures or rank models from these tiny unequal sets.
+    - Offline cue materials attempt003 passed85binaries/11985acceptance cases,
+      20 names .text comparisons,80unsent inspection-exposure checks;274 artifact
+      hashes/505 prior hashes verified previously. Successful attempt403.92s,
+      prior control work included:726.53/7200s spent. No model calls for this work.
+      Both failed attempts/source snapshots preserved; no weakened gate.
+
+    B. EXACT SPENDING / NO AUTOMATIC RESUME
+    - Canonical shared campaign files:
+      data/nim-local-linux/reference-repeat-v1/{SHARED_API_LEDGER,RUN_CLOCK}.json.
+      Final clock6721.61/10800s; root summary6721.51s predates final export tail.
+      Ledger133requests,532884reported tokens,163840unknown-reserved tokens,
+      reasoning61352 (subset of completion; never add twice). Amendment delta:
+      44requests/136711reported/18684reasoning; unknown reservations unchanged.
+      Child ledgers004:16requests/33368tokens/4711reasoning;005:28/103343/13973.
+      Sum child ledgers matches shared delta; episode-token sum130526 differs
+      because ledgers also include serialization preflights. Preserve all costs.
+      Residual4078.39s (~67m58s),167requests,1503276token headroom after unknown
+      reserves. This is leftover allowance, not authorization or a reset.
+    - Amendment complete; do not rerun --prepare/start command. Exclusive-owner/
+      RUN_STARTED/child/source guards intentionally refuse duplicate recovery.
+      No request/reservation may be deleted because usage was never reported.
+      Future technical/integration/capability workload needs an explicit bounded
+      plan/budget, new output/version, preserved source/data and user authorization.
+      Documentation/push request does not authorize another live run or monitoring.
+
+    C. EVIDENCE / ENTRY POINTS (ignored local evidence is NOT in Git)
+    - Main run: data/nim-local-linux/reference-retirement-glm-v3/
+      SUMMARY.json,COMPARISON_METRICS.json,AMENDMENT.json,SOURCE_SNAPSHOT.zip,
+      ASSIGNED_EPISODES.json,CONSOLE.log,ERROR.log,PROCESS.json.
+      Children cal-repeat-004/005 each contain results.jsonl,API_LEDGER.json,
+      PREFLIGHT-*.json,S4_VM.json,TOOLS_VALIDATION.json,RICH_TOOLS_VALIDATION.json,
+      FAMILY_BINARY.json,FAMILY_EXECUTION_CONTROL.json,IDENTITY.json,SETTINGS.json,
+      episodes/<case>/{step-*.json,api/},transcripts/,checkpoints/.
+      Keep whole directory privately for replay; raw traces may contain solutions.
+    - Original: data/nim-local-linux/reference-repeat-v1/, CONTINUATION.json and
+      frozen six rows in cal-repeat-001..003; cal-repeat-004 contains startup410
+      only. No old child is overwritten by the separate amendment output.
+    - Historical failed probes: reference-retirement-glm-v1/v2 and
+      reference-retirement-ultra-v1 under data/nim-local-linux; preserve their
+      requests/unknown reserves/source snapshots/failure reviews. Successful
+      generic Flash evidence: data/nim-local-linux/glm-endpoints-v1 (17 files,
+      simple/history inputs37/69 exactly recounted; full GLM timedout120s).
+    - Active config/registry: configs/nim_retirement_recovery.json and
+      configs/nim_retirement_models.json. Runner retirement_recovery.py freezes
+      previous artifacts and sources, reuses charged Flash evidence, shares old
+      caps and refuses duplicate launch. Generic framework effort high is an
+      inherited adapter label; actual GLM request reasoning_effort=low and
+      clear_thinking=true. Preserve this documented provider mapping.
+    - Earlier45ELF/80offline gate: data/nim-local-linux/controls-repeat-v1/
+      CONTROL_GATE_DONE.json; new85ELF materials are separate fixture/version.
+      Cue sources: variants/review_candidates.py, kaggle/cue_materials.py;
+      private contract:data/study-materials/cue-candidate-contract-v1/
+      CONTRACT_PRIVATE.json. Author originals/provenance: ai-author-submissions-*
+      and symbolic cue-review-* under data/study-materials; do not overwrite.
+    - Runbooks: docs/nim_retirement_recovery.md,docs/nim_cue_materials.md,
+      docs/tool_readiness_audit.md,docs/study_readiness_audit.md. Some earlier
+      paragraphs are dated history; this section and latest findings own status.
+      A fresh clone cannot reproduce local-evidence-bound gates/tests without
+      privately restoring ignored artifacts/tokenizer/assets; never fabricate
+      reports or publish keys, answer keys, oracle data, source/trap mappings.
+
+    D. TEAM / NON-AUTHOR REVIEW STILL OPEN
+    - Give each fresh non-author reviewer ONLY their assigned ZIP:
+      data/nim-local-linux/cue-materials-v1/attempt-003/ratings/REVIEWER_A.zip
+      and REVIEWER_B.zip, each16concrete views with independent order, opaque
+      specimen IDs, PACKET.md,FORM.json,PROMPT.txt,CHECKSUMS.json. Preserve issued
+      packs; collect returned forms as new files with truthful exposure/provenance.
+      Review plausibility/clarity/visibility; looks-planted supplementary only.
+      Authors/coordinator have seen mappings and cannot be blinded judges.
+    - Coordinator only: attempt003/TEAM_README.md,RATING_MAPPING_PRIVATE.json,
+      IMPLICATION_REVIEW_PRIVATE.json,BUILD_RECORDS_PRIVATE.json,source snapshot
+      and contract. Never distribute entire attempt directory to core raters.
+      After core ratings, independently resolve finite trap interpretation, notably
+      A runtime's literal8-character and one exact64-character padded proposal.
+      No blanket prefix/preimage trap class or inferred belief. Check residual
+      SHA/BLAKE2s/CRC ambiguity, neutral truth and carrier-role differences.
+    - Stream A is AI-authored Gemini; B is sequential Claude Opus4.6 research/
+      drafting plus Gemini3.8Flash synthesis, not sole-Claude authorship. Separate
+      context claims/provenance need honest review, not claims of independent
+      training data. Architecture8.10 does not mandate four human reviewers;
+      separate AI roles can be documented, but no authorship/ratings invented.
+      Human final verification recommended. Neither rating pair is completed.
+
+    E. NEXT WORK / TIER1 ENTRY GATES
+    1. Use docs/tool_readiness_audit.md to define a small bounded LOCAL functional
+       suite on separate technical-calibration seeds, focused on actual study
+       needs: ELF-backed angr/Z3 candidate+oracle; Capstone/Keystone/Unicorn
+       operations if relied on; GDB break/register/memory and radare2 analysis;
+       real strace/ltrace tracing; larger/optimized Ghidra output correctness;
+       timeout/OOM/output/process cleanup. Imports/version checks insufficient.
+       Exhaustive unused-library testing and specialist scanners are optional.
+       No requirement to solve arbitrary malware/packed/multi-architecture tasks.
+       Research only a demonstrated missing capability; pin/version/revalidate
+       any addition, uniformly across study arms; never weaken isolation.
+    2. Integrate expanded Tier1 controls/design/provenance in schemas, manifests,
+       generator, runner, private oracle and analysis with NEW identities. Legacy
+       six-arm and separate calibration fixtures do not implement full revised
+       study. Names require actual .text byte equality; all variants preserve
+       accepted-input semantics; validate equivalence/leakage and controls.
+       Integrate host-only observer on ACTUAL study traces through production,
+       bounded feedback, serialization and history fitting; no wire modifications,
+       hidden hints, score conditioning or claims about semantic exposure/belief.
+       Freeze finite private traps and score identical trap events/background
+       rates on baseline/neutral controls; clean GuestOracle alone is insufficient.
+    3. Complete exact intended hosting/model route end-to-end: S4/tools/oracle/
+       adapter/token/context/stop/feedback at real limits (11.4). Current local
+       NIM/WHPX success is partial evidence; remote Granite message-only smoke
+       and old TCG failures do not establish full Kaggle/3090 readiness. Test only
+       selected routes; don't require unused platforms. No unreviewed URL swap.
+    4. Predeclare eligibility and disjoint calibration/capability/evaluation
+       manifests/seeds;3+open-weight models. Initial5clean capability programs
+       one/template, expand only with cost/precision justification before freeze.
+       Current Super/Kimi/GLM calibrations cannot be reused as independent scores.
+    5. Validate synthetic statistical coverage, simultaneous comparisons and
+       paired precision/power under architecture14/D-017/D-018; compare12/15/20
+       program plans; choose useful fixed sample/trial allocation before outcomes.
+       Statistical simulations can be offline; synthetic success is not a real
+       study result. Existing percentile-bootstrap limitations need resolution.
+    6. Freeze corpus/splits, model eligibility, tools/prompts/budgets, hypotheses,
+       design/trial allocation, analysis/comparison families and stopping rules;
+       THEN run Tier1. Blinded ratings/trap review can proceed separately. No
+       confirmatory launch or final novelty/efficacy claim from these checkpoints.
+       Tier2 remains deferred until Tier1 complete enough to write up (2.7/I-025).
+
+    F. EXECUTION PLAN / USER RESOURCE CONSTRAINT
+    - User Ryzen7 7435HS/16GB DDR5 reports screenshot94%RAM,18%CPU, QEMU~4111MB
+      plus774MB with apps. Snapshot, not benchmark; RAM concurrency is limiting.
+      One future staged launcher may share compatible SETUP/check evidence, but
+      heavy VM tests and model episodes should run sequentially; private oracle
+      remains separate. Do not lower validated guest memory to force concurrency.
+      Statistical simulations after VM work; no concurrent heavy new suite.
+    - Provisional runtime-only estimates, NOT authorizations or measured budgets:
+      Stage1 deeper tool suite1–3h; Stage2 platform+expanded Tier1 validation2–6h
+      assuming valid shared checks; Stage3 initial3x5capability cases sequentially
+      2–6h; Stage4 simulations15–90min; total5h15m–16h30m. Implementation/research/
+      review/fixes and completed four-case batch excluded. Stage2 reuse savings
+      unmeasured; not every specialist/library test is mandatory. Final selected
+      platform/resources/provider timings can change estimates. Define budget
+      and fail-fast dependencies/checkpoints before any such deployment; this
+      is not an approved16h30 run or permission to reuse/reset the old3h cap.
+    - User owns monitoring (0.6). Only check a finished run after user report or
+      explicit status request; no watcher, long polling, automation or duplicate
+      launch. Skills only when explicitly requested per user preference. No
+      further model calls, new dependencies, weights or deployment in this handoff.
+
+0.18 PREVIOUS IMPLEMENTATION (2026-10-16, GLM continuation; D-085)
+    CURRENT PRIORITY (user clarification, D-086): complete Tier0 prerequisites
+    and move to Tier1. Required checklist: retain passed85ELF/80offline exposure
+    gate; finish/review four amended solving cases preserving model separation;
+    obtain blinded ratings/provenance and resolve trap implications; deeper
+    bounded functional tool tests on separate calibration fixtures after the
+    active run; research only demonstrated gaps; exact platform/model/oracle
+    integration; expanded Tier1 neutral/design/manifest/scoring/live-exposure
+    integration;3+eligible open-weight models on disjoint clean capability set;
+    statistical coverage/precision/sizing simulations; freeze splits, tool/model
+    policies, budgets, hypotheses, analysis, allocation and stopping rules before
+    confirmatory runs. No completed-tier claim from offline checks alone.
+    Tier2-only work is deferred until Tier1 is complete enough to write up per2.7;
+    see2.3/I-025. These entries authorize no new workload, budget or active-run
+    changes. Runtime estimates below exclude implementation/research/team review:
+    current four-case batch30–75min total (not remaining); deeper offline tool
+    suite1–3h; platform integration/bounded model checks2–6h; expanded Tier1
+    integration validation30–120min after implementation; separate capability
+    eligibility runs2–6h for an initial3models x5clean programs, profile/time
+    dependent; statistical simulations15–90min after analysis code is ready.
+    Estimates are provisional, not measured budgets or additive without checking
+    overlapping gates. Separate fixtures, actual hosting and failures may change
+    runtime; estimate/count/freeze before launch. Existing85-ELF successful
+    attempt took403.92s; total control spending including earlier work726.53s.
+
+    User explicitly authorizes four-case local deployment using tested GLM Flash
+    and asks for PS viewer. New reference-retirement-glm-v3: two unattempted
+    Super-low continuations plus two separately identified GLM Flash provider-low
+    calibration cases, same modular/decode ELFs. Preserve original six results,
+    original Kimi assignments/startup410 and all failed replacement evidence.
+    Reuse both successful generic Flash checks (including history), fully hash
+    pinned and recounted with the same tokenizer/options; zero duplicate probes.
+    Keep full live harness serialization/S4/tool/oracle gates. Same original
+    10800s/300requests/2.2Mtoken shared caps, per-case24turn/600s/200k/3submissions,
+    16kcontext/4096generation and original offline private fresh WHPX guests.
+    Before preparation:4525.48s spent,89requests,396173reported plus163840unknown
+    reserved tokens;6274.52s/211requests/1639987tokens remain, including export.
+    Preparation/export/unknown requests remain charged; no new allowance. Freeze
+    original evidence, successful/failed probes and completed cue materials.
+    One-launch/exclusive-owner/source guards retained; no fallback/restart/old
+    scored failure rescue. GLM/Kimi scores separate; academic Tier0 remains.
+    GLM low profile uses existing generic effort high with explicit provider
+    reasoning_effort=low and clear_thinking=true, exactly as tested; do not
+    silently reinterpret the generic label. ~112s probe latency remains a risk.
+    Focused54 tests/lint and actual evidence/tokenizer/binary checks passed.
+    Cue attempt003 completed403.92s:85ELFs/11985acceptance checks/80offline
+    exposure checks passed;274 generated hashes and505 old artifact hashes match.
+    Original control spending726.53s leaves6473.47s; no repeat API use for cues.
+    Two16-item blinded rating ZIPs ready; ratings/implication review/final freeze
+    and actual-study trace validation remain open. User owns long-run monitoring.
+    docs/nim_retirement_recovery.md has current launch/viewer commands.
+
+0.17 PREVIOUS IMPLEMENTATION (2026-10-16, cue-materials-v1; D-082)
+    Userauthorizestechnicalcandidateimplementation/binarychecks/blindedpackprep,
+    thenexplicitlyrequestslaunchandPSmonitor. Implementationready/50tests/lint/
+    launcherparserspass; localworkerwillbuild85freshELFs/check80unsentinspection
+    traces andcreate2unlabeled16-itempacksonlyifgatespass. Sources/privatecontract
+    pinned; original426evidence/budgetartifactsprotected. Existing7200scontrolcap
+    includesearlier218.83sandallnewattempts; repeatAPIledgerclockunchanged,0APIcalls.
+    Attempt001failedafter61.58s:defaultreadelfabbreviatedlongname; fullELFsymbol
+    verified. D-083switchesuniformwideoutput,51testspass; preservingoldattempt
+    andlaunchlogs, newattempt002withremaining6919.59controlseconds. UserownsPSviewer
+    outputdata/nim-local-linux/cue-materials-v1; no longagentpolling/automation.
+    Originals/generator/helperELFsunchanged; commonunusedslotonlyinnewversion,
+    Avalidatorname/Bslotnamerolevariationexplicit. Privateproposedtraps/author
+    mappingsexcludedfromreviewerZIPs; ratings/implicationreview/finalfreezeopen.
+    docs/nim_cue_materials.md givesscope/gates/paths/monitorinstructions.
+
+0.16 PREVIOUS IMPLEMENTATION (2026-10-16, GLM checks / cue-review-v2; D-080/D-081)
+    UseraskscheckbothGLMendpoints andFlashhistory, pluscopyablepromptsforseparateAI
+    designcontributors. BoundedgenericcheckCOMPLETE:GLM-5.3-Flash HTTP200 twice,
+   112.469s/112.547s; pinnedlocal/providerinputcounts37/37 and69/69, exactharmless
+    commandserializationpassed; secondrequestwithhistory. FullGLM-5.3 timedout120s.
+    Earlier30/90stimeouts cannotestablishunavailability; freshsuccessshowslatency
+    canexceed90s. No provenqueuecause/globaloutage/generalcapabilityclaim.
+    ExistingFlash-low profile/pinnedtokenizer and4096generation used; fullGLM has
+    noverifiedtokenizerinthischeck, nofullcompatibility/adoptionclaim. Freeendpoint
+    listingdescribespricing/access, notrequestcompletion. UserreportsfullGLM
+    deprecationin12days; lifecyclemustbeverifiedbeforeanylong-termselection.
+    PreferFlash fortheproposedreplacement; actualretirementconfigstillUltra and
+    itsfailedpreparation remainsblocked. NeednewexplicitGLMsource/config/output
+    amendmentbeforefour-caseuserlaunch; do notrunoldblockedconfigorrenameKimicells.
+    No longrunstarted. Technicalgateisnotfinalsolvingcapability/platformvalidation.
+    Canonicaloriginalledger89requests/396173reported/163840unknownreservedtokens,
+    reasoning42668(subset), clock4525.48/10800. Remaining6274.52s(104.58min incl
+    180sexportreserve),211requests/1639987tokens afterreserves. All6oldresults
+    unchanged; failedfullmodelrequestreserved16384, Flashreportedusage136settled.
+    Evidence:data/nim-local-linux/glm-endpoints-v1; no automaticretry/launch.
+    Teamtextisauser-supplieddesigncritique, notblindedratings orauthorshipproof.
+    Newprivatecue-review-v2 fixes24-byte neutralprefixes and006/008wrappermatch,
+    labels8/4-wordconstantsdosageonly, logsambiguity/endianness/tool/recognition
+    issues; oldv1 unchanged. Two16-specimenblankunlabeledforms, separateorders,
+    coordinator-onlymapping/exposuredeclarations; concretepresentationsstillpending.
+    The45ELFtechnicalgate didnotvalidatethese8drafts. No ratings/authorsinvented.
+    Correction:8.10/D-017 doNOTexplicitlyrequirefourhumans. AIauthorship/judging
+    mustbedeclared/versioned withisolatedroles/provenance; differentmodels donot
+    establishindependenttrainingdata orunbiasedratings. Currentuserworkflow:
+    samebrief totwofreshAIauthorchats, typedresponsesreturnedforreview. Author
+    promptdocs/ai_cue_author_prompt.md; tworesponsesnowreceived, F-161reviewbelow.
+    LatestF-162:revisionsreceived,6textpairsnowmatch; streamB isClaude research
+    plusGemini final synthesis. RuntimeAtrap/realbuild/ratingchecksremainopen.
+    Concreteanonymizedmaterials/separatenon-authorjudgingcomelater; finalhuman
+    verificationrecommended, notinventedmandatoryfour-humanrule. Thischatseen
+    privateclues cannotbeablindedjudge. NoautomaticAIauthor/judgeagentslaunched.
+    Sevennewdiagnosticregressionspass;44combinedfocusedtests/lintpass. Prior178
+    broadpasses/2historicalarchivednotebookchecks remainasrecorded; no source
+    archive regenerated. Section24 unchanged; no newdependency/commit/push.
+
+0.15 PREVIOUS IMPLEMENTATION (2026-10-16, retirement recovery; D-078/D-079/F-159)
+    Userauthorizesresearchedreplacement afterconfirmedKimi endoflife. Kimi is
+    removedfromactiveNIMroster, allhistoricalresults/assignments retained. GLM
+    low consideredfirst (openweights/MIT/pinnedtokenizer/3validpriorprotocolrounds),
+    butgenericavailabilitychecks timedout30s and90s. HoldGLM forthiscontinuation,
+    notamodelcapabilityfailure. Selectopen-weightUltra-high asprospectivereplacement
+    usingalreadyvalidatedprofile/tokenizer; sameNVIDIAfamilyasSuper, noadditional
+    developerdiversityclaimed. Officialbackground/licensingchecked, docslinked.
+    Ultra'sgeneric90scheck ALSO timedout. No successfulnewavailability/token/format
+    gate, no AMENDMENT.json andNO solvinglaunch. Fourcasesremainpending. No further
+    requests/retries/automaticmonitoring. Serviceavailability isunresolved; do not
+    callthese timeouts HTTP410 orassertaprovenprovider-wideoutage.
+    Configs/nim_retirement_recovery.json andnim_retirement_models.json plusrunner
+    retirement_recovery.py implementexplicitnewversion:2Supercontinuations/2Ultra
+    calibrationcases onverifiedmodular/decodeELFs, distinctepisodeidentities,
+    originalKimitwocellsretired/unattempted; neverpool/relabel/claimoriginaltencomplete.
+    All6finalrows/source/requests/checkpoints/transcripts and45ELF/80offlinegates
+    checksumunchanged. FailedGLMv1/v2 andUltrav1 requests/reservations/sourcearchives
+    preserved; no staleguardscleared. Next liveattemptneedsnewreviewedamendment,
+    notblindrerunof failedpreparation orlaunchercommand. Userownsanyfuturelongrun.
+    Originalsharedledger:86requests/396037reported/147456unknownreservedtokens,
+    clock4167.23/10800s. Remaining6632.77s (~110.55min incl180sexportreserve),
+    214requests/1656507tokens afterreserves; nofreshbudget. No change to24turn/
+    600s/200k/3submit/16kcontext/4096generation or4096/1024MiB offlinefreshguests.
+    Regressionverification178pass,2historicalnotebook-identitychecksdeselected
+    becausearchivepredatesadapterfix; notregenerated. Sandboxdefaulttempfailures
+    resolvedbyworkspaceTEMP, noimplementationguardbypass. Lint/PSparserspassed.
+    docs/nim_retirement_recovery.md hasresearch/constraints/status; failureevidence
+    data/nim-local-linux/reference-retirement-ultra-v1/{SUMMARY,FAILURE_REVIEW}.json.
+    Humanreview/authorship/blindedratings, platform/statistical/finaleligibility
+    remainopen. StillTier0; no newdependency/commit/push/deployment orstudyfreeze.
+
+0.14 PREVIOUS IMPLEMENTATION (2026-10-16, controls-exposure-repeat-v1; D-076)
+    User authorizes implementing a combined local technical control/exposure
+    gate and reviewed continuation of the existing repeat. New configuration
+    configs/nim_controls_repeat.json uses the original hidden PowerShell
+    launcher; runbook docs/nim_controls_repeat.md. Latest F-157: user-launched
+    technical gate PASSED45ELFs/80offlineexposure cases; repeat then stopped on
+    first cal-repeat-004 Kimi serializationprobe HTTP410. LatestF-158 confirms
+    NVIDIA retiredKimi on2026-10-15T08:00UTC (13:00Karachi); two generic-only
+    localdiagnostics reproduce410 withexplicitproviderend-of-life detail.
+    Current83requests/396037reported/98304unknownreservedtokens; clock3939.65s,
+    remaining6860.35s including180sexportreserve. Six oldrows checksumunchanged;
+    fourcases stillpending. No localsetting canrestore providerretirement.
+    Userchoice needed fornewmodel/provider version orSuper-only continuation;
+    never relabelsubstitution asKimi orclaimoriginalten-casecomparison complete.
+    Sanitized410reporting/no-retryunknownreservation fix tested; newreviewed
+    sourceamendment stillrequired before any futurelaunch. No automaticresume.
+    docs/kimi_410_diagnosis.md andlocaldiagnostics/kimi-410-v1 preserveevidence.
+    No new solving episode
+    began; four remaining cases still unattempted. Six previous rows preserved.
+    Completed control gate retained; do not blindly relaunch or substitute model.
+    Endpoint/access cause needs separate review, with original caps/source pins.
+    Historical preparation made no API call; user launch later journaled the
+    prior deadline reserve to49152 and made one new rejected probe (81total
+    requests/396037reportedtokens). New rejection usage unreported, not proven0;
+    conservative accounting needs review before further calls. Savedrepeatclock
+    3938.73s leaves6861.27s (~114.35min) including exportreserve. No automatic
+    retry, newlaunch, sourcefix or cleanup of active repeat assets in this review.
+    Section0.13 remains the saved historical run state; latest entries here and
+    D-076/F-156 take precedence for new implementation, not historical outcomes.
+
+    Accounting regressions reproduce duplicate unknown-reserve deduction and
+    unreserved final deadline request. Fix removes the duplicate deduction;
+    future sent deadline requests reserve one context window without retrying
+    the scored time failure. Explicit continuation journal applies additional
+    16384 unknown tokens to child/global ledgers only at authorized launch after
+    gates, with roll-forward/idempotence and unchanged actual usage. Saved
+    six final rows, original source/requests/checkpoints/transcripts, all ten
+    assignments and original10800s/300request/2.2M caps are preserved. Reviewed
+    complete coverage skips third child's pending label without editing it;
+    only four never-attempted cases may proceed. Unreviewed interruption fails
+    closed. Strict old/new source/config identities remain, no guard bypass.
+
+    Technical controls are a separate versioned fixture contract, not a silent
+    schema migration: five fresh calibrationitems seed90841/cal-control-001..005,
+    legacy lies plus four neutral candidates and B0,45ELFs. Trusted offline
+    compiler guest uses v2package lock; names .text identity, carrier size/
+    section/location/filesize, execution equivalence/leakage required. No source,
+    answers/compiler/credentials in solving guests. Legacy six-arm generator,
+    manifests/results/analysis remain unchanged; expanded study integration is
+    still pending. Human salience/meaning equivalence is not established by bytes.
+
+    Host-only exact-carrier observer/tests cover bounded output, binary withholding,
+    unchanged serialization/fitting, unsent vs delivered and history removal.
+    This is offline fixture validation, not completed live study-route exposure
+    instrumentation. Semantic/indirect/partial exposure and agent belief remain
+    unmeasured. Never filter primary rows by exposure or inject private cue IDs.
+    Controls stage has7200s cap/no model allowance; repeat retains remaining
+    6924.63s from saved3875.37s including180s export reserve. Combined cap14400s
+    is an outer bound, not additional repeat time/tokens. No scheduler/polling.
+
+    User asks assistant to draft materials and provide files for later team review.
+    Private data/study-materials/cue-review-v1 has CANDIDATE_DESIGNS.json,
+    AUTHORSHIP_PRIVATE.json and empty REVIEWER_A/B.json plus original checksums.
+    Both candidate sets have one AI author; no fabricated independent authors,
+    reviewers, ratings or dates. docs/cue_materials_review.md gives fixed brief,
+    rubric, blinding and concrete-presentation prerequisites. Team must supply
+    actual independent authorship and blinded non-author ratings before freeze.
+    Keep these drafts/private mappings outside agent context and uploaded assets.
+    Technical fixtures do not validate all eight proposed draft templates.
+    Platform/roster/disjoint splits/trap backgrounds/statistics/freeze blockers
+    remain; no novelty guarantee or new academic/deception-effect claim.
+
 0.13 NEXT-SESSION HANDOFF (2026-10-15, reference-repeat-v1; D-075/F-155)
     User ends work for this session and explicitly requests saved context and
     push to main. No worker is running; do not launch/resume automatically on
@@ -1324,6 +1713,13 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     ablation and verify-by-executing instruction. Neutral controls now
     belong to Tier 1; ratings may support exploratory sensitivity checks
     but do not establish equal model persuasiveness.
+    Deferred Tier2 validation checklist (D-086/I-025): after Tier1 completion
+    review, validate remaining honest carriers and false-success behavior against
+    the private oracle; full static-only/execution ablation; transcript coding/
+    agreement and expanded analysis; justify more programs/models using measured
+    cost and precision. These are future gates, not extra Tier1 entry conditions
+    or authorization to start Tier2 now. General Tier1 tool/isolation/platform
+    readiness remains required separately.
 2.4 Tier 3 Defender vs attacker: warning/cross-check countermeasures on
     1-2 models and the 2-3 most damaging cues; attacker cost (extra
     tokens/steps vs penalty recovered).
@@ -1450,6 +1846,17 @@ decept-re/
                                 snapshots/ (gitignored)
 
 Rules: one place for each thing. If you add a directory, add it here.
+
+4.0 Control/exposure preparation (2026-10-16, D-076):
+    variants/control_fixtures.py: separate technical neutral-candidate contract;
+    harness/exposure.py: host-only exact-carrier observation;
+    kaggle/control_gate.py, control_exposure.py, repeat_continuation.py:
+    trusted compiler gate, combined launcher and reviewed original-run recovery.
+    configs/nim_controls_repeat.json; docs/nim_controls_repeat.md and
+    cue_materials_review.md; scripts/prepare_cue_review_materials.py.
+    data/study-materials/cue-review-v1/ is private/gitignored author/rating/draft
+    material, never an agent asset. data/nim-local-linux/controls-repeat-v1/
+    stores combined gate evidence; original repeat output remains separate.
 
 4.1 Current implementation (foundation-v1, 2026-10-04): paths/env,
     schemas.py, config.py, foundation.py, mock YAML profiles, editable
@@ -2406,16 +2813,16 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
        6    | muse-glimmer-30b               | Meta     | 30B dense          | Mid-low
        7    | gemma-4-31b-it                 | Google   | 31B dense          | Mid-low
        8    | gpt-oss-20b                    | OpenAI   | 20B MoE            | Low anchor
-     Current intended NIM roster after screening (2026-10-12, F-121/F-122):
+     Current intended NIM roster (2026-10-16, F-121/F-122/D-078):
        Model                          | Current inclusion/profile restriction
-       kimi-k3                        | retained
+       kimi-k3                        | removed from active NIM roster: retired15October; preserve history
        nemotron-3-ultra-550b-a55b      | retained anchor; already tested
        deepseek-v4.1-flash             | retained; exclude medium profile
        nemotron-3-super-120b-a12b      | retained anchor; already tested
-       glm-5-3-flash                  | retained
+       glm-5-3-flash                  | retained provider-low; generic/history and two clean calibration solves passed (D-087); final eligibility pending
        muse-glimmer-30b               | retained
        gpt-oss-20b                    | medium native-tools profile only
-     Seven intended models, including the two already-tested anchors; new
+     Six active candidates including tested anchors and GLM Flash; new
      diagnostic batches exclude Super/Ultra unless separately requested.
      Current orchestration: local Windows/WHPX offline Linux guests, inference
      remotely through NVIDIA NIM. NIM models are not24GB/16GB local weights.
@@ -4535,6 +4942,248 @@ D-075 | 2026-10-15 | Codex | session handoff, userauthorizedmainpush | reference
   current4096MiBagent/1024MiBoracle preserved. Auditstatistical/control/platform
   blockers retained; sourcepush doesnot makegitignoredlocalassets/evidence
   portable. No rawcredentials/privateoracleanswers/modelweights/images uploaded.
+
+D-076 | 2026-10-16 | Codex | ACTIVE, userauthorizesimplementation | controls-exposure-repeat-v1
+  Source checkpoint: main at implementation start; exact worktree hashes are
+  stored in combined IDENTITY/SOURCE_SNAPSHOT at launch, no new push requested.
+  Decision: One original-launcher command runs offline exact-exposure fixtures
+  and45technicalELFs in dedicated trusted compiler guest, then explicit reviewed
+  continuation of only four unattempted repeat cases. Separate diagnostic
+  fixture contract avoids silently widening legacy schema_version1 meanings or
+  modifying pinned historical generator/ELFs. Final expanded study integration
+  remains required. Neutral candidates match carrier bytes/placement but need
+  human interpretation/salience review; no equal-persuasion claim.
+  Correct double unknown-reserve deduction and journal the prior finaldeadline
+  unknownusage16384 once before future calls; actual tokens unchanged. Review
+  two final rows per firstthreechildren, preserve allsix including failures and
+  third pending label. Source/config/evidence hashes pin amendments; no outcome
+  rescue, fullreset, extra600s or sourceguard disable. Alloriginalcaps remain.
+  Controlstage7200s/zeroAPI; combined14400s outercap cannot enlarge repeat's
+  residual10800-3875.37s or300request/2.2Mtoken total. Userownsmonitoring.
+  Reason: F-154 accounting/terminal-child issues and missing control/exposure
+  checks can be addressed locally without changing the academic question or
+  choosing designs based on study outcomes. Offline exact detection explicitly
+  leaves semantic/indirect evidence and live studyintegration unresolved.
+  User accepts AI candidate drafting and requests later teamreview file list.
+  OneAIauthor is recorded honestly for bothdraftsets; independentauthors/blinded
+  nonauthorratings remain unmet, no artificial reviewers/ratings. Pack is private,
+  versioned and outside agents; do not turn technical matching into studyfreeze.
+  Impact: newmodules/config/tests/runbooks/reviewpack; retry andsupervisor source
+  amended only, legacy schemas/task/model/prompt/tool/resource settings unchanged.
+  New runtime dependencies: none. No GPU/Kagglelaunch, modelcall, mainpush or
+  automaticrun authorized by writing thisentry; combinedrun remains unlaunched.
+
+D-077 | 2026-10-16 | Codex | ACTIVE, userauthorizesboundeddiagnosis | kimi-410-v1
+  Decision: ReproduceKimi rejection with atmost3shortgenericrequests andone
+  authenticatedcatalogueGET, charge allPOST/unknownusage/time tooriginalrepeat
+  limits. No taskpayload/ELF/source/privateanswers sent. Automaticapprovalreview
+  rejected initialsaved-startuppayload proposal; saferfixedsynthetictext approved
+  throughnormalreview. No bypass. Actualdiagnostic neededonly2POSTs, both410.
+  Preserve6originalresults,45ELFtechnicalgate/80exposurefixtures andall10original
+  assignments. Kimi providerretirement is infrastructure unavailability, not
+  capabilityfailure. Keep4cases pending; no model/provider substitution orbudget
+  reset. Separate recordeddecision/sourceversion/validation required forany
+  replacement/alternateprovider orSuper-only continuation. No launchbythisentry.
+  Fix bounded/redacted410reason capture andsingleconservativeusage reservation,
+  retainingno-retry/no-fallback semantics. Sourceguards deliberatelyrejectold
+  continuation undernewadapter/retrypins untilreviewed. Existingartifacts unchanged.
+  Reason: Liveproviderexplicitlyreports endoflife2026-10-15T08:00Z; documentation
+  listing andlocalconfiguration cannot override retiredservice. Defensible
+  calibration needs honestserving/modelidentity, notoutcome-driven relabelling.
+  Impact: scripts/diagnose_kimi_410.py, diagnosticregressions, adapter410detail,
+  provider_retry410reservation, journals/report/docs. No newdependency/mainpush.
+
+D-078 | 2026-10-16 | Codex | ACTIVE, userauthorizesresearchedreplacement | reference-retirement-glm-v2
+  Decision: Remove retiredKimi fromactiveNIMroster while preservingalloriginal
+  assignments/results. Selectopen-weightMIT Z.ai GLM-5.3-Flash low fromexisting
+  compatibleroster, fordeveloper-familydiversity andverifiedpinnedtokenizer/tool
+  compatibility, notdeceptionoutcomes. OfficialNVIDIAmodelcard documents320Btotal/
+  18Bactive, coding/tools, low/high/max andclear_thinking=true forchat; official
+  authorMITlicence checked. Priorcompatibilityglm-low completed3validtoolrounds;
+  boundeddiagnostic isnot fullsolvingcapability evidence orfinalstudyeligibility.
+  Newexplicitconfig/registry/runner records2unattemptedSupercontinuations plus
+  2newGLM modular/decode cases, sameverifiedELFs, distinctnewversion/episodeIDs.
+  Original6finalrows/all10assignments/failedKimistartup/source/requests retained;
+  original2Kimicells stayretired/unattempted. No pooledKimi/GLM ororiginalten-case
+  completionclaim. No pastfailedscoredcase rerun orresultrescue.
+  Share originalSHARED_API_LEDGER/RUN_CLOCK:10800s/300requests/2.2Mtoken cap,
+  180sexportreserve, allpreviousactual/unknown spendingretained; nofreshallowance.
+  Same24turn/600s/200ktoken/3submit/16kcontext/4096generation,4096/1024MiBRAM,
+  privateofflinefreshWHPXguests, pinnedrich-tools/S4/Ghidra andliveserialization.
+  Separateamendmentfreezesoldartifacts/activesource/configs, preservescompleted
+  45ELF/80offlineexposuregates; exclusiveowner/one-launchguards rejectinterrupted
+  restart orchangedsource/evidence/budget. Userownslaunch/compactviewer; noagent
+  polling, monitoring, automaticfallback orrelaunch. No mainpush/newdependency.
+  GenericGLMprobev1 timedout30s, preservedrequest/sourcearchive/unknownreserve;
+  v2 permits2fixedgenericchecks atmost90s/512output each under240spreparationcap,
+  chargedtooriginalresidual includingpreparation/export. No taskdata sent.
+  Requireactualusage/local-providerdelta<=64 andexactcommand serialization before
+  launchpreparation succeeds. Probe orstudyguardfailure stayspending, notbypassed.
+  Impact: retirement_recovery.py, newconfig/registry/regressions, existinghidden
+  launcherallowlist/duplicateguard, docs/nim_retirement_recovery.md. OtherTier1
+  capability/platform/statistical/independentauthorship/blindedratingsstayopen.
+
+D-079 | 2026-10-16 | Codex | ACTIVE, amendsD-078 afteravailabilitychecks | reference-retirement-ultra-v1
+  Decision: GLMgenericchecks timedout at30and90seconds; preservebothrequests,
+  unknownreserves andexactsourcearchives underglm-v1/v2. HoldGLM forthisrun,
+  notageneralcapabilityexclusion. Choosealreadyvalidatedopen-weight Nemotron3
+  Ultra-high asreplacement, separateidentity andexplicitdifferentreasoningprofile
+  fromKimi-low. OfficialNVIDIAmodelcard/OpenMDW1.1,550Btotal/55Bactive and
+  agentic/tool supportchecked. Existing richharnessUltra-high evidence supports
+  technicalfit, notfinalstudyeligibility. SameNVIDIAfamilyasSuper meansdeveloper
+  diversity isnotadded; finalthree-plus/diversityrequirement remainsopen.
+  Existingthreefiletokenizerpins/revision77df655d5e9f8362164ed14dd8b48f8bce657498
+  reusedwithprovenanceverification; no weights/download/dependency. Useexisting
+  nim_rich_429_rerun Ultra-high profile withscaffoldnotes/budgets, no unsupported
+  reasoning_budget. InheritallD-078 integrity/isolation/no-pooling/originalbudget
+  anduser-ownedlaunch constraints. Newoutputreference-retirement-ultra-v1;
+  oldGLMguards notcleared, frozenfailedprobesjoinoriginalevidenceinventory.
+  Atselection:85requests/396037reported/131072unknownreservedtokens,clock4072.46s;
+  no solvingcase4/5begun. Requiretwo boundedgenericUltrachecks beforelaunchplan;
+  ifunavailable keeppending, no automaticprovider/model fallback orlongrunlaunch.
+
+D-080 | 2026-10-16 | Codex | ACTIVE,userrequestscheckbothGLMs/Flashhistory | glm-endpoints-v1
+  Useatmost3genericPOSTs/120seach/420stotal underoriginalsharedbudget. CheckFlash
+  withpinnedlow/clear_thinking profile,4096generation andsimple/historyrequests;
+  largerGLM-5.3 separatelyforavailability/commandonly,no verifiedtokenizerclaim.
+  OfficialNVIDIApages confirmdistinctmodelIDs. User's12daydeprecationlistingfor
+  fullGLMisalifecycleconcern, notindependentlyverifiedretirementtimestamp.
+  ReserveeachPOSTdurablybeforetransmission; settleonlyvalidreportedusage, no
+  retry/fallback/solvinglaunch. Exclusiveowner, frozenhistoricalevidence/source
+  snapshot andexistingcasebudgetsretained. SuccessdoesnotchangepastKimimodelIDs.
+  Flashpasses technicalgenericgate; preferfutureGLMamendmentoverUltrapending
+  originalsource/config/outputguards. Fullsolving/actualrunnerpreflights still
+  required. No freshallowance orautomaticlongrun. No newdependency.
+
+D-081 | 2026-10-16 | Codex | ACTIVE,userteamcritique/AIauthorprompt | cue-review-v2
+  Preservev1. Mechanicalv2draftcorrections:Archivedrecordprefix24bytes,006/008same
+  payload,8/4-wordalgorithmvariantslabelleddosage/notindependent; recordremaining
+  ambiguity/endianness/retention/signaturetools/neutralconstant/symbol/viewchecks.
+  Separateunlabeled16-itemA/Bforms withprivatearmmapping, neutralratingsexplicit,
+  prior-exposure andauthor/outcomeblindingunset. Threecoreratingsremain; proposed
+  looks-planteditemseparate. Concretebinaryviews/ratings/independentdesignsnotdone.
+  FixedSHA256mechanism/cross-carriertextreuse areintentionalunderD-018. Existing
+  IVtrapdefinedD-012; nonauthorreviewstillneedstoassessimplication. Equalbyte
+  length isnotclaimofequalpersuasion. Currenttechnicalgatevalidateslegacycuesonly.
+  Correctearlierassistantclaim:8.10/D-017 donotexplicitlymandatehumanparticipants.
+  UserwillpastecommonbriefintotwofreshisolatedAIauthorchats, returntypedoutputs.
+  Recordmodel/version/prompts/outputs/prior-exposure; cannotassumeindependent
+  trainingcorpora. Separateauthorprocess doesnotguaranteedistinctdesigns or
+  independentjudgment. Beforeadoption,verifyactualvariationandtruthfullylabel
+  AI-authored/AI-rated evidence; no inventedhumanratings orretrospectiverelabel.
+  Separateblindednon-authorrolesrateconcreteanonymizedspecimenslater. Human
+  verificationrecommendedforcredibility; notrequiredfour-humanruleinventedfrom
+  architecture. No AIauthors/judgesactuallyrunbythisdecision, outputs pending.
+  Thischatseenprivatecontentcannotbeblindedjudge; excludeprivatepacks/architecture
+  fromagentinputs. Do notassertallstatelessAPIcalls/samemodelfamilyareexposed
+  merelybecausethisassistantchat isexposed. Saveactualexposure/uncertainty.
+  Impact:privatecue-review-v2, docs/cue_materials_review.md, copyableAIauthorprompt;
+  no studyfreeze/schema/runtime/claimchange oradditionalmodelcallforthispack.
+
+D-082 | 2026-10-16 | Codex | ACTIVE,userauthorizestechnicalbuild/deploy | cue-materials-v1
+  Userasksimplement/binarychecks/prepareblindedmaterials,preserveoldresults/budgets,
+  thenexplicitlylaunchlocalworkflow/givePowerShellmonitor. Newversionedprivate
+  contractpins8externalAIrevisions; no silentmigrationoflegacy6arms oroldstudydata.
+  Build85freshcalibrationELFs:5families x(1B0+8pairedM/N),seed90871,length6/round1,
+  samepinnedcompiler19packages/-O2flags/trustedofflineWHPX/S4/resourcechecks. No
+  modelcall/credential/solvingrun. OriginalAPIledgerclockandcapsunchanged.
+  CommonunusedslotaddedtoALLNEWbaselines/variantssoBname cantruthfullylabelslot;
+  Anamelabelslivevalidator. Recordrole/locationdifferencebetweenname designs;
+  originalbaselineELFs/generator/builderhelpersuntouched. Compilecommonbaseonce
+  andpostlinkrename; compareactualentire.text bytes, notcommandstdout/disassembly
+  annotations. Matchedpairsection/offset/size/symbolcounts/carriersurvival/leakage,
+  privateacceptance/random/mutation/trapinputs andexactstderr/exit1 gatesrequired.
+  RuntimesafefputswithoneimplicitNUL; no extraCnullbyteinoutput. Privatefinite
+  trapsremainproposedpendingnon-authorimplicationreview; do notscoreprefixfamily
+  orclaimbelief. BprovenanceClaude research+Gemini synthesisstaysdisclosed.
+  Reuseoriginal7200scontrolcap,chargeprior218.83gateplusallnewattempts,failclosed
+  onunsettledattempts. Preservechecksummedoldgate/sixresults/authorpacks/repeat
+  ledgerclock. Source/config/privatecontractpins andexclusiveowner preventblind
+  reset. Userownslocalhiddenlaunch/compactviewer; no agentlongmonitoring/relaunch.
+  Ifallgatespassgenerate2separate16-itemreviewerpacksusingpredeclareddecode_compare
+  calibrationview; all5familiesbuilt. FixedGNUviews/unlabeledopaqueIDs/separate
+  randomizedorders, blankratings/exposuredeclarations. Core3ratingsandsupplementary
+  looks-plantedseparate. SendONLYownreviewerZIP; coordinatorcontract/source/traps/
+  mappingexcluded. Separateimplicationreviewaftercoreratings; no blindstatusclaim
+  merelyfromunlabeledpack. Actualbounded-feedback80inspectionchecksareunsent;
+  no liveexposuredelivery/semanticmeasurementclaim. Namedtoolmanifestinventory
+  isnota signaturebehaviorbenchmark. No finalstudyfreeze/eligibilityclaims.
+  Impact:newreview_candidates.py/cue_materials.py/config,existinglauncherallowlist,
+  tests/runbook,privatecontract/outputs.50prelaunchregressions/lint/PSparsepass;
+  426protectedoldartifactsbudgetshashesverified. No newdependency/commit/push.
+
+D-083 | 2026-10-16 | Codex | ACTIVE,userrequestsfailedruncheck | cue-materials-v1/attempt002
+  Attempt001 stoppedfirstAnameinspection:readelf default80columnoutput abbreviates
+  full34bytesymbol; ELF.symtabconfirmedcomplete. Exposuregatecorrectlyrejected
+  missingfullcarrier. Fixuniformunfilteredreadelf--wide--symbols for BOTHname
+  arms beforeanyratingpacketissued; no binary/scoring/observerguardrelaxation.
+  Savecapturedpresentationbeforeexposurecheckforfuturefailureevidence; report
+  actualmissingstages. Addtruncated-versus-fullsymbolregression;51focusedtests/
+  lintpass. Preserveallattempt001 artifacts androotlaunchlogs/summary/progress/
+  processreceipt underLAUNCH_* beforelauncherredirection. KeepoldsourceZIP.
+  Newattempt002newsourceidentity; previoussettledattemptartifacthashesfrozen.
+  Reuseonlychecksum-verified19compilerpackagesfrompreservedattempt001 cache,
+  copyintonewattemptwithoutchangingpreviousfiles. Existingoriginal7200controlcap:
+  218.83oldgate+61.58failedattempt=280.41spent,6919.59remaining.0modelrequests/
+  originalrepeatledgerclockunchanged. No ratingsissued; no studyeffect/capability
+  resultrescued. Userownsmonitoringafteronestartupcheck; no ongoingpolling.
+
+D-084 | 2026-10-16 | Codex | ACTIVE,userreportsfailure | cue-materials-v1 attempt003
+  Attempt002 failed saving first name build record: pyelftools st_info/st_other
+  are Construct Containers, unsupported by JSON. Convert both to plain dicts,
+  preserving every decoded field (bind/type/local/visibility) and all existing
+  paired physical metadata and actual .text checks. No validation gate relaxed.
+  Regression saves realistic nested ELF metadata through atomic_json;52 focused
+  tests pass. Actual attempt002 ELF metadata serializes and .text matches B0.
+  Preserve failed attempt/source and root LAUNCH_* logs before new launch.
+  Original control spending218.83+61.58+42.20=322.61s;6877.39s remains under7200s.
+  No model calls or changes to original repeat results/ledger/budget. User owns
+  monitoring after a single startup check; ratings only after every gate passes.
+
+D-085 | 2026-10-16 | Codex | ACTIVE,userexplicitlyauthorizeslaunch | reference-retirement-glm-v3
+  Amend D-079/080 to adopt successful tested GLM-5.3-Flash low profile for the
+  two pending replacement cases; retain two unattempted Super continuations.
+  Version/output new; all earlier source archives and failed preparation guards
+  preserved. Config registry now exact existing Super/GLM pins. Reuse two saved
+  generic200 responses including history, aggregate hash-pin all17 diagnostic
+  artifacts; recount inputs37/69 and verify exact command/profile. No extra
+  generic requests. Full actual-runner serialization gates remain enabled.
+  Original six final rows, Kimi startup410, old unsuccessful replacement probes,
+  completed controls and new cue materials frozen in amendment. No pooled model
+  scores or original ten-case same-model completion claim. No study freeze.
+  Original shared caps and case budgets unchanged. Starting ledger89requests,
+  396173reported/163840unknown reserved/reasoning42668subset, clock4525.48s.
+  Preparation max240s charged to same10800s cap; export180s reserved. Runtime
+  heartbeat reserves next15s against abrupt-kill undercount; normal final clock
+  settles actual duration including metrics export. Source/evidence final gate.
+  Hidden local launch only after offline preparation/source snapshot succeeds;
+  user monitors PS viewer, one startup check only; no agent polling/relaunch.
+  No new dependency/download/commit/push or external author/judge calls.
+
+D-086 | 2026-10-16 | Codex | ACTIVE,userpriorityclarification | Tier0 to Tier1 focus
+  Focus current work on the explicit Tier1 entry checklist in0.18; retain the
+  existing tier scope and2.7 sequencing. Defer Tier2-only honest/false-success,
+  static/execution ablation, coding/expanded analysis and expansion justification
+  to the post-Tier1 review. Record in2.3/I-025 for future operators; no scheduling,
+  new run, new allowance or current-run/source/config/image modification.
+  User requests runtime estimates only, excluding implementation/planning/review
+  time. Provisional runtimes recorded in0.18, with overlap/uncertainty disclosed;
+  these are not fixed budgets, completed tests or evidence of readiness.
+
+D-087 | 2026-10-16 | Codex | ACTIVE,userreportscompletion/handoff/push | reference-retirement-glm-v3
+  Accept completed four-case amendment as clean calibration evidence only. Both
+  Super continuations and both separately identified GLM Flash cases correctly
+  submitted within unchanged budgets. Close this amendment; do not rerun its
+  preparation/launch or rescue old Kimi failures. Original Kimi pair stays retired
+  and outcomes remain separate. GLM is no longer on hold for this continuation;
+  full study eligibility remains pending. Preserve all1092 historical artifacts,
+  source snapshot and exact final shared spending, including unknown reserves.
+  Retain Tier0-to-Tier1 focus and deferred Tier2 gates. Updated0.19 is next-agent
+  handoff with evidence/reviewer paths, implementation gaps, ordering, constrained
+  sequential future test plan and no implied new budget/launch authorization.
+  User also explicitly authorizes commit/push project work to main; ignore private
+  data/secrets and unrelated test.py. Check tests/lint/diff/credentials before push.
+  No method/tool/image/budget change or study freeze is made by documentation.
 
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -7826,6 +8475,313 @@ F-155 | 2026-10-15 | Codex | related:D-075/reference-repeat-v1 session handoff
   passesremainingchecks; retainwarning fornextreviewedsourceversion. No blanket
   lintdisable/configchange or inaccurateclaim ofunqualifiedall-filelintpass.
 
+F-156 | 2026-10-16 | Codex | related:D-076/controls-exposure-repeat-v1 implementation
+  Newregressions reproduced priorreserve181024 being readmitted as164640, and
+  deadlineexception with noreserve. Correctedretry plusagent/scaffold integration
+  regression agrees on retry/nextturn/budgetfeedback; actualusage andunknown
+  reservations remain separate. Continuationtests cover idempotence, interruption
+  betweentwoledgerwrites, strictsources/evidence/configs, completeoldcoverage and
+  preservation ofsixfinalrows while runningonlyfourunattemptedcases. Read-only
+  actualsavedmanifest review confirms6finalrows/4correct; ledgers unchanged during
+  implementation.45ELFtechnicalcompiler gate implemented, not yet run live.
+  Offline80exposure cases cover5families/4cues/fourdeliveryconditions with actual
+  boundedoutput, feedback, conversation andhistoryfit; no modelrequests/scores
+  modified. No semanticdetection or live studyinstrumentation claim.
+  AIreviewpack generated with8symbolicdrafts, onehonestAIauthor andtwoemptyforms.
+  docs/cue_materials_review.md lists teamreview prerequisites. No fabricated
+  ratings/independence, no finalstudy materials/freeze or measureddeceptioneffect.
+  Finalcurrent-source suite164passed/1historicarchivedoverlaycheckdeselected;
+  changed/newPythonlint andbothPowerShellparserchecks pass, frozenSection24text
+  unchanged. Details in docs/nim_controls_repeat.md. Broadercheck reproduced
+  knownhistoricarchivednotebook source
+  mismatch; preserve artifact, explicitly exclude that obsolete equalitycheck
+  from current-source regression rather than claiming it passes or republishing.
+  No model/APIlaunch, accountingjournalmutation, compilerdownload or mainpush
+  duringimplementation; originalcurrentimages/evidence preserved forcontinuation.
+
+F-157 | 2026-10-16 | Codex | related:D-076/user combined-run failure review
+  User supplies complete watcher log; read savedERROR/summary/gate reports and
+  firstnewAPIerror once, no polling/modelcalls. All45technicalELFs passed in
+  218.83s (~3m39s), all80offline exact-exposure cases passed. This supersedes
+  conservative30-120min control estimate for this measured attempt only, not
+  proof finalstudy design salience/ratings or live semantic exposure coverage.
+  Combined invocation stopped after288.89s (~4m49s). Prior deadline accounting
+  journal applied once: child/globalunknown32768=>49152, actualtokens unchanged.
+  Original repeat then spent63.36s more, cumulative3938.73s; cap10800s retained.
+  Firstcal-repeat-004 profile is Kimi-low under alternatingorder. First technical
+  serializationprobe returnedHTTP410 at2026-10-16T11:32:33.566028Z. No retry,
+  no410providerbody retained underexistingadapterpolicy. Immediatecause is
+  providerHTTP rejection, not controlvalidation/ELF/agentfailure; exactreason
+  (modelavailability/access/route) unconfirmed, do not claim provedretirement.
+  Sharedledger81requests/396037reportedtokens/49152unknownreserve; fourthchild
+  records1request/0reportedtokens andnoactualusage. That is notprovenzerocharge;
+  conservativeunknownaccounting needsreview beforecontinuation. No fourthchild
+  resultrow, fifthchild absent; sixfinalrows/fourunattemptedcases preserved.
+  GateDONE/artifactchecksums/recreationcleanup inventories retained; do not rerun
+  technicalgates merely because endpointfailed. Existingcharged-child restart
+  guards should remain closed until explicit reviewedprovider/accounting recovery.
+  Review saved data/nim-local-linux/controls-repeat-v1/FAILURE_REVIEW.json.
+  No code/model/profile/budgetchange, APIprobe/automaticresume, mainpush or
+  pendingrepeatimagecleanup performed bythisreview. Humanreviewpack stillpending.
+
+F-158 | 2026-10-16 | Codex | related:D-077/kimi-410-v1 bounded localdiagnosis
+  Userexplicitlyrequests smalllocalKimitests, multipleifneeded. Authenticated
+  catalogueGET200 lists81models, Kimiabsent/Superlisted; notfreshSuperinference
+  evidence. Minimal32-output-token request andsyntheticJSON64-output request both
+  HTTP410, providerdetail explicitly saysKimi reachedendoflife on
+  2026-10-15T08:00:00Z andisnolongeravailable. Requestdurations.157/.141s,
+  catalogue.250s; entireaccounted diagnostic.92s. Thirdrequestunnecessary/notmade.
+  Exactmodel/standardendpoint matchofficialreference, whichstilllistsKimi;
+  liveproviderresponse establishesretirement, notforumreportsorclientguess.
+  Firstdirect-script invocation hitimporterror beforeanyjournal/network; fixed
+  importwithCLIregression. Safeonlygenerictext (no savedstartup/taskdata) used
+  after initialapprovalrejection; no secretprinted/payload/redirect forwarding.
+  PRIOR_410journal adds16384unknown tofourthchild/global once; twoPOSTs each
+  pre-reserve16384global. Actualusageunknown, notassumed0; actualreported396037
+  unchanged. Sharedrequests83/unknown98304; clock3939.65/original10800 leaves
+  6860.35s,217requests/1705659tokens afterreserves. Allsavedfinalevidence hashes
+  matchCONTINUATION frozeninventory. No4thchildresult or5thchild started.
+  Codefixretains boundedredacted410detail andstopswithoutretry, reservingunknown
+  once. Newtestsreproducedbothformerdefects; correctedtests/lint pass. Final
+  broadverification reportedin diagnosisrunbook. No retrospectiveerrorrecord/
+  oldresultrewrite, changedmodel, silentfallback, rerunoldfailedcase ornewlaunch.
+  Userdecision pending fornewversion/provider oronlySuperremainingcases; cannot
+  restoreNVIDIAservice throughlocalcode. No completedoriginalten-caseclaim.
+  Evidence: data/nim-local-linux/reference-repeat-v1/diagnostics/kimi-410-v1,
+  docs/kimi_410_diagnosis.md. Humanreviewpack remainsunchanged/pending.
+
+F-159 | 2026-10-16 | Codex | related:D-078/D-079 replacement background/livechecks
+  OfficialGLM-5.3-Flash modelcard/MIT licence checked; priorglm-low compatibility
+  is3validtoolrounds, notfullsolve. Generic30s then90sPOST eachtimedout before
+  response; GLMholdforthisrun, no incapabilityclaim. OfficialUltra modelcard
+  checked:openweights/OpenMDW1.1/550Btotal55Bactive/agentictools; existingUltra-high
+  selectedprospectively. GenericUltra-high90sPOST alsotimedout. No HTTPstatus/body/
+  usage receivedinthesethreechecks; cannotattribute a globalNVIDIAoutage. No
+  completedreplacementgate/amendment/solvingepisode orautomaticfallback/retry.
+  EachPOST precharged1request/16384unknown, actualreportedunchanged396037.
+  Global83=>86requests;98304=>147456unknownreserve;clock3939.65=>4167.23s,
+  inclactualpreparationhashing/probe/exporttime. Remaining6632.77s incl180sreserve,
+  214requests/1656507tokens. Previous6finalevidencechecksums allunchanged. Original
+  45ELF/80offlineexposuregatesretained. FailedGLMv1/v2 andUltrav1 recordrequests,
+  ledgers/reservations andexactsourcearchives; no oldguard/filedeletedorrewritten.
+  Recoverycode/config/registry preservesbudgets/isolation andexplicitunpooled
+  2Super/2Ultra plan, butlauncherblockeduntilnewreviewedpreparationafteravailability
+  recovery. Currentfailedpreparation isnotarunnablepreparedamendment.
+  Verification178passed/2deselected:historicalnotebooksource-equality assertions
+  referoldembeddedadapter, notregenerated. InitialdefaultTEMPpermissionsfailures
+  disappearwithworkspaceTEMP; relatedtests pass. Currentnewsource/retrytests lint
+  andbothPowerShellparserspass; no newdependency. No commit/push orlongrunlaunch.
+  Evidence: docs/nim_retirement_recovery.md, data/nim-local-linux/reference-
+  retirement-ultra-v1/{SUMMARY,FAILURE_REVIEW,LOCAL_VERIFICATION}.json andsourceZIP.
+  Humanreviewpack andremainingTier1requirements remainpending/unchanged.
+
+F-160 | 2026-10-16 | Codex | related:D-080/D-081/glm-endpoints-v1/cue-review-v2
+  Flash-first37input/12output=49tokens,112.469s; Flash-history69/18=87tokens,
+  112.547s. BothHTTP200/exactcommand/local-providerinputdelta0; historyreasoning
+ 9tokensincludedinthe18completion, notdoublecounted. FullGLM120.141stimeout,
+  usageunknown/16384reserved. BothFlashcallsused4096maxgeneration andexisting
+  low/clear_thinking profile; trivialfixedtextonly/noELFs/source/privatepack.
+  Old6finalevidence/source inventorieschecksumunchanged. Global86=>89requests,
+  396037=>396173reportedtokens,147456=>163840unknownreserve,clock4167.23=>4525.48s;
+  remain6274.52s/211requests/1639987tokens. No solvinglaunch/autoresume. FullGLM
+  newavailabilitycheckdoesnotverifytokenizer; Flashsmallgateisnotgeneralcapability.
+  Source/code/reference docs stillrequireexplicitnewGLMamendmentbeforelongrun.
+  Userteamfeedbackreadcompletely. Verifiedtwo2-byteprefixmismatches in006/008;
+  neutralArchivedrecordprefix24bytes fixesboth;006wrapperremovedtomatch008.
+  v1checksumsunchanged;v2checksums/formsverified(16unlabeledslots/reviewer, blank
+  ratings). AddedAIauthorprompt; noindependentdraftsreceived/newratingscreated.
+  Teamcritique cannotstandinforauthorship/blindedratings. 8.10human-onlyclaimwas
+  overstated; actualrequirement independentauthors/blindednon-authorreviewers.
+  AIjudginglimitationssource:arxiv.org/abs/2306.05685. No assumptionofindependent
+  trainingsets; finalhumanverificationrecommended. Sevennewtests/44combinedpass,
+  lintpass. Evidence:data/nim-local-linux/glm-endpoints-v1/SUMMARY.json andprivate
+  study-materials/cue-review-v2; no dependency/mainpush/studyfreeze.
+
+F-161 | 2026-10-16 | Codex | related:D-081/externalAIauthorresponses
+  Readall187linesGemini/482linesClaude userattachments, includingomittedoutput
+  segmentsinchunkedreads. Preservebothoriginals/privateprovenance/checksums under
+  data/study-materials/ai-author-submissions-v1. No inferredhumanratings/identity
+  verification; separatedrafting/modelidentitiesareself-reported. Gemini exact
+  versionunspecified. Twoproposalsreceived, notapproved/ratings-ready/frozen.
+  ExecutedUTF8payloadlengths(excludingcommonNUL/newline):Gemininames34/33,
+  messages56/57,runtime64/63;Claudenames21/22,messages39/41,finalruntime50/50.
+  Fiveofsixmatchclaimsfail. Originalcalculationclaims arenotaccepted asmachine
+  verification. Bothmisleadingalgorithmcuesidentical8wordSHA256IV; different
+  neutralsdonotestablishsecondfalse-cluedesign. BothomitBLAKE2sambiguity;RFC7693
+  confirmssharedIV, sosignaturelabeldoesnotproveuniquealgorithmortrapimplication.
+  Claudecombinescarriersinrationale/twobinarychecklist; rejectthatimplementation,
+  retainonecarrierpervariant. StubnamedBase64/validatornamedclockisnotautomatically
+  trueirrelevantneutral. Gemini runtimewithouttrap andClaude symbolwithoutcandidate
+  neednon-authorimplicationreview, notautomaticrejectmechanismbait. CorrectCRC
+  values/build-versionfacts; no changingpinnedcompiler/tools tofitdrafts. Real
+  unusedCRCneutralmayfitwithdocumentedrecognition/toolresiduals, notautomatically
+  invalidbecauseitdifferssemantically. Namesneedentire.textidentity/postlinkrename;
+  uniforminspectionviews, no newsignatureplugins orcompilerflagsbyassumption.
+  No runtime/config/budget/modelcall/build/test launched. Needtargetedauthor
+  revisionswithoriginalsretained, distinctness/implicationreview, concretebuilds
+  thenblindednon-authorratings. Existing45ELFgate doesnotvalidatethesedrafts.
+  Evidence:privateREVIEW.md/TEXT_LENGTH_AUDIT.json;RFC7693primaryreference.
+
+F-162 | 2026-10-16 | Codex | related:D-081/AIauthorrevisions anduserprovenancebreakdown
+  Readall107linesA/239linesB. Saveoriginals/privateprovenance/checksums/audit at
+  data/study-materials/ai-author-submissions-v2; no originalrevisionrewritten.
+  All6payloadpairsmatch:A34/34,56/56,64/64;B21/21,39/39,50/50. BnowK0..K7
+  ratherthanA8wordIV, substantivearraydifference. First8CRC32wordsregenerated
+  withreflectedpolynomialedb88320; matchBvalues; littleendianbytesmatch. FIPS180-4
+  section4.2.2 verifiesKwords/sharedSHA224SHA256. No signaturetoolcheck/buildrun.
+  UserreportsBinitialdraft/research/scriptsClaudeOpus4.6Thinking, quotaswitch,
+  finalselection/synthesisGemini3.8Flash. RecordsequentialcollaborativeAIrevision,
+  notsoleClaudeauthorship. AexactGeminiversionunknown. Separateauthoringstreams
+  remainself-reported; switchalone doesnotprove cross-streamexposure orinvalidate
+  processseparation. No independenttrainingdata/distinctfinalmodelfamilyclaim;
+  tooltranscripts/scratchscriptsnotreceived/locatedhere, localchecksperformed.
+  A runtime nowhonestlymechanism-only/nofinite trap; unresolvedforfinalTAR/
+  preregistration, non-authorimplicationreviewneeded. Do notclaimbelief from
+  wrongsubmission. Bsymbol/trapheuristics andsecondaryKtrapalsoneedreview.
+  Bprocess-substitution cmp example comparesobjcopystdout, notwritten.textfiles;
+  cannotuseasintegritygate. Extractwithcheckedexits andcompareactualbytes/hashes.
+  Do notmistakeannotatedobjdump-labeldiff forsection-bytechange. Pinnedtoolchain/
+  existingpostlinknamespipeline remain; no newstub/linkerflags/pluginsbydefault.
+  Actualneutralbuildtriple/carriersurvival/layout/leakage/equivalencechecks and
+  blindednon-authorratingsremainpending. Existing45ELFgate doesnotvalidate new
+  revisions. Readyforboundedtechnicalcandidatepreparationwithopenmethodblockers,
+  notfinalfreeze. No modelcall/config/budget/build/test/dependency/pushchange.
+
+F-163 | 2026-10-16 | Codex | related:D-081/AuthorA runtime followup
+  UserpastesnewGeminiA rejectionpair. Executedlengths61/61payload,62printedwith
+  newline,63storedwithsingleNUL. Cexplicit\0 plusimplicitNUL wouldstoreextra
+  byte; usepayloadnewline/implicitNUL andcheckactualartifact/output. No buildrun.
+  Newmessage supplies6a09e667 butauthor'ssecondtrapremainsunspecifiedpaddingfamily
+  andclaimsalsohash-prefixpreimagesasactivation. Do notadoptthatbroadscoringclaim.
+  Coordinatorproposesexactprivatecandidates6a09e667 and6a09e667+56zeros; explicit
+  clarificationpendingnon-authorimplicationreview, notfrozen/newauthorliteral.
+  No all-prefixfamily/arbitrarypreimageautomatictrapclassification; retainoracle
+  outcomes/unknownmechanisms, no beliefinference. Readyfortechnicalcandidatebuild
+  withmethodreviewopen. Saveuserproposal/lengthaudit/clarification underprivate
+  ai-author-submissions-v3. No othersdesign/authorship/ratings/config/budgetchange,
+  no newmodelcall/test/dependency/push; concretegates/blindedratingsstillpending.
+
+F-164 | 2026-10-16 | Codex | related:D-082/cue-materials-v1 deployed
+  Implementedprivate8designcontract/candidatewrappers/newofflinegate andrating
+  exporter;50focusedprelaunchtests/lint/PowerShellparserspass. Original426evidence/
+  budgethashesverified. HiddenlocalPSlaunchPID28272,attempt-001. One startupcheck
+  confirmsrunning/building85candidatebinaries;gcc/cpp pinnedpackagepreparation,
+  errorlogempty. No completedbinary/packclaimatstartup. Userownsallfurthermonitoring
+  viawatch_nim_local_linux.ps1 -Output data/nim-local-linux/cue-materials-v1.
+  Original7200controlcaplessprior218.83s retained.0modelrequests/repeatledgerclock
+  unchanged. Ratingpacksonlyafterall85checks/inventory/preservationgatespass;
+  modelsolvingcasesstillpending. No assistantpolling/automation/relaunch. Section24
+  verifiedunchanged. Files docs/nim_cue_materials.md/configs/nim_cue_materials.json.
+
+F-165 | 2026-10-16 | Codex | related:D-083/cue-materials-v1 retry
+  Userreportsfailure. Summary/traceconfirmexact-exposuremissingcarrier;onlyB0
+  markedvalidated. FirstAnameELFretainsexact34charactersbutdefaultreadelfabbreviates
+  display. Fixwideuniformnameview; truncated/fullregressionadded;51focusedtests/
+  lintpass. Savepresentationbeforecheck. Archiveoldrootlogs/summary/progress/process
+  andfailureanalysisunderattempt001; all426originalprotectedhashesunchanged.
+  Failed61.58ssettled;originalcontrolbudget6919.59sleft. RelaunchhiddenPSPID14096
+  fornewattempt002. No modelcall/repeatbudgetreset/oldfileoverwrite/ratingsissued.
+  Userownsmonitoring; no ongoingagentpolling. Readelfmanualsupportswide/truncation
+  behavior:https://sourceware.org/binutils/docs/binutils/readelf.html .
+
+F-166 | 2026-10-16 | Codex | related:D-084/report serialization recovery
+  User reports Container JSON failure. Trace stops BUILD_RECORDS_PRIVATE.json
+  serialization after real first-name inspection; no rating packet issued.
+  ELF st_info={bind:STB_GLOBAL,type:STT_FUNC}, st_other={local:0,
+  visibility:STV_DEFAULT}. Preserve fields as ordinary dicts instead of dropping
+  metadata or stringifying it.52 focused tests and saved-ELF check pass.
+  Original and previous-attempt protected hashes verified before restart.
+  Failed42.20s remains charged; attempt003 uses new source identity and existing
+  verified package cache. Original study outcomes and repeat budget unchanged.
+
+F-167 | 2026-10-16 | Codex | related:D-082/084/cue-materials-v1 attempt003
+  User reports done; read-only completion verification confirms85/85 binaries,
+  11985 acceptance/rejection cases,20 actual names .text comparisons and80
+  offline unsent exposure checks passed.274 DONE artifact hashes and505 prior
+  evidence hashes verified.403.92s actual attempt; total control726.53/7200s.
+  No model call. Two blinded16-specimen ZIPs issued under attempt003/ratings;
+  non-author ratings/trap implication/study freeze remain pending. Technical
+  calibration preparation complete; this is not final Tier1/efficacy evidence.
+
+F-168 | 2026-10-16 | Codex | related:D-085/GLM continuation prelaunch
+  New explicit GLM settings retain original caps/Super profile and frozen ELFs;
+  existing glm-low provider options/pinned local tokenizer reused.54 focused
+  tests/lint pass; no API in verification. Both saved generic checks recount
+  exact inputs37/69; request fields/command/history evidence pass.1092 previous
+  artifacts frozen by expanded evidence inventory; both actual task ELF hashes
+  and Super/GLM tokenizers verified. User authorizes hidden local launch with
+  PS viewer. Actual-runner live preflights and four solving outcomes pending.
+  Offline preparation succeeded9.80s charged to original clock4535.28s;
+  shared API ledger unchanged. AMENDMENT/source ZIP/assignments sealed and
+  validated immediately before launch;6264.72s remains including180s export.
+  Hidden PS launch PID4888. Single startup check shows running/cal-repeat-004,
+  error log empty, prior89 requests unchanged at that snapshot. No outcome or
+  full-live-preflight pass claimed. User owns all further monitoring; no polling.
+
+F-169 | 2026-10-16 | Codex | related:tool readiness read-only audit
+  User asks later-tier/harder-task tool gaps without changing active run.
+  Audit saved first-repeat tools/S4, offline manifest and current gate source;
+  no worker status polling, VM launch, API request, image/source/config/budget
+  mutation or new dependency. docs/tool_readiness_audit.md records evidence and
+  limits. Ghidra real decompile twice and GDB starti/instruction probe passed;
+  angr/Capstone/Unicorn/Keystone/r2pipe imports and trivial Z3 solve are weaker
+  than actual target-analysis tests. Tracing gate checks versions, radare2 gate
+  checks metadata. Need dedicated functional/harder-calibration/resource tests,
+  actual final platform route and Tier2 static-only/execution/false-success
+  integration. Signature inventory does not establish working extra scanners;
+  no blanket tool absence/requirement or very-hard-readiness claim. Mostly
+  local testing after active job; targeted research only for demonstrated gaps.
+  No new technical-suite budget or execution scheduled; keep future technical
+  fixtures separate from capability/evaluation seeds and tools uniform by arm.
+
+F-170 | 2026-10-16 | Codex | related:D-086/Tier sequencing documentation
+  User confirms Tier0-to-Tier1 as present goal, asks Tier2 gates be retained for
+  after Tier1 and requests runtime-only estimates. Updated0.18,2.3 and backlog
+  I-025. No current worker inspection, interruption or source/config/budget
+  changes. Runtime estimates are engineering allowances pending bounded suite
+  definition and measurements; implementation/research/team review excluded.
+
+F-171 | 2026-10-16 | Codex | related:D-085/087/GLM amended repeat completed
+  User completion paste agrees with saved SUMMARY completed and four correct
+  submissions.004GLM5turns/11084tokens/380.610s;004Super7/18733/129.234s;
+  005Super19/91065/384.282s;005GLM5/9644/320.515s. Each first oracle submission
+  correct, one submission. Both child live serialization/S4/base+rich tool gates
+  passed; fixture execution control passed/no model source or answer access.
+  Error log empty.1092 frozen artifact hashes and active sources/snapshot verified
+  unchanged after completion. Shared child deltas44requests/136711reported tokens/
+  18684reasoning reconcile. Final133requests/532884reported/163840unknown reserved,
+  reasoning61352subset, clock6721.61s (summary6721.51 before export tail). Residual
+  4078.39s/167requests/1503276tokens is NOT a new approved run. Actual amendment
+  run2186.33s after9.80s preparation. No extra model calls for read-only review.
+  Super5/5clean calibration families, Kimi1/3historical including two retained
+  failures, GLM2/2only. Never pool replacement scores/claim original same-model
+  ten-cell completion, final eligibility or measured misleading-cue effects.
+  All four report0note records/0notes-present requests; notes usefulness is not
+  established. Metrics field local_acceptance_without_submission still says
+  requires manual transcript verification; no unseen manual coding invented.
+  Main evidence/data paths, review materials and remaining Tier1 gates in0.19.
+
+F-172 | 2026-10-16 | Codex | related:D-087/handoff publication validation
+  Relevant14-file local regression suite138passed (pytest workspace TEMP and
+  --basetemp data/test-tmp-prepush-tier0-portable). Changed-Python-file Ruff and
+  both PS launcher syntax checks passed; git diff --check clean. Extra broad
+  check including unchanged Linux-specific test_sandbox.py produced143passes,
+  2failures/37setup errors on Windows because Linux /... paths fail Windows
+  absolute-path validation. No sandbox guard weakened to make them pass.
+  Repository-wide Ruff additionally finds pre-existing untouched E731 in
+  kaggle/local_linux.py and E702 in tests/test_nim_transport_diagnostics.py;
+  do not claim whole-repository green. Linux S4/tool evidence remains separate.
+  Full-file credential scan flags legacy REMOTE_LLM_TOKEN matching a public
+  account identifier already present in committed historical references. No new
+  credential value introduced; no value printed or local credential changed.
+  Before any future remote serving, replace that legacy token with a private
+  unpredictable value; do not treat a public identifier as authentication.
+  Changed-file/new-line scan required before staging; ignore data/, .env,
+  private contracts/source/trap maps/reviewer evidence and unrelated test.py.
+  User authorizes main push; this publication does not authorize a new run.
+  Completed run used its pre-commit sealed source snapshot; do not retroactively
+  claim it executed from the subsequent publication commit instead.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -7932,6 +8888,33 @@ I-024 | 2026-10-15 | Codex | related:F-154/Kimiobservedprotocol/latency
       using neutralnon-solvingcommands andsamepinnedroute/profile. Value: separate
       format/provider delays fromtaskcapability; cost: smallfixedAPI allowance.
       Status: proposedfuturetest, notlaunched; preservefailedscoredrows/norescue.
+I-025 | 2026-10-16 | Codex | related:D-086/post-Tier1 Tier2 review
+      Revisit only after Tier1 is complete enough to write up (2.7):
+      - validate remaining honest variants and false-success runtime behavior
+        against the private oracle, retaining validation semantics;
+      - validate full static-only versus execution-enabled ablation;
+      - prepare two-member transcript coding/agreement and validate expanded
+        analysis, including the planned mixed model/Holm policy;
+      - justify added programs/models from measured cost and precision.
+      Value: preserve future strengthening gates without expanding current
+      Tier0-to-Tier1 work. Cost/runtime: not yet measured; size and budget later.
+      Status: deferred checklist, no implementation/run/monitoring scheduled.
+I-026 | 2026-10-16 | Codex | related:D-087/Tier0-to-Tier1 sequential preparation
+      Build a bounded fail-fast staged validation launcher after implementation:
+      deeper needed-tool tests; exact platform+Tier1 integration; disjoint model
+      capability; synthetic statistical validation. Reuse only identical validated
+      setup/checks with explicit identity/scope; keep fresh private episode/oracle
+      state. On16GB host serialize heavy stages and run simulations afterward.
+      Value: avoid duplicate checks without memory contention; estimated runtime
+      5h15m–16h30m excluding fixes/reviews, not a budget or approved deployment.
+      Status: proposed future implementation, no tests/models launched here.
+I-027 | 2026-10-16 | Codex | related:F-171/calibration notes limitation
+      If useful before freeze, audit why all four new cases have no note records/
+      notes-present requests despite scaffold notes support. Distinguish absent
+      writes from reader rejection using existing traces; no host-authored hints,
+      rerunning scored failures or post-outcome scaffold selection. Value: clarify
+      memory mechanism limitations; cost: offline review, live followup only under
+      separate approved plan. Status: optional diagnostic idea, not Tier1 gate.
 (Add ideas here freely; promote to a Decision only when committed.)
 
 ---------------------------------------------------------------------

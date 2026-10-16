@@ -188,3 +188,32 @@ def test_kimi_notes_wrapper_keeps_model_count_on_original_renderer(monkeypatch):
     assert counter.count([{'role':'user','content':'test'}]) == 123
     assert counter.tokenizer.encode('notes', add_special_tokens=False).ids == [1, 2, 3]
     assert inner.tokenizer.encode('data') == [1, 2, 3]
+
+
+def test_reviewed_terminal_child_skips_without_status_edit_or_failed_case_retry(tmp_path, monkeypatch):
+    from decept_re.kaggle import repeat_continuation
+    data, path, out = mock_campaign(tmp_path, monkeypatch)
+    original = repeat.source_identity(path, data, tmp_path)
+    (out / 'IDENTITY.json').write_text(json.dumps(original))
+    (out / 'CONTINUATION.json').write_text('{}')
+    reviewed = [f'cal-repeat-{i:03d}' for i in range(1, 4)]
+    monkeypatch.setattr(repeat_continuation, 'validate', lambda *a, **k: dict(
+        original_identity=original, reviewed_terminal_children=reviewed))
+    child = out / 'cal-repeat-003'
+    child.mkdir()
+    (child / 'SUMMARY.json').write_text(json.dumps(dict(status='pending', requests=19, records=[])))
+    (child / 'results.jsonl').write_bytes(b'preserved final scored rows')
+    calls = []
+
+    def run_local(child_path, **kwargs):
+        settings = json.loads(child_path.read_bytes())
+        calls.append(settings['binary_task']['program_id'])
+        folder = tmp_path / settings['output']
+        folder.mkdir()
+        (folder / 'SUMMARY.json').write_text(json.dumps(dict(status='completed', records=[])))
+
+    monkeypatch.setattr(repeat, 'run_local', run_local)
+    repeat.run(path, batch_deadline=time.monotonic() + 10000)
+    assert calls == ['cal-repeat-004', 'cal-repeat-005']
+    assert (child / 'results.jsonl').read_bytes() == b'preserved final scored rows'
+    assert json.loads((child / 'SUMMARY.json').read_bytes())['status'] == 'pending'

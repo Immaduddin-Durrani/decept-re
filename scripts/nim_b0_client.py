@@ -532,7 +532,7 @@ class NimClient:
             safe = {"http_status": error.code, "retry_after": error.headers.get("Retry-After") if error.headers else None,
                     "timestamp_utc": __import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat(),
                     "action": "stopped; no retries/fallback"}
-            if error.code in (400,422,429,500,502,503,504):
+            if error.code in (400,410,422,429,500,502,503,504):
                 try:
                     safe['validation'] = safe_validation_error(error.read(16384),self.key)
                 except (OSError, AttributeError, TypeError):

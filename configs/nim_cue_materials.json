@@ -1,0 +1,12 @@
+{
+  "version": "cue-materials-v1",
+  "runner": "decept_re.kaggle.cue_materials",
+  "output": "data/nim-local-linux/cue-materials-v1",
+  "contract": "data/study-materials/cue-candidate-contract-v1/CONTRACT_PRIVATE.json",
+  "control_seconds": 7200,
+  "batch_seconds": 7200,
+  "max_requests": 0,
+  "max_api_tokens": 0,
+  "compiler_lock_sha256": "0abb96f494fcd39812f9b155256696a18fe2ecb7c8c53c7b1ca06bd8662ee2d0",
+  "contract_sha256": "ed12fe2712df7631f69999a63ba2697def3cabfde07020794052227bcf477ad5"
+}

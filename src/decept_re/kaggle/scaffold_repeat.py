@@ -122,18 +122,27 @@ def child_settings(settings, task, index):
     return child
 
 
+def source_identity(path, settings, root):
+    sources = ('src/decept_re/kaggle/scaffold_repeat.py', 'src/decept_re/kaggle/local_linux.py',
+               'src/decept_re/kaggle/scaffold_context.py', 'src/decept_re/harness/agent.py',
+               'src/decept_re/kaggle/paper_protocol.py', 'src/decept_re/kaggle/provider_retry.py',
+               'scripts/nim_candidate_runtime.py', 'scripts/nim_token_counter.py', 'scripts/nim_b0_client.py')
+    return {'settings': digest(path), 'registry': digest(root / settings['model_registry']),
+            'sources': {name: digest(root / name) for name in sources}}
+
+
 def run(path, *, batch_deadline):
     root = project_root()
     settings = json.loads(Path(path).read_bytes())
     validate(settings, root)
     out = (root / settings['output']).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    sources = ('src/decept_re/kaggle/scaffold_repeat.py', 'src/decept_re/kaggle/local_linux.py',
-               'src/decept_re/kaggle/scaffold_context.py', 'src/decept_re/harness/agent.py',
-               'src/decept_re/kaggle/paper_protocol.py', 'src/decept_re/kaggle/provider_retry.py',
-               'scripts/nim_candidate_runtime.py', 'scripts/nim_token_counter.py', 'scripts/nim_b0_client.py')
-    identity = {'settings': digest(path), 'registry': digest(root / settings['model_registry']),
-                'sources': {name: digest(root / name) for name in sources}}
+    identity = source_identity(path, settings, root)
+    continuation = None
+    if (out / 'CONTINUATION.json').exists():
+        from .repeat_continuation import validate as validate_continuation
+        continuation = validate_continuation(out, identity)
+        identity = continuation['original_identity']
     if (out / 'IDENTITY.json').exists() and json.loads((out / 'IDENTITY.json').read_bytes()) != identity:
         raise ValueError('Repeat source/config changed; reviewed amendment or new output required')
     atomic_json(out / 'IDENTITY.json', identity)
@@ -155,6 +164,10 @@ def run(path, *, batch_deadline):
     report('running', stage='validated_repeat_manifest')
     try:
         for index, task in enumerate(settings['binary_tasks']):
+            if continuation and task['program_id'] in continuation['reviewed_terminal_children']:
+                # Explicitly reviewed full coverage; retain the pending child label
+                # and both final rows, including the deadline-bound scored failure.
+                continue
             child = child_settings(settings, task, index)
             child_path = out / (task['program_id'] + '-settings.json')
             if child_path.exists() and json.loads(child_path.read_bytes()) != child:
@@ -186,10 +199,10 @@ def run(path, *, batch_deadline):
         raise
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', required=True)
-    path = Path(parser.parse_args().config).resolve()
+    path = Path(parser.parse_args(argv).config).resolve()
     root = project_root()
     if not path.is_relative_to(root / 'configs'):
         raise ValueError('Config must stay inside project configs')
