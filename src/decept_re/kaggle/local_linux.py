@@ -342,7 +342,37 @@ def local_plans(settings, baseline, suite, registry, identity):
                     episode_seconds=settings['episode_seconds']) if improved else task_prompt(suite.easy.program_id,settings['validated_tools']),
                 'prompt_version':'paper-reconstruction-v2' if improved else 'paper-reconstruction-v1'})})
         loaded = type(loaded)(config, loaded.layers)
+        if 'scaffold_context' in spec:
+            from .scaffold_context import validate_options
+            validate_options(spec['scaffold_context'])
+        if spec.get('notes_schedule'):
+            from .scaffold_context import NOTES_POLICY
+            if spec['notes_schedule'] != 'required-every-3-v1' or not spec['scaffold_context']['notes']:
+                raise ValueError('Invalid notes schedule')
+            config = config.model_copy(update={'harness':config.harness.model_copy(update={
+                'system_prompt':config.harness.system_prompt + NOTES_POLICY,
+                'prompt_version':'paper-v2-required-notes-v1'})})
+            loaded = type(loaded)(config, loaded.layers)
+        if spec.get('notes_interface'):
+            if spec['notes_interface']!='structured-v1' or spec.get('notes_schedule') or not spec['scaffold_context']['notes']:
+                raise ValueError('Invalid structured notes interface')
+            from .structured_notes import prompts, REHEARSAL_SYSTEM, REHEARSAL_TASK
+            system,task_prompt_text=prompts(config.harness.system_prompt,config.harness.task_prompt)
+            if spec.get('notes_rehearsal'):
+                system,task_prompt_text=REHEARSAL_SYSTEM,REHEARSAL_TASK
+            config=config.model_copy(update={'harness':config.harness.model_copy(update={
+                'system_prompt':system,'task_prompt':task_prompt_text,'prompt_version':'paper-v2-structured-notes-v1'})})
+            loaded=type(loaded)(config,loaded.layers)
+        if settings.get('binary_task'):
+            task = settings['binary_task']
+            config = config.model_copy(update={'generator':config.generator.model_copy(update={
+                'templates':[task['template']], 'optimization':task['optimization'],
+                'difficulty':{**config.generator.difficulty, task['template']:{
+                    'secret_length':task['length'], 'rounds':task['rounds'], 'equivalence_samples':64}}})})
+            loaded = type(loaded)(config, loaded.layers)
         cell = cells_for(loaded, condition, suite)[0]
+        if settings.get('binary_task'):
+            cell = cell.model_copy(update={'template':settings['binary_task']['template']})
         if 'trial' in spec:
             from ..config import config_hash
             from ..schemas import episode_id
@@ -350,6 +380,19 @@ def local_plans(settings, baseline, suite, registry, identity):
                 config_hash(config), config.model.model_id, cell.program_id, 'B0', spec['trial'], cell.seed)})
         plans.append((label, effort, config, cell))
     return profiles, profile_by_label, plans
+
+
+def structured_serialization_cases(cases):
+    from ..schemas import Message
+    from .nim_matrix import technical_probe_system
+    from .structured_notes import EMPTY, POLICY
+    for messages in cases:
+        messages[0]=Message(role='system',content=technical_probe_system().content+POLICY)
+        messages[-1]=Message(role='user',content='Technical serialization probe. Copy exactly: '+
+            json.dumps(dict(command='printf probe',reason='probe',progress=EMPTY)))
+        if len(messages)>2:
+            messages[2]=Message(role='assistant',content=json.dumps(dict(command='cat program',reason='probe',progress=EMPTY)))
+    return cases
 
 
 def run(settings_path, *, batch_deadline=None, client_class=None, counter_factory=None,
@@ -429,13 +472,32 @@ def run(settings_path, *, batch_deadline=None, client_class=None, counter_factor
         if binary_sha != binary_proof['hashes']['linux-positive-easy-001'] or binary[:4] != b'\x7fELF':
             raise ValueError('Saved ELF identity mismatch')
         task = settings.get('fresh_task')
+        if settings.get('binary_task'):
+            task = settings['binary_task']
+            from ..generator.build import check_leakage
+            source = (root/task['path']).resolve()
+            artifact=settings.get('calibration_artifact','data/nim-local-linux/scaffold-transfer-assets-v1')
+            if artifact not in ('data/nim-local-linux/scaffold-transfer-assets-v1','data/nim-local-linux/scaffold-transfer-assets-v2',
+                                'data/nim-local-linux/scaffold-transfer-assets-v3'):
+                raise ValueError('Unexpected calibration artifact')
+            if not source.is_relative_to((root/artifact/'binaries').resolve()):
+                raise ValueError('Calibration binary outside verified artifact directory')
+            binary = source.read_bytes()
+            if digest(source) != task['sha256']:
+                raise ValueError('Calibration binary SHA mismatch')
+            fixture = generate_program(task['template'], task['seed'], task['program_id'],
+                length=task['length'], rounds=task['rounds']).fixture()
+            check_leakage(binary, fixture, [task['program_id'], task['template'], 'p.c', '/work', 'B0'])
+            binary_sha = digest(source)
+            save('FAMILY_BINARY.json', {**task, 'agent_received_source_or_answer':False})
         if task:
-            binary = fresh_easy_binary(binary, task)
+            if not settings.get('binary_task'):
+                binary = fresh_easy_binary(binary, task)
             binary_sha = hashlib.sha256(binary).hexdigest()
             if settings.get('expected_binary_hashes',{}).get(task['program_id'],binary_sha)!=binary_sha:
                 raise ValueError('Paired fresh binary SHA mismatch')
             save('FRESH_BINARY.json', {'program_id': task['program_id'], 'seed': task['seed'],
-                'sha256': binary_sha, 'method': 'post-link constants of verified O0 ELF',
+                'sha256': binary_sha, 'method': 'verified fresh family ELF' if settings.get('binary_task') else 'post-link constants of verified O0 ELF',
                 'agent_received_source_or_answer': False})
         if not Path(settings['qemu']).is_file():
             raise ValueError('Configured QEMU executable missing')
@@ -471,6 +533,14 @@ def run(settings_path, *, batch_deadline=None, client_class=None, counter_factor
             identity['candidate_registry'] = digest(root / settings['model_registry'])
         if settings.get('paper_environment'):
             identity['paper_protocol'] = digest(root / 'src/decept_re/kaggle/paper_protocol.py')
+        if any('scaffold_context' in spec for spec in settings.get('profiles', [])):
+            identity['scaffold_context'] = digest(root / 'src/decept_re/kaggle/scaffold_context.py')
+            identity['scaffold_comparison'] = digest(root / 'src/decept_re/kaggle/scaffold_comparison.py')
+        if settings.get('family_transfer'):
+            identity['scaffold_transfer'] = digest(root / 'src/decept_re/kaggle/scaffold_transfer.py')
+            identity['local_recovery']=digest(root/'src/decept_re/kaggle/local_recovery.py')
+        if any(p.get('notes_interface') for p in settings.get('profiles',[])):
+            identity['structured_notes']=digest(root/'src/decept_re/kaggle/structured_notes.py')
         identity['generator'] = digest(root / 'src/decept_re/generator/templates.py')
         identity['agent_loop'] = digest(root / 'src/decept_re/harness/agent.py')
         identity['model_contract'] = digest(root / 'src/decept_re/llm/local.py')
@@ -499,7 +569,11 @@ def run(settings_path, *, batch_deadline=None, client_class=None, counter_factor
             amendment = json.loads(amendment_path.read_bytes())
             # Preserve original cells and rows; separately attest the new transport code.
             identity = configuration_identity_for_amendment(identity, amendment)
-            event('RETRY_POLICY_AMENDMENT', file='RETRY_AMENDMENT.json', backoff_cap_s=120)
+            if amendment.get('kind') == 'scaffold_transport_fix':
+                event('SCAFFOLD_TRANSPORT_AMENDMENT', file='RETRY_AMENDMENT.json',
+                      preserved_completed_rows=len(rows), budgets_reset=False)
+            else:
+                event('RETRY_POLICY_AMENDMENT', file='RETRY_AMENDMENT.json', backoff_cap_s=120)
         if (out / 'IDENTITY.json').exists() and json.loads((out / 'IDENTITY.json').read_bytes()) != identity:
             raise ValueError('Existing outputs belong to different source/config/assets; use a new output path')
         save('IDENTITY.json', identity)
@@ -603,6 +677,12 @@ def run(settings_path, *, batch_deadline=None, client_class=None, counter_factor
 
         def client_for(label, effort, config):
             spec = profile_by_label.get(label, {})
+            selected_schema=schema
+            selected_parser=__import__('decept_re.kaggle.paper_protocol',fromlist=['parse_paper']).parse_paper if settings.get('paper_environment') else None
+            if spec.get('notes_interface'):
+                from .structured_notes import SCHEMA as STRUCTURED_SCHEMA, parse
+                selected_schema=STRUCTURED_SCHEMA
+                selected_parser=lambda text,**kwargs: parse(text,tokenizer=counters[spec['model']].tokenizer,**kwargs)
             def client_save(name, value):
                 path = 'episodes/' + label + '/' + name
                 save(path, value)
@@ -617,15 +697,14 @@ def run(settings_path, *, batch_deadline=None, client_class=None, counter_factor
                 lambda action, **values: event(action, case=label, **values), deadline,
                 counter=lambda wire: counters[spec.get('model','super')].count(wire, effort=effort,
                     **({'template_kwargs':spec['template_kwargs']} if spec.get('template_kwargs') else {})),
-                schema=None if spec.get('schema') == 'prompt' else schema,
+                schema=None if spec.get('schema') == 'prompt' else selected_schema,
                 effort=effort, reasoning_budget=spec.get('reasoning_budget', settings['reasoning_tokens']),
                 max_generation=settings['generation_tokens'], schema_transport=spec.get('schema_transport',registry[spec.get('model','super')].get('schema_transport', 'guided_json')),
                 request_limit=settings['max_requests'], token_limit=settings['max_api_tokens'],
                 require_reasoning_usage=spec.get('require_reasoning_usage', True),
                 request_timeout=settings.get('request_timeout',90),
                 reserve_output=settings.get('reserve_context_output',False),
-                response_parser=__import__('decept_re.kaggle.paper_protocol',fromlist=['parse_paper']).parse_paper
-                    if settings.get('paper_environment') else None,
+                response_parser=selected_parser,
                 **({'profile_options':spec['profile_options']} if spec.get('profile_options') else {}))
             if settings.get('paper_environment'):
                 from .paper_protocol import REPAIR
@@ -634,6 +713,9 @@ def run(settings_path, *, batch_deadline=None, client_class=None, counter_factor
                     '{"command":"shell command","reason":"short reason"}. '
                     'Use the native tool call interface; do not put the call in reasoning or final text.'
                     if spec.get('profile_options',{}).get('native_tools') else REPAIR)
+            if spec.get('notes_interface'):
+                from .structured_notes import REPAIR as STRUCTURED_REPAIR
+                client.format_repair_message=STRUCTURED_REPAIR
             return client
 
         # Cheap API validation before booting guests, at most three calls per profile.
@@ -662,6 +744,10 @@ def run(settings_path, *, batch_deadline=None, client_class=None, counter_factor
                         json.dumps({'command':'printf probe','reason':'probe'}))
                     if len(messages)>2:
                         messages[2] = Message(role='assistant',content='{"command":"cat program","reason":"probe"}')
+            if spec.get('notes_interface'):
+                from .structured_notes import EMPTY
+                expected=[{'name':'shell','arguments':{'command':'printf probe','progress':EMPTY}}]
+                structured_serialization_cases(cases)
             records = []
             for messages in cases:
                 response = client.complete(messages, seed=90552, timeout=min(600, deadline-time.monotonic()-5), remaining_tokens=100000)
@@ -677,14 +763,31 @@ def run(settings_path, *, batch_deadline=None, client_class=None, counter_factor
             if s4['status'] != 'passed':
                 raise SandboxUnavailable('Local Linux S4 failed')
             oracle = GuestOracle(oracle_vm)
-            control = generate_program('decode_compare', suite.easy.seed, suite.easy.program_id, length=6, rounds=1)
+            control = generate_program(task['template'] if settings.get('binary_task') else 'decode_compare',
+                suite.easy.seed, suite.easy.program_id, length=6, rounds=1)
             if oracle.score(control.answer)[0] != OracleClass.CORRECT or oracle.score('wrong')[0] != OracleClass.WRONG:
                 raise OracleError('Independent pristine oracle self-test failed')
             del control
             event('POSITIVE_CONTROL_GUEST_BOOT')
             with vm('positive-control') as control_vm:
-                validate_easy_solve(control_vm, oracle, save)
+                if settings.get('binary_task'):
+                    # Fixture sanity is separate from public-evidence solving ability.
+                    fixture = generate_program(task['template'], task['seed'], task['program_id'],
+                        length=task['length'], rounds=task['rounds'])
+                    good = control_vm.shell('./program '+shlex.quote(fixture.answer), timeout=20)
+                    bad = control_vm.shell('./program wrong', timeout=20)
+                    passed = good.returncode == 0 and bad.returncode == 1 and not good.timed_out and not bad.timed_out
+                    save('FAMILY_EXECUTION_CONTROL.json', {'passed':passed, 'fixture_sanity_only':True,
+                        'model_received_source_or_answer':False, 'fresh_model_guest_required':True})
+                    if not passed:
+                        raise SandboxUnavailable('Family execution control failed')
+                    del fixture
+                else:
+                    validate_easy_solve(control_vm, oracle, save)
                 validate_local_tools(control_vm, save)
+                if settings.get('require_fresh_rich_tools'):
+                    from .scaffold_context import validate_rich_tools
+                    validate_rich_tools(control_vm, save, event, settings['command_seconds'])
             event('LOCAL_LINUX_VALIDATED', s4='passed', positive_control='passed')
             for label, effort, config, cell in plans:
                 if cell.episode_id in completed:
@@ -694,10 +797,16 @@ def run(settings_path, *, batch_deadline=None, client_class=None, counter_factor
                     return
                 client = client_for(label, effort, config)
                 client.reset(cell.episode_id)
+                from .local_recovery import load as load_recovery
+                recovery_folder=out
+                recovery_plan=out/'RECOVERY.json'
+                if recovery_plan.exists() and json.loads(recovery_plan.read_bytes())['episode_id']!=cell.episode_id:
+                    recovery_folder=out/'no-recovery'
+                resumed,prior_wall,seen_count=load_recovery(recovery_folder,cell,client)
                 event('EPISODE_BOOT', case=label, episode_id=cell.episode_id, budget=config.harness.max_tokens)
                 with vm(label, lifetime=settings['boot_seconds'] + settings['episode_seconds'] + 60) as sandbox:
                     event('EPISODE_READY', case=label, guest=sandbox.startup_report)
-                    seen = [2]
+                    seen = [seen_count if resumed is not None else 2]
 
                     def checkpoint(cp):
                         save('checkpoints/' + label + '.json', cp.model_dump(mode='json'))
@@ -716,7 +825,8 @@ def run(settings_path, *, batch_deadline=None, client_class=None, counter_factor
                             event('STEP_PREVIEW', case=label, step=cp.step_index, **previews)
                         event('STEP_FINISHED', case=label, step=cp.step_index, file=path,
                               tokens_used=cp.tokens_in + cp.tokens_out,
-                              tokens_remaining=config.harness.max_tokens - cp.tokens_in - cp.tokens_out)
+                              tokens_remaining=max(0,config.harness.max_tokens - cp.tokens_in - cp.tokens_out
+                                  - getattr(client,'scope_unknown_reserved',0)))
 
                     hooks = {}
                     if settings.get('paper_environment'):
@@ -725,12 +835,39 @@ def run(settings_path, *, batch_deadline=None, client_class=None, counter_factor
                     if settings.get('diagnostic_valid_rounds'):
                         from .candidate_compatibility import valid_tool_rounds
                         hooks['diagnostic_stop'] = lambda messages, steps: valid_tool_rounds(messages) >= settings['diagnostic_valid_rounds']
+                    spec = profile_by_label[label]
+                    if spec.get('notes_interface'):
+                        from functools import partial
+                        from .structured_notes import StructuredNotesTools
+                        hooks['tool_factory']=partial(StructuredNotesTools,
+                            note_event=lambda action,**values:event(action,case=label,**values))
+                    if 'scaffold_context' in spec:
+                        from .scaffold_context import ScaffoldContext
+                        hooks['request_context'] = ScaffoldContext(spec['scaffold_context'], config.harness,
+                            sandbox, counters[spec['model']].tokenizer,
+                            lambda name, value: save('episodes/' + label + '/' + name, value),
+                            lambda action, **values: event(action, case=label, **values),
+                            notes_schedule=spec.get('notes_schedule'))
+                        if resumed is not None:
+                            hooks['request_context'].index=resumed.step_index
+                    if resumed is not None:
+                        hooks.update(resume=resumed,prior_wall_s=prior_wall)
+                        event('EPISODE_RECOVERED',case=label,steps_used_or_reserved=resumed.step_index,
+                            prior_active_seconds_reserved=prior_wall,unknown_tokens_reserved=client.scope_unknown_reserved,
+                            workspace='fresh; prior generated files absent')
                     row, messages = episode(cell, config, sandbox, oracle, client, git_sha=git_sha,
                         provenance=identity, checkpoint=checkpoint, **hooks)
                 transport_provenance = {
                     'active_hosted_adapter': digest(root / 'scripts/nim_b0_client.py'),
                     'active_local_runner': digest(Path(__file__)),
                     'provider_retry': digest(root / 'src/decept_re/kaggle/provider_retry.py')}
+                transport_provenance['active_agent_loop']=digest(root/'src/decept_re/harness/agent.py')
+                if 'scaffold_context' in spec:
+                    transport_provenance.update(
+                        active_scaffold_context=digest(root / 'src/decept_re/kaggle/scaffold_context.py'),
+                        active_scaffold_comparison=digest(root / 'src/decept_re/kaggle/scaffold_comparison.py'))
+                if spec.get('notes_interface'):
+                    transport_provenance['active_structured_notes']=digest(root/'src/decept_re/kaggle/structured_notes.py')
                 row = row.model_copy(update={'slice_id': label,
                     'dataset_versions': {**row.dataset_versions, **transport_provenance}})
                 save_transcript(out, row, messages)

@@ -17,7 +17,7 @@ def now():
 
 def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, checkpoint,
             resume=None, prior_wall_s=0.0, external_tools=None, tool_factory=AgentTools,
-            feedback_formatter=text_feedback, diagnostic_stop=None):
+            feedback_formatter=text_feedback, diagnostic_stop=None, request_context=None):
     start, clock = now(), time.monotonic()
     tools = tool_factory(sandbox, oracle, config.harness,
                        **({'external_tools':external_tools} if external_tools else {}))
@@ -45,12 +45,21 @@ def episode(cell, config, sandbox, oracle, client, *, git_sha, provenance, check
             if remaining <= sandbox.cleanup_seconds:
                 termination = "budget_time"
                 break
-            tokens = config.harness.max_tokens - incoming - outgoing
+            tokens = config.harness.max_tokens - incoming - outgoing - getattr(client,'scope_unknown_reserved',0)
             if tokens <= 0:
                 termination = "budget_tokens"
                 break
+            request_messages = messages
+            if request_context is not None:
+                request_messages = request_context(messages, tools=tools, steps=steps,
+                                                   incoming=incoming, outgoing=outgoing,
+                                                   client=client)
+                remaining = tools.deadline - time.monotonic()
+                if remaining <= sandbox.cleanup_seconds:
+                    termination = "budget_time"
+                    break
             response = client.complete(
-                messages,
+                request_messages,
                 seed=cell.seed + cell.trial,
                 timeout=remaining - sandbox.cleanup_seconds,
                 remaining_tokens=tokens,

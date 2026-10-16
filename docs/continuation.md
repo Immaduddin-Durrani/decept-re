@@ -1,5 +1,13 @@
 # Continue Immad's work
 
+Current handoff (2026-10-15): read architecture.txt Section0.13 and latest
+D-075/F-155 first. The checkpoint below is historical. The local reference
+repeat is stopped pending after6/10 episodes; four unattempted cases remain.
+Timeout accounting and completed-child continuation need reviewed correction
+before any resume. No worker is running, no automatic launch is authorized,
+and the academic study remains unfrozen. Architecture.txt owns all current
+status, constraints, evidence paths, decisions, findings and next steps.
+
 Updated 2026-10-07. Start by reading every line of
 [`architecture.txt`](../PROMPTS%20(DON'T%20DELETE)/architecture.txt), then the
 [latest failure/fix checkpoint](run_log.md#2026-10-06-gpu-pilot-failed-before-model-loading-driver-discovery-fixed).

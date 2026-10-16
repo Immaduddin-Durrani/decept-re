@@ -16,13 +16,26 @@ def clean(text):
     return re.sub(r'[\x00-\x08\x0b-\x1f\x7f]', '', text)
 
 
+def progress_files(out):
+    """Include live child runs, excluding preserved report archives."""
+    root_log = out / 'PROGRESS.jsonl'
+    children = [p for p in out.rglob('PROGRESS.jsonl') if p != root_log and not any(
+        parent.name.startswith('FAILURE_BEFORE_') or (out / parent / 'VIEWER_ARCHIVE.json').exists()
+        for parent in p.relative_to(out).parents if parent != Path('.'))]
+    return [root_log, *sorted(children)]
+
+
 def render(record, out, full_context, compact=False):
     action = record['action']
     case = record.get('case', '')
     if compact:
         if action == 'STEP_FINISHED':
             path = out / record['file']
-            data = json.loads(path.read_bytes())
+            try:
+                data = json.loads(path.read_bytes())
+            except FileNotFoundError:
+                print(f"  Step evidence unavailable: {path}", flush=True)
+                return
             print(f"\n{record['elapsed_s']:.0f}s | {case} | turn {data['step']} | "
                   f"tokens {data['tokens_in'] + data['tokens_out']:,} / remaining {record['tokens_remaining']:,}")
             # Retries consume request IDs without advancing the agent turn.
@@ -49,7 +62,14 @@ def render(record, out, full_context, compact=False):
                     try:
                         body = json.loads(message['content'])
                         commands = [c['arguments'] for c in body.get('calls', [])] or [body]
-                        print('  Action: ' + clean(json.dumps(commands))[:420])
+                        action_text = clean(json.dumps(commands))
+                        if len(action_text)>420 and 'notes.txt' in action_text:
+                            action_text = action_text[:200]+' [...] '+action_text[-190:]
+                        print('  Action: ' + action_text[:420])
+                        if isinstance(body.get('progress'),dict):
+                            progress=body['progress']
+                            print(f"  Progress: {len(progress.get('facts',[]))} facts, "
+                                  f"{len(progress.get('failures',[]))} recorded failures")
                     except ValueError:
                         print('  Response: ' + ' '.join(clean(message['content']).split())[:300])
                 else:
@@ -62,6 +82,18 @@ def render(record, out, full_context, compact=False):
                     preview = ' | '.join(clean(detail).splitlines()[:4])[:420]
                     print('  Evidence: ' + result + ' ' + preview)
             print('  Full step: ' + str(path))
+        elif action == 'SCAFFOLD_CONTEXT':
+            budget = record.get('budget') or {}
+            print(f"  Memory: {record['notes_status']}, {record['note_tokens']} note tokens"
+                  + (' [truncated]' if record.get('note_truncated') else '')
+                  + (' | update due' if record.get('notes_update_due') else '')
+                  + (f" | left: {budget['turns_remaining']} turns, "
+                     f"{budget['active_seconds_remaining']}s, "
+                     f"{budget['cumulative_tokens_remaining_after_reserve']:,} tokens, "
+                     f"{budget['scored_submissions_remaining']} submits" if budget else ''), flush=True)
+        elif action == 'STRUCTURED_NOTE_WRITE':
+            print(f"  Note saved: {record['bytes']} bytes | exit={record['returncode']} "
+                  f"| {record['overhead_s']:.3f}s",flush=True)
         elif action == 'REQUEST_CONTEXT':
             # Show the facts needed to audit evidence delivery, not replay the whole history.
             print(f"  Context: {record.get('local_tokenizer_count', '?')} local input tokens; "
@@ -72,7 +104,8 @@ def render(record, out, full_context, compact=False):
                         'PROVIDER_RETRY','PROVIDER_STOP','PROVIDER_RECOVERED','RETRY_POLICY_AMENDMENT'}:
             print(f"\n{record['elapsed_s']:.0f}s | {case} | {action} | " + clean(json.dumps({
                 k:v for k,v in record.items() if k not in ('case','elapsed_s','action','guest')}))[:500], flush=True)
-        elif action not in {'MODEL_RESPONSE', 'STEP_PREVIEW'}:
+        elif action not in {'MODEL_RESPONSE', 'STEP_PREVIEW', 'MODEL_REQUEST_STARTED',
+                            'MODEL_REQUEST_FINISHED', 'HTTP_HEADERS', 'MODEL_HTTP_HEADERS'}:
             print(f"\n{record.get('elapsed_s', 0):.0f}s | {case} | {action} | " + clean(json.dumps({
                 k:v for k,v in record.items() if k not in ('case','elapsed_s','action')}))[:500], flush=True)
         return
@@ -129,7 +162,7 @@ def main():
     print('Live local Linux traces. Ctrl+C stops this viewer only. Existing stages replay once.', flush=True)
     try:
         while True:
-            progress_paths = [out / 'PROGRESS.jsonl', *sorted(p for p in out.rglob('PROGRESS.jsonl') if p != out / 'PROGRESS.jsonl')]
+            progress_paths = progress_files(out)
             for progress in progress_paths:
                 try:
                     stream = progress.open(encoding='utf-8')
@@ -169,6 +202,8 @@ def main():
                     print(f"Report: {summary}")
                     if state.get('error'):
                         print(clean(state['error']))
+                    if state.get('reason'):
+                        print('Reason: '+clean(state['reason']))
                     return
             if not any(progress.exists() for progress in progress_paths):
                 print('Preparing assets/startup. Transfer log: data/nim-local-linux/DOWNLOAD.log', flush=True)

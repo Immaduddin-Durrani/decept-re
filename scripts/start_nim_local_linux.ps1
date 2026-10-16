@@ -4,9 +4,9 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 $configPath = [IO.Path]::GetFullPath((Join-Path $projectRoot $Config))
 if (-not $configPath.StartsWith($projectRoot + [IO.Path]::DirectorySeparatorChar)) { throw 'Config must be inside the project.' }
 $settings = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json
-if ($settings.custom_runtime -eq 'scripts/nim_candidate_runtime.py') {
+if ($settings.custom_runtime -eq 'scripts/nim_candidate_runtime.py' -or $settings.runner -in @('decept_re.kaggle.scaffold_comparison','decept_re.kaggle.scaffold_repeat')) {
     $candidateProcesses = @(Get-CimInstance Win32_Process | Where-Object {
-        $_.Name -match '^python(w)?\.exe$' -and $_.CommandLine -like '*nim_candidate_runtime.py*' -and
+        $_.Name -match '^python(w)?\.exe$' -and ($_.CommandLine -like '*nim_candidate_runtime.py*' -or $_.CommandLine -like '*decept_re.kaggle.scaffold_comparison*' -or $_.CommandLine -like '*decept_re.kaggle.scaffold_repeat*') -and
         $_.CommandLine.Contains($configPath)
     })
     if ($candidateProcesses.Count -gt 0) { throw 'A candidate batch child is still running. Use the viewer.' }
