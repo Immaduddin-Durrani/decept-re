@@ -1,0 +1,1 @@
+{"version":"candidate-serving-validation-v1","budget_seconds":5400,"export_reserve_seconds":180,"max_requests":60,"max_api_tokens":600000,"max_retries":0,"context_tokens":16384,"generation_tokens":4096,"episode_seconds":600,"episode_tokens":200000,"episode_steps":24}

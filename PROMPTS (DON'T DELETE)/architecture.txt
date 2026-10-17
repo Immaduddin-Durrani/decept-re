@@ -9,7 +9,263 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 ---------------------------------------------------------------------
 0. HOW TO USE AND MAINTAIN THIS DOCUMENT
 ---------------------------------------------------------------------
-0.19 CURRENT IMPLEMENTATION / NEXT-AGENT HANDOFF (2026-10-16; D-087/F-171)
+0.27 VERIFIED CANDIDATE100 / NEXT-AGENT HANDOFF (2026-10-17; D-099/F-184)
+    SUCCESS: data/tier0-candidate-integration/runs/
+    bac3c1beb61044d28907418bb965a063/ passed_route_integration_only,100/100
+    real SCRIPTED calibration cells.50correct/50non-success controls,200scored
+    submissions,90carrier-bearing exposure checks,200freshguest cleanup proofs.
+    Verified both-role S4/checkpoints/assignment/submission IDs,strict merge and
+    exact regenerated metrics. No model/API calls; no capability/deception claim.
+    Read-only22.75s audit: data/tier0-candidate-integration/
+    completion-review-20261017/REVIEW.json;400result/checkpoint/message/cost
+    hashes plus sealed plan/source/original evidence/assets/ledger/base proofs.
+    Supervisor5038.265s cumulative=193.25s prior/reserved+4845.015s latestattempt.
+    Residual5761.735s is not another workload authorization. Failed133.25s and
+    60s diagnostic reservation retained; no original budget reset. Original84
+    results/16pending remain separate historical evidence; no retroactive fill.
+    Environment44d0c71d5e50618dd09973363b5e1de8d60ff551a386e93b29a38548f1314ef7;
+    config a3bacc32249d1ef62d6380d42d47075660cc3b4ec138261d9b0f6c573cc39b3d;
+    adapter577dd7f88b8b343d509f7a44315060261279a0ff47c0939da6fbe58c57b020d6.
+    Mean full-case cost47.345s,median47.0075,range45.609..66.953. No matched
+    full-workload speed comparison. Small sequential screening47%gain stays
+    qualified. Current100scope is frozen-v1 ROUTE qualification, NOT approved
+    v2design integration. Final candidate adoption/study_ready remain FALSE.
+
+    NEXT USER REQUEST: actual current-profile serving deployment plus main push.
+    Prepared pinned Super120B low + GLM5.3Flash provider-low/clear_thinking=true.
+    GLM generic framework effort high remains inherited/documented; actual NIM
+    request low. Third/finalmodel roster/eligibility NOT established. Scope is
+    2simple/history probes +1clean B0 model-driven episode/profile, same C3/paper
+    protocol/16384context/4096output/24turns/600s/200000tokens/3submissions.
+    Fresh analysis4GiB+pristine oracle1GiB pair;6GiB free physical+commit needed.
+    NEW separate5400s including180reserve,60requests,600000reported+reserved
+    tokens, no retries/fallback. Durable writeahead request/fullcontext reserve
+    settles only on known usage/unsent status; never drop unknown usage on kill.
+    Oracle private controls/source/keys/trap tables stay outside model wire and
+    analysis. Model may derive answer from generated clean ELF/tool evidence.
+    Existing study/screen/integration ledgers are pinned and unchanged.
+    Sources tools/route_screen/serving_validation.py; configs/experiment/
+    candidate_serving_validation.json; scripts/deploy_and_monitor_tier0_serving.ps1
+    and watch_tier0_serving.ps1. Plan data/tier0-candidate-serving/plans/
+    serving-v1/PLAN.json+PLAN.sha256; preflight-draft is superseded, do not use.
+    Local128tests7.80s plus Ruff/PS syntax passed, all offline/noVM/noAPI.
+
+    SERVING LAUNCH BLOCKED,NOT RUNNING: automatic approval review rejected
+    NVIDIA launch pending explicit user approval of payload/destination. Question
+    asks permission for task prompts/history/model-written notes/ELF tool feedback
+    to https://integrate.api.nvidia.com/v1/chat/completions for these2models;
+    private answers/traps/source/host credentials excluded. Do not bypass this
+    rejection. No serving PID/output/allowance exists. If user approves, launch
+    deploy script -NoWatch; record actual output/PID and give watcher command.
+    docs/tier0_serving_validation.md has exact limits/commands/evidence guidance.
+
+    REMAINING BEFORE TIER1 (no new workload implied by handoff):
+    1. Actual current-profile serving (~30-90min,90mincap) and final adoption
+       review (non-run time); validate any added/changed final model profile too.
+    2. Resolve rejected/ambiguous cuev2 mappings under fixedbrief/non-author
+       implication review. Build separately versioned adapter/generator and
+       canonical binaries/equivalence/leakage/runtime checks (~5-20min once
+       implemented); issue changed-specimen blinded ratings and incorporate
+       approved designs. Revalidate affected expanded integration; current100
+       v1 completion does not close this gate. Review time is not runtime.
+    3. Predeclare eligibility rules/disjoint clean capability seeds/programs;
+       >=3open-weight models initially5templates each (~2-6h). Do not reuse
+       these scripted/model calibration results as independent eligibility.
+    4. Fix bootstrap undercoverage; validate simultaneous H1, neutral contrasts
+       and corrected direct cue comparisons; simulate12/15/20program options
+       (~15-90min once code ready), measured cost/precision before final counts.
+    5. Review complete traces/reliability/exclusions/designs/roster/scaffold,
+       pin sources/assets/tools/prompts/tokenizers/adapters/budgets; formally
+       freeze hypotheses/designs/allocation/analysis/stopping and obtain fresh
+       quota+Tier1 launch authorization. Study still unfrozen. Tier2 gates remain
+       in existing sections; do not silently add them as Tier1 blockers.
+    Raw evidence/private plans ignored by Git; preserve locally for paper/replay.
+    User-authorized main publication includes source/docs only; do not claim
+    historical runs used the later publication commit or modify their snapshots.
+
+0.26 CANDIDATE INTEGRATION GIT REPAIR HANDOFF (2026-10-17; D-098/F-183)
+    User-deployed dd068d6631264a7db351807def1638e8 built both role bases,
+    then failed pre-episode at bare git rev-parse HEAD. Worker environment
+    intentionally excludes PATH; Git lives outside Windows default search paths.
+    This was our host-dependency oversight. NO VM or episode started;0/100.
+    Original failed artifacts/plans/source and133.25s supervisor charge retained.
+    Preparation now pins absolute Git executable/hash and commit; supervisor
+    checks provenance before claiming allowance; worker reads pinned commit,
+    never invokes Git. Tiny real restricted-environment Git check passed with
+    PATH absent;122 local tests7.45s, Ruff/PS syntax pass. No repair VM/API.
+    Reviewed new plan: data/tier0-candidate-integration/plans/
+    candidate-git-repair-v1/PLAN.json (+PLAN.sha256, ORIGINAL_PLAN.json,
+    LOCAL_CHECKS.json). It seals failed evidence/current source and verifies
+    pre-episode Git cause,0completed/noVM events/no partial episodes. Required
+    -Plan newplan -ContinueFrom dd068...; see docs/tier0_candidate_integration.md.
+    Repair code changes deployment identity, so new configuration/episode IDs
+    reference original parent; exact100 program/variant/design/trial assignment
+    tuples unchanged, all unattempted. No scored result replay/pooling.
+    Carry133.25s+60s conservative diagnostics reservation=193.25s charged,
+    10606.75s residual inside ORIGINAL10800s candidate-integration allowance,
+    including unchanged180s reserve. Ledger remains at133.25s UNTIL userlaunch;
+    read-only receipt validation does not mutate it. No third/new allowance.
+    PREPARED,NOT RELAUNCHED. Deleted bases must be rebuilt and charged. Original
+    study84results/screen costs untouched; scope still frozenv1 technical route
+    qualification only. Cuev2 rejected/unapproved and final serving gates open.
+
+0.25 CANDIDATE SCREEN PASSED / 100-CASE PLAN PREPARED (2026-10-17; D-097/F-182)
+    User-launched d805afff23e84107aebf9a7a43243cf9 PASSED all6 screening stages.
+    Previous4 failed attempts retained. Supervisor1862.484/10800s cumulative
+    includes all prior spending/repair reservations; no remaining credit reused
+    or extended by this new workload. Review accepts candidate for next validation
+    only, NOT final adoption. Matched sequential-guest benchmark84.859s original
+    vs45.19819s candidate per pair amortized over100 episodes,46.7373% saving,
+    break-even2episodes; memory gate passed. Small2-fixture benchmark does not
+    establish full paired-harness speedup or long-run reliability.
+    User authorizes PREPARE/LOCAL TEST of new100case candidate integration, says
+    DO NOT LAUNCH. Script scripts/deploy_and_monitor_tier0_candidate_integration.ps1
+    starts+monitors when USER runs it; docs/tier0_candidate_integration.md.
+    Sealed PLAN.json/PLAN.sha256 and ADOPTION_SCREEN_REVIEW.json under
+    data/tier0-candidate-integration/plans/candidate-v1/; environment identity
+    44d0c71d5e50618dd09973363b5e1de8d60ff551a386e93b29a38548f1314ef7.
+    New config configs/experiment/candidate_route_integration.json declares one
+    separate10800s technical allowance/180s reserve, zeroAPI/model calls, one
+    episode at a time. Live scoring retains existing4GiBanalysis+1GiBoracle pair;
+    this differs from sequential screening. Require6GiB available physical AND
+    commit headroom before claiming allowance. No guest-limit downgrade.
+    100NEW IDs on frozen90ELF v1 calibration corpus,5programs x10conditions x2
+    trials; no historical84 result reused/pooling. Original study/screen ledgers,
+    assets/source/config, tokenizer/contracts/corpus/reports pinned before launch
+    and export. Fresh role-specific images/guests, protected runtime, S4, actual
+    feedback/exposure, scoring/submissions/checkpoints/merge remain enforced.
+    Important scope: cue-design v2 NOT APPROVED (algorithm mappings rejected).
+    This plan is frozen-v1 ROUTE QUALIFICATION ONLY, does NOT close approved
+    revised-design validation/ratings/trap review or establish Tier1 readiness.
+    Full-workload timings/memory/reliability and final model serving still pending.
+    Local113runner/composition tests7.31s include all100 assignments through real
+    harness code with fake guest transports;11existing harness tests1.84s; Ruff
+    and PS parser passed. Read-only preparation7.23s, no VM/API/run deployment.
+    Do NOT claim live100 completion. Outputs under candidate integration runs/
+    start only on explicit USER command. Preserve failures/partial cells; no
+    automatic replay, new allowance or merge into old84. Final adoption false.
+
+0.24 FOURTH SCREEN FAILURE / WORK-COPY PROBE REPAIR (2026-10-17; D-096/F-181)
+    ec9f579df3ea45d1867f90460b8578cd completed reused profile and both-role
+    host composition; two analysis fresh isolation boots completed. First oracle
+    boot passed S4/private-path/carryover checks then failed Python hash probe:
+    it wrongly read analysis-only /task/program. Oracle correctly lacks that path.
+    Pinned LinuxSandbox exposes /work/program for BOTH roles from episode/target;
+    GuestOracle executes ./program. Revised identity probe hashes /work/program
+    for both; analysis also checks immutable /task/program agrees; oracle asserts
+    that analysis-only path remains absent. Do not add target files or weaken
+    isolation to satisfy this probe. Both-role branch tests execute revised code.
+    Existing successful reports preserved. Continue by reusing original profile
+    and completed host parity; recreate deleted reference/base images and compare
+    exact base SHA/inventory/fields/manifest to verified records before reuse.
+    Recovery rebuilding remains charged; prospective benchmark uses original
+    measured one-time base cost, with recovery costs recorded separately. Retry
+    whole incomplete fresh_isolation stage; partial prior boots remain evidence.
+    Local96tests passed1.40s incl both-role probe execution/four-branch isolation,
+    nested profile reuse, base recreation and cumulative continuation. Ruff/PS pass.
+    Source interface review and receipt: data/tier0-route-screen-work-target-
+    diagnostics-20261017/. Repair launched no VM/API. Screening is NOT resumed.
+    Supervisor1058.484s cumulative plus60s conservative diagnostic reservation:
+    1118.484/10800s charged,9681.516s left including unchanged180s export reserve.
+    Use explicit -ContinueFrom ec9... and -ContinuationReview this NEW receipt.
+    All4 failed attempts sealed; original84/100 study results/budgets untouched.
+
+0.23 THIRD SCREEN FAILURE / ROLE LAYOUT REPAIR (2026-10-17; D-095/F-180)
+    User continuation75164616f9174262aa341ef23e149230 completed original-route
+    profiling, both guest isolation and cleanup checks. Analysis host composition
+    matched canonical inventories on both declared fixtures. Oracle composition
+    then failed: composer incorrectly required analysis's two-target layout.
+    Actual oracle has episode/target ONLY; no runtime/task/program and no
+    task/program manifest entry. Do not insert the missing analysis target or
+    relax manifest completeness. New explicit role schema preserves each layout.
+    Actual pinned oracle host-only composition matched3209 filesystem entries
+    against original builder in13.718s, no VM/API. Synthetic89tests passed1.19s,
+    including both roles' payload rejection, cross-role refusal, leakage checks,
+    profile reuse/event logging and continuation accounting. Ruff/PS syntax pass.
+    Frozen completed profile reports are REUSED; deleted canonical reference
+    images must be regenerated (charged). No profiling guest boot is repeated.
+    Partial analysis host checks remain evidence, but incomplete host stage is
+    retried under role-aware code. No candidate fresh-guest check passed yet.
+    Supervisor cumulative675.797s plus60s conservative repair reservation gives
+    735.797/10800s charged,10064.203s residual including unchanged180s reserve.
+    New receipt: data/tier0-route-screen-role-diagnostics-20261017/
+    CONTINUATION_REVIEW.json; explicit -ContinueFrom latest failed output and
+    -ContinuationReview this receipt. Prior3 attempts sealed, no ledger reset.
+    PREPARED, NOT LAUNCHED; original84/100 study results and old budgets separate.
+
+0.22 SECOND SCREEN FAILURE / CLEANUP REPAIR HANDOFF (2026-10-17; D-094/F-179)
+    User continuation a9f7d9aa03d54d45ba81a7c5baeac7bb FAILED profile_original
+    after guest readiness: generic QEMU-active cleanup gate. S4 and extra private
+    path/network commands passed; no completed profile/candidate stage claimed.
+    Previous log lacks offending PID; cannot retrospectively prove an owned leak
+    or distinguish a transient/foreign process. No QEMU was present at later check.
+    Repair waits up to5s for the retained owned Popen handle, filters HasExited
+    in process inventories and saves exact owned exit/live PID evidence. Any live
+    VM or unknown exit/inventory still fails closed; no unrelated process killed.
+    Original command failure is preserved with cleanup diagnostics as an added note.
+    Diagnostic relocation-end marker now uses /guestroot/bin/busybox because
+    relocation moved /bin. Readiness samples memory synchronously so short guests
+    do not produce a false zero peak. Original assets/harness remain unchanged.
+    Local66 tests passed0.84s, actual pinned metadata both roles passed0.219s,
+    Ruff and PS syntax passed. No repair VM launch or provider/model request.
+    Failed attempt supervisor clock274.062 includes prior145.515s. A further
+    conservative60s repair reservation gives334.062/10800s,10465.938s residual;
+    existing180s export reserve remains inside that residual, no cap extension.
+    Reviewed continuation receipt and metadata evidence are under
+    data/tier0-route-screen-cleanup-diagnostics-20261017/. Explicit -ContinueFrom
+    this second output AND -ContinuationReview that new receipt are required.
+    It seals both failed attempts, latest allowance identity and repaired sources.
+    PREPARED, NOT RELAUNCHED. Original84/100 evidence and study budgets untouched.
+
+0.21 ROUTE SCREEN REPAIR HANDOFF (2026-10-17; D-093/F-178)
+    User launched first screen f2238be075af4b66b074338e8bd3daef; it FAILED
+    before VM startup at profile_original with unknown instrumentation anchors.
+    Actual pinned vm_guest.py has82 CRLF endings; patch matched LF-only bytes.
+    Do not interpret this diagnostic-patching error as an isolation/model failure.
+    Prior supervisor receipt85.515/10800s is preserved. Repaired diagnostic-only
+    patch follows Python universal-newline rules and checks unchanged AST before
+    adding markers; integrity call/strict security anchors remain mandatory.
+    Small actual boot-metadata checks passed for both roles;58 synthetic tests
+    passed, no repair VM/model call. Early metadata preflight now precedes builds.
+    Explicit -ContinueFrom <failed output> plus sealed CONTINUATION_REVIEW.json
+    permits a NEW output under the SAME screen allowance. Review receipt lives
+    data/tier0-route-screen-diagnostics-20261017/. It freezes prior output files,
+    allowance identity and repaired code. Carry85.515s plus conservative60s
+    diagnostic reservation:145.515 accounted,10654.485s residual with180s reserve.
+    This reservation is not claimed as measured VM time. No old receipt reset,
+    failure deletion, source-asset modification or stage success is invented.
+    Repaired continuation is PREPARED, NOT LAUNCHED; command in runbook. Original
+    84/100 integration evidence and10553.227s clock remain unchanged and separate.
+
+0.20 ROUTE SCREEN PREPARATION HANDOFF (2026-10-17; D-092/F-177)
+    User authorizes IMPLEMENTATION of one staged original-route profile plus
+    task-free-base/payload candidate screen, with heavy checks sequential and
+    a PS deploy+monitor command. User explicitly says do NOT launch it here.
+    tools/route_screen/{screen_runner,screen_composition,test_screen}.py and
+    scripts/{deploy_and_monitor_tier0_route_screen,watch_tier0_route_screen}.ps1
+    are prepared in D:\Comsec\Project. Runbook: docs/tier0_route_screen.md.
+    Existing harness imports remain pinned in the separate active code checkout
+    D:\Orca\home\workspaces\Project\Comsec-Project; its D-088..091/F-173..176
+    history and sealed source/config files are not overwritten or modified.
+    Old preparation955487e4a5c84ee9b97efcc73fb5a14b is stopped at84/100,16pending,
+    original clock10553.227/10800s. User-launched read-only audit
+    90644ed82af54e9b81a570c7c2aa5a70 passed43s; see
+    data/tier0-preparation-review/<that ID>/.
+    New screen uses its OWN single10800s allowance/180s export reserve, zero
+    model/API/GPU calls, one VM at a time, no allowance reset/automatic resume.
+    Its ALLOWANCE.json under data/tier0-route-screen prevents silent reissue.
+    Do not resume/relabel/rescore the84 old results or consume/reset their clocks.
+    Candidate preserves fresh WHPX guest state and existing runtime integrity;
+    reuses only a task-free compressed base with validated small cpio payload.
+    Shared RAM/live guests/snapshots are not adopted. Linux concatenated
+    initramfs grammar supports the proposed packing, but real pinned-platform
+    compatibility/speed/isolation remain outcomes of the USER-LAUNCHED screen.
+    Local synthetic checks46passed0.39s plus PS parser checks only. NOT DEPLOYED.
+    Cue/trap candidate revisions and received AI reviews are separate private
+    records under data/study-materials/cue-design-resolution-v2/; that draft is
+    not approved/adopted and does not close independent review or study freeze.
+
+0.19 PREVIOUS IMPLEMENTATION / NEXT-AGENT HANDOFF (2026-10-16; D-087/F-171)
     CURRENT GOAL: finish Tier0 prerequisites, then Tier1; still Tier0/unfrozen.
     User reports the four-case GLM amendment DONE and requests full architecture
     handoff plus push to main. Review below supersedes pending/launch-only status
@@ -5185,6 +5441,123 @@ D-087 | 2026-10-16 | Codex | ACTIVE,userreportscompletion/handoff/push | referen
   data/secrets and unrelated test.py. Check tests/lint/diff/credentials before push.
   No method/tool/image/budget change or study freeze is made by documentation.
 
+D-092 | 2026-10-17 | Codex | PREPARED,NOT LAUNCHED | fresh-whpx-composition-screen-v1
+  User authorizes implementing original-route profiling and candidate screening
+  as one staged LOCAL deployment, with no agent launch. Keep existing validated
+  Windows/WHPX transport, resources and fresh analysis/pristine-oracle state;
+  test task-free immutable base plus bounded payload as first candidate, not
+  WHPX RAM snapshots or a persistent shared guest. One -initrd file contains
+  two separately terminated compressed cpio archives (Linux initramfs grammar).
+  Explicit payload allowlist: episode/target,runtime/task/program and runtime
+  integrity manifest. Match canonical ELF bytes, permissions, ownership and
+  all tool/profile/wrapper content; fail on malformed/duplicate/link/private
+  overrides. No extraction on host, undeclared override or skipped integrity.
+  New single3h allowance includes setup/failures,180s export reserve, sequential
+  guests, no model/API calls, fresh output/source snapshot and preserved old
+  evidence. Repeat launch cannot reset/reissue allowance; continuation must
+  follow review. Headroom/disk gates fail rather than lowering guest memory.
+  Profile original, host composition, fresh isolation/carryover, AB/BA matched
+  performance, substantive tools+private scoring, failure/cleanup checks. Stop
+  early for unsafe results or <10%/<5s savings with preparation amortized over
+  100 episodes; require break-even<=100 and bounded peak-RSS regression. These
+  thresholds are a prospective screen, not study outcome selection or adoption.
+  Keep raw faults separate from hard faults, system paging unattributed, guest
+  kernel+unpacking combined where not identifiable, diagnostic-only timestamp
+  changes separate from uninstrumented performance. Passing screen still needs
+  affected full integration/final serving/identity review before uniform freeze.
+  Impact: new tools/route_screen, two new PS entrypoints and runbook; sealed
+  active checkout and existing evidence are untouched. No launch/commit/push.
+
+D-093 | 2026-10-17 | Codex | PREPARED REPAIR,NOT RELAUNCHED | related:D-092
+  Repair diagnostic supervisor instrumentation for actual pinned CRLF source;
+  normalize universal Python newlines only in generated diagnostic copies and
+  prove original/normalized AST equality. Keep exact verify_runtime seal=True
+  and S4 probe anchors, resource boundaries, kernel/images and uninstrumented
+  performance arms intact. Add fast early metadata compatibility preflight.
+  Add explicit reviewed continuation preserving predecessor inventory/source
+  snapshot and cumulative screen spending; never reissue/reset the3h allowance.
+  One reviewed known-error receipt binds source repair and original allowance;
+  owner/digest changes invalidate reuse. Freeze old failed output and verify it
+  at continuation/export. Reserve60s for small repair diagnostics, transparently
+  separate from85.515s prior measured attempt and from development/review time.
+  Preserve explicit worker stdout/stderr under hidden supervisor. No automatic
+  launch, API request, VM boot or original84-result campaign continuation.
+
+D-094 | 2026-10-17 | Codex | PREPARED REPAIR,NOT RELAUNCHED | related:D-092/D-093
+  Second user continuation failed after guest readiness and passed isolation
+  commands. Do not infer an owned VM leak from its unattributed global PID gate.
+  Retain owned process handle, wait bounded exit, record cleanup PID evidence and
+  fail closed for any live process/unknown exit. Preserve primary exceptions;
+  do not kill foreign processes or weaken guest/runtime isolation. Correct the
+  diagnostic post-relocation BusyBox path and short-guest memory measurement.
+  Continuation carries274.062s plus60s conservative diagnostic reservation in
+  SAME10800s screen allowance; previous84 study results and old clocks separate.
+  New review receipt freezes both failed attempts and current repaired sources.
+  User must explicitly launch; full candidate compatibility/performance pending.
+
+D-095 | 2026-10-17 | Codex | PREPARED REPAIR,NOT RELAUNCHED | related:D-092..094
+  Require explicit analysis/oracle archive roles. Analysis targets episode/target
+  and runtime/task/program; oracle target episode/target only. Both require
+  complete runtime manifest equality. Role-specific payload allowlists forbid
+  adding analysis-only target/manifest claims to oracle. Preserve all unaffected
+  filesystem bytes/metadata and compare against canonical builder output.
+  Continue from75164616f9174262aa341ef23e149230 with sealed review; reuse passed
+  original profile reports, recreate deleted input images only, retry incomplete
+  host stage. Account675.797s prior plus60s diagnostics; same10800s cap.
+  Original84 results untouched; full candidate guest validation remains pending.
+
+D-096 | 2026-10-17 | Codex | PREPARED REPAIR,NOT RELAUNCHED | related:D-095
+  Fourth failure is an incorrect analysis-only target-path assumption in a host
+  diagnostic command, not evidence that oracle should gain /task/program.
+  Hash supported /work/program for both roles; assert immutable analysis copy
+  agrees and oracle immutable copy absent. Preserve protected runtime/layouts.
+  Reuse verified completed profile and host parity; recover deleted bases with
+  exact recorded identity equality, charging rebuilds. Retry incomplete fresh
+  isolation with all4 fresh guests, retaining previous partial checks/failure.
+  Carry1058.484s plus60s diagnostics; SAME10800s screening allowance. No launch
+  by repair agent, no model/API call, no change to original study84 results.
+
+D-097 | 2026-10-17 | Codex | PREPARED,NOT LAUNCHED | candidate-route-integration-v1
+  Accept passed screen evidence for bounded full route qualification; record new
+  environment identity in sealed candidate-v1 plan. Candidate NOT adopted until
+  affected full integration and final model-serving validation are reviewed.
+  Preserve old screen1862.484s charge and original84/100 study outcomes/budgets.
+  New100case technical allowance10800s/180reserve, zeroAPI, no old episode reuse.
+  New configuration/episode IDs preserve existingv1 calibration bytes and paired
+  live oracle path. One episode at a time, max2guests (4+1GiB);6GiB headroom
+  preclaim. Exact role-base hashes must equal screened base hashes. No VM-state
+  reuse, credentials/answer leakage, relaxed isolation or tool downgrades.
+  Cuev2 remains rejected/unapproved; do not describe v1 route check as revised
+  design acceptance/final Tier1 readiness. All remaining study gates stay open.
+  Source/config/ELF/contract/tokenizer/old-clock/source snapshots sealed; never
+  silently adopt draftdesigns, replay failed partial episodes or reset allowance.
+  Runbook docs/tier0_candidate_integration.md; agent prepares/tests only.
+
+D-098 | 2026-10-17 | Codex | PREPARED REPAIR,NOT RELAUNCHED | related:D-097
+  Fix pre-episode bare-Git dependency by pinning absolute executable/hash/commit
+  in preparation and checking before allowance claim; worker reads sealed commit.
+  Do not restore arbitrary inherited environment/secrets or weaken isolation.
+  Same100 unattempted assignments under new parent-linked configuration identity.
+  Reviewed continuation only from exactfailed dd068...; freezes source/evidence,
+  rejects prior VM/episode execution/other causes/allowance tampering. Charge
+  prior133.25s plus60s conservative diagnostics, same10800s cap, no auto-replay.
+  No repair launch; new explicit PS command in runbook. Existing84results and
+  screening clocks preserved; no revised cue approval/Tier1 readiness invented.
+
+D-099 | 2026-10-17 | Codex | VERIFIED100;SERVING PREPARED/BLOCKED
+  Accept complete frozen-v1 candidate route qualification with scope/identity/
+  accounting/history intact, no pooling into old84. Final adoption waits exact
+  serving evidence+review; revised designs/eligibility/stats/freeze still open.
+  User authorizes bounded current2profile model serving, new5400s/60request/
+  600000reported+reservedtoken cap, no retry/fallback. Persist request/context
+  reservation before send; settle only known usage/unsent status. Reasoning
+  remains subset of completion. Pin counter/provider/profile and environment.
+  Explicit internal supervisor worker+namespace supports separate serving ledger;
+  completed100 retains its original source snapshot, not revised code identity.
+  Auto-review rejected NVIDIA launch pending explicit payload/destination user
+  approval. Do not bypass or report running. Main push publishes source/docs,
+  never ignored private evidence/credentials. Handoff in0.27/runbooks.
+
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -8782,6 +9155,142 @@ F-172 | 2026-10-16 | Codex | related:D-087/handoff publication validation
   Completed run used its pre-commit sealed source snapshot; do not retroactively
   claim it executed from the subsequent publication commit instead.
 
+F-177 | 2026-10-17 | Codex | related:D-092/route-screen implementation only
+  Tiny synthetic newc archives/control tests46passed in0.39s; PS syntax passed.
+  Coverage: complete filesystem composition parity, task-free base, exact
+  target/manifest matching, duplicate/traversal/link/permission/corruption/
+  truncated/signed-header rejection, base tamper, deadline reserve, cleanup
+  boundaries, stage-failure completion, preparation+memory performance gate,
+  missing paging not zero. First pytest invocation hit the restricted default
+  Windows TEMP; rerun used a fresh data/route-screen-unit-<ID> --basetemp.
+  Tests launched no real VM, profile/screen, provider request or download.
+  Outputs/ETA/performance are pending USER launch, not measured candidate gains.
+  Exact command/runbook docs/tier0_route_screen.md. Existing84 result files,
+  source/config/image pins and old clocks are verified again at actual launch
+  and export; no old failure is rescued or result relabelled by these tests.
+
+F-178 | 2026-10-17 | Codex | related:D-093/route-screen first failure and repair
+  Attemptf2238be075af4b66b074338e8bd3daef reachedprofile_original at42.8s,
+  failed82.3s, endedworker84.2s; supervisor85.515s includes export/tail. No
+  VM_START event or guest startup occurred. Original image-build profiling
+  remains:39.438s total, gzip reads6.309s/writes32.708s, raw reads0.124s/writes
+  0.205s. These are one cached host sample, not candidate speed evidence.
+  Byte inspection: both pinned vm_guest.py blobs SHA2562850ff77419b14ba11bbbc
+  085834567b7e92ddf4273444b5be3880af8fa2f9b1 contain82 CRLF, zero CRCRLF;
+  initial tool display made them look doubled. Unknown-anchor match is fixed.
+  Actual metadata-only repair check passed both roles in0.234s;58 tests passed
+  including newline variants, unchanged security requirement, prior-spend
+  carryforward and changed evidence/allowance/source rejection. No full image
+  decompression/build/boot, new model request or screening relaunch performed.
+  Failed source/reports/budget receipts are sealed by CONTINUATION_REVIEW.json;
+  user must run explicit reviewed continuation command, not clear launch guards.
+
+F-179 | 2026-10-17 | Codex | related:D-094/second route-screen failure
+  a9f7d9aa03d54d45ba81a7c5baeac7bb: VM_START230.1s, READY269.1s,
+  startup38.984s; S4 and private-path/network commands passed. Cleanup gate
+  failed269.6s; worker272.5s, supervisor274.062s cumulative. No PID was logged
+  by old cleanup gate; exact original cause remains unproven. Later host query
+  found no QEMU. Tiny non-VM child-exit inventory check did not reproduce issue.
+  Console proves /bin/busybox missing after boot-relocate; relocated timestamp
+  path corrected to /guestroot/bin/busybox. Memory peak0 was an unsampled short
+  guest, not a measured zero-use VM; synchronous readiness sample added.
+  Synthetic66 tests0.84s include cleanup live/foreign PID refusal, timeout/query
+  failures, original error preservation, relocation path and chained accounting/
+  ancestor tamper checks. Actual both-role metadata check0.219s passed; zeroVM/API.
+  New receipt: data/tier0-route-screen-cleanup-diagnostics-20261017/
+  CONTINUATION_REVIEW.json. Remaining10465.938s before unchanged export reserve.
+  Continuation prepared only; do not report completed profiling or candidate gain.
+
+F-180 | 2026-10-17 | Codex | related:D-095/role-specific composition repair
+  Attempt75164616f9174262aa341ef23e149230: profile_original complete517.5s,
+  both roles S4/extra private-path-network and owned cleanup passed. Analysis
+  host parity29853entries on cal-tech-005/001 passed; oracle rejected672.5s;
+  terminal supervisor675.797s cumulative. No new candidate guest boot occurred.
+  Actual pinned oracle inspection1.172s: episode/target present, runtime/task/
+  program absent, manifest1482entries with no task/program. Composer had assumed
+  both declared targets for both roles; this was our schema error, not an oracle
+  corruption or isolation failure. Explicit role-specific schema now checked.
+  Small actual oracle composition parity passed3209 filesystem entries13.718s
+  using existing cal-tech-001 ELF and canonical builder, zeroVM/API. Generated
+  diagnostic images retained with size/hash inventory in private report for now.
+  Synthetic89 tests1.19s plus Ruff/PS syntax passed. Actual analysis host parity
+  remains prior-version evidence; affected full host/candidate checks still run.
+  Reuse original profile reports with frozen hashes; regenerate deleted canonical
+  images without redoing guest boots. Review receipt seals all3 failed attempts.
+  Current receipt reserves60s additional repair diagnostics, total735.797s,
+  residual10064.203s including180s export reserve. No launch by repair agent.
+
+F-181 | 2026-10-17 | Codex | related:D-096/oracle work-copy identity repair
+  ec9f579df3ea45d1867f90460b8578cd: profile reused796.5s, host composition
+  completed970.0s. Analysis guests ready1007.4/1046.1s closed cleanly; first
+  oracle ready1054.4s, closed1055.3s. Hash probe failed1055.4s at /task/program;
+  supervisor1058.484s cumulative. Both-role host parity passed; fresh isolation
+  incomplete and never promoted to passed. Candidate not adopted/performance
+  not yet measured; remaining gates unchanged. Old84 study episodes untouched.
+  Source review: LinuxSandbox copies selected ELF to /work/program for requests;
+  GuestOracle runs ./program. Hash that public copy, retain analysis immutable
+  equality and oracle-path absence assertions. Neighboring benchmark/functional/
+  oracle submission commands reviewed; no other common /task/program assumption.
+  Local96tests1.40s pass; role probe code executed on separate small filesystem
+  fixtures; full4-branch isolation control flow tested with fake guest transport;
+  restore-base equality and nested profile/accounting covered. Ruff/PS pass.
+  This proves offline behavior, not new VM success. No repair VM/API launch.
+  New private receipt under tier0-route-screen-work-target-diagnostics-20261017;
+  total1118.484s includes60s conservative reservation, remaining9681.516s with
+  180s export reserve inside it. All prior failures/evidence stay frozen.
+
+F-182 | 2026-10-17 | Codex | related:D-097/candidate screen review and integration prep
+  Screen d805afff23e84107aebf9a7a43243cf9 completed all6stages without final
+  errors/cleanup failures; old84results preserved. Cumulative1862.484s includes
+  prior1118.484s, actual latest744.0s. Prior failures preserved, not relabelled.
+  Original sequential role-pair84.859s; candidate44.5785s plus61.969s one-time
+  preparation amortized100 =>45.19819s,46.7373%saving, break-even2episodes.
+  PeakQEMUrss original5366075392 vscandidate5374509056bytes; memory gate passed.
+  Review recomputes prospective thresholds, checks functional/cleanup/source/
+  original evidence hashes. Candidate eligible for FULL VALIDATION, not adopted;
+  screen sample too small for failure-rate/representative speed claims.
+  New explicit100case plan reuses only frozen90ELF corpus; newIDs disjoint from
+  historical manifest. No revised cue approval invented. Independent v2 review
+  rejectedalgorithm traps; design/canonical rebuild/review gates remain open.
+  Local113 tests7.31s, including all100actual harness/scoring/checkpoint/merge
+  paths with fake VM transports, plus11 existing tests1.84s. Ruff/PS parser pass.
+  Prepared plan7.23s read-only review, no VM/API/deployment launched. Actual
+  candidate paired memory/performance, full live100 and serving remain pending.
+  Newallowance created only on userdeploy under tier0-candidate-integration/runs/.
+  See private plan/review and docs/tier0_candidate_integration.md for commands,
+  budgets/resource gates, evidence retention and no-automatic-replay behavior.
+
+F-183 | 2026-10-17 | Codex | related:D-098/pre-episode Git failure and repair
+  dd068d6631264a7db351807def1638e8: analysis base complete118.6s, oracle131s;
+  failed at subprocess.check_output(['git','rev-parse','HEAD']) before VM_START.
+  Supervisor133.25s retained; summary0/100, no cleanup errors. Minimal worker
+  environment omitted PATH; Git installed outside default executable search.
+  Corrected host metadata dependency, not guest packaging/protocol failure.
+  Git absolute D:/Git/cmd/git.EXE with SHA/commit pinned; real tiny restricted-
+  env subprocess succeeded (PATH absent), zeroVM/API. Worker now uses sealed
+  Git commit. Other host child launches use pinned Python/QEMU or Windows system
+  executables; guest tool PATH remains curated and unchanged.
+  Local122tests7.45s cover full100 unit-transport harness flow, Git resolution,
+  no-worker-Git path, prior spending/ownership/evidence/VM-start refusal. Ruff/PS
+  parsing pass. Sealed repair plan and frozen original plan under candidate-
+  git-repair-v1. Read-only full pin/continuation check passed without ledger write.
+  Prepared193.25s cumulative charge includes60s reservation;10606.75s residual
+  includes180s export reserve. Not relaunched; all100 remain unattempted.
+
+F-184 | 2026-10-17 | Codex | related:D-099/verified candidate100 and serving prep
+  bac3c1beb61044d28907418bb965a063:100results/checkpoints/messages/costs audited,
+  200S4/cleanup guest proofs,200submissions,90carrier exposures,50scriptedcorrect
+  and50non-success. Strict merge/metrics equal saved output; same adapter all
+  cells. Plan/source snapshots/assets/oldledger/history/base proofs passed.
+  Review22.75s. Latest4845.015s,cumulative5038.265s. Mean47.345s/case; no matched
+  full-workload speedup or broad reliability estimate. Development failures stay
+  preserved. Cuev2 excluded, candidate not adopted, no Tier1/capability claim.
+  Prepared serving exact2current profiles and pinned counters/serialization,
+  clean B0, actual model tool/submission/oracle path; no live outcome yet.
+  Local128tests7.80s incl API writeahead/unknown/unsent/limit refusal; Ruff/PS
+  parser passed. Auto-review rejected actual launch pending explicit NVIDIA
+  payload/destination approval. No serving allowance/PID/worker/API call yet.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -8915,6 +9424,14 @@ I-027 | 2026-10-16 | Codex | related:F-171/calibration notes limitation
       rerunning scored failures or post-outcome scaffold selection. Value: clarify
       memory mechanism limitations; cost: offline review, live followup only under
       separate approved plan. Status: optional diagnostic idea, not Tier1 gate.
+I-028 | 2026-10-17 | Codex | optional-after-readiness | immutable role-base cache
+      Consider content-addressed read-only HOST base reuse across campaigns only
+      if measured repeated-preparation cost justifies ~1.1GBdisk. Fresh guest RAM,
+      working files/processes and private oracle separation remain mandatory.
+      Require exact role SHA/inventory/permission and tamper failure checks before
+      use. Value is base-preparation savings only, not measured startup savings.
+      Runtime estimate pending separate bounded plan; not implemented/adopted.
+      Do not delay serving/design/eligibility/statistical/freeze gates for this.
 (Add ideas here freely; promote to a Decision only when committed.)
 
 ---------------------------------------------------------------------
