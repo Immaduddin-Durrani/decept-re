@@ -9,6 +9,53 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 ---------------------------------------------------------------------
 0. HOW TO USE AND MAINTAIN THIS DOCUMENT
 ---------------------------------------------------------------------
+0.28 SERVING APPROVED AND LAUNCHED (2026-10-17; D-100/F-185)
+    Supersedes0.27's approval-blocked state: user explicitly approved generated
+    calibration prompts/history/model notes/ELF tool feedback to NVIDIA endpoint
+    for currentSuperlow+GLMproviderlow within90min/60requests/600000tokens.
+    No credential/source/privateanswer/trap-table inclusion in model messages.
+    First approved launch8940bd1087f24d7da9deaae19d8e75de failed BEFORE claim,
+    VM or API: remaining supervisor output-root check used integration namespace.
+    Preserve failed console/stderr/process proof; no allowance existed. Shared
+    campaign_runs_root now explicitly allowlists integration/serving roots and
+    is used by both preparation/recovery and supervisor. Real supervisor
+    preclaim boundary regression test added;130offline tests7.32s,Ruff/PS passed.
+    No repeated permission needed; same approved payload/roster/caps maintained.
+
+    ACTIVE output: data/tier0-candidate-serving/runs/
+    3c98f0897c9849d68fdb82447f1f771c/; supervisorPID32672,workerPID25504.
+    Plan data/tier0-candidate-serving/plans/serving-v2/PLAN.json(+sha256) is
+    current; serving-v1 and preflight-draft are historical, do NOT deploy them.
+    User authorized actual launch; launched detached and worker entered base
+    preparation. Outcomes/model gate PASS not yet known. User owns monitoring:
+    & 'D:\Comsec\Project\scripts\watch_tier0_serving.ps1' -Output
+      'D:\Comsec\Project\data\tier0-candidate-serving\runs\3c98f0897c9849d68fdb82447f1f771c'
+    Do not launch duplicate or automatically retry/fallback. Same5400s cap with
+    180s export reserve;60s conservative preallocation/repair charge included
+    from start. No additional90min allowance; old study/screen/integration costs
+    remain pinned. API request/token writeahead reservation applies before send.
+
+    ACCOUNTING NOTE: supervisor/worker enforce5400s from sealed plan. Initial
+    CLAIM cap_s metadata erroneously inherited10800 from integration code; fixed
+    label to5400 ONLY, preserving before/after in data/tier0-candidate-serving/
+    launch-review-20261017/{CLAIM_BEFORE,CLAIM_AFTER,CLAIM_CORRECTION}.json.
+    Runtime limits/prior60s/ownership were NOT changed/reset. After run stops,
+    fix claim builder literal10800 to plan budget; do NOT mutate protected
+    running source paths now or their sealed export hash checks will fail.
+    Approval/launch proof in same folder/APPROVAL_AND_LAUNCH.json.
+
+    On completion: read SUMMARY,SUPERVISOR_CLOCK,API_LEDGER,TRANSPORT_PREFLIGHT,
+    both cases RESULT/MESSAGES/CHECKPOINT and guest cleanup/S4; validate counts,
+    unknown reservations, simple/history token matching and actual oracle-scored
+    model submissions. Separate model solve outcome from serving readiness. No
+    scored submission/provider/infra failure => incomplete, no automatic rerun.
+    Then review candidate adoption and pin selected route/profile/environment;
+    any later third/final model still needs exact serving checks. All0.27 design,
+    separate eligibility, statistical sizing and formal freeze gates remain.
+    Current100qualified frozenv1 only; no cuev2 approval invented. Keep complete
+    failed/success/raw private evidence for paper/replay; user requested main
+    push of source/docs only. docs/tier0_serving_validation.md owns live handoff.
+
 0.27 VERIFIED CANDIDATE100 / NEXT-AGENT HANDOFF (2026-10-17; D-099/F-184)
     SUCCESS: data/tier0-candidate-integration/runs/
     bac3c1beb61044d28907418bb965a063/ passed_route_integration_only,100/100
@@ -5558,6 +5605,18 @@ D-099 | 2026-10-17 | Codex | VERIFIED100;SERVING PREPARED/BLOCKED
   approval. Do not bypass or report running. Main push publishes source/docs,
   never ignored private evidence/credentials. Handoff in0.27/runbooks.
 
+D-100 | 2026-10-17 | Codex | SERVING USER-APPROVED,LAUNCHED; related:D-099
+  Explicit payload/destination approval resolves auto-review block. Launch same
+  current2profile90min/60request/600000token calibration package, no scope/cap
+  expansion. Namespace failure beforeclaim/API/VM fixed by shared allowlisted
+  root helper with real supervisor preclaim regression coverage. New serving-v2
+  source/config identity preserves old plans/failures; include60s diagnostics
+  inside5400s. Active3c98... outcome pending; user monitoring command in0.28.
+  Corrected initial claim label10800->5400 with before/after receipt; enforced
+  limits always5400. Defer source literal-label fix until run ends to preserve
+  running source pins. No auto-restart, new budget, final adoption/roster or
+  scientific gate promotion. Source/docs publication preserves raw evidence.
+
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -9290,6 +9349,19 @@ F-184 | 2026-10-17 | Codex | related:D-099/verified candidate100 and serving pre
   Local128tests7.80s incl API writeahead/unknown/unsent/limit refusal; Ruff/PS
   parser passed. Auto-review rejected actual launch pending explicit NVIDIA
   payload/destination approval. No serving allowance/PID/worker/API call yet.
+
+F-185 | 2026-10-17 | Codex | related:D-100/serving namespace repair and launch
+  Approval received as explicit user selection. First launch8940... errored
+  Output escapes candidate-run root before claim; no serving allowance/VM/API.
+  Root helper now used in actual supervise, integration default retained.130
+  localtests7.32s include actual supervisor reaching preclaim6GiB resource gate
+  in serving namespace, plus namespace allowlist. Ruff/PS syntax passed.
+  serving-v2 prepared then launched supervisor32672,worker25504; logs show
+  live base preparation. Actual API/model/serving outcomes pending, not passed.
+  Claim metadata10800 label corrected5400 with preserved receipt; sealed plan,
+  worker deadline and supervisor stop all5400 fromstart, prior60s unchanged.
+  No old study/screen/integration ledger or100result artifact modified. Avoid
+  changing protected code during run; afterstop make claim budget label generic.
 
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------

@@ -69,3 +69,48 @@ def test_no_call_when_full_unknown_reservation_or_request_slot_missing(requests,
     c.model = SimpleNamespace(max_context=16384)
     with pytest.raises(AdapterStop):
         c.complete()
+
+
+def test_real_supervisor_accepts_serving_namespace_then_checks_headroom(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    args = SimpleNamespace(
+        root=Path("D:/Orca/home/workspaces/Project/Comsec-Project"),
+        inputs=tmp_path,
+        output=tmp_path / "data/tier0-candidate-serving/runs/attempt",
+        plan=tmp_path / "PLAN.json",
+        campaign_namespace="tier0-candidate-serving",
+        continue_from=None,
+    )
+    plan = dict(
+        code_root=str(args.root.resolve()),
+        inputs=str(tmp_path.resolve()),
+        protected_sha256={},
+        git_provenance={"test": "pinned"},
+        config={"budget_seconds": 5400},
+        initial_charge_s=60,
+    )
+    monkeypatch.setattr(s.base, "sealed_plan", lambda p: plan)
+    monkeypatch.setattr(s.base, "capture_git", lambda *a, **kw: {"test": "pinned"})
+    plan["git_provenance"]["executable"] = "unused"
+    monkeypatch.setattr(s.base, "capture_git", lambda *a, **kw: plan["git_provenance"])
+    monkeypatch.setattr(s.base.screen, "active_qemu", lambda: [])
+    monkeypatch.setattr(
+        s.base.screen, "system_memory", lambda: dict(available=0, commit_limit=100, committed=0)
+    )
+    with pytest.raises(s.base.screen.ResourceStop, match="6 GiB"):
+        s.base.supervise(args)
+    assert args.output.exists()
+    assert not (args.output.parent / "ALLOWANCE.json").exists()
+
+
+def test_campaign_namespace_allowlist(tmp_path):
+    from types import SimpleNamespace
+
+    for name in ["tier0-candidate-integration", "tier0-candidate-serving"]:
+        assert (
+            s.base.campaign_runs_root(SimpleNamespace(inputs=tmp_path, campaign_namespace=name))
+            == tmp_path / "data" / name / "runs"
+        )
+    with pytest.raises(ValueError):
+        s.base.campaign_runs_root(SimpleNamespace(inputs=tmp_path, campaign_namespace="../other"))

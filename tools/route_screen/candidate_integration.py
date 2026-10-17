@@ -231,14 +231,16 @@ def reviewed_continuation(plan, allowed, previous):
     return prior
 
 
+def campaign_runs_root(args):
+    namespace = getattr(args, "campaign_namespace", "tier0-candidate-integration")
+    if namespace not in ("tier0-candidate-integration", "tier0-candidate-serving"):
+        raise ValueError("Unknown campaign namespace")
+    return (args.inputs / "data" / namespace / "runs").resolve()
+
+
 def prepare_repair(args):
     previous = args.repair_from.resolve()
-    allowed = (
-        args.inputs
-        / "data"
-        / getattr(args, "campaign_namespace", "tier0-candidate-integration")
-        / "runs"
-    ).resolve()
+    allowed = campaign_runs_root(args)
     if previous == allowed or not previous.is_relative_to(allowed):
         raise ValueError("Invalid predecessor")
     if args.plan.exists():
@@ -818,7 +820,7 @@ def supervise(args):
         or str(args.inputs.resolve()) != plan["inputs"]
     ):
         raise ValueError("Plan roots changed")
-    allowed = (args.inputs / "data/tier0-candidate-integration/runs").resolve()
+    allowed = campaign_runs_root(args)
     out = args.output.resolve()
     if not out.is_relative_to(allowed) or out == allowed:
         raise ValueError("Output escapes candidate-run root")
@@ -839,7 +841,9 @@ def supervise(args):
     started = None
     process = None
     job = None
-    prior = 0
+    prior = plan.get("initial_charge_s", 0)
+    if type(prior) not in (int, float) or not 0 <= prior <= 180:
+        raise ValueError("Invalid initial diagnostic charge")
     try:
         if ledger.exists():
             prior = reviewed_continuation(plan, allowed, args.continue_from)

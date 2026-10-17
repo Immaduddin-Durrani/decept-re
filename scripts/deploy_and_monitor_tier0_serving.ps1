@@ -1,4 +1,4 @@
-param([string]$Plan='D:\Comsec\Project\data\tier0-candidate-serving\plans\serving-v1\PLAN.json',[string]$Output,[switch]$NoWatch)
+param([string]$Plan='D:\Comsec\Project\data\tier0-candidate-serving\plans\serving-v2\PLAN.json',[string]$Output,[switch]$NoWatch)
 $ErrorActionPreference='Stop'
 $planPath=(Resolve-Path -LiteralPath $Plan).Path
 $p=Get-Content -LiteralPath $planPath -Raw | ConvertFrom-Json

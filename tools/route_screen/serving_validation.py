@@ -153,8 +153,13 @@ def prepare(args):
         )
         for (label, effort, cfg, cell), spec in zip(built, profiles)
     ]
+    aborted = args.inputs / "data/tier0-candidate-serving/runs/8940bd1087f24d7da9deaae19d8e75de"
+    if aborted.exists():
+        files.update({str(p): base.SHA(p) for p in aborted.rglob("*") if p.is_file()})
     plan = dict(
         version=VERSION,
+        initial_charge_s=60,
+        initial_charge_note="Conservative preallocation namespace failure and local diagnostic reservation; no request/VM was sent; included within original90min cap",
         scope="current-two-profile-serving-calibration-only",
         config=dict(budget_seconds=5400, export_reserve_seconds=180),
         limits=originals,

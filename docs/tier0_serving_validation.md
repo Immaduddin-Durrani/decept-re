@@ -1,3 +1,23 @@
+# Approved and launched — 2026-10-17
+
+User explicitly approved the NVIDIA payload/destination and stated limits. The earlier approval block below is resolved. **Active output:** `data/tier0-candidate-serving/runs/3c98f0897c9849d68fdb82447f1f771c/`; supervisor PID32672, worker PID25504. Actual results remain pending. Use only actual output/summary to determine terminal state; PID alone is not proof of continued execution.
+
+Monitor:
+
+```powershell
+& 'D:\Comsec\Project\scripts\watch_tier0_serving.ps1' -Output 'D:\Comsec\Project\data\tier0-candidate-serving\runs\3c98f0897c9849d68fdb82447f1f771c'
+```
+
+Do not deploy again. Latest sealed plan is **serving-v2**; serving-v1/preflight-draft are historical. First approved launch `8940bd1087f24d7da9deaae19d8e75de` failed BEFORE allowance/API/VM because the supervisor still used the integration output root. Fixed with a shared explicit allowlisted campaign-root helper;130offline tests7.32s, Ruff/PS syntax pass, including exercising the real serving supervisor through its preclaim headroom boundary with mocked resources. No bypass or expanded payload/model/budget.
+
+New plan includes a conservative60s prelaunch/diagnostic charge inside the same90min cap. Original study/screen/integration ledgers and failed prelaunch evidence remain pinned. Supervisor/worker use5400s from the sealed plan from start. Initial CLAIM metadata inherited an incorrect10800 label; corrected to5400 with immutable before/after evidence in `data/tier0-candidate-serving/launch-review-20261017/`. No enforcement, elapsed/prior charge or allocation was reset. After this run ends, fix the literal10800 in the shared supervisor's claim-record builder to read plan config; do NOT modify protected running sources before export.
+
+Current source snapshots and all per-case requests, unknown-usage reservations, fitted history/tool feedback, checkpoints, private oracle records and errors must be kept. The current130test publication is a later source update; it does not replace earlier completed100 source provenance. Final serving/adoption outcomes are pending; do not claim eligibility, approved cuev2 or Tier1 readiness.
+
+Earlier preparation details follow as dated history; current launch information above supersedes blocked/not-running status below.
+
+---
+
 # Current two-profile serving validation — 2026-10-17
 
 **Prepared and tested; NOT LAUNCHED.** Automatic approval review rejected launch pending explicit user approval of generated calibration payload and NVIDIA destination. User has been asked; do not bypass rejection or report running. No serving PID/output/allowance exists yet.
