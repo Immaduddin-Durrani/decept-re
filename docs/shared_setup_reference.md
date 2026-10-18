@@ -1,6 +1,6 @@
 # Current shared setup reference v2 — 2026-10-18
 
-**Latest proposed study target:** Ultra550B + GLM5.3Flash + Step5Preview, with Super moved to a possible Tier 2 extension. This is conditional on Ultra's exact profile/tokenizer/full serving and all models' predeclared clean eligibility. The immutable v2 reference deliberately retains the actually validated Super/Flash/Step5 baseline; it does not claim Ultra passed. A validated swap needs a new versioned reference. No additional run is launched or authorized by this note.
+**Latest decision (D-107):** retain Super120B low + GLM5.3Flash provider-low + Step5 provider-default for the provisional Tier 1 roster. The user withdrew the Ultra swap. Reference v2 already matches; no new lock or serving replay is needed. All three passed serving, but separate clean-program eligibility is pending. Conditional Tier 2 additions are Ultra550B, LagunaXS2.1 and GPT-OSS20B. No new run or budget change is authorized here.
 
 All three provisional candidates now passed full serving: **Nemotron Super low, GLM-5.3-Flash provider-low and Step 5 Preview provider-default**. Clean-program eligibility is pending; the study remains unfrozen.
 
@@ -10,7 +10,7 @@ V2 explicitly supersedes two changed live orchestration pins, adds Step 5 exact 
 
 Step 5 passed seven steps and one accepted submission; original accounting ends at 435.641 seconds, nine requests and 17,170 tokens. Both probes were reused and the 6 GiB physical/commit gate retained. Nano and Laguna later passed unchanged requests; Nano's provider-capacity error is now classified with bounded redacted details, while Laguna's original cause remains unknown. Historical failures and unknown reserves remain preserved. See [completion, recovery and next steps](D:/Comsec/Project/docs/tier0_step5_serving.md).
 
-Still needed: revised cue/trap review, canonical builds/blinded ratings and affected integration; predeclared clean eligibility and final roster selection; statistical coverage/sizing/stopping; final study pin, readiness/freeze and fresh workload authorization. The current three are not asserted to be the strongest three. The user is considering strongest eligible models for Tier 1 and broader diversity in Tier 2; settle the selection rule before testing cue effects.
+Still needed: revised cue/trap review, canonical builds/blinded ratings and affected integration; predeclared clean eligibility and final roster selection; statistical coverage/sizing/stopping; final study pin, readiness/freeze and fresh workload authorization. The current three are not asserted to be the strongest three. The user retained Super/Flash/Step5; apply predeclared clean eligibility before freezing this roster and testing cue effects.
 
 ## Historical v1 reference below (superseded status, retained for provenance)
 

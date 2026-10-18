@@ -10,6 +10,21 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 0. HOW TO USE AND MAINTAIN THIS DOCUMENT
 ---------------------------------------------------------------------
 
+0.35 ROSTER RECONFIRMED: KEEP SUPER (2026-10-18; D-107)
+    User withdrew proposedUltra-forSuper swap. Current provisionalTier1 roster:
+    Nemotron3Super120Blow + GLM5.3Flashproviderlow + Step5providerdefault.
+    All3passed fullserving; SEPARATE predeclared clean-program eligibility is
+    stillPENDING for all3. Earlier calibration/serving is not that eligibility.
+    Existing609pin referencev2 matches this roster;no newlock or serving replay
+    needed. Supersedes Ultra target discussion in0.34/docs;preserve oldevidence.
+    No new model/API/VM calls or budget changes. Tier1 remains UNFROZEN.
+    ConditionalTier2six-model proposal:retain these3,considerUltra550B,LagunaXS2.1,
+    GPTOSS20B additions after cost/precision review,exactserving/eligibility.
+    No Ultra qualification needed beforeTier1 unless roster changes again.
+    Remaining clue/trap/ratings/revisedbuild/integration,cleaneligibility,
+    statistics/sizing/stopping,readiness/freeze andworkloadauthorization gates
+    in0.34 remain. No Tier1launch authorized by roster reconfirmation.
+
 0.34 STEP5 SERVING PASSED / RECOVERED ENDPOINTS / HANDOFF (2026-10-18; D-106/F-191-192)
     SUPERSEDES pending Step5/endpoint status in 0.33; historical observations stay.
     LATEST ROSTER DISCUSSION: user proposes Ultra inTier1,Super inTier2.
@@ -6011,6 +6026,12 @@ D-106 | 2026-10-18 | Codex | STEP5 SERVING / PRESERVE BUDGETS / VERSIONED REFERE
   Record as conditionaltarget pendingUltra exactprofile/serving and all3clean
   eligibility,not operationalsubstitution or validatednewlock. Keepv2baseline.
 
+D-107 | 2026-10-18 | User/Codex | KEEP VALIDATED SUPER/FLASH/STEP5 ROSTER
+  User withdrew Ultra swap;retain all3servingvalidated candidates andv2reference.
+  Correct eligibility distinction:separatepredeclared clean-program checks still
+  pending,not completed by serving/calibration. No newrun/budget or evidence edits.
+  Tier2 additions revert to conditionalUltra/Laguna/GPTOSS shortlist;see0.35.
+
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -9970,6 +9991,8 @@ I-028 | 2026-10-17 | Codex | optional-after-readiness | immutable role-base cach
 
 ---------------------------------------------------------------------
 I-029 | 2026-10-18 | User/Codex | proposed Tier2 six-model extension
+      SUPERSEDING D-107:Super staysTier1 withFlash/Step5;conditional additions
+      revert toUltra550B,LagunaXS2.1,GPTOSS20B. All eligibility remains pending.
       LATEST:if Ultra replacesSuper inTier1 aftervalidation, additions become
       Super120B,LagunaXS2.1,GPTOSS20B. Earlier shortlist below is superseded
       conditionally;do not countUltra twice or assume its fullservingpassed.
