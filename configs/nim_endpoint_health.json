@@ -1,0 +1,19 @@
+{
+  "version": "nim-endpoint-health-v1",
+  "catalogue_checked_date": "2026-10-18",
+  "catalogue_source": "https://build.nvidia.com/models?api-key=false&label=Chat",
+  "scope": "Curated candidate families; discover exact API IDs at run time. Not an exhaustive semantic classification of /models.",
+  "families": [
+    "nemotron-3.5-super-vl", "step-5", "deepseek-v4.1-flash",
+    "glm-5.3", "nemotron-3.5-lightning", "muse-glimmer", "laguna-xs",
+    "diffusiongemma", "nemotron-3-ultra", "nemotron-3-nano-omni",
+    "gemma-4-31b", "nemotron-3-super", "gpt-oss-20b"
+  ],
+  "notes": [
+    "NVIDIA catalogue advertised these candidate families as Free Endpoint when checked; account entitlement/quotas and current pricing are not established by /models or a successful response.",
+    "Catalogue glm-5-3 was marked Deprecation in11d on2026-10-18; preserve as a dated observation, never a live countdown.",
+    "Catalogue slugs differ from API IDs: GLM uses dots; Poolside API documentation uses laguna-xs-2-1. Resolve exact IDs, do not guess or silently substitute versions.",
+    "A generic arithmetic stream probe does not establish open-weight licensing, native tools, study protocol compatibility, coding capability or eligibility.",
+    "No benchmark ranking or third-party performance claims have been imported."
+  ]
+}

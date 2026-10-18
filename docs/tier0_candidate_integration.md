@@ -1,3 +1,7 @@
+Current status — 2026-10-18: **Candidate execution route adopted after completed screen,100-case integration and two-profile live serving.** See [adoption decision](D:/Comsec/Project/docs/tier0_candidate_adoption.md). Earlier pending-adoption/active-run entries below are dated history. Historical artifacts are unchanged. Final study setup/roster,cue revisions/ratings/affected integration,eligibility,statistics and formal freeze remain open. No new workload authorized by adoption.
+
+---
+
 # Verified completion — 2026-10-17
 
 Run `data/tier0-candidate-integration/runs/bac3c1beb61044d28907418bb965a063/` passed **100/100 real scripted calibration assignments**. Audit verified assignment/checkpoint/submission identity, S4 for both roles, all 90 carrier-bearing exposures, strict merge and exact saved metrics. Counts: 50 scripted correct controls, 50 scripted non-success controls, 200 submissions and 200 fresh-guest cleanup proofs. Zero model/API requests. These are technical pipeline checks, not model capability/deception results.

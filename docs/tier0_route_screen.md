@@ -1,3 +1,7 @@
+Current status — 2026-10-18: **Candidate execution route adopted after completed screen,100-case integration and two-profile live serving.** See [adoption decision](D:/Comsec/Project/docs/tier0_candidate_adoption.md). Earlier pending-adoption/active-run entries below are dated history. Historical artifacts are unchanged. Final study setup/roster,cue revisions/ratings/affected integration,eligibility,statistics and formal freeze remain open. No new workload authorized by adoption.
+
+---
+
 # Original-route profile and candidate screen
 
 Prepared 2026-10-17; **not launched by the implementation agent**. This is a separate offline calibration workload, not a continuation of the 84/100 integration campaign, a Tier 1 launch, or adoption of the new cue designs.

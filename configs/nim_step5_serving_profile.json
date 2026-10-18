@@ -1,0 +1,67 @@
+{
+  "version": "step5-serving-profile-v1",
+  "entry": {
+    "model_id": "stepfun-ai/step-5-preview",
+    "license": "StepFun Model License1.0; NVIDIA hosted derivative terms apply",
+    "counter_kind": "step5-jinja",
+    "tokenizer_directory": "data/nim-local-linux/assets/candidate-tokenizers/Step-5-Preview-364b3b03fed2",
+    "tokenizer": {
+      "repository": "stepfun-ai/Step-5-Preview",
+      "revision": "364b3b03fed2477aa0953fe855a2c4c8c48ee3cc",
+      "files": {
+        "tokenizer.json": "b564c620eb77fa11d0926011c2202347d6cfc358d79724ee04ae7007e13636f0",
+        "tokenizer_config.json": "78202af487f4d4360e8d15cb0506d60718f8599770599c6f28f7f1fa045a591f",
+        "chat_template.jinja": "9d459a466e9648721ef6dda4cd168d921c2b6b4e7c0a82e032d261ea9854ef2e"
+      }
+    }
+  },
+  "profile": {
+    "id": "step5-provider-default",
+    "model": "step5",
+    "effort": "none",
+    "schema": "prompt",
+    "budget": 200000,
+    "trial": 0,
+    "reasoning_budget": null,
+    "require_reasoning_usage": false,
+    "require_reasoning_observed": false,
+    "template_kwargs": {},
+    "profile_options": {
+      "omit_fields": [
+        "reasoning_effort",
+        "reasoning_budget",
+        "seed"
+      ],
+      "reasoning_policy": "optional"
+    },
+    "scaffold_context": {
+      "notes": true,
+      "budgets": true,
+      "notes_max_bytes": 4096,
+      "notes_max_tokens": 512,
+      "notes_read_seconds": 5
+    }
+  },
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "context_tokens": 16384,
+  "generation_tokens": 4096,
+  "reasoning": "Provider default; no unsupported effort/budget/seed sent; raw reasoning retained and counted as subset when reported",
+  "source_urls": [
+    "https://build.nvidia.com/stepfun-ai/step-5-preview",
+    "https://huggingface.co/stepfun-ai/Step-5-Preview/blob/364b3b03fed2477aa0953fe855a2c4c8c48ee3cc/README.md"
+  ],
+  "limits": {
+    "version": "step5-serving-profile-v1",
+    "budget_seconds": 1800,
+    "export_reserve_seconds": 180,
+    "max_requests": 30,
+    "max_api_tokens": 300000,
+    "max_retries": 0,
+    "context_tokens": 16384,
+    "generation_tokens": 4096,
+    "episode_seconds": 600,
+    "episode_tokens": 200000,
+    "episode_steps": 24
+  }
+}

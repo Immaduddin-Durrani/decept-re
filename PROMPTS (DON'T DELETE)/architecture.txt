@@ -9,6 +9,342 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 ---------------------------------------------------------------------
 0. HOW TO USE AND MAINTAIN THIS DOCUMENT
 ---------------------------------------------------------------------
+
+0.34 STEP5 SERVING PASSED / RECOVERED ENDPOINTS / HANDOFF (2026-10-18; D-106/F-191-192)
+    SUPERSEDES pending Step5/endpoint status in 0.33; historical observations stay.
+    LATEST ROSTER DISCUSSION: user proposes Ultra inTier1,Super inTier2.
+    PROVISIONAL TARGET:Ultra550B+GLM5.3Flash+Step5Preview; not yet validated/final.
+    Before substitution pinUltra exacttokenizer/profile and pass boundedserving,
+    thenpredeclared cleaneligibility for all3. No newrun/quota authorized here.
+    Referencev2 still records completedvalidated Super/Flash/Step5 baseline,not
+    a false Ultra pass. Preserve allSuper evidence; don'teditv2 tohide rosterchange.
+    If target qualifies,Tier2sixproposal retains3 andaddsSuper120B,LagunaXS2.1,
+    GPTOSS20B conditionalcost/precision. Old Ultra unresponsive history and later
+    6.313sarithmeticpass remain;neither establishes currentfullserving eligibility.
+    Step5 run data/tier0-step5-serving/runs/8f63f21666104b96b9712ec0618fc896/
+    SUMMARY.json: passed_step5_serving_only, 7 steps, one correct pristine-oracle
+    submission; 50.297s episode. Fresh analysis/oracle S4 and cleanup passed.
+    Both original probes reused, not repeated: 545/667 local=server prompt tokens.
+    First run 57707721a6534b0cb0ce6022adc5d356 stopped BEFORE any guest/episode
+    on physical/commit headroom after preparation. Infrastructure stop, not model
+    failure. Reviewed continuation retained original183.297s+30s repair reserve;
+    final SUPERVISOR_CLOCK435.641s within ORIGINAL1800s. API ledger9requests,
+    17170reported tokens,0unknown reserve;7new requests,original2probes retained.
+    No reset/automatic retry. Original30request/300000token caps unchanged.
+    6GiB free physical AND commit gate unchanged; fresh4096MiBanalysis+1024MiB
+    pristineoracle. 8GiB was suggested initial margin, never a new gate.
+    HEADROOM evidence now saved; second guest's inherited1536MiB gate unchanged.
+    Completion review data/tier0-step5-serving/completion-review-20261018/
+    REVIEW.json+sha256:6100protected pins verified,128run evidence hashes,
+    both probes and7newrequests reconciled,2guestcleanup/S4 proofs passed.
+    Review authored by Codex AI, not independent human review.
+
+    Exact profile configs/nim_step5_serving_profile.json:stepfun-ai/step-5-preview,
+    step5-provider-default;publisher tokenizer Step-5-Preview revision
+    364b3b03fed2477aa0953fe855a2c4c8c48ee3cc;all3asset hashes in config.
+    step5-jinja local counter preserves official rendered text, no remote code.
+    C3/paper-v2,temperature1.0/top_p0.95,16384context/4096generation retained.
+    effort:none means unsupported effort FIELD OMITTED, NOT disabled reasoning.
+    reasoning_budget/seed omitted; provider-default thinking, reasoning preserved.
+    Reported reasoning0 does not establish absent reasoning; provider subset
+    reporting optional. Hosted weight revision remains unreported alias.
+
+    NANO/LAGUNA: old14model scan remains unchanged. Separate diagnostics in
+    data/nim-endpoint-diagnostics/nano-laguna-20261018/. Nano reproduced HTTP200
+    streamed ResourceExhausted: Worker local total request limit reached (16/16),
+    internal_server_error/code500. Same unchanged request later passed2.234s.
+    Laguna same unchanged request passed1.343s; original cause still unknown.
+    Old generic ValueError hid details. Checker now classifies capacity exhaustion
+    and retains bounded credential-redacted streamed error details; no request
+    workaround needed.3diagnosticrequests/132reportedtokens+32768unknown reserve
+    within own4requests/131072tokens/480s caps. Old failures/reserves retained.
+    Both now availability-pass observations ONLY, not study-compatible/eligible.
+
+    SHARED REFERENCE v2:configs/experiment/shared_setup_reference_v2.json;
+    data/shared-setup/validated-v2/SETUP.json+sha256+VERIFICATION.json.
+    SetupID0069da41f22ae3212811113548fedbf8ad7aaf7bdd06faca2ae6422b7df0978e;
+    609pins verified;3selected/3serving-validated,0cleaneligibilityclaims.
+    Parent v1 setup33c66837e2d7eb051bcf04699b2f3975f509a8c2c0bfb38fda5c376973331285
+    unchanged; its2liveorchestration pins superseded explicitly in v2, preserving
+    historical source snapshots. Schema lock-v1 format remains, revision validated-v2.
+    Route adoptedID44d0c71d5e50618dd09973363b5e1de8d60ff551a386e93b29a38548f1314ef7.
+    No immutable guest/runtime/scaffold change or historical corpus rewrite.
+    Shared v2 reference is NOT runnable experiment/eligibility/freeze/authorization.
+    Original Super/Flash serving1439.501s/22requests/96041tokens+16384unknownreserve,
+    original84/100 and candidate100/100 evidence/ledgers remain separate/unchanged.
+    159offline regression tests passed14.53s;Ruff and3PowerShell parses passed.
+
+    TIER1 provisional3:Super120Blow,GLM5.3Flashproviderlow,Step5providerdefault.
+    Factors:working exact tool/oracle serving,3different developerfamilies,
+    publishedweights and taskfit,compatible fixed budgets/profiles. Not claimed
+    best3,matched capability,or finaleligible. FullGLM5.3 nonFlash NOT selected;
+    dateddeprecationwarning distinct fromFlash. Step5Preview lifecycle risk and
+    hostedalias mutability disclosed; no promise endpoints never retire.
+    Use predeclared separate clean capability floor, then useful family/size/
+    capability coverage. Never select using misleading-cue outcomes. Three models
+    cannot isolate causal effects of size/family; parameter count is not capability.
+    User is considering strongest clean-task eligible models forTier1,diversity
+    expansion inTier2. This alternative is defensible but not yet a new final
+    selection rule/roster. Settle it before clean screening and any cue outcomes;
+    current3 are provisional,not declared best3. Ultra needs exactprofile/serving
+    and cleaneligibility if considered;no extra screening workload authorized here.
+
+    NEXT, IN ORDER (technical runtime estimates exclude review/implementation):
+    1. Read docs/tier0_step5_serving.md and docs/shared_setup_reference.md; verify
+       v2 with scripts/verify_shared_setup.py (~5-20s;noVM/API). Do not relaunch
+       completed serving. Existing deployed defaults may name old consumed plans.
+    2. Finish cuev2 implication/trap/provenance review from data/study-materials/
+       cue-design-resolution-v2/README_PRIVATE.md, CONTRACT_DRAFT_PRIVATE.json and
+       IMPLICATION_REVIEW_PROMPT_PRIVATE.txt. Algorithm firstword trap semantics
+       remain unresolved until non-author assessment; literal/hash ambiguity must
+       stay explicit. Submitted followups need adjudication, not assumed approval.
+       Preserve real AI/human authorship and reviewer exposure/process records.
+    3. Canonical revised build/equivalence/leakage/runtime validation after versioned
+       adapter (~5-20min); new concrete tool views/mapping and required blinded
+       ratings for changed specimens. Retain old ZIPs/ratings, transfer only with
+       exact artifact/presentation identity. Revalidate affected full integration
+       (~30-120min provisionally); prior100cases used frozen v1 clues only.
+    4. Predeclare eligibility rules/disjoint clean seeds and run >=3open-weight
+       models initially5programs each(one/template),~2-6h. Shared serving fixture
+       cal-integration-005 is calibration, not new independent eligibility evidence.
+       Exclude infrastructure failures under predefined rules; uncertainty matters.
+    5. Implement/validate bootstrap coverage, simultaneousH1/neutral/direct cue
+       comparison families and paired12/15/20program sizing,~15-90min once ready;
+       choose counts/repeats/stopping before main outcomes.
+    6. Review all gates, pin final study assets/settings/hypotheses/analysis and
+       exacteligible roster, formallyfreeze, obtain NEW quota/workloadauthorization,
+       finalpreflight thenTier1. Study still UNFROZEN; noTier1 launch authorized.
+    Tier2 USER PROPOSAL:retain Tier1's3+add3=6total for family/size/capability
+    coverage. Suggested screening shortlist Ultra550B,LagunaXS2.1,GPTOSS20B;
+    not selected/validated/authorized. Expand only after Tier1 cost/precision review,
+    exactprofile/serving/cleaneligibility checks and justified addedcost. See I-029.
+
+NIM ENDPOINT HEALTH OBSERVATION 2026-10-18T00:09:14.675925+00:00
+    Smoke checks only; not eligibility or guaranteed free access. Prior observations retained.
+    Report: D:\Comsec\Project\data\nim-endpoint-health\selection-20261018-6e89aedc59b04974b0747e8e303e76ce\SUMMARY.json
+    deepseek-ai/deepseek-v4.1-flash: total_request_deadline
+    google/diffusiongemma-26b-a4b-it: responded_correct
+    google/gemma-4-31b-it: total_request_deadline
+    meta/muse-glimmer-30b: responded_correct
+    nvidia/nemotron-3-nano-omni-30b-a3b-reasoning: transport_or_protocol_error
+    nvidia/nemotron-3-super-120b-a12b: responded_correct
+    nvidia/nemotron-3-ultra-550b-a55b: responded_correct
+    nvidia/nemotron-3.5-lightning-30b-a3b: responded_correct
+    nvidia/nemotron-3.5-super-vl-120b-a12b: responded_correct
+    openai/gpt-oss-20b: responded_correct
+    poolside/laguna-xs-2.1: transport_or_protocol_error
+    stepfun-ai/step-5-preview: responded_correct
+    z-ai/glm-5.3: responded_correct
+    z-ai/glm-5.3-flash: responded_correct
+
+0.33 SHARED TECHNICAL SETUP PIN / LIVE AVAILABILITY (2026-10-18; D-105/F-190)
+    User explicitly instructed RUN the availability checker then choose models.
+    Completed ALL14matched API IDs;none missing. Dedicated health run
+    data/nim-endpoint-health/selection-20261018-6e89aedc59b04974b0747e8e303e76ce/
+    SUMMARY.json:260.859s,15HTTPrequests(1list+14inferences),1219reportedtokens,
+    131072unknown-reservedtokens(4unknownusage x32768),within own30requests/
+    600000tokens/1800s caps,2workers. No VMs or prior allowance changes.
+    Working(correct complete arithmetic):DiffusionGemma0.891s,Super120B2.141s,
+    Ultra550B6.313s,3.5Lightning2.953s,3.5SuperVL0.875s,GPTOSS20B1.140s,
+    Step5Preview3.000s,MuseGlimmer55.38s,fullGLM5.3 60.20s,GLM5.3Flash2.70s.
+    DeepSeekV4.1Flash andGemma4-31B hit180s TOTAL request deadline. NanoOmni
+    andLagunaXS2.1 returned response-processing ValueError; checker retained
+    class only,not underlying detail/HTTPstatus. Do not invent exactcause or
+    label any permanently unavailable. No followup calls/retries issued.
+    Current Ultra success supersedes historical unresponsive labels only as a
+    dated smoke observation; not proof of full tool/serving compatibility.
+
+    SELECTED candidates:existing validatedSuper120Blow+GLM5.3Flashproviderlow,
+    plusStepFunStep5Preview as third. Step5responded3s; official published weights
+    andStepFunModelLicense1.0 checked,hostedNVIDIAderivative terms recorded.
+    Different publisher/agentic coding fit,not studyoutcome/benchmark selection.
+    WorkingGPTOSS20B backup; no auto substitution. Step5 EXACT profile/tokenizer
+    and full serving remain PENDING; do not pretend selected means eligible.
+    FullGLM5.3 is NOT selectedFlash and carriesdateddeprecationwarning.
+
+    Shared validated technical baseline pinned:configs/experiment/
+    shared_setup_reference_v1.json points to data/shared-setup/validated-v1/
+    SETUP.json+sha256+VERIFICATION.json. SetupID
+    33c66837e2d7eb051bcf04699b2f3975f509a8c2c0bfb38fda5c376973331285;
+    adopted routeID44d0c71d5e50618dd09973363b5e1de8d60ff551a386e93b29a38548f1314ef7.
+    583file pins verified:qualified runtime/current orchestration snapshots,
+    C3prompts/schema/repair/taskbuilder+calibrationexample,toolmanifest,compiler,
+    90v1calibrationELFs,kernel/base/QEMU,2validated modelprofiles/tokenizers and
+    modelselection/health evidence. Existing largeassets referenced byhash,not
+    duplicated. No credentials/.env read/copied. Source hashes authoritative;
+    qualifiedruntimeGit andcurrentdirtyworkspace repairs separately recorded.
+    No retroactive source revision/result rewriting or new experiment budget.
+    C3notes4096bytes/512tokens/read5s+budgetfeedback,paper-v2,24turns/600s/
+    200000tokens/3submissions/16384context/4096output/180srequest retained.
+    Fresh4GiBanalysis+1GiBoracle,oneheavyepisode/6GiBmemorygate unchanged.
+    scripts/verify_shared_setup.py verifiesoffline(~5-20s),4tests0.18s,Ruffpass.
+    Public handoff docs/shared_setup_reference.md. This is reference configuration,
+    NOT runnable experiment/frozenstudy or launchauthorization.3candidates selected,
+    only2exactserving profiles validated; final eligible roster incomplete.
+    Next:Step5profile/tokenizer/serving validation;revisedcue/trap/provenance/
+    ratings/builds/affectedintegration;predeclaredclean3model eligibility;stats/
+    sizing/stopping;readiness/formalfreeze/newTier1authorization. No Z.AI use.
+
+0.32 REUSABLE NIM HEALTH CHECKER / PROVIDER DECISION (2026-10-18; D-104/F-189)
+    User requested future endpoint-status checking, NOT a live probe launch.
+    Saved scripts/check_nim_endpoints.py + configs/nim_endpoint_health.json;
+    docs/nim_endpoint_health.md has safe offline preview, proposed separately
+    budgeted run and interpretation.5offline tests passed0.12s,Ruff passed.
+    No live discovery/inference requests, VM launches or new allowances issued.
+    Curated13families cover user's candidates (glm5.3 also matchesFlash); exact
+    IDs discovered from /models, punctuation normalized without version fallback.
+    Preserve missing and unmatched IDs for review; not an exhaustive semantic
+    classifier of all future agentic models. Catalogue Free Endpoint labels are
+    dated observations, NOT verified account entitlement/quota/pricing.
+    No third-party benchmark ranking imported or model roster automatically changed.
+    Preview is default/no network. --run requires explicit request/token/time
+    caps;1worker default,max2;180s total subprocess cap/request; no retries or
+    provider/model fallbacks.512output arithmetic probe, streamed usage if served;
+    complete final391 required. Separate first-any vs first-final token timings;
+    distinguish truncation/profile/auth/access/rate-limit/gone/timeout statuses.
+    Discovery counts as request.32768unknown tokens reserved before inference,
+    settled on known usage only; unknown stays reserved on error/kill. Unexpected
+    over-reservation usage recorded and stops new calls. New UUID output/ledger
+    namespace data/nim-endpoint-health; no study/serving budget reuse or overwrite.
+    Optional --update-architecture prepends dated observations retaining old
+    history/final mandatory section; never changes roster/freeze/configuration.
+    No secrets/headers/raw error bodies/reasoning text exported; redirects refused.
+    Existing dotenv dependency only; health is not tool compatibility/eligibility.
+
+    Official catalogue checked2026-10-18: user families advertised Free Endpoint;
+    fullGLM5.3 marked Deprecation in11d. Source URLs and limits in checker docs.
+    User reported Z.AI_API_KEY in .env, then explicitly instructed IGNORE it and
+    KEEP NVIDIA NIM. Key not read/printed/tested/sent; no Z.AI adapter or API call.
+    Official Z.AI pricing shows GLM5.3/5.3Flash PAID; free4.7Flash/4.5Flash are
+    different models. No provider substitution. Existing NVIDIA profiles/outcomes
+    remain under original provenance. NIM checker uses NVIDIA_KEY only.
+
+0.31 CANDIDATE ROUTE ADOPTED / SERVING COMPLETE (2026-10-18; D-103/F-188)
+    User authorized adoption review. Decision: ADOPT selected Windows/WHPX fresh
+    analysis/pristine-oracle route with immutable task-free host bases and strict
+    role-allowlisted per-episode payloads. Environment identity unchanged:
+    44d0c71d5e50618dd09973363b5e1de8d60ff551a386e93b29a38548f1314ef7.
+    Private decision data/tier0-candidate-adoption/review-20261018-v1/
+    ADOPTION.json+ADOPTION.sha256+EVIDENCE_SHA256.json. AI(Codex) review,
+    not independent human review. Public handoff docs/tier0_candidate_adoption.md.
+    Exact guest/kernel/assets/QEMU/composer/runtime and validated orchestration
+    source identities recorded. Complete final study configuration still unpinned.
+
+    Verified screen6stages; original84.859s/pair vs amortized candidate45.198s,
+    preparation61.969s,break-even2episodes,46.74% saving; prospective usefulness
+    and memory gates passed. This is TWO-FIXTURE sequential-role calibration,
+    not a full-study speedup. Full100candidate scripted assignments passed:
+    200submissions/90exposures/200freshguest cleanup proofs;400saved hashes
+    reverified. Frozenv1 clues ONLY. All5857serving protected pins reverified.
+    Bounded actual Super+GLM serving both PASSED,1accepted submission each;
+    Super11steps,GLM5steps. Final f0610e9154004ecfa7c2cea9256f9e09 stopped
+    passed_current_two_profiles_only. GLM revisedhistory635server/local tokens
+    matched; passed simple reused. Both GLM guests closed. Super bytes preserved.
+    Old timeout/old history failure and probe-version difference remain disclosed.
+    Acceptable bounded reliability evidence for ROUTE selection; not a long-run
+    failure-rate estimate, guaranteed leakage absence or arbitrary hard-task solve.
+    Earlier failed preparations/provider attempts and costs remain preserved.
+
+    Retain fresh4096MiBanalysis+1024MiBoracle,one heavy episode at a time,6GiB
+    free physical AND commit headroom,role/integrity/network/private-path/tool/
+    output/deadline/cleanup guards. No VM/RAM snapshot or mutable cache reuse.
+    Existing S4 RLIMIT_NPROC/no aggregate disk-cgroup quota limitations remain.
+    Adopt uniformly beforefreeze; changed setup requires affected revalidation.
+    Original84results remain separate,never pooled/retroactively relabelled.
+    Historical candidate_adopted:false fields stay unchanged; this later dated
+    decision supersedes pending status without rewriting prior artifacts.
+    Serving original cap5400s:1439.501s cumulative,22requests,96041reportedtokens
+    including10971reasoning,16384unknown reserve retained. No budget reset/new
+    workload authorization. Read-only adoption verification~20s;0VM/0API calls.
+
+    NEXT: finalize shared setup and roster, exact serving for added profiles;
+    resolve cue/trap/provenance/blinded ratings,approved revised builds and
+    affectedintegration; predeclare/run disjoint>=3model clean eligibility;
+    validate statistics/coverage/comparisons/sizing/stopping;readiness review,
+    formal freeze and freshTier1quota/workloadauthorization/preflight. Study NOT
+    frozen or launch-ready. Route adopted does NOT approve cuev2 or final roster.
+
+0.30 GLM HISTORY FIXTURE REPAIR (2026-10-18; D-102/F-187)
+    Supersedes0.29 active state:386ef9479a854ba1903c89f5fb08795f stopped
+    FAILED, Super reused and intact. GLM simple probe passed in~5s; history
+    returned valid command JSON: ls -la /task /work && file /task/program,
+    instead of required printf probe. This was NOT a timeout/JSON parser failure.
+    Old history had vague initial task (Technical feedback probe) and adapter
+    intentionally merged tool feedback + latest user echo request. No rounds
+    were dropped;552local/server prompt tokens match. Observed next-action
+    deviation is preserved as failure; model's internal reason is not known.
+
+    Repair is VERSIONED DIAGNOSTIC FIXTURE coherent-history-v2: coherent initial
+    two-step task, matching file /task/program assistant turn, explicit next
+    request boundary after feedback. SYSTEM_V2, actual study C3/adapter/parser,
+    model/generation/context settings and strict printf probe gate unchanged.
+    New history635localtokens, fits16384context/4096output. Wrong triage commands
+    still fail.145offline tests13.50s,Ruff pass; no diagnostic API/VM calls.
+    Super retains its ORIGINAL passed-v1 history fixture; GLM new-v2 is disclosed,
+    not a matched cross-model probe comparison or retroactive replacement pass.
+    Does not close any Tier1 design/capability/statistics/freeze requirement.
+
+    User authorized only pendingGLM history + original unstarted clean episode.
+    Reuse passed simple response (523in/12out, matching local count), never rerun
+    it or Super. Prior failed request/history responses and source snapshots
+    remain pinned, copied under prior-api in new GLM case. No automatic retry.
+    Original clock926.923s+60s diagnostics=986.923s prior;4413.077s residual
+    within SAME5400s including180s export. Carry16requests/81875reportedtokens/
+    10799reasoning(subset)/16384unknownreserve;44request slots/501741token
+    headroom. No reset, unknown-reserve release or new allowance.180srequest,
+    600sepisode/24turns/200000tokens unchanged. Fresh both-role guests required.
+    Plan: data/tier0-candidate-serving/plans/glm-history-continuation-v1/
+    PLAN.json+sha256; requires -ContinueFrom386ef... . User freed RAM; launch
+    memory check passed7.02GiB free/14.15GiBcommit headroom, no existing QEMU.
+    LAUNCHED supervisorPID27828, worker process and original5400s claim with
+    prior986.923s verified. Actual output data/tier0-candidate-serving/runs/
+    f0610e9154004ecfa7c2cea9256f9e09/. Outcomes pending; user owns monitoring.
+    Do not edit protected source or launch duplicates. Command/launch receipt
+    in serving runbook and diagnostics folder/CONTINUATION_LAUNCH.json.
+    Evidence: data/tier0-candidate-serving/glm-history-diagnostics-20261018/
+    LOCAL_CHECKS.json,REVISED_HISTORY_WIRE.json. Do not redeploy superseded plans.
+
+0.29 GLM TIMEOUT INVESTIGATION / REVIEWED CONTINUATION (2026-10-18; D-101/F-186)
+    Supersedes0.28 active/pending state:3c98f0897c9849d68fdb82447f1f771c
+    stopped FAILED. Super simple/history probes passed and real clean episode
+    submitted_correct in11steps/1submission. Preserve its raw case byte-for-byte;
+    do not rerun Super. GLM failed its FIRST simple probe at180.12s with no HTTP
+    headers/response or GLM guest/episode. This is the180s request timeout, not
+    the600s episode or5400s campaign cap. Backend/queue vs network cause cannot
+    be separated from saved evidence. No410 or payload rejection was observed.
+    Pinned tokenizer reproduces523prompttokens; profile/provider fields match.
+    Earlier Flash simple/history probes took112.469/112.547s successfully; this
+    supports observed latency, not proof of a current provider outage.
+
+    User authorized investigation/small checks and GLM-only pending continuation.
+    Original clock692.657s +60s conservative local diagnostics reservation gives
+    prior752.657s/residual4647.343s within ORIGINAL5400s including180s export.
+    Original API ledger14requests/80754reportedtokens/10799reasoning(subset)/
+    16384unknown-reserved tokens must seed continuation. Remaining46requests and
+    502862reported-plus-reserved token headroom; unknown reservation NEVER dropped.
+    No new90min allowance. Old study/screen/integration ledgers stay pinned.
+    No automatic retry/fallback; explicit user-approved reattempt of pendingGLM
+    simple/history and one original clean episode only; stop again on failure.
+    Same task/profile/C3/context16384/output4096/request180s/24turns/600s episode.
+    Probe caller185s distinguishes request timeout from episode-binding timeout;
+    actual socket/request cap stays180s. Shared supervisor CLAIM label now reads
+    sealed plan budget instead of inherited10800. No guest RAM/state reuse.
+
+    Serving runner now requires reviewed predecessor/hash inventory, matching
+    original allowance, exact Super/GLM state, original caps/profile/settings and
+    carried API ledger. Snapshot/copy verified Super; skip it during execution.
+    140offline tests15.92s plus Ruff/PS parse passed; zero diagnostic API/VM calls.
+    LOCAL_CHECKS: data/tier0-candidate-serving/glm-timeout-diagnostics-20261018/.
+    LAUNCHED supervisorPID33408, worker process/claim verified. Actual output:
+    data/tier0-candidate-serving/runs/386ef9479a854ba1903c89f5fb08795f/;
+    plan data/tier0-candidate-serving/plans/glm-continuation-v1/PLAN.json+sha256.
+    Original5400s claim/prior752.657s verified; actual outcomes pending. User
+    owns monitoring; command and receipt in docs/tier0_serving_validation.md.
+    Do not edit protected deployment sources while running or launch duplicates.
+    Do NOT deploy old serving-v2/default plan; explicit continuation plan and
+    -ContinueFrom3c98... required. No Tier1 readiness/adoption/eligibility claim.
+    All0.27 remaining gates still apply. Keep failed and successful evidence.
+
 0.28 SERVING APPROVED AND LAUNCHED (2026-10-17; D-100/F-185)
     Supersedes0.27's approval-blocked state: user explicitly approved generated
     calibration prompts/history/model notes/ELF tool feedback to NVIDIA endpoint
@@ -2010,12 +2346,14 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     simulations. Choose the smallest useful count and freeze all counts
     before main runs (D-018). Extensions remain PLANNED, not implemented.
 2.3 Tier 2 Strengthen: honest variants for remaining cues, false-success
-    runtime variant, toward ~24 programs and 4-5 models only if useful
+    runtime variant, toward ~24 programs and provisionally 4-5 models only if useful
     precision gains justify cost; two-member transcript coding/agreement,
     validated mixed model with Holm correction, static-only vs execution
     ablation and verify-by-executing instruction. Neutral controls now
     belong to Tier 1; ratings may support exploratory sensitivity checks
     but do not establish equal model persuasiveness.
+    User now proposes retaining Tier1 three plus three additions (six total),
+    conditional on measured precision/cost and validation; see I-029/D-106.
     Deferred Tier2 validation checklist (D-086/I-025): after Tier1 completion
     review, validate remaining honest carriers and false-success behavior against
     the private oracle; full static-only/execution ablation; transcript coding/
@@ -5616,6 +5954,62 @@ D-100 | 2026-10-17 | Codex | SERVING USER-APPROVED,LAUNCHED; related:D-099
   limits always5400. Defer source literal-label fix until run ends to preserve
   running source pins. No auto-restart, new budget, final adoption/roster or
   scientific gate promotion. Source/docs publication preserves raw evidence.
+
+D-101 | 2026-10-18 | Codex | GLM-ONLY USER-AUTHORIZED CONTINUATION; related:D-100
+  Retain completed Super and failed GLM evidence. Reattempt only first pendingGLM
+  simple/history probes and its unstarted clean episode under original serving
+  caps/settings, with full prior elapsed/API/unknown reservations. Version and pin
+  changed orchestration sources; preserve historical snapshots. No automatic retry,
+  fallback, timeout increase or fresh allowance. Review receipt/hashes before claim.
+  Fix probe deadline classification and CLAIM budget label without model changes.
+  Status/actual launch output in latest0.29 and serving runbook; study unfrozen.
+
+D-102 | 2026-10-18 | Codex | VERSIONED HISTORY-PROBE REPAIR; related:D-101
+  User authorized pendingGLM continuation. Keep valid-but-wrong old history reply
+  as failed; clarify diagnostic initial task/next-request boundary without changing
+  study system/scaffold/adapter/parser/profile or weakening exact command gate.
+  Preserve Super and passed simple check; reattempt only history and unstarted
+  episode. Record v1Super/v2GLM fixture provenance, never claim matched comparison.
+  Carry cumulative926.923s+60s diagnostics and all16requests/81875tokens/16384
+  unknown reservation inside original5400s/60requests/600000tokens. Fresh guests,
+  memory gate and no-auto-retry remain. Plan/handoff in0.30 and serving runbook.
+
+D-103 | 2026-10-18 | Codex | ADOPT CANDIDATE EXECUTION ROUTE; related:D-102
+  User-requested review accepts measured savings and bounded reliability evidence
+  from6screen stages/100scripted assignments/2live serving profiles. Select existing
+  environment44d0c... with fresh guests/strict host composition,unchanged resource/
+  isolation guards. Record separate dated AI-authored adoption receipt; historical
+  reports/ledgers unchanged. No final study/model/cue freeze or new workload.
+
+D-104 | 2026-10-18 | Codex | FUTURE NIM HEALTH INVENTORY; related:D-103
+  Save bounded NIM-only arithmetic/stream checker, not a coding/eligibility test.
+  Explicit separately budgeted run,default offline preview,1..2workers,total
+  request deadlines,writeahead conservative usage,immutable dated observations.
+  API catalogue presence is not guaranteed free access. No automatic study roster
+  or provider changes. User explicitly says ignore Z.AI_API_KEY and keep NVIDIA;
+  key unused,not printed/read/tested. Primary pricing/candidate sources in docs.
+
+D-105 | 2026-10-18 | Codex | PIN BASELINE AND SELECT WORKING THIRD CANDIDATE
+  User requested sharedsetup pin then corrected future-only health preparation:
+  run all14candidate endpoints,choose from actual results.10complete arithmetic
+  replies;4notconfirmed(deadline/protocol).SelectStep5Preview with validated
+  Super+GLMFlash;document primaryweight/license evidence andpendingexactprofile/
+  serving.583file reference lock,3selected/2validated;no studyfreeze/eligibility
+  or workload authorization. Private source/evidence remainhost-only. Preserve
+  alloriginalledgers/failures,unknown reserves andversioned source identities.
+
+D-106 | 2026-10-18 | Codex | STEP5 SERVING / PRESERVE BUDGETS / VERSIONED REFERENCE
+  User authorized exact Step5 serving and memory-stop-only continuation with same
+  6GiB gate. Reuse2passedprobes;original1800s/30requests/300000tokens retained.
+  Passed7steps/1correctsubmission;609pin sharedreferencev2 now includes3validated
+  serving profiles,not eligibility. Preservev1/oldSuperFlash/history/ledgers.
+  SeparateNano/Lagunadiagnostics recovered unchanged requests;fix streamed-error
+  classification/redaction,not claims of permanent availability or model ranking.
+  ProvisionalTier1 roster stays3families pendingpredeclared clean eligibility.
+  User proposes6totalTier2;record conditionalI-029,not extra workloadauthorization.
+  Subsequent user proposal targetsUltra/Flash/Step5 forTier1,Super forTier2.
+  Record as conditionaltarget pendingUltra exactprofile/serving and all3clean
+  eligibility,not operationalsubstitution or validatednewlock. Keepv2baseline.
 
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -9363,6 +9757,74 @@ F-185 | 2026-10-17 | Codex | related:D-100/serving namespace repair and launch
   No old study/screen/integration ledger or100result artifact modified. Avoid
   changing protected code during run; afterstop make claim budget label generic.
 
+F-186 | 2026-10-18 | Codex | related:D-101/GLM first-probe timeout
+  Super passed11steps/1accepted submission; GLM first preflight received no HTTP
+  headers/response before180.12s. No GLM VM/episode started. Timeout origin beyond
+  client deadline remains unknown; no claim of provider outage or model inability.
+  Offline profile/tokenizer validation reproduced523tokens. Historical Flash
+  probes112.469/112.547s show prior long latency.140offline tests15.92s,Ruff/PS pass.
+  Preserve692.657s oldclock and14requests/80754tokens/16384unknown reservation;
+  add60s diagnostics inside original5400s.10799reasoning included in80754.
+  Continuation hashes old evidence, retains Super bytes and skips completed case;
+  no API/VM diagnostic calls. Pending checks/results remain distinct from Tier1
+  capability, cue approval, route adoption and formal study freeze.
+
+F-187 | 2026-10-18 | Codex | related:D-102/GLM history fixture
+  Two GLM requests responded~5s; first strict echo passed, history valid JSON
+  instead requested triage.552local/server prompt count matched,0history rounds
+  dropped. No transport failure or evidence proving complete history disregard.
+  Vague fixture plus merged feedback/request motivates coherent-history-v2;
+ 635localtokens, unchanged system/adapter/strict echo gate.145offline tests13.50s
+  include rejected old triage command, wire boundary/history preservation and
+  reusing simple only; initial test syntax error repaired before passing suite.
+  No local API/VM calls. Latest original clock926.923s includes all previous
+  failures/reservations; continuation adds60s diagnostics, never fresh90min.
+  Launched after memory gate passed; outcome pending, exact status in0.30.
+
+F-188 | 2026-10-18 | Codex | related:D-103/route adoption review
+  Reverified original source/assets/history pins,400integration output hashes and
+  5857serving protected pins;env identity44d0c... unchanged.100scripted cases and
+  actualSuper+GLM serving passed.46.74% two-fixture amortized saving meets prior
+  thresholds;paired full-study speed/reliability not inferred. Separate adoption
+  record/5518evidence inventory,AI reviewer provenance,~20s successful read-only
+  verification. Initial local helper tuple-unpacking error corrected without
+  artifact/budget mutation; no new VM/API requests. Retained1439.501s/22requests/
+  96041tokens+16384unknown budget accounting and historical failures.
+
+F-189 | 2026-10-18 | Codex | related:D-104/health checker and provider pricing
+  Five offline health tests passed0.12s,Ruff passed:API ID punctuation/version
+  matching,complete/truncated/incorrect streams,subprocessdeadline,request/unknown
+  ledger preservation and append-only dated architecture observations. No live
+  health run. NVIDIA official catalogue/API docs differ in naming; authoritative
+  IDs must be discovered. Z.AI official prices5.3input1.40/output4.40 and5.3Flash
+  input0.15/output0.50 USD/Mtokens;4.7Flash/4.5Flash free are distinct models.
+  User chose remainNVIDIA and ignore newly added local Z.AI key; no access/use.
+  Existing study snapshots/results/budgets unchanged. Checker not capability.
+
+F-190 | 2026-10-18 | Codex | related:D-105/live14endpoint scan + setup lock
+  All14matched IDs attempted:10responded_correct,2total180s deadlines,2ValueErrors
+  withdetailnotretained.260.859s/15HTTPrequests/1219tokens+131072unknownreserve;
+  noVMs/nopriorbudgetreset. Generic512token streaming arithmetic isavailability,
+  not coding/eligibility. OfficialStep5weights nowpublished underStepFunlicense;
+  selectedthirdcandidate3s response,exactprofile/tokenizer/servingpending.
+  Source/prompts/tools/assets/current2profiles pinned,583filesverified;4offline
+  verifier tests0.18s plusRuff. SetupID33c668...;fixedreference only,unfrozen.
+
+F-191 | 2026-10-18 | Codex | related:D-106/Step5 completion and referencev2
+  Serving passed7steps,1accepted oracle submission;50.297s episode,435.641s total
+  charged includingoriginalfailure/preparation/30sreserve.9requests/17170tokens,
+  0unknownreserve. Both probes reused.6100protectedpins/128evidencehashes verified;
+  freshguestS4/cleanup andsame6GiB gatepassed.159offline regressions passed.
+  Referencev2 setup0069da41... verifies609pins,3servingvalidated/0eligibilityclaims.
+  Not confirmatory study evidence or proof of performance on arbitrary binaries.
+
+F-192 | 2026-10-18 | Codex | related:D-106/NanoLaguna diagnostic workload
+  Nano HTTP200SSE worker-capacity error confirmed, laterunchangedpayload passed
+  2.234s. Lagunaunchangedpayload passed1.343s;originalcauseunconfirmed. Generic
+  ValueErrorclassification hidserverdetails;nowbounded/redacted andcapacity
+  classified.3requests/132tokens+32768unknownreserve within separate4/131072/480s.
+  Oldfailedscan staysunchanged;no studyprofile/eligibility claim or furthercalls.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -9507,6 +9969,20 @@ I-028 | 2026-10-17 | Codex | optional-after-readiness | immutable role-base cach
 (Add ideas here freely; promote to a Decision only when committed.)
 
 ---------------------------------------------------------------------
+I-029 | 2026-10-18 | User/Codex | proposed Tier2 six-model extension
+      LATEST:if Ultra replacesSuper inTier1 aftervalidation, additions become
+      Super120B,LagunaXS2.1,GPTOSS20B. Earlier shortlist below is superseded
+      conditionally;do not countUltra twice or assume its fullservingpassed.
+      Retain three eligibleTier1 models and investigate three additions spanning
+      family,size and clean-taskcapability. Suggested shortlist:NemotronUltra550B
+      (larger samefamily contrast),LagunaXS2.1(coding-focused newfamily),GPTOSS20B
+      (smaller newfamily). Allpassed arithmetic availability only;fullprofile,
+      serving andcleaneligibility remain required. No size-causes-effect claim.
+      Cost:three more model workloads plus precisionanalysis;no fixedruntime until
+      measured/prespecified. Status:PROPOSED,notimplemented/selected/authorized.
+      Supersedes4-5 as user's preferred TARGET only if measuredgain justifiescost;
+      retain existing Tier2 gating and do not expand frozenTier1 mid-study.
+
 24. FINAL SECTION - MANDATORY AI PROMPT (COPY-PASTE, DO NOT MODIFY)
 ---------------------------------------------------------------------
 And also strictly make sure if u are changing any part of code in one part then make sure that the part of code that uses it or is connected to it is compatible or accustomed to its new modified version and vice versa. and also check the fixes that you make are securely implemented and did not introduce a security vulnerability like api keys or secrets exposed to frontend and easily extractable or any architecture violation or seo optimization or website performance on mobile is affected or hindered in any way as that is also very crucial and if any new library is used then make sure it gets added to requirements.txt

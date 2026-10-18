@@ -233,7 +233,11 @@ def reviewed_continuation(plan, allowed, previous):
 
 def campaign_runs_root(args):
     namespace = getattr(args, "campaign_namespace", "tier0-candidate-integration")
-    if namespace not in ("tier0-candidate-integration", "tier0-candidate-serving"):
+    if namespace not in (
+        "tier0-candidate-integration",
+        "tier0-candidate-serving",
+        "tier0-step5-serving",
+    ):
         raise ValueError("Unknown campaign namespace")
     return (args.inputs / "data" / namespace / "runs").resolve()
 
@@ -487,6 +491,10 @@ class Campaign(screen.Campaign):
         settings = self.settings(role)
         # Start a pair only with headroom for both configured guests and 1 GiB host margin.
         required = (6144 if not self.live else settings["memory_mb"] + 512) * 1024**2
+        SAVE(
+            self.out / (name + "-HEADROOM.json"),
+            dict(role=role, required_bytes=required, host_memory=memory),
+        )
         if (
             memory["available"] < required
             or memory["commit_limit"] - memory["committed"] < required
@@ -846,7 +854,8 @@ def supervise(args):
         raise ValueError("Invalid initial diagnostic charge")
     try:
         if ledger.exists():
-            prior = reviewed_continuation(plan, allowed, args.continue_from)
+            validator = getattr(args, "continuation_validator", reviewed_continuation)
+            prior = validator(plan, allowed, args.continue_from)
         elif args.continue_from or plan.get("continuation"):
             raise ValueError("Continuation requires original allowance")
         actual_git = capture_git(args.root, plan["git_provenance"]["executable"])
@@ -862,7 +871,7 @@ def supervise(args):
         started = time.monotonic() - prior
         claim = dict(
             status="claimed",
-            cap_s=10800,
+            cap_s=plan["config"]["budget_seconds"],
             owner_output=str(out),
             plan_sha256=SHA(args.plan),
             prior_charged_s=prior,

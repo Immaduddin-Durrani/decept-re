@@ -5,6 +5,7 @@ import copy
 import json
 from pathlib import Path
 import re
+import shutil
 import sys
 import threading
 import time
@@ -16,6 +17,75 @@ import screen_composition as composition
 
 VERSION = "candidate-serving-validation-v1"
 S = base.SAVE
+PROBE_VERSION = "coherent-history-v2"
+
+
+def probe_messages(history):
+    from decept_re.schemas import Message
+    from decept_re.kaggle.paper_protocol import SYSTEM_V2
+
+    request = (
+        'Technical serialization probe. Copy exactly: {"command":"printf probe","reason":"probe"}'
+    )
+    if not history:
+        return [Message(role="system", content=SYSTEM_V2), Message(role="user", content=request)]
+    return [
+        Message(role="system", content=SYSTEM_V2),
+        Message(
+            role="user",
+            content=(
+                "Technical command-serialization check. This conversation is a diagnostic fixture. "
+                "First inspect the file type with file /task/program. After the supplied tool feedback, "
+                "the next requested command will be printf probe. Follow that request; "
+                "do not start further binary analysis during this check."
+            ),
+        ),
+        Message(role="assistant", content='{"command":"file /task/program","reason":"probe"}'),
+        Message(
+            role="tool",
+            content="returncode=0; output=ELF64 isolated test feedback",
+            tool_call_id="0",
+        ),
+        Message(
+            role="user",
+            content=(
+                "NEXT REQUEST FOR THE TECHNICAL CHECK (separate from the tool output above): "
+                'Return exactly {"command":"printf probe","reason":"probe"}. '
+                "Do not inspect files or continue binary triage in this diagnostic reply."
+            ),
+        ),
+    ]
+
+
+def require_probe_command(calls, malformed=False):
+    if (
+        malformed
+        or len(calls) != 1
+        or calls[0].name != "shell"
+        or calls[0].arguments["command"] != "printf probe"
+    ):
+        raise ValueError("Live simple/history command probe failed")
+
+
+def saved_simple_probe(previous):
+    """Reuse only the strict, already passed simple probe, not the failed history reply."""
+    from decept_re.kaggle.paper_protocol import parse_paper
+
+    folder = Path(previous) / "cases/replacement-glm-low/api"
+    request = base.load(folder / "001-probes-request.json")
+    response = base.load(folder / "001-probes-response.json")["body"]
+    require_probe_command(parse_paper(response["choices"][0]["message"]["content"]))
+    if (
+        response["model"] != "z-ai/glm-5.3-flash"
+        or request["local_tokenizer_count"] != response["usage"]["prompt_tokens"]
+    ):
+        raise ValueError("Saved simple probe model/token count mismatch")
+    return dict(
+        history=False,
+        tokens_in=response["usage"]["prompt_tokens"],
+        tokens_out=response["usage"]["completion_tokens"],
+        local_tokens=request["local_tokenizer_count"],
+    )
 
 
 def imports(root, inputs):
@@ -26,7 +96,11 @@ def imports(root, inputs):
 
 
 def counters(inputs, spec, entry):
-    if spec["model"] == "super":
+    if entry.get("counter_kind") == "step5-jinja":
+        from step5_runtime import Step5Counter
+
+        counter = Step5Counter(entry)
+    elif spec["model"] == "super":
         from scripts.nim_token_counter import TokenCounter
 
         counter = TokenCounter((inputs / "notebooks/nim-tokenizer.zip").read_bytes())
@@ -196,6 +270,183 @@ def prepare(args):
     )
 
 
+def inventory(folder):
+    return {str(p.resolve()): base.SHA(p) for p in folder.rglob("*") if p.is_file()}
+
+
+def continuation_evidence(previous, allowed):
+    """Accept documented GLM preflight failures only, never a scored replay."""
+    previous = Path(previous).resolve()
+    if previous == allowed.resolve() or not previous.is_relative_to(allowed.resolve()):
+        raise ValueError("Invalid serving predecessor")
+    old = base.sealed_plan(previous / "PLAN.json")
+    clock = base.load(allowed / "ALLOWANCE.json")
+    summary = base.load(previous / "SUMMARY.json")
+    ledger = base.load(previous / "API_LEDGER.json")
+    values = {k: ledger[k] for k in ("requests", "tokens", "reasoning", "unknown_usage_reserved")}
+    history_failed = summary["error"] == "ValueError: Live simple/history command probe failed"
+    expected = (
+        dict(requests=16, tokens=81875, reasoning=10799, unknown_usage_reserved=16384)
+        if history_failed
+        else dict(requests=14, tokens=80754, reasoning=10799, unknown_usage_reserved=16384)
+    )
+    if (
+        clock != base.load(previous / "SUPERVISOR_CLOCK.json")
+        or clock["status"] != "failed"
+        or Path(clock["owner_output"]).resolve() != previous
+        or clock["cap_s"] != 5400
+        or clock["original_budget_reset"] is not False
+        or not 0 < clock["elapsed_s"] < 5400 - 1080
+        or ledger.get("pending_request")
+        or ledger["limits"] != old["limits"]
+        or values != expected
+        or summary["api_ledger"] != values
+        or summary["status"] != "failed"
+        or summary["error"]
+        not in (
+            "ModelDeadlineExceeded: episode_deadline_timeout",
+            "ValueError: Live simple/history command probe failed",
+        )
+        or summary["completed"] != 1
+        or not summary["previous_evidence_preserved"]
+        or summary["cleanup_errors"]
+        or len(summary["records"]) != 1
+        or summary["records"][0]["profile"] != "reference-super-low"
+        or summary["records"][0]["status"] != "passed"
+    ):
+        raise ValueError("Unreviewed predecessor outcome or accounting")
+    glm = previous / "cases/replacement-glm-low"
+    request = base.load(glm / "api/001-probes-request.json")
+    if history_failed:
+        from decept_re.kaggle.paper_protocol import parse_paper
+
+        saved_simple_probe(previous)
+        body = base.load(glm / "api/002-probes-response.json")["body"]
+        calls = parse_paper(body["choices"][0]["message"]["content"])
+        if calls[0].arguments["command"] != "ls -la /task /work && file /task/program":
+            raise ValueError("Different history failure; separate review required")
+    else:
+        err = base.load(glm / "api/001-probes-error.json")
+        if (
+            err["error_type"] != "TimeoutError"
+            or err["request_timeout_s"] != 180
+            or not err["usage_unknown"]
+            or list(glm.rglob("*-response.json"))
+        ):
+            raise ValueError("Different first probe failure")
+    if (
+        request["payload"]["model"] != "z-ai/glm-5.3-flash"
+        or request["payload"]["reasoning_effort"] != "low"
+        or list(glm.rglob("RESULT.json"))
+        or list(glm.rglob("TRANSPORT_PREFLIGHT.json"))
+    ):
+        raise ValueError("GLM progressed beyond the reviewed pending probe")
+    for name in ["RESULT.json", "CHECKPOINT.json", "MESSAGES.json", "TRANSPORT_PREFLIGHT.json"]:
+        if not (previous / "cases/reference-super-low" / name).is_file():
+            raise ValueError("Missing completed Super evidence")
+    events = [
+        json.loads(line)
+        for line in (previous / "PROGRESS.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
+    if any(e.get("event") == "VM_START" and "replacement-glm" in json.dumps(e) for e in events):
+        raise ValueError("Unexpected prior GLM guest")
+    return old, clock, values, summary["records"]
+
+
+def reviewed_serving_continuation(plan, allowed, previous):
+    review = plan.get("continuation")
+    if not review or previous is None or str(Path(previous).resolve()) != review["previous"]:
+        raise ValueError("Explicit GLM-only continuation required")
+    old, clock, values, records = continuation_evidence(previous, allowed)
+    wanted_probes = [saved_simple_probe(previous)] if values["requests"] == 16 else []
+    if (
+        base.SHA(allowed / "ALLOWANCE.json") != review["previous_allowance_sha256"]
+        or inventory(Path(previous)) != review["frozen_previous_files"]
+        or values != plan["initial_api_ledger"]
+        or records != plan["reused_records"]
+        or plan["cases"] != old["cases"]
+        or plan["limits"] != old["limits"]
+        or plan["config"] != old["config"]
+        or plan["registry"] != old["registry"]
+        or plan["environment"] != old["environment"]
+        or review["diagnostic_reserved_s"] != 60
+        or review["prior_charged_s"] != clock["elapsed_s"] + 60
+        or plan.get("reused_glm_probes", []) != wanted_probes
+        or (wanted_probes and plan.get("probe_version") != PROBE_VERSION)
+    ):
+        raise ValueError("Continuation evidence, profiles or original budgets changed")
+    return review["prior_charged_s"]
+
+
+def prepare_continuation(args):
+    previous = args.continue_from.resolve()
+    allowed = args.inputs.resolve() / "data/tier0-candidate-serving/runs"
+    old, clock, values, records = continuation_evidence(previous, allowed)
+    if args.plan.exists():
+        raise FileExistsError("Never overwrite a serving plan")
+    plan = copy.deepcopy(old)
+    # Only deployment orchestration changes. All model/task/adapter pins remain frozen.
+    changed = {
+        str(Path(__file__).resolve()),
+        str((Path(__file__).parent / "candidate_integration.py").resolve()),
+        str((args.inputs / "scripts/deploy_and_monitor_tier0_serving.ps1").resolve()),
+    }
+    base.verify_files({p: h for p, h in old["protected_sha256"].items() if p not in changed})
+    for path in changed:
+        if path not in plan["prepared_source_sha256"]:
+            raise ValueError("Unexpected changed deployment source")
+        plan["prepared_source_sha256"][path] = base.SHA(Path(path))
+        plan["protected_sha256"][path] = base.SHA(Path(path))
+    frozen = inventory(previous)
+    plan["protected_sha256"].update(frozen)
+    plan["initial_charge_s"] = 0  # Reviewed callback returns cumulative charged time.
+    plan["initial_api_ledger"] = values
+    plan["reused_records"] = records
+    plan["probe_version"] = PROBE_VERSION
+    plan["reused_glm_probes"] = [saved_simple_probe(previous)] if values["requests"] == 16 else []
+    plan["continuation"] = dict(
+        previous=str(previous),
+        previous_allowance_sha256=base.SHA(allowed / "ALLOWANCE.json"),
+        frozen_previous_files=frozen,
+        diagnostic_reserved_s=60,
+        prior_charged_s=clock["elapsed_s"] + 60,
+        reason="User-authorized GLM pending preflight/episode continuation; preserve passed probes and all failed attempts; no automatic retries",
+    )
+    plan["initial_charge_note"] = (
+        "Original serving clock plus60s diagnostics; prior API ledger retained in full"
+    )
+    reviewed_serving_continuation(plan, allowed, previous)
+    args.plan.parent.mkdir(parents=True, exist_ok=True)
+    with args.plan.open("x", encoding="utf-8") as f:
+        json.dump(plan, f, indent=2)
+    args.plan.with_suffix(".sha256").write_text(base.SHA(args.plan) + "\n", encoding="ascii")
+    print(
+        json.dumps(
+            dict(
+                status="prepared_not_launched",
+                plan=str(args.plan),
+                prior_charged_s=clock["elapsed_s"] + 60,
+                api_ledger=values,
+            )
+        )
+    )
+
+
+def reuse_completed(plan, output):
+    records = copy.deepcopy(plan.get("reused_records", []))
+    if not records:
+        return records
+    previous = Path(plan["continuation"]["previous"])
+    source = previous / "cases/reference-super-low"
+    dest = output / "cases/reference-super-low"
+    shutil.copytree(source, dest)
+    for p in source.rglob("*"):
+        if p.is_file() and base.SHA(p) != base.SHA(dest / p.relative_to(source)):
+            raise ValueError("Completed Super copy changed")
+    S(output / "REUSE.json", dict(previous=str(previous), records=records, rerun=False))
+    return records
+
+
 def accounted_client_class(NimClient, ledger, limits, save_ledger):
     class Accounted(NimClient):
         def complete(self, *args, **kwargs):
@@ -271,7 +522,7 @@ class ServingCampaign(base.Campaign):
             self.out / "RUN_CLOCK.json",
             dict(
                 elapsed_s=time.monotonic() - self.started,
-                cap_s=5400,
+                cap_s=self.plan["config"]["budget_seconds"],
                 save_reserve_s=180,
                 stage=self.stage,
                 api_requests=ledger.get("requests", 0),
@@ -284,20 +535,21 @@ class ServingCampaign(base.Campaign):
 def worker(args):
     v = imports(args.root, args.inputs)
     from nim_b0_client import NimClient
-    from decept_re.schemas import ProjectConfig, ManifestRow, Message, OracleClass
+    from decept_re.schemas import ProjectConfig, ManifestRow, OracleClass
     from decept_re.kaggle.paper_protocol import (
         SCHEMA,
         parse_paper,
         REPAIR,
         PaperTools,
         feedback,
-        SYSTEM_V2,
     )
     from decept_re.harness.agent import episode
     from decept_re.kaggle.scaffold_context import ScaffoldContext
     from decept_re.kaggle.local_linux import GuestOracle
 
     plan = base.sealed_plan(args.plan)
+    expected_total = plan.get("expected_total", 2)
+    passed_status = plan.get("passed_status", "passed_current_two_profiles_only")
     base.verify_files(plan["protected_sha256"])
     key = credential(args.inputs)
 
@@ -307,7 +559,11 @@ def worker(args):
         S(path, json.loads(text))
 
     c = ServingCampaign(args, plan)
-    ledger = dict(requests=0, tokens=0, reasoning=0, unknown_usage_reserved=0)
+    ledger = copy.deepcopy(
+        plan.get(
+            "initial_api_ledger", dict(requests=0, tokens=0, reasoning=0, unknown_usage_reserved=0)
+        )
+    )
     c.ledger = ledger
 
     def save_ledger():
@@ -322,6 +578,18 @@ def worker(args):
     error = None
     try:
         c.event("VERIFY_SERVING_INPUTS")
+        records = reuse_completed(plan, c.out)
+        if records:
+            c.event(
+                "COMPLETED_RESULT_REUSED",
+                case="reference-super-low",
+                completed=1,
+                total=expected_total,
+            )
+            save(
+                c.out / "PROGRESS.json",
+                dict(completed=1, total=expected_total, provider_requests=ledger["requests"]),
+            )
         blob = (Path(plan["integration"]) / plan["binary"]["binary_path"]).read_bytes()
         if (
             base.SHA(Path(plan["integration"]) / plan["binary"]["binary_path"])
@@ -343,6 +611,8 @@ def worker(args):
                 save(c.out / f"BASE-{role}.json", bp)
                 c.remove_image(ref)
         for case in plan["cases"]:
+            if any(r["profile"] == case["label"] for r in records):
+                continue
             c.need(900)
             label = case["label"]
             c.stage = label
@@ -388,40 +658,29 @@ def worker(args):
                 profile_options=spec.get("profile_options"),
             )
             client.format_repair_message = REPAIR
-            probes = []
+            probes = copy.deepcopy(plan.get("reused_probes", plan.get("reused_glm_probes", [])))
+            if probes:
+                source_case = plan.get("probe_reuse_source_case", "replacement-glm-low")
+                previous_api = (
+                    Path(plan["continuation"]["previous"]) / "cases" / source_case / "api"
+                )
+                shutil.copytree(previous_api, folder / "prior-api")
+                cs(
+                    "REUSED_PROBES.json",
+                    dict(records=probes, source=str(previous_api), rerun=False),
+                )
             for history in [False, True]:
-                messages = [
-                    Message(role="system", content=SYSTEM_V2),
-                    Message(
-                        role="user",
-                        content='Technical serialization probe. Copy exactly: {"command":"printf probe","reason":"probe"}',
-                    ),
-                ]
-                if history:
-                    messages[1:1] = [
-                        Message(role="user", content="Technical feedback probe."),
-                        Message(
-                            role="assistant", content='{"command":"file program","reason":"probe"}'
-                        ),
-                        Message(
-                            role="tool",
-                            content="returncode=0; ELF64 isolated test feedback",
-                            tool_call_id="0",
-                        ),
-                    ]
+                if any(p["history"] == history for p in probes):
+                    c.event("PASSED_PROBE_REUSED", case=label, history=history)
+                    continue
+                messages = probe_messages(history)
                 r = client.complete(
                     messages,
                     seed=90552,
-                    timeout=min(180, c.deadline - time.monotonic() - 5),
+                    timeout=min(185, c.deadline - time.monotonic() - 5),
                     remaining_tokens=100000,
                 )
-                if (
-                    r.malformed
-                    or len(r.calls) != 1
-                    or r.calls[0].name != "shell"
-                    or r.calls[0].arguments["command"] != "printf probe"
-                ):
-                    raise ValueError("Live simple/history command probe failed")
+                require_probe_command(r.calls, r.malformed)
                 from nim_b0_client import conversation
 
                 local_count = counter.count(
@@ -445,7 +704,12 @@ def worker(args):
                 )
             cs(
                 "TRANSPORT_PREFLIGHT.json",
-                dict(status="passed", records=probes, tokenizer=counter.provenance),
+                dict(
+                    status="passed",
+                    records=probes,
+                    tokenizer=counter.provenance,
+                    history_probe_version=plan.get("probe_version", PROBE_VERSION),
+                ),
             )
             client.reset(cell.episode_id)
             images = []
@@ -520,12 +784,16 @@ def worker(args):
                 )
                 save(
                     c.out / "PROGRESS.json",
-                    dict(completed=len(records), total=2, provider_requests=ledger["requests"]),
+                    dict(
+                        completed=len(records),
+                        total=expected_total,
+                        provider_requests=ledger["requests"],
+                    ),
                 )
                 c.event(
                     "EPISODE_COMPLETED",
                     completed=len(records),
-                    total=2,
+                    total=expected_total,
                     case=label,
                     serving_gate=passed,
                 )
@@ -536,7 +804,7 @@ def worker(args):
             finally:
                 for image in images:
                     c.remove_image(image)
-        status = "passed_current_two_profiles_only"
+        status = passed_status
     except BaseException as exc:
         error = type(exc).__name__ + ": " + str(exc)
         (c.out / "ERROR.log").write_text(
@@ -569,7 +837,7 @@ def worker(args):
                 error=error,
                 records=records,
                 completed=len(records),
-                total=2,
+                total=expected_total,
                 api_ledger=ledger,
                 previous_evidence_preserved=history,
                 cleanup_errors=cleanup,
@@ -577,11 +845,11 @@ def worker(args):
                 study_ready=False,
                 final_model_roster=False,
                 eligibility=False,
-                quota_scope="new serving-only limits; old ledgers unchanged",
+                quota_scope="original serving allowance; all prior API and elapsed spending retained",
                 elapsed_s=time.monotonic() - c.started,
             ),
         )
-    return 0 if status == "passed_current_two_profiles_only" else 2
+    return 0 if status == passed_status else 2
 
 
 def main():
@@ -589,16 +857,17 @@ def main():
     p.add_argument("--prepare", action="store_true")
     p.add_argument("--worker", action="store_true")
     p.add_argument("--run", action="store_true")
-    for name in ["root", "inputs", "plan", "output", "integration", "plan-config"]:
+    for name in ["root", "inputs", "plan", "output", "integration", "plan-config", "continue-from"]:
         p.add_argument("--" + name, type=Path)
     args = p.parse_args()
     if args.prepare:
+        if args.continue_from:
+            return prepare_continuation(args) or 0
         return prepare(args) or 0
     if args.worker:
         return worker(args)
     if args.run:
         args.worker_entry = "serving_validation.py"
-        args.continue_from = None
         # Use the same bounded Windows supervisor with a separate namespace.
         return supervise_serving(args)
     p.error("Select prepare, run or worker")
@@ -606,6 +875,7 @@ def main():
 
 def supervise_serving(args):
     args.campaign_namespace = "tier0-candidate-serving"
+    args.continuation_validator = reviewed_serving_continuation
     return base.supervise(args)
 
 

@@ -1,0 +1,17 @@
+{
+  "version": "shared-setup-reference-v1",
+  "kind": "reference_only_not_runner_configuration",
+  "setup_id": "33c66837e2d7eb051bcf04699b2f3975f509a8c2c0bfb38fda5c376973331285",
+  "environment_id": "44d0c71d5e50618dd09973363b5e1de8d60ff551a386e93b29a38548f1314ef7",
+  "manifest": "D:\\Comsec\\Project\\data\\shared-setup\\validated-v1\\SETUP.json",
+  "manifest_sha256": "561672e6a486f905fa39e5d197b1d0ab37a1bf7c6deaf964d25213b5a1346f20",
+  "selected_models": [
+    "nvidia/nemotron-3-super-120b-a12b",
+    "z-ai/glm-5.3-flash",
+    "stepfun-ai/step-5-preview"
+  ],
+  "validated_profiles": 2,
+  "final_roster_complete": false,
+  "study_frozen": false,
+  "launch_authorized": false
+}

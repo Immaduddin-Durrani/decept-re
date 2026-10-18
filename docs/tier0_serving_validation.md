@@ -1,3 +1,49 @@
+Current status — 2026-10-18: **Candidate route adopted; Super, GLM Flash and Step5 passed serving.** Step5 completed7steps/1correctsubmission;435.641originalchargedseconds/9requests/17170tokens. Both probes reused,6GiB gate retained. [Step5 completion/handoff](D:/Comsec/Project/docs/tier0_step5_serving.md), [adoption decision](D:/Comsec/Project/docs/tier0_candidate_adoption.md), [referencev2](D:/Comsec/Project/configs/experiment/shared_setup_reference_v2.json). Entries below are history; original artifacts unchanged. Final eligible roster,cue revisions/ratings/affected integration,eligibility,statistics and freeze remain open. No new workload authorized.
+
+---
+
+# GLM history-fixture repair — 2026-10-18
+
+**Launched:** supervisor PID27828; worker process verified, original5400s claim with986.923s carried forward. Output `data/tier0-candidate-serving/runs/f0610e9154004ecfa7c2cea9256f9e09/`. Outcomes pending. Memory passed7.02GiB free/14.15GiB commit headroom; no existing QEMU guests. No duplicate launch or protected source edits while active.
+
+```powershell
+& 'D:\Comsec\Project\scripts\watch_tier0_serving.ps1' -Output 'D:\Comsec\Project\data\tier0-candidate-serving\runs\f0610e9154004ecfa7c2cea9256f9e09'
+```
+
+Run `386ef9479a854ba1903c89f5fb08795f` stopped after GLM's valid JSON continued triage instead of the exact echo command. Simple probe passed; both requests responded in roughly5s. No GLM guest/episode started. The old history used a vague initial user task and merged tool feedback with the echo instruction through the intentionally unchanged adapter.552local/server tokens and zero dropped rounds rule out history truncation; the model's internal cause cannot be determined. The old failure remains recorded.
+
+Versioned **coherent-history-v2** supplies an explicit two-step diagnostic task, matching assistant action and a clearly marked next-request boundary. Exact `printf probe` acceptance remains; old triage commands are still rejected. Actual study SYSTEM_V2/C3/adapter/parser/model settings are unchanged.635local prompt tokens fit the existing limits.145offline tests passed13.50s; Ruff passed. No diagnostic API/VM calls. Super's passed original v1 history is retained; GLM's new fixture version is disclosed, not treated as a matched comparison.
+
+Only pending GLM history and the original unstarted episode are authorized. Reuse Super and the passed GLM simple check (523prompt/12completion tokens). Original allowance:5400s including180export,60requests,600000reported-plus-reserved tokens. Carry926.923s+60diagnostics=986.923s;4413.077s left. Seed16requests/81875tokens/10799reasoning(subset)/16384unknown reservation. No automatic retry/fallback, dropped reservation or cap reset. Same180s request and600s episode limits.
+
+Sealed plan: `data/tier0-candidate-serving/plans/glm-history-continuation-v1/PLAN.json` (+sha256). Explicit predecessor `386ef9479a854ba1903c89f5fb08795f` required; old plans must not be redeployed. Diagnostics under `data/tier0-candidate-serving/glm-history-diagnostics-20261018/` contain LOCAL_CHECKS and exact revised wire. Failed history/requests remain pinned and are copied under new GLM case/prior-api. Launched after user freed memory and unchanged6GiB gate passed; actual output/monitor command above. Claim uses the original allowance with all prior spending, not a new allowance.
+
+All prior Tier1 design/review/integration/eligibility/statistical/freeze gates remain. Entries below are dated history, superseded by this entry.
+
+---
+
+# GLM-only reviewed continuation — 2026-10-18
+
+**Launched:** supervisor PID33408; output `data/tier0-candidate-serving/runs/386ef9479a854ba1903c89f5fb08795f/`. Worker process and original5400s claim/prior752.657s verified. Sealed plan `data/tier0-candidate-serving/plans/glm-continuation-v1/PLAN.json` (+sha256). Outcomes pending; do not relaunch. Launch receipt in diagnostics folder/CONTINUATION_LAUNCH.json. Do not edit protected deployment sources while running.
+
+Monitor:
+
+```powershell
+& 'D:\Comsec\Project\scripts\watch_tier0_serving.ps1' -Output 'D:\Comsec\Project\data\tier0-candidate-serving\runs\386ef9479a854ba1903c89f5fb08795f'
+```
+
+The earlier run `3c98f0897c9849d68fdb82447f1f771c` stopped. Super passed its two transport checks and real episode (11 steps, one accepted submission); its complete case is preserved and reused byte for byte. GLM timed out on its first simple probe after180.12s, before any GLM guest/history check. No HTTP headers or response arrived. Saved evidence cannot distinguish backend queue/generation delay from a network stall. No retirement or invalid-payload HTTP error was observed.
+
+Offline checks reproduced the pinned523-token count and provider-low/clear_thinking profile. Historical Flash probes took112.469/112.547s.140 offline tests passed15.92s; Ruff and PowerShell parsing passed. No extra diagnostic API calls or guests. Private `data/tier0-candidate-serving/glm-timeout-diagnostics-20261018/LOCAL_CHECKS.json` records details.
+
+User authorized only GLM's pending simple/history probes and one originally assigned episode. Original5400s/60requests/600000reported-plus-reserved tokens remain, including180s export. Carry692.657s plus60s local diagnostics reservation =752.657s;4647.343s remaining. Seed14requests/80754reportedtokens/10799reasoning(subset)/16384unknown reservation. No dropping unknown usage, resetting caps, rerunning Super, automatic retries or fallback. Request cap180s unchanged; caller185s fixes a misleading episode-timeout label. Both fresh role guests and all task/model/C3 settings remain pinned.
+
+A sealed continuation plan must match the predecessor, complete evidence inventory and allowance hash before launch. Only orchestration sources change; historical source snapshots remain immutable. Completed Super files are copied and hash checked; only GLM is sent to the provider. Original approved NVIDIA payload/destination remains the same. Old serving-v2/default plan must not be redeployed. Actual continuation plan/output and launch status will be recorded here after preparation.
+
+Final serving/adoption, final model roster, eligibility, revised cue review/integration, statistical validation/sizing and Tier1 freeze remain separate gates. Earlier dated entries below are historical and superseded where inconsistent.
+
+---
+
 # Approved and launched — 2026-10-17
 
 User explicitly approved the NVIDIA payload/destination and stated limits. The earlier approval block below is resolved. **Active output:** `data/tier0-candidate-serving/runs/3c98f0897c9849d68fdb82447f1f771c/`; supervisor PID32672, worker PID25504. Actual results remain pending. Use only actual output/summary to determine terminal state; PID alone is not proof of continued execution.
