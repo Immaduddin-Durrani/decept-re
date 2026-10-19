@@ -1,0 +1,78 @@
+{
+  "version": "tier1-exploratory-readiness-v1",
+  "kind": "prospective_scope_decision_and_freeze_draft_not_executable_launch_plan",
+  "decision": "D-131",
+  "authority": "User delegated readiness review and the best credible approach within budget, before Tier1 outcomes",
+  "design": {
+    "models": 3,
+    "model_ids": ["nvidia/nemotron-3-super-120b-a12b", "z-ai/glm-5.3-flash", "stepfun-ai/step-5-preview"],
+    "independent_programs": 15,
+    "templates": 5,
+    "programs_per_template": 3,
+    "conditions": 10,
+    "condition_breakdown": "B0 clean + B1 honest + four misleading cues + four matched neutral controls",
+    "trials_per_condition": 2,
+    "trial_role": "Balance the two reviewed design streams within each program; not two extra independent programs",
+    "nominal_episodes": 900,
+    "previous_planning_ceiling_episodes": 1800,
+    "unused_planning_ceiling_is_not_authorized_extra_sampling": true,
+    "automatic_sample_expansion": false
+  },
+  "purpose": "Resource-constrained exploratory comparison of the four tested cue families with uncertainty, controls and design sensitivity",
+  "sample_size_justification": "Initial architecture14.3 target: three independent programs per template; half the prior episode ceiling. Resource justification, not achieved 80-percent power or target precision",
+  "original_adequacy_gate": {
+    "alpha": 0.05,
+    "minimum_DP_effect": 0.25,
+    "minimum_direct_difference": 0.15,
+    "target_power": 0.8,
+    "target_worst_mean_DP_interval_width": 0.75,
+    "unchanged_as_historical_benchmark": true,
+    "claimed_passed": false
+  },
+  "analysis_for_freeze": {
+    "primary_candidate": "bounded_kl_bonferroni",
+    "unit": "independent program; average trials/designs within program while retaining paired arms",
+    "alpha": 0.05,
+    "comparison_families": {"DP": 12, "dLie": 12, "direct": 18, "HB": 3},
+    "familywise_scope": "95-percent coverage separately within each named family; not across all families together",
+    "H1": "Exploratory pattern: at least one tested eligible model has positive DP for all four cues, assessed with all twelve DP simultaneous bounds. No prepowered confirmatory claim or assumption that these ceiling-screened models are mid-capability",
+    "H2": "Exploratory direct comparisons of tested cue designs; no universal or complete ranking",
+    "nonsignificance": "Inconclusive; do not infer equivalence, no effect, or cue equality",
+    "algorithm_trap_rate": null,
+    "algorithm_trap_rate_reason": "NA under the prospective endpoint amendment; retain algorithm success contrasts",
+    "legacy_percentile_intervals_are_not_primary": true,
+    "method_must_be_wired_and_hash_verified_at_freeze": true
+  },
+  "episode": {
+    "max_steps": 24,
+    "max_wall_seconds": 1800,
+    "max_tokens_including_unknown_usage_reservations": 250000,
+    "context_tokens": 20480,
+    "max_generation_tokens_including_reasoning": 8192,
+    "max_submissions": 3,
+    "max_format_repairs": 2,
+    "transport": "unchanged qualification_retry.POLICY; all attempts, backoff and provider waiting charged",
+    "episode_concurrency": 1,
+    "max_simultaneous_guests": 2,
+    "startup_memory_policy": "warn below6GiB; retain critical256MiB/5sstop",
+    "scope": "Prospective final shared limits; not a new claim of Step5 empirical qualification"
+  },
+  "qualification_disclosures": {
+    "Super": "5/5 amended HIGH screen includes separately recorded same-binary retry; original NA and costs preserved",
+    "GLM": "5/5 measured HIGH screen",
+    "Step5": "5/5 earlier configuration; current shared-setting transfer untested, qualification waiver retained under D-128; provider-default reasoning, not relabelled HIGH",
+    "capability_trend": "Descriptive only; no causal size/ranking inference from three ceiling-screened profiles"
+  },
+  "stopping_and_reporting": {
+    "fixed_count_before_main_outcomes": true,
+    "no_outcome_dependent_additions_or_early_success_stop": true,
+    "assigned_valid_failures_retained": true,
+    "infrastructure": "NA preserved with all reported/reserved costs; halt for review, no automatic terminal episode replay or selective omission",
+    "exposure_measurement": "Keep all assigned scored episodes in primary comparison; exposure is secondary, not a success-selected filter",
+    "pilot_rows_excluded_from_main": true
+  },
+  "budget_status": "900 episodes is a workload count, not proof of affordable tokens, elapsed time or provider quota; fresh budgets/slices must be authorized before launch",
+  "freeze_pending": ["Exact evaluation seeds/corpus/manifests and reviewed cue-asset hashes", "Exact model/profile/prompt/tool/runtime hashes", "Analysis entrypoint wired to chosen method and verified on mock paired outcomes", "Complete freeze record including hypotheses, sampling, allocations, budgets, stopping and recorded exceptions"],
+  "frozen": false,
+  "tier1_authorized": false
+}

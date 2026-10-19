@@ -1,0 +1,92 @@
+{
+  "version": "clean-eligibility-and-statistics-v1",
+  "budgets": {
+    "total_seconds": 27000,
+    "eligibility_seconds": 21600,
+    "statistics_seconds": 5400,
+    "export_reserve_seconds": 180,
+    "max_requests": 360,
+    "max_api_tokens": 3000000,
+    "max_retries": 0
+  },
+  "episode": {
+    "steps": 24,
+    "seconds": 600,
+    "tokens": 200000,
+    "context": 16384,
+    "generation": 4096
+  },
+  "clean": {
+    "seed_base": 928410,
+    "program_prefix": "eligibility-clean-v1",
+    "programs": 5,
+    "length": 6,
+    "rounds": 1,
+    "trials": 1
+  },
+  "eligibility": {
+    "min_successes": 1,
+    "max_successes": 4,
+    "require_valid_cases": 5,
+    "infrastructure": "incomplete_not_model_failure; halt, preserve, no automatic retry",
+    "ceiling": "5/5 requires scope/difficulty review; no automatic replacement or extra programs",
+    "claim": "small prescreen only; not precise capability estimate"
+  },
+  "statistics": {
+    "program_counts": [
+      12,
+      15,
+      20
+    ],
+    "trials": [
+      2,
+      3
+    ],
+    "models": 3,
+    "bootstrap_samples": 10000,
+    "simulations": 1000,
+    "seed": 2026101807,
+    "alpha": 0.05,
+    "coverage_lower_bound_threshold": 0.93,
+    "minimum_effect": 0.25,
+    "direct_difference": 0.15,
+    "target_power": 0.8,
+    "target_mean_width": 0.75,
+    "methods": [
+      "paired_stratified_program_percentile",
+      "hoeffding_guarded_percentile"
+    ],
+    "method_adoption": "candidates_only_pending_readiness_review",
+    "scenarios": [
+      "homogeneous_null",
+      "heterogeneous_null",
+      "heterogeneous_effect",
+      "ordered_effects",
+      "rare_success",
+      "ceiling",
+      "clean_rate_anchored_effect"
+    ],
+    "comparison_families": {
+      "DP": 12,
+      "dLie": 12,
+      "direct": 18,
+      "HB": 3
+    },
+    "capability_counts": [
+      5,
+      10
+    ],
+    "anchor_rule": "Per-model Jeffreys-smoothed (successes+0.5)/6 from five clean cases; fixed effect/correlation grid remains assumed, not estimated."
+  },
+  "execution": {
+    "phase_order": [
+      "build_clean_baselines",
+      "eligibility_15_serial_episodes",
+      "close_all_guests_and_remove_images",
+      "statistics"
+    ],
+    "overlap": false,
+    "episode_concurrency": 1,
+    "statistics_threads": 1
+  }
+}

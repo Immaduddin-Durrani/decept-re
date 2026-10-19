@@ -1,0 +1,12 @@
+{
+  "version": "resolved-cue-validation-v3",
+  "fixture_seed": 90941,
+  "program_prefix": "cal-integration",
+  "build_budget_seconds": 1800,
+  "integration_budget_seconds": 10800,
+  "export_reserve_seconds": 180,
+  "model_requests": 0,
+  "episode_concurrency": 1,
+  "max_live_guests": 2,
+  "scope": "prospective-v3-endpoints-staged-review-technical-validation"
+}

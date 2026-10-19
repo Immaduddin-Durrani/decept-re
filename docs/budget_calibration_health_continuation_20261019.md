@@ -1,0 +1,9 @@
+# Reviewed Clean continuation after Step5 health check (2026-10-19)
+
+The exact endpoint is listed and a generic streaming arithmetic request returned 391 in 1.719 seconds with 55 reported tokens. This proves current generic responsiveness, not compatibility with the production nonstreaming 8192-token serialization request. The two earlier 300-second production timeouts remain infrastructure failures; no task episode has run.
+
+A single reviewed continuation retains the unchanged production client and strict simple/history command gates. Only after both pass may the existing 60 clean episodes start. If these requests fail again, stop and investigate the transport/profile difference; do not automatically extend limits or switch streaming/model settings. No outcomes or eligibility are inferred from the smoke check.
+
+Reuse all 360 built artifacts, verified base images and four passed Super/GLM replies. Original failed runs and source snapshots stay intact. Cumulative Clean charge: 1862.625 seconds plus 60 seconds diagnostic reserve = 1922.625 seconds; 278877.375 seconds remain from 280800. Preserve 8 requests, 7798 reported tokens including 6524 reasoning, and 61440 unknown-usage reserved tokens. Remaining: 14422 requests and 66930762 reported-plus-reserved tokens. The health check's separate two requests and 55 tokens remain separate and are not refunded or merged into the Clean allowance.
+
+Sequential VM pairs, shared three-second request pacing, unchanged retry/time/token/turn limits and memory guards remain. No automatic repeat after this continuation owns the allowance, no allowance reset, no Cues launch and no Tier 1 launch. All new sources, previous evidence and health evidence are pinned by REVIEW.json. Use scripts/resume_and_monitor_budget_calibration_health.ps1; repeated use monitors the current owner.

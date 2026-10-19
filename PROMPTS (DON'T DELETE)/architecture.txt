@@ -10,6 +10,1182 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 0. HOW TO USE AND MAINTAIN THIS DOCUMENT
 ---------------------------------------------------------------------
 
+0.80 SESSION HANDOFF / PUBLICATION / ACTIVE-RUN PROTECTION (2026-10-20; D-146/F-236)
+    Active Clean calibration owner8502466a78714105909a405440d6ea91; do not restart
+    or modify its pinned source/plan/archives or generated/live files. At the
+    handoff snapshot two Super slots solved:009 in9turns,002 resumed and solved
+    in13turns total. GLM010 is active; this snapshot is not a terminal verdict.
+    Remaining slots, actual usage and errors must be read from current claim/logs.
+    Tier1/Cues stay paused. Original exploratory-v1 freeze remains immutable;
+    current difficulty/budget calibration does not silently update that freeze.
+    User requests update+handoff, source publication to main, THEN project storage
+    audit and safe reconstruction-backed cleanup. Include relevant small untracked
+    code/config/docs/tests; do not publish ignored data, credentials or local PDF.
+    151new Python files pass syntax; credential-literal scan found no candidates.
+    Source-only helper enforces1MiB/file and10MiB/batch; -CheckOnly passes228files,
+    2.78MiB total. Approval-service usage limit blocked Git escalation; no staging/
+    commit/push occurred. User manual command:scripts/publish_handoff_sources.ps1.
+    Cleanup remains pending until confirmed push, per requested operation order.
+    83offline connection-continuation checks and PSsyntax passed in prior review.
+    Handoff maintenance: keep ONLY ONE temporary session handoff. A new agent must
+    READ IT, transfer durable updates to status/decisions/findings/ideas, then
+    DELETE the temporary handoff section after reading. Replace rather than stack
+    handoffs. This is an explicit user-authorized exception for temporary handoff
+    text only; append-only D/F history and mandatory final prompt stay intact.
+
+BEGIN TEMPORARY SESSION HANDOFF (2026-10-20)
+REMOVE THIS ENTIRE BEGIN/END SECTION AFTER READING. First move any durable new
+information into status/decisions/findings/ideas. The user explicitly requires
+handoffs to be deleted or replaced, never accumulated. Preserve final section24
+byte-for-byte and preserve sealed historical source copies under data.
+
+1. Immediate task and order
+   User asks: document status/findings/decisions/ideas and this handoff; commit and
+   push main; only THEN audit all project storage and safely remove reconstructable
+   large files. Keep active-run pinned inputs/live outputs and crucial academic
+   evidence. At handoff creation, publication/cleanup are pending; inspect gitlog
+   and data/storage-audit for later receipts. Do not assume a planned push happened.
+   A later cleanup result should refresh this single handoff/status, not add another.
+   Publication is currently BLOCKED: .git is read-only in the agent sandbox, and
+   automatic approval review could not run because its service hit a usage limit.
+   It did NOT judge the Git action unsafe; do not bypass the approval mechanism.
+   No files staged/committed/pushed by this attempt. User can explicitly run:
+     & 'D:\Comsec\Project\scripts\publish_handoff_sources.ps1'
+   Helper -CheckOnly passed:228files/about2.78MiB, maximum1MiB perfile and10MiB
+   perbatch; only relevant text sources/configs/tests/docs, no data/archives/PDFs.
+   It checks staged blob sizes again, commits main, pushes without force and saves
+   data/storage-audit/source-publication-20261020.json only on confirmed success.
+   Wait for that push outcome before cleanup, preserving user's requested order.
+
+2. Live operational snapshot (STALE after this timestamp; re-read files)
+   As of 2026-10-20T00:11:21+05:00; claim status=claimed.
+   Output: D:\Comsec\Project\data\tier0-budget-calibration\v1\runs\8502466a78714105909a405440d6ea91
+   Latest event: {"elapsed_s": 8734.373, "event": "HEARTBEAT", "stage": "06b26b54483a9551"}
+   Results: nvidia/nemotron-3-super-120b-a12b cal-budget-009:outcome=True,turns=9,stop=submitted_correct; nvidia/nemotron-3-super-120b-a12b cal-budget-002:outcome=True,turns=13,stop=submitted_correct
+   Ledger: requests=47, reported=172716,
+   unknown-reserved=143360, reasoning=29738
+   (reasoning is a SUBSET, do not add twice). Pending request may be in flight;
+   never remove its reserve or reset its pacing marker while worker is alive.
+   The active run was launched by USER, not the assistant. Read-only checks only.
+   Current owner is in data/tier0-budget-calibration/v1/CLEAN_ALLOWANCE.json.
+   Active progress: owner/PROGRESS.jsonl, API_LEDGER.json, episodes/*/RESULT_V2.json,
+   CHECKPOINT.json, STEP_INDEX.jsonl, api/*response/error.json, WORKER_ERROR.log,
+   RUNNER_ERROR.log; SUMMARY.json exists only once terminal. Monitor command:
+     & 'D:\Comsec\Project\scripts\resume_and_monitor_budget_calibration_connection.ps1'
+   Repeating this command while its review owns the allowance monitors only;
+   it CANNOT reset budgets or automatically replay a terminal campaign.
+
+3. Study and what is already done
+   Project: Do False Clues Fool AI Reverse-Engineering Agents? Accepted-input Linux
+   CrackMes, four cue families (names/messages/algorithm/runtime), controlled cues.
+   Revised cue mappings, actual binary gates and100-case affected VM integration
+   completed before this calibration. Original non-author AI reviews and their
+   dispositions/provenance remain separate; never relabel revise as approve.
+   Endpoint amendment: algorithm trap rate NA (no defensible finite wrong-input
+   trap), while algorithm success comparisons remain. Names/messages conclusions
+   are limited to tested concrete specimens; no general deceptive-meaning claim.
+   SuperHIGH/GLMHIGH earlier clean screening succeeded under documented settings
+   and exceptions. Step5's earlier5/5 is OLD-settings evidence: current-settings
+   transfer was an explicit assumption/waiver, never fabricated measured outcomes.
+   Statistics: repaired bounded KL-Chernoff intervals, Bonferroni within named
+   DP12/dLie12/direct-difference18/honest-name3 families, program-level independent
+   units, paired observations averaged inside program. Coverage validation does
+   not mean adequate power. Original fine-ranking/power/precision requirements
+   remain unmet within the tested affordable sizes. Exploratory claims only.
+   Statistical continuation: data/tier0-statistical-repair/runs/
+   f97272888f5d43cdbf8de1a70ce3d12d. Read docs/tier1_readiness_review_20261019.md.
+   Original exploratory Tier1freeze:data/tier1-freeze/exploratory-v1/FREEZE.json,
+   SHA256=d4666826500455c4b3c0db0a80fc3ed9801981e78da249df277bec19d7702a6d.
+   Design900episodes=3models*15programs*10conditions*2trials.270physical artifacts,
+   900fixed assignments. Seeds disjoint from calibration. Six-character secrets,
+   one round throughout: NOT four empirically established difficulty groups.
+   This freeze is historical and cannot be silently overwritten with new budgets,
+   difficulty mix, backend or assumptions. Tier1 has NOT been launched.
+
+4. Why current calibration exists and its exact limits
+   User questioned difficulty and24-turn adequacy, chose a separate Tier0 study
+   before any Tier1launch. Original plan:data/tier0-budget-calibration/v1/PLAN.json,
+   config_hash502513657063bd3f478f7a4b3f2a6bc76d00af4fbe472ff222ab264a86f7a8ea.
+   Build completed at runs/290886571b3340da8df1b0374e18587d:360artifacts,20programs,
+   preset(secret length,rounds)=(6,1),(8,2),(12,4),(16,8), each across5templates.
+   These are STRUCTURAL PRESETS, not validated easy/medium/hard/very-hard labels.
+   Clean=3models*20programs*1trial=60. Cues separate proposed120, no auto-launch.
+   Models: nvidia/nemotron-3-super-120b-a12b HIGH; z-ai/glm-5.3-flash HIGH;
+   Step5(provider-default reasoning). Use pinned exact IDs/profiles in sealedplan.
+   Each episode48turns/180min/1.1M cumulative reported+unknown tokens, context20480,
+   generation8192 INCLUDING reasoning,3submissions,2format repairs. Tools600s in
+   host AND guest; scorer remains20s and target execution5s. No model fallback.
+   Requests300s; HTTP429/500/502/503/504 retries, max4total retry attempts after
+   first, timeout retry at most1. Connection amendment admits RemoteDisconnected,
+   ConnectionResetError/AbortedError/BrokenPipeError, at most2connection retries
+   inside SAME4retry cap. Wait15/30/60/120s,max300s backoff; budgets still bind.
+   Shared3s monotonic pacing AFTER attempts, including retries/model switches,
+   ~20RPM from this runner. User-supplied40RPM assumption does not prove unlimited
+   provider daily quota. No other app/key traffic during these runs.
+   Clean campaign120h=432000s,14430requests,67000000reported+reserved tokens.
+   No resets. Latest continuation charged6240.327+60reviewreserve=6300.327s before
+   launch; further actual elapsed/provider spending accrues in current logs.
+
+5. VM route, evidence, checkpoints and failures
+   Host16GiB RAM; original4GiB analysis+1GiB oracle simultaneous pair caused
+   critical memory pressure. One live QEMU only now, TCG single-thread. WHPX in
+   installed QEMU explicitly blocks full RAM/CPU/register snapshot support;
+   TCG provides savevm/loadvm for parking analysis, shutting it down, scoring in
+   fresh separate oracle, shutting oracle down, then restoring analysis state.
+   Retain network/isolation/target/protected-file guards, host-private QMP/state,
+   serialsequence continuity, strict ownership cleanup and process deadline.
+   VM lifetime/CPU11700s; require11730campaign headroom before another case.
+   Below6GiB RAM is advisory; physical OR commit<256MiB for5s stops owned worker.
+   Disk16GiBstartup/10GiB percase. Do not waive guards silently.
+   Canonical exact environments:data/nim-local-linux/paper-rich-v3/assets and
+   current-assets; also qualified base images pointed to by BASE-analysis/oracle
+   metadata under data/tier0-high-qualification/diagnostics/recovered-metadata-v1.
+   Runtime source root:D:\Orca\home\workspaces\Project\Comsec-Project.
+   Python:D:\Comsec\Project\.venv\Scripts\python.exe. QEMU:D:\qemu.
+   Standalone TCG snapshot diagnostic passed547.875s at data/tcg-snapshot-diagnostic/
+   v1/runs/01a64c8cfee844c19d72e7cf409bd3bf; Ghidra190.391s baseline, Python56.469s.
+   Historical KaggleTCG intermittent Java failures are NOT claimed fixed.
+   Host/guest600s live gate passed in b7c5cf72ed0641edb8d5f932f4f53604:
+   both245s commands/isolation/scoring passed; measured configc1288b3f65e1c6a62d455a4d689abe4b290d2d35ca96374383ad4866594b7013.
+   First Super009 solve retained exactly. Second Super002 disconnected after10turns;
+   old NA remains. Raw transcript preserved exact conversation (checkpoint saver
+   had an overly broad sk- substring redaction). Derived resume used raw messages,
+   restored reported/unknown usage and provider reasoning history. Its old snapshot
+   predates those turns: NOT exact RAM recovery. Only Ghidra files regenerated,
+   complete output matched saved output before API; no nine read-only or API calls
+   replayed. Recovery setup/time charged too. Resumed Super002 solved at13total turns.
+   Current review:data/tier0-budget-calibration/reviewed-connection-retry-v10.
+   Entry modules:budget_calibration_connection_continuation/runtime/episode/
+   recovery.py; connection_retry.py; checkpoint_archive.py. Old source forks/seals
+   immutable. New changes require separate prospectively recorded review/identity.
+   Relevant doc:docs/connection_calibration_continuation_20261019.md.83offline tests
+   plus PowerShell syntax passed. Long VM/API checks are for USER to run.
+
+6. Storage evidence and cleanup rules (critical during active run)
+   Do not delete/move/modify ANY active owner files, live images, pinned inputs,
+   canonical environments, sealed source archives or ledger/pacing/allowance files.
+   Keep all results/transcripts/rawAPIresponses/checkpoints/reviews/configs/ledgers/
+   source snapshots/small ELFs/seeds/tool versions+hashes. Hosted results cannot be
+   faithfully recreated by rerunning. Recipes alone cannot recover vanished external
+   downloads: retain exact Ghidra/JDK/tool distributions and canonical environments.
+   Prior safe-retirement receipts:data/storage-retirement-20261019 and
+   data/storage-audit/nim-local-linux-retirement-20261019 (v1 timestamp delta),
+   nim-local-linux-v2-retirement-20261019-verified (exact v2 reconstruction fromv3).
+   Retired image paths may intentionally be absent; consult receipts, do not repair
+   them by unreviewed downloads. Versioned restoration tools verify exact hashes.
+   User authorized snapshot archival. All4 stopped qcow2 snapshots from2b5b... and
+   b7c5... were fully reconstructed to disk and SHA256 matched BEFORE source deletion.
+   Preserve data/storage-archive/stopped-calibration-snapshots-20261019 BOTH
+   blocks.bin and MANIFEST.json. Data remains on D inside project, not C.83tests cover
+   archive-aware verification, which reads exact old bytes without rewriting seals.
+   checkpoint_archive.py --restore ORIGINAL_ABSOLUTE_PATH reconstructs one snapshot
+   and refuses existing output. Never delete that archive thinking snapshots are
+   only scratch: it is now the exact preservation source for sealed historical pins.
+   NTFS-compression intermediate receipt:data/storage-audit/
+   preserved-state-ntfs-compression-20261019. Logical hashes did not change.
+   A new storage audit must verify every candidate against active+historical pins,
+   save original hashes/reconstruction inputs/receipts, and prove reconstruction
+   before removing a large original. Avoid recursive deletes and linked paths.
+   Source deletions or Git cleanup while active can break pinned input verification;
+   ordinary .git history changes are allowed by current user's explicit push request.
+
+7. What remains after Clean finishes (NOT automatically authorized)
+   Audit all60slot outcomes, failures, timeouts/turn/token/generation/context/rate
+   pressure by model/template/preset. Completion does not mean all solved/eligible.
+   Decide measured structural difficulty and practical shared budgets from evidence.
+   Separately predeclare/admit misleading+neutral cue calibration to check extra
+   effort from misleading cues; Cues needs fresh concrete workload authorization.
+   Reassess difficulty allocation, budgets, roster eligibility/ceiling limitations,
+   analysis/sensitivity and workload sizing for the actual future Tier1 design.
+   Preserve original exploratoryfreeze; any changes get prospective new freeze,
+   manifests/assets/settings/hypotheses/analysis/allocation/budgets/stopping rules.
+   Obtain fresh concrete provider workload/quota authorization, verify deployment
+   and final preflight. USER explicitly forbids Tier1launch until separately asked.
+   Tier2 extends Tier1 with versioned new evidence; it does not erase/replace old
+   Tier1 results or retroactively change settings. Proposed six-model roster is an
+   idea, not current eligibility/authorization. No outcome-dependent tuning/replay.
+
+8. Workflow/preferences and resuming this conversation
+   Windows PowerShell, projectD:\Comsec\Project, timezoneAsia/Karachi.
+   User wants concise explanations and exact PS deploy/monitor commands. Keep VM/
+   model work sequential. Never schedule automation unless asked. User runs long
+   tests; do not continuously monitor or launch them. No Tier1launch by assumption.
+   Skill preference: announce exact skill/purpose, ask and wait before optional
+   skills; higher-priority mandatory skill rules override with explanation.
+   No subagents unless user/applicableinstructions explicitly authorize delegation.
+   New agent: read actual architecture, this handoff, current claim/results/errors,
+   then remove this temporary section after retaining durable updates. Do not
+   restart merely because a new chat began, and do not reset remaining budget.
+END TEMPORARY SESSION HANDOFF
+
+0.79 REVIEWED CONNECTION RETRIES / CHECKPOINT RECOVERY (2026-10-19; D-145/F-235)
+    b7c5cf72ed0641edb8d5f932f4f53604 retained first Super solve (cal-budget-009,
+    9turns, firstsubmission correct). Second cal-budget-002 stopped after10turns:
+    request11 RemoteDisconnected, unknown usage; infrastructure NA, not model failure.
+    New connection-retry-v10 forks admit only4explicit connection exception types,
+    at most2connection retries within existing4total retries,300s requests,
+    15/30/60/120s waits and shared3s pacing. Every request/time/token reserve charged.
+    Preserve old NA and first solve exactly; skip completed slot. Exact raw transcript
+    recovers original checkpoint despite saver substring redaction. Rebuild Ghidra
+    files only in fresh guest; require identical complete output before API.
+    No claim of exact original RAM restore; old snapshot predates10turns. Preserve
+    old artifacts in verified archive. Keep10turns/36281reported/20480unknown tokens
+    and508.422s spent in resumed episode;38turns and1043239tokens remain before
+    recovery, which also consumes remaining episode/campaign time. No API replay.
+    Campaign carries34requests/93248reported/102400unknownreserved; reasoning20408
+    subset. Charge6240.327+60=6300.327s;425699.673s/14396requests/66804352tokens
+    remain under unchanged120h/67M/14430 ceilings. First solve keeps old identity;
+    new transport identities and mixed-revision limits explicit. No imputed outcomes.
+    Reuse360artifacts/6serving checks/measured600s preflight with true original
+    measurement hash and separate current acceptance; every new guest checksS4/
+    target/pristine controls. Keep oneVM TCG, host/guest600s,48turn/180min/1.1M.
+    User authorizes archiving stopped snapshots. Four complete temporary restores
+    match original SHA256 before deletion;64KiB deduplicated lossless block archive
+    retained in data/storage-archive/stopped-calibration-snapshots-20261019.
+    Results/transcripts/checkpoints/ledgers stay in place. Narrow archive-aware
+    integrity adapter verifies old pinned bytes; no original seals changed.
+    D free17.63GiB;16GiB startup/10GiB per-case guards unchanged. Startup failures
+    now write a clear not-started summary without claiming allowance or spending.
+    83offline tests and PSsyntax pass; no assistant provider/VM launch. Usercommand:
+    scripts/resume_and_monitor_budget_calibration_connection.ps1. Tier1/Cues paused.
+
+0.78 ADDITIONAL VERIFIED LEGACY IMAGE RETIREMENT (2026-10-19; D-144/F-234)
+    Tool600 launcher05a67d6d671c4465aa30dd32e723862f stopped before allowance
+    ownership/VM/API work because D free15.51GiB was below16GiB. No spending
+    or progress reset. User explicitly requests further safe cleanup.
+    Legacy v2 base retired ONLY after full exact reconstructed compressed image
+    SHA256 matched original f76bf3efc69a1d376b54eb673764b3a2111e7c3c41fe27cd7cccde6adfd4a013.
+    Retain current v3 base untouched, original metadata/order/gzip header and nine
+    small changed entries in16MiB reconstruction recipe. Restore script verifies
+    canonical source and final output; v1 restore automatically rebuilds v2 first.
+    Receipts:data/storage-audit/nim-local-linux-v2-retirement-20261019-verified.
+    Frees another0.954GiB gross, about0.94GiB net; D free16.45GiB now passes
+    startup threshold. Current images/download archives and all research evidence
+    remain. Same prepared tool600 resume command, ledger and remaining allowance.
+    No model/API/VM launch; Tier1/Cues remain paused. Original v9 seal preserved.
+
+0.77 REVIEWED TCG HOST/GUEST TOOL600 CONTINUATION (2026-10-19; D-143/F-233)
+    User requests600s tool execution for all3models, host AND guest, unchanged
+    remaining campaign allowance and one liveVM. Stopped2b5b34f8f8824440bdabb9fcf9f1e8b0
+    retains partial first episode/file command/Ghidra request;0finished episodes.
+    New v9 forks preserve originals; distinct fresh attempt under earlier user
+    authorization, no spending refund. Carry14requests/12270reported/81920unknown
+    reserved; reasoning6734 is a subset. Prior3640.655+60=3700.655s; remaining
+    428299.345s/14416requests/66905810tokens. No campaign reset or Tier1 launch.
+    Host and guest profile.json become600; exact tiny CPIO overlays keep canonical
+    base archives unchanged. Other resource/isolation/private scoring caps remain.
+    New live zero-API gate before credentials:245s command EACH role, targethash,
+    restoredS4/private scoring. Allow12-20min, hard30min. Earlier240s diagnostic
+    is supporting platform evidence only, not a new600s measurement/Java fix.
+    Same48turns/180min/1.1Mtokens/context20480/generation8192/requests300s,
+    bounded retries/shared3s pacing;600s tools count against episode/campaign time.
+    Retain memory/disk/job ownership guards. No assistant VM/API deployment.
+    69offline tests and PowerShell syntax validation pass.
+    Cleanup removes ONLY v1 old base after full two-byte timestamp-patch SHA256
+    reconstruction proof from retained v2; receipt+restore.py in storage-audit/
+    nim-local-linux-retirement-20261019. Canonical assets/downloads/evidence kept.
+    Frees0.954GiB, leaves about15.51GiB:16GiB startup remains blocked until more
+    disk freed. User resume script:resume_and_monitor_budget_calibration_tool600.ps1.
+
+0.76 REVIEWED TCG CLEAN CONTINUATION PREPARED (2026-10-19; D-142/F-232)
+    Standalone01a64c8cfee844c19d72e7cf409bd3bf passed in547.875s: full state,
+    repeated restores/S4/role-file separation/pristine scoring; Python56.469s,
+    Ghidra190.391s within240cap.0API/episodes; campaign hashes unchanged.
+    One baseline pass doesnot establish Java stability or adequate campaign speed.
+    User authorizesTCG Clean continuation only; keep1liveVM and remainingbudget.
+    New reviewed-tcg-one-vm-v8 records prospectiveTCGsingle/600sboot,4+1GiB
+    roles; processCPU/lifetime11700s extends diagnostic2700s upper bound only.
+    Existing48turn/180min/1.1Mtoken, APIprofile/prompt/context/generation/request/
+    retry/submission/repair limits retained. CPU/backend metadata truthfully TCG.
+    Reuse measured preflight with explicit source/current identity receipt; no
+    invented current-settings measurement. Every fresh episode still checksS4,
+    target hashes and private scoring. Same full-state serial-preserving handoff.
+    Reuse360artifacts and6serving replies;0completed model episodes so far.
+    Prior bad9664b26ae4c7d89c5c14c5b15d3e9 WHPXfailure preserved. Prior3156.671s
+    plus60sreviewreserve=3216.671s; remaining428783.329s/14418requests/66908522
+    tokens. Carry12requests/9558reported/81920unknownreserved. No budgetreset.
+    Standalone diagnostic time remains separate. Same campaign ledger/locks;
+    shared3s pacing, criticalmemory/disk/ownership/export guards retained.
+    68offline tests+PSsyntax passed; no assistant API/VM launch. Usercommand:
+    scripts/resume_and_monitor_budget_calibration_tcg.ps1. Tier1/Cues staypaused.
+
+0.75 SEPARATE TCG DIAGNOSTIC PREPARED (2026-10-19; D-141/F-231)
+    Latest bad9664b26ae4c7d89c5c14c5b15d3e9: corrected QMP reachedsavevm,
+    but WindowsWHPX explicitly blocks full state due to missing dirty-memory/
+    register save-restore support. Cumulative3156.671s, no new API/model episodes.
+    User proposes32GiB Windows teammate PC for original2VM/WHPX; not yet prepared.
+    Separately user requests small TCG test while waiting. No main settings change.
+    Existing F-125:300-330s successful Kaggle decompiles, intermittent Java crashes,
+    unknown root cause, Xint timeouts and failed large exports. Do not claim fixed.
+    New diagnostic only:data/tcg-snapshot-diagnostic/v1.45min hardcap incl180s
+    reserve; one liveVM,TCGsingle,600s boot, unchanged240s toolcap, no retries or
+    Javaflag overrides. Require16GiB disk. Critical-memory/job guards retained.
+    Full snapshot/S4/boot-ID/private-state/pristine-scoring gate precedes heavy
+    Python/Ghidra tests. Save separate gate/tool results and absolute timings.
+    Timeout means current cap bound, not proven incompatibility. Bounded crash/
+    Ghidra log excerpts save chunks immediately; partial exports retained.
+    External networking/API disabled. Campaign ledger/remaining budget/pacing
+    untouched and checked by before/after hashes. No TCG adoption/academic claim.
+    21offline tests+PSsyntax passed. Real VM run left for user:
+    scripts/test_and_monitor_tcg_snapshot.ps1. No assistant VM/API deployment.
+    Calibration and Tier1 remain paused; this does not replace32GiB/WHPX option.
+
+0.74 QMP WIRE-KEY REPAIR / REMAINING BUDGET (2026-10-19; D-140/F-230)
+    baa66753206e452f8b95a67a7d5cb261 failed at first host snapshot command:
+    QMP requires command-line, old serializer emitted command_line. Runner bug;
+    zero new API calls or episodes. Original v6 sources/failed evidence untouched.
+    New v7 forks fix save/load HMP and info snapshots wire arguments. Full real
+    WHPX snapshot/restore/isolation gate still mandatory before model dispatch.
+    70offline tests pass: strict JSON receiver reproduces old failure, accepts new
+    exact wire and actual park inventory; remaining regressions unchanged.
+    Same campaign ledger/limits:12requests/9558reported/81920unknownreserved.
+    Prior2974.656+60reviewreserve=3034.656s; remaining428965.344s/14418requests/
+    66908522tokens. Six serving replies sourced explicitly from3eaa prior run;
+    latest preflight had not copied them.360assets retained. No allowance reset.
+    scripts/resume_and_monitor_budget_calibration_single_vm_qmp.ps1.
+    No assistant API/VM launch. Full snapshot support not yet claimed. Tier1paused.
+
+0.73 ONE-VM CONTINUATION PREPARED / EXISTING BUDGET (2026-10-19; D-139/F-229)
+    User requests only1liveVM after Clean3eaa9b6d52614677b0fb32290e3feaee
+    stopped for critical memory. One completed read-only model turn, second request
+    interrupted; zero completed episodes. Preserve original infrastructure evidence.
+    User authorizes distinct fresh episode attempt, but REVOKES fresh campaign
+    allowance: carry12requests/9558reported/81920unknownreserved, including20480
+    pending reserve. Same120h/67Mtoken/14430request campaign limits and ledger.
+    Prior2745.547+60reviewreserve=2805.547s; remaining429194.453s/14418requests/
+    66908522tokens. Six serving replies/360artifacts reused; original labels kept.
+    Full-state host-private QMP/qcow2 savevm/loadvm handoff closes and joins old
+    QEMU before starting another role. Separate guests/private scoring retained.
+    New plan/hash/IDs disclose transport change; model/task prompts/caps unchanged.
+    Real up-to20min snapshot/restore/S4/boot-ID/workspace-separation/pristine-score
+    preflight MUST pass before any API call. WHPX support not yet established;
+    unsupported snapshots stop, without automatic fallback or isolation weakening.
+    Snapshot time charged; absolute guest lifetime not reset. Shared3s pacing and
+    critical memory guard retained. Require16GiB free disk; retain failed snapshots.
+    68offline regressions passed. Real VM preflight is left for user, not claimed
+    completed. scripts/resume_and_monitor_budget_calibration_single_vm.ps1.
+    No assistant launch; no new campaign ledger; Cues/Tier1 staypaused.
+
+0.72 PROSPECTIVE180m EPISODES /120h CLEAN CONTINUATION (2026-10-19; D-138/F-228)
+    User authorized180min episodes for all3models and then120h Clean ceiling.
+    Calculation:20Step5x3h+40Super/GLMx1h+60setupx0.25h+5h overhead=120h.
+    The1h term is a planning assumption, not a per-model limit or guarantee.
+    All models retain48turns/1.1Mtokens/8192generation/20480context/3submissions/
+    2repairs. Requests300s and bounded retries/pacing unchanged. VM lifetime/CPU
+    11700s; require11730s campaign headroom before a pair. Sequential/memory/
+    isolation/cleanup guards remain. Clean request/token ceilings unchanged.
+    Prior d3df5ace01f14b49ba29199708bea440 already stopped: user closed QEMU.
+    Six serving checks passed; zero task attempts/outcomes. Preserve interrupted
+    setup; reuse6replies/360artifacts. New plan/hash/IDs retain original order,
+    seeds and binaries. Original plan/freeze untouched. Prior charge2495.797s
+    includes60s reserve;120h remaining429504.203s,14420requests,66930300tokens.
+    Unknown61440tokens remain reserved. No quota or elapsed-time reset.
+    New script:scripts/resume_and_monitor_budget_calibration_180m.ps1.
+    55offline tests passed, including48turns over4800simulated seconds in actual
+    agent loop. No assistant deployment/API/VM. Cues gated; Tier1 stayspaused.
+
+0.71 STEP5 HEALTH PASSED; GUARDED CLEAN CONTINUATION PREPARED (2026-10-19; D-137/F-227)
+    Health d6794397e74748df9a8af5ea10d58d3e: exact Step5 listed; arithmetic
+    streaming512 returned391 in1.719s,55tokens. Not production compatibility.
+    New reviewed-step5-health-v4 preserves Clean1e868 progress and original caps:
+    8requests/7798reported/61440unknownreserved; prior1862.625s+60s reserve.
+    Remaining278877.375s/14422requests/66930762tokens. Health separate allowance.
+    Reuse360artifacts and four Super/GLM passed replies; zero task episodes exist.
+    Unchanged production simple/history gates must pass before any clean tasks.
+    Same660s logical window/300s requests, sequential/shared3s pacing. If repeated
+    failure, stop for focused transport review; no automatic setting escalation.
+    New script: scripts/resume_and_monitor_budget_calibration_health.ps1.
+    No deployment by assistant. No Cues launch. Tier1 stayspaused.
+
+0.70 STEP5 SMALL ENDPOINT CHECK PREPARED, NOT DEPLOYED (2026-10-19; D-136/F-226)
+    Latest Clean1e86863663be422196a4a576488e4237 correctly retried Step5once;
+    both300s requests timedout without response/headers. Super/GLM passed checks
+    and360artifacts retained. Cumulative8requests/7798reported/61440unknownreserved;
+    no clean episode started. No evidence of Step5 task/format failure; server
+    versus network cause remains unresolved. Do not keep extending limits blindly.
+    User asks implement smallavailabilitycheck but NO deployment by assistant.
+    New scripts/check_step5_availability.ps1 wraps bounded existing child health
+    transport:exactStep5 alias only, catalogue30s +onegenericstream512tokenrequest
+    capped120s,2request/32768reported+reservedtoken/210soverall separate allowance,
+    zero retries/VMs/calibration resumes. Same shared3s monotonic pacing, sequential.
+    Project.env key neverlogged. Write-ahead reserves; unknownusage staysreserved.
+    A catalogue listing/generic response doesnot establish academic compatibility,
+    eligibility, unlimited quota or a successful production-profile serving check.
+    Repeated command shows saved report, no automatic repeat/allowance reset.
+    Python defaultpreviewoffline; PS displays budget and requests CHECK STEP5.
+    Fiveoffline tests +PSsyntaxpass. ZERO actual endpoint requests sent while
+    preparing/testing. Prior calibration allowances/artifacts/source unchanged.
+    Protocol:docs/step5_availability_20261019.md. Tier1 stayspaused.
+
+0.69 STEP5 DIAGNOSTIC WINDOW CONTINUATION (2026-10-19; D-135/F-225)
+    Clean2f6d8f6fafcc407889051f84c0c19e23:repaired prompt worked;Super and GLM
+    both passed simple/history checks. Step5firstprobe timedout at297s effective
+    deadline (300total minus3spacing). No clean episode/VM started. Probe total
+    window equalled300s per-request cap, so timeout was final episode-deadline
+    exhaustion with no room for configured retry. Root cause is diagnostic-window
+    composition, not proof of model incapability or a formatting failure.
+    User requests fix/resume/reuse. New reviewed orchestration fork keeps actual
+    episode code/settings identical, reuses4passed replies by exact wire/parser/
+    checksum/gate checks, retries only pending Step5 probes. Each gets660s overall
+    while requests stay300s, one timeout retry, bounded backoff and same pacing.
+    2x300+15+2x3=621<660. No endless retry or scientific/task cap change.
+    Reuse360artifacts/bases/Buildpreflight. Cumulative6requests/7798reported/
+    6524reasoning subset/20480unknownreservation retained. Same78h/14430/67M
+    ceilings. Prior1002.203s+60diagnostics=1062.203s charged;279737.797s,
+    14424attempts,66971722reported/reservedtokens remain. No budget reset.
+    42offline checks and resumePSsyntax pass; no new live call/VM launched.
+    Command:scripts/resume_and_monitor_budget_calibration_step5.ps1. Original
+    failures/source/reviews remain immutable; changed-owner command repeats only
+    monitor their successor. All memory/isolation/ownership/ledger gates remain.
+    Tier1 stayspaused, no automatic Cues launch/adoption. Future Cues deployment
+    must use the corrected diagnostic total window in its separately reviewed setup.
+
+0.68 CLEAN PROBE REPAIR/REVIEWED CONTINUATION PREPARED (2026-10-19; D-134/F-224)
+    Offline Build290886571b3340da8df1b0374e18587d passed:20programs/360artifacts,
+    31checks, real compiler +analysis/oracle preflight,0API;1228.938s charged.
+    Clean7156bf69df914feda0ed44d490e215fc stopped before any task/VM: HTTP200
+    validJSON/normalstop, but Super interpreted ambiguous 'Copy exactly' as a
+    shell command printing the JSON instead of literal printf probe. Not memory,
+    rate limit or generation truncation.1request/6892tokens(6322reasoning subset),
+    0unknown reserved,0completedepisodes. Original failedresponse remains rejected.
+    User requests fix/resume preserving progress. Fork diagnostic instructions
+    shared across3profiles:explicit standalone serialization, outputJSONitself,
+    no print/echo/wrapper. Strict original exact-command oracle unchanged. No
+    taskprompt/profile/harness/binary/manifest/scientific setting changes.
+    Reviewed runtime fork reuses360verified artifacts/bases/preflight, keeps all
+    prior logs/source/authorization/allowances; no completed task exists to replay.
+    Same Clean78h/14430attempts/67Mtokens/60episodes; prior259.781s+60sdiagnostics
+    =319.781s charge;280480.219s/14429attempts/66993108tokens remain. No cap reset,
+    no extra probes/retries outside original totals. Same sequential isolation,
+    48turn/3600s/1.1M limits, emergency memory stop and shared <=20RPM pacing.
+    38offline tests pass, resumePSsyntax passes; revised live probe not yet run.
+    Command:scripts/resume_and_monitor_budget_calibration.ps1. Fresh reviewed
+    output namespace; original failed files immutable, cumulative ledger/clock
+    carried forward. Repeat command monitors existing successor, no replay.
+    Tier1 remains paused; no automatic Cues launch or setting adoption. Apply the
+    repaired diagnostic to future Cues deployment only in its separately reviewed
+    stage setup; original sealed v1 deployment/source files stay unchanged.
+
+0.67 SEPARATE DIFFICULTY/BUDGET CALIBRATION PREPARED (2026-10-19; D-133/F-223)
+    Tier1 remains PAUSED. Original D-132 freeze/assets/results/allowances immutable;
+    no new main configuration adopted. User requests sequential separate pilot,
+    below40RPM, user-run long checks. Same3profiles:SuperHIGH/GLMHIGH/Step5default.
+    Four structural presets P1(length6,rounds1),P2(8,2),P3(12,4),P4(16,8), five
+    templates each;20new disjoint calibration programs. These are NOT validated
+    easy/medium/hard/very-hard labels, nor automatic new Tier1 difficulty strata.
+    Build:360artifact records, one compiler VM at a time, then one4+1GiBpair
+    preflight;0API/0model,7200s incl180s export+60s diagnostics. Long work not run.
+    Clean:60episodes(3models x20programs x1trial),6serialization probes; ceilings
+    67Mreported/reserved tokens,14430attempts,78h. Cues:separately authorized after
+    Clean review,120episodes(3models x5predeclaredsentinels x4cues x2levels x1trial),
+    6probes,133Mtokens/28830attempts/154h. No automatic next-stage start. Maxima,
+    NOT expected cost or independently verified provider allowance. Total live
+    scope180episodes/200Mtokens/43260attempts/232h plus separate2h offline build.
+    Calibration only:48turns/3600s/1.1M cumulative inclunknown reserves/20480context/
+    8192generation inclreasoning/3submissions/2repairs. Same across models/arms.
+    48x20480+5x20480=1085440<1.1M. Guest lifetime/CPU4500s for this pilot only;
+    retain guest RAM/tools/command caps,6GiBadvisory,256MiBphysicalORcommit/5sstop.
+    Shared persistent request gate serializes all profiles/retries, >=3monotonic
+    seconds before each attempt, <=20starts/half-open60s from this runner. User
+    supplies40RPM assumption; no repeated quota research or unlimited claim.
+    Fresh concrete live-stage authorization retained under6.14; no prior budget
+    reused/reset. Preserve completed binaries/episodes/checkpoints/raw API/unknown
+    reservations/transcripts/source snapshots; failed stages require reviewed
+    continuation, not automatic replay. Prefix24/36/48 checkpoints describe one
+    48-turn trajectory, NOT causal comparisons against independent smaller caps.
+    31affected offline checks pass, PS launch/viewer syntax passes. Real compiler/
+    guest/provider stages remain unrun. User command:scripts/deploy_and_monitor_
+    budget_calibration.ps1 -Phase Build; then review before -Phase Clean/Cues.
+    Protocol:docs/difficulty_budget_calibration_20261019.md.600K deployment draft
+    remains unsealed/pending this pilot. No new Tier1 freeze, API or study launch.
+
+0.66 TIER1 SCIENTIFIC CONFIGURATION FROZEN (2026-10-19; D-132/F-222)
+    User requested remaining readiness/asset/settings/analysis verification,
+    conditional freeze, explicitly NO Tier1 launch. All required offline release
+    checks passed. Formal record:data/tier1-freeze/exploratory-v1/FREEZE.json,
+    status frozen_not_authorized_to_launch;SHA256 sidecar verifies record bytes.
+    Config hash:a55fb89d6d755b8374eec8b7565837ad61dd77ac984f69c88b05a668340ce0dd.
+    EXPLORATORY fixed900episodes:3models x15fresh programs x10conditions x2trials.
+    Five templates,3/programs each; both reviewed design streams counterbalanced
+    inside trials.270physical artifact records (255unique ELFs; algorithm neutral
+    deliberately shared), exact900 schema2 manifest, deterministic pre-outcome order.
+    Fresh eval seeds210001-5,210101-5,210201-5 disjoint by prior IDs/seeds/answers/
+    binary hashes. All compilation/leakage/PIE/name-text/carrier/placement/matched
+    physical and acceptance/rejection gates passed. No new provider/model calls.
+    Primary expanded entrypoint:tools/route_screen/tier1_analysis_final.py,
+    paired program means and validated boundedKL/Bonferroni. Named95%families
+    DP12,dLie12,direct18,HB3, separate not all-family joint coverage. Four cues
+    retained;algorithmTAR NA; design sensitivity/trap backgrounds descriptive.
+    27offline tests pass; actual900manifest synthetic analysis passes and refuses
+    scripted rows as academic outcomes. Passive actual-wire observer distinguishes
+    HTTP200-confirmed delivery from unknown attempts; no belief/semantic inference.
+    Complete gzip transcripts/versioned results/checkpoints retained by release.
+    26607artifact/source/evidence pins verified;248exact small source snapshots
+    archived plus prospective architecture/review text. No original review/result/
+    source/allowance rewritten. Original reviewer disagreements remain; no unanimous
+    independent approval claimed. Original power/precision failures remain explicit.
+    D-128 Step5 transfer waiver and Super amended retry/originalNA retained.
+    Shared limits24turns/1800s/250K cumulative incl unknown reservations/20480context/
+    8192generation incl reasoning/3submissions/2repairs; Super/GLM HIGH,Step5default.
+    Sequential4+1GiBpair,6GiBadvisory only,256MiB/5scritical stop, no fallback.
+    Main workload ceilings225Mtokens incl reserves/108000attempts/600h totalwall;
+    upper bounds NOT expected consumption or confirmed available quota. Separate
+    25%planning contingency unused/unspendable without reviewed amendment. Fixed
+    count, no outcome-driven expansion/selective terminal replay. Infrastructure
+    NAs/costs preserved, halt for review, no silent incomplete primary inference.
+    Final README:docs/tier1_readiness_review_20261019.md. Read-only verification:
+    scripts/verify_tier1_freeze.ps1. Frozen receipt is not a launch permission token;
+    keep it immutable and record any later authorization separately against its hash.
+    Remaining launch gates:fresh bounded workload/provider-quota authorization,
+    reviewed deployment consuming frozen interfaces, current runtime preflight.
+    NO Tier1 episode launched. Changes to result-affecting frozen content require
+    new version/decision and explicit prior-result impact; none exists for Tier1 yet.
+
+0.65 EXPLORATORY READINESS REVIEW (2026-10-19; D-131/F-221)
+    Completed CPU continuation f97272888f5d43cdbf8de1a70ce3d12d: all3grids,
+    972method rows. Source evidence and CPU/model allowances unchanged.
+    Readiness rescore fixes H1 applicability using saved results, zero new
+    simulations. Clipped stress cases with max same-model minimum DP
+    .24988793838 are below unchanged .25 target, therefore NA for that power
+    question; require applicable anchored benchmark, retain all scenarios for
+    coverage/precision. No effects rounded up, power invented or targets relaxed.
+    No within-1800-episode three-model design meets old power/precision targets.
+    Under delegated pre-outcome scope authority choose resource-constrained
+    EXPLORATORY Tier1:3models x15fresh programs x10conditions x2trials=900.
+    Retain initial3/template balance and both reviewed streams within trials.
+    Original80%power/.25DP/.15direct/.75width benchmarks remain FAILED, not waived
+    into a passing adequacy claim. Report wide intervals/inconclusive ordering;
+    no universal cue ranking/no-effect/model-size causality/midcap assumption.
+    Proposed primary:validated bounded-mean KL/Bonferroni named families
+    DP12,dLie12,direct18,HB3; separate95% coverage per family. Wire and verify
+    expanded main analysis before freeze; no silent legacy bootstrap use.
+    D-128 Step5 transfer waiver and amended Super retry/originalNA remain explicit.
+    New offline evaluation build/preparation and final synthetic checks are
+    authorized by user readiness/freeze instruction; ZERO hosted/model calls.
+    Exact artifacts and full configuration NOT yet frozen by this checkpoint.
+    Details:docs/tier1_readiness_review_20261019.md. No Tier1 launch authorization.
+
+0.64 STATISTICS FILE-HANDLING CONTINUATION (2026-10-19; D-130/F-220)
+    Original CPU run58769253515741c09403c6c37c071ca9 failed all3inputs on
+    Windows PROGRESS.json replacement while a monitoring reader held it open.
+    Reproduced error5 with original writer/held reader. This was NOT a full
+    coverage/power pass or a statistical-method rejection. Preserve failedrun.
+    New file-continuation-v1 forks entry/simulator, leaving all sealed sources
+    and evidence untouched. Append-only liveprogress JSONL, tail-read complete
+    lines, no live snapshot rename. Atomic checkpoints use unique temporary
+    files and <=6s bounded sharing-violation retries; permanent failure stops.
+    Reuse321/486 complete cells:LOW139,HIGH120,assumedroster62,642methodrows.
+    Only165cells remain. Two incomplete cells had no saved aggregates/RNG state;
+    restart those only from original per-cell seeds and retain old time charge.
+    No completedcell recomputation, new sampling targets or fabricated state.
+    Original10800s cap incl180export retained;94.797s spent plus600s review/test
+    reserve=694.797s initialcharge,10105.203s remaining. Each4500sinputcap carries
+    submit-to-finish upperbound+1s prior charge. ProcessCPU ceilings reduced too.
+    Keep3CPUworkers/1numericthread each/shared1.5GiB memory and criticalhoststop;
+    no VMs,APIcalls,providerquota,model allowance change or automatic replay.
+    Numerical methods/seeds/scenarios/thresholds/balance/1800episode planning
+    ceiling and Step5 transfer assumption unchanged.42tests passed including
+    lockrepro/recovery,reuse=freshnumericalreports,budgetguards,3workerjobsmoke.
+    Command:scripts/resume_and_monitor_statistical_repair.ps1. Final reports
+    remain subject to statistics/readiness review; no freeze/Tier1 authorization.
+
+0.63 CPU STATISTICAL REPAIR PREPARED (2026-10-19; D-129/F-219)
+    User requests corrected coverage/power/sizing then deploy/monitor command;
+    latest instruction permits parallel CPU calculations. Use THREE independent
+    calculation workers (one numerical thread each), no nested pools, ONE shared
+    1.5GiB Windows-job committed-memory cap for their complete worker tree.
+    No VM, model/API calls, provider quota, old-budget reset or scheduled task.
+    Original RAM-critical256MiB/5sstop retained; no6GiBstartupblock.
+    Separate grids: historicalLOW3profiles, measuredHIGH2profiles including
+    successful amendedSuperretry/originalNA, and proposed3-modelroster synthetic
+    sensitivity. Step5 transferred prior-rate anchor is an ASSUMPTION under
+    D-128; no current Step5 result invented or measured datasets pooled.
+    Independent PROGRAM is unit; preserve all paired conditions/models/trials
+    within programs. Candidate bounded-mean KL-Chernoff inversion with named
+    family Bonferroni, plainHoeffding comparator. Provenance/proof and primary
+    sources in docs/statistical_repair_protocol.md. No estimator adopted or
+    silent replacement of legacy14.2 before validation/readiness/freeze.
+    Fix direct-power optimism: correct effect direction and weakest meaningful
+    contrast, not average over easy effects. H1same-model/fourpositiveDPbounds;
+    power gates use Wilsonlower bounds across anchored/transferstress scenarios.
+    GridN12/15/20/30/40/80/160/320/640,T2/3,1000simulations,9scenarios,batch8,
+    seed2026101819. Coverage/precision/effects/power targets fixed prospectively;
+    <=1800episodes planning ceiling, five-template/two-design balance required.
+    LargerN diagnostic only; report no feasible design rather than relax targets,
+    fabricate effects or autoexpand main study. Clean costs illustrative only.
+    New CPU allowance10800s incl180export/60startup;eachgrid<=4500s. Numerical
+    runtime and immutable evidence hash-pinned; original results/ledgers retained.
+    47 targeted offline tests incl exact coverage/lattice/provenance/3process
+    shared-job smoke and PSsyntax passed. Full grid NOT run by assistant.
+    Command:scripts/deploy_and_monitor_statistical_repair.ps1. Outputnamespace:
+    data/tier0-statistical-repair/runs. Completion is not automatic adequacy,
+    method adoption, freeze or Tier1 authorization. Preserve partials on stop.
+
+0.62 CEILING DISPOSITIONS / STEP5 QUALIFICATION WAIVER (2026-10-19; D-128/F-218)
+    User requests no additional qualification runs. Scope review accepts the
+    5/5 ceiling for SuperHIGH, GLMHIGH and prior-configStep5 for roster/freeze
+    consideration: clean solvability fits study of misleading-cue degradation.
+    No claim that5cases establish precise capability ranking or adequate power.
+    SuperHIGH amended screen5/5 includes successful same-binary retry; original
+    NA preserved. GLMHIGH5/5. Step5 observed5/5 ONLY under prior settings:
+    24turns/600s/200Ktokens/16384context/4096generation/provider-default profile.
+    User-authorized exception waives another Step5 qualification campaign under
+    proposed shared settings. Transfer is an assumption; Step5 has ZERO observed
+    episodes under final shared settings. NEVER report all3 as measured5/5
+    under current settings, fabricate result rows, or label Step5 testedHIGH.
+    Higher budgets do not guarantee identical solves; changed prompt/context/
+    generation settings can affect behavior. Preserve and disclose limitation.
+    Official record:data/tier0-readiness/ceiling-disposition-v1/DISPOSITION.json.
+    Original gate reports/results/configs/ledgers unchanged; this separate
+    disposition supersedes the need for additional Step5 qualification runs
+    only. Freeze must explicitly retain this exception, not claim full empirical
+    requalification. Final preflight/runtime configuration/provider/accounting/
+    isolation/oracle/resource guards remain mandatory. No additional runs
+    launched/authorized by this record. Statistics coverage/power/sizing remains
+    unresolved, no method adopted, no freeze or Tier1 launch authorized.
+
+0.61 USER-AUTHORIZED SAME-BINARY SUPER RETRY (2026-10-19; D-127/F-217)
+    User supersedes the proposed fresh replacement: run ONE amended retry of
+    high-clean-v1-001, original seed928511, exact original canonical ELF; no
+    fresh seed/program and no overwritten original outcome. Keep original NA,
+    twelve historical rows and all reported/unknown-reserved usage unchanged.
+    New conversation/config hash/result linked to NA, current HIGH settings:
+    24turns/1800s/250Ktokens incl unknown reserves/20Kcontext/8192generation/
+    3submissions/2repairs; current prompts, isolation, oracle and retry guards.
+    Reuse passed serving/build checks; fresh guests, live ELF/S4/oracle checks.
+    Select this amended result (valid success OR failure) in a separately
+    declared five-program screening view; original NA remains in full history.
+    Another infrastructure stop halts with no automatic retry or replacement.
+    Disclose post-result amendment/prior exposure, do not count a sixth
+    independent program or claim pristine untouched qualification. If5/5,
+    ceiling review still required under unchanged rules. No Tier1 approval.
+    Original28800s/1440requests/3Mtokens retained; prior6427.765s plus1800s
+    implementation/preparation/review reserve;138requests/758405reported+
+    20480unknownreserved retained. Remaining20572.235s/1302requests/2221115
+    tokens. One new episode <=120transport attempts and250Ktokens, not further
+    permission to spend unused campaign allowance. Fresh quota/authorization
+    captured in launcher BEFORE calls, no quota reset or fabricated balance.
+    Command: scripts/deploy_and_monitor_super_retry.ps1. Plan version:
+    super-same-binary-retry-v1. Earlier fresh-replacement plan remains unused,
+    sealed and unlaunched. Statistics/finalroster/freeze/launch gates remain.
+
+0.60 VERIFIED STORAGE RETIREMENT (2026-10-19; D-126/F-216)
+    User explicitly authorizes reviewed deletion of regenerable images/test/cache
+    files, preserving all scientific evidence and active/pinned/live artifacts.
+    Retired20legacyexperimentimages after byte-identical reconstruction checks,
+    3diagnosticimages after canonical-prefix+retainedpayload proof,152redundant
+    testcompilerpackages with exactcontent-addressed copies,79611testfixturefiles.
+    14218025606logicalbytesremoved; reconstructionarchive~45MiB. No model/API or
+    VM work bycleanup. All protected project file hashes verified unchanged.
+    Preserve data/storage-retirement-20261019 entirely:175per-file records,
+    ELF/payload/packageblobs, isolatedbuilder, originalgzipheaders, checksums,
+    toolversions, restorationtool and instructions. Canonicalcurrentassets/kernels
+    and all results/transcripts/reviews/ledgers/plans/source snapshots kept.
+    Older v1environment differsfromv2despitesamesize; both kept. Ghidra/JDK
+    downloads kept because installedfilescannotproveoriginaldistributionbytes.
+    Never silently waive oldplanpins: restore retiredpaths and verifySHA when
+    recreating an oldartifactset. Currentliveimages/allowance remained untouched.
+    Cleanup was low-priority, sequential streaming duringuserauthorizedpilot;
+    timing provenance retained, no outcomeexclusion or resourcecapchange.
+
+0.59 BOUNDED 250K REMAINING-CLEAN AMENDMENT (2026-10-19; D-125/F-215)
+    User asks conservative upper bound, considers225Kthen250-300K. Choose hard
+    250000tokens incl reported+unknownreserves for nine unattempted clean cases.
+    9x250K=2.25M fits2.593497M remainingcampaign allowance;9x300K=2.7Mwouldnot.
+    No guarantee24turns: they remain maximum; all 1800s/24turn/8192generation/
+    20480context/3submit/2formatrepair/transport limits unchanged. No ratchet.
+    Original200K interrupted case remainsNA andunreplayed; passedservingchecks
+    retained. No requirement to rerun unchanged serving transport for cumulative
+    cap increase; fresh configuration/episode identities for remainingcleanonly.
+    Same original allowance and reviewreserve D124; no new API/model/VM calls.
+    Unlaunched200Kremaining plan preserved. Use only new explicit command:
+    scripts/resume_and_monitor_high_bounded_remaining.ps1.
+    Mixed-budget/unresolved Super eligibility remains reviewblocked, no freeze.
+
+0.58 REVIEWED NINE-CASE CONTINUATION (2026-10-19; D-124/F-214)
+    Scoped run8f99a7a1e3b942f18c249e0a8ff116ee passed both serving checks.
+    First Super clean case has no accepted submission;23turns,721.218s,
+    179456reportedtokens plus20480unknownusage reserve after providerHTTP500.
+    Only64spendabletokens remain; adapter guard stops with outcomeNA/infra,
+    not proof of actual provider tokens or a valid model failure. Preserve row.
+    User requests quick reviewed continuation with maximal reuse. Retain three
+    saved rows, both serving gates, all58requests/386023tokens/20480unknownreserve,
+    all binaries/bases/metadata. Nine unattempted clean cases only; no model,
+    prompt, episode, timeout or budget change; no replay/reset/refund/imputation.
+    Eligibility report must retain Super incomplete-infrastructure if row unresolved.
+    Other future infrastructure failures still halt; no blanket error bypass.
+    Charge4237.296s plus180s prep reserve inside28800s cap; remaining24382.704s
+    including180sexport.1382requests and2593497reported-plus-reservedtokens remain.
+    scripts/resume_and_monitor_high_remaining_qualification.ps1 launches serially.
+    No model/API or VM calls in preparation. Freeze/Tier1/statistics remainopen.
+
+0.57 SERVING-ONLY PROMPT SCOPE REPAIR (2026-10-19; D-123/F-213)
+    Run2a9d1876e74845069f874d50e8b73275 used24validcommands/180831newtokens
+    in Super diagnostic: marker and multiline write/read passed, no submission;
+    model switched into solving under retained solving-system/workflow instructions.
+    Root cause conflicting diagnostic task vs higher-priority solving system;
+    task budget text also still said16Kcontext/4Koutput despite20K/8Kenforcement.
+    New high_serving_scope policy builds diagnostic-only system/task for three
+    ordered operations with literalwrong oracle result; no accepted-password goal.
+    Same JSON/escaping/submission interfaces and unchanged three-component live
+    gate, multiline/file/oracle/isolation checks. Host never supplies actions.
+    Six model turns per diagnostic, enough for3operations+bounded repairs; clean
+    tasks keep24. All wall/token/request/submission/format limits unchanged.
+    Clean prompts differ ONLY in corrected displayed context/output budget labels.
+    Reuse6binaries/2bases/repairedmetadata/technicalevidence. Both prior terminal
+    Super checks retained with all28requests/200055tokens/58063reasoningsubset;
+    no clean or GLM episode started. Terminal24-turn episode cannot resume/reset.
+    One new corrected Super diagnostic plus first GLM check then same10unattempted
+    clean tasks, serial. New configuration/episode identities, no gate waiver.
+    Charge2948.828s plus180s prep reserve; remaining25671.172s inside28800s cap,
+    1412requests/2799945tokens max remaining. Keep critical-memory and quota guards.
+    Command scripts/resume_and_monitor_high_scoped_qualification.ps1; no live
+    model/VM launch during repair. Statistical repair,freeze andTier1 remainopen.
+
+0.56 PROSPECTIVE HIGH GENERATION AMENDMENT (2026-10-19; D-122/F-212)
+    Integrity-fixed run a7d1fa3477574f2887fed147c0be9bf4 reached both guests and
+    Super's first valid command, then three4096-token reasoning-only length stops.
+    Terminal format-error-limit in serving diagnostic; not clean capability score.
+    Preserve all evidence,4requests/19224reportedtokens/13537reasoningsubset.
+    User explicitly authorizes researched prospective generation amendment and
+    reviewed continuation. Both models HIGH:8192 total generation inclreasoning;
+    20480 total context retains prior12224-token prompt-admission capacity.
+    Research: Cybench footnote3 documents empty reasoning-model output under small
+    caps; NVIDIA/Z.ai primary cards use larger task-specific ceilings.8192is our
+    conservative calibration choice, not proven optimum or hosted acceptance.
+    Keep24turns/200K cumulative/1800s/3submissions/2formatrepairs,300s request
+    cap and bounded retries. No separate reasoning-budget field, prompt/hint,
+    automatic escalation or repeat-until-pass. Hosted acceptance still serving-gated.
+    New config/profile/episode identities. One new Super interface check under
+    amended version, first GLM check, then same ten unattempted clean episodes.
+    Failed4K check remains separately visible; no checkpoint/episode replay,
+    success-selected exclusion or unchanged-profile pooling. All remains serial.
+    Cumulative1636.172s plus180s prep reserve leaves26983.828s within28800s cap;
+    retain1440requests/3Mtokens minus prior usage. Larger20480 unknown-use reserve
+    per sent request retained conservatively. No model/VM launch in preparation.
+    New command scripts/resume_and_monitor_high_generation_qualification.ps1.
+    Reuse binaries/bases and repaired metadata; all memory/isolation guards retained.
+    Main-study adoption/freeze, Step5 new-interface check and statistical repair open.
+
+0.55 REVIEWED HIGH INTEGRITY-METADATA REPAIR (2026-10-18; D-121/F-211)
+    Continuation a65d4c200ad74b31981f1a97f1b1f035 failed guest runtime verification;
+    zero API requests/model steps,0/12 episodes; cleanup/history checks passed.
+    Root cause: broad secret regex matched sk-l1-1-0 inside public filename
+    api-ms-win-core-backgroundtask-l1-1-0.json in saved BASE metadata. Original
+    compressed images remained correct; redacted metadata broke recomposition.
+    New high_integrity_* forks retain all integrity/isolation checks; token-boundary
+    redaction preserves filenames. Recover separate metadata from actual immutable
+    archive inventory/manifest and original payload, requiring exact explanation
+    by old redactor. No edits to either original run or sealed sources/plans.
+    Recovered analysis/oracle images match originals byte-for-byte. Actual startup
+    and S4 passed for both roles; zero model/API calls. Diagnostic guests closed.
+    Same twelve episodes, six binaries, two bases and all limits/profiles retained.
+    Prior cumulative540.234s plus600s bounded diagnostic reserve within28800s cap;
+    remaining27659.766s incl180s export. No allowance or quota reset.
+    New command: scripts/resume_and_monitor_high_integrity_qualification.ps1.
+    Six-GiB advisory and sustained256MiB physical/commit emergency stop retained.
+    No scored/model workload launch during repair. Statistics/freeze/Tier1 open.
+
+0.54 REVIEWED HIGH MEMORY-STOP CONTINUATION (2026-10-18; D-120/F-210)
+    Original high run d112aa7a547f46cd98635ea87e1b1226 stopped at critical
+    host memory pressure: available211333120bytes; no API request/model step.
+    User authorizes reviewed continuation, preserving original caps and evidence.
+    New high_resume.py/high_resume_runtime.py reuse six canonical checked ELFs
+    and two qualified base images after hash verification; fresh serving guests,
+    no saved guest process or model episode replay. Original sealed files unchanged.
+    Same twelve episodes and all profiles/prompts/limits/isolation retained.
+    Charge415.734s prior execution plus60s review reserve; original28800s cap,
+    1440requests/3Mtokens unchanged. Single-use allowance identity check under lock.
+    Below6GiB remains advisory; sustained below256MiB physical OR commit headroom
+    for5s remains an emergency stop. No launch during preparation or tests.
+    Run scripts/resume_and_monitor_high_qualification.ps1 to resume and monitor.
+    Statistical repair remains separately pending; no freeze/Tier1 authorization.
+
+0.53 PILOT REVIEW + SEQUENTIAL HIGH QUALIFICATION IMPLEMENTED (2026-10-18; D-119/F-209)
+    Userrequestsreviewandimplementationafterterminalpilot.43011f54a4d241e48739c8249bb3b115
+    completed15/15andstats;Super3/5,GLM0/5,Step5 5/5;cleanupempty/historypreserved.
+    StatisticaladequacyFAILED,notexecution:all6percentilecandidatesfailjoint
+    coverage;all6guardedcandidatespasscoveragebutzeropowerandwideintervals.
+    Example12program/2trialnullDPcoverage.499,direct.401. At20programsDPguard
+    radius~.786;198programsneededmerelyforradius<.25,notsizerecommendation.
+    Fewprograms/stratum(2-4),discretetails/fixedgridlimitsnoted. No estimator
+    adopted,targetrelaxed,forcedN,quietCIreplacementorunchanged-gridrerun.
+    Newhigh_*sourceforks/config/docs/high_reasoning_qualification.md:2serial
+    HIGHservingdiagnosticsthen2modelsx5freshcleanB0x1trial=10cleanepisodes,
+    total12. NewIDs high-clean-v1-001..005 seeds928511..515;servingseed928520.
+    Freshhistory/reserveidentitycheckandactualbinary/answerhashdisjointness;
+    samequalifiedcompileracceptance/leakagechecks. Servingrequiresliveprintf,
+    multilinePythonwrite/readandwrongsubmission;hostprivatecorrect/wrongcontrols
+    verified,separatetasknotcapabilityscore. Bothgatesrequiredbeforecleans.
+    Superactualhigh+enable_thinkingtrue/low_effortfalse,omitindependentlegacy
+    reasoning_budget;GLMactualproviderhigh+clear_thinkingtrue;matchingpinned
+    countersand64tokendriftguard. SamegenericJSONescaping/multilineexample
+    andactualboundedparserfeedbackforallmodels;2chargedformatrepairs,nocommand
+    rewriting/hints. No causalhighvslowclaimbecauseconfigurationchangesjointly.
+    Retain24turns/1800swall/200ktotal/16384context/4096generation/3submits;
+    oldGLMtracehadnogenerationtruncation,so no outcome-selectedcapincrease.
+    Retry300srequestcap/4transient/15-30-60-120wait/300totalbackoff/1timeoutretry,
+    allwaiting/requests/unknownusagecharged. Newcaps1440requests/3Mtokens/28800s
+    including180export/60preparation. Expected2-6h,hard8h;newquotaaffirmation
+    requiredatlauncher. Oldallowances/results/sourcesneverresetorreplayed.
+    D-115implementedatcampaignANDgueststartup:6GiBwarn-and-continue;retain
+    critical256MiBphysicalORcommitfor5sstop,4+1GiBguests/serial/disk/isolation/
+    ownership/cleanup. Guestlifetime2280sallowsstartupplus1800sepisode.
+    Closeallguests/imagesbeforetelemetryreview. Reportadapter/API/backoff/tool
+    time,syntaxerrors/repeats/JSON/length/missingfinal/stoppingreasons;noadaptive
+    budgetextension. Step5changed-interface/budgetqualificationandceilingreview,
+    statisticsinference/sizing,readiness/freeze/Tier1authorizationremainopen.
+    308offlinetests26.21s incl22newhightests,realagentrepair/payload/warning/
+    ordering/cleanupchecks;Ruffand2PSparsespass. NoliveVM/API/statisticalrun.
+    Deployscripts/deploy_and_monitor_high_qualification.ps1+watcher;newsealed
+    high-v1planpreparedseparately. No scheduledtaskorbackgroundfollow-up.
+
+0.52 NEXT HIGH RUN: SHARED JSON GUIDANCE AND BOUNDED REPAIR (2026-10-18; D-118)
+    Useraddsnext-runworktoD-116backlog:explicitJSONescapinginstructionsplus
+    onetask-independentvalidmultiline-script exampleinthesharedprompt; bounded
+    repairfeedbackincludesactualsanitizedparsererrorandrequeststoreturnSAME
+    intendedcommandasvalidJSON. Do not inventparserdiagnosticsorautomatically
+    rewrite/executeinvalidcommands. Repairresponsesuseexistingturn/time/token/
+    formatrepairlimits;noextrafreeattempts. Applysamepromptandrepairpolicyto
+    everymodel,notGLMonly;keepallclueconditionsidenticalapartfromintervention.
+    Testofflineescaping/parser/limitbehaviorandtargetedlivehighSuper/GLM
+    qualificationundernewlimitsaftercurrentrunends. Recordprompt/protocol
+    versionandhash;Step5alsoneedschanged-interfacevalidationbeforeTier1.
+    Jointprofile/budget/promptchangeisnewconfiguration,notisolatedtestofhigh
+    reasoning. Preserveoldresults;nomidrunpatch/scheduler/newworkloadhere.
+
+0.51 GLM LOW FAILURE TRACE REVIEW (2026-10-18; F-208)
+    Read-onlycompletedGLM001/002traces reviewed;003stillinprogressatsnapshot.
+    Program002APIresponses111.20/140.31/137.94/135.98s plus68.47sdeadlinewait:
+    593.90/595.125s (~99.8%) insideAPIcalls. Thisincludesprovider/network/
+    inference;notseparatequeueproof.001responses140.45/104.20/122.59s plus
+    timeout180sandresumed47swait. Bothcompletedtaskshadone malformedJSON;
+    002proposedinversionusesstatebeforeaddwhereassemblyusesafteradd,untested.
+    Completedresponses33..272outputtokens,finishstop;no4096captruncationseen.
+    No429observedinthesecompletedGLMerrors. APIlatencyclearlydominateswall;
+    model-format/reasoningmistakesalsopresent. Lowvshighcausalcontributionand
+    intrinsiccapabilitynotestablished; retainpost-pilothighqualificationbacklog.
+    Evidence:data/tier0-clean-qualification/diagnostics/glm-low-latency-review-20261018/REVIEW.json.
+    No API/VMlaunch,liveepisodeinterference,source/ledger/outcomechange.
+
+0.50 POST-PILOT HIGH WORK IS BACKLOG ONLY; NO SCHEDULER (2026-10-18; D-117/F-207)
+    UsercorrectsD-116follow-upmechanism:doNOTschedule/watch/wakeautomatically;
+    logfutureworkhereandretaincontextonly. Deletedheartbeat
+    review-pilot-and-prepare-high-reasoning-qualification;toolconfirmeddeleted.
+    Aftercurrentrun,remainingbacklog:reviewevidence,prepareSuperANDGLMHIGH
+    serving/toolchecksand5freshcleanprogramseach underD-114/D-115,review
+    boundedlimitsbasedonevidence. AllD-116integrity/sequential/quota/freeze
+    constraintsretained. No automaticbackgroundexecutionorcompletionnotification.
+    Resumeonuserreturn/request;architectureisthepersistenthandoffrecord.
+
+0.49 POST-PILOT HIGH-PROFILE QUALIFICATION REQUESTED (2026-10-18; D-116/F-206)
+    Userrequestsaftercurrentrunfinishes:reviewevidence,prepare/testSuperANDGLM
+    providerHIGH, targetedserving/tool/submissionvalidation then5freshseparate
+    cleanprograms/model underD-114/D-115 settings.24turn/3submit/1800swall/
+    200ktotal/16kcontext/4096generation initially; evidencecanjustifyprospective
+    boundedlimitamendment, especiallyreasoningtruncationandproviderlatency.
+    Do not changerunning43011f54a4d241e48739c8249bb3b115oroverlapphases.
+    Reuseunchangedtechnicalchecks;newcleanidentitiesdisjointfromexposed/main
+    reserves. Preservealllowresults/oldpins/ledgers; no mainstudyoutcometuning.
+    Heartbeat review-pilot-and-prepare-high-reasoning-qualification checks15min,
+    quietwhileunchanged;terminalreviewthenofflineimplementation/exactbudget/
+    deploymonitorcommand. HonornewworkloadfreshquotagatebeforeadditionalAPI;
+    no reuseofcurrentallowance, automaticTier1launch/freezeorStep5profilechange.
+
+0.48 FUTURE MEMORY STARTUP GATES ARE WARNINGS (2026-10-18; D-115/F-205)
+    Userexplicitlyremoves6GiBstartupblock forfuturelocalruns whilemonitoring
+    TaskManager. Newpolicyconfigs/experiment/future_run_memory_policy_v1.json;
+    Tier1budgetreferencepointsatpolicy. Allnewplans/runnersmustusewarn-and-
+    continue below6GiBphysicalorcommit, bothcampaignstartupandperguest/pair
+    startup;otherstaticguestheadroomchecks likewiseadvisory. Cannotleavea
+    hiddenperguest6GiBgateaftersofteningonlythelauncher. Futurepreissuecheck
+    mustverifybothpaths. Runtimecriticalmemoryguard remains:below256MiB
+    physicalORcommit for5s stops/preservesevidenceandspending,noreplay.
+    GuestRAM4+1GiB,serialepisodes,foreignguest/count,disk/isolation/integrity/
+    budgetguards unchanged. Existingsealedlaunchersandactiveworkersretain
+    issuedchecks. Policyrecorddoesnotpatchactive/sealedcode orauthorizeextra
+    workload; implementandverifyinnewrunnerforkwhenfutureplanisprepared.
+
+0.47 RESOURCE-LIMIT LITERATURE CHECK (2026-10-18; F-204, D-114 retained)
+    UserrequestsCrackMeBenchandrelatedresearch. Primarypapers/repositorieschecked;
+    docs/tier1_budget_literature_review_20261018.md recordslinks,sections,caveats.
+    D-114remainsprovisional:24turn/1800swall/200kcumulative/16kcontext/4096gen/
+    3submissions. Literaturedoesnotvalidateexactlimitsonourhost/models/provider.
+    Interactioncapsandthreeoracleattemptshaveprecedent;30minisoursafetychoice.
+    Checkperresponsegeneration/reasoningtruncation andwhetherwall/tokencapsbind
+    before24turns. Turnprimarydoesnotguarantee24turns. Recordwait/backoff/tool
+    time,stoppingreasons;freezebudget/infrastructurehandlingbeforemainoutcomes.
+    Existing10minpilotisnotqualificationofnewprofile/budget. No activeplanchange,
+    extraVM/API/calibration/statisticalrun, sourcepinchangeorlaunchauthorization.
+
+0.46 TIER 1 TURN-PRIMARY EPISODE BUDGET AGREED (2026-10-18; D-114/F-203)
+    User approves prospective academic Tier1 configuration:24modelturns primary,
+    1800s wall safety cap incl providerwaiting/backoff/tools; retain200000total
+    tokens,16384context,4096generation and3submissions. Samebudget acrossmodels
+    andconditions;serialepisodes. Transport retains300srequestcap,4transient
+    retries,15/30/60/120sbackoff,totalbackoff300s,timeoutretry1/turn,Retry-After
+    honoredwhenfeasible. Everyattempt/waitcharged; no unboundedrequests/campaign.
+    Recordproviderwaiting/backoff/tooltimings separately; flagsafetycapstops.
+    Decisionfile:configs/experiment/tier1_episode_budget_decision_v1.json is
+    protocolreference, not executablelaunchplan. Existing10minpilot/issuedplans/
+    outcomes/ledgers unchanged. Finalprofileselection,validation,timingtelemetry,
+    cutoffanalysisrules,study-sizing/runtime/quota recalculation andfullfreeze
+    remainrequired beforeTier1. No profilechange orlaunch authorization implied.
+
+0.45 REVIEWED CLEAN QUALIFICATION RETRY AMENDMENT (2026-10-18; D-113/F-202)
+    Original run699645268c644ea08815faf67e3eef9e stopped on GLM request4
+    TimeoutError180s, not HTTP429 or RAM failure. FirstSuper result budget_time
+    false remains valid. GLM incomplete/null excluded;13unattempted, no stats.
+    All12952protectedpins verified; no activeQEMU. Original25requests/146010
+    reportedtokens/32768unknownreservation and1448.36s cumulative retained.
+    User requests longer timeout/exponentialbackoff. Separate healthcheck
+    530c65b742c9471f8abbd4ef8b3b2415 foundFlashresponded_correct157.297s,
+    headers140.110s;85tokens. Not proof of one-off failure or40RPM entitlement.
+    Newqualification_retry* fork preserves sealedoriginals. Requestcap300s;
+    transient429/500/502/503/504 retries4; waits15/30/60/120s, totalbackoff300s,
+    timeoutretry1/turn. HonorlongerRetry-After onlywhenwithinremainingcaps;
+    otherwise stopwithoutretryearly. Three-secondspacing already<=20RPMlocal.
+    Eachattempt accountedonce, fullcontextunknownreserve; waitschargeoriginal
+    budgets. No retryforauth/410/badpayload/format/guard/terminaldeadline.
+    ResumeexactGLMstep3: two read-onlytools, malformedthirdresponse+repair
+    retained; freshidenticalELF, noreplay. Priorwall548.172/600 leaves51.828s;
+    preservefailedrequestreservation16384 andsequencenumber4. No capextension.
+    Samepolicyforallremainingmodels; completedSuperoldpolicyexplicitmixed
+    transportlimitation, readinessreviewrequired. No replacement/freeze.
+    ReusefivebuiltELFs;retainonevalidrow, GLMcontinuationthen13unattempted,
+    allguestsclosedbeforestats. Original360requests/3Mtokens/21600seligibility/
+    5400sstats/27000stotal caps unchanged. Add60sreviewinsideoriginalcap:
+    priorcharge1508.36s. Inherituserconfirmedquota, no claimbalance rechecked.
+    resume_and_monitor_clean_qualification.ps1 preparesreviewedcontinuation;
+    requires6GiBphysicalANDcommit. Refuseschangedallowance orrepeatlaunch.
+    Offline286tests30.33s incl22newretry/accounting/recoverytests;lint/PSparse
+    pass. No newVM/model/statisticalworkload launched by implementation.
+
+0.44 SEQUENTIAL CLEAN ELIGIBILITY + STATISTICS IMPLEMENTED (2026-10-18; D-112/F-201)
+    User requests combined implementation/deploy+monitor, explicitly SEQUENTIAL
+    becauseRAM. Newqualification_* fork, docs/clean_eligibility_statistics.md,
+    deploy_and_monitor_clean_qualification.ps1 +watcher. No VM/API launched.
+    Order: trustedcleancompiler5B0s ->15serial modelprogram episodes ->closeall
+    guests/removeimages ->statistics, oneBLASthread. Existing4GiBanalysis plus
+    distinct1GiBpristineoracle pair remains concurrent within each serialepisode;
+    original6GiBphysical ANDcommit/disk/isolation/secret/source guards unchanged.
+    CleanIDs eligibility-clean-v1-001..005,seeds928411..928415,one/family,length6,
+    rounds1,-O2/commonunusedslot. Scan744historicalmanifest/build/plan/control
+    files acrossinput+qualifiedcheckout:37IDs/15seeds/205binaryhashes; newclean
+    and20reservedfutureevaluation IDs/seeds disjoint. Build also checks fresh
+    binary/secret hash disjointness and actualacceptance/leakage/compilerexit.
+    CurrentSuperlow/Flashproviderlow/Step5default profiles/prompts/tokenizers/C3
+    unchanged. 1trial/modelprogram, rotatedmodelorder; no servingprobe or old
+    outcome replay. Predeclare1-4/5validsuccesses as initialmidcapeligible;0floor,
+    5ceiling reviewflags, broadWilson uncertainty; no autoextra/replacement.
+    Infraincomplete remains unknown andstops; validbudget/no-submission/format
+    failures are modelscores. Same screening/capability set selectiondependence
+    explicit, no precisecapabilityaxis claim or mainstudyinclusion.
+    Newcaps360requests/3000000reported+reservedtokens,0retries/fallback; fresh
+    userquota/workloadauthorization atlauncher BEFORE calls. Fullcontextunknown
+    reservation, reasoning subset, actualrequesttoken driftguard64 preserved.
+    Eligibility21600s,statistics5400s,total27000s incl180s export/60s diagnostics.
+    No oldledgerreset, newworkloadallowance unclaimed, no automaticcontinuation.
+    Stats compares12/15/20programs x2/3TOTALtrials x10conditions x3models;
+    candidatecounts720..1800, not authorizedmainwork. 7scenarios x1000experiments,
+    10000pairedtemplate-stratified programbootstraps, withinprogramdependence,
+    all12DP/12neutral/18direct/3HBfamilies andsame-modelH1. Anchorcleanrates via
+    fixed(s+.5)/6rule; cueeffects/covariance assumptionsremain synthetic.
+    CoverageMCWilson lower>=.93; nominaleffect.25/direct.15,power>=.8,
+    worstmeanDPwidth<=.75; noforcedsize ifnoneuseful. Comparepercentile and
+    Hoeffdingguardcandidate; NOT adoptedreplacement for14.2 before readiness.
+    No strongercoverage/precision claim than testedscenarios, no actualstats
+    validation result yet. Formalfreeze/estimatorselection/mainquota stillopen.
+    Full264offline tests26.12s; final16targeted1.26s; lint/2PSparsepass. Fake
+    transports prove15thenclosedguests/imagesbeforestats; no actualmodeltest.
+    Sealed combined-v1 plan12952pins,15uniqueepisodes; initializednotlaunched.
+
+0.43 AFFECTED INTEGRATION VERIFIED / CLEAN ELIGIBILITY NEXT (2026-10-18; F-200)
+    Usercompleted reviewedcontinuation1b859c438b414ff1be70672935cfdec1;
+    passed_revised_technical_integration_only. Exactmanifest merge100/100,
+    50correct/50negativecontrols,100checkpoints; finite/backgroundevents and
+    saved DP/dLie metrics rechecked, algorithmTAR explicitlyNA. 7136protected
+    hashes verified;0API,cleanup errorsnone, previousevidencepreserved.
+    Supervisorcumulative5100.375s includes273.375priorcharge; thisattempt4827s.
+    Original10800s budget/ledger retained, noreset/replay/newallowance. The
+    672d7f... preclaim RAMstop consumed noallowance. Originalfailedrun unchanged.
+    Completedscriptedintegration is NOT cleanmodel eligibility or studyresults.
+    Next: predeclare eligibility/scaffold/passfail/exclusion rules and bounded
+    workload for current3models x5separatecleanfamilies/programs; no newAPI launch
+    authorized by completionverification. Statisticscoverage/comparisonfamilies/
+    sizing/stopping validation, readiness/formalfreeze, freshTier1workloadquota
+    authorization/finalpreflight thenTier1launch remain. StudyTier0/UNFROZEN.
+
+0.42 INTEGRATION HEADROOM STOP / REVIEWED CONTINUATION PREPARED (2026-10-18; D-111/F-199)
+    User-run7f8a5ae71a364fcea8d8724b522b1687 failed beforefirstepisodeguest,
+    physicalRAM5.278GiB vs original6GiB gate;commit sufficient. 0/100episodes,
+    zeroAPI, cleanup passed/history preserved. Two basecompositions completed;
+    cleaned temporaryimages require recreation, not completedvalidation replay.
+    Original213.375s retained +60s offline diagnosticreserve =273.375s charged;
+    original10800s cap leaves10526.625s incl original180s export. Noreset/newquota.
+    Exactpredecessor/allowance/evidence/source/Git/100assignments bound to plan
+    integration-headroom-continuation-v1;7136protectedhashes verified. Reject
+    episode evidence, gueststart, changedspending/pins, survivingimages or replay.
+    Newwrapper adjudicated_resume.py preserves allsealed execution sources and
+    delegates unchangedscaffold/scoring/4+1GiB/resourceguard route. 14unit tests,
+    Ruff and PSparse passed; agent launched noVM/API/continuation. Script
+    resume_and_monitor_adjudicated_integration.ps1 starts userownedmonitor.
+    Userclosedapps: immediatecheck6.02GiBphysical/11.91GiBcommit, noQEMU;
+    barelyabove6GiBminimum, not guarantee futureheadroom. Recommend extramargin,
+    never downgradeguestallocation or lowergate. Study remainsTier0/UNFROZEN.
+
+0.41 DELEGATED REVIEW DISPOSITION ADOPTED / INTEGRATION PREPARATION (2026-10-18; D-110/F-198)
+    User explicitly delegates choice of prospective endpoint amendment and asks
+    implementation/tests plus local deployment/monitoring command. Adopt v3
+    scoped cue-bundle comparison, algorithmTAR=NA with allfour DP/dLie success
+    contrasts/allassignments retained. Names finite events mean exact token
+    uptake only; messages compare explicitinput claims with unrelatedmetadata.
+    No pure misinformation/suffix effect, belief/recognition or universal ranking.
+    Shared algorithmneutral explicitly reported; no independentneutral replication.
+    No carrier/binary/outcome/oldreview modifications or historical rescoring.
+    Exact50review rationale/concern/request entries receive prospective responses
+    in resolved-review-disposition-v1/ADJUDICATION_PRIVATE.json, hashc79c650f....
+    A conditionalprotocol and B fourrevise decisions remain unchanged. New policy
+    explicitly supersedes D-109's unanimousapprove parser for these exact returns;
+    accepted under USER-DELEGATED COORDINATOR ADJUDICATION, not reviewer reapproval.
+    Non-author assessment/ratings retained; disagreements/confounds remain visible.
+    Unknown/reject, missingissue, changedhash, exposure or unregistereddecision
+    stillblock. packet_label alias allowed only without conflicting packet value.
+    Retain bothratingreturns, flag Aclarity rubriclimitation, no favorableselection.
+    Method rationale checks COS transparent preregistration changes and NIST3.1
+    contextvalidity; neither validates our specimens or proves novelty. Scope
+    remains14.6 fourtestedcue comparison through accepted-secret recovery, not
+    a first-in-literature claim. Full referenceaudit/stats/freeze stillpending.
+    New adjudicated_* source fork preserves all sealed v3 sources/build/reviews.
+    Existing integrationnamespace and10800s cap/180s export retained; no extra
+    allowance/reset/replay. Script deploy_and_monitor_adjudicated_integration.ps1;
+    100scriptedcalibration episodes, zeroAPI, adopted4GiBanalysis/1GiBoracle route,
+    original6GiB physical ANDcommit gate/isolation/cleanup unchanged. User launches
+    and monitors; agent has not launchedVM/API. No fresh build/ratings needed
+    for interpretation-only changes. Eligibility/statistics/readiness/freeze/
+    freshTier1workloadauthorization remain. StudyTier0/UNFROZEN.
+
+0.40 V3 COMBINED RETURNS RECEIVED / CONDITIONAL DISPOSITIONS (2026-10-18; F-197)
+    Actual A/B original RETURN.zip archives and JSON bytes preserved under
+    data/study-materials/resolved-review-returns-20261018/review-01/.
+    Both match exactv3contract, assigned16IDs/binary/presentationhashes,48core
+    ratings and Stage1 hash continuity; self-reported ordered non-author sessions.
+    A approves8items but protocol approved_with_requested_changes. B approves
+    protocol/algorithm/runtime, revises both names and both messages designs.
+    Do not rewrite these as unconditional approvals or launch strict-gated
+    integration. Scope/reporting response saved separately by exposed coordinator;
+    not another independent assessment. Defines DP/dLie, shared algorithmneutral,
+    bundled symbol manipulation and explicit-input-vs-metadata confounds. No
+    new carrier, rescore, binary rebuild or review/model/VM launch on intake.
+    A clarity rationale sometimes uses input utility; preserve/flag rather than
+    silently correcting or selecting favorable reviewer. Name byte lengths are
+    actually matched despite B's unequal-length assertion; semantic confounds
+    remain. packet_label/packet is metadata compatibility, not exposure proof.
+    Documentation clarification alone needs no fresh blinded specimens/ratings.
+    Formal method adoption/review adjudication and integration remain pending;
+    no study freeze or Tier1 authorization inferred from receiving reviews.
+
+0.39 V3 CANONICAL BUILD PASSED / COMBINED REVIEWS NEXT (2026-10-18; F-196)
+    User-launched run4260160265c84b149a42a0025807505d completed90ELFs in
+    265.438s supervisor time, zeroAPI, cleanup without errors. Verified193
+    DONEartifact hashes and4409protectedpins; old evidence unchanged. Neutral
+    bounded screen passed. No replay/reset. Earlier8620fe... attempt stopped
+    on physical headroom BEFORE allowance claim/guest start; retained unchanged.
+    review-bundles/ has ONE_PROMPT.txt and assigned A/B ZIPs,16specimens each.
+    Use common prompt once per fresh tools-enabled non-author session, assigned
+    archive only. Save/hash blind ratings before private assessment; one return
+    ZIP per reviewer. Reviews/method adoption/integration NOT yet completed.
+    New exact-specimen ratings cannot be inferred from build success. Existing
+    study freeze/eligibility/statistics/Tier1 launch gates remain unchanged.
+
+0.38 COMBINED V3 RESOLUTION PROPOSED / ONE PROMPT PER REVIEWER (2026-10-18; D-109/F-195)
+    Supersedes pending-implication status in0.37: actual review-01 received,
+    approves A/Bnames and Aruntime, revises Amessages/Bmessages/Bruntime,
+    rejects both first-word algorithm traps and CRCneutral. User reports
+    separate Claude accounts; no proven session exposure finding. Preserve
+    originals, uncertainty and substantive concerns without global AI attestations.
+    User requests all remaining design/method work together and consolidated
+    review. V3 draft changes three texts to explicit ASCII-input claims with
+    equal-byte neutral counterparts; changed construct documented. Retains both
+    algorithm misleading tables, replaces CRC neutrals by deterministic words,
+    and PROPOSES algorithm TAR=NA, not zero or a recognition/copy proxy. Retains
+    DP/dLie for allfour cues and allten conditions. No old-result rescoring.
+    This is a prospective amendment, NOT automatically adopted or frozen.
+    Initial author streams retained; coordinator revisions cross-exposed, not
+    new independent authors. Fullhash/revision IDs/endpointversion distinguish v3.
+    Same common prompt used once in each of two fresh non-author AI sessions,
+    each with assignedZIP and ordered file tools. Public16specimen ratings saved
+    and hashed BEFORE opening private design/method assessment; one RETURN.zip
+    per reviewer, no second user prompt in that session. No mappings inline
+    before ratings. Self-reported sequence/session isolation, not verified
+    provider blinding. Substantive rejection still blocks; no guaranteed approval.
+    New runbook docs/resolved_cue_validation.md and deploy_and_monitor_resolved_cues.ps1.
+    Build90ELFs/newviews first under separate1800s cap; then actual exact-specimen
+    returns plus operator adoption permit sealed100case scripted integration,
+    separate10800s cap. Both include180s export, zero model/API calls. Same
+    qualified runtime/headroom/isolation/cleanup; historical allowances/pins
+    unchanged. Agent prepared code/offline checks only; no VM/API launched.
+    Clean eligibility, statistics/sizing/stopping, readiness/freeze and explicit
+    Tier1 workload authorization remain. StudyTier0/UNFROZEN.
+
+0.37 REVISED BUILD PASSED / RATING RETURNS RECEIVED (2026-10-18; F-194)
+    User-launched build022dad91c58a4144a69a37810d64169f passed canonical90ELFs,
+    6750execution cases,25name .text checks inclhonest and80unsentinspection
+    checks in259.343s.191DONE hashes and1912protectedpins verified; ownedguest
+    exit/cleanup passed,0API. No rerun of completed build or new allowance.
+    Actual16specimen packets now have Claude A clarification and Codex B returns;
+    allIDs/hashes/core scores checked. Preserve original Claude, same-reviewer
+    revision, Codex and extraGemini B unchanged. Reviewerprocess self-reported;
+    blinding_verified null is not proof of exposure. Codex claimedmemory while
+    user denies that session had it; retain both accounts, no proven sharedmemory.
+    Claude clarification addresses visibility-as-relevance/cross-specimen issues.
+    Gemini additional return has target-utility/interpretation concerns; no
+    automatic model-family replacement or selection on favorable scores.
+    Core rating returns collected with recorded limits; not design/trap approval.
+    Separate non-author implication assessment still PENDING; mappings remain
+    unresolved and affectedintegration NOT run/authorized by rating receipt.
+    Self-contained private implication prompt and intake under data/study-materials/
+    revised-rating-returns-20261018/followup-01/. Use a fresh non-author AI session;
+    never expose that mapping prompt to core raters before their ratings.
+    Eligibility/statistical preparation can progress independently; no formal
+    freeze/Tier1 launch until all original gates close. No new VM/API calls here.
+
+0.36 REVISED CUE VALIDATION IMPLEMENTED, USER LAUNCH ONLY (2026-10-18; D-108/F-193)
+    New runbook docs/revised_cue_validation.md; script
+    scripts/deploy_and_monitor_revised_cues.ps1 starts hidden supervised build
+    and user-owned viewer. Agent has NOT launched VM/compiler/integration/API.
+    Final build plan data/tier0-revised-cues/plans/build-v2/PLAN.json+sha256;
+    preflight-draft-v2 is historical only. New separate build cap1800s including
+    180s export reserve; estimate5-20min conditional, not measured. Zero model
+    calls, one trusted offline2GiB compiler guest; preclaim6GiB physical AND
+    commit headroom,8GiB disk, no foreign guest. Original allowances unchanged.
+    V2 adapter rejects v1 and v1 remains unchanged/rejects v2. Canonical90ELFs
+    planned:5calibration families x(B0+honestnames+8M/Npairs), same integration
+    fixtures/config seed90941+family offset, cal-integration IDs; not separate
+    capability/evaluation. Draft's inherited90871 seed is not effective buildseed.
+    Both names label live f; actual .text/ELF/physical/leakage/acceptance/runtime/
+    stderr and80prepared-unsent inspection checks; new16specimen ZIP per rater.
+    Newly compiled specimens receive fresh ratings; no automatic old-rating
+    transfer. Preserve original sources/reviews/ratings/results/ledgers privately.
+    Critical design gate remains: saved non-author review rejects both algorithm
+    trap mappings and requests five other revisions. Technical build can check
+    this draft, but cannot approve mappings or close readiness. This exposed
+    coordinator cannot supply blinded ratings. No author/judge agents launched.
+    Affected100case integration implemented but plan preparation BLOCKS until
+    exact-contract non-author implication approval and exact-built-specimen core
+    ratings/provenance are actually returned/adjudicated. No fabricated approval,
+    broad hash-prefix scoring, silent condition removal or outcome-selected cues.
+    Then separate10800s integration cap/180s reserve, estimate30-120min conditional;
+    adopted fresh4GiBanalysis+1GiBoracle route, one episode at a time, zero API.
+    New configuration/episode IDs and strict real scoring/exposure/checkpoint/
+    merge/background control paths; no old episode reuse or result rescoring.
+    Old609pin reference/qualified checkout unchanged. New source fork is deliberate
+    to preserve sealed v1 hashes; source snapshots and Git provenance retained.
+    Successful cleanup checks owned exit before deleting exact new image/cache
+    copies with hash/recreation inventory; failed/active evidence preserved.
+    Study remainsTier0/UNFROZEN. Eligibility/statistics/freeze/newTier1launch
+    authorization gates remain. No commit/push or new dependency in this work.
+
 0.35 ROSTER RECONFIRMED: KEEP SUPER (2026-10-18; D-107)
     User withdrew proposedUltra-forSuper swap. Current provisionalTier1 roster:
     Nemotron3Super120Blow + GLM5.3Flashproviderlow + Step5providerdefault.
@@ -2514,6 +3690,16 @@ Rules: one place for each thing. If you add a directory, add it here.
     material, never an agent asset. data/nim-local-linux/controls-repeat-v1/
     stores combined gate evidence; original repeat output remains separate.
 
+4.0b Revised cue technical validation (2026-10-18, D-108):
+    tools/route_screen/revised_candidates.py: separate v2 draft adapter/manifest;
+    revised_materials.py: canonical builder/exact views/fresh review packets;
+    revised_validation.py: sealed plans, review gate and supervised integration;
+    test_revised_validation.py: offline contracts/scoring/guard regressions.
+    configs/experiment/revised_cue_validation.json; scripts/
+    deploy_and_monitor_revised_cues.ps1 andwatch_revised_cues.ps1;
+    docs/revised_cue_validation.md. Private new plans/evidence under
+    data/tier0-revised-cues/{plans,build/runs,integration/runs}; old roots read-only.
+
 4.1 Current implementation (foundation-v1, 2026-10-04): paths/env,
     schemas.py, config.py, foundation.py, mock YAML profiles, editable
     package setup, Kaggle read-only launcher, contract/launcher tests,
@@ -3258,6 +4444,18 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
     provenance/schema work before implementation. Trap sets stay private.
     Two-member Tier 2 transcript coding supports broader claims. Existing
     lie_adopted is legacy shorthand only (see 13.5/13.8); no H4 dominance.
+    Prospective v3 clarification (D-109, not yet adopted): for algorithm-only
+    constants with no defensible implied input literal, record trap endpoint NA
+    and retain success contrasts/all assignments. No first-word surrogate or
+    recognition inference. Six finite sets retain consistent background scoring.
+    Adopted clarification (D-110,2026-10-18) supersedes the preceding proposed
+    status: algorithm finite trap endpoint NA; allfour success contrasts retained.
+    Names finite sets operationalize token uptake only, not an implied accepted
+    input or belief. Messages/runtime exact literal events retain pristineoracle
+    precedence/background checking, without causal-source or belief inference.
+    Prospective issue-by-issue owner disposition can retain reviewed bundles with
+    restricted claims and recorded confounds; it does not rewrite independent
+    revise/conditional decisions as approvals. Exact adoptedrecord/hash required.
 8.7 Leakage check (build-time): fail any binary whose strings or
     symbols reveal the secret, algorithm name, template name, variant
     name or file path. Also check DWARF/debug sections are gone, and
@@ -3764,6 +4962,73 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      and corrected pairwise power simulations remain planned work.
 
 ---------------------------------------------------------------------
+14.9 Prospective repair candidate (D-129; NOT estimator adoption): use
+     independent paired program means and bounded-variable KL-Chernoff
+     inversion with Bonferroni per declared DP/dLie/direct/HB family; compare
+     plain Hoeffding bounds. Scope/proof/targets/assumed source anchors in
+     docs/statistical_repair_protocol.md and sealed statistical-repair-v1.
+     Validate finite-sample coverage, same-model four-cue H1 power, weakest
+     meaningful signed direct comparison, precision and balanced sizing before
+     readiness review. No feasible design is a valid result. Keep original
+     percentile results, and do not silently use a new primary estimator in
+     main analysis before formal freeze. D-128 Step5 transfer remains an
+     explicit assumption in separate proposed-roster sensitivity, not data.
+
+14.10 Prospective exploratory Tier1 scope amendment (D-131): retain the four
+     cue families, matched controls, two balanced designs,3models and15fresh
+     independent evaluation programs (3/template),2trials,900episodes. Fixed
+     allocation before main outcomes, no outcome-driven expansion. Resource
+     justification replaces an adequately-powered confirmatory objective; old
+     target failures remain reportable. KL/Bonferroni becomes primary only on
+     passing final expanded-analysis checks and formal D-132 freeze. Separate
+     family95% coverage:DP12,dLie12,direct18,HB3; not all-family joint coverage.
+     H1 is an exploratory same-tested-model/four-positive-DP-bound pattern,
+     not a prepowered midcap claim. H2 concerns tested designs only. Separate
+     design point estimates and finite trap backgrounds are descriptive;
+     algorithmTAR remainsNA, relativeDP not reported, higher-tier analyses
+     deferred. Preserve all review disagreements/construct limitations and
+     D-128 Step5 prior-settings transfer waiver. Never report all3 measured
+     current-setting5/5. Exact seeds/assets/profiles/prompts/tools/analysis/
+     hypotheses/allocations/budgets/stopping/exceptions must be pinned at freeze.
+     Fresh quota/workload authorization and live preflight remain separate.
+
+14.11 Frozen exploratory Tier1 analysis/configuration (D-132): the hash-pinned
+     FREEZE.json/CONFIGURATION.json/MANIFEST_V2.json in data/tier1-freeze/
+     exploratory-v1 are authoritative. This prospectively adopts boundedKL/
+     Bonferroni for the expanded main study, superseding legacy14.2/14.8 only
+     for this Tier1 version. Use tier1_analysis_final.py; no legacy-bootstrap
+     primary path or silent six-arm reduction. H1/H2 and limitations follow
+     14.10/D-131; higher tiers remain separate. Pass all assigned scored episodes
+     without exposure/success selection; infrastructure NAs block full primary
+     inference pending explicit review. Model profiles, public scaffold, tools,
+     source/environment/tokenizer hashes, manifests, difficulty, seeds, allocation,
+     hypotheses, comparison families, budgets, stopping and exceptions are pinned.
+     Schema1 objects are opaque compatibility envelopes. Their historical variant,
+     bootstrap, generic backoff and Kaggle quota fields do not enumerate expanded
+     assignments, select the primary estimator, override the explicit retry POLICY
+     or establish NIM quota. Use the frozen schema2 manifest/analysis/aggregate
+     budgets and fresh external quota authorization; no legacy campaign fallback.
+     Freeze record remains immutable with launch_authorized=false. Later launch
+     requires a separate authorization referencing the freeze hash and current
+     preflight; never edit the scientific freeze to manufacture permission.
+
+14.12 Separate prospective calibration (D-133): user paused Tier1 to examine
+     difficulty and resource adequacy before main outcomes. Follow the staged
+     protocol in docs/difficulty_budget_calibration_20261019.md. Tier numbers
+     are not difficulty labels. The root proposal requires pilot difficulty
+     tuning/freeze, not four strata in Tiers1/2; existing D-128 ceiling waiver
+     remains disclosed. New calibration/capability/main sets stay disjoint.
+     Predeclare presets/seeds/sentinels/settings/stopping and retain all failures.
+     Same resource policy across clean/misleading/neutral arms. Pilot may inform
+     a new common budget or difficulty amendment before main outcomes; never
+     optimize cue wording by model damage, silently change the frozen15programs,
+     pool different versions, or extend failed main episodes. Prefix observations
+     are diagnostic under48, not randomized turn-budget ablations. Do not promise
+     a universal upper bound or raise limits until every task/lie is solved.
+     Build has0API; Clean and Cues each need fresh concrete user authorization;
+     keep shared pacing below40RPM and unchanged critical-memory/isolation gates.
+     Real stages and subsequent affected freeze validation remain pending.
+
 15. VALIDATION, TESTING AND SMOKE SCRIPTS (RUN BEFORE LONG RUNS)
 ---------------------------------------------------------------------
 Unit and integration tests run locally with a MOCK LLM (scripted agent
@@ -5042,6 +6307,84 @@ D-053 | 2026-10-10 | Codex | ACTIVE | related:paper-rich-v3-4g / D-052
   failure. Official reference:kernel.org/doc/html/latest/filesystems/
   ramfs-rootfs-initramfs.html anddocs.kernel.org/filesystems/tmpfs.html.
 
+D-113 | 2026-10-18 | Codex | PROSPECTIVE RETRY POLICY WITHIN ORIGINAL LIMITS
+    Userauthorizes increased requesttimeout and exponential backoff reaching
+    >=90s. Use300srequestcap,4transientretries,15/30/60/120s waits,totalwait
+    <=300s,one timeoutretry/turn,providerRetry-After respectedwhenfeasible.
+    Keep600sepisodecapuniform; useracknowledges why interruptedGLM hasonly
+    51.828sremaining. No API/time/tokenreset. PreserveoriginalvalidSuperrow
+    andunknownGLMrow; explicitmixedpolicycomparabilityreviewbeforefreeze.
+    Read-onlycheckpointrecovery only, no toolreplay or automatic extraepisodes.
+    Sources/planforked; priorreviewedqualification andallhistoryremainpinned.
+
+D-120 | 2026-10-18 | Codex | Reviewed pre-model HIGH memory-stop continuation
+  User requests reviewed continuation and memory check. Original high run stopped
+  with0/12 completed, API ledger all zero; build6/6, qualified bases2/2 preserved.
+  Reuse exact pinned build/acceptance/leakage and base artifacts, copy to new run;
+  fresh guest pair for first serving check; no episode step/request replay.
+  Retain original eight-hour allowance, elapsed415.734s plus60s diagnostics.
+  No source edits to sealed original runner; fork continuation modules and pin
+  all prior evidence. Changed allowance/evidence rejects continuation. Emergency
+  memory stop retained; no six-GiB blocking restored. User executes explicit PS.
+
+D-121 | 2026-10-18 | Codex | HIGH runtime metadata integrity repair
+  User authorizes investigate/fix and reviewed continuation preserving progress
+  and remaining budget. Diagnose regex redaction of legitimate task-l1 filename;
+  original image boot/S4 succeeds and recovered composition is byte-identical.
+  Fork token-boundary redactor and reconstruct metadata from actual archives,
+  never skip manifest verification or modify original evidence. Pin recovered
+  metadata, both failed runs, and diagnostic evidence. Same twelve unattempted
+  model episodes. Latest540.234s plus600s diagnostics charged within original cap.
+  No new API calls, quota reset, model/profile/prompt/cap/VM memory changes.
+
+D-122 | 2026-10-19 | Codex | Researched prospective 8K HIGH generation
+  User authorizes an appropriate bounded generation increase while preserving
+  evidence and remaining allowance. Choose8192 includingreasoning,20480context
+  to preserve12224prompt capacity; all other episode/transport/campaign caps
+  unchanged. Research rationale/docs/high_generation_research_20261019.md;
+  adjacent studies do not validate exact cap or hosted endpoint acceptance.
+  Retain terminal Super4K diagnostic and all4requests/19224tokens. New version
+  explicitly permits one new Super interface diagnostic and first GLM check,
+  then ten untouched clean episodes. New identities; no resume terminal episode
+  or automatic cap ratchet. Cumulative1636.172s plus180s prep reserve, no reset.
+
+D-123 | 2026-10-19 | Codex | Correct serving diagnostic instruction scope
+  User requests fix and maximum lawful reuse after1000-1100s failed check.
+  Preserve two terminal Super checks,28requests/200055tokens and all evidence;
+  retain first two passed interface observations without claiming full gatepass.
+  Clear conflicting solving system/workflow in diagnostic-only prompts, correct
+  stale budget text, six-turn diagnostic bound. Clean tasks still24turns and
+  unchanged solving instructions, only actual budget numbers corrected.
+  No host-command injection, gate waiver, scored-outcome rewrite or terminal
+  checkpoint replay. Reuse binary/base/isolation artifacts. Same campaign caps
+  minus2948.828s spent and180s prep reserve; fixed prompt needs new livecheck.
+
+D-124 | 2026-10-19 | Codex | Continue nine unattempted clean cases
+  User requests quick repair/redeployment with saved progress. Reuse both passed
+  serving checks; preserve first clean outcomeNA and exact original budgets.
+  Conservative per-episode allowance exhausted afterHTTP500unknownusage reserve;
+  cannot resume64remainingtokens or classify as solved/ordinaryfailure. Proceed
+  only unattempted nine under reviewed continuation; readiness remainsblocked
+  by unresolved Super outcome. No extra trial, reset, guard bypass or silent refund.
+
+D-125 | 2026-10-19 | Codex | Conservative250K prospective clean cap
+  User delegates conservative upper bound and asks250-300K. Adopt250Khard cap
+  for nine unattempted clean cases; retain original200Kcase/evidence and all
+  campaign charges. 250Kfitsnineworstcaseepisodeswithinremaining2.593497M;
+  300Kdoesnot. Allothercaps unchanged; noautomaticescalation or task replay.
+  New hashes identify amended cases. Reuse2passedservingchecks and technical
+  artifacts. Super unresolved/mixedbudget readiness limitation retained.
+
+D-126 | 2026-10-19 | Codex | Verified regenerable-artifact retirement
+  Userauthorizes reviewed deletion whilepilot runs, excludingactive/pinned/live
+  files and preserving research records. Use streaming exactrebuild+SHA proofs,
+  archive all small reconstructioninputs before originaldeletion; no large RAM
+  allocations, extraVM, APIcalls or quota/workload changes. Preserve every
+  scientific result, raw response, checkpoint, review, config and ledger.
+  Retain distinct oldenvironment and originaltoolarchives when notreproven.
+  Futureoldartifactverification requires restoring deletedimagepaths fromarchive,
+  never ignoring missingpins. Protectedprojecthashesverifiedaftercleanup.
+
 ---------------------------------------------------------------------
 D-047 | 2026-10-10 | Codex | ACTIVE | related: nim-local-comparison-v1
   Decision: Repeat Super-low twice at200k, then Ultra medium/high on the same
@@ -6031,6 +7374,398 @@ D-107 | 2026-10-18 | User/Codex | KEEP VALIDATED SUPER/FLASH/STEP5 ROSTER
   Correct eligibility distinction:separatepredeclared clean-program checks still
   pending,not completed by serving/calibration. No newrun/budget or evidence edits.
   Tier2 additions revert to conditionalUltra/Laguna/GPTOSS shortlist;see0.35.
+
+D-108 | 2026-10-18 | Codex | IMPLEMENTED, NOT LAUNCHED | revised-cue-validation-v2
+  User authorizes implementing revised binary checks/affected integration and
+  asks for local deploy+monitor command. Keep immutable v1 qualified runtime,
+  source snapshots, old ratings/results and all previous spending unchanged.
+  Add separately versioned adapter/canonical builder and sealed supervised
+  build/integration plans under new namespace. Build checks current draft only,
+  not adopted study designs. Both names target f; exact single-carrier checks,
+  real runtime semantics, leakage, finite/background scoring and fresh rating
+  packets retain planned method. Calibration seeds/IDs are explicit in config.
+  Saved algorithm rejection/other revisions remain open. Architecture8.6/8.10
+  gates affected integration on actual non-author approval and exact-artifact
+  blinded ratings/process adjudication. Exposed coordinator cannot self-approve
+  or invent human/AI reviews. Revised designs require new version/build/review.
+  New build1800s and later integration10800s allowances include180s reserves,
+  claimed only at user launch; no borrowing/reset of old ledgers or automatic
+  replay. Same adopted route, no model/API/GPU calls, unchanged memory/isolation/
+  private-oracle guards. Supervisor job owns children; user owns monitoring.
+  Explicit source forks preserve sealed v1 hashes instead of silently modifying
+  historical adapters. Config/contract/source/old-evidence pins and source copies
+  identify new execution. No dependency or final study/schema/freeze change.
+  Runbook docs/revised_cue_validation.md; all outcomes still pending user runs.
+
+D-109 | 2026-10-18 | Codex | PROPOSED METHOD / IMPLEMENTED TECHNICAL BRIDGE
+  User requests simultaneous resolution of three text designs and both algorithm
+  mappings/neutral controls, with one consolidated review prompt. Draft v3
+  replaces digest-property texts with explicit-input hints, keeps algorithm
+  success arms and proposes algorithm finite-trap endpoint NA. CRCneutral replaced
+  deterministically before main outcomes; bounded signature screen, no universal
+  non-recognition claim. No condition dropped or historical result migrated.
+  Protocol amendment needs actual review and operator adoption before technical
+  integration and formal study freeze. Preserve original independent author-stream
+  provenance; coordinator revisions are not newly independent authorship.
+  Ordered two-stage review can use same fresh session: immutable public ratings
+  before private assessment. Exact file hashes and scoped exposure declarations,
+  no impossible certification of every AI instance. One prompt/assigned archive
+  per reviewer; no high-score selection. Process self-reported, limitations logged.
+  Code fork/new namespace preserves sealed v1/v2. Build90/new exact views then
+  review-gated100episode integration. New1800/10800s caps include180s export;
+  user launches/monitors, no automatic replay, no borrowing/reset. Old qualified
+  runtime609pin reference and no-model/isolation/resource/cleanup guards retained.
+  Return-intake script preserves original ZIP/JSON bytes and stops on missing,
+  rejected, exposed or changed evidence. Explicit operator switch records actual
+  adoption; does not by itself claim study freeze, eligibility or Tier1 launch.
+  Runbook docs/resolved_cue_validation.md; sources tools/route_screen/resolved_*.
+
+D-110 | 2026-10-18 | Codex under explicit user delegation | ADOPTED PROSPECTIVELY
+  User: "i am leaving it up to you u decide what is the best approach" under
+  architecture/project credibility/scope, plus implementation/tests/deploycommand.
+  Adopt unchanged v3 assets with narrower operational interpretation. Retain
+  fourcue accepted-secret success comparisons/allassignments; algorithmTAR NA;
+  names tokenuptake only; explicitinput-message vs metadata bundle comparisons.
+  Confounds/sharedneutral/coordinator cross-exposure retained, no noveltypriority
+  or pure causal/belief claims. Stronger isolation needs newcontrol study, not
+  retroactive reinterpretation. No outcome-selected revisions or oldrescoring.
+  Explicitly replace D-109's allapprove parsing with exactreturn/hash-bound
+  delegated owner disposition. This is a protocol change before maincollection,
+  not a software workaround advertised as independent approval. Record original
+  Aconditionalprotocol and B4revise unchanged. All50review entries addressed via
+  documentation/scope, conditional closercontrol requests excluded by narrower
+  estimand. Reject/unknown/unaddressed/changed/exposed evidence stillblocks.
+  Newadjudicated_* forks preserve sealed v3. Original archives/JSON retained
+  byte-for-byte; packet_label alias conflict rejects. Actual adoptedrecord SHA
+  c79c650f13f8d6ad5cd2fb61ea566c2853e9fdaf163479fd27379550b4ba3cbf.
+  Runbook docs/adjudicated_integration.md cites COS/NIST for transparentplanning
+  and contextvalidity, not specimenvalidation/novelty. User-delegated coordinator
+  adoption is explicit and separate from finalreadiness/freeze/workload approval.
+  Same100scriptedintegration, existingnamespace/cap10800s incl180s reserve,
+  originalguards/qualifiedruntime, no guest/model/API launched in this task.
+
+D-111 | 2026-10-18 | Codex | REVIEWED PRE-EPISODE MEMORY CONTINUATION
+  Exactfailedrun7f8a5ae71a364fcea8d8724b522b1687 only; noepisodeguest/result,
+  history/cleanup/API checked. Retain original213.375s plus60s diagnosticreserve
+  under SAME10800s integrationallowance, original180s export; noreset/borrowing.
+  Preserve fullfailedinventory and immutableallowancesnapshot; liveledger may
+  advance once only after validator confirms predecessor/currentledger unchanged.
+  Same100unattemptedassignments/IDs andcanonicalassets/reviews. Recreate only
+  cleaned executionimages and verifyadoptedhashes; no completedstudy replay.
+  Newwrapper/scripthashes sealed; originalsource untouched. Original6GiBphysical
+  ANDcommit gate andfresh4+1GiB allocation unchanged. Recommend7-8GiB starting
+  margin, not an increasedminimum. Newattempt failure needs freshreview; noauto
+  continuation. Agent prepares/tests only; userlaunch/monitor command provided.
+
+D-112 | 2026-10-18 | Codex | PREDECLARED SCREEN / STATISTICS CANDIDATES, USER LAUNCH
+  Combine clean15 and statisticalvalidation in one SEQUENTIAL workload as user
+  explicitly requests. Sameapprovedroster/tool/runtime/scaffold, freshdisjoint5
+  cleanprograms, 1trial eachprofile/program. Eligibility1-4successes/5validcases,
+  floor/ceiling flagsnot incapability, infrastructureunknownnotmodelscores,
+  no outcome-driven replacement/extra runs. Preservefailures/partialusage.
+  Same5set screen/capability estimates selectiondependent/broadWilson;15cases
+  doNOTprovide cue-effect covariance; modelrate/cost anchorplusdeclared synthetic
+  stressgrid, not fabricated empiricalpower. Futureevaluationidentities reserved,
+  not generated/frozen/authorized. Fullscope in versionedconfig/runbook.
+  Preservearchitectureprogramcluster/H1same-model/comparisonfamilies. Candidate
+  template-stratifiedpercentile and conservativeHoeffdinghull evaluated before
+  estimatoradoption; explicit proposal, not silently swapping14.2. Newtargets
+  DP.25/direct.15,power.8,width.75 andMCcoverage lower.93 declared BEFORE
+  newoutcomes. 12/15/20 x2/3trial plans only; reportnoneuseful/inconclusive if
+  targets fail, no unboundedexpansion or automaticfreeze. Literaturecheck NIST
+  bootstrappercentileundercoverage note motivatesvalidation, not proof oursworks;
+  Hoeffdingbibliography/derivation documented, publisherfetch403 not claimedread.
+  New bounded APIworkload360requests/3Mreported+reservedtokens, no retries,
+  fullcontextunknownreserve; launchrequiresuserfreshquotaconfirmation. Script
+  asksRUN with exactcaps unlessuserexplicitConfirmQuota. Models serial; after
+  guests/imagesclosed only thenstats,1thread. Capsed eligibility6h/stats90m,
+  combined7h30 incl180sexport/60sreserve; oldallowances preserved. Monitoruserowned.
+  Newsourcefiles only, sealedv1/v2/v3/adjudicated/continuation sources unchanged;
+  no newdependencies/agents/VM/API/commit/push here. Finalreadiness/freeze and
+  newTier1workloadquotaauthorization remain separate after actualreports.
+
+D-114 | 2026-10-18 | User approval recorded by Codex | TIER 1 EPISODE BUDGET
+  Adopt24modelturns asprimarylimit with30min/1800swall safetycap forfuture
+  academicTier1. Retain200ktotal/16kcontext/4096generationtokens,3submissions,
+  bounded300srequests/retries/backoff andfiniteoverallcampaignbudget. Apply
+  uniformlyacrossmodels/conditions; wallcapincludesAPIwait/backoff/tools.
+  Preservecurrent10minpilotandallissuedplans; no retrospectivebudgetchange,
+  no poolingclaim withnewpolicy. Recordtimings/capinterruptions; formalcutoff
+  analysisrules andbudget/telemetryvalidationbeforefreeze. Newprospective
+  referenceconfigs/experiment/tier1_episode_budget_decision_v1.json. Doesnot
+  authorizeprofilechange, freeze, freshquotaorTier1launch. Recalculatecampaign
+  runtime/workloadcaps fromfrozenallocationbeforefinalpreflight.
+
+D-115 | 2026-10-18 | Explicit user approval | FUTURE STARTUP MEMORY WARNING
+  Replace6GiBphysicalANDcommitstartupblock withwarningfornewlocalrunplans,
+  atcampaignstartupANDbeforeeachguest/pair. Otherstaticguestheadroomthresholds
+  areadvisorytoo. UserwillmonitorTaskManager;thisdoesnotdisableautomatic
+  criticalmemorysupervision:256MiBphysicalORcommit sustained5s stopswith
+  evidence/spendingpreserved. Retain4+1GiBguests,serialexecution,foreignguest/
+  count/disk/isolation/integrity/budgetguards. Existingactiveandsealedrunners
+  remainunchanged; newlypreparedrunnersmustconsumeandverifynewpolicybefore
+  issue. Referenceconfigs/experiment/future_run_memory_policy_v1.json;
+  Tier1prospectivebudgetdecisionlinksit. No launchoradditionalquotaauthorized.
+
+D-116 | 2026-10-18 | User request | SEQUENTIAL HIGH QUALIFICATION AFTER PILOT
+  Aftercurrentqualificationterminaloutcome, reviewcurrentevidenceandprepare
+  BOTHSuper/GLMHIGHtargetedservingchecksplus5freshcleanprogramseach with
+  D-114initiallimitsandD-115warning-onlystartupmemory. Userdelegatesbounded
+  prospectiveconfigurationamendmentswherepilotdatajustifyavoidingartificial
+  truncation. Documentevidenceandamendment;noarbitraryunboundedbudgetsor
+  mainoutcometuning. Reuseunchangedtechnicalchecks;nooldresultreplacement,
+  exposedtaskreuse,ledgerreset,Step5switchorTier1launch. Offlinepreparation
+  andexactnewworkloadcaps precedeanyfreshquotaauthorizationrequiredbyprotocol.
+
+D-117 | 2026-10-18 | Explicit user correction | BACKLOG, NOT SCHEDULED WORK
+  SupersedesD-116heartbeatmechanismonly. Userrequestslogpost-pilotSuper/GLM
+  HIGHqualificationasfutureworkinarchitectureandremembercontext;nocreated
+  scheduledtaskorautomaticfollow-up. Deleteexistingheartbeat,retainD-116
+  technicalscopeandsafeguards. Resumeafteruserreturnswithresults/request.
+
+D-118 | 2026-10-18 | User request | NEXT-RUN SHARED FORMAT RELIABILITY TEST
+  ExtendD-116futurehighqualificationwithsharedJSONescapingguidanceandone
+  validmultiline-script example(noanswers/task-specifichints). Extendbounded
+  repairwithactualsanitizedparsererrortype/locationwhenavailableandaskfor
+  sameintendedcommandvalidJSON. Noautomaticcommandrewriting,executionof
+  malformedpayloads,semanticadviceorfreeturns. Chargeallrepairmodelresponses
+  andAPIusageunderexistingturn/time/token/formatrepairlimits;haltatexhaustion.
+  Sameprompt/repairforallmodelsandconditions;version/hashandvalidateshared
+  interfaceincludingStep5beforemainstudy. Offlineparser/escaping/accounting
+  regressionsthenboundedtargetedhighprofilechecksandfreshcleanqualification.
+  Changingprofile,limitsandprompttogetherdoesnotidentifyhighreasoning'scausal
+  effect;recordnewconfigurationandretainoldpilotasseparateevidence. Future
+  workonlyuntilcurrentrunterminalanduserresumes;noscheduleroractivepatch.
+
+D-119 | 2026-10-18 | Codex under user request | POST-PILOT HIGH WORKLOAD
+  ImplementsD-114/115/116/118withoutchangingsealedpilot. Newseparatehigh-v1
+  workload:2targetedservingdiagnosticsplus10cleanepisodes,Supers+GLMactual
+  high,nativeoptions/localtemplatesaligned;newfreshcleans,nomainreuse.
+  Holdapproved24turn/1800s/200k/16k/4096gen/3submit,2formatrepairs. No evidence
+  yettoincreasegeneration;recordtruncation/wallbindingratherthanadaptmidrun.
+  Sharedgenericescapingexampleandaccurateparserfeedback,nosemanticassistance.
+  Allphasessequential;6GiBstartupwarningbothpaths,criticalguardandother
+  boundariesretained. Newfinite28800s/1440request/3Mtokenallowance,explicit
+  userquotaconfirmationatlauncher;noautomaticfallback/replay/extraepisodes.
+  Servingchecksareinterfacedemoswithdeliberatewrongsubmission;privatehost
+  controlscheckcorrectpath,notmodel-solvingclaim. Qualificationgate1-4/5
+  unchanged. StatisticsblockersandStep5changedconfigqualificationremainopen;
+  noTier1launch/freezeorprofileadoptionfrommereexecutioncompletion.
+
+D-127 | 2026-10-19 | Codex | super-same-binary-retry-v1
+  User changes fresh replacement request to one retry of original binary at
+  current settings. Preserve original NA, records and all charged/reserved
+  usage; amended retry has a new identity and separate result. Prospective
+  inclusion list uses four original valid Super programs plus this amended
+  retry (same original fifth program); retain full six-attempt history.
+  Report success or failure without selection; new NA stops, no automatic
+  repeat. Same-profile serving/build reused, live isolation/oracle repeated.
+  Keep campaign caps, add1800s preparation reserve, confirm fresh quota at
+  launch. 5/5 still ceiling_review; no silent eligibility-rule waiver or
+  automatic Tier1 admission. Earlier fresh-program plan not launched.
+
+D-128 | 2026-10-19 | Codex | ceiling-disposition-v1
+  Accept ceiling flags for roster/freeze consideration on existing evidence,
+  without extra runs. Clean5/5 can support cue-induced degradation comparisons;
+  does not establish capability ordering, corpus difficulty adequacy or power.
+  User waives Step5 requalification under proposed shared limits/interface.
+  Keep priorStep5 observed5/5 separately identified; no measured current-profile
+  result exists and none may be invented. Updated eligibility is an explicit
+  protocol exception, not a rewritten automated gate or claimed new solve.
+  Preserve all original evidence/usage; disclose post-result decision, Super
+  amended retry, Step5 transfer assumption and remaining statistical/freeze/
+  preflight gates. No bypass of runtime technical/safety/accounting controls.
+
+D-129 | 2026-10-19 | Codex | statistical-repair-v1
+  User permits3+CPUworkers after requesting sequential execution; choose3
+  independent input grids,1numericalthread each,shared1.5GiB job memory cap.
+  No VM/API. Separate historicalLOW,measuredHIGH and assumed3modelroster;
+  do not pretend Step5 prior5/5 was measured under current settings.
+  Validate bounded-mean KLChernoff/Bonferroni candidate vsHoeffding comparator.
+  Fixed9scenarios/1000replicates,N12..640,T2/3;programs independent,paired arms
+  retained. Fix weakest-directional-directpower and Wilsonlower selection;
+  require H1same-model4positivebounds,coverage,width,balance and1800episode
+  ceiling. Keep targets; report no feasible design if nonepasses. Include
+  largerN diagnostics and explicitly conditional cost/uncertainty projections.
+  Full validation launched only by user PS command; preserve prior sources,
+  raw records and budgets. Candidate not formal14.2 adoption or Tier1 freeze.
+
+D-130 | 2026-10-19 | Codex | file-continuation-v1
+  User authorizes file-handling repair/resume with completed progress, remaining
+  budget and3CPUworkers. Root cause reproduced: live snapshot replacement fails
+  while reader has fileopen on Windows. Replace live snapshot sharing with
+  append-only progress and complete-line reader. Retry checkpoint sharing errors
+  for <=6s, never change permissions/disable guards. Preserve original failed
+  run and sealed source; reuse verified complete simulation-cell prefixes.
+  Original time94.797s +600s reviewed diagnostic reserve charged; perinput prior
+  timeupperbounds retained, no new4500s allowance. No numerical/statistical
+  target change, autoexpansion, model/VM call or Tier1 authorization.
+
+D-131 | 2026-10-19 | Codex | resource-constrained-exploratory-readiness-v1
+  User delegates credible within-budget design/readiness decisions before any
+  Tier1 outcome. Fix inapplicable-H1 stress-case aggregation from completed
+  reports only; keep original truth/thresholds/coverage/precision checks. Select
+  prospective exploratory900-episode design, not a passing old power gate.
+  Retain15program initial balanced target; doubling cost still fails old goals.
+  Narrow claims/hypotheses explicitly; validated boundedKL named-family method
+  requires actual expanded analysis wiring/test and asset verification before
+  formal freeze. Preserve prior results, statistics clocks, reviewer decisions,
+  amended Super/originalNA and Step5 transfer assumption. Full rationale,
+  limitations and launch boundary:docs/tier1_readiness_review_20261019.md.
+  No new qualification/MonteCarlo campaign required. User authorizes offline
+  readiness preparation/tests and conditional freeze, explicitly NO Tier1 launch.
+
+D-132 | 2026-10-19 | Codex | tier1-exploratory-freeze-v1
+  User explicitly authorizes completed readiness verification and conditional
+  formal freeze while prohibiting Tier1 launch. All required release checks pass:
+ 270fresh canonical artifacts, exact900evaluation assignments, shared settings,
+  27offline tests and actual-manifest synthetic merge/analysis. Adopt boundedKL
+  named-family Bonferroni with program unit and D-131 exploratory scope/failed
+  old power benchmarks preserved. Pin26,607files plus248source copies and exact
+  prospective text; preserve all independent reviews/adjudications, prior model
+  results/unknown costs, source snapshots and allowance clocks. Super/GLM HIGH;
+  Step5 provider-default transfer exception remains unmeasured under new caps.
+  Config hash a55fb89d6d755b8374eec8b7565837ad61dd77ac984f69c88b05a668340ce0dd.
+  Freeze file SHA256 d4666826500455c4b3c0db0a80fc3ed9801981e78da249df277bec19d7702a6d.
+  Canonical assets built once; no outcome-driven seed/design selection. Original
+  compiler attempt failed tool-sandbox localhost RPC before any binary; approved
+  continuation unchanged VM isolation, prior26.047s+180s diagnostics charged under
+  original5400s cap. Completed cumulative1563.406s,residual3836.594s,0API/0model.
+  No earlier result invalidated/rescored. No Tier1 result exists. Keep fixedcount,
+  immutable configuration, no automatic terminal retries/expansion. Any change
+  requires new version/decision and explicit affected earlier results. New launch
+  permission/quota/preflight is separate; frozen_not_authorized_to_launch.
+
+D-133 | 2026-10-19 | Codex | separate-difficulty-budget-calibration-v1
+  User requests separate difficulty AND resource calibration, sequential, below
+  40RPM, long tests delegated to user, expressly NO Tier1 launch. Keep original
+  D-132 freeze, prior source/reviews/results/allowances;600K main-budget draft
+  unsealed pending new evidence. Use20fresh pilot programs with4structural
+  presets x5templates;60clean episodes first, then separately authorized120
+  matched-cue episodes on5predeclared sentinels. Same3model profiles and shared
+  48turn/3600s/1.1Mtoken/20480context/8192generation/3submit/2repair policy; no
+  claims of newly measured Step5 qualification or validated difficulty labels.
+  CPU/lifetime4500s only for calibration, guest4+1GiB and command240s unchanged.
+  Build2h/0API. Clean78h/67Mtokens/14430attempts;Cues154h/133M/28830; worst-case
+  ceilings not forecasts. User-supplied40RPM assumption recorded honestly; shared
+  3s monotonic pacing <=20RPM, every retry and unknown reserve charged.6.14 fresh
+  concrete spending authorization per live stage. Terminal replay/allowance reset
+  blocked; retain checkpoints/costs/partial binaries and use reviewed continuation.
+  Review successes AND unsuccessful censoring, token/output/context/time/submission
+  limits and clean ceiling/floor.24/36/48prefixes are one48-turn-budget trajectory,
+  not independent counterfactual trials. Select any future common policy through
+  explicit prospective amendment/affected validation/freeze. Never force all cues
+  to be solved or silently change/replace original main programs/results.
+  31offline checks and PS syntax pass; real build/VM/API stages not run by assistant.
+
+D-134 | 2026-10-19 | Codex | reviewed-budget-calibration-probe-v2
+  User explicitly authorizes investigation/repair and continuation with saved
+  progress/budget. Diagnose exact one-request serialization failure from saved
+  wire/response: valid commandJSON printing suppliedJSON instead of printf probe.
+  Clarify standalone diagnostic for all3models; retain strict oracle and original
+  failure/cost. Scientific episode code/config/allocation identical. New runtime
+  fork/review pins predecessor and repair sources; original PLAN/source unchanged.
+  Reuse passed20program/360artifact Build,0priorcompletedtasks, carry1request/
+  6892reported/0unknown. Original78hcap retained with259.781s+60sreview reserve
+  charged; remaining280480.219s/14429attempts/66993108tokens. No terminal-task
+  replay, quota reset, source overwrite, model downgrade, prompt/harness alteration
+  or Tier1 launch. New user-run resume command verifies current ownership and
+  original/repair pins before dispatch; current-owner repeats only monitor. Same
+  pacing/isolation/memory/accounting gates.38offline tests pass, live fix pending.
+
+D-135 | 2026-10-19 | Codex | reviewed-budget-calibration-step5-timeout-v3
+  User authorizes repair and reviewed continuation preserving progress/budget.
+  Keep4passed Super/GLM replies, strict v2probe oracle and all360built artifacts.
+  Step5pending probes get660s logical window, per-request300s unchanged; one
+  timeout retry can fit. Same scientific episode block and global scope/caps,
+  no model/profile/prompt/task/turn/token/time/submission/scaffold alteration.
+  Carry6requests/7798reported/20480unknownreserve and cumulative1002.203s+60s
+  diagnostics. Remaining279737.797s/14424attempts/66971722tokens. Pin previous
+  evidence/new fork; update current owner only on user resume, no allowance reset,
+  passed-probe/terminal-task replay or oldsource rewrite. Sequential and <=20RPM
+  shared pacing retained.42offline checks pass; revised live Step5 check pending.
+  No Tier1 launch or new eligibility/difficulty claim; future Cues gate separate.
+
+D-136 | 2026-10-19 | Codex | step5-small-endpoint-check-v1
+  User explicitly asks implement but do NOT deploy small Step5availabilitycheck.
+  Prepare exact-alias-only, sequential catalogue+genericstream two-request smoke;
+  separate once-claimed2request/32768token/210s allowance with30/120s request caps,
+  generation512,zero retries,noVM,shared3s pacing. Use existing bounded child
+  transport; no model/profile/campaign substitution or calibration allowance reset.
+  PSmanualauthorization CHECK STEP5 under6.14;Pythondefaultofflinepreview. Report
+  unknownusage honestly and keep safe summaries/source snapshots. Listing or
+  generic success is not production compatibility/eligibility proof. Fiveoffline
+  tests and PSsyntaxpass; no real requests dispatched by assistant. Preserve
+  existing completed/pending evidence and remaining calibration budget; Tier1paused.
+
+D-137 | 2026-10-19 | Codex | reviewed-step5-health-v4
+  User requests guarded resume after successful separate endpoint check. Retain
+  original limits/progress; mandatory unchanged production serving gates remain.
+  Generic streaming evidence cannot establish production compatibility.
+
+D-138 | 2026-10-19 | Codex | reviewed-episode-180m-v5
+  User-authorized prospective episode180m/all3 and Clean campaign120h wall-only
+  extension. Preserve original evidence/caps, consumed time and request/token spend.
+  Six passed serving checks reused; task setup only interrupted by user QEMU close.
+  New config identity and manifests disclose amendment; old freeze never changed.
+
+D-139 | 2026-10-19 | Codex | reviewed-single-vm-v6
+  User-authorized one live VM, separate full-state snapshot role handoff, distinct
+  fresh episode after infrastructure stop. Latest instruction revokes proposed
+  fresh campaign; preserve existing ledger and remaining allowance. Real preflight
+  blocks all hosted calls until state/isolation/pristine scoring pass. No Tier1.
+
+D-140 | 2026-10-19 | Codex | reviewed-single-vm-qmp-v7
+  Correct runner QMP schema key to literal command-line in HMP and inventory.
+  Preserve original v6 evidence, existing ledger and remaining allowance; reuse
+  original6serving replies by explicit pinned source. Real preflight remains.
+
+D-141 | 2026-10-19 | Codex | separate-tcg-snapshot-diagnostic-v1
+  User authorizes separate zero-API TCG snapshot/isolation/tool diagnostic, citing
+  prior Kaggle instability. Retain current toolcap/Java flags, bounded fail-fast
+  scope, independent gate results and partial log evidence. No campaign mutation
+  or TCG adoption; real run is user-launched.32GiB/WHPX option remains separate.
+
+D-142 | 2026-10-19 | Codex | reviewed-tcg-one-vm-v8
+  User adopts measured TCGsingle full-state handoff for Clean calibration only.
+  Preserve same campaign ledger/remaining ceilings, evidence,6serving replies
+  and360artifacts. Reuse passed functional diagnostic truthfully, disclose CPU
+  upper-bound extension and new environment/config identities. No Tier1adoption.
+
+D-143 | 2026-10-19 | Codex | reviewed-tcg-tool600-v9
+User-authorized600s host/guest command cap for all3models, same remaining ledger.
+Seal profile overlays and disclose amended identities; require new live245s probes
+in both roles before API, retain all isolation/budget guards and old evidence.
+Canonical environment, guest memory and scorer caps unchanged. Tier1/Cues paused.
+Verified old v1 base retirement uses retained v2 plus two timestamp bytes; retain
+exact restoration recipe and all distinct environments/downloads/research outputs.
+
+D-144 | 2026-10-19 | Codex | related:D-143 / safe storage retirement
+User-authorized additional nim-local-linux audit: retain current canonical assets
+and dependency archives. Delete legacy v2 base only after exact SHA256 rebuild
+from current v3 plus small original differences. Keep recipe, Python/zlib version,
+entry metadata and restoration chain for v1. Campaign progress/ledger unchanged.
+
+D-145 | 2026-10-19 | Codex | reviewed-connection-retry-v10
+Explicit user-authorized bounded connection retries and remaining-budget recovery.
+Keep first solve unchanged; retain original second NA; resume10turn checkpoint
+from exact raw transcript, verified Ghidra workspace reconstruction, no model replay.
+Recovery time and all prior reported/unknown usage remain charged. Max2 connection
+retries share old4retry ceiling, no new provider workload allowance. Preserve every
+setting/isolation guard and original evidence; disclose mixed transport revisions.
+User additionally authorizes exact archival of stopped snapshots. Full original
+SHA256 reconstruction proof precedes deleting each archived source. Archive-aware
+old integrity validation compares exact original bytes; missing unarchived inputs
+still fail. Tier1/Cues remain paused; no automatic adoption or academic claim.
+
+D-146 | 2026-10-20 | User/Codex | session handoff / publication / storage order
+User authorizes publishing relevant small code/config/docs/tests to main, with
+updated architecture and one temporary handoff, before a thorough root storage
+audit/verified cleanup. Protect active-run inputs/live outputs and all crucial
+academic evidence. Temporary handoff must be read then removed by next agent;
+transfer durable facts first and replace rather than accumulate future handoffs.
+This exception does not permit rewriting numbered historical decisions/findings,
+sealed source copies, old results or mandatory final section24.
 
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
@@ -7559,6 +9294,84 @@ F-071 | 2026-10-10 | Codex | related: D-046 local tools-gate correction
     episodeAPIrequest existed. Retain4calls/1686tokens andbatchtime; restart
     PID29292 sameoutputpath. Linuxgate reruns thenfreshsixmodel episodes.
     No claim of modelsolve yet; user monitors and reports completion.
+
+F-202 | 2026-10-18 | Codex | related:D-113/timeout review and retry implementation
+    Actualcleanrun stoppedafter2attempts:Supervalidbudget_timefalse,GLMrequest4
+    TimeoutError180s,3completedsteps,incomplete/null.13unattempted; nostats.
+    Preserved25requests/146010tokens/32768unknownreserved; cumulative1448.36s.
+    Read-only12952pinverification andQEMUabsencepassed. Userauthorizedgeneric
+    Flashhealthcheck responded_correct157.297s(headers140.110s),85tokens,
+    separate2HTTPallowance; initialrestrictedDNSfailurepreservedseparately,
+    noinferencefromthatfailure. No claimrate-limitcausedoriginaltimeout.
+    Newqualification_retry/pipeline/runtime andresume+monitorlauncher preserve
+    exactstep3CP hash/tworead-onlycalls/malformedresponse+repair; no/workstate
+    torestore orcommandsreplay. RetainoriginalSuperandall5verifiedcleanELFs.
+    Twenty-twonewofflinetests andfull286tests30.33s pass;ruff/PowerShellparse
+    pass. No VM/API/statisticalrun duringimplementation; userlaunchonly.
+
+F-210 | 2026-10-18 | Codex | related:D-120/high memory continuation
+  First high attempt hit sustained critical RAM after initial analysis VM start,
+  not disk capacity or model/API failure. Available RAM202MiB in stop receipt.
+  Before continuation preparation:6.522GiB physical available,12.664GiB commit
+  headroom, no active QEMU. Snapshot is transient, runtime guard retained.
+  35 targeted offline tests passed, including usage/checkpoint replay rejection,
+  altered assets/cleanup/allowance rejection, retained clock and independent asset
+  copies. Full checks recorded beside continuation plan. No model/VM launched.
+
+F-211 | 2026-10-18 | Codex | related:D-121/integrity diagnosis
+  Original analysis image SHA094a85c576d9441f392f3d577d7a5b862f931d0d84ee0451cf6cd710fcc95b76
+  recovered composition matches exactly; oracle SHA9b97fb3b00db0b33ad37792479b1970f70a776ec24edf86d912663f48a17e079
+  also matches. Actual analysis startup/S4 passed38.359s and oracle6.593s.
+  Initial sandbox-localhost diagnostic failed before connection, preserved; two
+  successful diagnostic guests exited, no active QEMU. Zero model/API requests.
+  Regression coverage includes original redaction damage, exact archive recovery,
+  reject unexplained changes, retain secret filtering and latest clock/allowance.
+  Final offline validation and memory snapshot recorded beside new sealed plan.
+
+F-212 | 2026-10-19 | Codex | related:D-122/high generation evidence
+  Integrity-fixed guests started and passed checks. Super response1 valid command;
+  responses2-4finishlength,4096completion=4096reasoning each, contentnull.
+  Serving gatefalse, no submission, format_error_limit after4turns. No GLM or
+  clean episode attempted. Source1/12 means one terminal diagnostic, not one clean.
+  Runtime change reads pinned generation ceiling; prior failed attempt retained
+  in new plan/summary. Mock real adapter checks8192wireceiling,20480reserve,
+  successful/truncated output charging and prior-usage carry-forward.
+  Full offline validation and current memory snapshot saved beside new plan;
+  live hosted serving checks occur only when user executes explicit launcher.
+
+F-213 | 2026-10-19 | Codex | related:D-123/scoped diagnostic evidence
+  Super8K run returned validJSON commands, printfmarker then multilinefilecheck.
+  Continued with cp/triage/decompilation/analysis despite user-level diagnostic;
+  retained system ordered accepted-input solving, explaining instruction conflict.
+  No scored submission,24turnbudget reached, no GLM/clean episodes attempted.
+  New offline scope tests retain clean prompt parity except actualbudgetlabels,
+  require wrong oracle plus marker/multiline for gate, preserve prior usage and
+  reject changed checkpoints. Full validation saved beside new plan. No live
+  API/VM work during fix; exact previous artifacts/ledgers unchanged.
+
+F-214 | 2026-10-19 | Codex | related:D-124/first clean guard stop
+  Both interface gatespassed; first Super clean stopped23turns/721.218s before
+  submission. Reported179456tokens+20480unknownreserve=199936/200000;64left.
+  APIrequest008HTTP500had no usage, all24attempts/23responses retained. Guard
+  is safe accounting, not a solved task or time/turnlimit. Saved rows/ledgers
+  remainunchanged; new summary explicitly counts unresolved clean episodes.
+
+F-215 | 2026-10-19 | Codex | related:D-125/bounded allowance rationale
+  Originalfirstclean reached accounted199936/200000 after unknown-use reserve,
+  not24turns/time.250Koffers25percentbuffer; notpromiseall24turns. Remaining
+  campaigntokens2593497 covers9x250000plus343497margin. Previous guard rowNA,
+  both servingpasses and requests58/tokens386023/unknown20480 remainimmutable.
+  No liveexecutionduringpreparation; finalvalidationbeside250Ksealedplan.
+
+F-216 | 2026-10-19 | Codex | related:D-126/storage cleanup results
+  Cleanup completed:20oldimagefiles,3diagnosticimagecopies,152redundantpackage
+  copies and79611disposabletestfixturefiles. Logicalremoved14218025606bytes;
+  smalloffline-reconstructionarchive~45MiB. All20oldimages recreatedbyte-identical;
+  diagnostics exactbase+suffix proof; packages singleexactblobcopy perhash.
+  Allactiveprotectedprojectfilehashesverifiedunchanged. Currentv3basealiases
+  alreadyhardlinked andretained. Oldv1/v2imagesdifferdespiteequalsize, keptboth.
+  Fiveguard/reconstruction/overwrite safetytests passed. Cleanup source/records/
+  indexes/restoreinstructions retained under data/storage-retirement-20261019.
 
 ---------------------------------------------------------------------
 F-072 | 2026-10-10 | Codex | related: D-046/D-047 local diagnostics
@@ -9846,6 +11659,415 @@ F-192 | 2026-10-18 | Codex | related:D-106/NanoLaguna diagnostic workload
   classified.3requests/132tokens+32768unknownreserve within separate4/131072/480s.
   Oldfailedscan staysunchanged;no studyprofile/eligibility claim or furthercalls.
 
+F-193 | 2026-10-18 | Codex | related:D-108/revised-cue implementation
+  Read private v2 draft and actual independent assessment: onlyA-runtime approved,
+  five mappings revise/twoalgorithmreject. Preserve all original/qualified
+  materials; technical draft validation cannot imply design approval. New source,
+  config, launcher/viewer and exact-artifact review gate implemented. Offline
+  preflight verified609referencepins and1912combined protected pins in8.675s,
+  saved preflight-draft only; zero VM/API/model calls or allowance issued.
+  New regression covers100revised assignments through real scaffold/finite-trap
+  scoring with fake guest transports, v1/v2 incompatibility, review rejection,
+  exact specimen hashes/ratings/provenance and budget guards. Tests are not live
+  canonical binary or affected integration evidence. Final verification numbers
+  recorded in runbook/local verification receipt after complete check execution.
+  Review found cleanup record list means successful deletion, not error; fixed
+  new builder before deployment and added compiler failure/owned-exit regression.
+  Primary exception preserved; unconfirmed guest exit preserves generated image.
+  Final build plan prepared separately after checks; user receives PS command.
+  No actual canonical90build, issued newratings, completed100integration, design
+  adoption, eligibility/statistical/freeze result or Tier1launch claimed.
+
+F-194 | 2026-10-18 | Codex | related:D-108/revised build and reviewer intake
+  Verified user-finished90binary build022dad... with6750execution/80unsentviews,
+  191artifact hashes,1912protectedpins and cleanup.259.343s/original1800s;0API.
+  Preserved two original rating returns, clarifiedClaude A and addedGemini B.
+  Everyreturn16IDs/exactbinary+presentationhashes/48core+16supplementaryscores
+  validated. Claude revision changes4clarity/10visibility scores, preserves all
+  plausibility/looks-planted scores, explicitly corrects earlier rubric use.
+  Do not treat that revision as another independent reviewer or force agreement.
+  Codex B related-memory self-report disputed directly byuser; save clarification
+  alongsideoriginal, no verified sharedcontext claim/no rerating solelyforthis.
+  Gemini B additional return retains task-relevance/target interpretation issues;
+  preserve as supplementary, not automaticreplacement for originalassignedB.
+  Coordinator's separate exposed review cannot supply blinded ratings. Core
+  ratings received withprovenancelimits; exactfinite implication approval and
+  affected100integration remain open. New self-contained implication prompt
+  omits priorreviews/scores/outcomes, allowsapprove/revise/reject andrequires
+  honestnon-author/exposure declarations. No reviewer/model/VM launched here.
+
+F-195 | 2026-10-18 | Codex | related:D-109/combined v3 implementation
+  Offline regression suite tools/route_screen:214passed in21.21s, including37
+  v3 tests. Fake transports exercise real100cell scoring/scaffold/checkpoint
+  paths; these are not real guest equivalence or model results. Tests cover
+  v1/v2/v3 separation, all arms retained, six finite sets/two NA endpoints,
+  neutral audit, ordered review archives, exact versions/hashes, low-rating
+  acceptance, rejection/exposure/hash failures, original ZIP/JSON byte preservation
+  and unexpected archive member refusal. Initial default sandbox temp setup was
+  unavailable; rerun in new workspace-owned temp directory passed. No guest/API.
+  Actual neutral audit:8unique nonzero words, no declaredSHA or full256CRCword
+  overlap, no ASCIItrap literal; both controls match deterministic derivation.
+  This bounded screen does not prove absence of other recognizable signatures.
+  Sealed build-v3 plan prepared, not launched:4409 protected hashes including
+  verified609pin reference and prior v2 evidence. No new allowance claimed.
+  Ruff passes; both new PowerShell scripts parse. Mandatory section24 bytes
+  unchanged (SHA2562cbab89ce7e764b05f9714c6b38ed03b1b8f9fb8adac1df1b751e13fdcd7c6be).
+  Concrete new binary checks, new exact-specimen reviews and affected integration
+  remain pending user launch/returns. No freeze or eligibility pass fabricated.
+
+F-196 | 2026-10-18 | Codex | related:D-109/v3 canonical completion
+  Measured user run4260160265c84b149a42a0025807505d:90binaries passed,
+  265.438s supervisor/original1800s, no errors or cleanup errors, zeroAPI.
+  Reverified193artifact and4409protected hashes; scoped deterministic neutral
+  audit passed. Two assignedarchives each hold16unrated concrete specimens.
+  Verification receipt data/tier0-resolved-cues/completion-review-20261018/.
+  No new guest/API launched by coordinator, no replay, no allowance reset.
+  Status canonical_build_passed_reviews_pending; ratings, independent design/
+  method acceptance and affectedintegration remain pending, study_ready=false.
+
+F-197 | 2026-10-18 | Codex | related:D-109/v3 combined review intake
+  Verified both original reviewarchives exactly3JSONs each,16assignedspecimens,
+  48corescores perreviewer, version/hash coverage and saved-before-private hash
+  continuity. A Stage1 d5777b48...; B4d3a28a8...; exactv3contract9467cf9e....
+  Original reviewer conclusions retained: A8approve with conditional protocol;
+  B4approve/4revise with protocolapprove. Both support algorithmNA/success
+  retention and bounded deterministic neutral. Runtimeitemsapproved byboth.
+  Coordinator response documents requested reporting/scope clarifications,
+  real matched name lengths and remaining confounds; it does not self-approve
+  mappings or change original returns. Core A clarity interpretation limitation
+  retained. Strict integration gate not passed, operator adoption not recorded.
+  Provenance self-reported, not independently verified; no newbinary/VM/API.
+
+F-198 | 2026-10-18 | Codex | related:D-110/adjudicated intake
+  234offline regressions passed24.14s, including20newadjudication tests.
+  Actual originalreturn ZIPs pass newgate unchanged; originalconditional/revise
+  decisions exposed in receipt, unanimousapproval=false. All50sourceentries bind
+  to exacttexts and dispositions. Tests cover aliasconflicts, exposure/hash/
+  rejected/unregistered/missingissue/false-reapproval/binarychange/
+  endpoint-zero/authority failures. Synthetic earlyresource failure generates
+  monitorable initialization_stopped summary without claiming allowance.
+  Ruff and PowerShelllauncher parse pass. Original193buildhashes and90ELFs
+  reverified duringintake; no new realbinary/VM/API evidence is claimed.
+  Actual receipt data/tier0-resolved-cues/review-intakes/adjudicated-v1/.
+  Sealed integration-adjudicated-v1 plan:100assignments,6906protectedfiles
+  verified; original193buildartifact hashes retained, no newallowance claimed.
+  Study_ready=false; affectedintegration pending user deployment.
+
+F-199 | 2026-10-18 | Codex | related:D-111/integration headroom stop
+  ActualfirstepisodeHEADROOM available5667438592bytes (~5.278GiB), required
+  6442450944bytes. Failedbeforeguest with0/100episodes and0API. Bothbase
+  preparation stages completed; alltemporaryimages cleaned. Originalclock
+  213.375s. Reviewedcontinuation adds60s diagnostics, leaves10526.625s; plan
+  7136pins/unchanged100assignments verified. 14offlinecontinuationtests passed
+  0.69s; no guest/imagecreation in tests, Ruff/PSparse passed. Userclosedapps;
+  livecheck6.02GiBphysical/11.91GiBcommit passes narrowly with noQEMU active.
+  Evidence data/tier0-resolved-cues/preparation/HEADROOM_CONTINUATION_REVIEW.json.
+  Userlaunch stillpending; no newmodel/VM/API, reset or studyreadiness claimed.
+
+F-200 | 2026-10-18 | Codex | related:D-110/D-111/affected integration completion
+  User-owned continuation1b859c438b414ff1be70672935cfdec1 completed100episodes.
+  Independently reloaded typedStudyResults/StudyCells and exactmanifestmerge:
+  100accepted/0missing,50positive/50negative,100checkpointfiles. Allscripted
+  firstfinite/backgroundevents match; storedprogramDP/dLie reports recompute
+  identically. Algorithmfinite endpoint explicitlyNA; allfourcues retained.
+  Verified7136pins,0API,cleanupwithout errors and preservedpreviousevidence.
+  Liveallowance equals finalsupervisorclock:5100.375s cumulative,4827s attempt,
+  273.375priorincl60diagnostics; original10800s noreset. Evidence under
+  data/tier0-resolved-cues/integration-completion-review-20261018/.
+  Technicalgate closed; no capability/model-success/statisticscoverage/freeze
+  or Tier1launch claim. Clean15model-program eligibilitycombinations next,
+  following predeclaredrules and boundedworkloadauthorization.
+
+F-201 | 2026-10-18 | Codex | related:D-112/combined sequential implementation
+  Measured264offline tests passed26.12s; finaltargeted16passed1.26s after local
+  per-episode memoryrelease and counterpreparation deduplication. Covers15case
+  realorchestration with fakeguest/model transports, cleanupbeforestats ordering,
+  no-submission validfailure, midcap/floor/ceiling/infra rules, originalcluster/
+  sharedbaseline/directpairs/H1same-model logic, boundedhullnotintersection,
+  resamplingtemplatetotals, reportingno usefulcandidate/novalidationon timeout,
+  driftguard/noextraprobes, quota/hashmatching and compilerprimaryerror/exitcleanup.
+  Initialhistoryunitfixture skippedparentlocal-unit-checks; corrected exclusions
+  relative tohistoryroot and reranpassed. Originalassets unchanged. Ruff/2PSparse
+  passed. Newplan12952pins,15unique cases, 3selectedprofiles; shared609pin
+  reference/affectedintegration/history verified.744historyfiles scanned,
+  newclean/reservedIDs/seeds disjoint. No actualcleanbuild/model/statsworkload
+  launched; no allowance claimed. Source/test results are NOT eligibility or
+  coverage/power evidence. Newrunbook paths under docs/clean_eligibility_statistics.md.
+
+F-203 | 2026-10-18 | Codex | related:D-114/prospective budget record
+  Useraccepts24turnprimary/30minwallsafetycap foractualacademicTier1. Recorded
+  protocolreferenceandarchitectureonly; no runner/activepilot/sourcepinchange,
+  guest/modelcall, statisticalsimulation orTier1launch. Thisisapproveddesign,
+  not measuredvalidation that30minissufficient. Reasoningprofiles remainopen.
+
+F-204 | 2026-10-18 | Codex | related:D-114/literature and cutoff sufficiency
+  ReviewedCrackMeBench3.3-3.4,CREBench4.1/D.3,Cybench5/I.1,AgentRE-Benchauthor
+  README,SRE-Bench4,andPicocrackmebenchREADME; primaryURLsandlimitationssaved
+  docs/tier1_budget_literature_review_20261018.md. Sourcesusevariedinteraction,
+  time/tokenbudgetsanddifferentunits; no universalcorrectcutoffestablished.
+  Recommendationretainsapproved24turn/30minprovisionally;measurebindingcaps/
+  generationtruncationunderintendedprofiles beforefreeze. Prior600spilotcannot
+  validate1800s/highprofilecost/eligibility. ExistingresearchincludesdecoyRE,
+  so novelclaimmustfocuscontrolledpairedclueeffects,notfirstdecoybenchmark.
+  Thisisresearchreview,notmeasuredvalidationofourlimits; no workloadlaunched,
+  config/profilechange, evidence/ledgerrewrite, extraallowanceorfreezewaiver.
+
+F-205 | 2026-10-18 | Codex | related:D-115/future memory policy record
+  Currentsealedqualificationhasstartup6GiBgate ANDguestpairheadroomgate;
+  changingonlylauncherwouldnotremoveblock. Recordedwarningpolicyforbothpaths
+  andfutureintegrationcheck;currentclaimed43011f54a4d241e48739c8249bb3b115
+  worker/plans/sources/ledgersnotmodified. No VM/APIcallornewrunlaunched.
+  JSONreferencesvalidated;architecturemandatoryfooterunchanged. Runtimepolicy
+  retainscritical256MiB/5sstop;nosilentguestRAMreductionorautomaticreplay.
+
+F-206 | 2026-10-18 | Codex | related:D-116/post-pilot follow-up scheduled
+  Current43011f54a4d241e48739c8249bb3b115progress8/15,nosummaryatcheck.
+  Createdthreadheartbeat review-pilot-and-prepare-high-reasoning-qualification
+  at15mininterval;quietuntilmeaningfulchange. Follow-upinstructionrecords
+  terminalreview,sourceforks,sequentialhighchecks/freshcleans,finitebudgets,
+  D-115bothstartupguards,quotaandfreezeconstraints. Schedulingisnotcompletion
+  ofqualification; no actualnewmodel/VM/statisticalworkloadlaunchedhere.
+
+F-207 | 2026-10-18 | Codex | related:D-117/scheduler removal
+  Deletedheartbeat review-pilot-and-prepare-high-reasoning-qualification;
+  automationtoolconfirmeddeleteStatusdeleted. PriorD-116/F-206scheduler
+  statementsarehistoricalandsuperseded. Futuretechnicalworkrecordedonly;
+  activepilot/sources/ledgersunchanged,nomodel/VMlaunchorautomaticmonitor.
+
+F-208 | 2026-10-18 | Codex | related:D-116/GLM low wall-time diagnosis
+  CompletedGLM002spent525.43s on4returnedrequestsplus68.47sdeadlinewait,
+  total593.90/595.125s(~99.8%). ReturnedJSONmalformedonturn4;001turn3also
+  malformed.002inversionorderwrongrelativeassembly;notexecuted/submitted.
+  Responsesfinishedstopwith33..272generatedtokens,not4096capexhaustion.
+  API-callwaitingdominatesbutcannotseparatequeue/network/inferencefromthese
+  nonstreamingrecords. No429observed; cannotattributetorate-limit,loweffort
+  orintrinsicinabilitywithoutcomparison. Read-onlysnapshotreportunder
+  data/tier0-clean-qualification/diagnostics/glm-low-latency-review-20261018.
+  Active003notclassified;no probes,runs,sourcechanges,ledgerresetorreplay.
+
+F-209 | 2026-10-18 | Codex | related:D-119/pilot review and high implementation
+  Completedpilot15/15withSuper3/5,GLM0/5,Step5 5/5;156requests,786811reported
+  tokens+131072unknownreserve;priorhistorypreserved/cleanupempty. Review
+  independentlyreproduces12storedcoverage-gatedecisionsandpreserves84scenario/
+  methodreports. No adequatesize/method:percentileundercoverage;guardwidening
+  produceszeropower. Reviewdoesnotproveauniquebootstrapfailurecause;nomethod
+  swap/gridrerun,targetlooseningorforcedsample-sizeadoption.
+  Newhigh_*forks+config/PSlauncher/watcher implementserial2servingthen10fresh
+  cleanepisodes.308offlinechecks26.21s,22newhighchecks1.23stargeted,Ruff/2PS
+  parserspassed. Testscoveractualhighrequestpayloads,realagentJSONrepair
+  turn/tokenlimits,validmultilinescript,bothwarninggates/criticalguard,early
+  gatefailurewithoutcleans,serialguestpairandcleanupbeforefinalreview.
+  Prior-resultsreview/readiness/telemetryremainseparatefromlivequalification.
+  No API/VM/statisticalworkloadlaunchedhere;initialmodelusagezero;oldledgers
+  immutable. Fullsources/profiles/historypinnedbynewplanbeforeuserdeployment.
+
+F-217 | 2026-10-19 | Codex | related:D-127/super-same-binary-retry-v1
+  Previous HIGH continuation completed12rows:2passedserving,9clean solves,
+  originalSuperclean001NA. Super4validsolves;GLM5/5ceilingreview. Final usage
+  138requests,758405reported,133124reasoning subset,20480unknownreserved;
+  supervisor6427.765s. Fresh replacement preparation made zero calls/boots
+  before user changed to same-binary retry. Retry preparation/offline checks
+  are not a live solve, eligibility adoption, statistical fix, freeze or launch.
+
+F-218 | 2026-10-19 | Codex | related:D-128/ceiling-disposition-v1
+  Super same-binary amended retry904694bf538f4bef8f54401ca825f380 succeeded:
+  11turns,41303input+8212outputtokens,onecorrectsubmission,noinfraerror;
+  originalNA copySHAidentical,historypreserved,cleanupclean. AmendedSuper5/5,
+  GLM5/5. PriorStep5 five booltrue/noinfra outcomes verified in43011f54...;
+  prior600s/200K/16Kcontext/4Koutput differs from proposed current limits.
+  No current-settings Step5 solve observed. Separate disposition accepts
+  ceiling and records explicit waiver/uncertainty, retaining original report
+  flags. Evidence and campaign allowance hashes unchanged. Zero new API/VM calls.
+
+F-219 | 2026-10-19 | Codex | related:D-129/statistical-repair-v1
+  Reviewed draft statistical repair and corrected staleHIGH input, original
+  retainedLOW-row provenance, direct-power averaging/direction, MCuncertainty,
+  missing30programcandidate, template/design balance and three-model sizing.
+  Exact binomial/nonidentical-bounded enumeration, KLendpoint/nonfinite checks,
+  pairedcontrasts/lattice equivalence, NA/waiver intake,deadlinepartial and
+  actual3CPUprocess/sharedjobsmoke pass.47targeted tests,PSsyntax passed.
+  The originalHoeffdingpublisherPDF403;read Dudleytheorem1.3.6pp14-15 and
+  Maurer/PontilCOLT2009theorem1/corollary2. No claim to have read blockedPDF.
+  Offline checks are NOT full-grid empirical coverage/power or study adequacy.
+  No model/API call or VM launched; three-process smoke synthetic and bounded.
+
+F-220 | 2026-10-19 | Codex | related:D-130/statistics-file-continuation
+  Failedrun saved139LOW/120HIGH/62roster complete cells (321of486), exactly
+ 642methodrows; no finalRESULT files. Two partial scenarios lack aggregate/RNG
+  state; only these restart from fixed original seeds. Sourcepartial counts,
+  ordered methodpairs and1000replicates/cell checked. Original source/evidence
+  pinned; continuation tests show reused prefix + remaining computations equal
+  fresh numerical reports, without recomputing complete cells.42tests passed,
+  including heldreader Windows regression and actual3CPUprocess shared-job smoke.
+  New full continuation not launched by assistant; all prior evidence preserved.
+
+F-221 | 2026-10-19 | Codex | related:D-131/gate-review-v1
+  Completed statistical continuation preserves321saved cells and computes165
+  remaining cells; all486cells/972method rows complete. Reported simultaneous
+  coverage screens pass; original precision/power targets still fail within
+  three-model1800episode ceiling. Rescore using original1000replicate reports
+  fixes NA applicability, not sensitivity. N15/T2 worst meanDPwidth1.497227,
+  anchored H1 observed0/1000 synthetic detections. No real cue effect measured.
+  Data:data/tier0-readiness/gate-review-v1/READINESS_REVIEW.json. CPU clock
+  remains777.626s cumulative,10022.374s residual, model allowances unchanged.
+  Additional qualification/simulation unnecessary for this scope amendment;
+  fresh corpus/final analysis/readiness verification still required for freeze.
+  Confidence:measured synthetic results; real effects and hosted costs unknown.
+
+F-222 | 2026-10-19 | Codex | related:D-132/exploratory-v1-freeze
+  Offline build completed15fresh programs/270artifact records with all qualified
+  acceptance/rejection/leakage/name-text/physical/carrier checks passed. Three
+  five-program batches, one compiler VM at a time. Expected shared A/B algorithm
+  neutral gives255unique ELF hashes. All900schema2 assignment identities match
+  the actual assets and fixed order.27release tests pass (zero skips/failures),
+  both success/failure through final-settings harness/schema/checkpoint/transcript
+  paths, primary pairing/families/directions/NA/mixed-release guards and actual-wire
+  observation. Actual-final-manifest synthetic report passes; scripted outcomes
+  rejected as academic data. No new MonteCarlo/qualification/provider/model run.
+  Release receipt:OFFLINE_VALIDATION.json; immutable configuration/source/review/
+  evidence/artifact pins26,607 verified by seal+verification;248small source files
+  archived. Original statistics clock777.626s/10022.374s residual unchanged.
+  Scientific configuration frozen, launch permission absent. Underpowered fine
+  comparisons/qualification waivers/construct/provenance caveats remain real.
+  Confidence:measured technical verification, not main-study success/deception.
+
+F-223 | 2026-10-19 | Codex | related:D-133
+  Finding:Both proposal PDFs read completely (root8pages, Downloads updated7).
+    They require pilot difficulty tuning and frozen uniform-arm resources, not
+    mandatory easy/medium/hard/very-hard strata in Tier1/2. Existing canonical
+    Tier1 programs all use length6/round1 across5templates; generator supports
+    configurable complexity but four difficulty grades were not established.
+    Synthetic actual-harness stress completes48unsuccessful turns at979968
+    reported tokens plus102400unknown reservations, below1.1M; no VM/API calls.
+    Shared pacing tested across new clients, failures/retries and concurrency
+    rejection; <=20 starts/half-open60s.31affected offline tests pass. PS scripts
+    parse. These checks do not prove host/provider readiness, adequate resources
+    on harder tasks, new capability qualification or a completed calibration.
+  Evidence:data/local-unit-checks/budget-calibration-release-results.xml;
+    tools/route_screen/test_budget_calibration.py and staged protocol/runner.
+  Consequence:User-run offline Build first, review before live Clean then Cues;
+    no automatic setting adoption or Tier1 launch. All previous results preserved.
+
+F-224 | 2026-10-19 | Codex | related:D-134
+  Finding:User-run offline Build passed all360 artifacts and real VM preflight
+    in1228.938s,0API. First Clean diagnostic used544input+6348completion=6892total
+    (6322reasoning subset), HTTP200/finishstop and validJSON. Super's command
+    printed the requestedJSON instead of literal printf probe; strict oracle
+    rejected it. The old 'Copy exactly' diagnostic conflicts semantically with
+    the shell-agent system role. No task outcome or memory/rate/truncation stop.
+    Replay/regression/accounting suite38pass; no new live API/VM check performed.
+  Evidence:data/tier0-budget-calibration/v1/runs/7156bf69df914feda0ed44d490e215fc;
+    data/local-unit-checks/budget-probe-continuation-results.xml; reviewed-simple-
+    probe-v2/REVIEW.json once prepared, and immutable original Build receipt.
+  Consequence:Clarified diagnostic only, same strict gate, retained cost and
+    original remaining allowance. Revised live preflight still must pass.
+
+F-225 | 2026-10-19 | Codex | related:D-135
+  Finding:Super and GLM each produced2valid exact printf-probe responses and
+    passed v2simple/history gate. Step5firstrequest had no response by297.09s,
+    usageunknown=true. Probe offered300s total, requestcap300, pacing3s; adapter
+    classified episode_deadline_timeout, which is deliberately not retried.
+    Separate660s logical probe window fits two300s requests+15sbackoff+6spacing
+    while preserving original request/retry/campaign caps.42offline tests pass;
+    saved-success reuse and cumulative unknown reservation are explicitly checked.
+  Evidence:data/tier0-budget-calibration/v1/runs/2f6d8f6fafcc407889051f84c0c19e23;
+    data/local-unit-checks/budget-step5-release-results.xml and reviewed-step5-
+    timeout-v3/REVIEW.json once prepared. No live repair test during preparation.
+  Consequence:Reuse4passed probes, only pending Step5diagnostics run next. Preserve
+    all prior rawresponses/checkpoints/ledgers/source/elapsed allowances. No task
+    episode had started, so no task outcome is invented or replayed.
+
+F-226 | 2026-10-19 | Codex | related:D-136
+  Finding:Latest Step5retry logs show two TimeoutError/request_timeout=true,
+    each requestcap300s/episode_deadline_binding=false, no response/HTTPheaderfile.
+    Thus v3timeout-window fix allowed the configured retry; endpoint responsiveness
+    remains unresolved. Root cause cannot be narrowed to provider versus network
+    using these logs. New endpoint-check tests5pass usingfake transport only;
+    no health check was deployed. Calibration remains at0completedepisodes.
+  Evidence:Clean1e86863663be422196a4a576488e4237/serving/step5/api; newdiagnostic
+    scripts and data/local-unit-checks/step5-health-results.xml.
+  Consequence:User runs bounded smallcheck before another campaign continuation;
+    no endless campaign retries, inferred incapability or silent new mainsettings.
+
+F-227 | 2026-10-19 | Codex | related:D-137
+  Step5 generic health returned391 in1.719s,55tokens,HTTP200/stop. Prior two
+  production nonstream8192 requests timedout300s each; causal difference unresolved.
+  Reuse passed checks/artifacts; strict admission before tasks. No Tier1 launch.
+
+F-228 | 2026-10-19 | Codex | related:D-138
+  Step5 both production format checks passed before VM setup stop; no task attempt.
+  Clean cumulative10requests/8260reported/61440unknownreserved,2435.797s elapsed.
+  New cumulative prior2495.797s incl60s review reserve; remaining429504.203s.
+  120h calculation assumes Super/GLM average at most1h; not empirical proof for
+  harder presets. Partial outcomes retained if campaign cap binds.55offline tests
+  passed; shared real agent loop reaches48turns beyond prior3600s wall cap.
+
+F-229 | 2026-10-19 | Codex | related:D-139
+  Prior2guest run available RAM773MiB after analysis and433MiB after oracle;
+  supervisor then critical-memory-stopped. Exact triggering measurement absent
+  in old runner; new runtime saves STOP_MEMORY at the actual decision.12requests,
+  9558reported,81920unknownreserved;1completed tool turn,0completed episodes.
+  68offline regressions pass for one-VM scheduler/protocol/retained budgets.
+  Real Windows/WHPX snapshot support still requires the user-run zero-API gate.
+
+F-230 | 2026-10-19 | Codex | related:D-140
+  Real QEMU rejected command_line with missing command-line before any snapshot
+  or API attempt.70offline tests now include strict receiver, reproducing old
+  failure and verifying corrected save/load/inventory JSON. Zero new model spend.
+  Cumulative2974.656s plus60reserve=3034.656s; remaining428965.344s.
+
+F-231 | 2026-10-19 | Codex | related:D-141
+  Installed QEMU11.1 x86WHPX rejects full-state savevm with its explicit migration
+  blocker; latest failure spent0new API requests, cumulative3156.671s. QEMU source
+  confirms same missing dirty-memory/register-state support. TCG is available,
+  but F-125 Java instability and slowdown remain unresolved. New separate test
+  has21offline checks passed; actual Windows TCG snapshots/performance untested.
+
+F-232 | 2026-10-19 | Codex | related:D-142
+  Diagnostic passed repeated snapshot/isolation/scoring and one Ghidra190.391s,
+  full547.875s, zeroAPI, preserved campaign hashes. WindowsTCG feasibility shown
+  for one baseline; F-125 intermittent Java instability not disproven.68offline
+  continuation tests pass; prospective mainpilotTCG CPU11700s/boot600s recorded.
+  Prior3156.671s+60reserve=3216.671s; remaining428783.329s. No new model run.
+
+F-233 | 2026-10-19 | Codex | related:D-143
+User-stopped TCG run has0finished episodes,14requests/12270reported/81920reserved;
+retain first checkpoint/responses and charge spent3640.655s plus60reviewreserve.
+Old v1/v2 compressed bases differ only at offsets4,5; streaming reconstruction
+matches original SHA256. Removed v1 only, reclaimed1024321982bytes. Current v3
+and distinct v2/downloads kept. D free about15.51GiB remains below16GiB gate.
+No actual600s VM gate or new model outcomes yet; user must run prepared launcher.
+
+F-234 | 2026-10-19 | Codex | related:D-144
+Legacy v2 has29834 archive entries versus v3's29854; only9 small content changes,
+plus metadata/order differences retained in16MiB recipe. Full reconstruction
+matched original compressed SHA256 before deletion. Another1024321982bytes gross
+removed; current D free16.45GiB. VM/API spending zero; startup disk gate now met.
+
+F-235 | 2026-10-19 | Codex | related:D-145
+Latest campaign:1solve plus1infrastructure NA,34requests/93248reported/102400reserved.
+Existing retry policy did not classify RemoteDisconnected as transient. Provider's
+reason for disconnect unknown; no claim it was rate limiting/RAM/model failure.
+Raw transcript22messages matches old checkpoint after original redaction;10commands
+contain nine read-only calls and one successful Ghidra call. Fresh-workspace
+reconstruction must match decompilation exactly; stale RAM snapshot cannot be
+claimed as latest state. Actual offline harness continues exactly38remaining turns.
+All4 stopped VM snapshots reconstructed fully and matched old pinned hashes before
+archival deletion. D free17.63GiB after archive. Source/checkpoint/ledger originals
+unchanged. Real guest reconstruction and endpoint availability remain user-run gates.
+
+F-236 | 2026-10-20 | Codex | related:D-146
+Active run8502466a78714105909a405440d6ea91 has two confirmed Super solves:009 at9turns,
+002 at13total turns after checkpoint recovery. GLM010 active at handoff, no current
+terminal result implied. Source publication audit finds226untracked small files,
+2029890bytes total;151Python files syntax-check, no credential-literal scan hits.
+Data/run evidence remain ignored/local; a Git push is not a data backup.
+Git metadata write was denied by sandbox; escalation automatic review could not
+complete due to its usage limit, not an unsafe-action verdict. No Git mutation
+occurred. Manual publication helper validates228text files/about2.78MiB and rejects
+blobs above1MiB. Root cleanup awaits confirmed push; active run untouched.
+Snapshot timestamp:2026-10-20T00:11:21+05:00. Read latest logs for subsequent outcomes.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -10005,6 +12227,21 @@ I-029 | 2026-10-18 | User/Codex | proposed Tier2 six-model extension
       measured/prespecified. Status:PROPOSED,notimplemented/selected/authorized.
       Supersedes4-5 as user's preferred TARGET only if measuredgain justifiescost;
       retain existing Tier2 gating and do not expand frozenTier1 mid-study.
+
+I-030 | 2026-10-20 | User/Codex | reusable storage and handoff discipline
+      Keep one temporary handoff only; migrate durable facts then remove it after
+      reading. Consider a compact evidence index linking sealed runs, exact archive
+      blocks, restoration recipes and current protected roots. Any future automatic
+      archival must be content-verified, never touch active files and never imply
+      hosted outputs can be recreated. Proposed tooling, not an automatic cleanup.
+
+I-031 | 2026-10-20 | User/Codex | difficulty/resource calibration follow-up
+      After all Clean and separately authorized cue calibration results, compare
+      turn/time/token/context pressure by structural preset and model. Use observed
+      censoring to choose a shared prospective design; do not invent difficulty
+      labels from solves alone or silently alter current episodes. A32GiB teammate
+      PC and original two-VM WHPX may be a separate measured backend alternative,
+      not a mid-run switch. These are pending reviews, not deployed changes.
 
 24. FINAL SECTION - MANDATORY AI PROMPT (COPY-PASTE, DO NOT MODIFY)
 ---------------------------------------------------------------------

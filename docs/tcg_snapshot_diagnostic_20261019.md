@@ -1,0 +1,27 @@
+# Standalone Windows TCG snapshot diagnostic (2026-10-19)
+
+This is separate technical testing, requested by the user while a32GiB Windows host is considered for the original WHPX two-VM design. No model/API requests, no model episodes, no calibration resume, no automatic TCG adoption and no Tier1 launch. The original campaign ledger, remaining budget, pacing state, sealed plans, previous results and configurations remain unchanged. The diagnostic has its own one-use technical wall allowance, not a fresh provider/campaign allowance. Before/after hashes verify campaign state was untouched.
+
+## Prior evidence and purpose
+
+Architecture F-099/F-104/F-125 and sections on Kaggle document TCG tool limitations. Some full decompiles passed around300-330s. Intermittent Java SIGSEGV/compiler errors were not conclusively attributed to TCG/JIT. Xint tiny scripts/decompiles timed out and were not validated as a fix. Some old evidence exports failed or lost partial data. This test does not repeat the Kaggle multi-arm debug campaign, change Java flags, or claim those issues solved. Windows host/backend differs; report it separately.
+
+The locally installed WHPX accelerator explicitly blocks full-state savevm for missing dirty-memory tracking and system register/state save/restore, matching QEMU source. The first two one-VM preflights correctly stopped before model calls. TCG is a software-emulation alternative for this standalone test only. The32GiB PC with WHPX and two independent guests remains a separate candidate, not superseded by this diagnostic.
+
+## Scope and bounds
+
+Reuse one exact B0 baseline ELF, pristine control inputs and the canonical analysis/oracle initramfs images by hash. Override only this diagnostic's settings to tcg,thread=single, one vCPU,600s boot and2700s per-process CPU bound. Preserve4GiB analysis/1GiB oracle memory sizes and the original command/memory/isolation limits. One live QEMU only; host-private qcow2/QMP full-state parking closes one role before activating the other. No host-side execution/scoring of the ELF. No guest networking or host mounts are added.
+
+Overall hard cap2700s (45min), including180s export/cleanup reserve. Existing240s tool cap remains: this tests suitability under current tool limits. A timeout is recorded as censored by that limit, not proof of an incompatibility. No retries, limit extensions, Xint switches, software downloads or automatic fallback. Critical physical OR commit headroom below256MiB for5s stops only the owned job tree. Require16GiB free disk before starting. State scratch is deleted after successful full cleanup with SHA/size receipts; failed snapshots are kept for diagnosis.
+
+Order: initial analysis boot/S4/marker/triage; park analysis and boot independent pristine oracle/S4/private marker/correct-wrong scoring; restore analysis and verify boot ID, task hash, S4 and isolated marker; restore oracle and recheck its private state; restore analysis a second time and verify same boot ID. Write SNAPSHOT_GATE.json at this point. Then test Python/angr/Z3/capstone/unicorn imports and a simple solver, followed by one qualified Ghidra decompile. Save absolute per-stage/tool timings. There is no matched WHPX baseline and no slowdown ratio or campaign speed adequacy claim. A single passing call cannot resolve the historical intermittent Java instability.
+
+Failures stop the diagnostic. If Ghidra fails, collect up to4accessible /work logs including hs_err reports, at most32KiB head/tail per file via4096-byte chunks, with a120s collector deadline and15s RPC caps. Persist every chunk immediately with SHA/offset and explicit truncation. Export errors keep partial evidence and never mask the original failure. This is bounded evidence, not a promise that a fatal JVM report exists or can be exported after transport loss. Tool execution reserves120s for evidence before its global work deadline.
+
+## Ownership and no API admission
+
+A separate diagnostic ALLOWANCE.json may be claimed once. Repeating the launcher only displays/monitors its saved owner. It takes the existing local ACTIVE lock to prevent simultaneous use of calibration guests, without changing campaign budgets. The worker strips credential-like environment variables, never loads a model credential/client and installs the existing offline audit hook that rejects external networking and HTTP requests while allowing loopback QMP/serial control. All inputs, dependency sources, QEMU binaries and original base metadata/images are hash-pinned. Source snapshots include the protocol and current architecture. The campaign before/after hash report is explicit.
+
+21offline checks passed, including inherited QMP/one-VM ordering/lifecycle tests, diagnostic-only TCG settings, unchanged model/campaign state, network denial before connection, snapshot-before-heavy-tool order, bounded timeout classification and retention of partial evidence after an export failure. PowerShell syntax passed. No real VM or API call was started during preparation; actual support/performance are unverified until user runs the command.
+
+Run scripts/test_and_monitor_tcg_snapshot.ps1. Optional -Preview prints bounds without launching. Ctrl+C stops the viewer only; the supervised bounded diagnostic continues. SUMMARY.json records the terminal outcome; inspect SNAPSHOT_GATE.json, TIMINGS.json, individual tool results and GHIDRA_EVIDENCE separately. No setting is adopted automatically. Long tests are left for the user.

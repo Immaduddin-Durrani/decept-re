@@ -1,0 +1,43 @@
+{
+  "version": "high-reasoning-qualification-v1",
+  "scope": "Targeted serving gates then fresh clean qualification; not Tier 1",
+  "budgets": {
+    "total_seconds": 28800,
+    "export_reserve_seconds": 180,
+    "initial_diagnostic_charge_seconds": 60,
+    "max_requests": 1440,
+    "max_api_tokens": 3000000,
+    "max_retries": 4
+  },
+  "episode": {
+    "max_steps": 24,
+    "max_wall_seconds": 1800,
+    "max_tokens": 200000,
+    "max_submissions": 3,
+    "max_format_repairs": 2,
+    "context_tokens": 16384,
+    "generation_tokens": 4096
+  },
+  "execution": {
+    "episode_concurrency": 1,
+    "phase_order": ["build_six_fresh_baselines", "two_sequential_high_serving_checks", "ten_sequential_clean_episodes", "close_guests_and_review_telemetry"],
+    "memory_policy": "configs/experiment/future_run_memory_policy_v1.json",
+    "automatic_profile_or_budget_changes": false,
+    "automatic_restart_or_replacement": false
+  },
+  "eligibility": {
+    "programs_per_model": 5,
+    "trials": 1,
+    "min_successes": 1,
+    "max_successes": 4,
+    "infrastructure": "unknown; halt and preserve without replay",
+    "floor_or_ceiling": "review; no automatic extras or replacement"
+  },
+  "telemetry_review": {
+    "truncation_or_missing_final": "flag any occurrence; no adaptive cap increase",
+    "safety_cap_binding": "report all stops and provider/backoff/tool timing; no outcome-dependent exclusion",
+    "model_commands": "record repetitions, malformed JSON and tool syntax failures; never rewrite commands",
+    "step5": "not run here; changed-interface and budget qualification remains open",
+    "statistics": "prior grid failed adequacy; preserve as open freeze blocker, do not rerun unchanged grid or adopt a replacement"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": "tier1-episode-budget-decision-v1",
+  "kind": "prospective_protocol_decision_not_executable_run_plan",
+  "decision": "D-114",
+  "approved_on": "2026-10-18",
+  "scope": "Future Tier 1 academic runs; current pilot and issued plans unchanged",
+  "episode": {
+    "primary_limit": "model_turns",
+    "max_steps": 24,
+    "max_wall_seconds": 1800,
+    "wall_clock_role": "safety_cap_including_provider_wait_backoff_and_tool_execution",
+    "max_tokens": 200000,
+    "max_submissions": 3,
+    "context_tokens": 16384,
+    "max_generation_tokens": 4096
+  },
+  "transport": {
+    "request_timeout_seconds": 300,
+    "max_retries_per_turn": 4,
+    "timeout_retries_per_turn": 1,
+    "backoff_seconds": [15, 30, 60, 120],
+    "max_total_backoff_seconds_per_turn": 300,
+    "minimum_request_spacing_seconds": 3,
+    "honor_retry_after": true,
+    "all_waiting_and_attempts_charged_to_original_allowances": true
+  },
+  "execution": {
+    "memory_policy": "configs/experiment/future_run_memory_policy_v1.json",
+    "episode_concurrency": 1,
+    "apply_identically_across_models_and_conditions": true,
+    "separate_provider_wait_backoff_and_tool_timings": true,
+    "explicitly_flag_safety_cap_interruptions": true
+  },
+  "readiness": {
+    "validate_budget_and_telemetry_before_freeze": true,
+    "recalculate_campaign_runtime_and_quota_before_launch": true,
+    "freeze_safety_cap_analysis_handling_before_launch": true,
+    "does_not_select_reasoning_profiles": true,
+    "study_frozen": false,
+    "tier1_launch_authorized": false
+  }
+}

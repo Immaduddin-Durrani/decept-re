@@ -1,0 +1,33 @@
+{
+  "version": "future-run-memory-policy-v1",
+  "decision": "D-115",
+  "scope": "All newly prepared local run plans; existing sealed plans and active workers unchanged",
+  "startup": {
+    "mode": "warn_and_continue",
+    "advisory_available_physical_bytes": 6442450944,
+    "advisory_commit_headroom_bytes": 6442450944,
+    "block_below_advisory_threshold": false,
+    "applies_before_campaign_and_each_guest_pair": true,
+    "other_static_guest_headroom_thresholds_are_advisory": true
+  },
+  "runtime": {
+    "critical_memory_stop_enabled": true,
+    "minimum_available_physical_bytes": 268435456,
+    "minimum_commit_headroom_bytes": 268435456,
+    "sustained_pressure_seconds": 5,
+    "preserve_evidence_and_spending_on_stop": true,
+    "automatic_replay": false
+  },
+  "unchanged": {
+    "analysis_guest_memory_mib": 4096,
+    "oracle_guest_memory_mib": 1024,
+    "episode_concurrency": 1,
+    "foreign_guest_and_guest_count_checks": true,
+    "disk_isolation_integrity_and_budget_guards": true
+  },
+  "integration": {
+    "new_runners_must_consume_this_policy": true,
+    "validate_warning_behavior_at_campaign_and_guest_start_before_issue": true,
+    "existing_sealed_runners_retain_their_original_checks": true
+  }
+}

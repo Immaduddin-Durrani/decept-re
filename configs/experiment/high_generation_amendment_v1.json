@@ -1,0 +1,19 @@
+{
+  "version": "high-generation-8192-v1",
+  "generation_tokens": 8192,
+  "context_tokens": 20480,
+  "preserved_prompt_capacity_tokens": 12224,
+  "per_episode_tokens": 200000,
+  "per_episode_turns": 24,
+  "per_episode_seconds": 1800,
+  "request_timeout_seconds": 300,
+  "max_submissions": 3,
+  "max_format_repairs": 2,
+  "remaining_serving_checks": 2,
+  "remaining_clean_episodes": 10,
+  "new_super_serving_check": "one prospectively amended diagnostic; old terminal failure preserved",
+  "automatic_escalation_or_repeat": false,
+  "campaign_limits": "original cumulative 28800 seconds, 1440 requests, 3000000 tokens retained",
+  "shared_across_models": true,
+  "interpretation": "bounded calibration choice, not optimal or guaranteed sufficient; provider acceptance must pass serving gate"
+}
