@@ -10,6 +10,31 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 0. HOW TO USE AND MAINTAIN THIS DOCUMENT
 ---------------------------------------------------------------------
 
+0.81 SOURCE PUSH / ROOT CLEANUP / TWELVE RESULTS AND BOOT STOP (2026-10-20; D-147/F-237)
+    main push e422b33 succeeded with228smalltextfiles/2.78MiB, no run data/large
+    archives/credentials/PDFs. Follow-up audit/doc changes to be pushed separately.
+    Root audit201808files,~19.05GiB logical, no access errors. Largest consumers
+    are active/pinned calibration images, exact snapshot archive, canonical images
+    and original distributions. Protect27641review-chain paths and entire owner.
+    Retire6exact-reconstructable publication/diagnostic copies:1377466449bytes,
+    1.283GiB. Preserve reconstruction inputs/headers/overlays/builder hashes and
+    actual restore-command checks.3diagnosticimages kept after SHA mismatch.
+    Current/qualified environments, downloads, caches needed for exact rebuild,
+    results/transcripts/API/checkpoints/reviews/ledgers/source/ELFs/seeds retained.
+    Audit+restoration:data/storage-audit/root-20261020; docstorage_audit_20261020.md.
+    D free~17.68GiB; no model or VM launched and no ledger modified by audit.
+    Current owner8502466a78714105909a405440d6ea91 TERMINALFAILED,12slots/10solved.
+    Super4/5,GLM3/4,Step5 3/3. Super016 hit48turns after32cd-only rawAPIresponses;
+    GLM010 hitformaterrorlimit at13turns on3prose-prefixed replies. No output-length
+    stops/token/context exhaustion in either. Preserve these valid model failures.
+    Stop before13thslot Step5cal-budget-005 is kernel IO-APIC+timer panic during
+    fresh TCGboot, not model failure or critical-memory guard. No request forslot13.
+    Spent4.649h;115.351h remain,166requests/1009821reported/122880unknownreserved.
+    Mean11new complete cycles15.43min; central48remaining~12.34h/~17h totalcharged,
+    planningrange10-24h remaining/~15-29h total after reviewed safe resume.
+    No guarantee of hard-task/runtime/solve rates. Tier1/Cues paused, no replay or
+    automatic setting changes. One temporary handoff updated, not accumulated.
+
 0.80 SESSION HANDOFF / PUBLICATION / ACTIVE-RUN PROTECTION (2026-10-20; D-146/F-236)
     Active Clean calibration owner8502466a78714105909a405440d6ea91; do not restart
     or modify its pinned source/plan/archives or generated/live files. At the
@@ -39,41 +64,52 @@ information into status/decisions/findings/ideas. The user explicitly requires
 handoffs to be deleted or replaced, never accumulated. Preserve final section24
 byte-for-byte and preserve sealed historical source copies under data.
 
-1. Immediate task and order
-   User asks: document status/findings/decisions/ideas and this handoff; commit and
-   push main; only THEN audit all project storage and safely remove reconstructable
-   large files. Keep active-run pinned inputs/live outputs and crucial academic
-   evidence. At handoff creation, publication/cleanup are pending; inspect gitlog
-   and data/storage-audit for later receipts. Do not assume a planned push happened.
-   A later cleanup result should refresh this single handoff/status, not add another.
-   Publication is currently BLOCKED: .git is read-only in the agent sandbox, and
-   automatic approval review could not run because its service hit a usage limit.
-   It did NOT judge the Git action unsafe; do not bypass the approval mechanism.
-   No files staged/committed/pushed by this attempt. User can explicitly run:
-     & 'D:\Comsec\Project\scripts\publish_handoff_sources.ps1'
-   Helper -CheckOnly passed:228files/about2.78MiB, maximum1MiB perfile and10MiB
-   perbatch; only relevant text sources/configs/tests/docs, no data/archives/PDFs.
-   It checks staged blob sizes again, commits main, pushes without force and saves
-   data/storage-audit/source-publication-20261020.json only on confirmed success.
-   Wait for that push outcome before cleanup, preserving user's requested order.
+1. Immediate task and order (UPDATED)
+   User requested handoff/doc/source publication first, then safe project cleanup,
+   then investigation of two unsuccessful episodes and revised runtime estimate.
+   Source-only push succeeded at e422b33ade221d4989be9c2553b90409ad15730c;228files,
+   about2.78MiB. Earlier approval-service usage blockage was resolved by retrying
+   the approved action; no workaround bypass was used. The final audit/doc/source
+   publication follows that commit; check git log and origin/main for its receipt.
+   Complete root audit and safe cleanup now done; report docs/storage_audit_20261020.md,
+   full inventory+receipts data/storage-audit/root-20261020.6files/1.283GiB retired,
+   exact restore checks passed;3nonmatching diagnostic images kept. Pinned/active
+   paths and academic outputs protected. No need to repeat cleanup automatically.
+   Source-only publishing helper rejects>1MiB/file or>10MiB/batch and excludes data.
+   Audit, cleanup and investigation are complete; final publication records them.
+   NEXT technical task, if user requests: reviewed guest APIC-boot failure fix and
+   continuation retaining12completed outcomes and remaining allowance. Do NOT replay
+   the two valid model failures. Do NOT launch Tier1 or change current model settings.
 
-2. Live operational snapshot (STALE after this timestamp; re-read files)
-   As of 2026-10-20T00:11:21+05:00; claim status=claimed.
-   Output: D:\Comsec\Project\data\tier0-budget-calibration\v1\runs\8502466a78714105909a405440d6ea91
-   Latest event: {"elapsed_s": 8734.373, "event": "HEARTBEAT", "stage": "06b26b54483a9551"}
-   Results: nvidia/nemotron-3-super-120b-a12b cal-budget-009:outcome=True,turns=9,stop=submitted_correct; nvidia/nemotron-3-super-120b-a12b cal-budget-002:outcome=True,turns=13,stop=submitted_correct
-   Ledger: requests=47, reported=172716,
-   unknown-reserved=143360, reasoning=29738
-   (reasoning is a SUBSET, do not add twice). Pending request may be in flight;
-   never remove its reserve or reset its pacing marker while worker is alive.
-   The active run was launched by USER, not the assistant. Read-only checks only.
-   Current owner is in data/tier0-budget-calibration/v1/CLEAN_ALLOWANCE.json.
-   Active progress: owner/PROGRESS.jsonl, API_LEDGER.json, episodes/*/RESULT_V2.json,
-   CHECKPOINT.json, STEP_INDEX.jsonl, api/*response/error.json, WORKER_ERROR.log,
-   RUNNER_ERROR.log; SUMMARY.json exists only once terminal. Monitor command:
-     & 'D:\Comsec\Project\scripts\resume_and_monitor_budget_calibration_connection.ps1'
-   Repeating this command while its review owns the allowance monitors only;
-   it CANNOT reset budgets or automatically replay a terminal campaign.
+2. Latest TERMINAL operational snapshot (2026-10-20)
+   Owner: D:\Comsec\Project\data\tier0-budget-calibration\v1\runs\8502466a78714105909a405440d6ea91
+   Claim status FAILED;12completed/60,10solved,2validunsolved. Super4/5,GLM3/4,
+   Step5 3/3. First Super0099turn solve retained; Super002 resumed after10turns,
+   solved at13total. Do not assume original script starts a new continuation:
+   repeated invocation only monitors this terminal owner and does not reset budget.
+   Failure before episode13(Step5cal-budget-005) model work: Linux kernel panic
+   IO-APIC + timer doesn't work during fresh TCGanalysis guest boot. Generic
+   SandboxUnavailable: VM transport unavailable. No critical-memory stop and no
+   API request for this slot. Need reviewed boot investigation; no kernel/backend
+   flags were changed by the audit. All12results and state preserved.
+   Ledger166requests/1009821reported/122880unknownreserved;153159reasoning SUBSET.
+   Campaign charged16736.311s=4.649h;415263.689s=115.351h remain before any later
+   review reserve.48slots remain. Original120h/14430requests/67Mtokens unchanged.
+   Exact source/plan/manifest/pacing/archives remain pinned; no resets or refunds.
+   Result paths: owner/episodes/*/RESULT_V2.json and CHECKPOINT.json; full raw API
+   replies and transcripts remain. SUMMARY.json/ERROR.log/DIAGNOSTICS.json and
+   d9bcc6848f57f45a-analysis.log.epoch1 document the terminal VM kernel panic.
+   Read current claim before any next action in case user has started a later run.
+   Two genuine failures: Super016P4rolling_checksum used48turns,32rawAPIcommands
+   were only cd /work; no submission,434707tokens/38.9min. GLM010P2decode_compare
+   failed at13turns on THIRD prose-outside-JSON response, exceeding2repair limit;
+   no submission,97742tokens/35.7min. Neither had generation truncation or dropped
+   context rounds. Keep outcomes; these are not unrecorded infrastructure retries.
+   Runtime:11new completed cycles average15.43min including setup. Central48slots
+   remaining12.34h, totalcharged~17h. Planningrange10-24h remaining/~15-29h total,
+   conditional on safe resume; downtime excluded, not a guarantee about hard tasks.
+   Detailed analysis:data/storage-audit/root-20261020/CALIBRATION_PROGRESS_REVIEW.json.
+   Current D free~17.68GiB aftercleanup; active VM lifetimes alter free space.
 
 3. Study and what is already done
    Project: Do False Clues Fool AI Reverse-Engineering Agents? Accepted-input Linux
@@ -7767,6 +7803,15 @@ transfer durable facts first and replace rather than accumulate future handoffs.
 This exception does not permit rewriting numbered historical decisions/findings,
 sealed source copies, old results or mandatory final section24.
 
+D-147 | 2026-10-20 | User/Codex | protected cleanup / post-hoc failure review
+Publish small sources to main first, then audit root and retire only verified
+reconstructable unpinned copies; preserve active/pinned inputs and all crucial
+academic evidence.6files retired after exact proof,3diagnostic originals retained
+on reconstruction mismatch. Do not weaken integrity requirements to reclaim disk.
+Record Super/GLM valid failures without replay or mid-batch prompt changes. New
+TCGkernel APIC/timer boot failure requires separate reviewed diagnosis/continuation
+before model spending. Retain12results and remaining original allowance. No Tier1.
+
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -12068,6 +12113,20 @@ occurred. Manual publication helper validates228text files/about2.78MiB and reje
 blobs above1MiB. Root cleanup awaits confirmed push; active run untouched.
 Snapshot timestamp:2026-10-20T00:11:21+05:00. Read latest logs for subsequent outcomes.
 
+F-237 | 2026-10-20 | Codex | related:D-147
+Source push e422b33(main) succeeded;228textfiles/2.78MiB. Root inventory201808files,
+~19.05GiB logical;6old copies1377466449bytes retired with exact original SHA256
+proof and restore recipes. Two actual restore commands passed.3nonmatching images
+kept. Canonical/live static hashes unchanged; owner untouched; D free~17.68GiB.
+Super016P4rolling_checksum:48turns/434707tokens/2332.438s,32cd-only rawAPIcommands,
+0submissions. GLM010P2decode_compare:13turns/97742tokens/2141.062s,3invalid prose
+responses,2allowed repairs,0submissions. No generation-length/context drops.
+12terminal outcomes:10solved,2validunsolved. Next fresh analysis guest(Step5 005)
+panicked in setup_IO_APIC before model execution. Memory guard did not trigger;
+startup availablephysical~5.68GiB, commit margin ample. Exact trigger unestablished.
+Mean11new cycles925.744s=>48remaining12.343h central, with115.351h allowance left.
+Runtime projection excludes downtime and is not a guarantee. All evidence retained.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -12242,6 +12301,15 @@ I-031 | 2026-10-20 | User/Codex | difficulty/resource calibration follow-up
       labels from solves alone or silently alter current episodes. A32GiB teammate
       PC and original two-VM WHPX may be a separate measured backend alternative,
       not a mid-run switch. These are pending reviews, not deployed changes.
+
+I-032 | 2026-10-20 | User/Codex | post-calibration agent reliability metrics
+      Report passive counts of repeated/no-op commands, prose-outside-JSON responses,
+      tool errors and rejected repairs alongside solves and resource censoring.
+      Super's32cd-only commands are not evidence that48productive turns are too few.
+      Consider shared prompt/tool-call safeguards only as separately preregistered
+      future interface variants, never overwrite current valid failed outcomes.
+      Investigate bounded zero-API TCGAPIC boot reliability before future provider
+      work; noapic/kernel/backend changes require their own isolation/settings review.
 
 24. FINAL SECTION - MANDATORY AI PROMPT (COPY-PASTE, DO NOT MODIFY)
 ---------------------------------------------------------------------
