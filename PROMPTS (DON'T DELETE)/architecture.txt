@@ -10,6 +10,69 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 0. HOW TO USE AND MAINTAIN THIS DOCUMENT
 ---------------------------------------------------------------------
 
+0.84 UPDATED ACTIVE-RUN HANDOFF / SOURCE PUBLICATION ONLY (2026-10-20; D-150/F-240)
+    User cancels stop/restart and cancels newstorageaudit/cleanup. Do neither.
+    Currentowner5ecc31777ca341c3a404615d230150c2 is claimed and writingheartbeats,
+    stage de4e34de1f3948d4 at2026-10-20T09:31:14+05:00; no terminalsummary/error recorded.
+    Initialsilentwindow caused repeated saved-evidence hash validation before
+    heartbeatthread starts. Supervisor took~2m48s beforeworker birth; thenworker
+    validation; nowheartbeatsevery10s. Ctrl+C closes viewer only. Reattach using
+    watch_budget_calibration.ps1 -Output currentowner; never replay/reset it.
+    Retained22valid outcomes(19solved,3unsolved)+originalStep5NA,37untouched slots
+    at launch. Same120h/14430request/67Mtoken caps. Latestclock/ledger in owner.
+    Keep ONE updated temporaryhandoff. Newsession must read,preserve durablefacts,
+    thenREMOVEhandoff; do not stack them. Immutable histories/finalprompt retained.
+    Push only relevant smallAPIC/missingfinal sources,tests,docs andarchitecture;
+    no run data/large assets/credentials. Prior06a57a6/main preserved. No cleanup.
+
+0.83 REVIEWED OPTIONAL-REASONING LENGTH HANDLING (2026-10-20; D-149/F-239)
+    Current stopped owner7ac1cb9d04c44ade9cef7d82670d14d9 has23records:19solves,
+    3validunsolved,1infrastructureNA. Real APIC/full-state/isolation/scoring
+    preflight passed; reused identities remain truthful. Latest stop is NOT RAM,
+    boot or provider rate limit. Step5 cal-budget-013 call13 used8192generation
+    tokens in reasoning, no final, finish_reason=length. Default optional reasoning
+    omitted from old empty-length format path; ModelUnavailable triggered campaign
+    stop-on-infrastructure rule. Reported19952tokens charged, no usage refund.
+    Prior12turns include2format repairs. New empty response would be violation3;
+    preserve original NA, record counterfactual disposition separately, no replay
+    or extra repair. Only37untouched slots proceed; no fabricated valid outcome.
+    New reviewed-missing-final-v12 prospectively routes only permitted optional-
+    reasoning empty length responses through existing charged format handling.
+    Exact response retained; reasoning NEVER commands. Same model/prompt/8192cap,
+    48turn/180min/1.1Mtoken/2repair/3submission limits, same guest/TCG/tool settings.
+    Reuse passed gates/360artifacts/6serving replies; per-case checks still required.
+    Carry283requests/1865474reported/163840unknownreserved,251586reasoning subset,
+    26076.577s prior+60s reserve;405863.423s remain under120h. No campaign reset.
+    Launcher:scripts/resume_and_monitor_budget_calibration_missing_final.ps1.
+    User runs long workload and frees further space; disk thresholds unchanged.
+    Two stopped snapshots NTFS-compressed with identical SHA; no evidence deleted.
+    Tier1/Cues paused; batch completion may still include original NA, not60valid
+    measurements. Read linked continuation doc/tests and keep one updated handoff.
+
+0.82 REVIEWED APIC COLD-BOOT CONTINUATION PREPARED (2026-10-20; D-148/F-238)
+    Prior owner8502466a78714105909a405440d6ea91 remains failed and untouched.
+    Exact IO-APIC timer panic occurred before readiness/model work in slot13.
+    No STOP_MEMORY.json; supervisor cleanup passed. Chrome/host-load causality
+    unestablished; this is not the recorded critical-memory shutdown mechanism.
+    New reviewed-apic-boot-v11 keeps all12 outcomes (10 solved,2valid unsolved),
+    original result identities and raw evidence; skips all12 logical slots.
+    New prospective config/adapter identity for remaining48, unchanged task/model/
+    kernel/TCG/guest settings. At most ONE retry of this exact pre-ready panic,
+    same600s boot window and guest lifetime; retain attempt logs and spending.
+    Never retry restores, readiness/isolation failures, other panics or live work.
+    First user-launched gate: zero-API full-state handoff/boot ID/disjoint files/
+    isolation/target identity/pristine scoring; up to20min. Must pass before APIs.
+    Original120h/14430requests/67Mtokens retained. Carry166requests,1009821reported,
+    122880unknownreserved and153159reasoning subset. Charge16736.311s prior+60s
+    diagnostic reserve;415203.689s remain. No refund/allowance reset or replay.
+    Launcher:scripts/resume_and_monitor_budget_calibration_boot.ps1. Reinvocation
+    monitors only. Live gate and48remaining episodes left for USER to run.
+    Sources/plan/review sealed separately; old owners/pinned sources unchanged.
+    Main source push06a57a6 already includes prior audit/handoff; current fix local.
+    Disk startup16GiB/per-case10GiB, critical memory256MiB/5s, pacing3s remain.
+    Offline checks and Python/PS syntax recorded in linked continuation doc.
+    Tier1/Cues stay paused. One temporary handoff updated, never accumulated.
+
 0.81 SOURCE PUSH / ROOT CLEANUP / TWELVE RESULTS AND BOOT STOP (2026-10-20; D-147/F-237)
     main push e422b33 succeeded with228smalltextfiles/2.78MiB, no run data/large
     archives/credentials/PDFs. Follow-up audit/doc changes to be pushed separately.
@@ -58,200 +121,219 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     handoffs. This is an explicit user-authorized exception for temporary handoff
     text only; append-only D/F history and mandatory final prompt stay intact.
 
-BEGIN TEMPORARY SESSION HANDOFF (2026-10-20)
-REMOVE THIS ENTIRE BEGIN/END SECTION AFTER READING. First move any durable new
-information into status/decisions/findings/ideas. The user explicitly requires
-handoffs to be deleted or replaced, never accumulated. Preserve final section24
-byte-for-byte and preserve sealed historical source copies under data.
+BEGIN TEMPORARY SESSION HANDOFF (2026-10-20; refreshed 2026-10-20T09:31:14+05:00)
+READ THIS SECTION, retain durable updates in status/decisions/findings/ideas,
+THEN REMOVE THIS ENTIRE BEGIN/END SECTION. The user explicitly requires one
+updated temporary handoff, never stacked handoffs. Replace it only when another
+handoff is requested. Preserve append-only history and final section24 verbatim.
 
-1. Immediate task and order (UPDATED)
-   User requested handoff/doc/source publication first, then safe project cleanup,
-   then investigation of two unsuccessful episodes and revised runtime estimate.
-   Source-only push succeeded at e422b33ade221d4989be9c2553b90409ad15730c;228files,
-   about2.78MiB. Earlier approval-service usage blockage was resolved by retrying
-   the approved action; no workaround bypass was used. The final audit/doc/source
-   publication follows that commit; check git log and origin/main for its receipt.
-   Complete root audit and safe cleanup now done; report docs/storage_audit_20261020.md,
-   full inventory+receipts data/storage-audit/root-20261020.6files/1.283GiB retired,
-   exact restore checks passed;3nonmatching diagnostic images kept. Pinned/active
-   paths and academic outputs protected. No need to repeat cleanup automatically.
-   Source-only publishing helper rejects>1MiB/file or>10MiB/batch and excludes data.
-   Audit, cleanup and investigation are complete; final publication records them.
-   NEXT technical task, if user requests: reviewed guest APIC-boot failure fix and
-   continuation retaining12completed outcomes and remaining allowance. Do NOT replay
-   the two valid model failures. Do NOT launch Tier1 or change current model settings.
+1. Immediate instructions / current work
+   The user canceled the request to stop/restart the current run. DO NOT stop,
+   restart, replay or reset it. The user then requested an updated handoff,
+   architecture status/findings/decisions/ideas, and a small-source push to main.
+   The user explicitly CANCELED the proposed storage audit/cleanup: do neither.
+   This session only updates documentation and publishes relevant small sources.
+   Keep Tier1 and Cues paused. User runs long VM/API tests and reports results;
+   do not launch/continuously monitor those tests yourself.
+   Check current claim/logs before acting: this snapshot can become stale.
 
-2. Latest TERMINAL operational snapshot (2026-10-20)
-   Owner: D:\Comsec\Project\data\tier0-budget-calibration\v1\runs\8502466a78714105909a405440d6ea91
-   Claim status FAILED;12completed/60,10solved,2validunsolved. Super4/5,GLM3/4,
-   Step5 3/3. First Super0099turn solve retained; Super002 resumed after10turns,
-   solved at13total. Do not assume original script starts a new continuation:
-   repeated invocation only monitors this terminal owner and does not reset budget.
-   Failure before episode13(Step5cal-budget-005) model work: Linux kernel panic
-   IO-APIC + timer doesn't work during fresh TCGanalysis guest boot. Generic
-   SandboxUnavailable: VM transport unavailable. No critical-memory stop and no
-   API request for this slot. Need reviewed boot investigation; no kernel/backend
-   flags were changed by the audit. All12results and state preserved.
-   Ledger166requests/1009821reported/122880unknownreserved;153159reasoning SUBSET.
-   Campaign charged16736.311s=4.649h;415263.689s=115.351h remain before any later
-   review reserve.48slots remain. Original120h/14430requests/67Mtokens unchanged.
-   Exact source/plan/manifest/pacing/archives remain pinned; no resets or refunds.
-   Result paths: owner/episodes/*/RESULT_V2.json and CHECKPOINT.json; full raw API
-   replies and transcripts remain. SUMMARY.json/ERROR.log/DIAGNOSTICS.json and
-   d9bcc6848f57f45a-analysis.log.epoch1 document the terminal VM kernel panic.
-   Read current claim before any next action in case user has started a later run.
-   Two genuine failures: Super016P4rolling_checksum used48turns,32rawAPIcommands
-   were only cd /work; no submission,434707tokens/38.9min. GLM010P2decode_compare
-   failed at13turns on THIRD prose-outside-JSON response, exceeding2repair limit;
-   no submission,97742tokens/35.7min. Neither had generation truncation or dropped
-   context rounds. Keep outcomes; these are not unrecorded infrastructure retries.
-   Runtime:11new completed cycles average15.43min including setup. Central48slots
-   remaining12.34h, totalcharged~17h. Planningrange10-24h remaining/~15-29h total,
-   conditional on safe resume; downtime excluded, not a guarantee about hard tasks.
-   Detailed analysis:data/storage-audit/root-20261020/CALIBRATION_PROGRESS_REVIEW.json.
-   Current D free~17.68GiB aftercleanup; active VM lifetimes alter free space.
+2. Latest operational snapshot: ACTIVE, not the earlier terminal owner
+   Snapshot 2026-10-20T09:31:14+05:00 (Asia/Karachi).
+   Claim status: claimed.
+   Owner: D:\Comsec\Project\data\tier0-budget-calibration\v1\runs\5ecc31777ca341c3a404615d230150c2
+   Supervisor PID23272, workerPID5132 are receipts, not timeless process identity.
+   Local sandbox Get-Process cannot see these host PIDs reliably: an absent PID
+   here is NOT proof of death. Fresh heartbeat/clock files prove current progress.
+   Last stage de4e34de1f3948d4; elapsed charged 26681.796s;
+   remaining cap headroom 405318.204s. Read live RUN_CLOCK.
+   API ledger: 283requests/1865474reported tokens/
+   163840unknown-reserved; reasoning 251586 is a SUBSET.
+   No terminal SUMMARY at this snapshot; empty error logs and fresh heartbeats.
+   Latest continuation starts with22valid outcomes (19solved,3unsolved) plus
+   1original infrastructureNA;37untouched slots remain at its start. Do not call
+   all23 records valid capability outcomes. Read new RESULT_V2 rows for later work.
+   D free~102.98GiB at snapshot, after user freed space.
 
-3. Study and what is already done
-   Project: Do False Clues Fool AI Reverse-Engineering Agents? Accepted-input Linux
-   CrackMes, four cue families (names/messages/algorithm/runtime), controlled cues.
-   Revised cue mappings, actual binary gates and100-case affected VM integration
-   completed before this calibration. Original non-author AI reviews and their
-   dispositions/provenance remain separate; never relabel revise as approve.
-   Endpoint amendment: algorithm trap rate NA (no defensible finite wrong-input
-   trap), while algorithm success comparisons remain. Names/messages conclusions
-   are limited to tested concrete specimens; no general deceptive-meaning claim.
-   SuperHIGH/GLMHIGH earlier clean screening succeeded under documented settings
-   and exceptions. Step5's earlier5/5 is OLD-settings evidence: current-settings
-   transfer was an explicit assumption/waiver, never fabricated measured outcomes.
-   Statistics: repaired bounded KL-Chernoff intervals, Bonferroni within named
-   DP12/dLie12/direct-difference18/honest-name3 families, program-level independent
-   units, paired observations averaged inside program. Coverage validation does
-   not mean adequate power. Original fine-ranking/power/precision requirements
-   remain unmet within the tested affordable sizes. Exploratory claims only.
-   Statistical continuation: data/tier0-statistical-repair/runs/
-   f97272888f5d43cdbf8de1a70ce3d12d. Read docs/tier1_readiness_review_20261019.md.
-   Original exploratory Tier1freeze:data/tier1-freeze/exploratory-v1/FREEZE.json,
-   SHA256=d4666826500455c4b3c0db0a80fc3ed9801981e78da249df277bec19d7702a6d.
-   Design900episodes=3models*15programs*10conditions*2trials.270physical artifacts,
-   900fixed assignments. Seeds disjoint from calibration. Six-character secrets,
-   one round throughout: NOT four empirically established difficulty groups.
-   This freeze is historical and cannot be silently overwritten with new budgets,
-   difficulty mix, backend or assumptions. Tier1 has NOT been launched.
+3. Current launcher, monitoring and the initial silent interval
+   Current launcher:
+     & 'D:\Comsec\Project\scripts\resume_and_monitor_budget_calibration_missing_final.ps1'
+   Since this continuation already owns the claim, repeated launcher invocation
+   MONITORS ONLY, not a fresh campaign. Prefer explicit viewer reattachment:
+     & 'D:\Comsec\Project\scripts\watch_budget_calibration.ps1' -Output 'D:\Comsec\Project\data\tier0-budget-calibration\v1\runs\5ecc31777ca341c3a404615d230150c2'
+   Ctrl+C closes the viewer; bounded supervised workload continues separately.
+   First attempt541013d24c0541bd823cfdaba4cbfd7e failed BEFORE claiming because
+   disk was under16GiB; zeroAPI/VM, allowance unchanged. User freed space and
+   launched current5ecc... using the SAME launcher, which was correct.
+   Supervisor first verified hashes (~2m48s), then spawned worker at09:22PKT.
+   Worker validated saved evidence again BEFORE starting its heartbeat thread.
+   It then began heartbeats and preflight. Long hash-chain verification explains
+   the initial silent window; do not treat it as a new failure or start duplicates.
+   Future observability improvement is an IDEA only; do not edit pinned live code.
 
-4. Why current calibration exists and its exact limits
-   User questioned difficulty and24-turn adequacy, chose a separate Tier0 study
-   before any Tier1launch. Original plan:data/tier0-budget-calibration/v1/PLAN.json,
-   config_hash502513657063bd3f478f7a4b3f2a6bc76d00af4fbe472ff222ab264a86f7a8ea.
-   Build completed at runs/290886571b3340da8df1b0374e18587d:360artifacts,20programs,
-   preset(secret length,rounds)=(6,1),(8,2),(12,4),(16,8), each across5templates.
-   These are STRUCTURAL PRESETS, not validated easy/medium/hard/very-hard labels.
-   Clean=3models*20programs*1trial=60. Cues separate proposed120, no auto-launch.
-   Models: nvidia/nemotron-3-super-120b-a12b HIGH; z-ai/glm-5.3-flash HIGH;
-   Step5(provider-default reasoning). Use pinned exact IDs/profiles in sealedplan.
-   Each episode48turns/180min/1.1M cumulative reported+unknown tokens, context20480,
-   generation8192 INCLUDING reasoning,3submissions,2format repairs. Tools600s in
-   host AND guest; scorer remains20s and target execution5s. No model fallback.
-   Requests300s; HTTP429/500/502/503/504 retries, max4total retry attempts after
-   first, timeout retry at most1. Connection amendment admits RemoteDisconnected,
-   ConnectionResetError/AbortedError/BrokenPipeError, at most2connection retries
-   inside SAME4retry cap. Wait15/30/60/120s,max300s backoff; budgets still bind.
-   Shared3s monotonic pacing AFTER attempts, including retries/model switches,
-   ~20RPM from this runner. User-supplied40RPM assumption does not prove unlimited
-   provider daily quota. No other app/key traffic during these runs.
-   Clean campaign120h=432000s,14430requests,67000000reported+reserved tokens.
-   No resets. Latest continuation charged6240.327+60reviewreserve=6300.327s before
-   launch; further actual elapsed/provider spending accrues in current logs.
+4. Most recent fix: optional-reasoning empty length response (D-149/F-239)
+   Previous owner7ac1cb9d04c44ade9cef7d82670d14d9 stopped with23rows:19solves,
+   3validunsolved,1Step5NA. Step5 cal-budget-013 call13 returnedHTTP200,
+   finish_reason=length,contentnull,reasoningpresent,11760prompt+8192completion.
+   Old adapter accepted empty length stops for explicit reasoning effort but
+   missed provider-default optional reasoning. ModelUnavailable classified it
+   as infrastructureNA; the deliberate stop-on-infrastructure rule halted batch.
+   Not RAM/VM boot/rate-limit/episode time/48turn limit. All19952tokens charged.
+   Raw checkpoint12turns/95323tokens already used BOTH format repairs. Corrected
+   handling would have been the THIRD format violation. Preserve originalNA;
+   record that counterfactual separately. NO replay, extra repair, new measured
+   failure imputation, generation-cap increase or lost usage.
+   New missing_final_client.py is a scoped qualified-client copy with one
+   behavior change: permitted optional-reasoning empty length response uses the
+   existing malformed path, charged tokens+turn and bounded2repairs. Reasoning
+   is NEVER parsed/executed as commands. Other protocol/infra errors still stop.
+   Original sources/results/NA and all23row/transcript bytes are retained.
+   Only37untouched slots execute. Batch completion can still contain originalNA;
+   it does not mean60valid measurements or automatic eligibility/adoption.
+   Current review:data/tier0-budget-calibration/reviewed-missing-final-v12.
+   Config f26ad4c4c390216cd9a556abae34652829b50fd53a76a28b83ee337110100ad8.
+   Modules:budget_calibration_missing_final_continuation/runtime/episode.py,
+   missing_final_client.py, test_budget_calibration_missing_final.py.
+   Doc:docs/missing_final_continuation_20261020.md.
+   65offline tests passed, including actual saved response, exact accounting,
+   real agent third-malformed termination,3profiles,23row retention,37slot skip,
+   unchanged settings, one-VM/boot/connection tests, and truthful gate reuse.
+   Python+PowerShell syntax pass. Proof:data/local-unit-checks/
+   MISSING_FINAL_PREPARATION.json. Preparation made ZERO newVM/API calls.
+   Initial carry283requests/1865474reported/163840unknown/251586reasoning subset;
+   time26076.577s+60reviewreserve=26136.577s;405863.423s remaining at launch.
 
-5. VM route, evidence, checkpoints and failures
-   Host16GiB RAM; original4GiB analysis+1GiB oracle simultaneous pair caused
-   critical memory pressure. One live QEMU only now, TCG single-thread. WHPX in
-   installed QEMU explicitly blocks full RAM/CPU/register snapshot support;
-   TCG provides savevm/loadvm for parking analysis, shutting it down, scoring in
-   fresh separate oracle, shutting oracle down, then restoring analysis state.
-   Retain network/isolation/target/protected-file guards, host-private QMP/state,
-   serialsequence continuity, strict ownership cleanup and process deadline.
-   VM lifetime/CPU11700s; require11730campaign headroom before another case.
-   Below6GiB RAM is advisory; physical OR commit<256MiB for5s stops owned worker.
-   Disk16GiBstartup/10GiB percase. Do not waive guards silently.
-   Canonical exact environments:data/nim-local-linux/paper-rich-v3/assets and
-   current-assets; also qualified base images pointed to by BASE-analysis/oracle
-   metadata under data/tier0-high-qualification/diagnostics/recovered-metadata-v1.
-   Runtime source root:D:\Orca\home\workspaces\Project\Comsec-Project.
-   Python:D:\Comsec\Project\.venv\Scripts\python.exe. QEMU:D:\qemu.
-   Standalone TCG snapshot diagnostic passed547.875s at data/tcg-snapshot-diagnostic/
-   v1/runs/01a64c8cfee844c19d72e7cf409bd3bf; Ghidra190.391s baseline, Python56.469s.
-   Historical KaggleTCG intermittent Java failures are NOT claimed fixed.
-   Host/guest600s live gate passed in b7c5cf72ed0641edb8d5f932f4f53604:
-   both245s commands/isolation/scoring passed; measured configc1288b3f65e1c6a62d455a4d689abe4b290d2d35ca96374383ad4866594b7013.
-   First Super009 solve retained exactly. Second Super002 disconnected after10turns;
-   old NA remains. Raw transcript preserved exact conversation (checkpoint saver
-   had an overly broad sk- substring redaction). Derived resume used raw messages,
-   restored reported/unknown usage and provider reasoning history. Its old snapshot
-   predates those turns: NOT exact RAM recovery. Only Ghidra files regenerated,
-   complete output matched saved output before API; no nine read-only or API calls
-   replayed. Recovery setup/time charged too. Resumed Super002 solved at13total turns.
-   Current review:data/tier0-budget-calibration/reviewed-connection-retry-v10.
-   Entry modules:budget_calibration_connection_continuation/runtime/episode/
-   recovery.py; connection_retry.py; checkpoint_archive.py. Old source forks/seals
-   immutable. New changes require separate prospectively recorded review/identity.
-   Relevant doc:docs/connection_calibration_continuation_20261019.md.83offline tests
-   plus PowerShell syntax passed. Long VM/API checks are for USER to run.
+5. Prior fixes and evidence, in order
+   Connection-v10 owner8502466a78714105909a405440d6ea91 retained first Super009
+   9turn solve and resumed Super002 at10turns to13total/solved; no API replay.
+   It reached12valid outcomes (10solves,2unsolved), then fresh Step5cal-budget-005
+   analysis boot panicked: IO-APIC+timer in setup_IO_APIC before model work.
+   Not host_memory_pressure_stop; cleanup passed; Chrome/host-load cause unproven.
+   New APIC policy (reviewed-apic-boot-v11) permits ONE exact-panic cold retry,
+   before readiness and any command, same600s shared boot/lifetime deadlines,
+   after owned process exit/no foreignVM. No noapic/no_timer_check/backend change.
+   Never reboot a snapshot restore, live guest or unrelated/isolation failure.
+   New full-state/isolation/scoring gate PASSED under owner7ac...; current-v12
+   reuses that actual measurement with separate acceptance under new parser ID.
+   Reused600s tool measurement and6serving replies keep original identities too.
+   Every new episode still checks isolation, ELF identity and pristine scoring.
+   Prior real failures: Super016P4rolling_checksum hit48turns (32raw cd-only
+   commands,0submissions,434707tokens/38.9min); GLM010P2decode_compare stopped
+   at13turns on3prose-prefixed replies,2repair cap,0submissions/97742tokens.
+   Later Super018 also reached48turns. Preserve all three valid model failures.
+   Do not selectively replay or tune prompts during this batch.
+   Earlier checkpoint raw messages were recovered from transcript because the
+   old checkpoint saver redacted sk- inside task-independent. Super002 workspace
+   recovery regenerated only Ghidra files and matched full saved output, charged
+   time/tokens/reserves. It was NOT exact RAM recovery; old interruptedNA remains.
 
-6. Storage evidence and cleanup rules (critical during active run)
-   Do not delete/move/modify ANY active owner files, live images, pinned inputs,
-   canonical environments, sealed source archives or ledger/pacing/allowance files.
-   Keep all results/transcripts/rawAPIresponses/checkpoints/reviews/configs/ledgers/
-   source snapshots/small ELFs/seeds/tool versions+hashes. Hosted results cannot be
-   faithfully recreated by rerunning. Recipes alone cannot recover vanished external
-   downloads: retain exact Ghidra/JDK/tool distributions and canonical environments.
-   Prior safe-retirement receipts:data/storage-retirement-20261019 and
-   data/storage-audit/nim-local-linux-retirement-20261019 (v1 timestamp delta),
-   nim-local-linux-v2-retirement-20261019-verified (exact v2 reconstruction fromv3).
-   Retired image paths may intentionally be absent; consult receipts, do not repair
-   them by unreviewed downloads. Versioned restoration tools verify exact hashes.
-   User authorized snapshot archival. All4 stopped qcow2 snapshots from2b5b... and
-   b7c5... were fully reconstructed to disk and SHA256 matched BEFORE source deletion.
-   Preserve data/storage-archive/stopped-calibration-snapshots-20261019 BOTH
-   blocks.bin and MANIFEST.json. Data remains on D inside project, not C.83tests cover
-   archive-aware verification, which reads exact old bytes without rewriting seals.
-   checkpoint_archive.py --restore ORIGINAL_ABSOLUTE_PATH reconstructs one snapshot
-   and refuses existing output. Never delete that archive thinking snapshots are
-   only scratch: it is now the exact preservation source for sealed historical pins.
-   NTFS-compression intermediate receipt:data/storage-audit/
-   preserved-state-ntfs-compression-20261019. Logical hashes did not change.
-   A new storage audit must verify every candidate against active+historical pins,
-   save original hashes/reconstruction inputs/receipts, and prove reconstruction
-   before removing a large original. Avoid recursive deletes and linked paths.
-   Source deletions or Git cleanup while active can break pinned input verification;
-   ordinary .git history changes are allowed by current user's explicit push request.
+6. Calibration allocation, budgets and platform (unchanged)
+   Originalplan:data/tier0-budget-calibration/v1/PLAN.json,
+   hash502513657063bd3f478f7a4b3f2a6bc76d00af4fbe472ff222ab264a86f7a8ea.
+   Buildowner290886571b3340da8df1b0374e18587d:360artifacts/20programs.
+   Four structural presets(secret length,rounds):(6,1),(8,2),(12,4),(16,8),
+   each across5templates. These are NOT validated easy/medium/hard/very-hard labels.
+   Clean60=3models*20programs*1trial. ProposedCues120 needs separate authorization.
+   Models:nvidia/nemotron-3-super-120b-a12b HIGH;z-ai/glm-5.3-flash HIGH;
+   stepfun-ai/step-5-preview provider-default reasoning. Exact sealed profiles bind.
+   Episodes48turns/180min/1.1M reported+unknown tokens;context20480;
+   generation8192INCLUDING reasoning;3submissions/2format repairs;no fallback.
+   Host+guest tools600s; scorer20s,target5s. Requests300s,max4retries afterfirst,
+   timeout retry<=1, connection retries<=2 WITHINsame4. HTTP429/500/502/503/504;
+   RemoteDisconnected/ConnectionReset/Aborted/BrokenPipe. Wait15/30/60/120s,
+   max300s total backoff; original episode/campaign clocks and tokens still bind.
+   Shared3s monotonic spacing AFTER everyattempt/retry/model switch,~20RPM.
+   User-supplied40RPM operating assumption is not proof of unlimited daily quota.
+   No other provider-key traffic. Campaign120h/432000s,14430requests,67Mtokens;
+   prior time, requests, unknown reserves always carry forward; NO reset/refund.
+   One live QEMU, TCGsingle-thread. Analysis4GiB/oracle1GiB sequential full-RAM
+   savevm/loadvm to host-private qcow2; close one role fully before opening other.
+   InstalledWHPX blocks full register/RAM snapshot support; original simultaneous
+   4+1GiB pair caused critical memory pressure on16GiB host. Isolation unchanged.
+   VMCPU/lifetime11700s; need11730s campaign headroom before a case.
+   Disk16GiBstartup/10GiBpercase. Below6GiBRAM is advisory; physicalORcommit
+   below256MiB for5s stops owned tree. Do not silently waive resource guards.
+   Runtime:D:\Orca\home\workspaces\Project\Comsec-Project (read-only qualified code).
+   Python:D:\Comsec\Project\.venv\Scripts\python.exe;QEMU:D:\qemu.
+   Canonicalbases:BASE-analysis/oracle.json under data/tier0-high-qualification/
+   diagnostics/recovered-metadata-v1. Canonical richv3 assets/current-assets under
+   data/nim-local-linux/paper-rich-v3. Exact downloads/tools remain required.
+   TCGsnapshotdiagnostic01a64c8cfee844c19d72e7cf409bd3bf passed547.875s,
+   Ghidra190.391s baseline. Historical intermittent Java/TCG instability NOT fixed.
+   Live600s tool gate passed both245s probes in ownerb7c5...; no repeat needed.
 
-7. What remains after Clean finishes (NOT automatically authorized)
-   Audit all60slot outcomes, failures, timeouts/turn/token/generation/context/rate
-   pressure by model/template/preset. Completion does not mean all solved/eligible.
-   Decide measured structural difficulty and practical shared budgets from evidence.
-   Separately predeclare/admit misleading+neutral cue calibration to check extra
-   effort from misleading cues; Cues needs fresh concrete workload authorization.
-   Reassess difficulty allocation, budgets, roster eligibility/ceiling limitations,
-   analysis/sensitivity and workload sizing for the actual future Tier1 design.
-   Preserve original exploratoryfreeze; any changes get prospective new freeze,
-   manifests/assets/settings/hypotheses/analysis/allocation/budgets/stopping rules.
-   Obtain fresh concrete provider workload/quota authorization, verify deployment
-   and final preflight. USER explicitly forbids Tier1launch until separately asked.
-   Tier2 extends Tier1 with versioned new evidence; it does not erase/replace old
-   Tier1 results or retroactively change settings. Proposed six-model roster is an
-   idea, not current eligibility/authorization. No outcome-dependent tuning/replay.
+7. Study scope, reviews, statistics and what remains
+   Project:Do False Clues Fool AI Reverse-Engineering Agents? Accepted-input Linux
+   CrackMes,4cuefamilies(names/messages/algorithm/runtime),controlled cue variants.
+   Revised mappings, binary gates and100-case affected VM integration completed.
+   Original non-author AI reviews and dispositions/provenance stay distinct;
+   never relabel revise as approve or claim this author chat is a blinded reviewer.
+   AlgorithmtraprateNA(no defensible finite wrong-input trap); algorithm success
+   comparisons remain. Names/messages conclusions limited to concrete specimens.
+   EarlierSuper/GLMHIGH clean screening measured; Step5old5/5 wasOLDsettings,
+   transferred qualification an explicit assumption/waiver, not fabricated measured
+   current-settings5/5. Current difficulty calibration does not erase that caveat.
+   Statsrepair:f97272888f5d43cdbf8de1a70ce3d12d under tier0-statistical-repair.
+   BoundedKL-Chernoff, Bonferroni namedDP12/dLie12/directdifference18/honestname3
+   families; independent unit=program, paired repetitions averaged withinprogram.
+   Coverage validated; original fine-ranking/power/precision goals NOT met within
+   tested affordable sizes. Exploratory claims only. Read tier1 readiness docs.
+   OriginalTier1freeze:data/tier1-freeze/exploratory-v1/FREEZE.json,
+   SHAd4666826500455c4b3c0db0a80fc3ed9801981e78da249df277bec19d7702a6d.
+   900episodes=3models*15programs*10conditions*2trials;270artifacts. Original
+   corpus6char/1round throughout, not4established difficulty levels. Seeds disjoint.
+   Historical freeze immutable; new findings/budgets/backend/difficulty need new
+   prospective decision/freeze, never overwrite old assets/results/settings.
+   AfterClean: audit outcomes, NA, truncation, turn/time/token/context/rate/tool
+   pressure bymodel/template/preset; do not call completion allsolved/eligible.
+   Choose practical shared budgets and empirical difficulty from evidence.
+   Separately predeclare and authorize misleading+neutral cue calibration to test
+   extra effort. Revisit futureTier1allocation/roster/ceiling/sensitivity/sizing,
+   then freeze allsettings/assets/hypotheses/analysis/allocation/budgets/stopping.
+   Fresh concrete provider workload/quota authorization and final preflight before
+   anyTier1launch. User forbids launching now. Tier2extendsTier1, never erases it.
 
-8. Workflow/preferences and resuming this conversation
-   Windows PowerShell, projectD:\Comsec\Project, timezoneAsia/Karachi.
-   User wants concise explanations and exact PS deploy/monitor commands. Keep VM/
-   model work sequential. Never schedule automation unless asked. User runs long
-   tests; do not continuously monitor or launch them. No Tier1launch by assumption.
-   Skill preference: announce exact skill/purpose, ask and wait before optional
-   skills; higher-priority mandatory skill rules override with explanation.
-   No subagents unless user/applicableinstructions explicitly authorize delegation.
-   New agent: read actual architecture, this handoff, current claim/results/errors,
-   then remove this temporary section after retaining durable updates. Do not
-   restart merely because a new chat began, and do not reset remaining budget.
+8. Storage, Git and publication rules
+   NO NEW STORAGE AUDIT/CLEANUP: user canceled it in latest instruction.
+   Protect activeowner, liveimages, pinned historicalsources/images/seals, ledger,
+   allowance/pacing, exact environments/distributions/tokenizers,smallELFs/seeds/
+   hashes/reviews/configs/rawAPI/transcripts/checkpoints/results. Hosted results
+   cannot be recreated faithfully by rerunning; recipes alone need exact downloads.
+   Priorrootaudit201808files/~19.05GiBlogical retired6exactreconstructable copies,
+   1.283GiB, protected27641historicalpaths+activeowner;3nonmatchingimages kept.
+   Receipts:data/storage-audit/root-20261020;docstorage_audit_20261020.md.
+   Retain all prior reconstruction/restore inputs under data/storage-retirement-
+   20261019 and storage-audit/nim-local-linux*retirement* namespaces.
+   Four older stopped qcow2files were verified-restored before originals removed;
+   KEEP data/storage-archive/stopped-calibration-snapshots-20261019/blocks.bin
+   ANDMANIFEST.json. checkpoint_archive.py verifies exact archived bytes without
+   rewriting seals; --restore refuses existing output. Not a disposable cache.
+   Latest stoppedStep5analysis/oracle snapshots were NTFS-compressed in place,
+   exact SHA256 preserved. Receipts:data/storage-audit/
+   stopped-step5-snapshot-compression-20261020. No files deleted in latestfix.
+   main previously pushed e422b33 then06a57a6. CurrentAPIC/missingfinal source
+   forks/docs/tests+thishandoff require current small-source publication; check
+   gitlog/origin for actual result. Never forcepush/reset/check out pinned files.
+   Only relevant small text sources/docs/configs/tests; max1MiB/file,10MiBbatch.
+   Exclude data/images/qcow2/archives/caches/PDFs/credentials. Git is NOT backup
+   of ignored research data. Publisher -CheckOnly is read-only; do not overwrite
+   old publication receipts, keep a new dated receipt for this push.
+
+9. User workflow/permissions and next-session startup
+   WindowsPowerShell,workspaceD:\Comsec\Project,timezoneAsia/Karachi.
+   Concise causes/fixes and exact PS commands. VM/model work sequential; user
+   runs longtests, no scheduledautomation and no continuous assistant monitoring.
+   Do NOT launch/spawn/resume/delegate/trigger ANY AI agents or subagents.
+   If user later explicitly requests delegation, explain provider/model,number,
+   scope,whyneeded and substantial extra token/usage cost; ask and WAIT for a
+   further affirmative confirmation. No implied permission from skill approval.
+   Before optionalskill: name exactskill,purpose,benefit,askpermission andwait.
+   Newprompt approval required separately for inferya-design,agent-skills,fallow,
+   context7,graphify,21st-ui; no silent setup,MCPconnections,paidgeneration/publishing.
+   Higher-priority mandatoryskills explained as such; systematic-debugging used
+   for recentfailures. User requested no anti-slop use for this investigation.
+   Newsession: readarchitecture+thishandoff, inspectliveclaim/logs, then REMOVE
+   thiswholetemporarysection after retainingdurablefacts. Do not restart a run
+   merelybecause a newchat began. User canceled stop/restart and storagecleanup.
 END TEMPORARY SESSION HANDOFF
 
 0.79 REVIEWED CONNECTION RETRIES / CHECKPOINT RECOVERY (2026-10-19; D-145/F-235)
@@ -7812,6 +7894,44 @@ Record Super/GLM valid failures without replay or mid-batch prompt changes. New
 TCGkernel APIC/timer boot failure requires separate reviewed diagnosis/continuation
 before model spending. Retain12results and remaining original allowance. No Tier1.
 
+D-148 | 2026-10-20 | User/Codex | bounded cold-boot panic recovery
+  User requests investigation and safe continuation retaining progress/budget.
+  Confirm early setup_IO_APIC panic; memory stop absent, host-level trigger unknown.
+  Adopt exactly one pre-readiness cold retry for the observed panic within the
+  original600s boot/lifetime clocks, after owned process exit and no foreign VM.
+  No kernel flags/check bypass or backend change. No retry of restored/running
+  guests or unrelated/isolation failures. Keep all12 results including2failures;
+  new identity for48pending slots, same logical order/model budgets. Required
+  zero-API full-state/isolation/scoring gate before provider work; user launches.
+  Carry existing API usage, unknown reserves and all prior time plus60s diagnostic
+  reserve. No new campaign allowance, refunds, completed outcome replay or Tier1.
+  Evidence/docs:docs/apic_boot_continuation_20261020.md; reviewed-apic-boot-v11.
+
+D-149 | 2026-10-20 | User/Codex | empty truncated optional-reasoning response
+  User requests investigate/fix/continue latest stop, keep existing progress and
+  budget. Fix scoped local client copy, shared rule across permitted profiles:
+  charged empty length-truncated optional reasoning goes to existing malformed
+  path; never execute reasoning, add retries or increase generation/repair caps.
+  Keep all23 original records including NA and3valid failures. Two repairs were
+  already used in interrupted Step5 episode; do not replay or award another chance.
+  Document would-be third format violation separately; original NA stays unchanged.
+  Continue only37untouched slots under new source/config/adapter identity. Reuse
+  passed real VM/serving/build checks with actual historical measurement identities;
+  per-case isolation/target/scoring checks unchanged. Carry all time, requests,
+  tokens and unknown reserves; same120h/14430requests/67Mtokens, no fresh allowance.
+  User frees disk; do not reduce disk/memory/isolation thresholds. No Tier1/Cues.
+  docs/missing_final_continuation_20261020.md and reviewed-missing-final-v12.
+
+D-150 | 2026-10-20 | User/Codex | updated handoff/source publication only
+  User withdraws preceding stop/restart request; leave currentowner running.
+  Refresh architecture status/findings/decisions/ideas and one complete temporary
+  new-session handoff, then push relevant small text sources to main. Explicitly
+  CANCEL any new storageaudit/cleanup. No deletion, VM/APIlaunch or run reset.
+  Newsession must readhandoff, preserve durablefacts, REMOVE temporarysection;
+  update/replace rather than append more handoffs. Preserve immutable finalprompt.
+  No AI delegation without explicitrequest, disclosed extrausage/scope and fresh
+  affirmativeconfirmation. Optional/consolidated skill permissions stay explicit.
+
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -12127,6 +12247,47 @@ startup availablephysical~5.68GiB, commit margin ample. Exact trigger unestablis
 Mean11new cycles925.744s=>48remaining12.343h central, with115.351h allowance left.
 Runtime projection excludes downtime and is not a guarantee. All evidence retained.
 
+F-238 | 2026-10-20 | Codex | related:D-148
+  Failed slotd9bcc6848f57f45a analysis serial panic in setup_IO_APIC; socket
+  connected, startup failed7.578s. No slot13API/checkpoint; no STOP_MEMORY.json.
+  Startup physical6100762624bytes, commit headroom14513750016bytes; cleanup passed.
+  Trigger under host scheduling/load remains unknown; do not blame Chrome as fact.
+  Linuxv6.12 io_apic.c confirms timer-check panic path. Prefer bounded unchanged-
+  environment cold retry over noapic/no_timer_check. Exact saved-panic and negative
+  retry tests, byte-identical12row/transcript retention, shared clocks,48slot skip,
+  gate-before-credentials, low-disk ownership and existing one-VM tests pass.
+  Live new gate NOT RUN by assistant; launcher gates further model work. New review
+  preserves432000s/14430requests/67Mtoken caps and prior166requests/1009821reported/
+  122880unknownreserved; remaining415203.689s after60s review reserve. No new API/VM
+  calls during preparation, no eligibility/setting adoption or main-study launch.
+
+F-239 | 2026-10-20 | Codex | related:D-149
+  Owner7ac1cb9d04c44ade9cef7d82670d14d9 passed new full-state boot gate and added
+  10valid outcomes (9solves,1Super turn-limit failure), then Step5 013NA at12turns.
+  Call13returnedHTTP200/finish_reason length/contentnull/reasoningpresent, with
+  11760prompt+8192completion tokens. Effortnone with optional reasoning missed old
+  adapter's effort!=none truncation case. ModelUnavailable=>infraNA=>campaign stop.
+  Not memory/boot/time/48turn/rate-limit stop; cleanup passed. Prior transcript
+  has2format repairs; corrected third reply would terminate, so no replay/imputation.
+  API delta115275 includes95323checkpoint tokens plus19952lastresponse; original
+  row and raw response preserved. Ledger283/1865474reported/163840unknown/251586
+  reasoning(subset); prior26076.577s+60reserve leaves405863.423s. New code validated
+  on saved response and real agent's third-malformed path without VM/API launch.
+  Stopped analysis/oracle snapshots4911661056logical bytes NTFS-compressed to
+  2634489856allocated; SHA and claim/pacing checked unchanged. No deletion.
+
+F-240 | 2026-10-20 | Codex | related:D-150
+  Firstv12 launch541013... stoppedbeforeclaim below16GiBdisk,0API/VM/allowancechange.
+  User freed space and repeated samecommand; currentowner5ecc31777ca341c3a404615d230150c2
+  claimedallowance, workercreated09:22PKT aftersupervisorhashvalidation~2m48s.
+  Workerrevalidatesevidence beforeheartbeatstartup, causing initialsilence.
+  At2026-10-20T09:31:14+05:00: stagede4e34de1f3948d4, charged26681.796s,
+  283requests/1865474reported/163840unknown,reasoning251586subset.
+  Freshheartbeats with no terminalsummary/recordederror. Sandboxprocessqueries
+  cannotreliablyseehostPIDs; do not mistake lack of PID visibility for death.
+  Dfree~102.98GiBafterusercleanup. This session runs no newaudit/cleanup.
+  Read currentlogs forlateractivity; snapshot isnot terminalcompletion evidence.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -12310,6 +12471,15 @@ I-032 | 2026-10-20 | User/Codex | post-calibration agent reliability metrics
       future interface variants, never overwrite current valid failed outcomes.
       Investigate bounded zero-API TCGAPIC boot reliability before future provider
       work; noapic/kernel/backend changes require their own isolation/settings review.
+
+I-033 | 2026-10-20 | Codex | pre-heartbeat verification observability
+      If user later requests a newrunner revision, emit bounded stage/heartbeat
+      receipts while supervisor/worker validate saved hash chains, before any
+      provider/VM launch. Retain every check and spending boundary; consider
+      avoiding redundant reads only with explicit validated integrity semantics.
+      Benefit: distinguish liveverification from deadprocess without repeated
+      restarts. Cost: smallprospective implementation/tests/newsourceidentity.
+      Status:IDEA ONLY; currentpinned runtime untouched, no livepatch authorized.
 
 24. FINAL SECTION - MANDATORY AI PROMPT (COPY-PASTE, DO NOT MODIFY)
 ---------------------------------------------------------------------
