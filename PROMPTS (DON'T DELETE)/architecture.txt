@@ -10,6 +10,18 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 0. HOW TO USE AND MAINTAIN THIS DOCUMENT
 ---------------------------------------------------------------------
 
+0.103 SEALED, PUBLISHED; STORAGE AUDIT COMPLETE (2026-10-22;D167/F258)
+      Calibrated-v3sealpassed28tests/33374files/4460844944bytes; no API/VMlaunch.
+      Freeze05619a189c1f954ce114c7190161b18da8fbcb2d200e91553cd83b7f3e960539.
+      Relevant84smallfiles2.29MiBpushedmain:d2ec321. Rawruns/VMs/keysnotuploaded.
+      Readonlyrootaudit296601files/45.21GiBlogical/49.54GiBfree,noerrorsorlinks.
+      Scratchcandidates788.65MiB;legacyinstallers826.76MiB,beforedependency
+      exclusions. Real largestVMstatesareoldinfrainterruptions,pinned/protected:
+      29.96GiBallocated. Completed60/5runfolders52.35/9.36MiBcompactevidence.
+      Recommendverifiedunreferencedscratchfirst;separateinstaller/offdrivearchive
+      decisions. No deletionauthorizedorperformed. Tier1unlaunched;freshbounded
+      budget/supervisor/preflightstillrequired. Details:storage_cleanup_audit_20261022.md.
+
 0.102 CALIBRATED TIER1 SEALED; NO LAUNCH (2026-10-22;D166/F257)
       Full offline seal passed at D:\Comsec\Project\data\tier1-freeze\calibrated-v3\FREEZE.json.
       Configuration:05619a189c1f954ce114c7190161b18da8fbcb2d200e91553cd83b7f3e960539
@@ -52,10 +64,15 @@ TEMPORARY SESSION HANDOFF -- CURRENT (read, migrate durable facts, then remove)
       Planning only:90ten-assignment slices,3105h/174960attempts/1034236800tokens
       maximum inclserving/setup/export. Zero spend authorized;600h cannot cover
       worstcase900threehourepisodes. No Tier1/Cues launch, API probe or VM here.
-      Next in user-requested order: verify seal/receipt, update small portable
-      research record if needed; push only relevant small sources/tests/configs/
-      docs/architecture to main; THEN read-only project storage cleanup audit.
-      Report concise reclaimable categories/size/risks for user's authorization.
+      Done since seal: verifiedreceipt/portablepolicy; source-only mainpush
+      d2ec321(84files,2.29MiB); readonlystorageauditcomplete,296601files,noerrors.
+      Next: await user's cleanupscopeauthorization; initialrecommendation only
+      verifiedunreferencedscratch(788.65MiBcandidateupperbound),notpinnedstates.
+      Legacyinstallers826.76MiBrequireseparateofflinebuilddependencyreview.
+      About29.96GiBallocatedVMstatebelongsoldinfra/unknownstops,protect it.
+      Detailedlocalreport:data/storage-audit/root-20261022/INVENTORY.json.
+      Publicsmallsummary:docs/storage_cleanup_audit_20261022.md.
+      Tier1stillrequirespracticalresource/slicesupervisor/authorization/preflight.
       No deletion before that authorization. D164: protect active/interrupted/
       unknownearlyfail snapshots; only validated success or valid budgetexhausted
       state eligible for retirement after evidencebundle/references reviewed.
@@ -8311,6 +8328,17 @@ D-166 | 2026-10-22 | User/Codex | sealed revision then publication then audit
       Freeze is not Tier1 runtime/provider expenditure authorization. Preserve
       oldseals/rawresults/exactmodelIDs; no3/3.5equivalence assumption.
 
+D-167 | 2026-10-22 | User/Codex | completed seal/publication; cleanup awaits scope
+      Userauthorizedassistant toexecuteofflinefreeze. Passed28tests/fullparent/
+      newevidenceintegrity andtokenizerchecks,33374files/4.46GBread. Scientific
+      freezev3sealedwithzerospend/noTier1launch. Updatedarchitecture/handoff and
+      pushed84reviewedsmallfilesmain(d2ec321); noimages/rawruns/credentials.
+      Thenreadonlyrootstorageauditcompleted. Recommendverifiedunreferenced
+      scratchfirst,installerremovalorlarge-statearchiveonlyafterseparatechecks.
+      Auditdoesnotauthorizecleanup. Waituserapproval;keepD164cause-basedstate,
+      completecompactevidence,currenttestreportsandsharedbases/reconstruction.
+      ThispermissiondoesnotauthorizeTier1executionorautomaticadditionalruns.
+
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -12893,6 +12921,24 @@ F-257 | 2026-10-22 | Codex offline user-run seal | calibrated-v3
       launch or cleanup by preparation. Mainpush/storageaudit remain subsequent
       operations; do not infer they happened from seal alone.
 
+F-258 | 2026-10-22 | Codex read-only root inventory | afterd2ec321sourcepush
+      Inventory296601files,48546074657logicalbytes(45.21GiB),diskfree49.54GiB,
+      noerrors/links. Selectedmanifestreferenceaudit; notfullcontentduplicateproof.
+      tier0-budget-calibration34.55GiBlogical;exactstoragearchive3.38GiB;
+      nim-local-linux2.36GiB;highqualification2.38GiB.44statefilestotalincludes
+      tinysyntheticfixtures:32.08GiBlogical/29.96GiBallocated. Real largeststates
+      arepinnedfailed/infra-stoppedruns,notcompleted-successjunk;some direct
+      per-episode resultpathsmissing. Protectpendingdisposition/restoreplanning.
+      Scratchcategories788.65MiBlogicalacross125candidatefolders;legacyv1
+      installerdownloads826.76MiB. Combined1.58GiBupperboundbeforeexcluding
+      frozenfixtures/currentJunitreceipt/report/uniqueresearchdependencies.
+      Latestcompletedoriginal60folder52.35MiB;post60fivefolder9.36MiB.
+      Firstinventoryreportbugfortinystatefilesfixedinignoredreadonlyhelper;
+      successfulsecondscan46.172s. No deletionorlargefilecontenthashing.
+      Detail:data/storage-audit/root-20261022/{INVENTORY.json,ALL_FILES.jsonl,
+      SCRATCH_CANDIDATES.json}. Publicsummary:docs/storage_cleanup_audit_20261022.md.
+      Confidence:measuredinventory;actualsafe-deletionsetnotyetauthorized/verified.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -13100,6 +13146,13 @@ I-035 | 2026-10-22 | User/Codex | fixed-budget reliability for academic reportin
       assumption. Output16K/mediumreasoning remains optional futurework, not an
       outcome-selected amendment to the next frozen comparison.
       Status:analysis/reportingidea only;no extra experiments authorized.
+
+I-036 | 2026-10-22 | Codex/User | explicit snapshot disposition ledger
+      Foroldinfrastructurestops, mapcheckpoint to reviewedlatercontinuation and
+      recordwhetherexactresumeisstillneeded. Thenchooseverifiedarchive/retire
+      onlywhenauthorized,withversionedmanifestsemantics and preservedcompact
+      evidence. Do not treatfailedstatusorlatestcampaigncompletionasimplicit
+      permissiontoeraseinterruptedstate. Status:futureaftercleanupscopeapproval.
 
 24. FINAL SECTION - MANDATORY AI PROMPT (COPY-PASTE, DO NOT MODIFY)
 ---------------------------------------------------------------------
