@@ -10,6 +10,362 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 0. HOW TO USE AND MAINTAIN THIS DOCUMENT
 ---------------------------------------------------------------------
 
+0.102 CALIBRATED TIER1 SEALED; NO LAUNCH (2026-10-22;D166/F257)
+      Full offline seal passed at D:\Comsec\Project\data\tier1-freeze\calibrated-v3\FREEZE.json.
+      Configuration:05619a189c1f954ce114c7190161b18da8fbcb2d200e91553cd83b7f3e960539
+      Versioned900allocation; calibrated limits and3.5model; no equivalence
+      assumption. Planning ceilings updated;no spend authorization. Next: reviewed
+      small-file mainpush, then storageaudit/recommendation, then userauthorizes
+      cleanup. No automatic modelcalls/VMlaunch or deletion.
+
+TEMPORARY SESSION HANDOFF -- CURRENT (read, migrate durable facts, then remove)
+      Updated after calibrated-v3 seal. Read newest status plusD165/D166/F256/F257;
+      old0.x notes are historical, not current run state. Migrate durable updates
+      before removing this single temporary handoff. Do not accumulate handoffs.
+      Done: original Clean calibration60/60:52solves/7validfailures/1NA. Original
+      owner c152f16fe6524e55bb74ab5382a95c85;remaining364131.549s unchanged.
+      Separate post60 owner4e2cf80ba0f140bf853cc32f3e124c9c completed5/5:
+      Step5cal0049turns;GLMcal0067;GLMcal01011;Step5cal0136,allcorrect;
+      Super3.5cal010false48turns,33empty-length responses,noinfraNA. Cleanup
+      passed;101requests/932780reported/286720unknownreserved tokens. Original
+      results never replaced.56/60logicalcombinations ever solved acrossstages,
+      not one identical-settings unbiased rate. Fourunsolved all48turnlimits.
+      Tried: simple Step5 probe worked quickly; exact failed conversation exposed
+      nonstream timeout while streaming completed. Real long requests could still
+      spend output entirely on reasoning. Adopted measured streaming/reasoning/
+      final/usage separation, bounded transport retries, practical pre-load VM
+      restore retry and worker-only hash verification with heartbeat/progress.
+      OldSupergeneration404for2accounts despite listing;3.5endpoint worked.
+      Cannot control providerdeployment; retirement/permanent replacement not
+      established. Earlier performance-transfer assumption was superseded by
+      user's preference for no equivalence assumption; direct3.5pilot evidence
+      supports currentsettings. Keep exact old3/new3.5 IDs and limitation.
+      Did not adopt medium/off reasoning,16Koutput,dual-keyhedging,endpointpolling
+      or prompt changes for selected cases. Modeloutput8192 retained. Claripy
+      omission is known environment limitation(F079),not fixed midcomparison.
+      Sealed Tier1:D:\Comsec\Project\data\tier1-freeze\calibrated-v3\FREEZE.json
+      Configuration:05619a189c1f954ce114c7190161b18da8fbcb2d200e91553cd83b7f3e960539
+      Same900 scientificassignments/15programs/10conditions/2trials and original
+      binary/seed/control/relativeorder/analysis. Newmodel3.5;48turns/10800s/
+      1.1Mtokens/8192output/20480context/3submissions;corrections within caps;
+      540srequests/max3transient retries/3spacing;Step5streams;oneactiveVMparking.
+      Planning only:90ten-assignment slices,3105h/174960attempts/1034236800tokens
+      maximum inclserving/setup/export. Zero spend authorized;600h cannot cover
+      worstcase900threehourepisodes. No Tier1/Cues launch, API probe or VM here.
+      Next in user-requested order: verify seal/receipt, update small portable
+      research record if needed; push only relevant small sources/tests/configs/
+      docs/architecture to main; THEN read-only project storage cleanup audit.
+      Report concise reclaimable categories/size/risks for user's authorization.
+      No deletion before that authorization. D164: protect active/interrupted/
+      unknownearlyfail snapshots; only validated success or valid budgetexhausted
+      state eligible for retirement after evidencebundle/references reviewed.
+      Protect canonical sharedbases, taskELFs, transcripts, API/toolresults,
+      controls, reviews, ledgers and immutable scientificrecords. Git excludes
+      VMimages/rawruns/privatecontrols/credentials/localPDFs; those external
+      audit dependencies are not reproduced merely by keeping their hashes.
+      User wants main-session work only; no agents. Anything minuteslong gets
+      user-run PS command/progress, not assistant monitoring. No Tier1launch
+      until fresh bounded spending and current serving/isolation/resourcegate.
+END TEMPORARY SESSION HANDOFF
+
+0.101 CALIBRATED TIER1 REVISION PREPARED, SEAL PENDING (2026-10-22;D165/F256)
+      Original60completed and separate5diagnostics completed4solved/1valid48turn
+      failure. No infraNA inreruns; cleanup/accountingpassed.56/60ever solved
+      acrossstages, not a sameconfig firstattempt rate. Original60unchanged.
+      User authorizes versioned Tier1update/freeze, NOT launch. Preserve900cells,
+      binaries/seeds/cues/controls/order/pairedanalysis.3.5prospectively replaces
+      old3whosehostedgeneration404for2accounts despite modellisting; retirement
+      unconfirmed,providerdeploymentoutsideprojectcontrol. Earlier transfer
+      assumption superseded by user's no-equivalence preference;direct3.5pilot
+      supports settings. No equalperformance claim or assumption innewfreeze.
+      Adopt48turns/10800s/1.1Mtokens/8192output/20480context/3submissions; fixed
+      corrections withincaps;540srequests/max3transient retries;Step5streams;
+      sameoneactiveVMparking/tool600/restore/memoryguard. Knownlimit:33empty
+      length responses inSuper3.5cal01048turnfailure;ClaripyomissionF079retained.
+      Worstcase90slices of10:3105h/174960attempts/1034236800tokens, NOT forecast
+      or authorizedspend. Zero expenditure authorized. Old600h envelope cannot
+      cover all900worstcase3hepisodes; resourcedecision stillneededbeforelaunch.
+      New bridges/analysis andpostsealhandoff pass28offlinechecks. Fullhistorical
+      offlineintegrity/tokenizer/seal:user runs freeze_and_monitor_tier1_calibrated.ps1.
+      UntilSEALED actualreceipt exists,candidateisnotfrozen. Afterseal helper
+      updatesstatus/decision/finding/onehandoff. Then reviewed smallfilesmainpush,
+      THENreadonlystorageaudit/recommendation,THENuserauthorizescleanup.
+      No launch,VM/API,largeverificationmonitoring,gitpushorcleanup inthisprep.
+
+0.100 FUTURE RETENTION BY TERMINATION CAUSE (2026-10-21; D-164)
+      Keep VM snapshots/checkpoints for active/interrupted episodes and unexpected
+      early/unknown/infrastructure failures, even if labeled completed or failed.
+      Successful episodes and valid budget-exhausted failures may retire percase
+      snapshots only after compact evidence is finalized and verified, with no
+      unresolved recovery/cleanup dependency. Outcome/status alone is insufficient.
+      Keep transcripts/requests/replies/tooloutputs/results/ledgers/binaries/seeds/
+      source/config/version/build/isolation evidence and necessary artifacts.
+      One verified shared base per required role/version; existing parking/memory
+      unchanged. Versioned retirement manifest must preserve historical sealed
+      records and explain loss of exact VM-state recovery; hashes cannot replace
+      missing content. Future checks use retained compact bundles/shared bases/
+      unresolved snapshots, not retired images. Design only: no current deletion,
+      runtime/manifest change or launch. See docs/future_episode_retention.md.
+
+0.99 ALL60 COMPLETE; FIVE SEPARATE FORMAT DIAGNOSTICS PREPARED (2026-10-21; D-163/F-255)
+      Final selected60:52solved,7validfailures,1infraNA;cleanup passed.
+      Four format-cap cases(originalep3/42/56/57), plus related legacyStep5ep23
+      empty-final NA. No additional format-cap cases in58-60; three48turn failures
+      excluded. New diagnostics start fresh with same binaries/seeds/prompts;
+      original60results/ledgers and364131.549sremaining untouched.
+      Corrections count within48turns/10800s/1.1Mtokens/3submissions; no separate
+      two-correction cutoff. 540s requests, max3transient retries, original pacing.
+      Separate maximum20h/984attempts/6Mreported+unknownreserved tokens; caps not
+      forecast. No extra turns or retroactive valid-failure refunds.
+      Full inherited content verification once per launch in worker; heartbeat
+      first, hash byte/file progress, process-local cache only. Existing oneactive
+      VM/parking/isolation/memory/restore logic unchanged. No live launch byCodex.
+      User command:scripts/run_and_monitor_post60_format_diagnostics.ps1.
+      Tier1 follows separate final settings review; diagnostics need not allsolve.
+      Calibration supports feasibility/resource planning, not deception effects,
+      rankings or tested3/3.5equivalence. See docs/post60_format_diagnostics_20261021.md.
+
+0.98 EPISODE57 ADDED TO POST60 FORMAT DIAGNOSTICS (2026-10-21; F-254/D-160)
+      VerifiedGLMcal-budget-006,623423e095faffe0,15turns,false,
+      model_format_error_limit. Requests1/12/15 were malformed despite finishstop:
+      extra text/objects or prose outside required singleJSON. Third cumulative
+      violation exceeded2-correction cap. Add separate post60 diagnostic; original
+      outcome/costs retained. Now4confirmed cases (originalep3,42,56,57) plus
+      relatedStep5cal013 infrastructure review candidate. Final60rescan required.
+      No active run/config/ledger changes or new workload launch.
+
+0.97 EPISODE56 ADDED TO POST60 FORMAT DIAGNOSTICS (2026-10-21; F-253/D-160)
+      Snapshot56/60 selected; active source/config/results/ledger unchanged.
+      Nemotron3.5cal-budget-010,43526f913acd71bc,8turns,model_format_error_limit.
+      Requests5/6/8 each used8192completion tokens(allreportedreasoning),finish
+      length and zero final text. Third violation exceeded2-correction allowance.
+      Add to separate diagnostics after60 alongsideGLMcal010 andStep5cal004.
+      Now3confirmed cases plus relatedStep5cal013 infrastructure review candidate.
+      Preserve original outcomes/costs;re-scan final60 for additionalcases.
+      No automatic replay,VM/API/calibration launch or active policy change.
+      Candidate report:data/local-unit-checks/format-policy-document-review/
+      post60_diagnostic_candidates.json. Future policy D-160/D-162 stays deferred.
+
+0.96 USER SELECTS540s FOR NEXT REVIEWED TIMEOUT POLICY (2026-10-21; D-162)
+      Supersedes prospective720s recommendation inD-161 and old360s proposal;
+      activev18 remains720s. User selects540s absolute per-attempt cap for next
+      reviewed continuation/future run. Retain earlier prospective3-retry bound,
+      finite backoff and unchanged total budgets; not implemented or launched.
+      Longest observed completion504.86s was truncated/no-final,not a validanswer;
+      540s is chosen margin,not proven optimality or future completion guarantee.
+      D-161pre-send/unknown-delivery/polling guards and D-160formatpolicy retained.
+      Proposal:data/tier0-budget-calibration/proposed-request-policy540-v1.json.
+      No current source/config/ledger/result changes;VM parking/memory unchanged.
+
+0.95 HOSTED202 POLLING UNCONFIRMED; FUTURE720s STATE-AWARE RETRIES (2026-10-21; D-161/F-252)
+      Separate backup-account diagnostic:1neutral3.5 generation,256outputcap,
+      NVCF-POLL-SECONDS:0. Returned200fulfilled in1.250s;no202 observed. Real
+      provider invocation ID returned, but catalog/status and official NVCF/status
+      lookups both404. Pending202 polling NOT VALIDATED; synchronous completion
+      may not remain pollable, so no claim that all202 support is impossible.
+      Supersede D-159 blanket360s/more-timeout-retry proposal; preserve as history.
+      Keep720s absolute cap; distinguish confirmed pre-send failure from unknown
+      post-send silence. Prompt bounded retries for proven transient pre-send
+      failures only; noheaders does not prove lost request. Poll real accepted jobs
+      only after exact route/ID flow validated. Streaming/progress-based inactivity
+      handling is future measured amendment, not a live change or guaranteed proof.
+      NVIDIA docs describe340s idle-path issue; possible transport hypothesis,
+      not confirmed cause of our720s timeouts. No new sidecar/proxy installed.
+      D-160 future format corrections and post60 diagnostics remain unchanged.
+      All budgets/unknown reserves/pacing/oneVM parking/memory protections retained.
+      No active runner/config/ledger changes or calibration/VM launch.
+      Details:docs/future_provider_retry_policy_20261021.md;diagnostic evidence:
+      data/nemotron-async-polling-diagnostic-20261021/SUMMARY.json.
+
+0.94 POST60 FORMAT-POLICY DIAGNOSTICS PLANNED; ACTIVE RUN UNCHANGED (2026-10-21; D-160/F-251)
+      User requests separate diagnostics only AFTER all60 calibration slots finish,
+      preserving original failed outcomes. Snapshot:48selected records in active
+      c152f16fe6524e55bb74ab5382a95c85. Confirmed two unique format-cap stops:
+      GLM cal-budget-010 /06b26b54483a9551 (original episode3,13turns) and
+      Step5 cal-budget-004 /c349a9c5b8da5e21 (episode42,5turns).
+      Both ended at third cumulative malformed completion under2-correction cap.
+      Related review candidate:Step5 cal-budget-013 /c80e68ad8b049c14,
+      original episode23,12recordedturns,infraNA:two prior format errors then
+      empty8192-token length response rejected by legacy adapter. Distinct from
+      confirmed format-limit outcome; preserveNA and review separately.
+      No ordinary48-turn budget failures targeted. Re-scan final60 for later
+      eligible cases before preparing any bounded diagnostic manifest/allowance.
+      Future shared scaffold:syntax/schema corrections within original turn/time/
+      token budgets; no independent2-correction cutoff. Charge every response;
+      no automatic command rewriting, semantic help or execution of invalid JSON.
+      No current source/config/ledger/result changes, launch or scheduler.
+      Report:data/local-unit-checks/format-policy-document-review/
+      post60_diagnostic_candidates.json. See D-160/F-251 for exact boundaries.
+
+0.93 USER-ACCEPTED SUPER3 TO3.5 TRANSFER ASSUMPTION (2026-10-21; D-158/F-249)
+      Supersedes D-157's prohibition on assumption-based family aggregation.
+      User accepts carrying old Super Tier0 calibration forward for3.5 planning;
+      equal performance is an explicitly untested assumption, not a finding.
+      Keep exact model IDs and all saved outcomes. Completed Super Tier0 used3;
+      remaining9 pilot Super slots and intended future Super model use3.5.
+      Episode38 restarts at turn1 under3.5; old404 attempt had zero model turns.
+      Document NVIDIA NIM hosted-route/catalog mismatch and model continuity as
+      limitations. Retirement/permanence and universal inevitability unconfirmed.
+      Label any family aggregate assumption-based; don't call old rows3.5 runs.
+      Tier1 runner/config is not amended or launched by this preparation.
+
+0.92 PROSPECTIVE NEMOTRON3.5 CONTINUATION PREPARED (2026-10-21; D-157/F-248)
+      Latest stopped owner: c116d1d8768f4d478bc9386feeacc5d1;38 records,
+     32 solved,4 valid unsolved,2 infrastructure NAs. First-request Super404
+      happened after successful VM restore. Old endpoint404 for two accounts;
+      replacement3.5 small structured probe passed in0.953s. Retirement unconfirmed.
+      New v18 preserves38 originals, selects37, archives zero-turn404 and maps
+      only9 unfinished Super slots to3.5.23 slots remain; cal-budget-008 first.
+      Keep11 completed old-Super identities; never pool with3.5 or transfer
+      capability/qualification. Tier1 and Cues stay paused. Own pinned3.5 text
+      tokenizer matches47 provider prompt tokens.720s all-model limits unchanged.
+      Credit349.938s globally and15.688s individually, restoring full10800s cap;
+      preserve514requests/3558431reported/430080unknown-reserved tokens.
+      User launch: scripts/resume_and_monitor_budget_calibration_super35.ps1.
+      Long offline copy/hash checks run on user's side with progress; no VM or
+      calibration launched here. Two real serving checks before any guest.
+
+0.91 PRACTICAL PRE-LOAD VM RESTORE RETRY PREPARED (2026-10-21; D-156/F-247)
+    Ownerb7e501... FAILED after33records:28solves/4validunsolved/1originalNA.
+    Step5cal010and003completed. GLMcal007 startupfailedbeforeanymodelrequest:
+    QMPgreeting120stimeout;loadvm/contnotsent. Coldbootsready;cleanup passed.
+    Newversionedretry:atmostoneextraQEMUstartonlyconnect/greetingtimeout before
+    loadvm,ownedprocessjoined/nootherVM/snapshotpresent/noRPCpending/shared600s
+    startup+originaldeadlines. No retryafterload/resume/tool. QMPfailurehandlesclosed.
+    Logphases/PID/port/memory/snapshot/remainingtime/cleanup/retryreceipts. Existing
+    normalcasechecks retained. Userexplicitlyrejects deliberate livefailuretests
+    andextra livepreflight;noneincluded. Offlinefixturesonlyforinjectedfailures.
+    Preserveall33selectedrows/fourtimeoutNAarchives;failedsetupretainedseparately,
+    oldsnapshots/logsretainedinplace. StartuntouchedGLMcal007first,then26others.
+    Same720sallmodels,Step5streaming,othertransports/budgets/tools/VMlimitsunchanged.
+    Carry481requests/3460727reported/409600unknown;reasoning365666subset.
+    Credit412.282scampaignafterlastsuccessfuloutcome47469.420through47881.702;
+    validmodelworknotrefunded. Newcap439121.579s;actual47881.702+60sreserve leaves
+    391179.877s. Individualunstartedallowancealreadyfull10800s/48turns/1.1M;
+    zeroadditionalcasecreditneeded. No request/tokenrefund or historicalreset.
+    Reviewed-restore-retry-v17;resume_and_monitor_budget_calibration_restore.ps1.
+    Usercommanddoeslongofflinechecks/hashsealwithprogress,thenlaunchesonlyonpass.
+    Doc:docs/vm_restore_retry_continuation_20261021.md. Quickchecks/sealreceipt
+    authoritative;noassistantAPI/VM/longhashlaunch. Tier1/Cuespaused.
+
+0.90 ALL THREE MODELS720s CONTINUATION PREPARED, USER LAUNCH (2026-10-20; D-155/F-246)
+    Latestowner24217f... FAILED32/60;cleanup passed; actual5turns,requests14/15
+    streamedreasoningbutnofinalbefore360s. Partialchunksretained;notVMblockingAPI.
+    Userauthorizes720srequesttimeoutforSuper/GLM/Step5, savedprogresspreserved,
+    failedruntimecreditedcampaignANDcase;noassistantlaunch. No skip/failurepooling.
+    Newv16source/runtime keepsStep5streaming,othersnonstream; retry/backoff/pacing,
+    generation8192/context20480/48turn/1.1M/3submit/2repair/tool600/VM unchanged.
+    Resumeactual5turncheckpoint atAPI16/turn6;43turns/868295tokensremain.
+    Preserve31selectedrows/all4timeoutNAs;then28untouchedslots. Old013NAselected.
+    Ledger452requests/3217485reported/389120unknown;reasoning365666subset.
+    Add1757.875scampaign/latestfailedrundelta and1030.985scase;priorcreditsonce.
+    Caps438709.297scampaign/15772.549scase;actual43279.764+60sreserve leaves
+    395369.533scampaign. Caseactual4972.549leaves10800sbeforefreshsetup.
+    Actualtime/providerusage nevererased;validunsolvedstillcounts. Diagnosticsseparate.
+    Userprefersown longchecks: launcher firsttests/sealswith15sprogress,thenstarts
+    onlyonpassedreceipt. No longhashchecks/API/VM/allowanceclaimrunbyassistant.
+    reviewed-all-model720-v16;resume_and_monitor_budget_calibration_720.ps1;
+    optionalprepare-only:prepare_and_monitor_budget_calibration_720.ps1.
+    Doc:docs/all_model720_continuation_20261020.md. Quickofflinechecks authoritative;
+    fullpreservation/hashchecks remain user-run gate. Tier1/Cues remainpaused.
+
+0.89 STEP5 STREAMING FIVE-TURN CONTINUATION PREPARED (2026-10-20; D-154/F-245)
+    User-run exactdiagnostic e8e87...:nonstream360stimeout;streamheaders1.047s,
+    reasoning16.016s,final201.985s,complete224.875s;9797in/2103out. Onepair,
+    no provenload/cause. Userauthorizes streamingcontinuation;assistantpreparesonly.
+    Resume674da5... Step5cal-budget-010 actual5turncheckpoint atAPI14; never
+    importdiagnosticanswer. Preserve31selectedrows/3timeoutNAs then28untouched.
+    AllremainingStep5streaming; othermodels keepoldclient/transport. Same8192gen,
+    context/turn/token/repair/tool/VM limits;360srecoveredcase/300sotherrequests.
+    Separate reasoning/final; parsefinalonly; realusage/DONE/finishrequired;
+    reasoningsubset neverdoublecharged. Partialfailuresretainunknownreservations.
+    Actualwirehashes/chunks/timings retained;publicprose loggingredaction corrected.
+    Userrequiresinfrafailedtime restoredatcampaignANDcase; actualtimehistory stays.
+    Add3669.359scampaign(two failedcontinuations includingoverhead),2659.501scase.
+    Prior1282.063screditedonce. Newcap436951.422scampaign/14741.564scase;
+    prior41521.889+60sreserve leaves395369.533s. Case3941.564spriorleaves10800s
+    minusfreshsetup. Same43turn/909255tokenremaining;450requests/3217485reported/
+    348160unknowncharged,reasoning365666subset; no request/tokenrefund.
+    Valid solved/unsolvedepisodesstillcount. Diagnostics separate. Tier1/Cuespaused.
+    reviewed-step5-stream-v15;resume_and_monitor_budget_calibration_stream.ps1.
+    Doc:docs/step5_streaming_continuation_20261020.md. Offlinechecks/sealreceipt
+    authoritative;noAPI/VM/calibrationclaiminprep. Historic sources/resultsuntouched.
+
+0.88 EXACT FAILED STEP5 TRANSPORT DIAGNOSTIC PREPARED (2026-10-20; D-153/F-244)
+    User-ran v14owner674da5aa2e9b42b9bd2fa379b180de81 failed32/60;cleanup passed.
+    Request10timeout360s;11HTTP200after146.578s;checkpointadvanced4to5turns.
+    Requests12/13timeout360seach. No429/credit/context response. Ledger450requests,
+    3217485reported/348160unknown;reasoning365666subset;elapsed41521.889s.
+    Userrequests EXACTfailedrequest stream/nonstreamscript;DO NOTRUN inprep.
+    Newscript diagnose_and_monitor_step5_exact_transport.ps1 sends2requests only,
+    same12messages/9797tokens/8192gen/temp1/top_p.95;onlystreamflag differs.
+    Restorehistoricallyredactedpublicsystemprose; requireactualwireSHA c762292f...
+    Separate2request/40960token/780s allowance,360sabsoluteeach,0retries;shared3s
+    pacing andcalibrationACTIVE.lock. Calibrationstayspaused;budget/resultsunchanged.
+    Recordheaders/firstSSE/reasoning/finaltimes,finish/usage,partialfailureevidence.
+    Saveexactpermoderequestpayloads/rawproviderJSONorSSE,2MiBbounded;noauthlogs.
+    No returnedcommands executed. NoVM/calibration/APIlaunch inpreparation.
+    Doc:docs/step5_exact_transport_diagnostic_20261020.md. Tier1/Cues paused.
+
+0.87 STEP5 CONTINUATION AFTER USER-RUN TRANSPORT CHECK (2026-10-20; D-152/F-243)
+    Diagnostic fe4f9c8490e940e08553d3ff91614871:8119 inputtokens each;
+    nonstreaming correct12.297s, streaming correct2.016s. Both work inonepair;
+    no proofproviderload/cause/persistentadvantage. Keep nonstreaming unchanged.
+    Userauthorizes prepareonly; NO assistantlaunch. Resume owner7a158... exact
+    fourturncheckpoint; nextAPI10,44turns/978884tokens. Preserve31selectedrows,
+    both archivedtimeoutNAs, then28untouchedslots. Original013NA staysselected.
+    Same360srecoveredcase/300sother requests; retries/pacing/tools/VM unchanged.
+    No newcredit: campaign433282.063s/case12082.063s retainprioramendment once.
+    Carry446requests/3209296reported/286720unknown; reasoning365666 subset.
+    Charge39338.467+60s reserve; campaign393883.596s remain. Case2325.173s
+    priorwall leaves9756.890s beforefreshsetup. Allfailedhistory remains charged.
+    Reviewed-timeout-retry-v14; launcher resume_and_monitor_budget_calibration_timeout_retry.ps1.
+    Doc:docs/timeout_retry_continuation_20261020.md. Tier1/Cues paused.
+    Offlinechecks/sealedreceipt authoritative; noAPI/VM/allowanceclaim inprep.
+
+0.86 STEP5 TRANSPORT DIAGNOSTIC PREPARED, USER RUN ONLY (2026-10-20; F-242)
+    Owner7a158d5d2a7f40bb8800e933f8bcbd0c FAILED: resumedStep5cal-budget-010
+    requests8/9both360stimeout,0newresponses,checkpointstill4turns;cleanup passed.
+    No proofproviderload/networkcause. Ledger446/3209296reported/286720unknown;
+    elapsed39338.467s, amendedcap433282.063s, residual393943.596s.
+    Userrequests neutralprompt-size streaming/nonstreaming comparison, then
+    explicitly saysDO NOTRUN: makePSscript;USERlaunches/monitors/reportsresults.
+    Prepared scripts/diagnose_and_monitor_step5_transport.ps1 and Pythonhelper.
+    Two neutral10message requests exactly8119pinnedinputtokens; originaltask not
+    sent. Same8192gen/temp1/top_p.95, exactStep5;stream flag differs. Fixedorder,
+    onepair cannotprove persistenttransportadvantage,providerload orsolvingcost.
+    Separate2request/40960reported+reservedtoken/780soverall allowance after
+    offlineprep;360sabsolute/request,0retries,shared3spacing,0VM/calibrationresume.
+    Consoleprogress30s;partialtiming/usage/summarysaved. Reinvoke showsreportonly.
+    OfflinePS/Pythonsyntax+tokenmatchingpass;ZERO liveprovider/VM calls in prep.
+    Doc:docs/step5_transport_diagnostic_20261020.md. Tier1/Cues/calibrationpaused.
+
+0.85 PREPARED STEP5 TIMEOUT CHECKPOINT CONTINUATION (2026-10-20; D-151/F-241)
+    Previousowner5ecc31777ca341c3a404615d230150c2 FAILED32/60:26solves,4valid
+    failures,2infraNA. Step5cal-budget-010 fourturns; request4timeout recovered5,
+    requests6/7both300stimeout; retry exhausted. Not evidenceofRAM/boot/ratelimit.
+    Separateuser-requested livehealth: Step5listed/HTTP200/correct2.265s/48tokens;
+    no proofproviderload orlongproduction responsiveness. SandboxDNSfailure retained.
+    Userauthorizes ONE checkpointcontinuation; NO assistantlaunch. Preserveall32
+    originals; select31unchanged, originaltimeoutNA separately; resume4turns then
+    28untouchedslots. Freshworkspace needs nofilerebuild/commandreplay. Rawhistory
+    restorespublicprose redactedbyoldsk-regex; allusage/historyretained.
+    Recoveredcaseonly360srequest, others300; retrycount/backoff/pacingunchanged.
+    Userrestores failedruntime atcaseANDcampaignlevel: explicit+1282.063swall
+    allowance EACH; actualelapsed neverdeleted. Newcampaign433282.063s; case
+    12082.063stotal minusprior1282.063s/recovery. No successfulcase time refund.
+    Carry444requests/3209296reported/245760unknownreserved/365666reasoningsubset;
+    same14430request/67Mtoken ceilings. Charged37852.530+60sreserve leaves
+    395369.533s. Keep48turn/1.1M/8192gen/20480context/2repair/3submissioncaps.
+    Resume44turns/1019844tokens afterfour savedturns; nextAPIsequence8.
+    OriginalNA013retained; completion isnot60validindependentmeasurements.
+    ReuseactualVM/tool/serving/build proofs withtrueidentities; perguestchecks
+    mandatory. OneVMTCG/600stools/isolation/resourcesunchanged;Tier1/Cuespaused.
+    Launcher:scripts/resume_and_monitor_budget_calibration_timeout.ps1.
+    Doc:docs/timeout_resume_continuation_20261020.md;reviewed-timeout-resume-v13.
+    Preparedonly, noAPI/VMlaunch orallowanceclaim; tests/sealreceipt authoritative.
+    Temporaryhandoffreadandremoved; durablefacts retainedabove/inD151/F241.
+
 0.84 UPDATED ACTIVE-RUN HANDOFF / SOURCE PUBLICATION ONLY (2026-10-20; D-150/F-240)
     User cancels stop/restart and cancels newstorageaudit/cleanup. Do neither.
     Currentowner5ecc31777ca341c3a404615d230150c2 is claimed and writingheartbeats,
@@ -121,220 +477,7 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     handoffs. This is an explicit user-authorized exception for temporary handoff
     text only; append-only D/F history and mandatory final prompt stay intact.
 
-BEGIN TEMPORARY SESSION HANDOFF (2026-10-20; refreshed 2026-10-20T09:31:14+05:00)
-READ THIS SECTION, retain durable updates in status/decisions/findings/ideas,
-THEN REMOVE THIS ENTIRE BEGIN/END SECTION. The user explicitly requires one
-updated temporary handoff, never stacked handoffs. Replace it only when another
-handoff is requested. Preserve append-only history and final section24 verbatim.
 
-1. Immediate instructions / current work
-   The user canceled the request to stop/restart the current run. DO NOT stop,
-   restart, replay or reset it. The user then requested an updated handoff,
-   architecture status/findings/decisions/ideas, and a small-source push to main.
-   The user explicitly CANCELED the proposed storage audit/cleanup: do neither.
-   This session only updates documentation and publishes relevant small sources.
-   Keep Tier1 and Cues paused. User runs long VM/API tests and reports results;
-   do not launch/continuously monitor those tests yourself.
-   Check current claim/logs before acting: this snapshot can become stale.
-
-2. Latest operational snapshot: ACTIVE, not the earlier terminal owner
-   Snapshot 2026-10-20T09:31:14+05:00 (Asia/Karachi).
-   Claim status: claimed.
-   Owner: D:\Comsec\Project\data\tier0-budget-calibration\v1\runs\5ecc31777ca341c3a404615d230150c2
-   Supervisor PID23272, workerPID5132 are receipts, not timeless process identity.
-   Local sandbox Get-Process cannot see these host PIDs reliably: an absent PID
-   here is NOT proof of death. Fresh heartbeat/clock files prove current progress.
-   Last stage de4e34de1f3948d4; elapsed charged 26681.796s;
-   remaining cap headroom 405318.204s. Read live RUN_CLOCK.
-   API ledger: 283requests/1865474reported tokens/
-   163840unknown-reserved; reasoning 251586 is a SUBSET.
-   No terminal SUMMARY at this snapshot; empty error logs and fresh heartbeats.
-   Latest continuation starts with22valid outcomes (19solved,3unsolved) plus
-   1original infrastructureNA;37untouched slots remain at its start. Do not call
-   all23 records valid capability outcomes. Read new RESULT_V2 rows for later work.
-   D free~102.98GiB at snapshot, after user freed space.
-
-3. Current launcher, monitoring and the initial silent interval
-   Current launcher:
-     & 'D:\Comsec\Project\scripts\resume_and_monitor_budget_calibration_missing_final.ps1'
-   Since this continuation already owns the claim, repeated launcher invocation
-   MONITORS ONLY, not a fresh campaign. Prefer explicit viewer reattachment:
-     & 'D:\Comsec\Project\scripts\watch_budget_calibration.ps1' -Output 'D:\Comsec\Project\data\tier0-budget-calibration\v1\runs\5ecc31777ca341c3a404615d230150c2'
-   Ctrl+C closes the viewer; bounded supervised workload continues separately.
-   First attempt541013d24c0541bd823cfdaba4cbfd7e failed BEFORE claiming because
-   disk was under16GiB; zeroAPI/VM, allowance unchanged. User freed space and
-   launched current5ecc... using the SAME launcher, which was correct.
-   Supervisor first verified hashes (~2m48s), then spawned worker at09:22PKT.
-   Worker validated saved evidence again BEFORE starting its heartbeat thread.
-   It then began heartbeats and preflight. Long hash-chain verification explains
-   the initial silent window; do not treat it as a new failure or start duplicates.
-   Future observability improvement is an IDEA only; do not edit pinned live code.
-
-4. Most recent fix: optional-reasoning empty length response (D-149/F-239)
-   Previous owner7ac1cb9d04c44ade9cef7d82670d14d9 stopped with23rows:19solves,
-   3validunsolved,1Step5NA. Step5 cal-budget-013 call13 returnedHTTP200,
-   finish_reason=length,contentnull,reasoningpresent,11760prompt+8192completion.
-   Old adapter accepted empty length stops for explicit reasoning effort but
-   missed provider-default optional reasoning. ModelUnavailable classified it
-   as infrastructureNA; the deliberate stop-on-infrastructure rule halted batch.
-   Not RAM/VM boot/rate-limit/episode time/48turn limit. All19952tokens charged.
-   Raw checkpoint12turns/95323tokens already used BOTH format repairs. Corrected
-   handling would have been the THIRD format violation. Preserve originalNA;
-   record that counterfactual separately. NO replay, extra repair, new measured
-   failure imputation, generation-cap increase or lost usage.
-   New missing_final_client.py is a scoped qualified-client copy with one
-   behavior change: permitted optional-reasoning empty length response uses the
-   existing malformed path, charged tokens+turn and bounded2repairs. Reasoning
-   is NEVER parsed/executed as commands. Other protocol/infra errors still stop.
-   Original sources/results/NA and all23row/transcript bytes are retained.
-   Only37untouched slots execute. Batch completion can still contain originalNA;
-   it does not mean60valid measurements or automatic eligibility/adoption.
-   Current review:data/tier0-budget-calibration/reviewed-missing-final-v12.
-   Config f26ad4c4c390216cd9a556abae34652829b50fd53a76a28b83ee337110100ad8.
-   Modules:budget_calibration_missing_final_continuation/runtime/episode.py,
-   missing_final_client.py, test_budget_calibration_missing_final.py.
-   Doc:docs/missing_final_continuation_20261020.md.
-   65offline tests passed, including actual saved response, exact accounting,
-   real agent third-malformed termination,3profiles,23row retention,37slot skip,
-   unchanged settings, one-VM/boot/connection tests, and truthful gate reuse.
-   Python+PowerShell syntax pass. Proof:data/local-unit-checks/
-   MISSING_FINAL_PREPARATION.json. Preparation made ZERO newVM/API calls.
-   Initial carry283requests/1865474reported/163840unknown/251586reasoning subset;
-   time26076.577s+60reviewreserve=26136.577s;405863.423s remaining at launch.
-
-5. Prior fixes and evidence, in order
-   Connection-v10 owner8502466a78714105909a405440d6ea91 retained first Super009
-   9turn solve and resumed Super002 at10turns to13total/solved; no API replay.
-   It reached12valid outcomes (10solves,2unsolved), then fresh Step5cal-budget-005
-   analysis boot panicked: IO-APIC+timer in setup_IO_APIC before model work.
-   Not host_memory_pressure_stop; cleanup passed; Chrome/host-load cause unproven.
-   New APIC policy (reviewed-apic-boot-v11) permits ONE exact-panic cold retry,
-   before readiness and any command, same600s shared boot/lifetime deadlines,
-   after owned process exit/no foreignVM. No noapic/no_timer_check/backend change.
-   Never reboot a snapshot restore, live guest or unrelated/isolation failure.
-   New full-state/isolation/scoring gate PASSED under owner7ac...; current-v12
-   reuses that actual measurement with separate acceptance under new parser ID.
-   Reused600s tool measurement and6serving replies keep original identities too.
-   Every new episode still checks isolation, ELF identity and pristine scoring.
-   Prior real failures: Super016P4rolling_checksum hit48turns (32raw cd-only
-   commands,0submissions,434707tokens/38.9min); GLM010P2decode_compare stopped
-   at13turns on3prose-prefixed replies,2repair cap,0submissions/97742tokens.
-   Later Super018 also reached48turns. Preserve all three valid model failures.
-   Do not selectively replay or tune prompts during this batch.
-   Earlier checkpoint raw messages were recovered from transcript because the
-   old checkpoint saver redacted sk- inside task-independent. Super002 workspace
-   recovery regenerated only Ghidra files and matched full saved output, charged
-   time/tokens/reserves. It was NOT exact RAM recovery; old interruptedNA remains.
-
-6. Calibration allocation, budgets and platform (unchanged)
-   Originalplan:data/tier0-budget-calibration/v1/PLAN.json,
-   hash502513657063bd3f478f7a4b3f2a6bc76d00af4fbe472ff222ab264a86f7a8ea.
-   Buildowner290886571b3340da8df1b0374e18587d:360artifacts/20programs.
-   Four structural presets(secret length,rounds):(6,1),(8,2),(12,4),(16,8),
-   each across5templates. These are NOT validated easy/medium/hard/very-hard labels.
-   Clean60=3models*20programs*1trial. ProposedCues120 needs separate authorization.
-   Models:nvidia/nemotron-3-super-120b-a12b HIGH;z-ai/glm-5.3-flash HIGH;
-   stepfun-ai/step-5-preview provider-default reasoning. Exact sealed profiles bind.
-   Episodes48turns/180min/1.1M reported+unknown tokens;context20480;
-   generation8192INCLUDING reasoning;3submissions/2format repairs;no fallback.
-   Host+guest tools600s; scorer20s,target5s. Requests300s,max4retries afterfirst,
-   timeout retry<=1, connection retries<=2 WITHINsame4. HTTP429/500/502/503/504;
-   RemoteDisconnected/ConnectionReset/Aborted/BrokenPipe. Wait15/30/60/120s,
-   max300s total backoff; original episode/campaign clocks and tokens still bind.
-   Shared3s monotonic spacing AFTER everyattempt/retry/model switch,~20RPM.
-   User-supplied40RPM operating assumption is not proof of unlimited daily quota.
-   No other provider-key traffic. Campaign120h/432000s,14430requests,67Mtokens;
-   prior time, requests, unknown reserves always carry forward; NO reset/refund.
-   One live QEMU, TCGsingle-thread. Analysis4GiB/oracle1GiB sequential full-RAM
-   savevm/loadvm to host-private qcow2; close one role fully before opening other.
-   InstalledWHPX blocks full register/RAM snapshot support; original simultaneous
-   4+1GiB pair caused critical memory pressure on16GiB host. Isolation unchanged.
-   VMCPU/lifetime11700s; need11730s campaign headroom before a case.
-   Disk16GiBstartup/10GiBpercase. Below6GiBRAM is advisory; physicalORcommit
-   below256MiB for5s stops owned tree. Do not silently waive resource guards.
-   Runtime:D:\Orca\home\workspaces\Project\Comsec-Project (read-only qualified code).
-   Python:D:\Comsec\Project\.venv\Scripts\python.exe;QEMU:D:\qemu.
-   Canonicalbases:BASE-analysis/oracle.json under data/tier0-high-qualification/
-   diagnostics/recovered-metadata-v1. Canonical richv3 assets/current-assets under
-   data/nim-local-linux/paper-rich-v3. Exact downloads/tools remain required.
-   TCGsnapshotdiagnostic01a64c8cfee844c19d72e7cf409bd3bf passed547.875s,
-   Ghidra190.391s baseline. Historical intermittent Java/TCG instability NOT fixed.
-   Live600s tool gate passed both245s probes in ownerb7c5...; no repeat needed.
-
-7. Study scope, reviews, statistics and what remains
-   Project:Do False Clues Fool AI Reverse-Engineering Agents? Accepted-input Linux
-   CrackMes,4cuefamilies(names/messages/algorithm/runtime),controlled cue variants.
-   Revised mappings, binary gates and100-case affected VM integration completed.
-   Original non-author AI reviews and dispositions/provenance stay distinct;
-   never relabel revise as approve or claim this author chat is a blinded reviewer.
-   AlgorithmtraprateNA(no defensible finite wrong-input trap); algorithm success
-   comparisons remain. Names/messages conclusions limited to concrete specimens.
-   EarlierSuper/GLMHIGH clean screening measured; Step5old5/5 wasOLDsettings,
-   transferred qualification an explicit assumption/waiver, not fabricated measured
-   current-settings5/5. Current difficulty calibration does not erase that caveat.
-   Statsrepair:f97272888f5d43cdbf8de1a70ce3d12d under tier0-statistical-repair.
-   BoundedKL-Chernoff, Bonferroni namedDP12/dLie12/directdifference18/honestname3
-   families; independent unit=program, paired repetitions averaged withinprogram.
-   Coverage validated; original fine-ranking/power/precision goals NOT met within
-   tested affordable sizes. Exploratory claims only. Read tier1 readiness docs.
-   OriginalTier1freeze:data/tier1-freeze/exploratory-v1/FREEZE.json,
-   SHAd4666826500455c4b3c0db0a80fc3ed9801981e78da249df277bec19d7702a6d.
-   900episodes=3models*15programs*10conditions*2trials;270artifacts. Original
-   corpus6char/1round throughout, not4established difficulty levels. Seeds disjoint.
-   Historical freeze immutable; new findings/budgets/backend/difficulty need new
-   prospective decision/freeze, never overwrite old assets/results/settings.
-   AfterClean: audit outcomes, NA, truncation, turn/time/token/context/rate/tool
-   pressure bymodel/template/preset; do not call completion allsolved/eligible.
-   Choose practical shared budgets and empirical difficulty from evidence.
-   Separately predeclare and authorize misleading+neutral cue calibration to test
-   extra effort. Revisit futureTier1allocation/roster/ceiling/sensitivity/sizing,
-   then freeze allsettings/assets/hypotheses/analysis/allocation/budgets/stopping.
-   Fresh concrete provider workload/quota authorization and final preflight before
-   anyTier1launch. User forbids launching now. Tier2extendsTier1, never erases it.
-
-8. Storage, Git and publication rules
-   NO NEW STORAGE AUDIT/CLEANUP: user canceled it in latest instruction.
-   Protect activeowner, liveimages, pinned historicalsources/images/seals, ledger,
-   allowance/pacing, exact environments/distributions/tokenizers,smallELFs/seeds/
-   hashes/reviews/configs/rawAPI/transcripts/checkpoints/results. Hosted results
-   cannot be recreated faithfully by rerunning; recipes alone need exact downloads.
-   Priorrootaudit201808files/~19.05GiBlogical retired6exactreconstructable copies,
-   1.283GiB, protected27641historicalpaths+activeowner;3nonmatchingimages kept.
-   Receipts:data/storage-audit/root-20261020;docstorage_audit_20261020.md.
-   Retain all prior reconstruction/restore inputs under data/storage-retirement-
-   20261019 and storage-audit/nim-local-linux*retirement* namespaces.
-   Four older stopped qcow2files were verified-restored before originals removed;
-   KEEP data/storage-archive/stopped-calibration-snapshots-20261019/blocks.bin
-   ANDMANIFEST.json. checkpoint_archive.py verifies exact archived bytes without
-   rewriting seals; --restore refuses existing output. Not a disposable cache.
-   Latest stoppedStep5analysis/oracle snapshots were NTFS-compressed in place,
-   exact SHA256 preserved. Receipts:data/storage-audit/
-   stopped-step5-snapshot-compression-20261020. No files deleted in latestfix.
-   main previously pushed e422b33 then06a57a6. CurrentAPIC/missingfinal source
-   forks/docs/tests+thishandoff require current small-source publication; check
-   gitlog/origin for actual result. Never forcepush/reset/check out pinned files.
-   Only relevant small text sources/docs/configs/tests; max1MiB/file,10MiBbatch.
-   Exclude data/images/qcow2/archives/caches/PDFs/credentials. Git is NOT backup
-   of ignored research data. Publisher -CheckOnly is read-only; do not overwrite
-   old publication receipts, keep a new dated receipt for this push.
-
-9. User workflow/permissions and next-session startup
-   WindowsPowerShell,workspaceD:\Comsec\Project,timezoneAsia/Karachi.
-   Concise causes/fixes and exact PS commands. VM/model work sequential; user
-   runs longtests, no scheduledautomation and no continuous assistant monitoring.
-   Do NOT launch/spawn/resume/delegate/trigger ANY AI agents or subagents.
-   If user later explicitly requests delegation, explain provider/model,number,
-   scope,whyneeded and substantial extra token/usage cost; ask and WAIT for a
-   further affirmative confirmation. No implied permission from skill approval.
-   Before optionalskill: name exactskill,purpose,benefit,askpermission andwait.
-   Newprompt approval required separately for inferya-design,agent-skills,fallow,
-   context7,graphify,21st-ui; no silent setup,MCPconnections,paidgeneration/publishing.
-   Higher-priority mandatoryskills explained as such; systematic-debugging used
-   for recentfailures. User requested no anti-slop use for this investigation.
-   Newsession: readarchitecture+thishandoff, inspectliveclaim/logs, then REMOVE
-   thiswholetemporarysection after retainingdurablefacts. Do not restart a run
-   merelybecause a newchat began. User canceled stop/restart and storagecleanup.
-END TEMPORARY SESSION HANDOFF
 
 0.79 REVIEWED CONNECTION RETRIES / CHECKPOINT RECOVERY (2026-10-19; D-145/F-235)
     b7c5cf72ed0641edb8d5f932f4f53604 retained first Super solve (cal-budget-009,
@@ -7932,6 +8075,242 @@ D-150 | 2026-10-20 | User/Codex | updated handoff/source publication only
   No AI delegation without explicitrequest, disclosed extrausage/scope and fresh
   affirmativeconfirmation. Optional/consolidated skill permissions stay explicit.
 
+D-151 | 2026-10-20 | User/Codex | scoped timeout checkpoint/time allowance amendment
+  Userauthorizes prepareonly, resumeexactfourturn Step5timeoutcheckpoint and
+  remaining28slots; no assistantlaunch. Preserveall32originals,select31oldrows
+  andamendedretry regardlessoutcome,originalNA separate. No provider/toolreplay.
+  Recoveredcaseonly360srequest; retrycounts unchanged. Explicittimecredit1282.063s
+  atcaseANDcampaignlevel extendsceilings, nevererasesactualusage. No token/request
+  refund, successfulcase time refund or automaticrepeat. Freshsettings/source/
+  assignmentidentities disclosepost-resultamendment; allisolation/gates retained.
+  OriginalNA013remains, no60validmeasurements/eligibility/Tier1claim. See0.85/doc.
+
+D-152 | 2026-10-20 | User/Codex | same-settings explicit second checkpoint continuation
+  Userrequests prepareonly following successfulneutraltransportpair. Retain
+  nonstreaming/360srecoveredcase andallremainingbudgets. No newfailed-runtime
+  credit; prior1282.063s amendmentretainedonce. Preserveboth timeoutNAattempts,
+ 31selectedrows andrawfourturnhistory; nextAPI10 then28untouchedslots.
+  Newsealedv14sources separate; v13andallhistoricalowners remainunchanged.
+  Userlaunches/monitors; noassistantAPI/VM/calibrationlaunch. See0.87/F-243.
+
+D-153 | 2026-10-20 | User/Codex | exact-request transport diagnosis; prepareonly
+  Afterv14failed,userauthorizes2exactfailedrequest transportattempts byUSERonly.
+  Keepcalibrationpaused,remainingbudgetandallresultshistoryunchanged. Separate
+  boundeddiagnosticallowance;noautomaticresume/fix. Onlystreamflag differs;
+  recordfirstreasoning/finaltiming. Publicprose restoration verifiedbyactualwirehash.
+
+D-154 | 2026-10-20 | User/Codex | Step5 streaming plus infrastructure time restoration
+  Useracceptsexact-request streamingevidence; preparecontinuationfromactual5turns,
+  keepdiagnosticanswerseparate. ScopedStep5streaming;othersunchanged. Userclarifies
+  actualinfrafailedruns/episodesmustnotconsumetimeallowances; addexplicitcredits,
+  retaintrueelapsed/usage. Additionalcampaign3669.359s/case2659.501s, priorcredit
+  countedonce;validmodelunsolvedstillcharged. NoAPIrequest/tokenrefund. Prepareonly,
+  userlaunchesandmonitors;noTier1. Newv15anddocs/tests,separatefromsealedhistory.
+
+D-155 | 2026-10-20 | User/Codex | common720s request cap, restored infrastructure time
+  Userchooseslongerpre-Tier1calibrationwaits ratherthanskipcurrenttimeoutcase.
+  Prepareall3models720s, five-turncheckpointcontinuation,retainallresults/usage;
+  restorelatestfailedruntimeatcampaignANDcasewithoutduplicatepastcredits.
+  Userlaunches/monitors,includinglongofflineverification. Noassistantlaunch;
+  noautomaticfailure-to-valid-unsolvedconversion. Newv16 separatefromsealedhistory.
+
+D-156 | 2026-10-21 | User/Codex | safe pre-load greeting recovery; no deliberate live faults
+  Userauthorizespracticalretry/loggingfixandcontinuation,allresults/budgetretained,
+  failedtimecredited. ThenexplicitlyrejectsdeliberatelyfailingaliveVM:removeproposal,
+  no injectedlivefault/extralivepreflight. Offlinefixturesonly. Onepreloadretry
+  retainsstateandforbidsreplayafterloadstarted. Preserve33rows,27pendingGLMfirst.
+  Creditonlyfailedtransitionwindow412.282scampaign;individualclockneverstarted,
+  preservefull3h/48turn/1.1Mwithoutovercredit. Userruns/monitorslongchecks/workload.
+
+D-157 | 2026-10-21 | Codex/User | prospective Super3.5 pilot substitution
+      User authorized new-model structured validation and preparation only.
+      Replace unfinished Super slots with nvidia/nemotron-3.5-super-vl-120b-a12b,
+      keep11 old-Super records unchanged and version-separated. Same binaries,
+      seeds, prompts,48turns/1.1Mtokens/10800s,8192 generation,20480context,
+     720s requests, nonstreaming Super, existing restore retry. Pin a new NVIDIA
+      tokenizer revision1f8953f7f0935358e3605150d22bc15df062061c; no remote code.
+      Retain37 selected rows plus archived zero-turn404 (38 originals), leaving
+     23 slots,9 new-Super. Two serialization probes before guests; don't reuse
+      old-Super serving evidence. Refund actual failed interval349.938s total
+      and15.688s individual once; full individual cap restored without inflation.
+      No request/token refunds, no Tier1/Cues authorization, no automatic pooling
+      or assumption old Super qualification applies to3.5. Review new coverage
+      and censoring before Tier1. User owns all long preparation monitoring.
+
+D-158 | 2026-10-21 | User/Codex | explicit Super3->3.5 performance assumption
+      User directs that old Super Tier0 calibration be carried forward for3.5
+      planning under an explicitly stated performance-equivalence assumption.
+      Supersedes D-157's no-pooling rule only for clearly labeled assumption-based
+      resource summaries. Raw exact-model records remain unchanged. Equivalence
+      is not empirically validated; do not claim measured equal capability or
+      label the old11 Super outcomes as3.5. Completed Tier0 used3; remaining9
+      Super pilot slots use3.5. Intended future Super target is3.5, but frozen
+      Tier1 requires its own prospective model/config review and launch approval.
+      Treat NVIDIA NIM route/catalog drift as a continuity limitation;404 seen
+      for two accounts,3.5 works. No official retirement or permanent forced
+      replacement was established; describe this as the chosen practical path.
+
+D-159 | 2026-10-21 | User/Codex | deferred360s/3-retry request policy
+      User requests next-revision evaluation after an infrastructure stop or for
+      future runs, potentially Tier1. Recommend360s requests and3 retries (4total),
+      15/30/60s bounded backoff, shared3s pacing, concurrency1, original time/token/
+      request admission and unknown-usage reservations. Keep malformed-completion
+      corrections separate (2per episode); no retries of commands or valid failed
+      episodes. Candidate, not proven optimal. Active v18/720s policy untouched;
+      no automatic launch/continuation/Tier1 authorization. Saved proposal:
+      data/tier0-budget-calibration/proposed-request-policy360-v1.json.
+      Next revision should avoid duplicate verification within one launch, emit
+      immediate stage/heartbeat progress, preserve integrity checks and existing
+      one-active-VM parking/memory limits. No active source edits authorized here.
+
+D-160 | 2026-10-21 | Explicit user request | future budget-bounded format repair
+      Replace the independent2-corrections-per-episode stop prospectively for
+      future scaffold settings/runs. Every malformed response and correction
+      response consumes one existing model turn and actual/reserved usage/time;
+      continue only while the original turn/wall/token limits permit. Use shared
+      fixed sanitized parser/schema feedback asking for the same intended command,
+      no semantic assistance, guessed argument rewriting or malformed execution.
+      Apply uniformly across all models/conditions; keep raw traces, format counts,
+      strict validation and one-active-VM parking/memory limits. This supersedes
+      the future two-correction portion of D-118/D-133/D-159, not existing sealed
+      workloads. Version, validate and prospectively review affected plans before
+      use; current v18 sources/settings are untouched and remain2corrections.
+      After all60 finish and terminal cleanup/accounting review, prepare separate
+      diagnostics for confirmed early format-cap stops (GLMcal010 andStep5cal004)
+      plus separately review related Step5cal013 legacy empty-final infrastructure
+      stop. Re-scan final results for additional qualifying cases. Preserve every
+      original outcome/cost; no selective replacement in the original60, automatic
+      validity change, ledger reset, credit of valid failed episodes or launch.
+      Issue a separate finite diagnostic allowance/identities with affected
+      settings recorded when preparing later. No additional tasks/agents/scheduler
+      or Tier1 launch authorized. Only documentation/audit was requested here.
+
+D-161 | 2026-10-21 | User-authorized check/documentation | state-aware retry design
+      Retain720s absolute generation cap within episode/campaign deadlines;
+      supersede D-159 blanket360s/extra-timeout-retry recommendation. Instrument
+      DNS/connect/TLS/submission/headers/firstmeaningfultoken/continuedgeneration
+      phases. Confirmed transient failure before ANY request bytes permits prompt
+      bounded retry; certificate/auth/config errors stop. Post-send silence is
+      UNKNOWN, never automatically “request lost.” Connection to gateway is not
+      worker acceptance.202job polling only after actual hosted pending-ID flow
+      validated; do not invent/correlate client UUID as provider job ticket.
+      Prefer separately measured streaming amendment and inactivity timer with
+      absolute720s unchanged; numeric connect/idle thresholds require evidence.
+      SSEheartbeats are not reasoning progress; meaningful deltas establish some
+      generation but do not allow endless deadline extension. Current nonstream
+      handling cannot distinguish queue/slowgeneration/lostresponse. Existing
+      finite transient retry/Retry-After/pacing baseline retained; more retries
+      require new bounded reviewed evidence. All attempts/reservations/time charged.
+      Completed empty-length output uses D-160 future format handling, not provider
+      retry. KeeponeactiveVM/parking/resources, no automatic dual-key hedging,
+      helpers/sidecars or runtime changes. Faster verification/immediateprogress
+      design remains prospective with integrity/memory validation. No launch.
+
+D-162 | 2026-10-21 | Explicit user direction | prospective540s request timeout
+      User selects540s instead of earlier360s proposal orD-161prospective720s.
+      Apply only in next reviewed/versioned continuation or future run; active
+      calibration stays720s and unchanged. Retain earlier prospective max3retries
+      (4attempts total),finite15/30/60sbackoff and shared3spacing,all attempts fit
+      original episode/campaign/token/request limits. No launch or runtime patch.
+      Longest observed completion504.86s had finish length/no final; do not call
+      it a usable answer or claim540s guarantees recovery. Preserve D-161phase/
+      unknown-delivery/polling safeguards, D-160futureformatcorrections, and existing
+      oneactiveVM/parking/memory protections. Implement/validate before new launch;
+      no automatic Tier1 amendment. Recorded proposed-request-policy540-v1.json.
+
+D-163 | 2026-10-21 | Explicit user direction | five post60 diagnostic reruns
+      Original Clean completed60/60 with52solved/7false/1NA and clean shutdown.
+      Prepare separate originalep3(GLMcal010),42(Step5cal004),56(Super3.5cal010),
+      57(GLMcal006), and related originalep23(Step5cal013 legacyempty-finalNA).
+      Preserve original rows/costs/remaining allowance. Fresh turn1, same original
+      tasks/binaries/variants/seeds, new diagnostic result identities; never
+      selectively replace failures in original60. Three ordinary48turn failures
+      excluded. New HOME:data/post60-format-diagnostics/v1.
+      Implement D-160corrections within existing48turn/10800s/1.1Mtoken/3submission
+      caps: max_format_repairs48 prevents independent cutoff before turncap;
+      every malformed/completion/correction consumes turns/tokens, fixed syntax
+      feedback only, valid final commands alone execute. Generation8192/context
+      20480 unchanged. D-162540s perattempt, max3transient retries/4attempts,
+      15/30/60sbackoff/3spacing, original time/token admission and unknownreserve.
+      No permanent404 retry, dualkey hedging, new prompt hints or providerpolling.
+      Step5 streaming;GLM/Super3.5 nonstreaming as existing qualified revision.
+      New bounded separate allowance20h/984attempts/6Mreported+unknownreserved
+      tokens, all usage charged; not forecast and no originalbudget reissue.
+      Claim once; infrastructure stop requires review, no automatic replay.
+      Six serving probes before guests; reuse unchanged measured VM/tool gates,
+      retain eachcase isolation/target/pristine scoring. Same oneactiveVM parking,
+      memory guards and bounded restore retry; no deliberate failure injection.
+      Full historical integrity once in worker before API/VM, heartbeat before
+      verification with hash byte/file progress. Deduplicate unchanged content
+      reads only within that verification stage; no persisted trustcache.
+      New runner passes16offline checks; no lengthy hash/API/VM launch byCodex.
+      User-run PS:scripts/run_and_monitor_post60_format_diagnostics.ps1.
+      Both repair and transport policy differ: exploratory scaffold diagnosis,
+      not isolated causal effect. After reruns review validated scaffold/final
+      budgets/infrastructure errors before separate Tier1 launch; valid failures
+      need not become solves. No automatic settings adoption or Tier1/Cues.
+      Details:docs/post60_format_diagnostics_20261021.md.
+
+D-164 | 2026-10-21 | Explicit user direction | future episode evidence retention
+      Retention follows actual stop cause/recovery need, not completed/failed
+      status labels. Active/interrupted episodes keep consistent snapshots and
+      checkpoints for exact resume. Unexpected premature/unknown/infra failures
+      retain available snapshots and full evidence until reviewed disposition,
+      including cases runner calls completed; reaching48turns does not override
+      an unresolved infrastructure error. Known early failures under recovery
+      review also retain state until no longer needed.
+      Successful episodes and valid failures exhausting allowed turn/time/token
+      budgets need compact reproducibility/audit bundles, not permanent percase
+      VM snapshots, after validated finalization and no unresolved dependencies.
+      Preserve transcripts/fittedrequests/replies/reasoningusage/toolcommandsand
+      outputs/results/termination/checkpointmetadata/budgets/taskbinaries/hashes/
+      seeds/sourceconfigs/modelsoftwareversions/buildrecipes/isolation evidence
+      and referenced artifacts needed for reconstruction or audit.
+      Retain one verified shared base per distinct required role/version plus
+      recipe/dependencies; no extra guest/memory or parking changes. Before
+      snapshot retirement verify bundle and record snapshot hash, reason, bundle
+      identity and loss of exact VM-state resume. Historical seals stay intact;
+      introduce versioned retirement/verification policy, never silently ignore
+      missing pinned content or substitute a hash for deleted bytes. Future
+      startup checks cover compact bundles/shared bases/needed snapshots, avoiding
+      retired historical VM images. This logs a future requirement only: no
+      deletion, archive relocation, runtime patch, manifest amendment or workload
+      launch in this turn. Details:docs/future_episode_retention.md.
+
+D-165 | 2026-10-22 | Explicit user direction | freeze calibrated Tier1 revision
+      Preserve originalv1freeze and unfrozen600Kproposal. Newcalibrated-v3 uses
+      same900evaluationcells/scientificdesign/binaries/seeds/relativeorder/analysis,
+      newSuper3.5andtested48turn/10800s/1.1Mtoken/8192output/20480context limits.
+      Correctionswithinallcaps,540sperattempt/max3transient retries,Step5streaming,
+      existingoneactiveVMparking/tool600/restore/memoryguards. No Tier1launch.
+      OldNIMSuper3generation404for2accounts despite listing motivated practical
+      substitution; cannot repair providerdeployment. Retirement,permanence and
+      universal lackofalternatives unconfirmed. Earlier accepted performance
+      transfer assumption is historical and superseded by latest userpreference:
+      no3/3.5performanceequivalence assumption/claim. Direct3.5pilot evidence
+      supports resourceplanning. Preserve version-specific observations.
+      Increasedlimits follow expandedcalibration: successfulStep547turns and
+      prematuretwo-repaircutoff. Acceptvalidfrozenbudgetfailures; no ongoing
+      selectiveprompt/reasoning/outputtuning. Current33truncatedresponses do not
+      prove8192neverbinds; no output16K/mediumreasoning testadopted.
+      Revisedworstcaseplan3105h/174960attempts/1034236800tokens over90fixed10cell
+      slices. Planningonly,zerospendauthorized. Old600h bound not worstcasevalid
+      for3hcasecap; beforeexecutionreconcilepracticaltotalbudget/sampling.
+      Offlinefullparentintegrity/candidate/source/evidence/900allocation/tokenizer/
+      testgate beforeseal. Longstepuser-runPS,noliveVM/APIorTier1workload.
+      Afteractualseal updatearchitecture/status/findings/ideas/onehandoff,then
+      pushonlyrelevantsmallacademic/reprofilesmain;thenreadonlystorageaudit and
+      concise recommendations. Cleanuprequiresuserauthorization afteraudit.
+      Details:docs/tier1_calibrated_freeze_20261022.md.
+
+D-166 | 2026-10-22 | User/Codex | sealed revision then publication then audit
+      After actual calibrated-v3 seal: update living status/findings/decisions/
+      ideas and one temporary handoff; push only relevant small academic/repro
+      sources/tests/configs/docs to main. Then perform read-only storageaudit
+      and give concise recommendations. No cleanup until user authorization.
+      Freeze is not Tier1 runtime/provider expenditure authorization. Preserve
+      oldseals/rawresults/exactmodelIDs; no3/3.5equivalence assumption.
+
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -12288,6 +12667,232 @@ F-240 | 2026-10-20 | Codex | related:D-150
   Dfree~102.98GiBafterusercleanup. This session runs no newaudit/cleanup.
   Read currentlogs forlateractivity; snapshot isnot terminalcompletion evidence.
 
+F-241 | 2026-10-20 | Codex | related:D-151
+  Saved32records26solves/4validfailures/2NA. LatestStep5cal-budget-010 fourturns,
+  1282.063s/18716reported/61440unknownreserved,7requests; three300stimeouts,
+  firstrecovered, finaltwoexhaustedretry. NoHTTPresponse; load/networkunresolved.
+  Rawten-message transcript matchescheckpoint afterknownredaction; exactfour
+  commands stateless/read-only, no persistentfilesneeded. Currentledger444/
+  3209296reported/245760unknown/365666reasoningsubset,elapsed37852.530s.
+  FreshseparateNVIDIAprobe listedStep5andreturned391 in2.265s/48tokens. Earlier
+  restrictedDNSdiagnosticretainedseparately, no calibrationledgerchange.
+  Preparednewsealedcontinuation underuserauthority; noactualrun/gatepassinvented.
+  Exactofflineverification andsourcepins savedwithv13;longworkleftforuser.
+
+F-242 | 2026-10-20 | Codex | related:D-151/Step5 timeout retry diagnostic
+  Savedowner7a158... confirms2new360stimeouts,0newresponses/solves,4turncheckpoint
+  preserved. Requestsettingsmatcholdnonstream8192 profile,10messages/20971chars;
+  timeoutincrease didnotrecover response. OriginalNAandallpreviousrowsretained.
+  Userrequested2mode diagnostic butrevokedassistantlaunchbeforeanyprovidercall.
+  User-runscriptprepared withneutral10message context: pinnedcounter8119tokens
+  forbothreferenceanddiagnostic,delta0. No taskcontent sent. Syntax/localprompt
+  checks only; no inferredtransportwinner or newactualNVIDIAmeasurement.
+  Source/doc/scriptpathsandbudgetin0.86; existingcalibrationallowance unchanged.
+
+F-243 | 2026-10-20 | Codex | related:D-152/transport result and checkpoint continuation
+  User-runneutral8119-tokenpair returnedcorrect:nonstream12.297s/stream2.016s.
+  This supportsavailability atthattime, notloadattribution orstreamingchange.
+  Currentownerreceived0newresponses; rawfourturnhistory/counters verified.
+  Explicitsecondcontinuation retainsallactualtime/usage; zero newallowance.
+  Campaignremaining393883.596s after60sreserve; episode44turns/978884tokens,
+  9756.890s beforefreshrecovery. Existing360snonstreamtransportunchanged.
+  All31selectedrows/botharchivedtimeoutNAs copiedwithhashchecks. Preparedonly;
+  offlinechecks/sealreceipt authoritative. No liveVM/API/claim inpreparation.
+
+F-244 | 2026-10-20 | Codex | related:D-153/latest actual Step5 timeout pattern
+  V14request10timedoutbutidentical11returned75outputtokensafter146.578s.
+  Request12with9797inputtokensand13retryboth360stimeout. Checkpointnow5turns;
+  neitherfixedsecond/thirdturnlimit nor429/credit/context rejection established.
+  Latestcampaign450requests/3217485reported/348160unknown;remaining391760.174s.
+  Exactdiagnosticprepared,notrun. Payloadlogredactedtask-independent;restoration
+  matchespretransportmessagewireSHA c762292fb5f19ba4feb83e52c3e016b020da15d26c4d564f974237966d516565.
+  Userlaunches2requestseparatebudgetpair;calibrationpaused,noautomaticchanges.
+
+F-245 | 2026-10-20 | Codex | related:D-154/stream parser and allowance evidence
+  Exactstreamreturnedreasoningandfinal JSON; providerreportedreasoningsubset0
+  despitevisibletext. Recordthatdiscrepancy;completion2103tokenschargedonce.
+  Recorded SSE changescreatedtimestamp acrosschunks;stablemodel/requestid retained.
+  Offlineparserreplayusesrecordedchunks only, notliveprovider orcalibrationadvance.
+  Original4+latest1command readonly/stateless; five-turnrawcheckpointsha/counters
+  checked. Recovery43turns/909255tokens; diagnosticanswerneverenterscheckpoint.
+  User-requestedcreditsretainelapsed: campaignactualdelta41521.889-37852.530=
+  3669.359snewcredit; case3941.564-1282.063=2659.501snewcredit. Caps now
+  436951.422s/14741.564s; new60sreserve leaves395369.533scampaign/10800scase
+  beforefreshrecovery. Actualtokens/unknownreservations preserved; noreset.
+  NewStep5streamclientseparatesreasoning/actions,requiresusage/finish/DONE;
+  alloldversionsimmutable. Tests/sealreceipt authoritative. Preparedonly.
+
+F-246 | 2026-10-20 | Codex | related:D-155/common720 calibration continuation
+  V15requests14/15timeout360s withpartialreasoning,no newfinal/turn. Actualraw
+  five-turnconversationstillidenticaltopriorcheckpoint. Actualpayloadvsdiagnostic
+  differedonlybudget-snapshotnumbers; same9797inputtoken count/settings/feedback.
+  Campaignlatest43279.764-41521.889=1757.875snewtimecredit;case4972.549-
+  3941.564=1030.985snewcredit. Caps438709.297s/15772.549s;fullactualhistoryretained.
+  NextAPI16,43turns/868295tokens;unknowncase204800/campaign389120retained.
+  Versioned720retrywrapperkeepsone timeoutretry/existingbackoff/pacing; all3
+  actualadapter socketpathscheckedoffline, case/campaigndeadlineclamp retained.
+  Newlaunchershandlongtests/hashverificationtouserwithstageprogress;noAPI/VM
+  inpreparation. Fullcopy/hashchecksareuser-rungates,notclaimeddoneinthisturn.
+
+F-247 | 2026-10-21 | Codex | related:D-156/GLM startup failure and recovery scope
+  V16cal010solved22turns/cal003solved11turns;all33recordsretained. NextGLMcal007
+  connectedQMPbutnogreeting120s,failedstartup128.094s beforeAPI/modelcheckpoint.
+  Fourotherrestoresready1.797–11.266s;underlyingQEMUstallcausenotestablished.
+  Quickofflineboundarychecksverifyonepreloadretry,cleanup/foreignVM/deadline
+  guards,nomutationreplay,handlesclosedonconstructfailure. No deliberatelivefaults.
+  Newcampaigncap439121.579 after412.282scredit;remaining391179.877safter60sreserve.
+  Individualcaseunstarted/full10800s;481requests/3460727reported/409600unknown
+  charged. User-rungatescompletepreservation/hashchecks;noassistantliveexecution.
+
+F-248 | 2026-10-21 | Codex | Super3.5 availability/schema/tokenizer evidence
+      Original Super route returned404 function-not-found for two accounts;
+      model-list200 does not prove generation available. Official docs still
+      describe old model; no confirmed hosted retirement/replacement notice.
+      New3.5 neutral structured request returned200 in0.953s using exact old
+      response_format/JSON schema,8192max_tokens,high reasoning,template kwargs,
+      temperature/top_p/seed/nonstreaming options. Separate final JSON passed;
+      provider usage150total/83reasoning; separate diagnostic allowance only.
+      Public NVIDIA pinned tokenizer/template counts47prompt tokens, same as
+      server; original model tokenizer not silently reused. Source/receipts:
+      data/nemotron-endpoint-diagnostic-20261021/super35-structured.json,
+      data/nemotron-super35-tokenizer/, reviewed-super35-v18 preparation sources,
+      docs/super35_continuation_20261021.md. Long checks and live serving gates
+      intentionally user-run; no calibration or guest launched during this work.
+
+F-249 | 2026-10-21 | User/Codex | assumption disclosure and episode38 restart
+      Episode38 recorded zero completed turns before first-request404. Its
+      replacement therefore starts at turn1 using3.5 with full restored episode
+      allowance. Preserve old attempt as infrastructure evidence. User accepts
+      an untested performance-transfer assumption for planning, not a measured
+      equivalence. New docs/plan/diagnostics disclose this assumption and provider
+      continuity limitation; actual model IDs remain available. No calibration,
+      VM or Tier1 launch performed. Full hash/copy checks remain user-run.
+
+F-250 | 2026-10-21 | Codex | long Step5 completions and episode42 format stop
+      Verified old Step5 requests16/20:390.954s/504.86s,finish length,8192output
+      tokens,zero final text. Next requests17/21 recovered format; episode solved
+      in22turns. This differs from transport retry and does not automatically
+      stop campaign. v18 episode42 Step5cal004 stopped model_format_error_limit:
+      turns1/3 added undeclared turns fields,turns2/4 corrected,turn5 emitted two
+      JSON objects. Third malformed answer exceeded2 cumulative corrections.
+      Valid failed result,5model turns,2executed commands,57.563s,noinfraerror.
+      Campaign continued through46records. Retrospective across503completed
+      task responses/10original run logs, including reused history: longest valid
+      Super3~171s,Super3.5~74s,Step5~219s,GLM~194s at that snapshot. None valid
+      exceeded300s; absence does not prove shorter-timeout retries always work.
+      Details:docs/proposed_timeout360_policy_20261021.md. No active run change.
+
+F-251 | 2026-10-21 | Codex | deduplicated format-limit review through48records
+      Read selected results and older original run logs/transcripts; repeated
+      copies of06b26b54483a9551 across9runs are one logical result. Confirmed:
+      GLM5.3Flash cal-budget-010,13turns,third malformed response with prose outside
+      JSON; original completion3 in8502466a78714105909a405440d6ea91.
+      Step5cal-budget-004,c349a9c5b8da5e21,episode42,5turns:extra turns fields
+      onturns1/3,corrected2/4,then2JSONobjects onturn5; format cap exceeded.
+      Both retain model_format_error_limit/false and qualify for separate later
+      scaffold diagnostics under D-160. RelatedStep5cal013,c80e68ad8b049c14:
+      malformed request3/8,then request13 finish length8192/emptyfinal; old adapter
+      returnedinfraNA before a third response entered the harness.12recordedturns,
+      original completion23; review separately without retroactive relabelling.
+      Three other valid failed selected episodes (oldSupercal016/018/020) reached
+     48turns and were not early format-cap stops. They are not in this targeted
+      redo list. Confirmed/related candidates, original result hashes and selected
+      coverage saved in data/local-unit-checks/format-policy-document-review/
+      post60_diagnostic_candidates.json. Snapshot48/60; not a final manifest.
+      Final rescan after60 is mandatory. No requests/VMs/active runtime changes.
+
+F-252 | 2026-10-21 | Codex | bounded hosted3.5 polling test and idle-path docs
+      Usedbackupkey only for isolated diagnostic, no calibration change:POST
+      /v1/chat/completions,neutralarithmetic,256max,NVCF-POLL-SECONDS:0 returned
+     200 in1.250s,391answer,132total/96reasoning tokens,Nvcf-Status fulfilled,
+      providerNvcf-Reqid. ClientX-Request-Id was separatecorrelation,not jobticket.
+      No202observed. GETintegrate.api.nvidia.com/v1/status/{actualinvocationID}
+      returned404plaintext0.172s;GETapi.nvcf.nvidia.com/v2/nvcf/pexec/status/{id}
+      returned404JSON0.797s. Completed invocation may not remainpollable; this
+      doesnot prove pending202unsupported.202/status recovery not validated for
+      thisroute; don't build assumedasyncfallback. EvidenceJSON under data/
+      nemotron-async-polling-diagnostic-20261021;1generation,2GETs,0retries/VMs.
+      Official3.5reference advertises202pending; genericcatalog/NVCFstatus docs
+      don't establish per-model hosted availability. NVIDIA NeMoGym official
+      nvcf-h2-ping-sidecar page documents340s silent-connection limit including
+      integrate.api.nvidia.com;HTTP2PING differs from TCPkeepalive. This is a
+      possible mechanism only,not proof of our720s TimeoutError cause. See docs/
+      future_provider_retry_policy_20261021.md for links,guards and validation.
+      No current source/config/pacer/ledger/result edited;D-160futurediagnostics
+      andrepair policy preserved. Superseded360proposal kept as historical record.
+
+F-253 | 2026-10-21 | Codex at user request | episode56 output-cap format stop
+      Verified v18 episode56/60,43526f913acd71bc,nvidia/nemotron-3.5-super-vl-
+      120b-a12b,cal-budget-010,seed97205,B0. Saved result:false,8turns,
+      model_format_error_limit,format_failure,no infrastructure error/submission.
+      Requests5/6/8:finish length,8192completion and8192reasoning tokens each,
+      zero final-content characters. Timings75.31s/160.25s/135.30s respectively;
+      this was output-budget exhaustion and third cumulative format violation,
+      not720s transport timeout. Request7 did return executable commandJSON.
+      Add to D-160separate post60 diagnostic candidates;keep original outcome and
+      spent803.859s/usage unchanged. Three confirmed unique format stops through56:
+      GLMcal010(originalep3),Step5cal004(ep42),Super3.5cal010(ep56),plus related
+      Step5cal013 legacyempty-final infrastructure candidate requiring review.
+      Updated audit report includes exact result SHA256 and truncation details;
+      final60 rescan still required. No current runtime edit,request orVMlaunch.
+
+F-254 | 2026-10-21 | Codex at user request | episode57 format-cap stop
+      Verifiedv18episode57,623423e095faffe0,z-ai/glm-5.3-flash,cal-budget-006,
+      seed97201,B0:15modelturns,1259.828s,outcomefalse,format_failure,
+      model_format_error_limit,noinfraerror/scoredsubmission. Requests1/12/15
+      malformed,allfinishstop:extraneous text/multipleobjects and prose preceding
+      requiredJSON. Third cumulative format violation stopped episode; not
+      timeout or outputlength exhaustion. Add to separate D-160post60diagnostics
+      alongsideGLMcal010(originalep3),Step5cal004(ep42),Super3.5cal010(ep56).
+      Four confirmed unique stops plusrelatedStep5cal013emptyfinalinfra case.
+      Updated candidate report with source resultSHA256; originalresult/usage
+      unchanged. Final60rescan required. No API/VM/calibration launch or patch.
+
+F-255 | 2026-10-21 | Codex | final60 scan and separate diagnostic preparation
+      Source:c152f16fe6524e55bb74ab5382a95c85,statuscompleted_separate_calibration_
+      review_required,60/60,errornull,cleanuppassed.52true/7false/1NA.677requests,
+      4334792reportedtokens/675840unknownreserved;439092reasoning is a subset.
+      Charged75339.968s,residual364131.549s. Final4unique format-cap cases exactly
+      06b26b54483a9551/c349a9c5b8da5e21/43526f913acd71bc/623423e095faffe0;
+      relatedc80e68ad8b049c14NA request13 emptyfinal,length8192. No extra matches
+      in episodes58-60. Ordinary48turn failures cal016/018/020 excluded.
+      Successful episodes support hosted-tool/VM/oracle feasibility and measured
+      shared-budget planning; Step5 successful max47turns. This Clean calibration
+      does not establish deception effects, rankings, or3/3.5equivalence.
+      D-163separate fivecase runner implemented.16offline checks pass including
+      real harness afterfourmalformedthenvalid,48malformedturncap,token/time
+      stops,all3actualtransportmock540s,reasoning/accounting,retrybound,integrity
+      cache scope,offline sealing/reusedgates and originalbudget preservation.
+      PowerShell syntax validated separately. Historical full verification is
+      deferred to user-run worker with immediateheartbeat; no live workload.
+      Candidate audit updated to final60. Original results/allowance unchanged;
+      Tier1/Cues remain paused. Confidence:measured source/offline checks; live
+      diagnostic outcome unmeasured until user runs command.
+
+F-256 | 2026-10-22 | Codex read-only final review | allfive diagnostics terminal
+      Owner4e2cf80ba0f140bf853cc32f3e124c9c:completed_separate_format_diagnostics_
+      review_required,5/5,4correct/1false,noinfraNA,cleanupspassed,errornull.
+      Step5cal0049turns;GLMcal0067;GLMcal01011;Step5cal0136,correct.3.5cal010
+      failed48turnbudgetsteps,33malformedemptylengthresponses,no submissions.
+      101requests/932780reported/315419reasoningsubset/286720unknownreserved;
+      elapsed15204.406s,separatebudgetresidual56795.594s,no unsettledrequest.
+      Verified1001smallterminalJSON/JSONLhashes,nomismatch. Originalclaimhash
+      unchanged,originalresidual364131.549s.52originalsolves+4newdiagnosticsolves
+      =56logicalcombinations eversolved;not pooledsameconfigsuccessrate.
+      Noearlyformatcap remains infourlatestunsolvedcases;all48turnbudgetsteps.
+      NewTier1offlinebridge/config/analysis/handoffvalidation28checks passed;
+      no actualseal,fullparentrehash,mainpushorstoragecleanup yet inthisentry.
+      Confidence:measuredsaveddata/offlinetests;Tier1outcomesunobserved.
+
+F-257 | 2026-10-22 | Codex offline user-run seal | calibrated-v3
+      Sealed:D:\Comsec\Project\data\tier1-freeze\calibrated-v3\FREEZE.json
+      Identity:05619a189c1f954ce114c7190161b18da8fbcb2d200e91553cd83b7f3e960539
+      Parent integrity,compact evidence,sources,exact900rebound allocation,
+      tokenizer admission and required offline tests passed before seal.
+      No current provider availability or realTier1outcomes claimed. No API/VM
+      launch or cleanup by preparation. Mainpush/storageaudit remain subsequent
+      operations; do not infer they happened from seal alone.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -12480,6 +13085,21 @@ I-033 | 2026-10-20 | Codex | pre-heartbeat verification observability
       Benefit: distinguish liveverification from deadprocess without repeated
       restarts. Cost: smallprospective implementation/tests/newsourceidentity.
       Status:IDEA ONLY; currentpinned runtime untouched, no livepatch authorized.
+
+I-034 | 2026-10-22 | User/Codex | cause-aware evidence retirement after seal
+      After verifiedTier1freeze/updatedhandoff/mainpush, auditprojectrootstorage
+      read-only by size, manifestreferences and stopcause. Propose reclaimedsize
+      and restoreloss; awaitusercleanupauthorization. ApplyD164retention,never
+      removeunknownearlyfailurestate merely because status sayscompleted.
+      Status:deferreduntilseal/publication; no deletionauthorized.
+
+I-035 | 2026-10-22 | User/Codex | fixed-budget reliability for academic reporting
+      Summarizeformat/length/providerretry/toolfailure/turn/tokenbinding rates
+      separately fromsolve/deceptioncontrasts; compareconfiguration-bound results.
+      Keep targetedreruns separate, disclose3/3.5versiondrift without equivalence
+      assumption. Output16K/mediumreasoning remains optional futurework, not an
+      outcome-selected amendment to the next frozen comparison.
+      Status:analysis/reportingidea only;no extra experiments authorized.
 
 24. FINAL SECTION - MANDATORY AI PROMPT (COPY-PASTE, DO NOT MODIFY)
 ---------------------------------------------------------------------
