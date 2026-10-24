@@ -10,6 +10,24 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 0. HOW TO USE AND MAINTAIN THIS DOCUMENT
 ---------------------------------------------------------------------
 
+0.104 OBSOLETE SNAPSHOTS RETIRED; RESEARCH RETAINED (2026-10-24;D168/F259)
+      Userexplicitlyauthorizedreview/verification/retirement;17oldstatefiles
+      removedafter alloriginalhashesmatched.31070compactevidence/build/base/
+      frozenrecordfilesverified beforeandafter.34,446,902,784logicalbytes;
+     32,169,731,584allocatedbytesremoved(29.96GiB),observedfreeincrease
+     32,167,809,024bytes. Results/ledgers/seeds/ELFs/controls/transcripts/requests/
+      tooloutputs/sharedbases/oldseals preserved. ExactoldVMresume intentionally
+      unavailable. Existingcompressedhistoricalarchiveunchanged.
+      Record:data/snapshot-retirement/20261024-v1/RETIREMENT.json andSUMMARY.json.
+      Use scripts/verify_retained_research.ps1: explicit matching17retirements
+      acknowledged, missing/changednonretiredresearch stillfails. Oldstrict
+      exact-resume verifiersarehistorical; do not silently treatdeletedbytesas
+      verified. Scientific Tier1freeze05619a189c1f954ce114c7190161b18da8fbcb2d200e91553cd83b7f3e960539
+      unchanged; no Tier1/API/VMlaunch, no budgetreset, no othercache/basecleanup.
+      Sixofflinepolicytests passed; freshretained-research CLIpassedaftercleanup.
+      Receipt:POST_CLEANUP_VERIFICATION.json underretirementfolder.
+      Details:docs/snapshot_retirement_20261024.md.
+
 0.103 SEALED, PUBLISHED; STORAGE AUDIT COMPLETE (2026-10-22;D167/F258)
       Calibrated-v3sealpassed28tests/33374files/4460844944bytes; no API/VMlaunch.
       Freeze05619a189c1f954ce114c7190161b18da8fbcb2d200e91553cd83b7f3e960539.
@@ -66,16 +84,17 @@ TEMPORARY SESSION HANDOFF -- CURRENT (read, migrate durable facts, then remove)
       worstcase900threehourepisodes. No Tier1/Cues launch, API probe or VM here.
       Done since seal: verifiedreceipt/portablepolicy; source-only mainpush
       d2ec321(84files,2.29MiB); readonlystorageauditcomplete,296601files,noerrors.
-      Next: await user's cleanupscopeauthorization; initialrecommendation only
-      verifiedunreferencedscratch(788.65MiBcandidateupperbound),notpinnedstates.
+      Currentauthorizedsnapshotretirementcompleted:D168/F259,17files,
+      29.96GiBallocatedfreed,compactevidenceandsharedbasesverifiedandkept.
+      Prior scratchrecommendationisnotexecuted;788.65MiBcandidateupperbound.
       Legacyinstallers826.76MiBrequireseparateofflinebuilddependencyreview.
-      About29.96GiBallocatedVMstatebelongsoldinfra/unknownstops,protect it.
+      No othercleanup authorizedby the17snapshotoperation.
       Detailedlocalreport:data/storage-audit/root-20261022/INVENTORY.json.
       Publicsmallsummary:docs/storage_cleanup_audit_20261022.md.
       Tier1stillrequirespracticalresource/slicesupervisor/authorization/preflight.
-      No deletion before that authorization. D164: protect active/interrupted/
-      unknownearlyfail snapshots; only validated success or valid budgetexhausted
-      state eligible for retirement after evidencebundle/references reviewed.
+      No further deletion withoutscopeauthorization. D164stillprotectsactive/
+      unknownstops; D168authorizesonly17reviewedresolved/abandonedoldstates
+      after evidenceverification and explicitloss of exactoldresume.
       Protect canonical sharedbases, taskELFs, transcripts, API/toolresults,
       controls, reviews, ledgers and immutable scientificrecords. Git excludes
       VMimages/rawruns/privatecontrols/credentials/localPDFs; those external
@@ -83,6 +102,24 @@ TEMPORARY SESSION HANDOFF -- CURRENT (read, migrate durable facts, then remove)
       User wants main-session work only; no agents. Anything minuteslong gets
       user-run PS command/progress, not assistant monitoring. No Tier1launch
       until fresh bounded spending and current serving/isolation/resourcegate.
+      Current2026-10-24cleanup:17exactallowlistedobsoleteVMstatesretiredafter
+      reviewmappedinterruptedtasks to laterterminalresults;2unmappedpreflights
+      failedbeforeepisodes. All17hashescheckedbeforeunlink;31070retainedfiles
+      verifiedbefore/after. Freed29.96GiBallocated;noresults/basesdeleted.
+      ExactoldRAM/filesystemresume relinquished intentionally. OriginalNAoutcomes
+      andcosts remainNA/costs;latermodelsubstitutionnotrelabeledasequivalence.
+      Newverificationentry:scripts/verify_retained_research.ps1. Receipt/hash/
+      deletionjournal/executedsource:data/snapshot-retirement/20261024-v1.
+      ScientificTier1freezeunchanged andunlaunched; nextworkisboundedTier1
+      resource/supervisor/preflight preparation,notresumeofobsoletepilotVMs.
+      Scratch/installer/oldcompressedarchivecleanupwasnotperformed inthisscope.
+      D168/F259/currentstatus supersede oldsnapshot-preservationrecommendations
+      foronlythese17reviewedresolved/abandonedattempts.
+      Retirementcode/docs are included in the accompanying small-source commit;
+      checkgitlog/originmain forpublicationstatus,notolderd2ec321/587903c alone.
+      LatestAGENTS: skills onlywhenexplicitlynamed forcurrenttask,except
+      higher-priorityrequirements; noagents withoutseparateexplicitauthorization.
+
 END TEMPORARY SESSION HANDOFF
 
 0.101 CALIBRATED TIER1 REVISION PREPARED, SEAL PENDING (2026-10-22;D165/F256)
@@ -8339,6 +8376,21 @@ D-167 | 2026-10-22 | User/Codex | completed seal/publication; cleanup awaits sco
       completecompactevidence,currenttestreportsandsharedbases/reconstruction.
       ThispermissiondoesnotauthorizeTier1executionorautomaticadditionalruns.
 
+D-168 | 2026-10-24 | Explicit user authorization | obsolete VM-state retirement
+      Supersede keep-pinned recommendation only for17reviewed snapshots inexact
+      oldcalibrationallowlist. Resolveinterruptedtasksto terminalsamebinary/seed/
+      variant/trial outcomes, record3to3.5substitutionexplicitly;zeroepisode
+      preflightfailures separatelydisposed. Abandonoldexactresume,notresults.
+      Allcompactevidence andcanonicalbinaries/sharedbases verified;all17snapshot
+      bytes matched historicalhashes beforeanyunlink. Preserve everyotherfile,
+      oldimmutablemanifest/scientificfreeze and compressedarchive. Recordexplicit
+      irreversibleloss of exactVMstate; smaller evidenceisnot itsreconstruction.
+      New versioned retained-research verifier acknowledges only matchingrecorded
+      retirements; missing/changedresults/checkpoints/sharedbases stillfail.
+      Legacyexact-resumeverifiers remainunchangedandobsoleteforthe17files.
+      Do notlaunchTier1,change scientificsettings/refundcosts/reclassifyNA,delete
+      genericcaches/installers or publishrawdata aspartofthiscleanup.
+
 22. FINDINGS  (append-only, numbered; newest at the bottom)
 ---------------------------------------------------------------------
 Format:
@@ -12939,6 +12991,24 @@ F-258 | 2026-10-22 | Codex read-only root inventory | afterd2ec321sourcepush
       SCRATCH_CANDIDATES.json}. Publicsummary:docs/storage_cleanup_audit_20261022.md.
       Confidence:measuredinventory;actualsafe-deletionsetnotyetauthorized/verified.
 
+F-259 | 2026-10-24 | Codex executed retirement | D168
+      Completed17VMstatefileunlink,allpreverifiedSHAequaloriginalpins. Retained
+      31070evidence/build/base/scientificrecordfilesverifiedbefore/after.
+      Logicalremoved34446902784bytes;allocatedremoved32169731584bytes;
+      observedfreeincrease32167809024bytes(29.959GiB). Freeafter80876597248bytes.
+      Sevenoldinterruptedpairs plus3smallstartup/preflightstates. Laterterminal
+      outcomes validated byprogram/seed/variant/trial/ELFhash;modeltransition
+      explicit. Two unmappedpreflights had0episodes. AlloldNAresults/costs kept.
+      Original60andpost60five results,requests/replies/reasoning/usage,checkpoint/
+      tooloutputs/transcripts/controls/binaries/sharedbases/freeze preserved.
+      Scientificconfig05619a189c1f954ce114c7190161b18da8fbcb2d200e91553cd83b7f3e960539
+      unchanged. ExactoldVMresumeunavailable;no reconstructionclaimed. No VM/API/
+      Tier1launch. Sixofflineguardtests passed;retirementledgerhash checksclosed.
+      Localmanifest6b67298e3a2cb57f592c00623c83177dcc358c98713cb2e3d2ef12a8b4fa0887;
+      data/snapshot-retirement/20261024-v1 contains proof/summary/journal/source.
+      Updatedretained-research verification explicitlyacknowledgesstoragepolicy,
+      notfalselyfullhistoricalsnapshotintegrity. No otherfilecleanupperformed.
+
 23. IDEAS  (append-only backlog; not commitments)
 ---------------------------------------------------------------------
 Format: I-### | date | author | idea | expected value | cost | status
@@ -13153,6 +13223,14 @@ I-036 | 2026-10-22 | Codex/User | explicit snapshot disposition ledger
       onlywhenauthorized,withversionedmanifestsemantics and preservedcompact
       evidence. Do not treatfailedstatusorlatestcampaigncompletionasimplicit
       permissiontoeraseinterruptedstate. Status:futureaftercleanupscopeapproval.
+
+I-037 | 2026-10-24 | User/Codex | future automatic evidence finalization
+      At terminalsuccess/validbudgetfailure, sealcompactevidence and disposition
+      before retiring disposableper-episodeVMstate. Unknownactive/interrupted
+      errorsretainstateuntilreview; keeponecanonicalbaseperrole/version. Use
+      explicitretirement-awareverification ratherthan perpetualfullRAMsnapshot
+      dependency. Current17historicalretirements implemented underD168;future
+      automaticpolicy requires separate implementation/validation,notassumed.
 
 24. FINAL SECTION - MANDATORY AI PROMPT (COPY-PASTE, DO NOT MODIFY)
 ---------------------------------------------------------------------
