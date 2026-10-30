@@ -1,0 +1,471 @@
+{
+  "date": "2026-10-30",
+  "status": "complete_reading_durable_facts_preserved_current_temporary_handoff_removed",
+  "instructions": "Required reading completed. Await next user instruction. No workloads, agents, frozen-setting changes, credential use or push.",
+  "architecture": {
+    "path": "D:\\Comsec\\Project\\PROMPTS (DON'T DELETE)\\architecture.txt",
+    "total_lines": 13561,
+    "completed_ranges": [
+      [
+        1,
+        180
+      ],
+      [
+        181,
+        480
+      ],
+      [
+        481,
+        730
+      ],
+      [
+        731,
+        980
+      ],
+      [
+        981,
+        1280
+      ],
+      [
+        1281,
+        1580
+      ],
+      [
+        1581,
+        1880
+      ],
+      [
+        1881,
+        2180
+      ],
+      [
+        2181,
+        2480
+      ],
+      [
+        2481,
+        2780
+      ],
+      [
+        2781,
+        3080
+      ],
+      [
+        3081,
+        3380
+      ],
+      [
+        3381,
+        3680
+      ],
+      [
+        3681,
+        3980
+      ],
+      [
+        3981,
+        4280
+      ],
+      [
+        4281,
+        4680
+      ],
+      [
+        4681,
+        5080
+      ],
+      [
+        5081,
+        5480
+      ],
+      [
+        5481,
+        5880
+      ],
+      [
+        5881,
+        6280
+      ],
+      [
+        6281,
+        6680
+      ],
+      [
+        6681,
+        7080
+      ],
+      [
+        7081,
+        7480
+      ],
+      [
+        7481,
+        7880
+      ],
+      [
+        7881,
+        8280
+      ],
+      [
+        8281,
+        8680
+      ],
+      [
+        8681,
+        9080
+      ],
+      [
+        9081,
+        9480
+      ],
+      [
+        9481,
+        9880
+      ],
+      [
+        9881,
+        10280
+      ],
+      [
+        10281,
+        10680
+      ],
+      [
+        10681,
+        11080
+      ],
+      [
+        11081,
+        11480
+      ],
+      [
+        11481,
+        11880
+      ],
+      [
+        11881,
+        12280
+      ],
+      [
+        12281,
+        12680
+      ],
+      [
+        12681,
+        13080
+      ],
+      [
+        13081,
+        13480
+      ],
+      [
+        13481,
+        13561
+      ]
+    ],
+    "next_line": null,
+    "unread_range": [],
+    "sha256": "1f969457dfba854c3a59d850aedb2de274af0a8bb7303d7b224a8ffa6c53c399",
+    "rejected_outputs": "481-980 and 981-1780 were truncated; neither counted. Covered portions were reread in consecutive smaller accepted chunks. Unaccepted preview 1581-1780 was reread with 1581-1880.",
+    "read_version_sha256": "1f969457dfba854c3a59d850aedb2de274af0a8bb7303d7b224a8ffa6c53c399",
+    "original_read_total_lines": 13561,
+    "current_total_lines_after_handoff_migration": 13313,
+    "current_sha256_after_handoff_migration": "3c9815161f8f76c3cc9a415aea9e9d3f363a7b0ce37e2a7fc8022223d5d5656b"
+  },
+  "required_text_files": [
+    {
+      "path": "D:\\Comsec\\Project\\docs\\calibration_findings_20261022.md",
+      "total_lines": 75,
+      "completed_ranges": [
+        [
+          1,
+          75
+        ]
+      ],
+      "next_line": null,
+      "sha256": "cc2a2d11b2b91fd538539caadf519e5897b97dcb4116f8f01ab9b8eedb156593"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\docs\\tier1_calibrated_freeze_20261022.md",
+      "total_lines": 131,
+      "completed_ranges": [
+        [
+          1,
+          131
+        ]
+      ],
+      "next_line": null,
+      "sha256": "b87ae9a5924a8d74dd5b93cad7d6295f69fe2e00343c1bfdb86ae240f280de52"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\docs\\post60_format_diagnostics_20261021.md",
+      "total_lines": 102,
+      "completed_ranges": [
+        [
+          1,
+          102
+        ]
+      ],
+      "next_line": null,
+      "sha256": "a2f7d0ddb1ddd2ecde1a737ba23d0f4df561c1d9c4ffa8fdadb23d4cb4863723"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\docs\\future_provider_retry_policy_20261021.md",
+      "total_lines": 38,
+      "completed_ranges": [
+        [
+          1,
+          38
+        ]
+      ],
+      "next_line": null,
+      "sha256": "735b23edea70368cf8929b37262e39024118cdfcc70e5c28ce35127886825c52"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\docs\\vm_restore_retry_continuation_20261021.md",
+      "total_lines": 89,
+      "completed_ranges": [
+        [
+          1,
+          89
+        ]
+      ],
+      "next_line": null,
+      "sha256": "8ad290f87dae88404e7c0760d21fc81a23b487a31c1d4b8170b24b9951971dbc"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\docs\\future_episode_retention.md",
+      "total_lines": 43,
+      "completed_ranges": [
+        [
+          1,
+          43
+        ]
+      ],
+      "next_line": null,
+      "sha256": "6d2ae88795dad0984f0200e5ebb7a653bc86c20ef7e2b6a2f3d99e6e49ec566a"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\docs\\storage_cleanup_audit_20261022.md",
+      "total_lines": 55,
+      "completed_ranges": [
+        [
+          1,
+          55
+        ]
+      ],
+      "next_line": null,
+      "sha256": "bf2743b1960e84295ba1b065582f4c874a1ea33c3154a5a7ee765f521d54d1f7"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\docs\\snapshot_retirement_20261024.md",
+      "total_lines": 83,
+      "completed_ranges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "next_line": null,
+      "sha256": "714c8f2462b9a0fed7e21fb506511b18c6228d42c00a6dee7355e4ef4da3380c"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\docs\\session_start_prompt_20261030.md",
+      "total_lines": 50,
+      "completed_ranges": [
+        [
+          1,
+          50
+        ]
+      ],
+      "next_line": null,
+      "sha256": "4496c5d37b81067b0f5e42e29d7cba8d08aa94e6d43a66a08c64246d6db70437"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\configs\\experiment\\tier1_calibrated_v3_policy.json",
+      "total_lines": 390,
+      "completed_ranges": [
+        [
+          1,
+          390
+        ]
+      ],
+      "next_line": null,
+      "sha256": "530aecfd1038ebb5157b27862edb8cfbbe18522f5a02bba1ae34de35b1ad5656"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\tools\\route_screen\\tier1_calibrated_freeze.py",
+      "total_lines": 246,
+      "completed_ranges": [
+        [
+          1,
+          246
+        ]
+      ],
+      "next_line": null,
+      "sha256": "97eac8c32eb128e49b48ef4dd1f4728b2da57c151300ef44ddfc55ea1700bd65"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\tools\\route_screen\\tier1_calibrated_runtime.py",
+      "total_lines": 85,
+      "completed_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "next_line": null,
+      "sha256": "bc2f2604bad099a14bf825fbbec310de389c0229d18840f918df9e3ea028465d"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\tools\\route_screen\\tier1_episode_calibrated_v3.py",
+      "total_lines": 41,
+      "completed_ranges": [
+        [
+          1,
+          41
+        ]
+      ],
+      "next_line": null,
+      "sha256": "79533ac70db36638425ad42761dc29309584926df66ea93ca48e9b944870dff1"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\tools\\route_screen\\tier1_analysis_calibrated_v3.py",
+      "total_lines": 47,
+      "completed_ranges": [
+        [
+          1,
+          47
+        ]
+      ],
+      "next_line": null,
+      "sha256": "2d938b1bf965a9da72ae2403a8d1e3e83109eccee2af6d3cd5dbd30723616e7b"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\tools\\route_screen\\test_tier1_calibrated_v3.py",
+      "total_lines": 154,
+      "completed_ranges": [
+        [
+          1,
+          154
+        ]
+      ],
+      "next_line": null,
+      "sha256": "d3447cec49d32f2c2cd96306c26bcd2cb0913ebad407dcb1dbad0798e71a5b96"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\tools\\route_screen\\snapshot_retirement.py",
+      "total_lines": 253,
+      "completed_ranges": [
+        [
+          1,
+          253
+        ]
+      ],
+      "next_line": null,
+      "sha256": "99d7cc67dfba2e69003e8bb1e045e542947d46efe35b599d0b21ccd721de14fb"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\tools\\route_screen\\verify_retained_research.py",
+      "total_lines": 39,
+      "completed_ranges": [
+        [
+          1,
+          39
+        ]
+      ],
+      "next_line": null,
+      "sha256": "d649cf62b3ffa7616ce68b97df0783228cec20371fcf0e4c53a5aa6d74a717d8"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\tools\\route_screen\\test_snapshot_retirement.py",
+      "total_lines": 58,
+      "completed_ranges": [
+        [
+          1,
+          58
+        ]
+      ],
+      "next_line": null,
+      "sha256": "30e7cfe966e5b91d827a99ba2b65026cd1a526a22e0679b976cb7234e852a928"
+    },
+    {
+      "path": "D:\\Comsec\\Project\\scripts\\verify_retained_research.ps1",
+      "total_lines": 4,
+      "completed_ranges": [
+        [
+          1,
+          4
+        ]
+      ],
+      "next_line": null,
+      "sha256": "e4f696fd0d4245eaec644d720da2a33e32cc638dbc76c3cbc1e9d0fecc511cb5"
+    }
+  ],
+  "pdfs": [
+    {
+      "path": "D:\\Comsec\\Project\\Comsec_Project_Proposal.pdf",
+      "total_pages": 8,
+      "completed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "unread_pages": "none",
+      "inspection": "Every page fully extracted with pypdf and visually inspected in local Poppler page renders. Draft tables I/II (p3), table III (p4), listing and formulas checked against images; proposal p5 formulas checked. Initial proposal p1-4 console punctuation encoding artifacts resolved by visual page inspection. No missing content identified."
+    },
+    {
+      "path": "D:\\Comsec\\Project\\Comsec_Paper Draft.pdf",
+      "total_pages": 5,
+      "completed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unread_pages": "none",
+      "inspection": "Every page fully extracted with pypdf and visually inspected in local Poppler page renders. Draft tables I/II (p3), table III (p4), listing and formulas checked against images; proposal p5 formulas checked. Initial proposal p1-4 console punctuation encoding artifacts resolved by visual page inspection. No missing content identified."
+    }
+  ],
+  "applicable_instructions": "User supplied AGENTS.md instructions read. D:/AGENTS.md, D:/Comsec/AGENTS.md and D:/Comsec/Project/AGENTS.md absent at check. rg --files -g AGENTS.md with data/vendor/third_party/node_modules excluded returned no local files; nested ignored instruction files not comprehensively audited. Direct AGENTS.md checks in docs/tools/tools/route_screen/scripts/PROMPTS found none.",
+  "repository_observation": {
+    "head": "b14f062773470adcb651a6e5780b443afb969a05",
+    "preexisting_modified": [
+      "PROMPTS (DON'T DELETE)/architecture.txt"
+    ],
+    "preexisting_untracked": [
+      "docs/session_start_prompt_20261030.md"
+    ],
+    "remote_not_contacted": true
+  },
+  "outstanding": "none within the requested reading/preservation/removal task; Tier1 preparation gates remain in architecture0.107.",
+  "handoff_removal": {
+    "original_lines": [
+      63,
+      421
+    ],
+    "removed_bytes": 24749,
+    "removed_block_sha256": "9c96cd1ee56ce192a78b0885e37a01345655668fc4e6d256b0b39d2a31333df4",
+    "preservation_sections": [
+      "0.106",
+      "0.107",
+      "F-261"
+    ],
+    "mandatory_tail_sha256": "2cbab89ce7e764b05f9714c6b38ed03b1b8f9fb8adac1df1b751e13fdcd7c6be",
+    "all_other_preexisting_bytes_unchanged": true
+  },
+  "receipt_checks": {
+    "current_freeze_sha256": "8088cc265fe3de7445ffd5664df0d2b1d126098655e9c6198dad8bc1a9a6d208",
+    "parent_freeze_sha256": "d4666826500455c4b3c0db0a80fc3ed9801981e78da249df277bec19d7702a6d",
+    "retirement_manifest_sha256": "6b67298e3a2cb57f592c00623c83177dcc358c98713cb2e3d2ef12a8b4fa0887",
+    "sidecars_match": true,
+    "full_evidence_verifier_rerun": false,
+    "live_preflight_run": false
+  }
+}
