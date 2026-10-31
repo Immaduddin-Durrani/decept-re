@@ -12403,3 +12403,66 @@ D-182 | 2026-10-31 | User/Codex | ACTIVE | related: D-177, D-178, D-179, D-180, 
   Not done: no live run of the builder or runner (first live use is the user's: build, preflight, 1-episode smoke test, then batches). No automatic image
     pruning for pilot episodes (check free disk; tier1_storage.prune_images can be pointed at the run folder). Static-only mode for the VM runner unconfirmed.
   Impact: v1 generator, frozen corpora, calibrated-v3 files and the Tier1 ledger untouched.
+
+D-183 | 2026-10-31 | User/Codex | ACTIVE | related: D-182, F-249
+  Area: pilot serving-check timeout
+  Finding: first pilot preflight failed (ModelDeadlineExceeded: episode_deadline_timeout) after Step5's first probe attempt stalled 543 s and the retry was
+    cut off at ~102 s by the 660 s overall probe limit inherited from Tier1. Provider stall, not a model or code fault.
+  Decision: pilot_run.py only: serving-probe overall timeout 660 s -> 1500 s so a retry gets a full 540 s attempt. Tier1 pinned code unchanged. Models whose
+    serving check already passed are skipped on relaunch (their SERVING_CHECK.json is kept).
+  Impact: pilot tooling only.
+
+D-184 | 2026-10-31 | User/Codex | ACTIVE | related: D-182, D-183, D-178
+  Area: Tier 1 roster candidate (Step5 -> Muse Glimmer 30B), screen tool correction
+  Evidence: raced two-key responsiveness screen (60 probes, 10 models, same hour): Nemotron 0.9 s 6/6 strict JSON; Muse Glimmer 30B p50 4.4 s 6/6 strict
+    JSON; Step5 4/6 ok with ~120 s latencies; GLM 0/3 (both keys stalled that hour); Mistral Large 4 and gpt-oss-20b ok but empty `content`.
+    One hour is a snapshot, not a reliability estimate.
+  Decision: (1) the pilot roster becomes Nemotron + GLM + Muse (pilot_roster.py; PILOT_ROSTER=original restores Step5). Muse reuses its pinned
+    tokenizer (meta-models/Muse-Glimmer-30B rev a4e59da5), registry entry and muse-high compatibility profile from earlier candidate work, with the
+    frozen Tier 1 limits and harness copied from the GLM entry so conditions are uniform. Tokenizer loads and counts offline.
+    (2) Muse is NOT a Tier 1 model yet: it needs a passed serving check and pilot capability evidence, then a new Tier 1 freeze (new config hash) and
+    a recorded decision. The paused 27 episodes stay pilot evidence only. (3) the screen now separates empty content, JSON inside the reasoning
+    channel and length cuts, so Mistral/gpt-oss are judged correctly. (4) first-attempt run folder kept as
+    data/pilot-harder/capability-v1/run-attempt1-original-roster-preflight-failed (new roster = new config hash, new run folder).
+  Not done: Muse serving check and episodes (user launches); Mistral/gpt-oss recheck; GLM/Step5 re-screen at another hour.
+  Impact: pilot tooling only; frozen Tier 1 files and ledger untouched.
+
+D-185 | 2026-10-31 | User/Codex | ACTIVE | related: D-184, D-182
+  Area: pilot roster extended to four models; GLM decision rule
+  Decision (user): run the pilot capability and compatibility checks on all four of Nemotron 3.5 Super, GLM 5.3 Flash, Muse Glimmer 30B and
+    Mistral Large 4 (40 clean episodes, 10 per model) to learn whether GLM is a problem. If GLM is a problem, Tier 1 is frozen with Mistral in its slot;
+    if not, Tier 1 proceeds with GLM. 'Problem' is judged from the pilot only on what the pilot measures: serving-check pass, infrastructure
+    NA / stall rate, episode completion, and the ceiling/floor position; the criteria are fixed here BEFORE results: GLM is a problem if its
+    serving check fails twice, or >=3 of its 10 episodes end in provider stall / infrastructure NA, or it is at a ceiling or floor (10/10 or 0/10 solved)
+    where Mistral is not. Solve rate alone is not a reason to swap models. Either way a new freeze (new config hash) and recorded decision follow.
+  Implementation: pilot_roster.py (PILOT_ROSTER=four default | three | original), mistral_entry (provider-default reasoning, no request fields, tokenizer
+    from the user-pinned PROVENANCE.json), tools/route_screen/pin_candidate_tokenizer.py + scripts/pin_mistral_tokenizer.ps1 (user-run public download of
+    tokenizer.json 27.9 MB, tokenizer_config.json, chat_template.jinja from mistralai/Mistral-Large-4-1T-A52B; no weights; checksummed; refuses to overwrite).
+    NIM id mistralai/mistral-large-4-1t-a52b. 20 offline tests pass.
+  Not done: tokenizer not downloaded (user runs it); the template may not render in the sandboxed jinja counter, which the preflight will show before
+    any episode; the screen's empty-content result for Mistral is unresolved until a rerun.
+  Impact: pilot tooling only.
+
+F-267 | 2026-10-31 | Codex | Mistral Large 4 needs structured output (screen evidence)
+  Without response_format, mistralai/mistral-large-4-1t-a52b returned empty `content` in every mode tried (default, reasoning_effort high, enable_thinking
+  false, include_usage, non-streaming; reasoning_effort none is rejected with HTTP 400): usage counted ~60 reasoning tokens but only ~9 were delivered as
+  reasoning_content, so the answer was lost server-side. With response_format json_object it returned content: 1 of 2 strict (the other lacked `reason`).
+  Small sample (2 probes); json_schema (the study's schema transport) not yet tested for Mistral. Profile set to schema + response_format; the pilot
+  serving check decides.
+
+D-186 | 2026-10-31 | User/Codex | ACTIVE | related: D-184, D-185, F-267
+  Area: pilot roster fixed at Nemotron + GLM + Muse; Mistral set aside
+  Evidence: three-model pilot preflight PASSED (2026-10-31 ~21:58): Nemotron 1-3 s per probe; GLM serving check passed but took 173 s and 195 s for 48 and
+    12 output tokens; Muse passed in 83 s and 114 s for 489 and 685 output tokens (local tokenizer counts matched the server exactly: 154 and 198 prompt
+    tokens). Mistral Large 4 returns empty content without response_format (F-267) and its serving check was never run.
+  Decision (user): continue with Nemotron + GLM + Muse. Default PILOT_ROSTER is now 'three'; 'four' remains available. The D-185 GLM-problem rule still
+    applies to the pilot episodes (>=3 of 10 GLM episodes with provider stall / infrastructure NA, or a ceiling/floor result where Muse is not); GLM's
+    173-195 s probe latency is noted as an early warning, not a rule trigger. Mistral stays the documented fallback only if it later passes a serving check.
+  Impact: pilot tooling default only; the three-model config hash is unchanged from the passed preflight.
+
+F-268 | 2026-10-31 | Codex | Analysis VM tool inventory observed in pilot episode 1 (Nemotron, eval-pilot-01)
+  Missing in the guest: numpy, gcc/cc/clang/g++, `timeout`, `free`, `nproc` (BusyBox); MemTotal ~3.8 GiB. Present and used: file, strings, objdump, readelf,
+  python3 with z3 5.1.0. A z3 solve of the 8-byte chained 32-bit recurrence hit the 600 s command cap (exit -9); z3 with a 50 s internal timeout returned
+  `unknown`; one reply hit the 8,192-token generation limit (format repair). Decision: no tools added and the 600 s cap kept for the pilot (conditions must match
+  Tier 1; adding tools changes the environment identity). After the batch, count 600 s cap hits per tier/model; if they decide hard-tier outcomes, raise the cap
+  or add tools only through a recorded decision and rerun the affected tiers. Single episode so far; not a rate.

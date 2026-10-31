@@ -21,7 +21,7 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
           entries are appended at the END of that file (below the reorganization
           banner), continuing the ID sequence 2026-10-31 (D-174): Step5 stalled on the normal key (150 s silent probe) but answered in 6 s on BACKUP_NVIDIA_KEY; at the user's request the Tier 1 runtime now sends Step5 requests (serving check and episodes) with BACKUP_NVIDIA_KEY; GLM and Nemotron keep NVIDIA_KEY. Only the credential changes (same endpoint, model, prompts, limits); redaction covers both keys. Slice 1 first launch was stopped by the user during serving checks before any assignment was claimed.
 2026-10-31 (D-175): after Step5 answered on the backup key, the user chose to restore the ORIGINAL frozen manifest order (mixed models per slice) via scripts/restore_tier1_original_order.ps1 (typed 'RESTORE ORIGINAL ORDER'); the Step5-last slice is kept as legacy2-slice-001 and Step5 keeps BACKUP_NVIDIA_KEY (D-174). Same 900 assignments, no outcome dependence. Also: a force-stopped worker leaves the request pacer in_flight; recovery archived in data/tier1-campaign/calibrated-v3/pacing-recovery/. Editing any pinned file under tools/route_screen/ (e.g. serving_validation.py) fails retained-evidence verification.
-(next: D-183, F-267, I-038).
+(next: D-187, F-269, I-038).
         docs/architecture_reorganization_20261030.md: source-to-destination index
           for every original line range, key-claim map and verification result.
       Rules 0.2-0.4 below mention Sec. 21-23: those logs now live in the record.
@@ -66,6 +66,15 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
         (scripts/build_pilot_assets.ps1, run_pilot_capability.ps1; typed 'AUTHORIZE PILOT H.HHH'); its ledger is separate, rows never enter
         Tier1, and its deviations from older rules are listed in D-182. Research-design rules may be amended for credibility (user,
         2026-10-31) but only by a recorded decision; operational safeguards (user launches, evidence never deleted) stay.
+      === BEGIN HANDOFF (delete this whole block after reading; see HANDOFF.md at the project root) ===
+STATE 2026-10-31 ~22:35: pilot capability batch is RUNNING (user-launched): roster Nemotron + GLM + Muse, 30 clean episodes, 10 programs (eval-pilot-01..10).
+Episode 1 (Nemotron, medium chained_state) in progress at turn ~12/48. NEXT: user repeats run_pilot_capability.ps1 -Hours 5 until 30/30; then status_pilot.ps1,
+per-tier solved ordering check, D-185 GLM decision, new Tier 1 freeze. Full detail, findings (Mistral needs response_format, GLM/Muse latency, VM lacks numpy/gcc/
+timeout, 600 s cap kept) and the to-do list are in HANDOFF.md. Delete HANDOFF.md and this block once absorbed.
+=== END HANDOFF ===
+      Roster (D-184..D-186): pilot roster = Nemotron + GLM + Muse Glimmer 30B (30 episodes; Muse replaces Step5; Mistral set aside, F-267;
+        GLM-problem rule in D-185; tools/route_screen/pilot_roster.py). Muse becomes a Tier1
+        model only after serving check + pilot evidence + a new freeze.
       Pause (D-178): no new Tier1 windows until the user decides after the difficulty pilot. Pilot rows never enter main
         estimates; cue wording is never tuned from pilot damage (14.12); only difficulty, mode, budget and measurement may change,
         via a NEW config hash and a decision. Five tiers (VE/E/M/H/VH) are assigned from measured clean (B0) solve rates only; bands are SOFT targets (a few points off is fine, D-180) and no model is dropped.

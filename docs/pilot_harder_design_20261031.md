@@ -86,3 +86,10 @@ Commands (you launch; nothing starts by itself):
 4. `.\scripts\run_pilot_capability.ps1 -Hours 5`   repeat until 30/30 (resumable; finished episodes are never replayed)
 Also: `scripts\watch_pilot.ps1`, `scripts\stop_pilot.ps1` (graceful), `scripts\status_pilot.ps1` (counts + per-tier report), `-Verify` on the run
 script adds the Tier 1 retained-evidence integrity check first.
+
+<!-- BEGIN HANDOFF (delete this block after reading; see HANDOFF.md) -->
+STATE 2026-10-31 ~22:35: pilot capability batch is RUNNING (user-launched): roster Nemotron + GLM + Muse, 30 clean episodes, 10 programs (eval-pilot-01..10).
+Episode 1 (Nemotron, medium chained_state) in progress at turn ~12/48. NEXT: user repeats run_pilot_capability.ps1 -Hours 5 until 30/30; then status_pilot.ps1,
+per-tier solved ordering check, D-185 GLM decision, new Tier 1 freeze. Full detail, findings (Mistral needs response_format, GLM/Muse latency, VM lacks numpy/gcc/
+timeout, 600 s cap kept) and the to-do list are in HANDOFF.md. Delete HANDOFF.md and this block once absorbed.
+<!-- END HANDOFF -->

@@ -1,4 +1,5 @@
 import base64
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -132,3 +133,48 @@ def test_report_flags_inversion_and_ceiling_but_accepts_small_noise():
     assert any('H solved 3 more than M' in n for n in report.summarize(inverted)['notes'])
     easy = [row(t, m, s) for t in report.TIERS for m, s in zip('aabbcc', [True] * 6)]
     assert any('very hard is still' in n for n in report.summarize(easy)['notes'])
+
+
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def _original_roster(monkeypatch, request):
+    if 'roster' not in request.node.name:
+        monkeypatch.setenv('PILOT_ROSTER', 'original')     # these tests use a synthetic three-model parent
+
+
+def test_roster_replaces_step5_with_muse_under_identical_frozen_limits(monkeypatch):
+    monkeypatch.delenv('PILOT_ROSTER', raising=False)       # the default roster is the three-model one
+    import pilot_roster, tier1_freeze
+    parent = json.loads((tier1_freeze.ROOT / 'data/tier1-freeze/calibrated-v3/CONFIGURATION.json').read_bytes())
+    cfg = pilot_roster.apply(copy.deepcopy(parent), tier1_freeze.ROOT)
+    ids = [m['model_id'] for m in cfg['model_profiles']]
+    assert ids == ['nvidia/nemotron-3.5-super-vl-120b-a12b', 'z-ai/glm-5.3-flash', 'meta/muse-glimmer-30b']
+    glm, muse = cfg['model_profiles'][1], cfg['model_profiles'][2]
+    assert muse['generation_tokens'] == glm['generation_tokens'] == 8192 and muse['profile']['budget'] == glm['profile']['budget']
+    for key in ['run', 'harness', 'experiment']:
+        assert muse['configuration_template'][key] == glm['configuration_template'][key]
+    assert muse['configuration_template']['model']['role'] in ('floor', 'mid', 'ceiling')      # the frozen ProjectConfig literal
+    assert muse['registry']['tokenizer']['revision'] == 'a4e59da52a7bc87ae7251dd5545c0dd437c44b68'
+    assert Path(muse['registry']['tokenizer_directory']).is_absolute()
+    assert muse['profile']['template_kwargs'] == {'reasoning_strength': 'high'}
+    monkeypatch.setenv('PILOT_ROSTER', 'original')
+    assert [m['model_id'] for m in pilot_roster.apply(copy.deepcopy(parent), tier1_freeze.ROOT)['model_profiles']] == [m['model_id'] for m in parent['model_profiles']]
+
+
+def test_roster_four_needs_the_pin_then_adds_mistral_with_provider_default_reasoning(monkeypatch, tmp_path):
+    import pilot_roster, tier1_freeze
+    monkeypatch.setenv('PILOT_ROSTER', 'four')
+    parent = json.loads((tier1_freeze.ROOT / 'data/tier1-freeze/calibrated-v3/CONFIGURATION.json').read_bytes())
+    with pytest.raises(SystemExit):
+        pilot_roster.mistral_entry(parent['model_profiles'][1], tmp_path)
+    folder = tmp_path / pilot_roster.MISTRAL_DIR
+    folder.mkdir(parents=True)
+    proof = dict(repository='mistralai/Mistral-Large-4-1T-A52B', revision='r' * 40, files={'tokenizer.json': 'a' * 64}, last_modified=None)
+    (folder / 'PROVENANCE.json').write_text(json.dumps(proof))
+    e = pilot_roster.mistral_entry(parent['model_profiles'][1], tmp_path)
+    assert e['model_id'] == pilot_roster.MISTRAL and e['registry']['tokenizer'] == proof
+    assert e['profile']['profile_options'].get('request_fields') is None and e['profile']['template_kwargs'] == {}
+    assert e['profile']['schema'] == 'schema' and e['profile']['schema_transport'] == 'response_format'
+    assert e['generation_tokens'] == 8192 and e['configuration_template']['model']['role'] in ('floor', 'mid', 'ceiling')

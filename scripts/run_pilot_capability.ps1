@@ -1,5 +1,5 @@
 param([double]$Hours=5.0,[int]$MaxEpisodes=0,[switch]$PreflightOnly,[switch]$Verify)
-# Runs the pilot capability batch (10 clean programs x 3 models x 1 trial = 30 episodes) for at most -Hours.
+# Runs the pilot capability batch (10 clean programs x roster models x 1 trial) for at most -Hours.
 # Needs the built assets. Typed confirmation 'AUTHORIZE PILOT H.HHH'. Resumable: finished episodes are never replayed.
 # -Verify also runs the Tier 1 retained-evidence integrity check first (about 5 min). -MaxEpisodes N stops this launch after N episodes (use 1 first as a smoke test). Ctrl+C closes only the viewer.
 $ErrorActionPreference='Stop'

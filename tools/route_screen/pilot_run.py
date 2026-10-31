@@ -1,4 +1,4 @@
-"""User-launched runner for the pilot capability batch (clean programs, 3 models, 1 trial = 30 episodes).
+"""User-launched runner for the pilot capability batch (clean programs, roster models x 1 trial, 10 episodes per model).
 
 Reuses the Tier 1 single-assignment runner, VM handling and provider clients unchanged; it does NOT use the Tier 1
 campaign ledger, slices or freeze, writes only under data/pilot-harder/capability-v1/run, and never starts itself.
@@ -71,6 +71,8 @@ def pilot_configuration(parent, plan):
     """Frozen Tier 1 model/limit/VM settings, new identity: its own hash, assets and private controls."""
     cfg = copy.deepcopy(parent)
     cfg.pop('config_hash', None)
+    import pilot_roster
+    pilot_roster.apply(cfg, ROOT)
     cfg.update(kind='pilot-capability-v1', pilot=True, frozen=False, tier1_authorized=False,
                parent_config_hash=parent['config_hash'], assets_root=str(ASSETS),
                private_controls_path=str(ASSETS / 'PRIVATE_CONTROLS.json'),
@@ -197,7 +199,7 @@ def worker(hours, max_episodes, preflight_only, verify=False):
         if PACING.exists() and base.load(PACING).get('in_flight'):
             raise RuntimeError('Unsettled pacing attempt; reviewed recovery needed')
         key = credential(ROOT)
-        keys = {'stepfun-ai/step-5-preview': rt.backup_credential()}
+        keys = {'stepfun-ai/step-5-preview': rt.backup_credential()} if any(c.model_id == 'stepfun-ai/step-5-preview' for c in cells) else {}
         ledger = dict(requests=0, tokens=0, reasoning=0, unknown_usage_reserved=0)
         limits = dict(max_requests=REQUESTS, max_api_tokens=TOKENS)
 
@@ -222,7 +224,7 @@ def worker(hours, max_episodes, preflight_only, verify=False):
         identities = {}
         c.stage = 'serving_checks'
         needed = {x.model_id for x in cells}
-        c.event('SERVING_CHECKS_FOR', models=sorted(m.split('/')[-1] for m in needed), note='pilot: all three models')
+        c.event('SERVING_CHECKS_FOR', models=sorted(m.split('/')[-1] for m in needed), note='pilot: all models in the roster')
         for model in configuration['model_profiles']:
             if model['model_id'] not in needed:
                 continue
@@ -239,7 +241,8 @@ def worker(hours, max_episodes, preflight_only, verify=False):
                                  lambda action, **kw: c.event(action, model=model['model_id'], **kw),
                                  c.deadline, ledger, limits, save_ledger, observer=exposure_observer({}), pacer=pacer)
             for history in [False, True]:
-                result = client.complete(probe_messages(history), seed=20261019, timeout=660, remaining_tokens=1000000)
+                # Tier 1 used 660 s here, which leaves a retry only ~100 s after one 543 s stall; the pilot allows a full second attempt (D-183).
+                result = client.complete(probe_messages(history), seed=20261019, timeout=1500, remaining_tokens=1000000)
                 require_probe_command(result.calls, result.malformed)
                 kw = {'template_kwargs': model['profile'].get('template_kwargs')}
                 local = counter.count(conversation(probe_messages(history)), effort=model['effort'], **kw)
@@ -409,7 +412,7 @@ def supervise(hours, max_episodes, preflight_only, verify=False):
             summary = dict(status=worker_summary.get('status', 'failed') if good else 'failed',
                            error=reason or worker_summary.get('error') or (None if good else 'Worker failed; see WORKER_ERROR.log / ERROR.log'),
                            slice_stop_reason=worker_summary.get('stop_reason'), completed_in_slice=worker_summary.get('completed_total', 0),
-                           total=worker_summary.get('total', 30), elapsed_s=time.monotonic() - started, pilot=True)
+                           total=worker_summary.get('total'), elapsed_s=time.monotonic() - started, pilot=True)
             save(RUN / 'SUMMARY.json', summary)
             print('STATUS:', summary['status'], '| stop:', summary['slice_stop_reason'], '| done', summary['completed_in_slice'], '/', summary['total'], flush=True)
         if not good:
