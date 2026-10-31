@@ -19,7 +19,9 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
           decisions D-001..D-169, findings F-001..F-261, ideas I-001..I-037,
           moved legacy design sections (4.x, 6, 11.8, 16). Append-only; new D-/F-/I-
           entries are appended at the END of that file (below the reorganization
-          banner), continuing the ID sequence (next: D-172, F-263, I-038).
+          banner), continuing the ID sequence 2026-10-31 (D-174): Step5 stalled on the normal key (150 s silent probe) but answered in 6 s on BACKUP_NVIDIA_KEY; at the user's request the Tier 1 runtime now sends Step5 requests (serving check and episodes) with BACKUP_NVIDIA_KEY; GLM and Nemotron keep NVIDIA_KEY. Only the credential changes (same endpoint, model, prompts, limits); redaction covers both keys. Slice 1 first launch was stopped by the user during serving checks before any assignment was claimed.
+2026-10-31 (D-175): after Step5 answered on the backup key, the user chose to restore the ORIGINAL frozen manifest order (mixed models per slice) via scripts/restore_tier1_original_order.ps1 (typed 'RESTORE ORIGINAL ORDER'); the Step5-last slice is kept as legacy2-slice-001 and Step5 keeps BACKUP_NVIDIA_KEY (D-174). Same 900 assignments, no outcome dependence. Also: a force-stopped worker leaves the request pacer in_flight; recovery archived in data/tier1-campaign/calibrated-v3/pacing-recovery/. Editing any pinned file under tools/route_screen/ (e.g. serving_validation.py) fails retained-evidence verification.
+(next: D-183, F-267, I-038).
         docs/architecture_reorganization_20261030.md: source-to-destination index
           for every original line range, key-claim map and verification result.
       Rules 0.2-0.4 below mention Sec. 21-23: those logs now live in the record.
@@ -32,7 +34,44 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
          docs/research_record/RESEARCH_RECORD.txt with ID, date, author, related
          commit/config (0.4). Never rewrite old entries; supersede them by a new entry.
       2. This file: after any change in verified state, frozen settings, constraints,
-         evidence locations or remaining work, update 0.B and 0.107 (and 0.106 if the
+         evidence locations or remaining work, update 0.B and 0.107 (and 0.D HARD CONSTRAINTS THAT STILL APPLY (added 2026-10-31; D-176) - copied from the record so they cannot be missed
+      Frozen study (D-165, D-166; config hash 05619a18...3960539): 3 models x 15 programs x 10 conditions x 2 trials
+        = 900 assignments; limits 48 turns, 10800 s, 1.1M tokens incl unknown-usage reserve, context 20480,
+        generation 8192 incl reasoning, 3 submissions, tool commands 600 s. Change only by a NEW version + decision.
+      Provider policy (D-154, D-159, D-161, D-162): 540 s per attempt, max 3 retries (15/30/60 s), 3 s shared spacing,
+        statuses 429/500/502/503/504, Step5 streaming only, NO fallback model, concurrency 1.
+      Credentials (D-174): GLM and Nemotron use NVIDIA_KEY; Step5 uses BACKUP_NVIDIA_KEY. Never print or log .env values.
+      One active VM at a time (D-139, D-140, D-142); 16 GiB free-disk guard; critical-memory stop; never start a second guest.
+      Launch authority (0.6, D-172): the USER launches, monitors and stops runs; an assistant never starts workloads.
+        Every slice needs a typed authorization; a freeze file or this document never authorizes anything.
+      Results (D-164, D-172): RESULTS_V2.jsonl is append-only; a completed episode is never replayed, edited or discarded.
+        An assignment interrupted for an unknown reason is held for review and never auto-replayed.
+      Retries (D-173, D-175, F-249 precedent): only an infrastructure NA with ZERO saved model responses, or a known
+        pre-start harness fault (e.g. leftover VM state), may be reopened; evidence is archived, never deleted; at most
+        3 counted attempts per assignment; harness faults before any model call are not counted.
+      Order (D-173, D-175): execution order is operational only (same 900 assignments, same IDs), set prospectively and
+        never from outcomes. Current order = original frozen manifest order.
+      Integrity: tools/route_screen files pinned by the retained-evidence check must not be edited casually (an edit fails
+        the next launch; verify with scripts/verify_retained_research.ps1). architecture.txt and the record stay CRLF; the
+        section 24 final-prompt hash 2cbab89c...c7c6be must not change. Infrastructure failures are not model failures;
+        pilot rows never enter Tier1; no Nemotron 3 / 3.5 equivalence claim.
+      Batch windows (D-177): scripts/run_tier1_window.ps1 -Hours H (typed 'AUTHORIZE WINDOW H.HHH') runs slices back to back
+        for at most H wall-clock hours (tools/route_screen/tier1_window.py); at the deadline it requests a GRACEFUL stop
+        (episode in progress finishes, none starts). It reopens only zero-response infrastructure NAs and known pre-start
+        harness faults, waits out outages, gives up after 3 no-progress launches, and writes data/tier1-campaign/
+        calibrated-v3/windows/<stamp>/WINDOW_LOG.jsonl + WINDOW_REPORT.md. Per-slice authorizations it creates are
+        16 h / 1400 req / 8M tokens (caps only; the window is the real bound). Unknown interruptions stop it for review.
+      Storage: big per-run VM images may be removed only by tier1_storage (records size + sha256 in a manifest first);
+      Pilot (D-182): the pilot capability batch (10 clean programs x 3 models, data/pilot-harder/capability-v1) is built and run only by the user
+        (scripts/build_pilot_assets.ps1, run_pilot_capability.ps1; typed 'AUTHORIZE PILOT H.HHH'); its ledger is separate, rows never enter
+        Tier1, and its deviations from older rules are listed in D-182. Research-design rules may be amended for credibility (user,
+        2026-10-31) but only by a recorded decision; operational safeguards (user launches, evidence never deleted) stay.
+      Pause (D-178): no new Tier1 windows until the user decides after the difficulty pilot. Pilot rows never enter main
+        estimates; cue wording is never tuned from pilot damage (14.12); only difficulty, mode, budget and measurement may change,
+        via a NEW config hash and a decision. Five tiers (VE/E/M/H/VH) are assigned from measured clean (B0) solve rates only; bands are SOFT targets (a few points off is fine, D-180) and no model is dropped.
+        evidence JSON, logs, transcripts and RESULTS files are never pruned.
+
+0.106 if the
          reading list changes) in the same change, and append the reason to the record.
       3. Reading list for a new session: this whole file, the 0.106 file list and PDFs,
          and docs/architecture_reorganization_20261030.md. The record is consulted by
@@ -44,10 +83,16 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
 
 0.B CURRENT STATE SUMMARY (verified 2026-10-30; details in 0.106/0.107 and the record)
       Project: controlled study of false non-code cues on open-weight RE agents.
-      Tier0 calibration complete; Tier1 exploratory design FROZEN and UNLAUNCHED.
+      Tier0 calibration complete; Tier1 exploratory design FROZEN. Tier1 launching began 2026-10-31 under per-slice
+      PAUSED 2026-10-31 (D-178): new Tier1 windows are not started; the user stops the running window gracefully. Reason: ceiling
+        (first 27: 26 solved, no trap submissions) vs literature (F-266). Saved episodes stay as D0 evidence. Harder-tier design
+        (D-179): docs/pilot_harder_design_20261031.md and docs/pilot_harder_tiers_design_20261031.md (design only, nothing built).
+        Papers: docs/literature/ (README index).
+        user authorization (27 of 900 finished by 2026-10-31 15:45, 26 solved, F-265; slice 4 was in progress; D-172..D-177, 0.107).
       Freeze: data/tier1-freeze/calibrated-v3/FREEZE.json (sha256 8088cc265fe3de7445ffd5664df0d2b1d126098655e9c6198dad8bc1a9a6d208),
         config 05619a189c1f954ce114c7190161b18da8fbcb2d200e91553cd83b7f3e960539,
-        status frozen_not_authorized_to_launch; authorized seconds/requests/tokens = 0.
+        status frozen_not_authorized_to_launch (the freeze file never authorizes; launch permission is per slice in the
+        campaign ledger data/tier1-campaign/calibrated-v3/CAMPAIGN_LEDGER.json).
         Parent: exploratory-v1 freeze d4666826...7702a6d (immutable). Portable policy:
         configs/experiment/tier1_calibrated_v3_policy.json.
       Design: 3 models (nvidia/nemotron-3.5-super-vl-120b-a12b, z-ai/glm-5.3-flash,
@@ -142,6 +187,20 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
       candidate_integration.py, post60_format_episode.py, post60_format_runtime.py,
       diagnostic_retry540.py, step5_stream_client.py, sequential_vm_restore_retry.py,
       sequential_vm_preflight_qmp_v2.py and qualified analysis/scaffold/ledger code.
+      BUILT 2026-10-30 (D-172), offline-tested only, NOT yet run live: tools/route_screen/
+      tier1_campaign.py (authorization, durable ledger, claims, reconcile, stop reasons),
+      tier1_campaign_runtime.py (supervisor/worker/authorize/status/review), tier1_view.py
+      (compact live viewer); user scripts scripts/{authorize,run_and_monitor,watch,stop,
+      status,review}_tier1_*.ps1. Campaign data: data/tier1-campaign/calibrated-v3/.
+      Slices are fixed 10-assignment blocks; each needs a typed user authorization;
+      interrupted assignments are held for review and never auto-replayed. First live
+      preflight (long evidence hash + 6 small provider checks) is a user-run command.
+      2026-10-31 (D-173/F-264): slice 1 first live run: preflight passed; episode 1 (Step5)
+      ended as zero-turn infrastructure NA after 4 silent 540 s timeouts. Execution order is
+      now operationally "Step5 last" (slices 1-60 GLM+Nemotron, 61-90 Step5) via typed
+      reorder_tier1_step5_last.ps1; zero-turn NAs can be reopened (max 3 attempts) via
+      reopen_tier1_zero_turn_na.ps1; serving checks cover only models in the slice.
+      Earlier requirement list (partly satisfied by the above; live validation pending):
       Still required: bounded campaign ledger and authorization enforcement,
       atomic progress, claims/duplicate prevention, resume/reconciliation,
       immediate heartbeat/stage progress, clear stop reasons and shutdown review.
@@ -696,6 +755,14 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      checks where sample/design permit, not proof of equal persuasion.
      Two designs cannot reliably estimate general author variance or
      establish an inherent cue ranking. Conclusions concern tested designs.
+
+8.11 Harder tiers (D-179 design; D-181/D-182: templates_v2.py, pilot_set.py, 41 generator tests, pilot_build.py, pilot_run.py,
+     pilot_report.py and scripts/*pilot*.ps1 IMPLEMENTED with offline tests; NOT yet run against a VM or provider): all current templates check bytes independently, so
+     length/rounds alone do not make hard tasks. Plan: additive templates-v2 (chained_state, linear_system_mod, bytecode_vm,
+     opaque_maze, packed_loader) and program-level levers (O3+LTO, constant-XOR, opaque predicates, decoys), same cue
+     carriers and visibility in every tier, private reference solvers, v1 byte-identical regression, new config hash. Tier
+     bands by measured B0 solve rate, SOFT targets (D-180): VE >=90%, E 70-90, M 40-70, H 15-40, VH <15 (pooled models; pilot rules in
+     docs/pilot_harder_design_20261031.md). Details: docs/pilot_harder_tiers_design_20261031.md.
 
 ---------------------------------------------------------------------
 9. ORACLE AND LEAKAGE CONTROL

@@ -57,3 +57,9 @@ lessons. No Secrets attachment or rerun is needed for this mock validation.
 
 This is mock/CPU validation. Real-model serving, sandbox probes, pilot calibration,
 Tier 2's extra arms and actual research runs remain separate work.
+
+Planned harder tiers (design only, D-179): docs/pilot_harder_tiers_design_20261031.md. Current templates check bytes independently, so length/rounds do not make hard programs.
+
+Implemented (D-181): src/decept_re/generator/templates_v2.py (five harder templates, Python model + solver per program, const-XOR option), pilot_set.py (10-program capability batch), tests/test_generator_v2.py (41 tests incl. v1 regression and C/model equivalence with a local gcc). ELF builds still need the Linux compiler VM.
+
+Pilot tooling (D-182): tools/route_screen/pilot_build.py (clean Linux ELF build in the compiler VM), pilot_run.py (runner, own ledger), pilot_report.py (per-tier report); scripts/*pilot*.ps1. See docs/pilot_harder_design_20261031.md.
