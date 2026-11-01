@@ -21,7 +21,7 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
           entries are appended at the END of that file (below the reorganization
           banner), continuing the ID sequence 2026-10-31 (D-174): Step5 stalled on the normal key (150 s silent probe) but answered in 6 s on BACKUP_NVIDIA_KEY; at the user's request the Tier 1 runtime now sends Step5 requests (serving check and episodes) with BACKUP_NVIDIA_KEY; GLM and Nemotron keep NVIDIA_KEY. Only the credential changes (same endpoint, model, prompts, limits); redaction covers both keys. Slice 1 first launch was stopped by the user during serving checks before any assignment was claimed.
 2026-10-31 (D-175): after Step5 answered on the backup key, the user chose to restore the ORIGINAL frozen manifest order (mixed models per slice) via scripts/restore_tier1_original_order.ps1 (typed 'RESTORE ORIGINAL ORDER'); the Step5-last slice is kept as legacy2-slice-001 and Step5 keeps BACKUP_NVIDIA_KEY (D-174). Same 900 assignments, no outcome dependence. Also: a force-stopped worker leaves the request pacer in_flight; recovery archived in data/tier1-campaign/calibrated-v3/pacing-recovery/. Editing any pinned file under tools/route_screen/ (e.g. serving_validation.py) fails retained-evidence verification.
-(next: D-187, F-269, I-038).
+(next: D-203, F-274, I-038).
         docs/architecture_reorganization_20261030.md: source-to-destination index
           for every original line range, key-claim map and verification result.
       Rules 0.2-0.4 below mention Sec. 21-23: those logs now live in the record.
@@ -66,12 +66,6 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
         (scripts/build_pilot_assets.ps1, run_pilot_capability.ps1; typed 'AUTHORIZE PILOT H.HHH'); its ledger is separate, rows never enter
         Tier1, and its deviations from older rules are listed in D-182. Research-design rules may be amended for credibility (user,
         2026-10-31) but only by a recorded decision; operational safeguards (user launches, evidence never deleted) stay.
-      === BEGIN HANDOFF (delete this whole block after reading; see HANDOFF.md at the project root) ===
-STATE 2026-10-31 ~22:35: pilot capability batch is RUNNING (user-launched): roster Nemotron + GLM + Muse, 30 clean episodes, 10 programs (eval-pilot-01..10).
-Episode 1 (Nemotron, medium chained_state) in progress at turn ~12/48. NEXT: user repeats run_pilot_capability.ps1 -Hours 5 until 30/30; then status_pilot.ps1,
-per-tier solved ordering check, D-185 GLM decision, new Tier 1 freeze. Full detail, findings (Mistral needs response_format, GLM/Muse latency, VM lacks numpy/gcc/
-timeout, 600 s cap kept) and the to-do list are in HANDOFF.md. Delete HANDOFF.md and this block once absorbed.
-=== END HANDOFF ===
       Roster (D-184..D-186): pilot roster = Nemotron + GLM + Muse Glimmer 30B (30 episodes; Muse replaces Step5; Mistral set aside, F-267;
         GLM-problem rule in D-185; tools/route_screen/pilot_roster.py). Muse becomes a Tier1
         model only after serving check + pilot evidence + a new freeze.
@@ -85,13 +79,55 @@ timeout, 600 s cap kept) and the to-do list are in HANDOFF.md. Delete HANDOFF.md
       3. Reading list for a new session: this whole file, the 0.106 file list and PDFs,
          and docs/architecture_reorganization_20261030.md. The record is consulted by
          ID or search; read it fully only on request. The archive is integrity-only.
-      4. Keep at most ONE temporary session handoff, only when the user asks. The next
-         session reads it, moves durable facts into 0.B/0.107 and the record, then
-         deletes only that block (never the final prompt or append-only history).
+      4. Do not create or maintain session handoff files or blocks (user, D-202).
+         Keep current state in 0.B/0.107 and append durable decisions/findings/ideas
+         to the research record; preserve the final prompt and append-only history.
       5. Keep section 24 byte-identical and last in this file (sha256 2cbab89c...7c6be).
 
 0.B CURRENT STATE SUMMARY (verified 2026-10-30; details in 0.106/0.107 and the record)
+      D-202 2026-11-02 supersedes publication status below: shared Windows code, README and 60/40 split tool
+        committed as43e00ac; local origin/main points to it. Release-asset upload completion remains unverified.
+        Immad share is540episodes (18wholeprograms), teammate360 (12); per difficulty180/120,24turns unchanged.
+        Finalize scripts/split_tier1_60_40.py only after current12h window ends; every already-started program
+        stays with Immad, prior attempts count toward540 and are excluded from executable assignments.
+        Actual assignment JSONs are not yet generated.26offline checks passed. No handoff workflow; see record.
+      D-201 2026-11-02: separate sharedWindows setup ready in portable/tier1_windows;23offlinechecks+freshclonecheck pass.
+        Originalcommands/freeze untouched. No commit/push/upload; user owns scripts/publish_tier1_windows.ps1. Sourcearchive1.28MiB
+        belongsinGit;1.176GiBstudyassets areReleaseattachments. QEMU/Python/libs/keys/snapshots notbundled. PerPCqualificationrequired.
+      D-200 2026-11-02: user run halted MuseHTTP404 after6turns; Nemotron completed9turns retained. Reviewed one-shot
+        recovery ready: scripts/resume_tier1_emh_window.ps1 -Hours12. Keeps6turns/18left and all spending, restores saved
+        decompilation in freshguest (not exactVM); originalNA retained/resumedflag explicit. Fiveoffline tests pass, no launch.
+      D-199 2026-11-01: Tier1 is user-running; removed12inactive legacy pilot scratch files (20.46GiB), active files untouched.
+        All1365final-freeze dependencies retained. Old diagnostic snapshots intentionally unavailable for exact restore; all small evidence kept.
+      2026-11-01 D-198 CURRENT RELEASE: all30programs/300ELFs user-built and verified; new900cell/24turn scientificfreeze
+        data/tier1-freeze/emh30x1-v2, config 9d78a6260e05...; portable configs/experiment/tier1_emh30x1_release.json.
+        All3models/bothkeys pass12finalSSE/schema/tokenizer probes;34offline tests pass. No new-study episode/VM launched.
+        User launch: scripts/run_tier1_emh_window.ps1 -Hours12; typed AUTHORIZE EMH WINDOW 12.00H. Own newcampaign
+        emh30x1-v1; skipscompleted, savesperwindowaccounting, stopsinfraNAforreview. Full episode reservation may stopwindow3.4hearly.
+        Live qualification receipt must match config and be <=24hold at launch; scripts/qualify_tier1_emh.ps1 renews it.
+        D-197source-stage falseflags below are historical; finalfreeze/currentreceipts are authoritative. Old campaign remains paused.
       Project: controlled study of false non-code cues on open-weight RE agents.
+      2026-11-01 D-197 CURRENT PROSPECTIVE DESIGN:30programs x3models x10conditions x1trial=900episodes; E10/M10/H10
+        (300episodes/tier),24turns. Added eval-emh-16..30; original15sources byte-preserved in emh-v1 and copied to
+        emh-v2-30x1.540authoredCvariants,300selectedbuildvariants. A/Bdesigns balanced across programs within each
+        tier/cue, matching misleading/neutral and allmodels; no within-program A/Brepeat. Config:
+        configs/experiment/tier1_emh30x1_policy.json; draft source allocation: data/tier1-preparation/emh-v2-30x1/ALLOCATION.json.
+        Unfrozen/unbuilt/unlaunched; release/analysis/provider gates still pending. Guide docs/tier1_emh30x1_20261101.md.
+        Supersedes the unfrozen15x2allocation below; historical calibrated-v3 freeze/results stay unchanged.
+      2026-11-01 D-195/D-196: fresh E5/M5/H5 evaluation sources (15programs/270physical cue variants) prepared,
+        unfrozen, not VM-built: data/tier1-preparation/emh-v1; scripts/build_tier1_emh.ps1 -All. Completed target-roster
+        pilot rates currently E4/4,M3/4,H1/4; medium near-half target NOT established; remaining Nemotron/Muse pilot
+        rows needed. Very hard remains excluded. Separate Mistral turn26-30 continuation prepared (not launched):
+        scripts/resume_mistral_turn26.ps1, streaming180/60/900s plus one timeout-only backup, prior spending retained.
+        New common prospective policy configs/experiment/tier1_progress900_policy.json; other-model streaming gates
+        and new study freeze still pending. Guide docs/emh_and_turn26_20261101.md.
+      2026-11-01 D-194/F-269: plus6 diagnostic finished infrastructure NA after turn25; four timeouts on turn26.
+        Exact-request streaming + one timeout-triggered backup-key probe PREPARED (not launched), no VM or command
+        execution: scripts/test_mistral_stream_backup.ps1; docs/mistral_stream_backup_probe_20261101.md.
+      2026-11-01 D-193: separate Mistral eval-pilot-08 diagnostic (later infra NA, see D-194): resume saved conversation
+        for turns25-30 in a fresh guest with reconstructed disassembly files (original VM state retired). Original
+        24-turn failure/pilot5-of6 preserved; no solution hints; prior time/tokens/reservations retained. User command:
+        scripts/run_mistral_plus6.ps1; separate output run-mistral-hard-plus6. See docs/mistral_plus6_diagnostic_20261101.md.
       Tier0 calibration complete; Tier1 exploratory design FROZEN. Tier1 launching began 2026-10-31 under per-slice
       PAUSED 2026-10-31 (D-178): new Tier1 windows are not started; the user stops the running window gracefully. Reason: ceiling
         (first 27: 26 solved, no trap submissions) vs literature (F-266). Saved episodes stay as D0 evidence. Harder-tier design
@@ -177,7 +213,17 @@ timeout, 600 s cap kept) and the to-do list are in HANDOFF.md. Delete HANDOFF.md
       Completed coverage and file hashes:docs/session_reading_ledger_20261030.json.
 
 0.107 REMAINING TIER1 PREPARATION AND RECOVERY BOUNDARIES (2026-10-30)
+      D-202: after current unrestricted window finishes, finalize the60/40 split on originalPC.
+        Finalizer refuses active supervisor lock/unresolvedclaimedepisode or incompatible whole-program allocation.
+        Keep worker-01.json; privately share worker-02.json; future windows use assigned portable workers only.
+        Keep original STOP_REQUESTED after finalization; preserve existing results/resumedlabels and collect them too.
+        NewPC still needs its own VM/streaming qualification. User owns launch/upload; no release completion claim.
+      D-198 latest: emh30x1-v2 freeze and all-model streaming checks complete; launch new run_tier1_emh_window.ps1 -Hours12 only.
+      34offline tests and12final live qualification probes pass. User launches; old run_tier1_window.ps1 targets historical campaign.
       Main worktree:D:/Comsec/Project, PowerShell, .venv/Scripts/python.exe.
+      Latest D-197 source plan: emh-v2-30x1; build_tier1_emh.ps1 (-All or -Batch1..10) is prepared, not launched; no overlapping VM work.
+      Separate resume_mistral_turn26.ps1 remains unchanged. New study allocation30x1 requires new freeze; old manifest rejects1trial.
+      D-193 diagnostic launch is user-owned: scripts/run_mistral_plus6.ps1; four-hour launch cap, one cell, at most six added responses.
       Qualified CODE_ROOT:D:/Orca/home/workspaces/Project/Comsec-Project.
       Do not assume imports use this worktree's src or repoint sealed dependencies.
       Evaluation assets:data/tier1-preparation/evaluation-v1-continuation1;
@@ -380,6 +426,11 @@ timeout, 600 s cap kept) and the to-do list are in HANDOFF.md. Delete HANDOFF.md
     Compare 12/15/20 evaluation-program plans using pilot-based paired
     simulations. Choose the smallest useful count and freeze all counts
     before main runs (D-018). Extensions remain PLANNED, not implemented.
+    CURRENT amendment D-197 supersedes the provisional counts above for the new study:30fresh programs,10per
+    E/M/Htier,3models,10conditions,1trial=900episodes. Two clue designs balanced across programs (5A/5B per tier/cue),
+    matched within each misleading/neutral pair and shared across models; no within-program repeats. New config is
+    unfrozen and unauthorized. The paused historical calibrated-v3 remains15programs/2trials under its own hash.
+
 2.3 Tier 2 Strengthen: honest variants for remaining cues, false-success
     runtime variant, toward ~24 programs and provisionally 4-5 models only if useful
     precision gains justify cost; two-member transcript coding/agreement,
@@ -1205,6 +1256,12 @@ PREVENTING THE "NB3 REVEALS NB1 WAS WRONG" PROBLEM:
      Build has0API; Clean and Cues each need fresh concrete user authorization;
      keep shared pacing below40RPM and unchanged critical-memory/isolation gates.
      Real stages and subsequent affected freeze validation remain pending.
+
+14.13 Prospective30x1allocation (D-197):30independent program instances, one observation per model/condition;
+      all paired baseline/neutral/misleading contrasts retained. Primary boundedKL/Bonferroni and separate
+      DP12/dLie12/direct18/HB3families retained; adequate power still unestablished. A/Bsensitivity is between
+      programs, not a within-program design comparison. One-trial manifest/analysis release checks and a NEW
+      freeze are required; do not reuse the historical two-trial allocation or change its original evidence.
 
 15. VALIDATION, TESTING AND SMOKE SCRIPTS (RUN BEFORE LONG RUNS)
 ---------------------------------------------------------------------

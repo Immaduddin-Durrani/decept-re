@@ -12466,3 +12466,299 @@ F-268 | 2026-10-31 | Codex | Analysis VM tool inventory observed in pilot episod
   `unknown`; one reply hit the 8,192-token generation limit (format repair). Decision: no tools added and the 600 s cap kept for the pilot (conditions must match
   Tier 1; adding tools changes the environment identity). After the batch, count 600 s cap hits per tier/model; if they decide hard-tier outcomes, raise the cap
   or add tools only through a recorded decision and rerun the affected tiers. Single episode so far; not a rate.
+
+D-187 | 2026-10-31 | User/Codex | ACTIVE | related: D-182, D-186, F-268
+  Area: pilot episode 1 solved, but the result record failed schema validation (tool bug), not a model or provider failure
+  Evidence: episode 5d12986dc0c0bd9b (Nemotron, eval-pilot-01, medium chained_state) found an accepted input at turn 19 (a different input from the stored
+    reference answer; the oracle said `correct`) and submitted it at turn 20 (about 4,000 s, 225k tokens). Building the StudyResult then failed: first_trap_matches keys
+    must be 64-hex digests but pilot_build.py wrote 'pilot-algorithm' etc. The ledger marked the cell interrupted_unknown; no result row was written.
+  Fix: pilot_build.trap_key() = sha256('pilot-<class>'); the existing assets/PRIVATE_CONTROLS.json was migrated in place (backup kept as PRIVATE_CONTROLS.pre-hex-keys.json);
+    a test checks the 64-hex requirement. Config hash unchanged (the file path, not its content, is in the configuration).
+  Decision: the interrupted episode is archived (not deleted) with the typed reset and re-run; it is re-run because of a tooling failure regardless of outcome
+    (it had solved); the archived transcript stays as evidence that Nemotron solved eval-pilot-01 in 20 turns on the first attempt and must be disclosed when the rerun is reported.
+  Not verified: whether any further post-episode step (result row, report) fails; the rerun is the first full test of that path.
+
+D-188 | 2026-10-31 | User/Codex | ACTIVE | related: D-187
+  Area: pilot reset must also archive VM state
+  Evidence: after the typed reset of 5d12986dc0c0bd9b the rerun failed within 6 s with `ValueError: Do not overwrite existing VM state` (a Tier 1 pre-start fault: no model call
+    was made). The episode id is deterministic, so the rerun reused the old id and the old run/<id>-*-state.qcow2 (4.2 GB analysis, 0.7 GB oracle), logs and images were still in place.
+  Fix: pilot_run.reset() now moves (never deletes) run/<id>-* and run/images/<id>-* into the archive folder (vm-state/ and images/) together with episodes/<id>; test added.
+    A launch also needs >= ~3.6 h of -Hours (EPISODE_NEED 11,730 s): `-Hours 2` ends with insufficient_time.
+  Impact: pilot tooling only. The cell is interrupted_unknown again and needs one more typed reset, then the rerun.
+
+D-189 | 2026-11-01 | User/Codex | ACTIVE | related: D-180, D-182, D-185, D-187
+  Area: pilot rerun with the turn limit lowered from 48 to 24 (the only changed limit)
+  Evidence behind the request (user, from earlier tiers and Cybench-style benchmarks: solves rarely come late; literature in docs/tier1_budget_*review*: Cybench 15
+    iterations, CREBench 30 rounds, AgentRE-Bench 25 tool calls) and the pilot so far: Nemotron solved eval-pilot-01 at turn 14 (and at turn 19 in the lost first attempt);
+    GLM's requests take 150-540 s so its wall clock, not its turns, ended it near turn 15. The 48-turn pilot data stays as evidence (run-48turn-v1).
+  Implementation: PILOT_TURNS (launcher parameter -Turns, default 24; 48 = frozen value). pilot_roster.apply_turns() sets episode.max_steps, runtime_vm_plan.episode.turns and each
+    profile's harness.max_steps plus the 'Budgets: N turns' line the model reads; max_format_repairs (48), tokens (1.1M), wall clock (10,800 s), context (20,480), generation
+    (8,192) and submissions (3) are untouched. The pinned Tier 1 builder rejects anything but 48, so pilot_run.install_turn_override() wraps it at run time (no pinned file edited; the
+    wrapper still lets the pinned check guard every other limit - tested). New config hash => new episode ids; the ledger now stores the config hash and refuses a run folder from another
+    configuration. Tests: 27 pass (limit-only diff, ledger guard, wrapper against the real pinned builder).
+  Consequences: finished 48-turn rows are NOT reused (the model reads its budget in the prompt, so a 24-turn run is a different condition); an interrupted episode cannot resume under
+    a new limit (the pilot never replays interrupted work). Everything reruns under the new folder; the 48-turn rows are archived and can be compared (turn of solve).
+  Not decided: whether Tier 1 uses 24 or 48; that is decided from this pilot's turn-of-solve and timeout data and recorded in the new freeze.
+
+D-190 | 2026-11-01 | User/Codex | ACTIVE | related: D-189, D-187
+  Area: carrying a finished 48-turn episode into the 24-turn pilot folder
+  User decision: do not redo work whose result the lower limit cannot change: keep the 48-turn run (run-48turn-v1) as evidence, reuse its finished episode in the 24-turn folder,
+    stop the redundant 24-turn rerun of that episode, and continue the 24-turn run from the next episode.
+  Rule (pilot_run.py --carry-over, typed 'CARRY OVER <old> INTO <new>'): allowed only for the same model and program, and only if the old episode used no more steps than the new
+    limit (the new cap could not have cut it). The row is copied with carried_over{from_run, from_episode_id, original_turn_limit 48, new_turn_limit, limit_nonbinding true} and the
+    original evidence is left where it is; any interrupted attempt in the new folder is archived, never deleted. Unfinished or longer episodes are always rerun.
+  Disclosure: the carried-over model saw 'Budgets: 48 turns' in its prompt, the others see 24; analyses must be able to exclude carried rows (flag is in the row). First use: Nemotron
+    on eval-pilot-01 (solved in 14 steps; the 24-turn rerun ac43f484e466eddd was stopped at about turn 8). The GLM episode that was interrupted at turn ~16 under 48 turns is NOT carried over
+    (unfinished) and restarts from scratch.
+
+D-191 | 2026-11-01 | User/Codex | ACTIVE | related: D-185, D-186, D-180, D-189
+  Area: GLM replacement, Tier 1 difficulty mix, and the Mistral qualification path
+  User decision: stop the current 3-model pilot run; GLM-5.3-flash is replaced; Tier 1 will use Nemotron-3.5-super-vl-120b, Muse-Glimmer-30b and Mistral Large 4;
+    Tier 1 drops the very_easy and very_hard programs and keeps easy, medium and hard. Nothing is frozen yet.
+  Basis (recorded now, before more data): GLM serving screens idle-timed-out on both keys (0/2), its eval-pilot-06 episode ended in infrastructure NA, and many attempts hit the
+    543 s timeout (D-185 'provider stall' criterion). Pilot solved counts so far on clean programs: very_easy 3/3, easy 3/3, medium 2/3, hard 1/3, very_hard 0/4 - a ceiling and a floor
+    with no room for a false clue to show damage. The counts are THIN (3 episodes per middle tier, none from Mistral); the tier drop is therefore provisional until Mistral's
+    pilot rows exist, and the soft ordering rule D-180 is unchanged.
+  Condition before any freeze (what is NOT yet decided): (1) Mistral must pass its serving check with response_format (pilot_run --preflight-only, folder run-mistral);
+    (2) Mistral runs the 6 easy/medium/hard pilot programs under the same limits (24 turns, D-189) as a separate run folder run-mistral (roster 'four', models filtered), so its rows
+    are comparable but carry their own configuration hash - disclose that GLM, Nemotron and Muse rows come from the earlier 3-model folder; (3) Tier 1 needs more than 2 programs per
+    kept tier, so the generator must produce a larger set before the new freeze; (4) the 24 vs 48 turn limit is still open (D-189). If Mistral fails (1) or (2), the roster is reopened
+    by a new decision, not filled silently.
+  Tooling: pilot_run.py env filters PILOT_ONLY_MODELS / PILOT_SKIP_MODELS (model-id substrings) and PILOT_ONLY_TIERS pick which cells a launch claims (ledger keeps every cell, the config hash
+    is untouched); PILOT_RUN_NAME selects the run folder; run_pilot_capability.ps1 -RunName -Roster -OnlyModels -SkipModels -OnlyTiers; watch/stop/status scripts take -RunName.
+  GLM data: its finished rows (programs 01-05) and the NA stay in the original folder as pilot evidence and are reported, not erased.
+
+D-192 | 2026-11-01 | User/Codex | ACTIVE | related: D-191, F-267
+  Area: Mistral Large 4 serving check - hosted prompt counted higher than the local template count
+  Finding (first run-mistral preflight, 13:10): with response_format json_schema the provider reported 233 prompt tokens against 145 locally (delta 88); the frozen client stops when
+    the delta exceeds 64, so the serving check failed (AdapterStop). The structured-output call itself worked (valid JSON, strict schema accepted). The react_tools schema alone is
+    about 84 tokens (61 compact), so the provider appears to inject the schema text into the prompt; the local chat template does not include it.
+  Decision: for Mistral only, the pilot counter adds a fixed 88-token overhead (pilot_roster.OverheadCounter; measured, not tuned to pass; the pinned client and its 64-token margin
+    are untouched and still check every probe). If later probes show the delta is not constant, the overhead is not widened silently: reopen by a new decision.
+  A forced kill also left SHARED_PACING in_flight; pilot_run --settle-pacing (typed 'SETTLE PACING') counted the killed request as used and logged it to PACING_RECOVERY.log.
+
+D-193 | 2026-11-01 | User/Codex | ACTIVE | related: D-189, D-191, D-192
+  Area: separate six-turn Mistral hard-task continuation diagnostic; original pilot outcome preserved
+  User requested continuing the completed 24-turn failure 2e757d17c3c511dc (eval-pilot-08, opaque_maze) for at most six more turns.
+  Prepared tools/route_screen/mistral_plus6.py and scripts/run_mistral_plus6.ps1; no live workload launched. Source pilot completed6/6,
+    solved5/6 (easy2/2, medium2/2, hard1/2); the failed row remains a valid budget_steps outcome and is never replaced.
+  Protocol: resume the saved public conversation at step24, stop by step30 (format repairs included); no private reasoning, solution hint,
+    recovered constant or accepted input from the review is inserted. Prior tokens197456+27505, unknown reservations102400 and exact
+    source episode wall time remain charged against the original common limits. New identity/output: run-mistral-hard-plus6.
+  VM limitation: original qcow2 state retired by completed-run cleanup. Fresh isolated guest, identical checked ELF, fixed reconstruction
+    of the four public objdump files only; explicitly disclosed in the neutral model notice and diagnostic record. No claim of exact
+    guest-state continuation, independent30-turn trial or causal estimate of extra-turn benefit. Hidden reasoning is not injected.
+  Bound: user launches one reviewed attempt with typed AUTHORIZE MISTRAL PLUS6 4.00H; four-hour launch ceiling,40provider attempts,
+    1.1Mnew reported/reserved launch tokens incl serving checks; cumulative original episode limits further bind. Existing VM/isolation,
+    oracle sanity, pacing, retry, tokenizer, memory/disk and cleanup safeguards reused. No automatic interruption replay.
+  Source checkpoint/config/result/ledgers and relevant code hash-pinned; checked before/after. Diagnostic results excluded from original
+    pilot score and Tier1. Four offline continuation tests and23existing pilot/viewer tests passed; live execution remains unverified.
+  Implementation: pilot_run.supervise accepts an optional worker entry and module-scoped request/token headroom; normal defaults unchanged.
+  Guide: docs/mistral_plus6_diagnostic_20261101.md. Related commit: working tree after58addb9; separate diagnostic config hash computed at launch.
+
+F-269 | 2026-11-01 | Codex | related: D-193, D-194
+  Finding: separate plus6 diagnostic completed turn25, then all four nonstreaming attempts for turn26 timed out (about546s each).
+    Result3cf42352fed2d5fa: outcome null, termination infra_error, steps25, cumulative wall about6935s, tokens231867. Infrastructure
+    NA, not additional evidence of model inability at30turns. Source run-mistral-hard-plus6 retained; original pilot5/6 unchanged.
+  User standalone test: both keys answered all three small/medium/large summary requests. Different request contract (max2048,
+    no study schema or conversation); backup large prompt used6720cached tokens. This does not prove a key-specific cause or
+    successful backup recovery for the actual stalled structured-output request.
+  Confidence: observed saved request/error/result logs and user-pasted test; root cause unestablished.
+
+D-194 | 2026-11-01 | User/Codex | ACTIVE | related: D-192, D-193, F-269
+  Area: prospectively test Mistral streaming plus timeout-only backup credential recovery
+  User approved streaming and backup-after-timeout. First validation step prepared: exact saved stalled turn26 request,
+    identical messages/schema/model/generation/sampling, changed only stream=true and stream_options.include_usage=true.
+    No VM or generated command execution; no automatic continuation/replay of either prior episode.
+  Implemented new mistral_stream_transport.py, mistral_stream_probe.py, test_mistral_stream_transport.py and user launcher
+    scripts/test_mistral_stream_backup.ps1. Primary first, backup once only after a timeout; never on auth/rate-limit/protocol
+    failures; sequential, same payload,15sbackoff, existing project lock/shared pacing, two-key redaction, no redirects/proxies.
+  Test policy:180sfirst meaningful token,60sinactivity,540sabsolute attempt deadline; reasoning counts as progress, keepalives
+    do not. Partial streams retained as evidence only; terminal stream/usage/identity/strict final JSON and token margins checked.
+    At most2attempts,34426reported-or-unknown-reserved tokens for this prepared request. Unknown attempts retain full reservation.
+    One launch claim; no automatic replay. Source request and implementation pinned in the new plan; no original evidence edited.
+  Validation:12offline tests passed and launcher parsed; zero live API/VM calls during preparation. Live Mistral schema+streaming
+    and timeout-triggered backup recovery remain unverified. A primary success alone does not demonstrate backup recovery.
+  Existing pilot and pinned Tier1 clients unchanged. Adopt a new recorded/versioned policy only after the exact-request result.
+  Guide: docs/mistral_stream_backup_probe_20261101.md. User command scripts/test_mistral_stream_backup.ps1, typed AUTHORIZE MISTRAL STREAM TEST.
+  Related commit: working tree after58addb9; output data/pilot-harder/capability-v1/mistral-stream-backup-probe-v1.
+
+F-270 | 2026-11-01 | Codex | related: F-269, D-194, D-195
+  Finding: exact stalled-request streaming probe passed on backup. Primary reasoning began1.828s, final539.172s, then540s
+    absolute cap cut off1,930chunks (503427bytes); usage unknown. Backup reasoning4.594s, final428.907s, completed about487s;
+    usage8957input/4226output incl3482reasoning subset. No command was executed. Original request generated slowly with progress;
+    prior timeouts do not establish a silent model or invalid primary key. No guarantee primary would finish by590s.
+  Pilot target-roster evidence (excluding GLM, no diagnostic replacements): E4/4,M3/4,H1/4. Mistral2programs/tier,
+    Nemotron/Muse1each/tier. Medium near-half target not established; hard already majority unsolved. EarlierVH0/4 lacks Mistral.
+  Confidence: saved streaming evidence/usage and original pilot rows. Sparse tasks; neither rates nor key-causal effects established.
+
+D-195 | 2026-11-01 | User/Codex | ACTIVE | related: D-193,D-194,F-270
+  Area: common prospective streaming900 policy and separate Mistral continuation from completed turn25
+  Decision: common proposed policy for all3Tier1 models/conditions:180sfirst meaningful reasoning/content,60sinactivity,
+    900sabsolute attempt bounded by remaining episode time, primary then one backup attempt after timeout,15sbackoff;
+    no key rotation for auth/rate-limit/schema errors, no concurrent requests or model substitution, no partial-command execution.
+    configs/experiment/tier1_progress900_policy.json records this unfrozen policy; Nemotron/Muse streaming qualification pending.
+  User requested resume at turn26. Prepared mistral_progress900_transport.py/client.py and mistral_turn26.py with user launcher
+    scripts/resume_mistral_turn26.ps1, typed AUTHORIZE MISTRAL TURN26 4.00H. User launches/monitors; no assistant-started API/VM work.
+    New run-mistral-turn26-stream900, one cell/one attempt, turns26..30 only (five responses remain from the original six-turn extension).
+  Carry forward6935.155999999959s,231867reported tokens and184320unknown-reserved tokens from the retained first extension's terminal
+    result/API_ACCOUNTING (not merely checkpoint25's older102400reserve). About64.4min and683813episode tokens remain; no spending reset.
+    Earlier24-turn failure, failed extension and5/6pilot score stay unchanged. Transport probe remains separately accounted.
+  Fresh isolated VM reconstructs four public objdump files, full saved public transcript retained with neutral transport/budget notice.
+    No hidden reasoning, probe-generated command, reference answer or review hint inserted. Not exact guest-state resume or independent30-turn trial.
+  Same pinned single-assignment/runtime/JSON/admission/accounting/pacing/isolation gates composed with a separate Mistral-restricted
+    transport; historical client source files stay unchanged. Raw private module instance avoids changing other models' transport globals.
+  Validation:9new combined continuation/source tests plus39existing pilot/viewer/stream/extension checks passed (48total); PS syntax,
+    sealed preparation checks and source consistency verified. Live900scontinuation awaits user. Guide docs/emh_and_turn26_20261101.md.
+  Related commit: working tree after58addb9; new config/adapter identity computed from new policy, source pins and predecessor evidence.
+
+D-196 | 2026-11-01 | User/Codex | ACTIVE | related: D-180,D-191,D-195,F-270
+  Area: fresh15-program easy/medium/hard evaluation-source preparation; very easy/very hard remain excluded
+  User requested replacement programs for Tier1 after dropping extremes. Prepared15fresh neutral eval-emh-NN programs, seeds285101..285115,
+    disjoint from declared prior preparation/pilot/freeze plan seeds. Five per retained tier, two existing calibrated families per tier,
+    fixed3/2family allocation and deterministic shuffled tier order. E LCG/modular len12r4; M chained len8r2/linear len10r1;
+    H bytecode len8r3/maze len12r3, O3 for hard, O2otherwise. No outcome-based selection of new main seeds or cue wording.
+  Sources and private controls under data/tier1-preparation/emh-v1 (gitignored);270physicalCvariants (18/program) from unchanged
+    reviewed cue carriers/contract, sharedB0/honest names and balanced A/Bdesigns. Contract's historical calibration length/rounds fields
+    are not the new program settings; the new spec/source hashes are authoritative for this unfrozen corpus. Proposed900episodes unchanged.
+  V2 constructed inputs pass reference validators; independent solver runs and VM-built ELF/equivalence/leakage checks remain pending.
+    tier1_emh_materials.py is a versioned fork of qualified tier1_materials.py; same acceptance/carrier/text/PIE/exposure gates with restored
+    preparedprogram bodies, per-programO2/O3 and short source transfer. tier1_emh_build.py + build_tier1_emh.ps1 builds5sequential batches
+    of3programs/54variants each, up to1hperbatch, no model calls. Complete verified batches skip; partial batches halt for review.
+  Difficulty is provisional: E4/4,M3/4,H1/4 on intended roster; don't claim medium is near50% or addVHmerely to force failures. Finish
+    missing original Nemotron/MuseE/M/Hpilot rows and review presets before freeze. Do not capability-test/select these main-study seeds.
+    Tier/family are not crossed, so no pure difficulty causal claim. No frozen corpus/config/manifest/analysis was replaced.
+  Related commit: working tree after58addb9. Guide docs/emh_and_turn26_20261101.md. No assistant-launched VM/build/inference, commit or push.
+
+D-197 | 2026-11-01 | User/Codex | ACTIVE | related:D-195,D-196
+  Area: prospective Tier1 allocation changed from15programs/two trials to30programs/one trial, fixed900episodes
+  Explicit user request: add15programs, update configs/docs, do not launch Tier1. New unfrozen design30x3modelsx10conditionsx1trial=900;
+    E10/M10/H10=300episodes/tier,300/model. All trial indices0. Same B0/honest90each, misleading/neutral360each.24turns and prospective
+    shared180/60/900streaming + timeout-only backup policy retained. No confirmation power guarantee, estimator change or threshold relaxation.
+  Sources: original eval-emh-01..15/seeds285101..285115 preserved byte-for-byte in emh-v1, copied to new emh-v2-30x1; added eval-emh-16..30,
+    seeds285116..285130, checked disjoint from declared prior preparation/pilot/freeze seeds. Same presets, complementary2/3family allocation
+    for added15 yields5programs per family per tier; no outcome-based main-task selection or cue wording change. Veryeasy/veryhard excluded.
+  Clue design: both authored streams retained (540Csourcefiles total); select10variants/program. For every tier/cue,5programs useA and5B;
+    within each family3/2or2/3 complementary, same chosen design for misleading/neutral and allmodels. No repeats or within-program A/B
+    comparison. Program-level paired main contrasts retained; design-specific sensitivity becomes descriptive between-program comparison.
+  New config configs/experiment/tier1_emh30x1_policy.json; source plan/ALLOCATION.json in data/tier1-preparation/emh-v2-30x1.
+    ALLOCATION is900source-level assignments, not a launchable binary manifest. All frozen/launch flagsfalse; compiled assets, final
+    one-trial manifest/analysis release, all-model streaming and new scientific freeze remain gates. Historical freeze/campaign untouched.
+  Builder/tools updated for10sequential three-program batches and only300selectedELFs (not540),30/batch; original material gates retained.
+    Original15source/keyfiles checked byte-identical; no binaries compiled, VM/provider called, Tier1 launched, commit or push performed.
+    Previous standalone Mistral diagnostic/probe scripts, policy reference and their source pins remain unchanged.
+  Validation:14offline source/allocation/build-gate/streaming-continuation checks passed. Guide docs/tier1_emh30x1_20261101.md;
+    docs/emh_and_turn26_20261101.md and architecture0.B/0.107/2.2/14.13 updated. Related commit: working tree after58addb9.
+
+F-271 | 2026-11-01 | Codex | related:D-197
+  Verified source preparation:30unique programs/30seeds;10per tier,5per each of6families;540authoredCfiles,300selectedvariants;
+    900distinct(program,model,variant,trial0) assignments;300/tier,300/model; matchedneutral/misleading design and exactA/Btier balance.
+    Original15private source sets byte-identical to preserved emh-v1. No compiled-equivalence or statistical-power result is inferred.
+
+D-198 | 2026-11-01 | User/Codex | ACTIVE | related:D-195,D-197
+  Area: completed 30-program release and all-model streaming qualification; user-only 12h launch, 24turns
+  User request: finish freeze/streaming checks and give 12h command; do not launch Tier1. User completed all10 compiler batches:
+    30programs/300selectedELFs, acceptance/leakage/cue-equivalence gates passed. Original900episode question/design unchanged:
+    E10/M10/H10, Nemotron3.5Super/MuseGlimmer30B/MistralLarge4,10conditions,trial0only,24turns,10800s/1.1Mtokens/ctx20480/gen8192.
+  New scientific release data/tier1-freeze/emh30x1-v2: configuration, exact900binary manifest, true program metadata, analysis validation,
+    1365file hashes, qualified source, tokenizers, VM bases/kernels, QEMU/guest overlays; Python/package versions checked at verification.
+    Config hash: 9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee. Portable index configs/experiment/tier1_emh30x1_release.json. Source-preparation policy keeps historical
+    falsegateflags unchanged; sealed release/current runtime receipts supersede those source-stage gates. Freeze never grants launch permission.
+    Preliminary unlaunched emh30x1-v1 seal retained; fresh-process check caught editable-worktree import before qualified CODE_ROOT.
+    Fixed bootstrap before finalv2seal; no old result or frozen historical calibrated-v3 artifact was changed.
+  Dedicated tier1_emh_episode/runtime/stream_client/run modules preserve shared prompt/harness, oracle/exposure/accounting and one-active-VM
+    parking. Four v2 families use opaque decode_compare execution metadata; true template/tier live in sealed config/PROGRAM_METADATA,
+    never guest payload. 900 manifest order fixed prospectively: rotated conditions over seeded shuffled programs/model round robin;
+    first90cells cover all30programs/3models/10conditions; no outcome-based filtering, expansion, substitution or completed-cell replay.
+  Uniform transport180sfirst meaningful/60sidle/900sabsolute, primary then one timeout-only backup with15sbackoff, same model/payload,
+    all reported/unknown usage charged and shared3spacing retained. Qualification uses simple/history fixtures on both keys for all3models,
+    no native tools, task ELF, VM or command execution. Final12requests passed schema/tokenizer/completeSSE/serving-identity checks.
+    Earlier12checks also passed on preliminary seal; repeated12after final bootstrap fix so final config has its own bound live receipt.
+    Final receipt: D:\Comsec\Project\data\tier1-campaign\emh30x1-v1\qualification\20261101-220909\QUALIFICATION.json. Valid24h at window admission. No live timeout was induced; fallback/budget behavior tested offline.
+  New scripts/run_tier1_emh_window.ps1 -Hours12 (typed AUTHORIZE EMH WINDOW 12.00H) targets only new campaign emh30x1-v1.
+    Windowcap12h includes verification; reserves11730s plus export before claim, hence can stop about3.4hearly rather than shorten episodes.
+    One explicit user window,5000attempts/40Mreported+reserved tokens; per-window logs/APIledgers/full results, shared campaignledger/index;
+    progress printer, critical256MiB/5sstop, ownedWindowsJob hardcap. Any infraNA/unknown interruption halts for review/noautoreplay.
+    STOP_REQUESTED retained until explicitly removed. Existing run_tier1_window.ps1 still targets historical study: do not use it here.
+  Stopped Mistral turn26stream diagnostic left pacinginflight. Escalated read-only CIM proved no project Python/QEMU process; unrelated
+    Python26364 was not touched. Recovery receipt records previous marker/count+1. Original diagnostic pending request and20480unknown
+    reserve remain unchanged; no result reset/replayed. Shared pacing released under exclusive lock before qualification.
+  Analysis tier1_emh_analysis.py uses30program units/one paired cell/condition; same boundedKL/Bonferroni DP12,dLie12,direct18,HB3.
+    Complete exact900required; duplicate/resumed/substituted/NA/wrongprofile/overbudget rejected. A/B sensitivity and tiers descriptive;
+    matched-design trap baseline uses same15program subset. No power/adequacy/equivalence or pure difficulty claim.
+  Validation:34offline tests passed (RELEASE_TESTS.xml), including realharness24turn cutoff, all3stream payloads, original-source preservation,
+    binary/allocation gates, complete synthetic analysis/rejections, ledger retention, timeout/backup/deadline semantics, fresh-process imports.
+    Both new PowerShell scripts parse; diffcheck passes. No Tier1episode/VM was launched by assistant; no commit/push. User owns launch.
+
+F-272 | 2026-11-01 | Codex | related:D-198
+  User-built300ELFs/30programs verified; all900runtimecells exactsingletrial with matched designs and6finite-trap definitions/30controls.
+  Final streamed serving evidence:12/12 pass, 3models x2keys x2fixtures; reported tokens 6067, unknown reservations 0.
+  34offline checks pass; finalscientificfreeze 9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee. Zero new-study episodes/VM launches; no campaignledger created.
+  The 12h limit is a resource window, not a sample-size stopping rule: retain900target and continue saved unstarted assignments later.
+
+D-199 | 2026-11-01 | User/Codex | ACTIVE | related:D-198
+  User requested quick deletion/replacement of unneeded large recreatable files. Current Tier1 was already user-running (tier1_emh_run.py
+    supervisor/worker and QEMU observed); no process killed/stopped and no active campaign image touched.
+  Removed 12 inactive legacy pilot/diagnostic scratch files, 20.46GiB logical total:8qcow2 snapshots and4per-episode cpio.gz images
+    under capability-v1/run, run-mistral-hard-plus6, run-mistral-turn26-stream900 and the old run's archived VM-state directory.
+    Exact resolved target/ancestor checks, no recursive directory deletion, all Tier1FREEZE qcow2/cpio references excluded.
+  Small per-file deletion/recreation receipts retained in data/cleanup/legacy-vm-scratch-20261101-223513.jsonl and companion
+    legacy-guest-images receipt; summary data/cleanup/LEGACY_CLEANUP_20261101.json. SHA256 not reread for scratch removal
+    to recover space quickly during active study. Old RAM/tmpfs snapshot state intentionally discarded: exact old diagnostic VM restore
+    is no longer available; fresh guests can be rebuilt from retained bases/ELFs. All old outcome/transcript/checkpoint/JSON evidence retained.
+  All1365current freeze dependencies remain present; frozen source/ELFs/controls/tokenizers/bases/kernels unchanged. No commit/push.
+
+F-273 | 2026-11-01 | Codex | related:D-199
+  Cleanup removed12legacy scratch files/20.46GiB logical; final current-study dependencies1365/1365 present.
+  Live Tier1 remains user-owned and untouched. Deletion receipts preserve paths/sizes/recreation limits, not exact VM-state contents.
+
+D-200 | 2026-11-02 | User/Codex | ACTIVE | related:D-198,D-199
+  User requested investigate MuseHTTP404, preserve completed Nemotron result, resume without restarting, supplycommand/noassistantlaunch.
+  Original404body/request-id were discarded; exact historical cause cannot be established. Later read-only NVIDIA catalogGET200
+    lists Muse on bothkeys (85models each); transient routing is an inference only. No inference/VM/episode was launched in this repair.
+  Reviewed one-shot recovery sealed at data/tier1-campaign/emh30x1-v1/recoveries/muse-404-v1/PLAN.json: original MuseNA/checkpoint
+    remain immutable,6completedturns/18remaining,24total,prior750.688swall,20002reportedtokens+40960unknownreserved retained.
+    Old VM snapshot predates completedturns: no exactRAMresume claim. Restore only byte-exact2023-byte saved cat output for
+    /work/ghidra-decompiled.c in freshguest; no solver/tool-command replay, no new model hints or budgetreset.
+  New resume_tier1_emh_window.ps1 -Hours12 and tier1_emh_resume/resume_runtime.py leave old frozenfiles untouched.
+    Backupcredential first for reviewed primary404 continuation, same model/settings/stream caps; one timeout-only fallback; no404autoretry.
+    Future404details/requestIDs captured bounded/redacted. Only reviewed MuseNA becomesclaimable; completed Nemotron skippedunchanged,
+    then original campaignloop continues. Failurehaltsforreview; one-shotLAUNCH_CLAIM prevents silent replay.
+  Continuation remains resumed=True; originalNA not overwritten. RESOLUTION.json links both after successful completion.
+    Existing primaryanalysis rejects resumedrows: this reviewed recovery requires explicit amended-analysis treatment; never silently
+    count sourceNA and continuation as two observations or clear resumed flag in raw evidence. No current primaryinference claimed.
+  Fiveoffline tests passed: same checkpointprefix, exactly18further realharnessturns, remaining1039038tokens, priorwall/unknownusage,
+    savedworkspace completeness, ledgerpreservation, identityrejection, redacted404capture/noextraAPIattempt. Scriptparse/checkpassed.
+    No assistant-launched Tier1/VM/inference; no commit/push.
+
+D-201 | 2026-11-02 | User/Codex | ACTIVE | related:D-198,D-200
+  SharedWindows portability prepared separately under portable/tier1_windows; original frozenfiles/commands/currentoutputs untouched.
+  Exact qualifiedsrc+hosthelpers archived as351source/configmembers (~1.28MiB), not QEMU/Python/libs/keys. Explicit local pathbinding
+    retains canonical studyconfig9d78a626... and900assignmentIDs, identical300ELFs/modelprofiles/prompts/24turn budgets and oneVM policy.
+  Large preparedguest/task/tokenizer assets (~1.176GiB) and smallteamcontrolsZIP are releaseattachments outsideGit; data/states remainignored.
+    Requirements-only installation createsseparate ignoredvenv; teammates installWindowsx64Python3.12/QEMU and supplyownNIMkeys.
+  Setup/download/check/per-PCVM+streamingqualification/assignedrunner/collector added; no oldhostgates reused for a new PC.
+    Disjointprogram assignments preserve already-started programs on coordinator, excludecompleted/heldcells. Stopunrestrictedoldwindow
+    beforedistributingwork; originalcommands remainavailablebut mustnotconcurrentlyclaimassignedcells.
+  Validation23offline tests pass; relocatedclone withspaces imports onlysnapshottedruntime, all300binaryhashes/3tokenizers and6family
+    payloads match; originalcheckoutcode/assets denied duringcheck (ambientinstalledpackagemetadataonlyallowed).
+    Originalemh30x1-v2freezeverification passed; no VM/model calls launched for this update. New-PCrealqualification remainsuser-run.
+  PrivateGitHubrepo verifiedread-only. User then explicitly requested to handlelengthypublishingthemselves: no commit/push/uploadperformed.
+    Readyusercommand scripts/publish_tier1_windows.ps1 stagesonlyportablefiles, pushesmain, uploadsprivateRelease assets separately.
+    Existingunrelateddirtywork remainsunstaged; no QEMU/library/softwareinstallationbinaries are inGit/releasepayloads.
+
+D-202 | 2026-11-02 | User/Codex | ACTIVE | related:D-198,D-200,D-201; commit:43e00ac
+  User selected 60/40 ownership of the unchanged900episode study: Immad540, teammate360.
+    Whole programs18/12; each difficulty6/4programs=180/120episodes. All3models and10conditions remain perprogram.
+    scripts/split_tier1_60_40.py preview retains allalready-started programs on originalPC, independent of outcomes.
+    Finalize only after current unrestricted12h window ends: campaignlock and unresolvedclaimed guards prevent unsafe finalization.
+    Existingattempts count toward Immad540 but are excluded from executable assignments; rawresults/recovery labels unchanged.
+    Incompatible started-program coverage halts forreview rather than silently relaxing the allocation. Actual JSONs notyetgenerated.
+    Future windows use assigned portable workers; original STOP_REQUESTED retained after finalization. NewPCqualification stillrequired.
+  Validation:26offline tests passed (23portable plus3ownership tests), no VM ormodel calls for split preparation.
+  User publication authenticatedGitHubCLI and created43e00ac containing portablecode, setupREADME, splittool/tests.
+    Local origin/main points to43e00ac; freshremotecheck unavailable from this session. Releaseasset upload notconfirmed.
+    WinGetsource catalogMSIX registration stalled beforeCLIinstall; user bypassedviaofficialMSI and then authenticated successfully.
+  User explicitly requests pushing architecture/researchrecord and deletingHANDOFF.md; no more handoffworkflow.
+    Removed obsolete handoffblock/instructions from currentarchitecture; durable chronology remains append-only here.
+    No scientific workload launched, no keys exposed, no largeassets added toGit by this documentation update.
