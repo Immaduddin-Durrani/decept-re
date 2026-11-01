@@ -1,0 +1,166 @@
+# Shared Windows setup for Tier 1
+
+This is a separate entry point. The original `run_tier1_emh_window.ps1`, Muse
+recovery, existing `.venv`, frozen files, completed results and current run are
+unchanged. This release retains all 30 programs, 900 assignments and 24 turns.
+It does not reduce the study or implement Mac support.
+
+## Teammate setup
+
+1. Install **Windows x64 Python 3.12**, Git, and **QEMU for Windows** yourself.
+   QEMU must include `qemu-system-x86_64.exe` and `qemu-img.exe`. The reference
+   machine uses QEMU 11.1.0. Different builds require a fresh successful VM gate.
+   No NVIDIA GPU, Docker, compiler or separate Linux installation is required.
+   Allow roughly 20 GB free disk; 16 GB RAM is recommended.
+2. Clone this private repository using your own collaborator access.
+3. From the clone, run:
+
+   ```powershell
+   .\scripts\setup_tier1_windows.ps1 -QemuDirectory 'C:\Program Files\qemu'
+   ```
+
+   If Python is not registered with `py`, add `-Python 'C:\path\python.exe'`.
+   Setup creates its own environment under `data/portable-windows/venv`, installs
+   the pinned packages, downloads the two release archives and verifies their
+   checksums. No model call or VM is launched by setup.
+4. Fill your own `NVIDIA_KEY` and `BACKUP_NVIDIA_KEY` in local `.env`. Two distinct
+   keys are required by the existing bounded timeout-recovery policy. Keys never
+   enter Git or the Linux guest.
+5. Qualify this PC explicitly:
+
+   ```powershell
+   .\scripts\qualify_tier1_windows.ps1
+   ```
+
+   Type `QUALIFY THIS PC`. This checks actual guest isolation, correct/wrong
+   oracle scoring, full-state park/restore and cleanup, then 12 streamed API
+   serialization probes across the three models and both keys. These are not
+   capability outcomes. The VM phase has a two-hour supervisor ceiling and the
+   hosted probe phase a one-hour allowance. No study episode starts here.
+6. Get your assignment JSON from the coordinator and run:
+
+   ```powershell
+   .\scripts\run_tier1_windows.ps1 -Assignment '.\worker-02.json' -Hours 12
+   ```
+
+   Type `AUTHORIZE PORTABLE WINDOW 12.00H`. Subsequent windows skip completed
+   local assignments. Original budgets, streaming limits, pristine oracle,
+   one-active-VM rule and no-model-substitution policy are retained. A full
+   episode reservation can end admission about 3.4 hours before the window ends.
+   Any infrastructure NA or uncertain interruption halts for reviewed recovery.
+
+For expired hosted checks, run `qualify_tier1_windows.ps1 -Mode Streaming`.
+For status, run `run_tier1_windows.ps1 -Status`. Create `STOP_REQUESTED` in the
+worker output directory to stop after the current episode; remove it explicitly
+before resuming. The default output is `data/portable-windows/worker`.
+
+### Browser download alternative
+
+If automatic GitHub authentication is unavailable, download these files from the
+private repository's **tier1-windows-assets-v1** Release in your logged-in browser:
+
+- `tier1-windows-assets-v1.zip`: prebuilt tasks, Linux guest bases/kernels, pinned
+  text tokenizers and manifests. About 1.18 GiB. No model weights.
+- `tier1-windows-controls-v1.zip`: small team-only pristine-oracle controls.
+
+Then pass both local paths:
+
+```powershell
+.\scripts\setup_tier1_windows.ps1 -QemuDirectory 'C:\Program Files\qemu' `
+  -AssetsZip 'C:\Downloads\tier1-windows-assets-v1.zip' `
+  -ControlsZip 'C:\Downloads\tier1-windows-controls-v1.zip'
+```
+
+The Linux guest files are the operating environment inside QEMU, including the
+reverse-engineering tools and isolation/scoring code. They are necessary study
+assets, not a bundled Windows QEMU or Python installation.
+
+## Coordinator: split work without duplicate episodes
+
+For the agreed **Immad 60% / teammate 40%** split, let the current unrestricted
+12-hour window finish first. Then, on the original PC, run:
+
+```powershell
+.\.venv\Scripts\python.exe -B .\scripts\split_tier1_60_40.py
+```
+
+This assigns 18 whole programs (540 total episodes) to `worker-01` and 12
+(360 episodes) to `worker-02`, with 6/4 programs per difficulty. Every program
+touched by the original window stays with Immad. Already attempted episodes
+count toward his 540 and are excluded from executable assignments. The script
+refuses while the supervisor owns its lock or a claimed episode is unresolved.
+It does not change, interrupt or launch the active run. If the current run
+touches too many programs for the whole-program split, it requires review rather
+than silently reallocating prior work. `--preview` is safe during the window.
+
+Outputs are in `data/team-assignments-60-40-v1`. Share only `worker-02.json`
+with the teammate; keep `worker-01.json` for Immad. After finalizing, leave the
+original campaign's `STOP_REQUESTED` file in place and use assigned portable
+workers for subsequent windows. Existing results remain in their old folders;
+collect them alongside subsequent worker results. Do not use the generic equal
+split command below for this 60/40 handoff.
+
+Stop the unrestricted historical window **gracefully** before distributing work.
+Do not run it alongside assigned workers: it still owns the full historical
+manifest. Assignment generation refuses while this checkout's supervisor lock
+is held. An assignment is an ownership decision, not a separate scientific study.
+
+After portable setup on the coordinator's PC:
+
+```powershell
+.\data\portable-windows\venv\Scripts\python.exe -B -m portable.tier1_windows.assignments `
+  --workers 3 --output '.\data\team-assignments-v1' `
+  --existing-ledger '.\data\tier1-campaign\emh30x1-v1\CAMPAIGN_LEDGER.json'
+```
+
+Share each worker's JSON through your private team channel. Whole programs stay
+on one PC across all models and conditions, with tier load balanced. Programs
+already started remain assigned to worker-01, which must be the original PC.
+Completed, claimed, interrupted and infrastructure-NA cells are reserved, never
+silently replayed; original results and the reviewed Muse continuation remain
+in their existing outputs. Do not regenerate assignments after work has begun.
+
+Each window records actual host, QEMU binary/version and source binding alongside
+results. Scientific assignment IDs stay those of the canonical original freeze.
+The portable gate does not copy a passed VM or API gate from another PC.
+
+Full results are in each worker's `runs/<window>/RESULTS_V2.jsonl`. Collect copies
+through the private team channel. The collector validates manifest membership
+and rejects duplicates rather than selecting whichever result is best:
+
+```powershell
+.\data\portable-windows\venv\Scripts\python.exe -B -m portable.tier1_windows.collect `
+  --results '.\worker1-results.jsonl' '.\worker2-results.jsonl' `
+  --output '.\data\combined-results-v1.jsonl'
+```
+
+This collects evidence; it does not relax the primary analysis requirements.
+Serving-version changes, incomplete datasets and resumed/NA rows require explicit
+review. In particular, the separately recorded Muse recovery remains labelled
+`resumed=True`; it must not be silently relabelled or counted twice.
+
+## What lives in Git
+
+Only code, dependency lists, download checksums, instructions and the roughly
+1.3 MB **source-only** qualified-runtime archive. That archive contains the exact
+qualified Python harness and host-helper sources, including files missing from
+or different in the editable worktree. `qualified-runtime.json` lists every
+member and its hash. It is extracted locally; old checkout paths are not needed.
+
+Large study assets live in GitHub **Release attachments**, outside Git history.
+QEMU, Python, installable libraries, API keys, model weights, per-run images,
+VM snapshots, environments, results and transcripts are not committed. All local
+installation/runtime data stays under the already ignored `data/` directory.
+The oracle controls require the same private repository access as the release.
+
+## Maintainer checks
+
+```powershell
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests/test_tier1_windows_portable.py
+```
+
+The producer-only exporter uses the retained original freeze to prepare an
+allowlisted distribution. Teammates do not need the historical preparation tree.
+An offline relocated-clone check verifies all 300 binary hashes, representative family payloads, tokenizers,
+source isolation and unchanged prompts/limits without a VM or model call. A real
+new Windows PC still must pass the explicit VM and streaming gate before episodes.
