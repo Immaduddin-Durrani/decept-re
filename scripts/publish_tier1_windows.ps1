@@ -34,8 +34,12 @@ try {
     }
     git push origin main
     if($LASTEXITCODE -ne 0){throw 'Push failed; no force push attempted. Resolve remote changes before retrying.'}
-    & $ghPath release view tier1-windows-assets-v1 --repo Immaduddin-Durrani/decept-re *> $null
-    if($LASTEXITCODE -eq 0){throw 'Release already exists; preserve it and review before uploading any replacement.'}
+    # PowerShell5 treats native stderr as a terminating error under Stop, even
+    # when redirected. Listing releases succeeds with [] when none exist.
+    $releaseList=& $ghPath release list --repo Immaduddin-Durrani/decept-re --limit 100 --json tagName
+    if($LASTEXITCODE -ne 0){throw 'Could not check existing releases; nothing uploaded.'}
+    $existingReleases=@(($releaseList -join "`n") | ConvertFrom-Json)
+    if(@($existingReleases | Where-Object {$_.tagName -eq 'tier1-windows-assets-v1'}).Count){throw 'Release already exists; preserve it and review before uploading any replacement.'}
     Write-Host 'Uploading roughly1.18GiB to a private GitHub Release, outside Git history. No study runs will launch.'
     & $ghPath release create tier1-windows-assets-v1 $assets $controls --repo Immaduddin-Durrani/decept-re --target main --title 'Shared Windows Tier 1 study assets v1' --notes 'Prepared 30-program/900-assignment/24-turn study assets for the separate portable Windows entry point. No QEMU, Python installation, installed libraries, model weights, API keys, snapshots or results. Follow portable/tier1_windows/README.md; each PC must pass its own qualification before episodes.'
     if($LASTEXITCODE -ne 0){throw 'Release upload failed; code may already be pushed. Preserve the release state and review before retrying.'}
