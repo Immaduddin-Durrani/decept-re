@@ -71,7 +71,6 @@ def worker(hours, max_episodes, preflight_only, verify=False):
     tiers = {p['program_id']: (p['tier'], p['template']) for p in plan['programs']}
     ledger_state = ledger_load([c.model_dump() for c in cells])
     # Original full ledger is preserved, but only coordinator-owned cells run.
-    import sys
     sys.path.insert(0,str(ROOT))
     from portable.tier1_windows.assignments import validate
     assignment = load(Path(os.environ['TIER1_ORIGINAL_ASSIGNMENT']))

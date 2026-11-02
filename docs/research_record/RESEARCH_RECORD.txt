@@ -12908,3 +12908,14 @@ D-210 | 2026-11-02 | User/Codex | ACTIVE | related:D-207,D-209
     priorrecoveryregressions and realharness exactly2remainingturns. Literalworkspacewrite syntax/content verifiedoffline.
    19completed hashes sealed and diskledger unchanged;originalfreeze verification passed duringplanpreparation.
     No VM,qualification,providerdiagnostic or scientificrun launched byassistant for this change.
+
+D-211 | 2026-11-02 | User/Codex | ACTIVE | related:D-210
+  Repeatlauncher failed on existingLAUNCH_CLAIM. Investigation found prior assigned-two-turn-20261102-180239
+    exited after4.031s withUnboundLocalError on sys before episodeclaim/API/VM; marker was therefore retained.
+  Removed redundant local importsys that shadowed moduleglobal in tier1_emh_stream_assigned_run.worker.
+    Offline worker invocation reached importssentinel withoutVM/API; sourcecompiled. This is a launcherbug, notmodel/provider.
+  Under exclusivecampaignlock verifiedfailedsummary,0completions/noepisodesfolder, originalheldMuseentry and19completed
+    entries unchanged. Archived priorplan+hash and marker asLAUNCH_CLAIM.prestart-sys-failure; neverdeleted evidence.
+    Resealed plan changesonly runnercodehash and prestartreviewmetadata; sourcecheckpoint,22savedturns/2remaining,
+    priorwall/tokens/unknownreserve allunchanged. PRESTART_REVIEW.json saved; --check passes.
+  Useralone reruns same resume_tier1_two_turn_window.ps1 command. No assistantworkloadlaunch.
