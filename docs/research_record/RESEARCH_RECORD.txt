@@ -12886,3 +12886,25 @@ D-209 | 2026-11-02 | User/Codex | ACTIVE | related:D-206,D-207,D-208
   Validation53offline tests pass: realreaderEOFclassification/partialevidence,malformedframe rejection,successunchanged,
     max3retry/unknownreserve/samepayloadseed; existingempty/502/timeout/singlekey/assignment/turn24continuation regressions.
     No VM/API/scientificlaunches, no checkpoint/results modifications; shared change is source-only, no assetredownload.
+
+D-210 | 2026-11-02 | User/Codex | ACTIVE | related:D-207,D-209
+  User authorizes universal4attemptretry,19results/22Muse-turn preservation,new12hcommand,pushmain; no launch.
+  Same storedMuse eval-emh-10 prompt diagnostic completed126.297s,firstcontent104.406s. Keep180sfirstoutput limit.
+  Shared adapter all3models/bothPCs: atmost4totalattempts for existing explicittransientclasses,15/30/60sbackoffs,
+    keyorder primary/backup/primary/backup;singlekey reused with60secondwait beforeeachretry (latestuserinstruction).
+    No arbitraryHTTP/ValueError retry, partialcontentneverexecuted.
+    Successpath unchanged; retries share original remainingdeadline/token/unknownreserve and do not add modelturns.
+    Fourfailures halt infrastructureNA. Oldmax3/historicalsealedclients not rewritten; updatedlaunchers share newadapter.
+  OriginalPC Muse04a91d5079536842 eval-emh-10 hardA-algorithm-misleading source assigned-turn24-20261102-142641:
+    22completedturns/no submissions,175074input+18289outputtokens,61440unknownreserve,25APIattempts,3594.922spriorwall.
+    Sealed muse-two-turn-v1 recovery retains all19completed resultfiles/ledgerentries;2turnsremain,845197tokens remaining.
+    Freshguest restores complete savedGhidra output and original literal /work/test.txt containing hello-newline only.
+    PriorZ3/Pythonanalysis was in-memory and is not replayed; no reconstructedsolvers/newhints/exactRAMclaim.
+    Keep sourceNA,resumed=True,linkedRESOLUTION and explicitanalysisreview; no doublecounting/diagnosticinjection.
+  New usercommand scripts/resume_tier1_two_turn_window.ps1 with existingworker-01.json -Hours12; no re-split.
+    Sourceamendment/hostpolicy bindings updated. Hamza pulls sharedcode, refreshesgates and checks/reseals hislocal
+    reviewedrecovery against newcode beforelaunch; hischeckpoint cannot be prepared from thisPC.
+  Validation65offline tests pass across4attemptalternation/singlekey/reserve/partialstream/nonretryable/assignment,
+    priorrecoveryregressions and realharness exactly2remainingturns. Literalworkspacewrite syntax/content verifiedoffline.
+   19completed hashes sealed and diskledger unchanged;originalfreeze verification passed duringplanpreparation.
+    No VM,qualification,providerdiagnostic or scientificrun launched byassistant for this change.

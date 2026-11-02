@@ -88,7 +88,7 @@ def worker(hours, max_episodes, preflight_only, verify=False):
     auth = dict(authorized=True, kind='tier1-emh30x1-v1', config_hash=configuration['config_hash'],
                 assignment_ids=[c.episode_id for c in cells], output=str(out), seconds=seconds, requests=REQUESTS, tokens=TOKENS)
     save(out / 'AUTHORIZATION.json', auth)
-    save(out / 'TRANSPORT_AMENDMENT.json', dict(version='http502-stream-max3-v3', client_sha256=__import__('hashlib').sha256((ROOT/'portable/tier1_windows/retry_client.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest(), max_attempts_per_turn=3, http502_backoff_seconds=[15,30], empty_stream_retries=True, premature_stream_retries=True, timeout_credential_switches=1, budgets_reset=False, applies_to='all three models in this assigned window', historical_results_unchanged=True))
+    save(out / 'TRANSPORT_AMENDMENT.json', dict(version='transient-stream-max4-singlekey60-v5', client_sha256=__import__('hashlib').sha256((ROOT/'portable/tier1_windows/retry_client.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest(), max_attempts_per_turn=4, http502_backoff_seconds=[15,30,60], single_key_backoff_seconds=60, empty_stream_retries=True, premature_stream_retries=True, credential_order=['primary','backup','primary','backup'], budgets_reset=False, applies_to='all three models in this assigned window', historical_results_unchanged=True))
     run_plan = dict(configuration['runtime_vm_plan'], config=dict(budget_seconds=seconds, export_reserve_seconds=EXPORT_RESERVE))
     c = Tool600Campaign(SimpleNamespace(output=out, root=CODE_ROOT, inputs=ROOT), run_plan)
     launched = worker_started

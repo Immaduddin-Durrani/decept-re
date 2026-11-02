@@ -20,7 +20,7 @@ def test_one_key_and_optional_distinct_backup(monkeypatch):
     with pytest.raises(ValueError):portable_credentials()
 
 
-@pytest.mark.parametrize('failure,attempts',[(dict(http_status=502),3),(dict(request_timeout=True),2),(dict(http_status=404),1)])
+@pytest.mark.parametrize('failure,attempts',[(dict(http_status=502),4),(dict(request_timeout=True),4),(dict(http_status=404),1)])
 def test_single_key_retry_is_bounded_and_charged(failure,attempts):
     from decept_re.llm.local import ModelUnavailable
     calls=[];delays=[]
@@ -35,7 +35,8 @@ def test_single_key_retry_is_bounded_and_charged(failure,attempts):
     with pytest.raises(ModelUnavailable):obj.complete([],seed=1,timeout=900,remaining_tokens=500000)
     assert calls==[('primary',500000-i*20480) for i in range(attempts)]
     assert obj.scope_unknown_reserved==attempts*20480 and obj.key=='primary'
-    if failure.get('http_status')==502:assert delays==[15,30]
+    assert delays==[60]*(attempts-1)
+    if failure.get('http_status')==502:assert delays==[60,60,60]
 
 
 def test_source_amendment_covers_original_assets_and_new_client():

@@ -204,3 +204,16 @@ Original PC: keep an active sealed recovery running unchanged. Subsequent normal
 assigned windows use scripts/run_tier1_assigned_stream_window.ps1 withworker-01
 andHours12, after the current window exits. It shares the portable retry adapter.
 Never use this normal launcher to bypass a held infrastructure-NA episode.
+
+## Four-attempt policy (2026-11-02, supersedes earlier attempt counts)
+
+All three models on both PCs now use at most four total transport attempts per
+turn for the existing explicitly retryable transient failures. With two distinct
+keys the order is primary,backup,primary,backup; with one key all attempts use
+that key and waits60seconds before each retry. Two-key backoffs are15,30,60seconds.
+All waits are within original remaining time/tokens.
+After four failures halt as infrastructureNA and preserve the checkpoint.
+Nonretryable errors still halt immediately. Successful responses are not retried.
+Pull main and refresh qualification between windows; original frozen budgets,
+prompts, model roster, scoring and assignments are unchanged. Additional attempts
+consume budget; they never grant extra model turns.

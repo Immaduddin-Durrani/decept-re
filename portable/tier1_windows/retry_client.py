@@ -1,7 +1,7 @@
 """Final-roster 180/60/900 SSE adapter; historical clients stay unmodified.
 
 Compose the existing admission, parsing, exposure, accounting and pacing layers.
-Reviewed amendment: at most3 total attempts, HTTP502 retries after15/30s; one timeout credential switch. All attempts accounted.
+Reviewed amendment: at most4 total attempts, HTTP502 retries after15/30s; one timeout credential switch. All attempts accounted.
 """
 import copy
 import importlib.util
@@ -102,9 +102,9 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
                 raise ValueError('Primary credential required')
             started, reserved = clock(), self.scope_unknown_reserved
             try:
-                used_backup = False
-                for index in range(3):
-                    key = backup if used_backup and backup else primary
+                for index in range(4):
+                    used_backup = bool(backup) and index % 2 == 1
+                    key = backup if used_backup else primary
                     self.key = key
                     left = min(timeout - (clock() - started), self.deadline - clock() - 5)
                     tokens = remaining_tokens - (self.scope_unknown_reserved - reserved)
@@ -116,26 +116,27 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
                         return super().complete(messages, seed=seed, timeout=left, remaining_tokens=tokens)
                     except ModelUnavailable:
                         failure = self.last_failure
-                        if not isinstance(failure, dict) or index >= 2:
+                        if not isinstance(failure, dict) or index >= 3:
                             raise
                         if failure.get('incomplete_stream') is True:
-                            delay = 15 * (index + 1)
+                            delay = (15,30,60)[index]
                             action = 'RETRY_AFTER_INCOMPLETE_STREAM'
                         elif failure.get('empty_response') is True:
-                            delay = 15 * (index + 1)
+                            delay = (15,30,60)[index]
                             action = 'RETRY_AFTER_EMPTY_RESPONSE'
                         elif failure.get('http_status') == 502:
-                            delay = 15 * (index + 1)
+                            delay = (15,30,60)[index]
                             action = 'RETRY_AFTER_HTTP502'
-                        elif failure.get('request_timeout') is True and not used_backup:
-                            used_backup = True
-                            delay = 15
+                        elif failure.get('request_timeout') is True:
+                            delay = (15,30,60)[index]
                             action = 'BACKUP_AFTER_TIMEOUT'
                         else:
                             raise
+                        if not backup:
+                            delay = 60
                         if min(timeout - (clock() - started), self.deadline - clock() - 5) <= delay + 6:
                             raise
-                        self.event(action, backoff_s=delay, budgets_reset=False, max_attempts=3)
+                        self.event(action, backoff_s=delay, budgets_reset=False, max_attempts=4)
                         sleep(delay)
                 raise ModelUnavailable('Bounded transport attempts exhausted')
             finally:

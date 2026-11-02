@@ -62,6 +62,38 @@ def test_partial_retry_keeps_request_seed_and_unknown_usage():
     obj.key='fixture';obj.scope_unknown_reserved=0;obj.deadline=time.monotonic()+1000
     obj.model=SimpleNamespace(max_context=20480);obj.event=lambda *a,**kw:None
     with pytest.raises(ModelUnavailable):obj.complete(messages,seed=17,timeout=900,remaining_tokens=500000)
-    assert len(calls)==3 and sleep==[15,30] and obj.scope_unknown_reserved==61440
+    assert len(calls)==4 and sleep==[60,60,60] and obj.scope_unknown_reserved==81920
     assert all(m is messages and kw['seed']==17 for m,kw in calls)
-    assert [kw['remaining_tokens'] for _,kw in calls]==[500000,479520,459040]
+    assert [kw['remaining_tokens'] for _,kw in calls]==[500000,479520,459040,438560]
+
+
+def test_four_timeouts_alternate_credentials_and_keep_allowances():
+    from decept_re.llm.local import ModelUnavailable
+    calls=[];delays=[]
+    class Parent:
+        def complete(self,messages,**kwargs):
+            calls.append((self.key,kwargs['remaining_tokens']))
+            self.scope_unknown_reserved+=20480
+            self.last_failure=dict(request_timeout=True)
+            raise ModelUnavailable('fixture')
+    obj=client.failover_class(Parent,'backup',sleep=delays.append)()
+    obj.key='primary';obj.scope_unknown_reserved=0;obj.deadline=time.monotonic()+1000
+    obj.model=SimpleNamespace(max_context=20480);obj.event=lambda *a,**kw:None
+    with pytest.raises(ModelUnavailable):obj.complete([],seed=1,timeout=900,remaining_tokens=500000)
+    assert [key for key,_ in calls]==['primary','backup','primary','backup']
+    assert delays==[15,30,60] and obj.key=='primary' and obj.scope_unknown_reserved==81920
+
+
+def test_one_key_wait_never_exceeds_remaining_deadline():
+    from decept_re.llm.local import ModelUnavailable
+    calls=[];waits=[]
+    class Parent:
+        def complete(self,*a,**kw):
+            calls.append(1);self.scope_unknown_reserved+=20480
+            self.last_failure=dict(request_timeout=True)
+            raise ModelUnavailable('fixture')
+    obj=client.failover_class(Parent,None,sleep=waits.append)()
+    obj.key='primary';obj.scope_unknown_reserved=0;obj.deadline=time.monotonic()+50
+    obj.model=SimpleNamespace(max_context=20480);obj.event=lambda *a,**kw:None
+    with pytest.raises(ModelUnavailable):obj.complete([],seed=1,timeout=900,remaining_tokens=500000)
+    assert len(calls)==1 and waits==[] and obj.scope_unknown_reserved==20480
