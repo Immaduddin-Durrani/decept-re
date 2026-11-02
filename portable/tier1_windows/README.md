@@ -295,3 +295,17 @@ cannot fit. No change to180s first output,60s inactivity,900s absolute timeout,
 24turns or token limits. Success on the first attempt adds no waiting.
 Preserve all assignments, completed results, checkpoints and unknown-usage charges.
 Pull between windows; sourcebinding changes may require qualification refresh.
+
+## HTTP timing instrumentation (2026-11-03; D-217)
+
+Shared study clients save `api/*-transport.json`: grouped DNS/TCP/TLS connection,
+upload and response-header wait timings, effective socket timeout and exception type.
+No credentials, headers, payloads or exception messages are included. DNS/TCP/TLS
+are not individually separated; header delays alone do not prove server queueing.
+Saved-Muse diagnostics use the same traced opener and save `transport.json`.
+Existing timeouts/retries/TLS verification remain unchanged. No VM modification.
+Original-PC resume now uses `scripts/resume_tier1_trace_window.ps1 -Assignment <existing-worker-01.json> -Hours 18`.
+It preserves28completions,17turns,35priorattempts,128919reportedtokens,
+368640unknownreserve and5974.032spriorwall;7turns remain. Older one-shot launchers
+must not be rerun. Hamza retains his own assignment/ledger/recovery and must review
+new sourcebindings and refresh qualification as required after pulling between windows.

@@ -11,7 +11,8 @@ import time
 import urllib.error
 import urllib.request
 
-from mistral_progress900_transport import POLICY, read_stream, open_request
+from mistral_progress900_transport import POLICY, read_stream
+from portable.tier1_windows.transport_trace import open_request
 from tier1_emh_prepare import MODELS
 
 
@@ -54,12 +55,25 @@ def raw_client_class():
     module.urllib = SimpleNamespace(error=urllib.error, request=SimpleNamespace(Request=urllib.request.Request,
         urlopen=lambda request, timeout: open_request(request, timeout=min(timeout, POLICY['first_token_seconds']))))
 
+    original_request=urllib.request.Request
+    def traced_request(*args,**kwargs):
+        request=original_request(*args,**kwargs)
+        request._transport_trace_save=lambda value:current_save(value)
+        return request
+    # Save callback is bound by each complete invocation; this private module is per client.
+    current_save=lambda value:None
+    module.urllib.request.Request=traced_request
+
     class Streamed(module.NimClient):
         def complete(self, *args, **kwargs):
             from decept_re.llm.local import ModelUnavailable
+            nonlocal current_save
             reports=[]
             previous_save=self.save
+            current_save=lambda value:previous_save(getattr(self,"_trace_name","api/transport") ,value)
             def saved(name,value):
+                if name.endswith('-request.json'):
+                    self._trace_name=name[:-len('-request.json')]+'-transport.json'
                 if name.endswith('-stream.json'):
                     reports.append(value)
                 return previous_save(name,value)

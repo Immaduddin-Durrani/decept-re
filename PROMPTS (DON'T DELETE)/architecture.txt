@@ -21,7 +21,7 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
           entries are appended at the END of that file (below the reorganization
           banner), continuing the ID sequence 2026-10-31 (D-174): Step5 stalled on the normal key (150 s silent probe) but answered in 6 s on BACKUP_NVIDIA_KEY; at the user's request the Tier 1 runtime now sends Step5 requests (serving check and episodes) with BACKUP_NVIDIA_KEY; GLM and Nemotron keep NVIDIA_KEY. Only the credential changes (same endpoint, model, prompts, limits); redaction covers both keys. Slice 1 first launch was stopped by the user during serving checks before any assignment was claimed.
 2026-10-31 (D-175): after Step5 answered on the backup key, the user chose to restore the ORIGINAL frozen manifest order (mixed models per slice) via scripts/restore_tier1_original_order.ps1 (typed 'RESTORE ORIGINAL ORDER'); the Step5-last slice is kept as legacy2-slice-001 and Step5 keeps BACKUP_NVIDIA_KEY (D-174). Same 900 assignments, no outcome dependence. Also: a force-stopped worker leaves the request pacer in_flight; recovery archived in data/tier1-campaign/calibrated-v3/pacing-recovery/. Editing any pinned file under tools/route_screen/ (e.g. serving_validation.py) fails retained-evidence verification.
-(next: D-217, F-274, I-038).
+(next: D-218, F-274, I-038).
         docs/architecture_reorganization_20261030.md: source-to-destination index
           for every original line range, key-claim map and verification result.
       Rules 0.2-0.4 below mention Sec. 21-23: those logs now live in the record.
@@ -85,6 +85,10 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
       5. Keep section 24 byte-identical and last in this file (sha256 2cbab89c...7c6be).
 
 0.B CURRENT STATE SUMMARY (verified 2026-10-30; details in 0.106/0.107 and the record)
+      D-217 ACTIVE: shared local HTTPstage logger;groupedDNS/TCP/TLS,upload,headerwait;no secrets/payloads.
+        Timeout/retrysettings unchanged. Newtrace18hlauncher carries28results,17turns,35attempts,
+        368640unknownreserve/128919reportedtokens/5974.032spriorwall;oldplans/results preserved.
+        Userlaunch only;33offlinechecks pass;no liveprobe/VM/APIlaunch.
       D-216 ACTIVE: sharedmax4 backoff now two keys30/60/120s;one key60/60/120s.
         All3models/bothPCs; originaltimeouts/budgets/accounting unchanged;28results/checkpoint17preserved.
         Unlaunchedmilestonerecovery code-onlyresealed; user refreshesexpiredstreamgate then18hresume.

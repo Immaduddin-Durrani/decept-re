@@ -13004,3 +13004,16 @@ D-216 | 2026-11-03 | User/Codex | ACTIVE | related:D-210,D-215
   OriginalPC unlaunched Muse milestone recovery plan archived and code-only resealed, retaining all28results,
     checkpoint17,31requests,128919reportedtokens,286720unknownreserve,5011.969spriorwall and savedworkspace.
   No VM/API/qualification/study launch. User requests18h resume; expired streaming receipt must refresh first.
+
+D-217 | 2026-11-03 | User/Codex | ACTIVE | related:D-216,D-215
+  User requests shared local HTTP-stage instrumentation and user-only18h saved-progress resume.
+  Add transport_trace.py: request-scoped groupedDNS/TCP/TLS connect, upload and response-header wait timings,
+    effective sockettimeout and safeexceptiontype only. Never records headers,keys,payloads or arbitraryexceptiontext.
+  Same directurllib destination/TLSverification/no-proxy/no-redirect policy;180/60/900timeouts and retry/backoff unchanged.
+  Sharedstudyclient saves api/*-transport.json; standalone saved-Muse probe saves transport.json;no VMchange.
+  Offline success/header-timeout mocks pass;33offline regressionchecks pass. No liveprobe/VM/qualification launched.
+  New additive muse-trace-v1 continuation links latest stopped assigned-milestone-20261103-014638 attempt to
+    original17turn checkpoint (no newturn completed). Keep28results,35APIattempts,128919reportedtokens,
+    368640unknownreserve,5974.032spriorwall;restore only3077byte saveddecompilation.7turnsremain.
+  Explicit user-reviewed additional bounded cycle; no diagnosticresponse reused. OldNA/results/plans retained.
+  Sharedbinding changes require Hamza to reconcile localrecoveries and qualification between windows;do not resetledger.
