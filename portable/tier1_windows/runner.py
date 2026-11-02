@@ -77,6 +77,8 @@ def worker(hours, max_episodes, preflight_only, verify=False):
     if len(cells)!=len(permitted):raise ValueError('Worker assignments not in frozen manifest')
     if not cells:
         raise SystemExit('The model/tier filters select no episodes')
+    from portable.tier1_windows.milestones import ordered
+    cells=ordered(cells)
     seconds = int(hours * 3600)
     auth = dict(authorized=True, kind='tier1-emh30x1-v1', config_hash=configuration['config_hash'],
                 assignment_ids=[c.episode_id for c in cells], output=str(out), seconds=seconds, requests=REQUESTS, tokens=TOKENS)
@@ -323,7 +325,7 @@ def main():
         from collections import Counter
         print(dict(Counter(v['status'] for v in load(LEDGER)['cells'].values())) if LEDGER.exists() else 'No portable episodes started.')
         return
-    if not 4<=a.hours<=12:p.error('Window must be4..12hours')
+    if not 4<=a.hours<=18:p.error('Window must be4..18hours')
     if a.run:
         if a.confirm!=f'AUTHORIZE PORTABLE WINDOW {a.hours:.2f}H':p.error('Exact window authorization required')
         CTX.verify()

@@ -12954,3 +12954,42 @@ D-213 | 2026-11-02 | User/Codex | ACTIVE | related:D-212
   No pendingacademic launch occurred; noLAUNCH_CLAIMexists. Archived priorpendingPLAN/hash and resealedonlychangedcodehashes
     (vmhelper,checker,test,sourceamendment);20completedresult and pending-source hashes remainunchanged.
     No ledger/budget/sourcecandidate change. Userreruns sameVM-onlygatecommand,thenpending12hcommandonlyifgatepasses.
+
+D-214 | 2026-11-02 | User/Codex | PLANNED | related:D-201,D-202
+  Adopt nested completion milestones:15/20/25/30 whole evaluation programs =450/600/750/900 episodes.
+  Each program includes all10 conditions x3 models x1 trial =30 episodes. Target tier counts E/M/H:
+    450:5/5/5;600:7/7/6;750:8/8/9;900:10/10/10.
+  These are operational reporting targets, not power guarantees or permission for outcome-dependent stopping.
+  After the current12h window finishes, review both workers' status, preserve completed work and any pending
+    checkpoint/submission, and update assignment ORDER only, retaining fixed ownership Immad540/Hamza360.
+  Select nested milestone membership by a documented outcome-independent rule; account for existing ownership
+    and verify feasibility before sealing. Do not choose programs from observed solve/deception outcomes.
+  Current assignments, manifests, budgets, ledgers, active processes and qualification receipts remain unchanged.
+  Assignment generation/validation and push to main are DEFERRED until after this window; Hamza pulls between
+    windows after notification. No workload or background follow-up scheduled by this documentation change.
+
+D-215 | 2026-11-03 | User/Codex | ACTIVE | related:D-214,D-210,D-212
+  `portable/tier1_windows/MILESTONES.json` defines nested 450/600/750/900-episode
+  sets (15/20/25/30 programs; E/M/H 5/5/5, 7/7/6, 8/8/9, 10/10/10).
+  Membership uses ascending immutable program ID within each tier, independent of
+  outcomes. Each program includes all 30 model/condition cells. Both updated runners
+  sort existing owned cells by this schedule, preserving their original within-program
+  order and skipping completed cells from their local ledger. Ownership and assignment
+  JSON hashes stay unchanged: Immad540/Hamza360. No merged progress is inferred:
+  Hamza's actual completed count must be checked on his PC. Do not recreate his ledger
+  or replace his assignment. Nested totals are combined milestones across both PCs,
+  not per-worker authorization; confirm both workers' program completion before claiming
+  any milestone. Neither worker is automatically stopped at a combined milestone.
+  
+  Windows now allow4..18 hours; per-episode24turns, token/time budgets and timeout/retry
+  settings remain unchanged. Source changes require matching portable qualification
+  receipts; Hamza pulls between windows and reviews any locally sealed recovery binding.
+  Original-PC reviewed recovery: `scripts/resume_tier1_milestone_window.ps1` resumes
+  Muse ca9c7df6d3aebc7a from17 completed turns, restoring only verified3077-byte saved
+  Ghidra output;7turns remain. Preserve28completedresults,31priorAPIattempts,
+  128919reportedtokens,286720unknown-tokenreserve and5011.969spriorwall. The user
+  explicitly authorizes another bounded recovery cycle after the previous four attempts
+  were exhausted; this is a reviewed continuation, not an automatic fifth attempt.
+  The successful diagnostic is excluded from academic responses/results. Original NA,
+  resumed flag and linked resolution remain; resumed outcomes need amended analysis.
+  No assistant qualification, VM, provider probe or study launch is authorized here.

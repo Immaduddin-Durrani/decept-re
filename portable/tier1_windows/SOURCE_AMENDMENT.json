@@ -13,13 +13,15 @@
     "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
     "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
     "portable/tier1_windows/retry_client.py": "2e2f10b01fedff0a488fdec1d8f2d8d33b3eedb8ce3aeea2825841e01386aa91",
-    "portable/tier1_windows/runner.py": "b8498725a3d549f3ade9c8a598261d6f2fad8e0b73ff4c09bfd71f36090c3ed3",
+    "portable/tier1_windows/runner.py": "990c83441de5f51a8721c883f26cfad1166712d0551b8e17097e6298b8d9a06b",
     "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
     "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
     "scripts/qualify_tier1_windows.ps1": "10592005293c88b55ba862814ab436b450655f7a6195fce685d4feb238bcc408",
     "scripts/run_tier1_windows.ps1": "ef5f1187168c07c91dccb8cc05b19b6fb7ecbdd0be93dff17dd1aadbba712b40",
     "scripts/setup_tier1_windows.ps1": "c0091a44a31d1df0cbec6a2dcb662f44cebe1ecdb0585c5935fcb14d1a68d32e",
-    "portable/tier1_windows/console.py": "7198421aaab2147b8fdae1d8e459170690b0a4d5c6f3e4aefcb8abe38687b815"
+    "portable/tier1_windows/console.py": "7198421aaab2147b8fdae1d8e459170690b0a4d5c6f3e4aefcb8abe38687b815",
+    "portable/tier1_windows/MILESTONES.json": "54f1308c303936c1ba15a426cef0a383ca3e788f81809b040e4dd12cfa23fb62",
+    "portable/tier1_windows/milestones.py": "bb0dff9a77a148e5f26d7d725f77961704845c7e78368477db9fea7e51364450"
   },
   "original_code_sha256": {
     "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",

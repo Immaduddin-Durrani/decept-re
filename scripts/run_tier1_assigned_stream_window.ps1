@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$Assignment,[ValidateRange(4,12)][double]$Hours=12)
+param([Parameter(Mandatory=$true)][string]$Assignment,[ValidateRange(4,18)][double]$Hours=12)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $assignmentCandidate=if([IO.Path]::IsPathRooted($Assignment)){$Assignment}else{Join-Path $projectRoot $Assignment}

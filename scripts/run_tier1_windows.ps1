@@ -1,4 +1,4 @@
-param([string]$Assignment,[ValidateRange(4,12)][double]$Hours=12,[switch]$Status)
+param([string]$Assignment,[ValidateRange(4,18)][double]$Hours=12,[switch]$Status)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $python=Join-Path $projectRoot 'data\portable-windows\venv\Scripts\python.exe'

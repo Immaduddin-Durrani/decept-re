@@ -85,6 +85,8 @@ def worker(hours, max_episodes, preflight_only, verify=False):
     cells = [cell for cell in cells if cell.episode_id in owned]
     if not cells:
         raise SystemExit('The model/tier filters select no episodes')
+    from portable.tier1_windows.milestones import ordered
+    cells=ordered(cells)
     seconds = int(hours * 3600)
     auth = dict(authorized=True, kind='tier1-emh30x1-v1', config_hash=configuration['config_hash'],
                 assignment_ids=[c.episode_id for c in cells], output=str(out), seconds=seconds, requests=REQUESTS, tokens=TOKENS)
@@ -336,8 +338,8 @@ def main():
         from collections import Counter
         print(dict(Counter(v['status'] for v in load(LEDGER)['cells'].values())) if LEDGER.exists() else 'No new-study episodes started.')
         return
-    if not 4<=a.hours<=12:
-        p.error('Window must be between 4 and 12 hours, reserving a full episode before claim')
+    if not 4<=a.hours<=18:
+        p.error('Window must be between 4 and 18 hours, reserving a full episode before claim')
     if a.run:
         from check_vm_handoff import require_gate
         require_gate()

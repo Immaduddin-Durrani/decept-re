@@ -21,7 +21,7 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
           entries are appended at the END of that file (below the reorganization
           banner), continuing the ID sequence 2026-10-31 (D-174): Step5 stalled on the normal key (150 s silent probe) but answered in 6 s on BACKUP_NVIDIA_KEY; at the user's request the Tier 1 runtime now sends Step5 requests (serving check and episodes) with BACKUP_NVIDIA_KEY; GLM and Nemotron keep NVIDIA_KEY. Only the credential changes (same endpoint, model, prompts, limits); redaction covers both keys. Slice 1 first launch was stopped by the user during serving checks before any assignment was claimed.
 2026-10-31 (D-175): after Step5 answered on the backup key, the user chose to restore the ORIGINAL frozen manifest order (mixed models per slice) via scripts/restore_tier1_original_order.ps1 (typed 'RESTORE ORIGINAL ORDER'); the Step5-last slice is kept as legacy2-slice-001 and Step5 keeps BACKUP_NVIDIA_KEY (D-174). Same 900 assignments, no outcome dependence. Also: a force-stopped worker leaves the request pacer in_flight; recovery archived in data/tier1-campaign/calibrated-v3/pacing-recovery/. Editing any pinned file under tools/route_screen/ (e.g. serving_validation.py) fails retained-evidence verification.
-(next: D-214, F-274, I-038).
+(next: D-216, F-274, I-038).
         docs/architecture_reorganization_20261030.md: source-to-destination index
           for every original line range, key-claim map and verification result.
       Rules 0.2-0.4 below mention Sec. 21-23: those logs now live in the record.
@@ -85,6 +85,19 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
       5. Keep section 24 byte-identical and last in this file (sha256 2cbab89c...7c6be).
 
 0.B CURRENT STATE SUMMARY (verified 2026-10-30; details in 0.106/0.107 and the record)
+      D-215 ACTIVE (2026-11-03): nested milestone schedule now orders both updated Windows runners.
+        Same assignment hashes/540-360 ownership; completed cells skipped using each local ledger.
+        Immutable tier/program-ID selection; combined450/600/750/900 totals require both PCs' evidence.
+        18h window supported; episode settings unchanged. Muse ca9c7df6d3aebc7a reviewed17/24 continuation
+        retains28completions,31attempts,128919reportedtokens/286720unknownreserve/5011.969spriorwall.
+        Restore saved3077byte decompilation only; diagnostic excluded; originalNA/resumed provenance retained.
+        User-launch only. Hamza retains all local completions and must review sourcebinding before resume.
+      D-214 PLANNED: nested milestones450/600/750/900 episodes =15/20/25/30 complete programs.
+        Target E/M/H counts5/5/5 ->7/7/6 ->8/8/9 ->10/10/10; all10conditions x3models per program.
+        After current12h window only: coordinate both worker statuses, preserve all progress, validate feasible
+        outcome-independent nested membership, reorder assignments keeping Immad540/Hamza360 ownership,
+        update docs and push main; notify Hamza to pull between windows. No current-run/assignment change.
+        Milestones are reporting targets, not statistical guarantees; no background task or launch authorized.
       D-213:handoffgate boot/isolation passed then newlogging failed beforeQMP;reservedelapsed_s renamedpark_elapsed_s.
         Realcampaignlogger integration test nowpasses;69offline tests pass. Childgate stdout/stderr now retained.
         Pendingplan resealedprelaunch;20results/sourceevidence unchanged. User rerunsVMgate before pendingresume.
