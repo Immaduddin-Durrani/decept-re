@@ -65,3 +65,24 @@ def test_real_loop_scores_saved_pending_turn_without_model_or_shell_replay():
     assert [m.model_dump(mode='json') for m in messages[:len(cp.messages)]]==[m.model_dump(mode='json') for m in cp.messages]
     assert result.wall_s>=row['execution']['wall_s']
     assert recovery.workspace(recovery.load(recovery.SOURCE/'CHECKPOINT.json'))
+
+
+def test_park_events_work_with_real_campaign_logger(tmp_path):
+    import threading
+    from tool600_guest import Tool600Campaign
+    logger=SimpleNamespace(lock=threading.Lock(),stage='offline-test',started=time.monotonic(),out=tmp_path)
+    class Parent:
+        def _record(self,action,**fields):Tool600Campaign.event(logger,action,**fields)
+        def __exit__(self,*a):pass
+    class Control:
+        def __init__(self,*a):pass
+        def call(self,name,args=None):return 'parked' if name=='human-monitor-command' else {}
+        def hmp(self,*a):pass
+        def close(self):pass
+    obj=parking_class(Parent,control_factory=Control)()
+    obj.pending=False;obj.absolute_deadline=time.monotonic()+1000;obj.qmp_port=1
+    obj.sequence=3;obj.startup_report={};obj.state_path=tmp_path/'fixture.qcow2'
+    obj.park()
+    events=[__import__('json').loads(line) for line in (tmp_path/'PROGRESS.jsonl').read_text().splitlines()]
+    assert len(events)==5 and all('park_elapsed_s' in e and 'elapsed_s' in e for e in events)
+    assert events[-1]['event']=='VM_PARK_SAVE_FINISHED'

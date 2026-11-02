@@ -15,7 +15,7 @@
     "portable/tier1_windows/retry_client.py": "2e2f10b01fedff0a488fdec1d8f2d8d33b3eedb8ce3aeea2825841e01386aa91",
     "portable/tier1_windows/runner.py": "c998bbd22072d2f57cadd948d887c42b510eae9cd2a47107e89a33f5dea25cdc",
     "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
-    "portable/tier1_windows/vm_handoff.py": "6293caa1acf5ce859461846ace53a049af39c31e02ce78e12bd1ebb9a1bb64ee",
+    "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
     "scripts/qualify_tier1_windows.ps1": "10592005293c88b55ba862814ab436b450655f7a6195fce685d4feb238bcc408",
     "scripts/run_tier1_windows.ps1": "ef5f1187168c07c91dccb8cc05b19b6fb7ecbdd0be93dff17dd1aadbba712b40",
     "scripts/setup_tier1_windows.ps1": "c0091a44a31d1df0cbec6a2dcb662f44cebe1ecdb0585c5935fcb14d1a68d32e"

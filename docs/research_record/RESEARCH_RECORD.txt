@@ -12943,3 +12943,14 @@ D-212 | 2026-11-02 | User/Codex | ACTIVE | related:D-209,D-210,D-211
     realharnessscoring cachedpendingturn with0newmodelcalls/no shell and correct once-only token accounting, checkpointprefix.
    20completed sourcehashes sealed/diskledger unchanged; originalfreeze verification passed duringplanpreparation.
     Python/PowerShell parsed. RealVM qualification notclaimedpassed; usermustlaunch it before next12hwindow.
+
+D-213 | 2026-11-02 | User/Codex | ACTIVE | related:D-212
+  UserVMgate handoff-20261102-191344 bootedanalysis in206.453s andpassedS4isolation,thenfailedbeforeQMP connection.
+    parkreceipt stageconnect elapsed0.016s/noevent exposed a newloggingbug: event kwargs elapsed_s collided with
+    Tool600Campaign.event's reserved elapsed_s argument. This gatefailure was not another120ssnapshot timeout.
+  Renamedper-parktelemetry park_elapsed_s; added integrationtest usingactualcampaignlogger and mockedQMP,notjustfakeevents.
+    Checkerchild stdout/stderr now written to WORKER.log/WORKER_ERROR.log and parenterror includes tracebacktail.
+   69offline tests pass; no assistantVM/APIlaunch. Oldfailedgate evidence andcleanpassedreport preserved.
+  No pendingacademic launch occurred; noLAUNCH_CLAIMexists. Archived priorpendingPLAN/hash and resealedonlychangedcodehashes
+    (vmhelper,checker,test,sourceamendment);20completedresult and pending-source hashes remainunchanged.
+    No ledger/budget/sourcecandidate change. Userreruns sameVM-onlygatecommand,thenpending12hcommandonlyifgatepasses.

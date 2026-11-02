@@ -11,7 +11,7 @@ def parking_class(parent,*,control_factory,clock=time.monotonic,save=lambda *a:N
             started=clock();deadline=min(self.absolute_deadline,started+600)
             control=None;stage='connect';saved=False
             def event(action,**fields):
-                self._record(action,park_stage=stage,elapsed_s=round(clock()-started,3),
+                self._record(action,park_stage=stage,park_elapsed_s=round(clock()-started,3),
                              remaining_s=max(0,deadline-clock()),**fields)
             try:
                 event('VM_PARK_CONTROL_STARTED',snapshot_replayed=False)

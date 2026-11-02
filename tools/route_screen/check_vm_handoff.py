@@ -65,10 +65,15 @@ def main():
         out=CAMPAIGN/'qualification'/('handoff-'+time.strftime('%Y%m%d-%H%M%S'));out.mkdir(parents=True,exist_ok=False)
         job=WindowsJob(memory_bytes=12*1024**3,cpu_seconds=21600)
         try:
-            process=subprocess.Popen([sys.executable,'-B','-u',str(Path(__file__).resolve()),'--worker',str(out)],
-                cwd=ROOT,creationflags=subprocess.CREATE_NO_WINDOW)
-            job.assign(process)
-            if process.wait(timeout=7200):raise RuntimeError('VM gate failed; preserve evidence')
+            print('VM gate logs:',out,flush=True)
+            with (out/'WORKER.log').open('ab') as stdout,(out/'WORKER_ERROR.log').open('ab') as stderr:
+                process=subprocess.Popen([sys.executable,'-B','-u',str(Path(__file__).resolve()),'--worker',str(out)],
+                    cwd=ROOT,creationflags=subprocess.CREATE_NO_WINDOW,stdout=stdout,stderr=stderr)
+                job.assign(process)
+                code=process.wait(timeout=7200)
+            if code:
+                detail=(out/'WORKER_ERROR.log').read_text(errors='replace')[-2000:]
+                raise RuntimeError('VM gate failed; evidence: '+str(out)+'\n'+detail)
         finally:job.close()
     require_gate()
 
