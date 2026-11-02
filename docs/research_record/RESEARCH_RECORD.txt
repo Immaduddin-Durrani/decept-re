@@ -12815,3 +12815,26 @@ D-205 | 2026-11-02 | User/Codex | ACTIVE | related:D-201,D-203,D-204
     User-owned publication must finish via publish_tier1_windows.ps1 before teammatecan download. No assistantassetupload.
   Teammateagent must fully read architecture,researchrecord,portableREADME,setup/qualification/runner requirements and
     referenced relevantdocs before setup; keepallkeys private, no scientificlaunch without user instruction, no agents.
+
+D-206 | 2026-11-02 | User/Codex | ACTIVE | related:D-204,D-205
+  User requests bounded emptyresponse retry, preserve13completedresults and savedMuseprogress, universalWindows fix,
+    command for another12hassignedwindow, pushmain; no assistantlaunch.
+  Source assigned502-20261102-100858 Muse82b948f2a2577e9d/eval-emh-26/B-messages-misleading stopped atAPIrequest2:
+    HTTP200headers,zero responsebytes/nochunks/no usage,no DONE. RecordedValueError; not502/timeout or modeloutcome.
+  New originalPC files tier1_emh_empty_client/runtime/recovery/assigned_run plus resume_tier1_empty_window.ps1.
+    Sealed muse-empty-v1 plan pins13completedresults and sourcecheckpoint/code; originalNA/results/ledger remainuntouched.
+    Exactly1completed read-onlytriageturn; preserve1135input+101outputtokens,20480unknownreserve,2APIattempts,
+    priorwall251.406s;23of24turnsremain. Restore transcript in freshguest; read-onlytriage created no workspacefiles.
+    No tool/solverreplay or new hints. Continuation remains resumed=True; linked RESOLUTION on completion; analysisreviewrequired.
+  Empty stream classification requires savedreport bytes0,chunks[],donefalse,usagenull and rawValueError afterHTTP200.
+    Both originalPC and portableWindows clients retry within existing3totalattempts,15/30sbackoff; samepayload/seed/model,
+    remainingwall/token/unknownusage charged. Partialstreams,invalidJSON and other contract errors are not treatedasempty.
+    Existing502/timeout policies retained. New assignedwindow policyreceipt explicitlyrecords empty-stream amendment.
+  Portable helperpath corrected: step5_stream_client.py is loaded from qualified archive inputs, not nonexistent portablefolder.
+    This was found during explicit adapter-import verification; no teammatePC inference/VM validation claimed.
+    SOURCE_AMENDMENT refreshed against unchanged baseassets; sourcebinding change requires teammate requalification.
+    Hamza gitpull main then qualify_tier1_windows.ps1; no assetredownload needed on successful existinginstall.
+  Validation40offline tests passed including actual rawadapter classification, boundedretry/accounting,23turnrealharness,
+    singlekey/assignment/sourceintegrity checks.13completed entries and diskledger unchanged, only heldMuseclaimable in memory.
+    Originalfreeze verification passed duringplanpreparation; portable actualadapter import passed;PowerShell parsed.
+    Useralone launches new12hwindow with existingworker-01assignment; do not regenerate assignments or repeat priorone-shotcommands.

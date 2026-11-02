@@ -176,3 +176,13 @@ token accounting. Other errors halt for review. No completed episode is replayed
 SOURCE_AMENDMENT.json binds the original release code hashes to the updated
 source hashes, avoiding a second upload of unchanged large assets. Each host
 records the amendment and credential count; fresh qualification is required.
+
+## Empty-stream recovery amendment (2026-11-02)
+
+A genuine HTTP200 stream containing zero bytes and no chunks/usage is now
+retryable within the same three-total-attempt ceiling and15/30-second backoff.
+Partial streams and malformed model answers are not classified as empty.
+All budgets and unknown-usage reservations remain cumulative. After git pull,
+rerun qualification with qualify_tier1_windows.ps1 because the source binding
+changed. Preserve any existing failed qualification/results. No asset redownload
+is required for an existing successful installation.

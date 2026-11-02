@@ -15,10 +15,17 @@ from mistral_progress900_transport import POLICY, read_stream, open_request
 from tier1_emh_prepare import MODELS
 
 
+def is_empty_stream(report):
+    return (isinstance(report,dict) and report.get('bytes')==0
+            and report.get('done') is False and report.get('chunks')==[]
+            and report.get('usage') is None)
+
+
 def raw_client_class():
     # A private module instance keeps the experimental reader and HTTP opener
     # out of the historical module's globals and all other models' clients.
-    path = Path(__file__).with_name('step5_stream_client.py')
+    import tier1_emh_stream_client as legacy
+    path = Path(legacy.__file__).with_name('step5_stream_client.py')
     spec = importlib.util.spec_from_file_location('_emh_progress900_base', path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -29,6 +36,25 @@ def raw_client_class():
         urlopen=lambda request, timeout: open_request(request, timeout=min(timeout, POLICY['first_token_seconds']))))
 
     class Streamed(module.NimClient):
+        def complete(self, *args, **kwargs):
+            from decept_re.llm.local import ModelUnavailable
+            reports=[]
+            previous_save=self.save
+            def saved(name,value):
+                if name.endswith('-stream.json'):
+                    reports.append(value)
+                return previous_save(name,value)
+            self.save=saved
+            try:
+                return super().complete(*args,**kwargs)
+            except ModelUnavailable:
+                if reports and is_empty_stream(reports[-1]) and isinstance(self.last_failure,dict) and self.last_failure.get('error_type')=='ValueError':
+                    self.last_failure=dict(self.last_failure,empty_response=True)
+                    self.event('EMPTY_STREAM_REJECTED',usage_unknown=True)
+                raise
+            finally:
+                self.save=previous_save
+
         def __init__(self, key, model, *args, **kwargs):
             if model.model_id not in MODELS:
                 raise ValueError('Stream adapter is restricted to the final three models')
@@ -70,7 +96,10 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
                         failure = self.last_failure
                         if not isinstance(failure, dict) or index >= 2:
                             raise
-                        if failure.get('http_status') == 502:
+                        if failure.get('empty_response') is True:
+                            delay = 15 * (index + 1)
+                            action = 'RETRY_AFTER_EMPTY_RESPONSE'
+                        elif failure.get('http_status') == 502:
                             delay = 15 * (index + 1)
                             action = 'RETRY_AFTER_HTTP502'
                         elif failure.get('request_timeout') is True and not used_backup:
