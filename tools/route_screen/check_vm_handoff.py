@@ -1,0 +1,76 @@
+"""Explicit user-run original-PC VM gate. No model requests."""
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import subprocess
+import sys
+import threading
+import time
+from types import SimpleNamespace
+import candidate_integration as base
+from tier1_freeze import ROOT,CODE_ROOT
+base.dependencies(CODE_ROOT)
+sys.path.insert(0,str(ROOT))
+from tier1_emh_release import HOME as FREEZE,CAMPAIGN,PREP,load,write,sha
+GATE=CAMPAIGN/'VM_HANDOFF_GATE.json'
+
+
+def binding():
+    return hashlib.sha256((ROOT/'portable/tier1_windows/vm_handoff.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+
+
+def require_gate():
+    d=load(GATE)
+    if (not d['passed'] or d['source_sha256']!=binding() or d['config_hash']!=load(FREEZE/'CONFIGURATION.json')['config_hash']
+        or sha(Path(d['report']))!=d['report_sha256'] or time.time()-d['completed_epoch']>86400):
+        raise ValueError('Current real-VM handoff gate required')
+    return d
+
+
+def worker(out):
+    from portable.tier1_windows.vm_handoff import install
+    install()
+    from tool600_guest import Tool600Campaign
+    import tier1_campaign_runtime as rt
+    import sequential_vm_preflight_qmp_v2 as validation
+    from sequential_vm_restore_retry import pair
+    validation.pair=pair
+    cfg=load(FREEZE/'CONFIGURATION.json')
+    plan=dict(cfg['runtime_vm_plan'],config_hash=cfg['config_hash'],config=dict(budget_seconds=7200,export_reserve_seconds=240))
+    c=Tool600Campaign(SimpleNamespace(output=out,root=CODE_ROOT,inputs=ROOT),plan)
+    c.bases={r:load(rt.BASE_METADATA/f'BASE-{r}.json') for r in ('analysis','oracle')}
+    c.thread=threading.Thread(target=c.heartbeat,daemon=True);c.thread.start()
+    try:
+        validation.preflight(c,PREP/'assets',load(PREP/'assets/BUILD_RECORDS.json'),load(PREP/'assets/PRIVATE_CONTROLS.json'))
+        report=load(out/'SINGLE_VM_PREFLIGHT.json')
+    finally:
+        c.stop.set();c.thread.join(timeout=12)
+        for image in list(c.image_paths):c.remove_image(image)
+        cleanup=base.screen.guest_cleanup_report(None);write(out/'FINAL_CLEANUP.json',cleanup)
+    if not report['passed'] or not cleanup['passed']:raise RuntimeError('VM gate or cleanup failed')
+    write(GATE,dict(passed=True,source_sha256=binding(),config_hash=cfg['config_hash'],report=str(out/'SINGLE_VM_PREFLIGHT.json'),
+        report_sha256=sha(out/'SINGLE_VM_PREFLIGHT.json'),completed_epoch=time.time(),model_calls=0))
+    print('PASS: real VM isolation/scoring/park/restore gate. Zero model calls.',flush=True)
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run',action='store_true');p.add_argument('--worker',type=Path);p.add_argument('--confirm');a=p.parse_args()
+    if a.worker:return worker(a.worker)
+    if not a.run or a.confirm!='QUALIFY VM HANDOFF':p.error('Explicit --run --confirm "QUALIFY VM HANDOFF" required')
+    import tier1_campaign as core
+    from decept_re.harness.windows_vm import WindowsJob
+    with core.exclusive_lock(ROOT/'data/pilot-harder/capability-v1/ACTIVE.lock'):
+        if base.screen.active_qemu():raise RuntimeError('Another guest is active')
+        out=CAMPAIGN/'qualification'/('handoff-'+time.strftime('%Y%m%d-%H%M%S'));out.mkdir(parents=True,exist_ok=False)
+        job=WindowsJob(memory_bytes=12*1024**3,cpu_seconds=21600)
+        try:
+            process=subprocess.Popen([sys.executable,'-B','-u',str(Path(__file__).resolve()),'--worker',str(out)],
+                cwd=ROOT,creationflags=subprocess.CREATE_NO_WINDOW)
+            job.assign(process)
+            if process.wait(timeout=7200):raise RuntimeError('VM gate failed; preserve evidence')
+        finally:job.close()
+    require_gate()
+
+
+if __name__=='__main__':main()

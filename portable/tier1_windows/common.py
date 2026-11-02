@@ -113,6 +113,8 @@ def bootstrap():
         if not os.environ.get(key) and value:os.environ[key]=value
     import mistral_stream_probe
     mistral_stream_probe.credentials=portable_credentials
+    from portable.tier1_windows.vm_handoff import install as install_handoff
+    install_handoff()
     import tier1_emh_episode
     from portable.tier1_windows.retry_client import make_client
     tier1_emh_episode.make_client=make_client
@@ -195,6 +197,7 @@ class Context:
             qualified_runtime_sha256=sha(HERE/'qualified-runtime.zip'),
             portable_code_sha256=load(HERE/'SOURCE_AMENDMENT.json')['code_sha256'],
             transport_policy='transient-stream-max4-singlekey60-v5',
+            vm_handoff_policy='park600-no-replay-v1',
             credential_count=2 if os.environ.get('BACKUP_NVIDIA_KEY','').strip() and os.environ.get('BACKUP_NVIDIA_KEY','').strip()!=os.environ.get('NVIDIA_KEY','').strip() else 1,
             qemu_img_sha256=sha(self.qemu.with_name('qemu-img.exe')),
             qemu_version=subprocess.run([str(self.qemu),'--version'],capture_output=True,text=True,timeout=15,check=True).stdout.splitlines()[0],

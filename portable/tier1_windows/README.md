@@ -217,3 +217,22 @@ Nonretryable errors still halt immediately. Successful responses are not retried
 Pull main and refresh qualification between windows; original frozen budgets,
 prompts, model roster, scoring and assignments are unchanged. Additional attempts
 consume budget; they never grant extra model turns.
+
+## VM handoff amendment (2026-11-02)
+
+The shared adapter permits up to600seconds for snapshot stop/save/verification,
+bounded by the existing episode deadline; control connection remains capped at120s.
+It emits phase events and a park receipt on success/failure. It never retries an
+uncertain save/load or activates a second VM before the previous process exits.
+This addresses the observed120s handoff ceiling; the historical exception was
+not retained, so that exact historical cause remains inferred. Real VM qualification
+is mandatory after pulling this amendment. No model/turn/token/scoring budgets change.
+
+Original PC: run tools/route_screen/check_vm_handoff.py --run --confirm
+"QUALIFY VM HANDOFF" first (VM-only,zero hosted model calls), then the reviewed
+resume_tier1_pending_window.ps1 command. The pending Mistral candidate is scored
+once through the pristine oracle, using its saved completed response and already
+queued submission. No model request or solver/shell analysis replay precedes that
+score. If accepted, the episode completes; otherwise the normal remaining-turn
+loop can continue with the restored original workspace and remaining budget.
+The originalNA stays retained and the continuation remains resumed=True.

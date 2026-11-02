@@ -12919,3 +12919,27 @@ D-211 | 2026-11-02 | User/Codex | ACTIVE | related:D-210
     Resealed plan changesonly runnercodehash and prestartreviewmetadata; sourcecheckpoint,22savedturns/2remaining,
     priorwall/tokens/unknownreserve allunchanged. PRESTART_REVIEW.json saved; --check passes.
   Useralone reruns same resume_tier1_two_turn_window.ps1 command. No assistantworkloadlaunch.
+
+D-212 | 2026-11-02 | User/Codex | ACTIVE | related:D-209,D-210,D-211
+  Userrequests sharedVMhandofffix, recoverMistralpending submission/preserve20results,pushmain,user-only12hresume.
+  Source assigned-two-turn-20261102-181025 Mistral7d671920ed1daf7a/eval-emh-10 hardA-algorithm-misleading:
+    7checkpointedturns;API8completedvalidcommand,localtestexit0;submitcommandqueued,queue read/removed,private score unavailable.
+    No proof yet of oracleacceptance. About120sdelay beforeinfraNA stronglysuggestspark/QMPceiling; exactexceptiondiscarded.
+  Additive shared portable vm_handoff adapter overridesparking process-locally for bothPCs:600sstop/save/verify ceiling,
+    min originaldeadline;120sconnectioncap. Per-stageevents+parkreceipt includephase,elapsed,error type and replayfalse.
+    Never automaticallyretry uncertain snapshotmutation or launch secondguest beforeownedprocessjoin.
+    Successfulrestore behavior/harness prompts/budgets/binaries/scoring unchanged. Cannotguarantee hardwarefailures disappear.
+  Additive originalPC handoffrunner and explicitVM-onlycheck_vm_handoff CLI requirefreshrealgate for newpolicy.
+    SharedWindows sourcebinding updated; Hamza refreshesVM/streamgates. No assistantVM/API/qualification launched.
+  Sealed mistral-pending-v1 recovery pins20completed resultfiles,cp7,originalAPI8 and commandlogs25/26/27.
+    Carry8APIattempts/61793reportedtokens/0unknownreserve and1900.390spriorwall. CachedoriginalAPI8completion advances
+    checkpoint7->8; its tokens add tocp totals exactlyonce but no newAPIrequest or ledger doublecharge occurs.
+    PendingTools intercepts only exactalreadyexecuted shellcommand and scores its savedcandidate viaordinaryAgentTools/
+    pristinePrivateTrapOracle; no modelcall or solver/shellreplay before scoring. Allothercalls useordinaryqualifiedharness.
+    Originalsim.py/solve.py literalheredocbytes and candidatebytes provedbyoriginalsolverstdout are restored,notexecuted;
+    submission.json restored from originalqueueread; no oraclekey/answer injected. Ifwrong,normalremainingturns continue.
+    KeeporiginalNA,resumed=True,linkedRESOLUTION/amendedanalysisreview; nevercountoriginalNA as an extraobservation.
+  Validation68offline tests pass:slow150ssavewithinbound,no replayonfailure,strictmalformedstream behavior,retryregressions,
+    realharnessscoring cachedpendingturn with0newmodelcalls/no shell and correct once-only token accounting, checkpointprefix.
+   20completed sourcehashes sealed/diskledger unchanged; originalfreeze verification passed duringplanpreparation.
+    Python/PowerShell parsed. RealVM qualification notclaimedpassed; usermustlaunch it before next12hwindow.

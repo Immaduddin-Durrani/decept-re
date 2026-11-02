@@ -11,6 +11,6 @@ try {
     Write-Host 'All three models: maximum4 attempts per turn; HTTP502/empty/premature stream backoff15/30/60s; original budgets remain. Other failures halt.'
     $typed=(Read-Host "Type $expected").Trim().ToUpperInvariant()
     if($typed -cne $expected){throw 'Confirmation mismatch; nothing launched.'}
-    & .\.venv\Scripts\python.exe -B -u .\tools\route_screen\tier1_emh_stream_assigned_run.py --run --hours $Hours --confirm $expected
+    & .\.venv\Scripts\python.exe -B -u .\tools\route_screen\tier1_emh_handoff_assigned_run.py --run --hours $Hours --confirm $expected
     if($LASTEXITCODE -ne 0){throw 'Assigned window halted; preserve evidence. Do not reopen an interrupted episode without review.'}
 } finally {Pop-Location}
