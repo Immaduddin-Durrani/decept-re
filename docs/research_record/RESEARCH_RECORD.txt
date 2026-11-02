@@ -12838,3 +12838,51 @@ D-206 | 2026-11-02 | User/Codex | ACTIVE | related:D-204,D-205
     singlekey/assignment/sourceintegrity checks.13completed entries and diskledger unchanged, only heldMuseclaimable in memory.
     Originalfreeze verification passed duringplanpreparation; portable actualadapter import passed;PowerShell parsed.
     Useralone launches new12hwindow with existingworker-01assignment; do not regenerate assignments or repeat priorone-shotcommands.
+
+D-207 | 2026-11-02 | User/Codex | ACTIVE | related:D-206
+  User requests prepare reviewed retry after exactsavedMuseprompt diagnostic returned in65.734s,firstcontent55.891s.
+  Academic Muse82b948f2a2577e9d/eval-emh-26 checkpoint23; primary andbackup both timedout awaitingturn24.
+    No evidence from successful fastdiagnostic requires increasing180sfirstoutputlimit; diagnostic remains separate/unscored.
+  Sealed muse-turn24-v1 plan preserves13completed resultfiles,23turnprefix,2808.797spriorwall,150491input+14806output,
+    81920unknownreserve and27cumulativeAPIattempts. Only1of24turns remains;852783cumulativetokens remain.
+    Restore complete saved3012byteGhidra output only; otherexecutedcommands were read-only. No solver/toolreplay or newhints.
+    Keep originalNA and resumedlabel; new RESOLUTION required, no doublecounting. Existing540/360ownership unchanged.
+  New scripts/resume_tier1_turn24_window.ps1 prepares next user-only12hassignedwindow; no re-split or priorone-shot replay.
+    Nineoffline tests passed including realharness exactly1additionalturn and budgetcarry;13completedentries/diskledger unchanged.
+    Python/PowerShell validated, sourcehashes sealed. No VM/inference/workload launched byassistant; no push in this update.
+
+D-208 | 2026-11-02 | User/Codex | ACTIVE | related:D-199,D-201,D-207
+  User authorizes entire project-root storageaudit and deletion/replacement of unneeded recreatablelargefiles.
+  Fullrootscan:42.2GiBlogical includinghardlinkduplicates; largefiles almostentirelydata. Auditerrorlistempty.
+  Protectedactive assigned-turn24-20261102-142641 entirefolder and allcurrent claimedfolderpaths; no workload started/stopped.
+  Deleted16files after durable size/SHA256/restore logging:8QCOW2states from4closedfailedwindows;6producerstaging/
+    relocation guestbase copies (3hardlinks perrole); obsoleteGhidra12.1.4/JDKTemurin25.0.4.1+1 downloadarchives.
+    OldQCOW2scratch is not needed by sealed transcript/workspace recoveries; exacthistoricalRAMstate is not reconstructible.
+  Replaced91924040byte historicalALL_FILES.jsonl with3406383bytegzip; decompressedSHA256verified, no informationlost.
+    Unique-file size estimate pluscompression saves~20.14GiB; hardlinklogical totals are not claimed asphysical savings.
+  Retainedallresults/transcripts/checkpoints/accounting/recoveryplans;frozenbases/kernels/overlays;300ELFs/sources/tokenizers;
+    publishedreleaseZIPs;storage-archive/blocks.bin;historicalcalibration/qualificationimages;venvs/code/PDFs/Git.
+  Auditdata/cleanup/root-20261102:DELETIONS.jsonl,PROTECTED_FILES.json,SUMMARY.json,LOSSLESS_REPLACEMENT.json,README.md.
+    Originalroot-size inventory also retained.34,525referencedexistingfiles remain same-size/present; active files untouched.
+    Originalfreezeverify passed all1365sourcehashes/config/runtimechecks. ReleaseZIP SHA256 checked againstDOWNLOADS.json.
+    Producer/teststagingbasepaths need extraction from retainedZIP before rerunning thoseofflinechecks; restore notes beside staging.
+    Exacthistorical installer downloads may not remain online; tools alreadyembedded in retainedfrozenguests.
+  Architecturefinalsection byte-identical. No Gitpush performed; cleanupdata remainsignored, durable statusrecord updated locally.
+
+D-209 | 2026-11-02 | User/Codex | ACTIVE | related:D-206,D-207,D-208
+  Hamza reports88557eb7fb33571c Muse/eval-emh-13 hardB-names-neutral HTTP200partialstream,2738bytes/10chunks,
+    noDONE/finishreason/usage,3completedturns,5748reportedtokens,20480unknownreserve. Fourcompleted results retained.
+    Historical genericValueError does not prove EOF versus malformedfinalframe; no falsecauseclaim or automaticreopen.
+  User requests universal boundedretry/mainpush, protecting originalPCcurrent andfuture behavior.
+    Shared portable retry adapter now explicitly records prematureEOF or connectionreset beforecompletion.
+    Those exactclasses retry within existing3totalattempt ceiling and15/30sbackoff, samepayload/seed/model,
+    remainingdeadline/token/unknownreserve accounting retained. Partialfragments never executed or appended as modelturns.
+    MalformedframeJSON/otherValueErrors remainnonretryable; successpath unchanged; no promise that retries consume no budget.
+  Original active sealedfiles unchanged. Additive run_tier1_assigned_stream_window.ps1 /tier1_emh_stream_assigned_run.py
+    use the same sharedadapter for future originalPC windows; perwindow policy/clientSHA recorded.
+    Adoption is betweenwindows, not contingent on originalPC firstexperiencingerror. Oldsealedlauncher remains historical.
+    Hamza gitpull and refreshperPCgates; binding/sourceamendment updated. His checkpoint recovery must be prepared locally,
+    preserving3turns/21remaining,workspace/accounting; do not resetledger or replay completedepisodes.
+  Validation53offline tests pass: realreaderEOFclassification/partialevidence,malformedframe rejection,successunchanged,
+    max3retry/unknownreserve/samepayloadseed; existingempty/502/timeout/singlekey/assignment/turn24continuation regressions.
+    No VM/API/scientificlaunches, no checkpoint/results modifications; shared change is source-only, no assetredownload.

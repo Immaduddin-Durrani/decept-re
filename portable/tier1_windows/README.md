@@ -186,3 +186,21 @@ All budgets and unknown-usage reservations remain cumulative. After git pull,
 rerun qualification with qualify_tier1_windows.ps1 because the source binding
 changed. Preserve any existing failed qualification/results. No asset redownload
 is required for an existing successful installation.
+
+## Premature-stream amendment (2026-11-02)
+
+Both PCs use the same bounded policy for future windows: up to three total
+transport attempts, with15/30-second backoff on explicit premature EOF or
+connection reset before stream completion, as well as existingHTTP502/empty
+handling. A partial fragment is evidence only and is never executed or added
+to the conversation. Malformed frame JSON and other ambiguous contract errors
+still halt. Every attempt consumes the original remaining time/token budget.
+No retry occurs on successful responses. Pull main and refresh both qualification
+gates between windows; source binding changes invalidate older receipts.
+Hamza must prepare his interrupted episode recovery locally from its saved
+checkpoint, workspace and accounting; no generic ledger reset is authorized.
+
+Original PC: keep an active sealed recovery running unchanged. Subsequent normal
+assigned windows use scripts/run_tier1_assigned_stream_window.ps1 withworker-01
+andHours12, after the current window exits. It shares the portable retry adapter.
+Never use this normal launcher to bypass a held infrastructure-NA episode.

@@ -194,7 +194,7 @@ class Context:
             qualified_runtime=str(qualified_runtime()),qemu=str(self.qemu),qemu_sha256=sha(self.qemu),
             qualified_runtime_sha256=sha(HERE/'qualified-runtime.zip'),
             portable_code_sha256=load(HERE/'SOURCE_AMENDMENT.json')['code_sha256'],
-            transport_policy='http502-empty-max3-one-optional-backup-v2',
+            transport_policy='http502-stream-max3-one-optional-backup-v3',
             credential_count=2 if os.environ.get('BACKUP_NVIDIA_KEY','').strip() and os.environ.get('BACKUP_NVIDIA_KEY','').strip()!=os.environ.get('NVIDIA_KEY','').strip() else 1,
             qemu_img_sha256=sha(self.qemu.with_name('qemu-img.exe')),
             qemu_version=subprocess.run([str(self.qemu),'--version'],capture_output=True,text=True,timeout=15,check=True).stdout.splitlines()[0],

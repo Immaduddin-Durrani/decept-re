@@ -21,6 +21,25 @@ def is_empty_stream(report):
             and report.get('usage') is None)
 
 
+def audited_read_stream(response, *, stamp, event, save, clock=time.monotonic, absolute_deadline=None):
+    captured=[]
+    def keep(name,value):
+        captured.append((name,value))
+        save(name,value)
+    try:
+        return read_stream(response,stamp=stamp,event=event,save=keep,clock=clock,absolute_deadline=absolute_deadline)
+    except (ValueError,ConnectionResetError,ConnectionAbortedError) as error:
+        # Never serialize arbitrary exception text or relax framing validation.
+        eof=type(error) is ValueError and str(error)=='Incomplete SSE response'
+        reset=isinstance(error,(ConnectionResetError,ConnectionAbortedError))
+        if captured and (eof or reset):
+            name,report=captured[-1]
+            if report.get('done') is False:
+                save(name,dict(report,transport_failure='premature_eof' if eof else 'connection_reset',
+                    exception_type=type(error).__name__,partial_content_executable=False))
+        raise
+
+
 def raw_client_class():
     # A private module instance keeps the experimental reader and HTTP opener
     # out of the historical module's globals and all other models' clients.
@@ -29,7 +48,7 @@ def raw_client_class():
     spec = importlib.util.spec_from_file_location('_emh_progress900_base', path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    module.read_stream = lambda response, *, deadline, event, save, name, stamp: read_stream(
+    module.read_stream = lambda response, *, deadline, event, save, name, stamp: audited_read_stream(
         response, stamp=stamp, absolute_deadline=deadline, event=event,
         save=lambda n, v: save(name + '-' + n, v))
     module.urllib = SimpleNamespace(error=urllib.error, request=SimpleNamespace(Request=urllib.request.Request,
@@ -51,6 +70,9 @@ def raw_client_class():
                 if reports and is_empty_stream(reports[-1]) and isinstance(self.last_failure,dict) and self.last_failure.get('error_type')=='ValueError':
                     self.last_failure=dict(self.last_failure,empty_response=True)
                     self.event('EMPTY_STREAM_REJECTED',usage_unknown=True)
+                elif reports and reports[-1].get('transport_failure') in ('premature_eof','connection_reset') and reports[-1].get('done') is False and isinstance(self.last_failure,dict):
+                    self.last_failure=dict(self.last_failure,incomplete_stream=True)
+                    self.event('INCOMPLETE_STREAM_REJECTED',usage_unknown=True,partial_content_executable=False)
                 raise
             finally:
                 self.save=previous_save
@@ -96,7 +118,10 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
                         failure = self.last_failure
                         if not isinstance(failure, dict) or index >= 2:
                             raise
-                        if failure.get('empty_response') is True:
+                        if failure.get('incomplete_stream') is True:
+                            delay = 15 * (index + 1)
+                            action = 'RETRY_AFTER_INCOMPLETE_STREAM'
+                        elif failure.get('empty_response') is True:
                             delay = 15 * (index + 1)
                             action = 'RETRY_AFTER_EMPTY_RESPONSE'
                         elif failure.get('http_status') == 502:

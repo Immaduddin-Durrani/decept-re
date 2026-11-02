@@ -21,7 +21,7 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
           entries are appended at the END of that file (below the reorganization
           banner), continuing the ID sequence 2026-10-31 (D-174): Step5 stalled on the normal key (150 s silent probe) but answered in 6 s on BACKUP_NVIDIA_KEY; at the user's request the Tier 1 runtime now sends Step5 requests (serving check and episodes) with BACKUP_NVIDIA_KEY; GLM and Nemotron keep NVIDIA_KEY. Only the credential changes (same endpoint, model, prompts, limits); redaction covers both keys. Slice 1 first launch was stopped by the user during serving checks before any assignment was claimed.
 2026-10-31 (D-175): after Step5 answered on the backup key, the user chose to restore the ORIGINAL frozen manifest order (mixed models per slice) via scripts/restore_tier1_original_order.ps1 (typed 'RESTORE ORIGINAL ORDER'); the Step5-last slice is kept as legacy2-slice-001 and Step5 keeps BACKUP_NVIDIA_KEY (D-174). Same 900 assignments, no outcome dependence. Also: a force-stopped worker leaves the request pacer in_flight; recovery archived in data/tier1-campaign/calibrated-v3/pacing-recovery/. Editing any pinned file under tools/route_screen/ (e.g. serving_validation.py) fails retained-evidence verification.
-(next: D-207, F-274, I-038).
+(next: D-210, F-274, I-038).
         docs/architecture_reorganization_20261030.md: source-to-destination index
           for every original line range, key-claim map and verification result.
       Rules 0.2-0.4 below mention Sec. 21-23: those logs now live in the record.
@@ -85,6 +85,20 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
       5. Keep section 24 byte-identical and last in this file (sha256 2cbab89c...7c6be).
 
 0.B CURRENT STATE SUMMARY (verified 2026-10-30; details in 0.106/0.107 and the record)
+      D-209: shared premature-stream retry amendment:explicitEOF/connectionreset beforecompletion only,
+        max3totalattempts,15/30sbackoff, partialcontent never executed.53offline tests pass.
+        Youractive sealedrunner unchanged;future originalPC windows use run_tier1_assigned_stream_window.ps1.
+        Hamza gitpull/requalify and prepare local3turn checkpoint recovery; no genericreset.
+      D-208 2026-11-02: fullroot storageaudit/cleanup removed16inactive largefiles;~20.14GiB reclaimed accounting
+        forhardlinks and losslessinventorycompression. Active assigned-turn24 run protected in entirety.
+        Removed8closedwindowQCOW2states,6disposablepackaging/testbasecopies,2installer downloadcaches.
+        Frozen1365dependencies verified; allresults/checkpoints/archives/runtimebases/releaseZIPs retained.
+        Evidence/restore notes:data/cleanup/root-20261102; stagingguestbases mustbe restored from retainedZIP forfuturetests.
+      D-207: Muse eval-emh-26 now has23savedturns;primary+backup timedout onturn24.13completed preserved.
+        Same-prompt separate diagnostic answered in65.734s; no timeout increase justified from that observation.
+        Sealed muse-turn24-v1 recovery retains2808.797spriorwall,165297tokens,81920unknownreserve,27attempts.
+        New usercommand resume_tier1_turn24_window.ps1 withworker-01 andHours12;1remainingturn thenownshare.
+        SavedcompleteGhidra output restored; no analysis replay/diagnostic result injection.9offline tests pass; no launch.
       D-206 2026-11-02:13completed retained; Muse eval-emh-26 stopped after1turn whenHTTP200stream had0bytes.
         Sealed muse-empty-v1 recovery resumes turn2/23left, retains251.406spriorwall,1236reportedtokens/20480unknown.
         New command scripts/resume_tier1_empty_window.ps1 with existingworker-01.json,Hours12; no re-split.
