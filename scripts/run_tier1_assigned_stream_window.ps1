@@ -8,7 +8,7 @@ Push-Location $projectRoot
 try {
     $expected=('AUTHORIZE EMH WINDOW {0}H' -f $Hours.ToString('F2',[Globalization.CultureInfo]::InvariantCulture))
     Write-Host 'Original PC only: only your540 owned cells. Completed results are skipped; interrupted cells require reviewed recovery.'
-    Write-Host 'All three models: maximum4 attempts per turn; HTTP502/empty/premature stream backoff15/30/60s; original budgets remain. Other failures halt.'
+    Write-Host 'All three models: maximum4 attempts per turn; HTTP502/empty/premature stream backoff30/60/120s (one key60/60/120s); original budgets remain. Other failures halt.'
     $typed=(Read-Host "Type $expected").Trim().ToUpperInvariant()
     if($typed -cne $expected){throw 'Confirmation mismatch; nothing launched.'}
     & .\.venv\Scripts\python.exe -B -u .\tools\route_screen\tier1_emh_handoff_assigned_run.py --run --hours $Hours --confirm $expected

@@ -12993,3 +12993,14 @@ D-215 | 2026-11-03 | User/Codex | ACTIVE | related:D-214,D-210,D-212
   The successful diagnostic is excluded from academic responses/results. Original NA,
   resumed flag and linked resolution remain; resumed outcomes need amended analysis.
   No assistant qualification, VM, provider probe or study launch is authorized here.
+
+D-216 | 2026-11-03 | User/Codex | ACTIVE | related:D-210,D-215
+  User authorizes longer bounded backoff for allthree models on bothWindows PCs.
+  Shared four-attempt policy: two distinct keys P/B/P/B wait30/60/120s; one key waits60/60/120s.
+  No added attempt, model/prompt/generation/timeout/episode-budget change. Delays consume original remaining
+    wall allowance and retry is refused if it cannot fit; previous usage/unknown reserves remain charged.
+  Extra worst-case waiting is105s for two keys,60s for one key. Successful first attempts add no delay.
+  Shared sourcebinding/transport receipts updated; Hamza pulls between windows and refreshes changed bindings.
+  OriginalPC unlaunched Muse milestone recovery plan archived and code-only resealed, retaining all28results,
+    checkpoint17,31requests,128919reportedtokens,286720unknownreserve,5011.969spriorwall and savedworkspace.
+  No VM/API/qualification/study launch. User requests18h resume; expired streaming receipt must refresh first.

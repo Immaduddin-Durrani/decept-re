@@ -9,7 +9,7 @@ try {
     if($LASTEXITCODE -ne 0){throw 'Recovery validation failed; nothing launched.'}
     $expected=('RESUME ASSIGNED WINDOW {0}H' -f $Hours.ToString('F2',[Globalization.CultureInfo]::InvariantCulture))
     Write-Host 'Original PC only: reviewed Muse turn18 continuation, then only your540 owned cells. Twenty-eight completed results stay untouched.'
-    Write-Host 'All three models: maximum4 attempts per turn; HTTP502/zero-byte response backoff15/30/60s; original budgets remain. Other failures halt.'
+    Write-Host 'All three models: maximum4 attempts per turn; HTTP502/zero-byte response backoff30/60/120s (one key60/60/120s); original budgets remain. Other failures halt.'
     $typed=(Read-Host "Type $expected").Trim().ToUpperInvariant()
     if($typed -cne $expected){throw 'Confirmation mismatch; nothing launched.'}
     & .\.venv\Scripts\python.exe -B -u .\tools\route_screen\tier1_emh_milestone_recovery.py --run --assignment $assignmentPath --hours $Hours --confirm $expected

@@ -32,3 +32,30 @@ def test_recovery_checkpoint_and_accounting():
     a=r.load(r.SOURCE/'API_ACCOUNTING.json')
     assert a['after']['requests']-a['before']['requests']==31
     assert a['episode_unknown_reserved']==286720
+
+
+def test_shared_backoff_and_original_accounting():
+    import time
+    import pytest
+    from decept_re.llm.local import ModelUnavailable
+    from portable.tier1_windows.retry_client import failover_class
+    for backup,expected in [('backup',[30,60,120]),(None,[60,60,120])]:
+        for failure in [{'http_status':502},{'request_timeout':True},{'empty_response':True},{'incomplete_stream':True},{'http_status':404}]:
+            calls=[];sleeps=[]
+            class Parent:
+                def complete(self,messages,**kw):
+                    calls.append((self.key,kw['remaining_tokens']))
+                    self.scope_unknown_reserved+=20480
+                    self.last_failure=failure
+                    raise ModelUnavailable('fixture')
+            obj=failover_class(Parent,backup,sleep=sleeps.append)()
+            obj.key='primary';obj.scope_unknown_reserved=0;obj.deadline=time.monotonic()+2000
+            obj.model=SimpleNamespace(max_context=20480);obj.event=lambda *a,**k:None
+            with pytest.raises(ModelUnavailable):
+                obj.complete([],seed=17,timeout=1800,remaining_tokens=500000)
+            count=1 if failure.get('http_status')==404 else 4
+            assert len(calls)==count and obj.scope_unknown_reserved==20480*count
+            assert sleeps==([] if count==1 else expected)
+            assert [x[1] for x in calls]==[500000-20480*i for i in range(count)]
+            assert [x[0] for x in calls]==[('backup' if backup and i%2 else 'primary') for i in range(count)]
+            assert obj.key=='primary'

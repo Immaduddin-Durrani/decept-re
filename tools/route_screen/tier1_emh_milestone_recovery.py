@@ -62,7 +62,7 @@ def prepare():
         prior_wall_s=e['wall_s'],prior_unknown_reserved=286720,prior_api_requests=31,
         workspace_sha256=hashlib.sha256(content).hexdigest(),exact_vm_resume=False,
         workspace_restore='Complete saved Ghidra output only. All other completed commands were read-only or temporary Python; no solver replay or exact RAM claim.',
-        transport_amendment='All three models: at most4 total attempts per turn; retry explicit premature streams,zero-byte streams,HTTP502 or timeout;backoff15/30/60s, primary/backup/primary/backup; budgets never reset.',
+        transport_amendment='All three models: at most4 total attempts per turn; retry explicit premature streams,zero-byte streams,HTTP502 or timeout;backoff30/60/120s (one key60/60/120s), primary/backup/primary/backup; budgets never reset.',
         recovery_retry_cycle='Explicit user-reviewed additional cycle after4 exhausted attempts; all31 prior requests and unknown reserves retained; diagnostic response excluded.',
         requires_amended_analysis=True,source_sha256={str(p):sha(p) for p in files})
     DEST.mkdir(parents=True,exist_ok=False)

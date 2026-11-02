@@ -119,21 +119,21 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
                         if not isinstance(failure, dict) or index >= 3:
                             raise
                         if failure.get('incomplete_stream') is True:
-                            delay = (15,30,60)[index]
+                            delay = (30,60,120)[index]
                             action = 'RETRY_AFTER_INCOMPLETE_STREAM'
                         elif failure.get('empty_response') is True:
-                            delay = (15,30,60)[index]
+                            delay = (30,60,120)[index]
                             action = 'RETRY_AFTER_EMPTY_RESPONSE'
                         elif failure.get('http_status') == 502:
-                            delay = (15,30,60)[index]
+                            delay = (30,60,120)[index]
                             action = 'RETRY_AFTER_HTTP502'
                         elif failure.get('request_timeout') is True:
-                            delay = (15,30,60)[index]
+                            delay = (30,60,120)[index]
                             action = 'BACKUP_AFTER_TIMEOUT'
                         else:
                             raise
                         if not backup:
-                            delay = 60
+                            delay = (60,60,120)[index]
                         if min(timeout - (clock() - started), self.deadline - clock() - 5) <= delay + 6:
                             raise
                         self.event(action, backoff_s=delay, budgets_reset=False, max_attempts=4)
