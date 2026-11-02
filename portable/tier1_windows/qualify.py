@@ -68,7 +68,7 @@ def vm_worker(context):
 
 def streaming(context):
     bootstrap();context.verify()
-    from tier1_emh_stream_client import make_client
+    from portable.tier1_windows.retry_client import make_client
     from post60_format_episode import exposure_observer
     from mistral_stream_probe import credentials,redacted
     from tier1_request_pacing import RequestPacer
@@ -107,8 +107,8 @@ def streaming(context):
             if len(ids)!=1 or len(versions)>1:raise ValueError('Serving identity missing or changed')
             identities[model['model_id']]=dict(reported_models=sorted(ids),reported_versions=sorted(versions))
         requests=list(out.rglob('*-request.json'));streams=list(out.rglob('*-stream.json'))
-        if len(requests)!=12 or len(streams)!=12 or any(load(p)['payload'].get('stream') is not True for p in requests) or any(not load(p)['done'] for p in streams):
-            raise ValueError('Twelve complete genuine SSE requests required')
+        if len(requests)!=6*len(keys) or len(streams)!=6*len(keys) or any(load(p)['payload'].get('stream') is not True for p in requests) or any(not load(p)['done'] for p in streams):
+            raise ValueError('Six complete SSE probes per configured credential required')
         receipt=dict(passed=True,config_hash=cfg['config_hash'],binding_id=binding_id(context),
             completed_epoch=time.time(),serving_identities=identities,checks=checks,
             evidence_sha256={str(p.resolve()):sha(p) for p in out.rglob('*') if p.is_file()},

@@ -23,8 +23,8 @@ It does not reduce the study or implement Mac support.
    Setup creates its own environment under `data/portable-windows/venv`, installs
    the pinned packages, downloads the two release archives and verifies their
    checksums. No model call or VM is launched by setup.
-4. Fill your own `NVIDIA_KEY` and `BACKUP_NVIDIA_KEY` in local `.env`. Two distinct
-   keys are required by the existing bounded timeout-recovery policy. Keys never
+4. Fill your own `NVIDIA_KEY` and `BACKUP_NVIDIA_KEY` in local `.env`. Only `NVIDIA_KEY` is required; a distinct `BACKUP_NVIDIA_KEY` is optional.
+   With one key, the bounded timeout retry uses that same key. Keys never
    enter Git or the Linux guest.
 5. Qualify this PC explicitly:
 
@@ -33,8 +33,8 @@ It does not reduce the study or implement Mac support.
    ```
 
    Type `QUALIFY THIS PC`. This checks actual guest isolation, correct/wrong
-   oracle scoring, full-state park/restore and cleanup, then 12 streamed API
-   serialization probes across the three models and both keys. These are not
+   oracle scoring, full-state park/restore and cleanup, then 6 streamed API probes per configured key; these are
+   serialization checks across the three models. These are not
    capability outcomes. The VM phase has a two-hour supervisor ceiling and the
    hosted probe phase a one-hour allowance. No study episode starts here.
 6. Get your assignment JSON from the coordinator and run:
@@ -164,3 +164,15 @@ allowlisted distribution. Teammates do not need the historical preparation tree.
 An offline relocated-clone check verifies all 300 binary hashes, representative family payloads, tokenizers,
 source isolation and unchanged prompts/limits without a VM or model call. A real
 new Windows PC still must pass the explicit VM and streaming gate before episodes.
+
+## HTTP 502 and optional backup amendment (2026-11-02)
+
+NVIDIA_KEY alone is supported. A backup key is optional; do not share keys.
+All three models use at most three transport attempts per turn, with 15/30-second
+backoff for HTTP502 and at most one timeout recovery. A distinct backup is used
+for timeout recovery when available; otherwise the primary key is reused.
+All attempts retain the same model, request, seed, remaining time and cumulative
+token accounting. Other errors halt for review. No completed episode is replayed.
+SOURCE_AMENDMENT.json binds the original release code hashes to the updated
+source hashes, avoiding a second upload of unchanged large assets. Each host
+records the amendment and credential count; fresh qualification is required.

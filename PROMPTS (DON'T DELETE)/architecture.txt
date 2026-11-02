@@ -21,7 +21,7 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
           entries are appended at the END of that file (below the reorganization
           banner), continuing the ID sequence 2026-10-31 (D-174): Step5 stalled on the normal key (150 s silent probe) but answered in 6 s on BACKUP_NVIDIA_KEY; at the user's request the Tier 1 runtime now sends Step5 requests (serving check and episodes) with BACKUP_NVIDIA_KEY; GLM and Nemotron keep NVIDIA_KEY. Only the credential changes (same endpoint, model, prompts, limits); redaction covers both keys. Slice 1 first launch was stopped by the user during serving checks before any assignment was claimed.
 2026-10-31 (D-175): after Step5 answered on the backup key, the user chose to restore the ORIGINAL frozen manifest order (mixed models per slice) via scripts/restore_tier1_original_order.ps1 (typed 'RESTORE ORIGINAL ORDER'); the Step5-last slice is kept as legacy2-slice-001 and Step5 keeps BACKUP_NVIDIA_KEY (D-174). Same 900 assignments, no outcome dependence. Also: a force-stopped worker leaves the request pacer in_flight; recovery archived in data/tier1-campaign/calibrated-v3/pacing-recovery/. Editing any pinned file under tools/route_screen/ (e.g. serving_validation.py) fails retained-evidence verification.
-(next: D-203, F-274, I-038).
+(next: D-206, F-274, I-038).
         docs/architecture_reorganization_20261030.md: source-to-destination index
           for every original line range, key-claim map and verification result.
       Rules 0.2-0.4 below mention Sec. 21-23: those logs now live in the record.
@@ -85,6 +85,22 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
       5. Keep section 24 byte-identical and last in this file (sha256 2cbab89c...7c6be).
 
 0.B CURRENT STATE SUMMARY (verified 2026-10-30; details in 0.106/0.107 and the record)
+      D-205 2026-11-02: shared Windows runner accepts NVIDIA_KEY alone; optional distinct backup.
+        Same-key timeout recovery when no backup; all3models max3attempts/turn,502backoff15/30s, budgets unchanged.
+        Six live serialization probes per configured key; per-host qualification still user-run.36offline tests pass.
+        SOURCE_AMENDMENT.json pins updated sources against unchanged original release assets; no large reupload needed.
+        GitHub read-only check: private repo accessible but releases list empty; assets not yet downloadable.
+        User must run publish_tier1_windows.ps1 before teammate setup downloads; assistant does not launch/upload.
+      D-204 2026-11-02: window halted at7completed on Muse eval-emh-01 HTTP502 after2turns; not a model failure.
+        New sealed muse-502-v1 recovery preserves7results,2turns/22left,394.093spriorwall,3009reportedtokens
+        and20480unknownreserve. Freshguest restores complete savedGhidraoutput only; no solver/tool replay.
+        Resume via scripts/resume_tier1_assigned_window.ps1 after60/40split; only originalPC540ownedcells run.
+        All3models in new assigned windows get max3attempts/turn,502backoff15/30s,one timeoutkey switch; budgets unchanged.
+       31offline tests pass plus realledger-preservation/sealedhash checks. No assistant launch; actualsplit stilluser-run.
+      D-203 2026-11-02: describe evaluated models as accessed through NVIDIA NIM free hosted API access,
+        not as open-source/open-weight or non-enterprise models. Public hosted access lowers replication cost;
+        independent reproduction requires available access, recorded serving versions and the same study setup.
+        Selection rationale: study alternatives to Claude/Kimi/Gemini/GPT families; no licensing classification implied.
       D-202 2026-11-02 supersedes publication status below: shared Windows code, README and 60/40 split tool
         committed as43e00ac; local origin/main points to it. Release-asset upload completion remains unverified.
         Immad share is540episodes (18wholeprograms), teammate360 (12); per difficulty180/120,24turns unchanged.
@@ -213,6 +229,11 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
       Completed coverage and file hashes:docs/session_reading_ledger_20261030.json.
 
 0.107 REMAINING TIER1 PREPARATION AND RECOVERY BOUNDARIES (2026-10-30)
+      D-204 supersedes old resume command for this halt: split_tier1_60_40.py, then
+        resume_tier1_assigned_window.ps1 -Assignment data/team-assignments-60-40-v1/worker-01.json -Hours12.
+        Keep historical STOP_REQUESTED; assigned runner uses ASSIGNED_STOP_REQUESTED. Never repeat old404one-shot.
+        Seven completed rows stay in original ledger/index. Continued Muse stays resumed=True with linked resolution;
+        original NA remains immutable. Record transportamendment perwindow; synchronize teammate policy beforeteam launch.
       D-202: after current unrestricted window finishes, finalize the60/40 split on originalPC.
         Finalizer refuses active supervisor lock/unresolvedclaimedepisode or incompatible whole-program allocation.
         Keep worker-01.json; privately share worker-02.json; future windows use assigned portable workers only.

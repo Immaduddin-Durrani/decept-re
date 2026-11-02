@@ -3,7 +3,7 @@ $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $python=Join-Path $projectRoot 'data\portable-windows\venv\Scripts\python.exe'
 if(-not(Test-Path -LiteralPath $python)){throw 'Run setup_tier1_windows.ps1 first.'}
-if($Assignment){$env:TIER1_WINDOWS_ASSIGNMENT=[IO.Path]::GetFullPath($Assignment)}
+if($Assignment){$taskAssignment=if([IO.Path]::IsPathRooted($Assignment)){$Assignment}else{Join-Path $projectRoot $Assignment};$env:TIER1_WINDOWS_ASSIGNMENT=(Resolve-Path -LiteralPath $taskAssignment).ProviderPath}
 Push-Location $projectRoot
 try {
     if($Status){& $python -B -m portable.tier1_windows.runner --status;return}

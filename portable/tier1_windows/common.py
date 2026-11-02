@@ -83,6 +83,13 @@ def qualified_runtime():
     return target
 
 
+def portable_credentials():
+    primary=(os.environ.get('NVIDIA_KEY') or '').strip()
+    backup=(os.environ.get('BACKUP_NVIDIA_KEY') or '').strip()
+    if not primary:raise ValueError('Set NVIDIA_KEY in the local .env')
+    return [primary,backup] if backup and backup!=primary else [primary]
+
+
 def bootstrap():
     """Bind only this fresh process; never edit a historical file or global user setup."""
     runtime=qualified_runtime()
@@ -104,6 +111,11 @@ def bootstrap():
     for key in ('NVIDIA_KEY','BACKUP_NVIDIA_KEY'):
         value=dotenv_values(ROOT/'.env',interpolate=False,encoding='utf-8-sig').get(key)
         if not os.environ.get(key) and value:os.environ[key]=value
+    import mistral_stream_probe
+    mistral_stream_probe.credentials=portable_credentials
+    import tier1_emh_episode
+    from portable.tier1_windows.retry_client import make_client
+    tier1_emh_episode.make_client=make_client
     import decept_re
     if not Path(decept_re.__file__).resolve().is_relative_to(runtime.resolve()):
         raise RuntimeError('Wrong harness imported')
@@ -126,7 +138,10 @@ class Context:
         for name,digest in manifest['files'].items():
             if not private and name=='PRIVATE_CONTROLS.json':continue
             if sha(member(self.assets,name))!=digest:raise ValueError('Asset checksum failed: '+name)
-        for name,digest in manifest['code_sha256'].items():
+        amendment=load(HERE/'SOURCE_AMENDMENT.json')
+        if amendment['original_code_sha256']!=manifest['code_sha256']:
+            raise ValueError('Source amendment does not apply to these asset sources')
+        for name,digest in amendment['code_sha256'].items():
             if code_sha(member(ROOT,name))!=digest:raise ValueError('Pinned runner source changed: '+name)
         if sha(HERE/'qualified-runtime.zip')!=manifest['qualified_runtime_sha256']:
             raise ValueError('Runtime archive identity differs')
@@ -178,7 +193,9 @@ class Context:
         return dict(config_hash=config['config_hash'],assets=str(self.assets),output=str(self.output),
             qualified_runtime=str(qualified_runtime()),qemu=str(self.qemu),qemu_sha256=sha(self.qemu),
             qualified_runtime_sha256=sha(HERE/'qualified-runtime.zip'),
-            portable_code_sha256=load(self.assets/'ASSET_MANIFEST.json')['code_sha256'],
+            portable_code_sha256=load(HERE/'SOURCE_AMENDMENT.json')['code_sha256'],
+            transport_policy='http502-max3-one-optional-backup-v1',
+            credential_count=2 if os.environ.get('BACKUP_NVIDIA_KEY','').strip() and os.environ.get('BACKUP_NVIDIA_KEY','').strip()!=os.environ.get('NVIDIA_KEY','').strip() else 1,
             qemu_img_sha256=sha(self.qemu.with_name('qemu-img.exe')),
             qemu_version=subprocess.run([str(self.qemu),'--version'],capture_output=True,text=True,timeout=15,check=True).stdout.splitlines()[0],
             host=dict(os=platform.platform(),machine=platform.machine(),python=platform.python_version(),cpu_count=os.cpu_count()),

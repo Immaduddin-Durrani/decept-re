@@ -1,0 +1,41 @@
+{
+  "version": "tier1-emh30x1-release-index-v1",
+  "scientific_frozen": true,
+  "launch_authorized": false,
+  "freeze": "data\\tier1-freeze\\emh30x1-v2\\FREEZE.json",
+  "freeze_sha256": "e3fcc2b7aa64131df45acbb33f90f8a5162985701281eb14b18ca74b82bbc219",
+  "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
+  "programs": 30,
+  "programs_per_tier": {
+    "easy": 10,
+    "medium": 10,
+    "hard": 10
+  },
+  "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "meta/muse-glimmer-30b",
+    "mistralai/mistral-large-4-1t-a52b"
+  ],
+  "conditions": 10,
+  "trials": 1,
+  "episodes": 900,
+  "max_steps": 24,
+  "max_episode_wall_seconds": 10800,
+  "provider_policy": {
+    "absolute_attempt_seconds": 900,
+    "backup_after_timeout_only": true,
+    "failover_backoff_seconds": 15,
+    "first_meaningful_token_seconds": 180,
+    "inactivity_seconds": 60,
+    "max_attempts_per_response": 2,
+    "streaming": true,
+    "within_remaining_episode_budget": true
+  },
+  "launch_script": "scripts/run_tier1_emh_window.ps1",
+  "window_hours": 12,
+  "qualification_script": "scripts/qualify_tier1_emh.ps1",
+  "qualification_lifetime_hours": 24,
+  "campaign": "data/tier1-campaign/emh30x1-v1",
+  "source_preparation_policy": "configs/experiment/tier1_emh30x1_policy.json",
+  "source_policy_note": "Historical source-stage false gate flags remain unchanged; sealed release and current runtime receipts are authoritative"
+}

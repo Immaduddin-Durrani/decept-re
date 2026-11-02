@@ -12762,3 +12762,56 @@ D-202 | 2026-11-02 | User/Codex | ACTIVE | related:D-198,D-200,D-201; commit:43e
   User explicitly requests pushing architecture/researchrecord and deletingHANDOFF.md; no more handoffworkflow.
     Removed obsolete handoffblock/instructions from currentarchitecture; durable chronology remains append-only here.
     No scientific workload launched, no keys exposed, no largeassets added toGit by this documentation update.
+
+D-203 | 2026-11-02 | User/Codex | ACTIVE | related:D-198,D-201,D-202
+  Model-access wording: NVIDIA NIM free hosted API access. Do not describe the evaluated model roster as
+    open-source or open-weight: public API access does not establish weight availability or licensing.
+  User's selection rationale is to study alternatives to Claude, Kimi, Gemini and GPT model families.
+    The earlier informal phrase non-enterprise referred to that choice, not an enterprise-use or licensing category.
+  Public hosted API access lowers barriers and cost for independent replication. Do not promise perpetual free
+    availability to everyone or identical reproducibility: account/key access, quotas, regional availability and
+    hosted model/serving versions can change. Replication uses the released assets, pinned configuration,
+    recorded serving identities and independent per-PC qualification, subject to endpoint availability.
+  Documentation wording only; study roster, frozen budgets, results and assignment ownership unchanged.
+
+D-204 | 2026-11-02 | User/Codex | ACTIVE | related:D-200,D-202,D-203
+  User requests reviewed Muse502 recovery, saved progress/completed results,60/40split and another user-launched12hwindow.
+  Source resume-20261102-004606 halted after7completions at Muse6d0850e6a0a4649a eval-emh-01/B-names-misleading.
+    ThirdAPIrequest returned502 Upstream request failed. Prior2turns completed; no submission. Memorywarnings not recordedcause.
+  Separate recovery files tier1_emh_502_recovery/runtime/client and tier1_emh_assigned_run leave frozen sources untouched.
+    Sealedplan data/tier1-campaign/emh30x1-v1/recoveries/muse-502-v1/PLAN.json pins sources and7completedresultfiles.
+    Preserve2880input+129outputtokens,20480unknownreserve,3priorAPIattempts,394.093spriorwall;22of24turns remain.
+    Freshisolatedguest restores only complete saved Ghidra output at original /work/ghidra-decompiled.c path.
+    Not exactRAMresume; Ghidra cache/project state not restored. No modeltool/solver replay, no extra hints or allowance.
+    Same-config/harness continuation retains resumed=True; sourceNA immutable, RESOLUTION links cumulative result on completion.
+    Primaryanalysis still needs explicit resumed-row treatment; never count originalNA and continuation twice.
+  New assigned originalPC runner reads worker-01 ownership, preserves full historicalledger and skips completedcells.
+    Only Immad540ownedepisodes mayrun; reviewed heldMuse counts toward540, not assigned to teammate.
+    Preview:532pending+7completed+1reviewedheld=540; teammate360pending. Split finalization still user-run, no JSONs created here.
+    Original STOP_REQUESTED stays; assigned runner uses ASSIGNED_STOP_REQUESTED. Old404one-shot mustnotbe repeated.
+  Prospective transportamendment for all3models in newassignedwindows: max3totalAPIattempts perturn,502only15/30sbackoff,
+    atmostone timeoutkey switch; identical request/seed/model, shareddeadline/cumulativetoken accounting preserved.
+    OtherHTTPerrors halt; no model substitution/episode replay. TRANSPORT_AMENDMENT.json records policy perwindow.
+    Historicalresults unchanged; teammate portablepolicy must be synchronized before teamcollection under the amendment.
+  Validation31offline tests pass, including bounded502/404/401/timeout behavior,unknownreserve and realharness22turncontinuation.
+    Additional sealedhash/realledgercheck proves7completed entries and diskledger unchanged; only reviewed NA claimable in memory.
+    Originalfreeze verification passed during offlineplanpreparation; Python/PowerShell parsed. No VM/API/workload launched.
+  Usercommands: scripts/split_tier1_60_40.py then scripts/resume_tier1_assigned_window.ps1 -Assignment worker-01.json -Hours12.
+
+D-205 | 2026-11-02 | User/Codex | ACTIVE | related:D-201,D-203,D-204
+  User requests push and self-contained teammateAI setup prompt, including full reading of relevantdocs before action.
+  Portable Windows single-key support added: NVIDIA_KEY mandatory, distinct BACKUP_NVIDIA_KEY optional.
+    Never require sharing coordinator keys. Withoutbackup, atmostone timeout recovery uses sameprimary key.
+    All3models max3totalattempts/turn,HTTP502backoff15/30s; all attempts retain shared time/token/unknownreserve accounting.
+    New retry_client is process-local; original qualified source ZIP and frozenoriginalPC runtime stayunchanged.
+    Streaming gate requires6completeprobes per configured key (6or12), not nonexistentbackup; perPC gates remainmandatory.
+    SOURCE_AMENDMENT.json preserves originalrelease codehashes and binds updatedcodehashes including newclient.
+    Context verifies both provenance and amendedsource; hostbinding includespolicy andcredentialcount to invalidate oldgates.
+    Release task/guest/tokenizer bytes unchanged. No need upload a second copy of largeassets due to source-only amendment.
+  Fixed relativeassignment path resolution in both Windows launchers to use actualproject root, not .NET processdirectory.
+    OriginalPC prelaunch502plan revision archived and resealed before any LAUNCH_CLAIM; originalsource evidence unchanged.
+  Validation36offline tests passed; unchanged release assets plus amendedsource hashes verified, no VM/APIinference launched.
+  GitHub repository read-onlyAPI confirms private/pushaccess; releases list empty, so no studyassetrelease is available yet.
+    User-owned publication must finish via publish_tier1_windows.ps1 before teammatecan download. No assistantassetupload.
+  Teammateagent must fully read architecture,researchrecord,portableREADME,setup/qualification/runner requirements and
+    referenced relevantdocs before setup; keepallkeys private, no scientificlaunch without user instruction, no agents.

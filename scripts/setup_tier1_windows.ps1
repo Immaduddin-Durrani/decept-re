@@ -31,6 +31,6 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Portable setup validation failed; preserve its evidence.' }
     $envPath=Join-Path $projectRoot '.env'
     if (-not (Test-Path -LiteralPath $envPath)) { Copy-Item -LiteralPath (Join-Path $projectRoot 'portable\tier1_windows\env.example') -Destination $envPath }
-    Write-Host 'Setup complete. Fill NVIDIA_KEY and BACKUP_NVIDIA_KEY in local .env, then run qualify_tier1_windows.ps1.'
+    Write-Host 'Setup complete. Fill NVIDIA_KEY (BACKUP_NVIDIA_KEY optional) in local .env, then run qualify_tier1_windows.ps1.'
     Write-Host 'No study episodes, API calls or VMs were launched. Existing .venv and historical commands are unchanged.'
 } finally { Pop-Location }

@@ -1,0 +1,43 @@
+{
+  "code_sha256": {
+    "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
+    "portable/tier1_windows/__init__.py": "2f78c19df9c8d5d528658f1c68e1320248ab682c891efb852923d0383dd39d6a",
+    "portable/tier1_windows/assignments.py": "cf27837c63297c960e5150b2b7fabf907f2c00fb0f6d409cdebf13305d90986d",
+    "portable/tier1_windows/check.py": "c24663d82b232ba9d8cdf0cce41128f9e9ad68dbae0194ed6013e7382afd1bb9",
+    "portable/tier1_windows/collect.py": "bd06cb66328fd55207f33825db5de25d2df6e084f6256f3cebb335c95ae11e22",
+    "portable/tier1_windows/common.py": "9689b0d48aefa070bf58fb9687d15b63c0e1a5fbc28415c20e8364479d98f7ef",
+    "portable/tier1_windows/download.py": "73aa78b7b8136ece0c004a2826417c8d4f4f1a0bfabd67a74af6135946f791c6",
+    "portable/tier1_windows/package.py": "bfa5ec83159a04175a7c264dc80f4911b0b53251247f4a1415664a62a3d527af",
+    "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
+    "portable/tier1_windows/qualify.py": "7da1999eb6483ac12f4bbfe39f9118d4f70efed91478ee7a2ed3c7e8ddcace3b",
+    "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
+    "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
+    "portable/tier1_windows/retry_client.py": "844092e61e2b4a4079d488ab6e9329519c3c3bbf46a9d72174167e1a397819d3",
+    "portable/tier1_windows/runner.py": "8e3c0fabbc614a259397442d8528fa16995eb36c16e487efc79697755e263cc5",
+    "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
+    "scripts/qualify_tier1_windows.ps1": "10592005293c88b55ba862814ab436b450655f7a6195fce685d4feb238bcc408",
+    "scripts/run_tier1_windows.ps1": "ef5f1187168c07c91dccb8cc05b19b6fb7ecbdd0be93dff17dd1aadbba712b40",
+    "scripts/setup_tier1_windows.ps1": "c0091a44a31d1df0cbec6a2dcb662f44cebe1ecdb0585c5935fcb14d1a68d32e"
+  },
+  "original_code_sha256": {
+    "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
+    "portable/tier1_windows/__init__.py": "2f78c19df9c8d5d528658f1c68e1320248ab682c891efb852923d0383dd39d6a",
+    "portable/tier1_windows/assignments.py": "cf27837c63297c960e5150b2b7fabf907f2c00fb0f6d409cdebf13305d90986d",
+    "portable/tier1_windows/check.py": "c24663d82b232ba9d8cdf0cce41128f9e9ad68dbae0194ed6013e7382afd1bb9",
+    "portable/tier1_windows/collect.py": "bd06cb66328fd55207f33825db5de25d2df6e084f6256f3cebb335c95ae11e22",
+    "portable/tier1_windows/common.py": "cb56697b6acf2bf07aa43ab87b13fcfbcc130ae0f42ad97d821a761420b526e8",
+    "portable/tier1_windows/download.py": "73aa78b7b8136ece0c004a2826417c8d4f4f1a0bfabd67a74af6135946f791c6",
+    "portable/tier1_windows/package.py": "bfa5ec83159a04175a7c264dc80f4911b0b53251247f4a1415664a62a3d527af",
+    "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
+    "portable/tier1_windows/qualify.py": "b002461ae193080c92dcc8d5bed663bbd4c0ffa06ab5a50cb97f9f718cd871e7",
+    "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
+    "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
+    "portable/tier1_windows/runner.py": "6b80f89c99ac536d973298c5258fcc9c4fb2f5e28a516530b6e8fca382eb4682",
+    "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
+    "scripts/qualify_tier1_windows.ps1": "e013759986b42a786dfbd9c01f862d483075490dfbee18465a14a4a179c68bc5",
+    "scripts/run_tier1_windows.ps1": "854288d21484e6952fa28fe60faee5f866a29b730a7b010b407e63562b6094c9",
+    "scripts/setup_tier1_windows.ps1": "e933e44f95e28afbf3ac244ac77f4fba9734d7fec581be311315447514e339f5"
+  },
+  "policy": "max3 attempts per turn;502 backoff15/30s;one timeout recovery;optional distinct backup else same primary; no budget resets",
+  "version": "portable-source-amendment-502-optional-backup-v1"
+}
