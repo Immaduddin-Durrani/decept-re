@@ -280,7 +280,7 @@ def supervise(hours, max_episodes, preflight_only, verify=False, *, worker_entry
             offset=0;last_alive=0
             while process.poll() is None:
                 elapsed = time.monotonic() - started
-                from tier1_view import tail_lines,fmt_event,QUIET
+                from portable.tier1_windows.console import tail_lines,fmt_event,QUIET
                 lines,offset=tail_lines(RUN/'PROGRESS.jsonl',offset)
                 for line in lines:
                     try:
