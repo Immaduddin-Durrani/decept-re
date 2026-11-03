@@ -16,6 +16,7 @@ from tier1_freeze import ROOT,CODE_ROOT
 # Resolve the qualified harness before any release verifier can import the
 # worktree's editable package. Child workers must take the same route.
 base.dependencies(CODE_ROOT)
+sys.path.insert(0,str(ROOT))  # Standalone parent and worker need the portable package.
 from tier1_emh_release import HOME as FREEZE, CAMPAIGN as HOME, PREP, load
 
 ASSETS=PREP/'assets'

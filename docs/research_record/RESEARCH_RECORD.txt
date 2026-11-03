@@ -13097,3 +13097,9 @@ D-220 | 2026-11-03 | User/Codex | ACTIVE-PENDING-USER-VM-GATE | related:D-219,D-
   See docs/team-progress/README.md. No background automation or workload was launched.
   Validation:55offlinechecks passed;actualharness pause/resume token/turn-prefix accounting,mocked state restore and exports.
   Binding audit also corrected scripts/run_tier1_windows.ps1 code hash for its existing4..18h range;original release map unchanged.
+
+D-221 | 2026-11-03 | User/Codex | ACTIVE | related:D-220
+  Standalone original-PC pause launcher lacked project-root sys.path before importing portable pause gate.
+  Failed in parent main before supervisor/episode/VM/API;no ledger reset or launchclaim change needed.
+  Add ROOT tosys.path after qualified harness imports;shared portable python -m route unaffected.
+  Regression executes --status from outside project with no workload;user retries12h command.

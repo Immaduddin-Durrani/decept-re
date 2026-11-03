@@ -90,3 +90,12 @@ def test_new_transport_is_seeded_from_serialized_state_without_replay(tmp_path,m
     monkeypatch.setattr(runtime,'pair',pair)
     with restore_pair(None,None,None,'new',100,receipt) as guests:assert len(guests)==2
     assert runtime.parkable_class is original
+
+
+def test_standalone_launcher_imports_portable_outside_project(tmp_path):
+    import subprocess,sys
+    script=Path(__file__).resolve().with_name('tier1_emh_handoff_assigned_run.py')
+    code='import sys,runpy;sys.path.insert(0,'+repr(str(script.parent))+');runpy.run_path('+repr(str(script))+');import portable.tier1_windows.pause_state;print("portable import OK")'
+    r=subprocess.run([sys.executable,'-B','-c',code],cwd=tmp_path,capture_output=True,text=True,timeout=60)
+    assert r.returncode==0,r.stderr
+    assert 'portable import OK' in r.stdout
