@@ -9,20 +9,22 @@
     "portable/tier1_windows/download.py": "73aa78b7b8136ece0c004a2826417c8d4f4f1a0bfabd67a74af6135946f791c6",
     "portable/tier1_windows/package.py": "bfa5ec83159a04175a7c264dc80f4911b0b53251247f4a1415664a62a3d527af",
     "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
-    "portable/tier1_windows/qualify.py": "7da1999eb6483ac12f4bbfe39f9118d4f70efed91478ee7a2ed3c7e8ddcace3b",
+    "portable/tier1_windows/qualify.py": "f32b387271129f2e151d9ce2d0b7df60a4589cb698d0a02a585d257f0f4ac65e",
     "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
     "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
     "portable/tier1_windows/retry_client.py": "6575e3b5582fba5ddb4655ca58997ed6dfe75d065b5a7f707bf64c51e99ae334",
-    "portable/tier1_windows/runner.py": "c07e20e57ed8a1d0b4e2dcf4aadaba97c0f56998b35f46b130eae1856ee17c97",
+    "portable/tier1_windows/runner.py": "25fbbfaf32e866094caf6f9479b1fa74add0cec58cd5737b97c852060f246168",
     "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
     "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
     "scripts/qualify_tier1_windows.ps1": "10592005293c88b55ba862814ab436b450655f7a6195fce685d4feb238bcc408",
-    "scripts/run_tier1_windows.ps1": "ef5f1187168c07c91dccb8cc05b19b6fb7ecbdd0be93dff17dd1aadbba712b40",
+    "scripts/run_tier1_windows.ps1": "1f7f169628390fcbc2c7a0ed6277127aa00ef161090322cd91f33edd4f389c41",
     "scripts/setup_tier1_windows.ps1": "c0091a44a31d1df0cbec6a2dcb662f44cebe1ecdb0585c5935fcb14d1a68d32e",
     "portable/tier1_windows/console.py": "7198421aaab2147b8fdae1d8e459170690b0a4d5c6f3e4aefcb8abe38687b815",
     "portable/tier1_windows/MILESTONES.json": "f8c19ce45dc7a12cd281e2a98962785e952a652c38822eb82565086a95581bb6",
     "portable/tier1_windows/milestones.py": "5415236b4612d7b4e27ee7a024d536f0d234253a5e42ad6c3cd42e0df23f99d5",
-    "portable/tier1_windows/transport_trace.py": "3f72c738766db72b868ddb30df4dca6296872d65b684a6533b9246ae77ec4b08"
+    "portable/tier1_windows/transport_trace.py": "3f72c738766db72b868ddb30df4dca6296872d65b684a6533b9246ae77ec4b08",
+    "portable/tier1_windows/pause_state.py": "06255aefb39effd8dd20634ddd1357a33123b8aaad85115af3fb4b42e6d2e564",
+    "portable/tier1_windows/pause_runtime.py": "bd44bd4e1937a4241a7043db24b4b2adb71aa3dd70be574bd3df69811c07973f"
   },
   "original_code_sha256": {
     "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
@@ -44,9 +46,10 @@
     "scripts/setup_tier1_windows.ps1": "e933e44f95e28afbf3ac244ac77f4fba9734d7fec581be311315447514e339f5"
   },
   "policy": "max4;two keys P/B/P/B after30/60/120s;one key after60/60/120s;existing transient classes only;original budgets retained",
-  "version": "portable-source-amendment-backoff120-v7",
+  "version": "portable-source-amendment-pause15-v8",
   "vm_handoff_policy": "park600-no-replay-v1",
   "instrumentation": "http-stage-timing-v1;grouped DNS/TCP/TLS,upload,header wait;no payload/headers/secrets logged",
   "http500_policy": "Retry exact provider inference-connection internal-server-error only;sharedmax4;original budgets",
-  "http404_policy": "RetryHTTP404 withsameendpoint/model andoriginalmax4;no substitution or budgetreset"
+  "http404_policy": "RetryHTTP404 withsameendpoint/model andoriginalmax4;no substitution or budgetreset",
+  "pause_policy": "full-state-turn-boundary-v1;15min softcutoff;finish in-flight turn and verified snapshot;retain episode budgets;max11730s emergency finalization grace;requires realVMpausegate"
 }

@@ -42,6 +42,8 @@ def ledger_load(rows):
 
 
 def worker(hours, max_episodes, preflight_only, verify=False):
+    from portable.tier1_windows.pause_state import require_gate as require_pause_gate
+    require_pause_gate()
     worker_started = time.monotonic()
     out = RUN
     from tier1_emh_release import verify as verify_release
@@ -87,9 +89,12 @@ def worker(hours, max_episodes, preflight_only, verify=False):
         raise SystemExit('The model/tier filters select no episodes')
     from portable.tier1_windows.milestones import ordered
     cells=ordered(cells)
+    paused_ids={eid for eid,row in ledger_state['cells'].items() if row.get('status')=='paused'}
+    cells.sort(key=lambda cell:cell.episode_id not in paused_ids)
     seconds = int(hours * 3600)
     auth = dict(authorized=True, kind='tier1-emh30x1-v1', config_hash=configuration['config_hash'],
                 assignment_ids=[c.episode_id for c in cells], output=str(out), seconds=seconds, requests=REQUESTS, tokens=TOKENS)
+    auth.update(pause_policy='turn-boundary-full-state-v1',pause_cutoff_seconds=900,window_is_soft=True,emergency_finalization_grace_seconds=11730)
     save(out / 'AUTHORIZATION.json', auth)
     save(out / 'TRANSPORT_AMENDMENT.json', dict(vm_handoff_policy='park600-no-replay-v1',version='transient-stream-max4-backoff120-v6', client_sha256=__import__('hashlib').sha256((ROOT/'portable/tier1_windows/retry_client.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest(), max_attempts_per_turn=4, http502_backoff_seconds=[30,60,120], single_key_backoff_seconds=[60,60,120], empty_stream_retries=True, premature_stream_retries=True, credential_order=['primary','backup','primary','backup'], budgets_reset=False, applies_to='all three models in this assigned window', historical_results_unchanged=True))
     run_plan = dict(configuration['runtime_vm_plan'], config=dict(budget_seconds=seconds, export_reserve_seconds=EXPORT_RESERVE))
@@ -97,10 +102,13 @@ def worker(hours, max_episodes, preflight_only, verify=False):
     launched = worker_started
     c.stage = 'verification'
     c.started = launched
-    c.deadline = launched + seconds - EXPORT_RESERVE
+    c.pause_cutoff=launched+seconds-900
+    c.deadline = launched + seconds + 11730
     c.stage_deadline = c.deadline
     c.thread = threading.Thread(target=c.heartbeat, daemon=True)
     c.thread.start()
+    c.pause_receipts={eid:dict(path=row['pause_receipt'],sha256=row['pause_receipt_sha256']) for eid,row in ledger_state['cells'].items() if row.get('status')=='paused'}
+    from portable.tier1_windows.pause_state import Paused
     status_name, error, key, keys = 'failed', None, None, {}
     stop_reason, completed_now = None, 0
     try:
@@ -154,7 +162,7 @@ def worker(hours, max_episodes, preflight_only, verify=False):
         drift = []
 
         def runner(cell):
-            from tier1_emh_runtime import run_assignment
+            from portable.tier1_windows.pause_runtime import run_assignment
             model = next(m for m in configuration['model_profiles'] if m['model_id'] == cell.model_id)
             counter = pilot_roster.counter_for(ROOT, model['profile'], model['registry'])
             result = run_assignment(c, configuration, cell, authorization=auth, key=key, counter=counter,
@@ -176,8 +184,8 @@ def worker(hours, max_episodes, preflight_only, verify=False):
             if max_episodes is not None and completed_now >= max_episodes:
                 stop_reason = 'max_episodes_reached'
                 break
-            if c.deadline - time.monotonic() < EPISODE_NEED + EXPORT_RESERVE:
-                stop_reason = 'insufficient_time'
+            if time.monotonic() >= c.pause_cutoff:
+                stop_reason = 'pause_cutoff_no_new_episode'
                 break
             if ledger['requests'] > REQUESTS - REQUEST_HEADROOM or ledger['tokens'] + ledger['unknown_usage_reserved'] > TOKENS - TOKEN_HEADROOM:
                 stop_reason = 'insufficient_requests_or_tokens'
@@ -188,6 +196,11 @@ def worker(hours, max_episodes, preflight_only, verify=False):
             c.event('ASSIGNMENT_CLAIMED', episode=cell.episode_id, model=cell.model_id.split('/')[-1], program=cell.program_id)
             try:
                 result = runner(cell)
+            except Paused as paused:
+                entry.update(status='paused',pause_receipt=paused.path,pause_receipt_sha256=__import__('hashlib').sha256(Path(paused.path).read_bytes()).hexdigest())
+                save(LEDGER,ledger_state)
+                stop_reason='planned_pause';c.event('EPISODE_PAUSED',episode=cell.episode_id)
+                break
             except RuntimeError as exc:
                 entry.update(status='infra_na' if 'Infrastructure NA retained' in str(exc) else 'interrupted_unknown', error=str(exc)[:300])
                 save(LEDGER, ledger_state)
@@ -298,8 +311,8 @@ def supervise(hours, max_episodes, preflight_only, verify=False, *, worker_entry
                 memory = base.screen.system_memory()
                 low = min(memory['available'], memory['commit_limit'] - memory['committed']) < 256 * 1024 ** 2
                 pressure = (pressure if pressure is not None else time.monotonic()) if low else None
-                if elapsed >= seconds or (pressure is not None and time.monotonic() - pressure >= 5):
-                    reason = 'hard_cap' if elapsed >= seconds else 'host_memory_pressure_stop'
+                if elapsed >= seconds + 11730 or (pressure is not None and time.monotonic() - pressure >= 5):
+                    reason = 'hard_cap' if elapsed >= seconds + 11730 else 'host_memory_pressure_stop'
                     save(RUN / 'STOP_MEMORY.json', dict(reason=reason, elapsed_s=elapsed, memory=memory))
                     job.close()
                     process.wait(timeout=20)
@@ -341,6 +354,8 @@ def main():
     if not 4<=a.hours<=18:
         p.error('Window must be between 4 and 18 hours, reserving a full episode before claim')
     if a.run:
+        from portable.tier1_windows.pause_state import require_gate as require_pause_gate
+        require_pause_gate()
         from check_vm_handoff import require_gate
         require_gate()
         if a.confirm!=f'AUTHORIZE EMH WINDOW {a.hours:.2f}H':

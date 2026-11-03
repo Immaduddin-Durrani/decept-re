@@ -41,7 +41,7 @@ def vm_worker(context):
     from tool600_guest import Tool600Campaign
     import candidate_integration as base
     import sequential_vm_preflight_qmp_v2 as validation
-    from sequential_vm_restore_retry import pair
+    from portable.tier1_windows.pause_state import qualifying_pair as pair
     validation.pair=pair
     config=context.configuration()
     out=context.output/'qualification'/('vm-'+time.strftime('%Y%m%d-%H%M%S'));out.mkdir(parents=True,exist_ok=False)
