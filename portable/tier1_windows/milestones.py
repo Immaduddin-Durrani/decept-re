@@ -7,4 +7,5 @@ def ordered(cells):
     rank={p:i for i,p in enumerate(schedule['program_order'])}
     if len(rank)!=30 or any(c.program_id not in rank or c.config_hash!=schedule['config_hash'] for c in cells):
         raise ValueError('Milestone schedule differs from frozen study')
-    return sorted(cells,key=lambda c:rank[c.program_id])
+    prefix={eid:i for ids in schedule.get('preserved_prefix_episode_ids',{}).values() for i,eid in enumerate(ids)}
+    return sorted(cells,key=lambda c:(0,prefix[c.episode_id]) if getattr(c,'episode_id',None) in prefix else (1,rank[c.program_id]))

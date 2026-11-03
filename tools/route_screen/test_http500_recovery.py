@@ -5,7 +5,7 @@ from portable.tier1_windows.retry_client import failover_class,is_inference_conn
 ERROR=dict(http_status=500,validation=dict(type='urn:inference-connection:problem-details:internal-server-error',detail='Inference connection error while making inference request'))
 
 @pytest.mark.parametrize('backup,delays',[('backup',[30,60,120]),(None,[60,60,120])])
-@pytest.mark.parametrize('failure,count',[(ERROR,4),(dict(http_status=500),1),(dict(http_status=404),1)])
+@pytest.mark.parametrize('failure,count',[(ERROR,4),(dict(http_status=500),1),(dict(http_status=404),4)])
 def test_scoped500_retry_accounting(backup,delays,failure,count):
     from decept_re.llm.local import ModelUnavailable
     calls=[];sleeps=[]

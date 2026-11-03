@@ -12,7 +12,7 @@
     "portable/tier1_windows/qualify.py": "7da1999eb6483ac12f4bbfe39f9118d4f70efed91478ee7a2ed3c7e8ddcace3b",
     "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
     "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
-    "portable/tier1_windows/retry_client.py": "7645f3513d7bdefc5bfe2d470a8ca81eff286971c577ac78fa5030dc648c0829",
+    "portable/tier1_windows/retry_client.py": "6575e3b5582fba5ddb4655ca58997ed6dfe75d065b5a7f707bf64c51e99ae334",
     "portable/tier1_windows/runner.py": "c07e20e57ed8a1d0b4e2dcf4aadaba97c0f56998b35f46b130eae1856ee17c97",
     "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
     "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
@@ -20,8 +20,8 @@
     "scripts/run_tier1_windows.ps1": "ef5f1187168c07c91dccb8cc05b19b6fb7ecbdd0be93dff17dd1aadbba712b40",
     "scripts/setup_tier1_windows.ps1": "c0091a44a31d1df0cbec6a2dcb662f44cebe1ecdb0585c5935fcb14d1a68d32e",
     "portable/tier1_windows/console.py": "7198421aaab2147b8fdae1d8e459170690b0a4d5c6f3e4aefcb8abe38687b815",
-    "portable/tier1_windows/MILESTONES.json": "54f1308c303936c1ba15a426cef0a383ca3e788f81809b040e4dd12cfa23fb62",
-    "portable/tier1_windows/milestones.py": "bb0dff9a77a148e5f26d7d725f77961704845c7e78368477db9fea7e51364450",
+    "portable/tier1_windows/MILESTONES.json": "f8c19ce45dc7a12cd281e2a98962785e952a652c38822eb82565086a95581bb6",
+    "portable/tier1_windows/milestones.py": "5415236b4612d7b4e27ee7a024d536f0d234253a5e42ad6c3cd42e0df23f99d5",
     "portable/tier1_windows/transport_trace.py": "3f72c738766db72b868ddb30df4dca6296872d65b684a6533b9246ae77ec4b08"
   },
   "original_code_sha256": {
@@ -47,5 +47,6 @@
   "version": "portable-source-amendment-backoff120-v7",
   "vm_handoff_policy": "park600-no-replay-v1",
   "instrumentation": "http-stage-timing-v1;grouped DNS/TCP/TLS,upload,header wait;no payload/headers/secrets logged",
-  "http500_policy": "Retry exact provider inference-connection internal-server-error only;sharedmax4;original budgets"
+  "http500_policy": "Retry exact provider inference-connection internal-server-error only;sharedmax4;original budgets",
+  "http404_policy": "RetryHTTP404 withsameendpoint/model andoriginalmax4;no substitution or budgetreset"
 }

@@ -152,6 +152,9 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
                         elif is_inference_connection_500(failure):
                             delay = (30,60,120)[index]
                             action = 'RETRY_AFTER_INFERENCE_HTTP500'
+                        elif failure.get('http_status') == 404:
+                            delay = (30,60,120)[index]
+                            action = 'RETRY_AFTER_HTTP404'
                         elif failure.get('http_status') == 502:
                             delay = (30,60,120)[index]
                             action = 'RETRY_AFTER_HTTP502'

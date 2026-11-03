@@ -323,3 +323,24 @@ Its failedprimary request counts as attempt1; at most3additional attempts remain
 No persistent workspace writes occurred;restore no files and replay no analysis.
 Original NA and resumed provenance remain. Hamza keeps his own ledger/assignment,
 pulls between windows and reconciles his recovery sourcebinding/qualification.
+
+## Alternating remaining blocks and HTTP404 recovery (2026-11-03; D-219)
+
+The existing milestone program membership and540/360 ownership are unchanged.
+Within each milestone increment, program blocks now alternate easy/medium/hard,
+skipping completed cells. Assignment JSONs/checksums are unchanged. Hamza's original
+worker-02 executable first20episode IDs retain priority and their exact order;
+his existing ledger determines which are already done. Never reset/recreate it.
+This prefix is an explicit scheduling exception, not extra work or new ownership.
+Combined milestones still require all selected programs to be complete on both PCs.
+
+Shared clients retry HTTP404 using the same endpoint/model, within the existing
+four-attempt ceiling and30/60/120s(two keys) or60/60/120s(one key) waits. No model
+substitution, timeout changes or budget reset; exhausted/other errors halt.
+New original-PC launcher:`scripts/resume_tier1_404_window.ps1 -Assignment <worker-01.json> -Hours 7`.
+It preserves75completedresults and Muse6835cdd62fa6601b/eval-emh-08/A-runtime-neutral
+checkpoint3 (21turns remain),5priorrequests,5073reportedtokens,40960unknownreserve,
+100.875spriorwall. Two attempts already spent on turn4;only2more P/B allowed.
+No persistent workspace writes occurred;fresh guest retains transcript,no analysisreplay.
+Keep originalNA/resumed provenance. Pull between windows;Hamza reconciles his local
+recovery/sourcebindings and qualification without changing assignment or completions.

@@ -53,7 +53,7 @@ def test_shared_backoff_and_original_accounting():
             obj.model=SimpleNamespace(max_context=20480);obj.event=lambda *a,**k:None
             with pytest.raises(ModelUnavailable):
                 obj.complete([],seed=17,timeout=1800,remaining_tokens=500000)
-            count=1 if failure.get('http_status')==404 else 4
+            count=4
             assert len(calls)==count and obj.scope_unknown_reserved==20480*count
             assert sleeps==([] if count==1 else expected)
             assert [x[1] for x in calls]==[500000-20480*i for i in range(count)]
