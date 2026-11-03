@@ -1,8 +1,9 @@
 {
-  "generated_at": "2026-11-03T16:55:24.748816+00:00",
+  "generated_at": "2026-11-03T18:31:35.245640+00:00",
   "reported_counts": {
-    "completed": 102,
-    "pending": 798
+    "completed": 105,
+    "pending": 794,
+    "paused": 1
   },
   "partial_with_saved_turns": 0,
   "expected_total": 900,
@@ -567,13 +568,15 @@
       }
     },
     {
-      "saved_turns": {},
+      "saved_turns": {
+        "617e0bd20e129249": 0
+      },
       "partial_with_saved_turns": 0,
       "worker": "worker-02",
       "assignment_sha256": "1938e7c17ba54b772c3f47f85e584e7007ab174835927379c5f8963c8bf19f3d",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-03T16:55:24.680151+00:00",
-      "ledger_sha256": "14afcb98d4bccd43c6bf4d28314ecac784266f8f593169b67a56cf0ddce97edf",
+      "exported_at": "2026-11-03T18:31:35.168392+00:00",
+      "ledger_sha256": "ad4ec952ec011d251980f9f1c70a4385d60c039caa53e4957ead7c56e1abe605",
       "states": {
         "2285ebd98a6365d3": "completed",
         "1918dcb3e83badbb": "completed",
@@ -581,10 +584,10 @@
         "7daebb6f44359c3d": "completed",
         "88557eb7fb33571c": "completed",
         "67f240cd364cc180": "completed",
-        "91e336fa090a4dd2": "pending",
-        "5d1ea66986ed5c95": "pending",
-        "2816da0a5234fc8d": "pending",
-        "617e0bd20e129249": "pending",
+        "91e336fa090a4dd2": "completed",
+        "5d1ea66986ed5c95": "completed",
+        "2816da0a5234fc8d": "completed",
+        "617e0bd20e129249": "paused",
         "afed4a4fad63db65": "pending",
         "fb1b9ac90f150410": "pending",
         "e8c9186a6e25b122": "pending",
@@ -937,8 +940,9 @@
         "f9a90268137d7723": "pending"
       },
       "counts": {
-        "completed": 17,
-        "pending": 343
+        "completed": 20,
+        "paused": 1,
+        "pending": 339
       }
     }
   ],
