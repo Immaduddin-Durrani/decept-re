@@ -5,7 +5,7 @@ from pathlib import Path
 
 CUTOFF=900
 # Explicit compatible full-state schema from982d414/dea4aec;receipts remain immutable.
-COMPATIBLE_PAUSE_BINDINGS=('52754d9da1b3773eefd7591fb7d020d1fd11d6f7b7a88575aaa530fa5fff1a80',)
+COMPATIBLE_PAUSE_BINDINGS=('ab1edd9ed9729e15244a933d752d60df7c88fa5341f942e2bdadd2bce0ed3bb8','52754d9da1b3773eefd7591fb7d020d1fd11d6f7b7a88575aaa530fa5fff1a80',)
 class Paused(BaseException):
     def __init__(self,path):self.path=str(path)
 
@@ -77,6 +77,11 @@ def gate_pass(report):
     GATE.parent.mkdir(parents=True,exist_ok=True)
     GATE.write_text(json.dumps(dict(passed=True,binding=binding(),report=str(report),report_sha256=sha(report),completed_epoch=time.time()))+'\n')
 
+def gate_command(manager,role,command):
+    # Gate-only:VM activation has its own bounded deadline;60s is for the check.
+    guest=manager.activate(role)
+    return guest.shell(command,timeout=60)
+
 @contextmanager
 def qualifying_pair(c,ai,oi,name,deadline):
     from sequential_vm_restore_retry import pair
@@ -85,7 +90,7 @@ def qualifying_pair(c,ai,oi,name,deadline):
         with pair(c,ai,oi,name,deadline) as (analysis,oracle,manager):
             yield analysis,oracle,manager
             for role,proxy in [('analysis',analysis),('oracle',oracle)]:
-                result=proxy.shell('cat /proc/sys/kernel/random/boot_id',timeout=60)
+                result=gate_command(manager,role,'cat /proc/sys/kernel/random/boot_id')
                 if result.returncode or result.timed_out:raise RuntimeError('Pause gate boot receipt unavailable')
                 boots[role]=result.output
             receipt=park(manager,c.out/'cross-window-gate',dict(gate=True))
@@ -94,10 +99,10 @@ def qualifying_pair(c,ai,oi,name,deadline):
         if receipt is None:raise
     with restore_pair(c,ai,oi,name+'-new-window',deadline,receipt=receipt) as (analysis,oracle,manager):
         for role,proxy in [('analysis',analysis),('oracle',oracle)]:
-            r=proxy.shell('cat /proc/sys/kernel/random/boot_id',timeout=60)
+            r=gate_command(manager,role,'cat /proc/sys/kernel/random/boot_id')
             if r.returncode or r.timed_out or r.output!=boots[role]:raise RuntimeError('Cross-window state rebooted or changed')
-        for proxy,cmd in [(analysis,'test "$(cat /work/swap-state-proof)" = analysis-only && test ! -e /work/private-oracle-proof'),(oracle,'test "$(cat /work/private-oracle-proof)" = oracle-only && test ! -e /work/swap-state-proof')]:
-            r=proxy.shell(cmd,timeout=60)
+        for role,cmd in [('analysis','test "$(cat /work/swap-state-proof)" = analysis-only && test ! -e /work/private-oracle-proof'),('oracle','test "$(cat /work/private-oracle-proof)" = oracle-only && test ! -e /work/swap-state-proof')]:
+            r=gate_command(manager,role,cmd)
             if r.returncode or r.timed_out:raise RuntimeError('Cross-window isolation or files differ')
     save(c.out/'PAUSE_VM_REPORT.json',dict(passed=True,full_state_pause_restore=True,zero_model_calls=True))
     gate_pass(c.out/'PAUSE_VM_REPORT.json')

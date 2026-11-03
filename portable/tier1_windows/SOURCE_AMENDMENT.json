@@ -23,7 +23,7 @@
     "portable/tier1_windows/MILESTONES.json": "f8c19ce45dc7a12cd281e2a98962785e952a652c38822eb82565086a95581bb6",
     "portable/tier1_windows/milestones.py": "5415236b4612d7b4e27ee7a024d536f0d234253a5e42ad6c3cd42e0df23f99d5",
     "portable/tier1_windows/transport_trace.py": "3f72c738766db72b868ddb30df4dca6296872d65b684a6533b9246ae77ec4b08",
-    "portable/tier1_windows/pause_state.py": "07d88c88fea7148ef6825cc77be6f886e2b64d0fc0c7d0e0a530ca65d97e8a7d",
+    "portable/tier1_windows/pause_state.py": "f91b68cb5f6b724cb4e685843547aaa3dab61b2746659bc9639eac800983e2b3",
     "portable/tier1_windows/pause_runtime.py": "fd4fa419fac7c1df23d5f8e5e90bab249c79b14a1b7442cdb3c280af56afde08"
   },
   "original_code_sha256": {
@@ -59,6 +59,7 @@
     "mistral": 180
   },
   "compatible_pause_bindings": [
+    "ab1edd9ed9729e15244a933d752d60df7c88fa5341f942e2bdadd2bce0ed3bb8",
     "52754d9da1b3773eefd7591fb7d020d1fd11d6f7b7a88575aaa530fa5fff1a80"
   ]
 }

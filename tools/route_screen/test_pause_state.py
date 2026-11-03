@@ -99,3 +99,17 @@ def test_standalone_launcher_imports_portable_outside_project(tmp_path):
     r=subprocess.run([sys.executable,'-B','-c',code],cwd=tmp_path,capture_output=True,text=True,timeout=60)
     assert r.returncode==0,r.stderr
     assert 'portable import OK' in r.stdout
+
+
+def test_gate_check_has_full_allowance_after_slow_vm_switch():
+    from portable.tier1_windows.pause_state import gate_command
+    elapsed=[0];commands=[]
+    class Guest:
+        def shell(self,command,*,timeout):
+            assert timeout==60 and elapsed[0]==57
+            commands.append(command);return SimpleNamespace(returncode=0,timed_out=False,output='same-boot')
+    class Manager:
+        def activate(self,role):
+            assert role=='oracle';elapsed[0]+=57;return Guest()
+    assert gate_command(Manager(),'oracle','cat /proc/sys/kernel/random/boot_id').output=='same-boot'
+    assert len(commands)==1

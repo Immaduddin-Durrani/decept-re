@@ -13177,3 +13177,14 @@ D-224 | 2026-11-04 | User/Codex | ACTIVE-PENDING-USER-GATES | related:D-220,D-22
   Validation67offlinechecks pass:model-scoped deadlines,actual worker loops defer once/continue,checkpoint/accounting,retentionguard.
   Remote progress4bea927 reports Hamza20completed/1paused (dated20261103T183135Z). Preserve original bundle.
   Known982d414/dea4aec full-state binding explicitly compatible after fresh newVMgate;old receipts are never rewritten.
+
+D-225 | 2026-11-04 | User/Codex | ACTIVE | related:D-224,D-220
+  Investigated failed pause-20261104-023513:qualification-only boot-IDcheck used proxy.shell(timeout60),
+    which subtracts VMactivation time. Analysisparking took53s (335.032->388.016),oracle ready391.438;
+    roughly3.6s remained,below host5s cleanupreserve. No check command sent;overall1200sgate not exhausted.
+  Gate-only gate_command now activates under existing bounded managerdeadline,then grants60s to its check.
+    All extra boot-ID/file checks use it before/after cross-windowrestore. Actual study tool/RPC timeouts unchanged.
+  Shared bothPCs;oldknown full-state receipt binding whitelisted without rewriting receipts;fresh gate stillrequired.
+  Regression simulates57sactivation and verifies one check gets full60s;68offline checks pass.
+  Failed evidence/cleanup preserved;cleanup passed/no liveVM.92results/cp4/accounting unchanged;unlaunched
+    recoveryplan code-only resealed with priorplan archived. No VM/API/probe/qualification launched by assistant.
