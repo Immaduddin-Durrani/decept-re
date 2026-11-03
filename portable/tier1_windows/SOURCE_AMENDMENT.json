@@ -12,8 +12,8 @@
     "portable/tier1_windows/qualify.py": "f32b387271129f2e151d9ce2d0b7df60a4589cb698d0a02a585d257f0f4ac65e",
     "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
     "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
-    "portable/tier1_windows/retry_client.py": "6575e3b5582fba5ddb4655ca58997ed6dfe75d065b5a7f707bf64c51e99ae334",
-    "portable/tier1_windows/runner.py": "25fbbfaf32e866094caf6f9479b1fa74add0cec58cd5737b97c852060f246168",
+    "portable/tier1_windows/retry_client.py": "bafade8b1d9edb7fdc8960e3708f4efa4e633b21885a041b9b158d54b8c203c3",
+    "portable/tier1_windows/runner.py": "521b7aaec29a043808f1d92baa56c39285b1fe07058c91bf9df9698aed254d73",
     "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
     "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
     "scripts/qualify_tier1_windows.ps1": "10592005293c88b55ba862814ab436b450655f7a6195fce685d4feb238bcc408",
@@ -23,8 +23,8 @@
     "portable/tier1_windows/MILESTONES.json": "f8c19ce45dc7a12cd281e2a98962785e952a652c38822eb82565086a95581bb6",
     "portable/tier1_windows/milestones.py": "5415236b4612d7b4e27ee7a024d536f0d234253a5e42ad6c3cd42e0df23f99d5",
     "portable/tier1_windows/transport_trace.py": "3f72c738766db72b868ddb30df4dca6296872d65b684a6533b9246ae77ec4b08",
-    "portable/tier1_windows/pause_state.py": "06255aefb39effd8dd20634ddd1357a33123b8aaad85115af3fb4b42e6d2e564",
-    "portable/tier1_windows/pause_runtime.py": "bd44bd4e1937a4241a7043db24b4b2adb71aa3dd70be574bd3df69811c07973f"
+    "portable/tier1_windows/pause_state.py": "07d88c88fea7148ef6825cc77be6f886e2b64d0fc0c7d0e0a530ca65d97e8a7d",
+    "portable/tier1_windows/pause_runtime.py": "fd4fa419fac7c1df23d5f8e5e90bab249c79b14a1b7442cdb3c280af56afde08"
   },
   "original_code_sha256": {
     "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
@@ -46,10 +46,19 @@
     "scripts/setup_tier1_windows.ps1": "e933e44f95e28afbf3ac244ac77f4fba9734d7fec581be311315447514e339f5"
   },
   "policy": "max4;two keys P/B/P/B after30/60/120s;one key after60/60/120s;existing transient classes only;original budgets retained",
-  "version": "portable-source-amendment-pause15-v8",
+  "version": "portable-source-amendment-muse240-defer-v9",
   "vm_handoff_policy": "park600-no-replay-v1",
   "instrumentation": "http-stage-timing-v1;grouped DNS/TCP/TLS,upload,header wait;no payload/headers/secrets logged",
   "http500_policy": "Retry exact provider inference-connection internal-server-error only;sharedmax4;original budgets",
   "http404_policy": "RetryHTTP404 withsameendpoint/model andoriginalmax4;no substitution or budgetreset",
-  "pause_policy": "full-state-turn-boundary-v1;15min softcutoff;finish in-flight turn and verified snapshot;retain episode budgets;max11730s emergency finalization grace;requires realVMpausegate"
+  "pause_policy": "full-state-turn-boundary-v1;15min softcutoff;finish in-flight turn and verified snapshot;retain episode budgets;max11730s emergency finalization grace;requires realVMpausegate",
+  "defer_policy": "4 exhausted recognized transient attempts=>verified state deferred_infrastructure;retry only nextwindow;all prior budgets retained",
+  "first_output_seconds": {
+    "muse": 240,
+    "super": 180,
+    "mistral": 180
+  },
+  "compatible_pause_bindings": [
+    "52754d9da1b3773eefd7591fb7d020d1fd11d6f7b7a88575aaa530fa5fff1a80"
+  ]
 }

@@ -1,12 +1,12 @@
-"""Final-roster 180/60/900 SSE adapter; historical clients stay unmodified.
+"""Final roster:Muse240/others180 initial,60 inactivity,900 absolute SSE adapter.
 
 Compose the existing admission, parsing, exposure, accounting and pacing layers.
-Reviewed amendment: at most4 total attempts, HTTP502 retries after15/30s; one timeout credential switch. All attempts accounted.
+At most4attempts per turn/visit;backoff30/60/120s or60/60/120s with one key. All attempts accounted.
 """
 import copy
 import importlib.util
 from pathlib import Path
-from types import SimpleNamespace
+from types import SimpleNamespace,FunctionType
 import time
 import urllib.error
 import urllib.request
@@ -14,6 +14,12 @@ import urllib.request
 from mistral_progress900_transport import POLICY, read_stream
 from portable.tier1_windows.transport_trace import open_request
 from tier1_emh_prepare import MODELS
+
+
+def initial_timeout(model_id):return 240 if model_id=='meta/muse-glimmer-30b' else 180
+
+def transient_failure(failure):
+    return isinstance(failure,dict) and (failure.get('http_status') in (404,502) or is_inference_connection_500(failure) or any(failure.get(k) is True for k in ('request_timeout','empty_response','incomplete_stream')))
 
 
 def is_inference_connection_500(failure):
@@ -30,13 +36,13 @@ def is_empty_stream(report):
             and report.get('usage') is None)
 
 
-def audited_read_stream(response, *, stamp, event, save, clock=time.monotonic, absolute_deadline=None):
+def audited_read_stream(response, *, stamp, event, save, clock=time.monotonic, absolute_deadline=None,reader=None):
     captured=[]
     def keep(name,value):
         captured.append((name,value))
         save(name,value)
     try:
-        return read_stream(response,stamp=stamp,event=event,save=keep,clock=clock,absolute_deadline=absolute_deadline)
+        return (reader or read_stream)(response,stamp=stamp,event=event,save=keep,clock=clock,absolute_deadline=absolute_deadline)
     except (ValueError,ConnectionResetError,ConnectionAbortedError) as error:
         # Never serialize arbitrary exception text or relax framing validation.
         eof=type(error) is ValueError and str(error)=='Incomplete SSE response'
@@ -57,15 +63,18 @@ def raw_client_class():
     spec = importlib.util.spec_from_file_location('_emh_progress900_base', path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    current_initial=180
+    current_reader=read_stream
     module.read_stream = lambda response, *, deadline, event, save, name, stamp: audited_read_stream(
         response, stamp=stamp, absolute_deadline=deadline, event=event,
-        save=lambda n, v: save(name + '-' + n, v))
+        save=lambda n, v: save(name + '-' + n, v),reader=current_reader)
     module.urllib = SimpleNamespace(error=urllib.error, request=SimpleNamespace(Request=urllib.request.Request,
-        urlopen=lambda request, timeout: open_request(request, timeout=min(timeout, POLICY['first_token_seconds']))))
+        urlopen=lambda request, timeout: open_request(request, timeout=min(timeout, getattr(request,'_first_output_timeout',180)))))
 
     original_request=urllib.request.Request
     def traced_request(*args,**kwargs):
         request=original_request(*args,**kwargs)
+        request._first_output_timeout=current_initial
         request._transport_trace_save=lambda value:current_save(value)
         return request
     # Save callback is bound by each complete invocation; this private module is per client.
@@ -75,7 +84,10 @@ def raw_client_class():
     class Streamed(module.NimClient):
         def complete(self, *args, **kwargs):
             from decept_re.llm.local import ModelUnavailable
-            nonlocal current_save
+            nonlocal current_save,current_initial,current_reader
+            current_initial=initial_timeout(getattr(getattr(self,'model',None),'model_id',None))
+            current_reader=FunctionType(read_stream.__code__,dict(read_stream.__globals__,POLICY=dict(POLICY,first_token_seconds=current_initial)),closure=read_stream.__closure__)
+            current_reader.__kwdefaults__=read_stream.__kwdefaults__
             reports=[]
             previous_save=self.save
             current_save=lambda value:previous_save(getattr(self,"_trace_name","api/transport") ,value)
@@ -122,6 +134,7 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
             primary = self.key
             if not primary:
                 raise ValueError('Primary credential required')
+            self.transient_attempts_exhausted=False
             started, reserved = clock(), self.scope_unknown_reserved
             try:
                 prior=getattr(self,"reviewed_prior_turn_attempts",0)
@@ -141,6 +154,7 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
                         return super().complete(messages, seed=seed, timeout=left, remaining_tokens=tokens)
                     except ModelUnavailable:
                         failure = self.last_failure
+                        if index>=3 and transient_failure(failure):self.transient_attempts_exhausted=True
                         if not isinstance(failure, dict) or index >= 3:
                             raise
                         if failure.get('incomplete_stream') is True:

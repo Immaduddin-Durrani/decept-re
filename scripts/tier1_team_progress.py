@@ -19,7 +19,7 @@ def export(assignment,ledger):
     for eid in ids:
         row=l['cells'].get(eid,{})
         checkpoint=None
-        if row.get('status')=='paused' and row.get('pause_receipt'):
+        if row.get('status') in ('paused','deferred_infrastructure') and row.get('pause_receipt'):
             f=Path(row['pause_receipt'])
             if f.exists():checkpoint=json.loads(f.read_bytes()).get('checkpoint')
         elif row.get('status') in ('claimed','infra_na','interrupted_unknown') and row.get('run_folder'):

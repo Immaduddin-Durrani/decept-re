@@ -13103,3 +13103,77 @@ D-221 | 2026-11-03 | User/Codex | ACTIVE | related:D-220
   Failed in parent main before supervisor/episode/VM/API;no ledger reset or launchclaim change needed.
   Add ROOT tosys.path after qualified harness imports;shared portable python -m route unaffected.
   Regression executes --status from outside project with no workload;user retries12h command.
+
+D-222 | 2026-11-03 | User/Codex | PENDING-AFTER-CURRENT-WINDOW | related:D-219,D-221
+  User defers correction of global-only alternation until currentwindow finishes.
+  Future order must alternate easy/medium/hard programblocks independently in each worker's remaining queue,
+    within the SAME nested milestone sets;skip tiers when no eligible ownedblock remains in that increment.
+  Preserve fixed Immad540/Hamza360 disjoint ownership and assignmentidentity;do not regenerate split.
+  At application time reconcile each PC's actual latest ledger,not today's counts:retain all completed results,
+    new completions after this decision,and any paused/interrupted checkpoint or pending submission.
+  Protect Hamza's ORIGINAL first30 executableepisodeIDs in their original order/membership,including already
+    completed IDs;do not rerun completed cells. Supersedes first20prefix only when deferred update is applied.
+  Use originalworker-02 assignment to identify prefix;do not take30IDs from a reordered current queue.
+  Verify ownership remains disjoint,completed results/ledgers/checkpoints unchanged,and protected prefix intact.
+    Published progress snapshots must report their dates;no invented teammate progress or blind replay.
+  Documentation-only now:no currentqueue,assignment,schedule,binding,launcher or process change;no launch.
+
+D-223 | 2026-11-03 | User/Codex | COMPLETE | related:D-208,D-220,D-222
+  User authorizes fullroot storage audit/deletion of unneeded reproducible files while protecting currentwindow.
+  Scanned335190files/48.77GiBlogical/0readerrors;inventory data/cleanup/root-20261103/SIZE_AUDIT.json.
+  Deleted15closed-window scratchfiles:13obsoleteRAMstateQCOWs for now-completed assignments and2generatedinitrds
+    from old assigned-trace-20261103-021410 memory-startup failure.30,681,605,381bytes=28.57GiB removed.
+  SHA256,size,reason and recreation limits durablylogged BEFORE eachdelete in DELETIONS.jsonl.
+    Exacthistorical RAM is not reproducible;it is unneeded for completed episodes. Fresh guests/initrds remain
+    reproducible from retained bases/ELFs/overlays. All analysis/API/tool evidence,checkpoints/receipts retained.
+  Entireactive20261103-215812folder protected,rechecked liveledger before everydelete;all paused-state bundles,
+    currentqualificationevidence,frozenfiles/canonicalbases/kernels,300ELFs/sources/tokenizers,releaseZIPs,
+    deduplicated3.35GiB evidence blocks archive,Git and venv retained. No runtimecode/ledger/config changes.
+  All86completedresults present at cleanup snapshot hashverifiedunchanged;postcleanupfreezeverification PASS.
+    Freeafter142.12GiB;activewindow may independently advance/write. No VM/API/qualification/rebuild launched.
+  AuditREADME/PROTECTED.json/SUMMARY.json retained locally. D-222per-worker reordering remains pending;
+    storage cleanup does not authorize or apply it. No Gitpush performed for this audit.
+
+D-224 | 2026-11-04 | User/Codex | ACTIVE-PENDING-USER-GATES | related:D-220,D-223
+  Shared policy on both PCs:Muse initial headers/meaningful-output timeout240s;
+  Super/Mistral180s. Inactivity60s and absolute900s unchanged. Each client's reader
+  uses a private policy copy;Muse does not alter another model's timeout. Probe
+  backup188sheaders/193sfirstoutput/194sfinish motivated the bounded amendment.
+  
+  After4exhausted attempts for a recognized transient failure,the actual worker
+  saves verified full VM state/checkpoint/client usage and marks deferred_infrastructure.
+  It continues the next owned episode and never revisits that cell in the samewindow.
+  Nextwindow deferred work runs first,with at most4new attempts per turn within the
+  remaining original episode allowances. Prior wall time,tokens,unknown reservations,
+  attempt history and originalNA remain retained;no reset or model substitution.
+  Unrecognized errors,uncertain RPC/VM state or failed snapshot saving still halt for
+  review. Deferred cells are pending infrastructure work,not solved/unsolved academic
+  observations;queue exhaustion with deferrals is not campaign_complete. If original
+  budgets are exhausted,the cell remains deferred for explicit review rather than
+  receiving extra allowances or being counted as a model failure.
+  
+  RETENTION:never delete deferred-state/paused-state bundles,their PAUSE.json receipts,
+  checksums,conversation/submission checkpoints,API/accounting/error/transport records,
+  required binaries/bases/kernels/tokenizers or recovery provenance. Preserve both
+  isolated VM images and RPC state. Shared assert_disposable rejects all continuation
+  bundles and unfinished run paths;all future cleanup must consult the latest ledger
+  and this guard. Bundles are not expendable scratch. Keep completed source evidence
+  for the paper;no automatic continuation-bundle garbage collection is implemented.
+  
+  OriginalPC reviewed continuation:muse-defer240-v1,episode8233df972dde5326/Muse,
+  eval-emh-01/A-runtime-misleading;4completedturns,20remaining. Preserve92results,
+  9priorrequests,7276reportedtokens,102400unknownreserve,1638.25spriorwall.
+  All4completed commands were reads/target tests,no persistent writes;fresh isolated
+  guest keeps exactcheckpoint,no analysis replay. Diagnostic responses are excluded.
+  OriginalPC user sequence:check_pause_resume.py VMgate;qualify_tier1_emh.ps1 (now
+  uses additive shared-client qualifier);resume_tier1_defer_window.ps1 -Hours8.
+  Both bindings require refresh;no assistant VM/API/qualification launch.
+  
+  Export progress after finished/paused/interrupted windows. Shared progress exporter
+  recognizes deferred_infrastructure and saved turns;Git summaries are snapshots,
+  not automatic synchronization or runtime claims. Ownership540/360 and all assignment
+  hashes remain fixed;Hamza's report stays unknown until he publishes current evidence.
+  D-222per-worker queue alternation remains pending and is not applied by this change.
+  Validation67offlinechecks pass:model-scoped deadlines,actual worker loops defer once/continue,checkpoint/accounting,retentionguard.
+  Remote progress4bea927 reports Hamza20completed/1paused (dated20261103T183135Z). Preserve original bundle.
+  Known982d414/dea4aec full-state binding explicitly compatible after fresh newVMgate;old receipts are never rewritten.

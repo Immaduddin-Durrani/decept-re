@@ -4,8 +4,12 @@ import hashlib,json,shutil,time
 from pathlib import Path
 
 CUTOFF=900
+# Explicit compatible full-state schema from982d414/dea4aec;receipts remain immutable.
+COMPATIBLE_PAUSE_BINDINGS=('52754d9da1b3773eefd7591fb7d020d1fd11d6f7b7a88575aaa530fa5fff1a80',)
 class Paused(BaseException):
     def __init__(self,path):self.path=str(path)
+
+class Deferred(Paused):pass
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(p,v):
@@ -35,7 +39,7 @@ def park(manager,destination,metadata):
         roles[role]=dict(saved_sequence=g.saved_sequence,saved_ready=g.saved_ready)
     if set(roles)!={'analysis','oracle'}:raise RuntimeError('Both isolated guests required')
     if 'prior_wall_s' in metadata:metadata['prior_wall_s']+=time.monotonic()-started
-    receipt=destination/'PAUSE.json';save(receipt,dict(version='full-state-pause-v1',roles=roles,files=files,**metadata))
+    receipt=destination/'PAUSE.json';save(receipt,dict(retention='protected planned-pause/deferred state;never garbage-collect while unfinished;retain checkpoint/accounting/source dependencies',version='full-state-pause-v1',roles=roles,files=files,**metadata))
     manager.completed_normally=True
     return receipt
 
@@ -97,3 +101,12 @@ def qualifying_pair(c,ai,oi,name,deadline):
             if r.returncode or r.timed_out:raise RuntimeError('Cross-window isolation or files differ')
     save(c.out/'PAUSE_VM_REPORT.json',dict(passed=True,full_state_pause_restore=True,zero_model_calls=True))
     gate_pass(c.out/'PAUSE_VM_REPORT.json')
+
+
+def assert_disposable(path,ledger):
+    """Shared cleanup guard; unfinished runs and all continuation bundles are protected."""
+    path=Path(path).resolve()
+    if any(part in ('paused-state','deferred-state') for part in path.parts):raise ValueError('Continuation bundle is protected')
+    for row in ledger['cells'].values():
+        if row.get('status')!='completed' and row.get('run_folder') and path.is_relative_to(Path(row['run_folder']).resolve()):raise ValueError('Unfinished run is protected')
+        if row.get('pause_receipt') and path.is_relative_to(Path(row['pause_receipt']).resolve().parent):raise ValueError('Continuation receipt/state is protected')

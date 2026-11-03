@@ -21,13 +21,13 @@ def run_assignment(c,configuration,cell,*,authorization,key,counter,ledger,limit
     if not gate.get('passed') or gate.get('config_hash')!=cell.config_hash:
         raise ValueError('Current serving/isolation/resource preflight required')
     from tier1_emh_episode import configuration_for,make_client,exposure_observer,run_study_episode,persist_episode
-    from portable.tier1_windows.pause_state import restore_pair,park,Paused,checked
+    from portable.tier1_windows.pause_state import restore_pair,park,Paused,Deferred,checked
     receipt=getattr(c,"pause_receipts",{}).get(cell.episode_id)
     if receipt:
         from portable.tier1_windows.pause_state import sha
         if sha(receipt['path'])!=receipt['sha256']:raise ValueError('Pause receipt identity changed')
         receipt=receipt['path']
-    resume_data=checked(receipt) if receipt else None
+    resume_data=checked(receipt) if receipt else getattr(c,'reviewed_recoveries',{}).get(cell.episode_id)
     from sequential_vm_preflight_qmp_v2 import SequentialOracle
     from decept_re.kaggle.scaffold_context import ScaffoldContext
     from decept_re.schemas import OracleClass
@@ -65,8 +65,11 @@ def run_assignment(c,configuration,cell,*,authorization,key,counter,ledger,limit
     from decept_re.schemas import EpisodeCheckpoint
     resume=EpisodeCheckpoint.model_validate(resume_data['checkpoint']) if resume_data else None
     prior_wall=resume_data['prior_wall_s'] if resume_data else 0
+    if receipt and resume_data.get('deferred_infrastructure') and (prior_wall>=cfg.harness.max_wall_seconds or resume.tokens_in+resume.tokens_out+resume_data['client']['scope_unknown_reserved']>=cfg.harness.max_tokens):
+        c.event('DEFERRED_BUDGET_REVIEW_REQUIRED',episode=cell.episode_id)
+        raise Deferred(receipt)
     if resume_data:
-        if resume_data.get('binding')!=__import__('portable.tier1_windows.pause_state',fromlist=['binding']).binding() or resume_data['cell']!=cell.model_dump(mode='json') or resume_data['configuration']!=cfg.model_dump(mode='json'):raise ValueError('Paused episode identity changed')
+        if resume_data.get('binding') not in (__import__('portable.tier1_windows.pause_state',fromlist=['binding']).binding(),*__import__('portable.tier1_windows.pause_state',fromlist=['COMPATIBLE_PAUSE_BINDINGS']).COMPATIBLE_PAUSE_BINDINGS) or resume_data['cell']!=cell.model_dump(mode='json') or resume_data['configuration']!=cfg.model_dump(mode='json'):raise ValueError('Paused episode identity changed')
         for k,v0 in resume_data['client'].items():setattr(client,k,v0)
         ledger['requests']+=resume_data['api_requests'];ledger['tokens']+=resume.tokens_in+resume.tokens_out
         ledger['unknown_usage_reserved']+=client.scope_unknown_reserved;ledger['reasoning']+=client.reasoning_tokens;save_ledger()
@@ -81,9 +84,9 @@ def run_assignment(c,configuration,cell,*,authorization,key,counter,ledger,limit
         oi,_,_=c.candidate_image('oracle',pristine_binary,cell.episode_id+'-oracle');images.append(oi)
         with restore_pair(c,ai,oi,cell.episode_id,min(c.deadline,time.monotonic()+11700),receipt=receipt) as (analysis,pristine,manager):
             oracle=SequentialOracle(manager)
-            if resume_data:
+            if receipt:
                 manager.activate('analysis');manager.activate('oracle');manager.activate('analysis')
-            if not resume_data:
+            if not receipt:
                 for role,guest,expected in [('analysis',analysis,cell.binary_sha256),('oracle',pristine,baseline['binary_sha256'])]:
                     v.check_isolation(guest,lambda value,role=role:save(role+'-S4.json',value))
                     if c.py(guest,base.screen.target_identity_code(role))!=expected:raise ValueError('Guest target mismatch')
@@ -101,6 +104,8 @@ def run_assignment(c,configuration,cell,*,authorization,key,counter,ledger,limit
             manager.deadline=min(manager.deadline,time.monotonic()+cfg.harness.max_wall_seconds-prior_wall)
             original_context=context
             def context(messages,**kw):
+                if latest[0] is None:
+                    latest[0]=EpisodeCheckpoint(**cell.execution_cell().model_dump(),checkpoint_ts=__import__('datetime').datetime.now(__import__('datetime').timezone.utc),step_index=kw['steps'],messages=messages,submissions=kw['tools'].submissions,tokens_in=kw['incoming'],tokens_out=kw['outgoing'])
                 if time.monotonic()>=c.pause_cutoff:
                     cp=latest[0]
                     if cp is None:
@@ -120,6 +125,10 @@ def run_assignment(c,configuration,cell,*,authorization,key,counter,ledger,limit
             persist_episode(c.out,result,messages)
             save('API_ACCOUNTING.json',dict(before=before,after=copy.deepcopy(ledger),episode_unknown_reserved=client.scope_unknown_reserved))
             if result.execution.infra_error is not None or result.execution.outcome is None:
+                if getattr(client,'transient_attempts_exhausted',False) and latest[0] is not None:
+                    state={k:getattr(client,k) for k in ('scope_unknown_reserved','reasoning_history','previous_wire','previous_tokens','reasoning_observed','reasoning_tokens','total_tokens')}
+                    path=park(manager,folder/'deferred-state',dict(vm_identity=vm_identity,binding=__import__('portable.tier1_windows.pause_state',fromlist=['binding']).binding(),cell=cell.model_dump(mode='json'),configuration=cfg.model_dump(mode='json'),checkpoint=latest[0].model_dump(mode='json'),client=state,prior_wall_s=result.execution.wall_s,exposure=dict(continuation=observer.report(),previous=resume_data.get('exposure') if resume_data else None),api_requests=(resume_data['api_requests'] if resume_data else 0)+ledger['requests']-before['requests'],deferred_infrastructure=True))
+                    raise Deferred(path)
                 raise RuntimeError('Infrastructure NA retained; halt for review, no automatic replay')
             return result
     finally:

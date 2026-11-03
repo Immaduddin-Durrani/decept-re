@@ -81,14 +81,14 @@ def worker(hours, max_episodes, preflight_only, verify=False):
         raise SystemExit('The model/tier filters select no episodes')
     from portable.tier1_windows.milestones import ordered
     cells=ordered(cells)
-    paused_ids={eid for eid,row in ledger_state['cells'].items() if row.get('status')=='paused'}
+    paused_ids={eid for eid,row in ledger_state['cells'].items() if row.get('status') in ('paused','deferred_infrastructure')}
     cells.sort(key=lambda cell:cell.episode_id not in paused_ids)
     seconds = int(hours * 3600)
     auth = dict(authorized=True, kind='tier1-emh30x1-v1', config_hash=configuration['config_hash'],
                 assignment_ids=[c.episode_id for c in cells], output=str(out), seconds=seconds, requests=REQUESTS, tokens=TOKENS)
     auth.update(pause_policy='turn-boundary-full-state-v1',pause_cutoff_seconds=900,window_is_soft=True,emergency_finalization_grace_seconds=11730)
     save(out / 'AUTHORIZATION.json', auth)
-    save(out / 'TRANSPORT_AMENDMENT.json', dict(policy='transient-stream-max4-backoff120-v6', max_attempts=4, backoff_seconds=[30,60,120], single_key_backoff_seconds=[60,60,120], empty_stream_retries=True, credential_count=len(__import__('mistral_stream_probe').credentials()), budgets_reset=False))
+    save(out / 'TRANSPORT_AMENDMENT.json', dict(policy='transient-stream-max4-backoff120-v6', max_attempts=4, backoff_seconds=[30,60,120], single_key_backoff_seconds=[60,60,120], initial_output_seconds=dict(muse=240,super=180,mistral=180),defer_after_exhausted_transients=True,defer_until_next_window=True,empty_stream_retries=True, credential_count=len(__import__('mistral_stream_probe').credentials()), budgets_reset=False))
     run_plan = dict(configuration['runtime_vm_plan'], config=dict(budget_seconds=seconds, export_reserve_seconds=EXPORT_RESERVE))
     c = Tool600Campaign(SimpleNamespace(output=out, root=CODE_ROOT, inputs=ROOT), run_plan)
     launched = worker_started
@@ -99,8 +99,8 @@ def worker(hours, max_episodes, preflight_only, verify=False):
     c.stage_deadline = c.deadline
     c.thread = threading.Thread(target=c.heartbeat, daemon=True)
     c.thread.start()
-    c.pause_receipts={eid:dict(path=row['pause_receipt'],sha256=row['pause_receipt_sha256']) for eid,row in ledger_state['cells'].items() if row.get('status')=='paused'}
-    from portable.tier1_windows.pause_state import Paused
+    c.pause_receipts={eid:dict(path=row['pause_receipt'],sha256=row['pause_receipt_sha256']) for eid,row in ledger_state['cells'].items() if row.get('status') in ('paused','deferred_infrastructure')}
+    from portable.tier1_windows.pause_state import Paused,Deferred
     status_name, error, key, keys = 'failed', None, None, {}
     stop_reason, completed_now = None, 0
     try:
@@ -187,6 +187,11 @@ def worker(hours, max_episodes, preflight_only, verify=False):
             c.event('ASSIGNMENT_CLAIMED', episode=cell.episode_id, model=cell.model_id.split('/')[-1], program=cell.program_id)
             try:
                 result = runner(cell)
+            except Deferred as paused:
+                entry.update(status='deferred_infrastructure',pause_receipt=paused.path,pause_receipt_sha256=__import__('hashlib').sha256(Path(paused.path).read_bytes()).hexdigest(),deferred_window=RUN.name)
+                save(LEDGER,ledger_state)
+                c.event('EPISODE_DEFERRED',episode=cell.episode_id,until='next_window')
+                continue
             except Paused as paused:
                 entry.update(status='paused',pause_receipt=paused.path,pause_receipt_sha256=__import__('hashlib').sha256(Path(paused.path).read_bytes()).hexdigest())
                 save(LEDGER,ledger_state)
@@ -215,7 +220,7 @@ def worker(hours, max_episodes, preflight_only, verify=False):
             completed_now += 1
             c.event('ASSIGNMENT_COMPLETED', episode=cell.episode_id, outcome=e.outcome, steps=e.steps, termination=e.termination_reason)
         else:
-            stop_reason = 'campaign_complete'
+            stop_reason = 'deferred_until_next_window' if any(ledger_state['cells'][cell.episode_id]['status']=='deferred_infrastructure' for cell in cells) else 'campaign_complete'
         status_name = 'run_' + (stop_reason or 'running')
         if stop_reason == 'campaign_complete':
             status_name = 'campaign_complete'
