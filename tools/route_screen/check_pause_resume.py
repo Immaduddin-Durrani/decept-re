@@ -29,6 +29,21 @@ def require_gate():
     return d
 
 
+def publish_pointer(path,value,history):
+    """Atomically refresh a receipt pointer;never overwrite historical evidence."""
+    import json,tempfile
+    path=Path(path);history=Path(history)
+    if path.exists() and not history.exists():
+        with history.open('xb') as f:f.write(path.read_bytes())
+    temp=None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',dir=path.parent,prefix=path.name+'.',suffix='.tmp',delete=False) as f:
+            temp=Path(f.name);json.dump(value,f,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
+        os.replace(temp,path)
+    finally:
+        if temp is not None and temp.exists():temp.unlink()
+
+
 def worker(out):
     from portable.tier1_windows.vm_handoff import install
     install()
@@ -50,10 +65,10 @@ def worker(out):
         for image in list(c.image_paths):c.remove_image(image)
         cleanup=base.screen.guest_cleanup_report(None);write(out/'FINAL_CLEANUP.json',cleanup)
     if not report['passed'] or not cleanup['passed']:raise RuntimeError('VM gate or cleanup failed')
-    write(GATE,dict(passed=True,source_sha256=binding(),config_hash=cfg['config_hash'],report=str(out/'SINGLE_VM_PREFLIGHT.json'),
-        report_sha256=sha(out/'SINGLE_VM_PREFLIGHT.json'),completed_epoch=time.time(),model_calls=0))
+    publish_pointer(GATE,dict(passed=True,source_sha256=binding(),config_hash=cfg['config_hash'],report=str(out/'SINGLE_VM_PREFLIGHT.json'),
+        report_sha256=sha(out/'SINGLE_VM_PREFLIGHT.json'),completed_epoch=time.time(),model_calls=0),out/'PREVIOUS_PAUSE_HANDOFF_GATE.json')
     original=CAMPAIGN/'VM_HANDOFF_GATE.json'
-    original.write_text(__import__('json').dumps(dict(passed=True,source_sha256=hashlib.sha256((ROOT/'portable/tier1_windows/vm_handoff.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest(),config_hash=cfg['config_hash'],report=str(out/'SINGLE_VM_PREFLIGHT.json'),report_sha256=sha(out/'SINGLE_VM_PREFLIGHT.json'),completed_epoch=time.time(),model_calls=0),indent=2)+'\n')
+    publish_pointer(original,dict(passed=True,source_sha256=hashlib.sha256((ROOT/'portable/tier1_windows/vm_handoff.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest(),config_hash=cfg['config_hash'],report=str(out/'SINGLE_VM_PREFLIGHT.json'),report_sha256=sha(out/'SINGLE_VM_PREFLIGHT.json'),completed_epoch=time.time(),model_calls=0),out/'PREVIOUS_VM_HANDOFF_GATE.json')
     print('PASS: real VM isolation/scoring/full-state pause/resume gate. Zero model calls.',flush=True)
 
 

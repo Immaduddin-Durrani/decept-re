@@ -13188,3 +13188,14 @@ D-225 | 2026-11-04 | User/Codex | ACTIVE | related:D-224,D-220
   Regression simulates57sactivation and verifies one check gets full60s;68offline checks pass.
   Failed evidence/cleanup preserved;cleanup passed/no liveVM.92results/cp4/accounting unchanged;unlaunched
     recoveryplan code-only resealed with priorplan archived. No VM/API/probe/qualification launched by assistant.
+
+D-226 | 2026-11-04 | User/Codex | COMPLETE | related:D-225,D-224
+  User withdrew rollback request and authorized fixing without another longVMtest if passed evidence permits.
+  pause-20261104-024534 passed all isolation/scoring/full-state checks and cleanup;only publication failed:
+    write(GATE) used exclusive-create on existing PAUSE_HANDOFF_GATE.json. No VMtest failure occurred.
+  check_pause_resume.publish_pointer now archives prior pointer and atomically replaces it via fsynced temp.
+    Failed replacement keeps oldvalidpointer;fresh reports remain immutable. Shared behavior available to bothPCs.
+  Offline repair verified report/config/binding/hashes/cleanup,archived priorpointers and refreshed bothlocalVM
+    pointers using ORIGINAL completed_epoch. RECEIPT_PUBLICATION_REPAIR.json records zero newVM/APIcalls.
+  Deferral remains ENABLED;Muse240 remains ENABLED;no study settings/checkpoints/results/ledger changes.
+    Streaming qualification incomplete/expired and stillrequired;no VMrerun needed for this bookkeepingfix.
