@@ -309,3 +309,17 @@ It preserves28completions,17turns,35priorattempts,128919reportedtokens,
 368640unknownreserve and5974.032spriorwall;7turns remain. Older one-shot launchers
 must not be rerun. Hamza retains his own assignment/ledger/recovery and must review
 new sourcebindings and refresh qualification as required after pulling between windows.
+
+## Scoped HTTP500 retry (2026-11-03; D-218)
+
+Both Windows clients retry the exact NVIDIA inference-connection HTTP500 type/detail
+recorded in D-218. Other HTTP500 responses still halt. Same four-attempt ceiling,
+backoffs, timeouts and episode budgets. A reviewed continuation can carry an already
+spent attempt into the shared ceiling; the offset applies only to its first turn.
+Original-PC `resume_tier1_500_window.ps1 -Assignment <worker-01.json> -Hours 16`
+continues Muse f67ea3f6650fd862 from8turns (16left), preserving39completions,
+9priorrequests,47436reportedtokens,20480unknownreserve and506.797spriorwall.
+Its failedprimary request counts as attempt1; at most3additional attempts remain.
+No persistent workspace writes occurred;restore no files and replay no analysis.
+Original NA and resumed provenance remain. Hamza keeps his own ledger/assignment,
+pulls between windows and reconciles his recovery sourcebinding/qualification.

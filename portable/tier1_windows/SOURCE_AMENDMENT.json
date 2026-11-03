@@ -12,7 +12,7 @@
     "portable/tier1_windows/qualify.py": "7da1999eb6483ac12f4bbfe39f9118d4f70efed91478ee7a2ed3c7e8ddcace3b",
     "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
     "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
-    "portable/tier1_windows/retry_client.py": "28aa60252ca5803fd3d902bf760214997385349f98cf9aaa36235f887eecc266",
+    "portable/tier1_windows/retry_client.py": "7645f3513d7bdefc5bfe2d470a8ca81eff286971c577ac78fa5030dc648c0829",
     "portable/tier1_windows/runner.py": "c07e20e57ed8a1d0b4e2dcf4aadaba97c0f56998b35f46b130eae1856ee17c97",
     "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
     "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
@@ -46,5 +46,6 @@
   "policy": "max4;two keys P/B/P/B after30/60/120s;one key after60/60/120s;existing transient classes only;original budgets retained",
   "version": "portable-source-amendment-backoff120-v7",
   "vm_handoff_policy": "park600-no-replay-v1",
-  "instrumentation": "http-stage-timing-v1;grouped DNS/TCP/TLS,upload,header wait;no payload/headers/secrets logged"
+  "instrumentation": "http-stage-timing-v1;grouped DNS/TCP/TLS,upload,header wait;no payload/headers/secrets logged",
+  "http500_policy": "Retry exact provider inference-connection internal-server-error only;sharedmax4;original budgets"
 }

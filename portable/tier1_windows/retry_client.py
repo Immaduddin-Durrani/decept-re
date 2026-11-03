@@ -16,6 +16,14 @@ from portable.tier1_windows.transport_trace import open_request
 from tier1_emh_prepare import MODELS
 
 
+def is_inference_connection_500(failure):
+    if not isinstance(failure,dict) or failure.get('http_status')!=500:return False
+    validation=failure.get('validation')
+    return (isinstance(validation,dict)
+        and validation.get('type')=='urn:inference-connection:problem-details:internal-server-error'
+        and validation.get('detail')=='Inference connection error while making inference request')
+
+
 def is_empty_stream(report):
     return (isinstance(report,dict) and report.get('bytes')==0
             and report.get('done') is False and report.get('chunks')==[]
@@ -116,7 +124,10 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
                 raise ValueError('Primary credential required')
             started, reserved = clock(), self.scope_unknown_reserved
             try:
-                for index in range(4):
+                prior=getattr(self,"reviewed_prior_turn_attempts",0)
+                if not isinstance(prior,int) or not 0<=prior<4:raise ValueError("Invalid reviewed attempt carry-in")
+                self.reviewed_prior_turn_attempts=0
+                for index in range(prior,4):
                     used_backup = bool(backup) and index % 2 == 1
                     key = backup if used_backup else primary
                     self.key = key
@@ -138,6 +149,9 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
                         elif failure.get('empty_response') is True:
                             delay = (30,60,120)[index]
                             action = 'RETRY_AFTER_EMPTY_RESPONSE'
+                        elif is_inference_connection_500(failure):
+                            delay = (30,60,120)[index]
+                            action = 'RETRY_AFTER_INFERENCE_HTTP500'
                         elif failure.get('http_status') == 502:
                             delay = (30,60,120)[index]
                             action = 'RETRY_AFTER_HTTP502'
