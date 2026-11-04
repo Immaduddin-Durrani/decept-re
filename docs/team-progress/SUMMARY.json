@@ -1,12 +1,11 @@
 {
-  "generated_at": "2026-11-04T12:37:04.924787+00:00",
+  "generated_at": "2026-11-04T14:23:39.680302+00:00",
   "reported_counts": {
-    "completed": 142,
-    "pending": 756,
-    "interrupted_unknown": 1,
-    "infra_na": 1
+    "completed": 144,
+    "pending": 755,
+    "interrupted_unknown": 1
   },
-  "partial_with_saved_turns": 2,
+  "partial_with_saved_turns": 1,
   "expected_total": 900,
   "unreported_episodes": 0,
   "ownership_overlap": false,
@@ -572,15 +571,13 @@
       }
     },
     {
-      "saved_turns": {
-        "511b80b294596460": 8
-      },
-      "partial_with_saved_turns": 1,
+      "saved_turns": {},
+      "partial_with_saved_turns": 0,
       "worker": "worker-02",
       "assignment_sha256": "1938e7c17ba54b772c3f47f85e584e7007ab174835927379c5f8963c8bf19f3d",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-04T10:38:05.431236+00:00",
-      "ledger_sha256": "7b758bb833176072a6f50e763c4a64ea79e0b10594dcf076839298df9514c6e7",
+      "exported_at": "2026-11-04T14:23:39.606249+00:00",
+      "ledger_sha256": "98223bed3076451e814efd02a7a0601728e960f91cd4912d62c9b8d3d117f5bf",
       "states": {
         "2285ebd98a6365d3": "completed",
         "1918dcb3e83badbb": "completed",
@@ -648,8 +645,8 @@
         "c4992830844b2c69": "pending",
         "9ae44f31859447df": "pending",
         "64af6550da8f3e21": "pending",
-        "511b80b294596460": "infra_na",
-        "29184b4f8ca20eec": "pending",
+        "511b80b294596460": "completed",
+        "29184b4f8ca20eec": "completed",
         "4b17209a968d8aff": "pending",
         "468d6a39011cfcc9": "pending",
         "72aa7d6ffb98b1b0": "pending",
@@ -944,9 +941,8 @@
         "f9a90268137d7723": "pending"
       },
       "counts": {
-        "completed": 34,
-        "pending": 325,
-        "infra_na": 1
+        "completed": 36,
+        "pending": 324
       }
     }
   ],
