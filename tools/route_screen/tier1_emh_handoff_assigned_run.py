@@ -81,9 +81,11 @@ def worker(hours, max_episodes, preflight_only, verify=False):
     assignment = load(Path(os.environ['TIER1_ORIGINAL_ASSIGNMENT']))
     validate(assignment,[cell.model_dump(mode='json') for cell in cells])
     owned = set(assignment['owned_episode_ids'])
-    if assignment.get('owner') != 'Immad' or len(owned) != 540:
+    from portable.tier1_windows.team_allocation import guard_original
+    new_team=guard_original(assignment)
+    if assignment.get('owner') != 'Immad' or (len(owned) != 540 and not new_team):
         raise ValueError('Expected original-PC 540-episode ownership')
-    if owned != {cell.episode_id for cell in cells if cell.program_id in assignment['program_ids']}:
+    if not new_team and owned != {cell.episode_id for cell in cells if cell.program_id in assignment['program_ids']}:
         raise ValueError('Whole-program ownership differs')
     cells = [cell for cell in cells if cell.episode_id in owned]
     if not cells:

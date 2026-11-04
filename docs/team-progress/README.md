@@ -174,3 +174,59 @@ aggregate report is retained separately in
 It lists the36 verified completed IDs;the37th completion ID awaits Hamza's next
 ledger export. Do not invent that ID or overwrite verified per-episode states.
 Ownership and runtime ledgers remain unchanged.
+
+## Prepared three-worker50/15/35allocation (D-232)
+
+D-232 | 2026-11-04 | User/Codex | PREPARED-NOT-ACTIVE | related:D-214,D-219,D-222,D-231
+User adds a third Windows PC called5080runner and explicitly revises allocation
+to50/15/35:Immad450,Hamza135,5080runner315 of the unchanged900study episodes.
+The initial40/30/30 suggestion is superseded. Preserve coordinator first150IDs
+in the existing execution order plus all started work;Hamza originalfirst30 plus
+all completed/partial work. No completed episode needs a rerun;completed work
+counts toward the new owner's total. Keep all checkpoint/tool/file/submission,
+reported/unknown usage and elapsed-time state;never transfer unfinished work.
+
+Prepare versioned assignments under portable/tier1_windows/allocations/
+team-50-15-35-v1. Old assignments and MILESTONES.json remain unchanged while the
+current window runs. New assignment totals exactly450/135/315;per-tier totals
+150/45/105 and per-model totals150/45/105 respectively.900unique IDs,no overlap.
+135/315 are not whole30-episode programs;Hamza's protected prefix spans10programs.
+Allocate indivisible program-condition triplets (allthree models),preferring
+whole remaining programs where possible;12programs shared in current candidate.
+Allocation uses immutable IDs/capacity/progress preservation,not success outcomes.
+Record machine/key variation and shared-program hosting in the paper.
+
+Implement D-222 per-worker easy/medium/hard PROGRAM-BLOCK rotation inside fixed
+nested450/600/750/900 membership (15/20/25/30programs;5/5/5,7/7/6,8/8/9,10/10/10).
+Hamza's original30prefix remains a legacy ordering exception;completed IDs skipped.
+Do not claim milestone completion from raw combined counts alone. Study models,
+prompts,selected binaries,24turns,8192generation,20480context,1.1Mtokens,10800s,
+submissions,retries,stream cap,pause/defer policies all remain unchanged.
+
+Activation is deliberately blocked until BOTH old windows finish,fresh original
+ledger exports<=30min reconcile every completed/partial ID,and old-window retirement
+is explicitly acknowledged. Hamza snapshot20261104T173416Z verifies37completedIDs,
+including4b17209a968d8aff(Mistral,eval-emh-05,B-runtime-neutral),and checkpoint20
+for interrupted5e9b8c172023f457. All remain Hamza-owned. Rebuild candidate if newer
+work would transfer. ACTIVATE fails on stale/claimed/mismatched/unreconciled progress.
+
+Per-PC adoption runs under the existing supervisor lock,archives original ledger,
+changes ownership-binding metadata only,and preserves every cell entry/results.
+Old original assignment is rejected after adoption;portable old-binding checks
+also reject the retired assignment. No activewindow/ledger is modified now.
+New team_worker entry reuses existing scientific runtime;portable supervise gains
+an opt-in allowlisted child module with unchanged legacydefault. Original worker
+accepts450 only for registered,activated,adopted ownership;legacy540 path retained.
+New code is universal Windows and uses existing downloaded release assets/QEMU/
+Python environment;no bundled installers,VMimages,modelweights or new dependencies.
+
+5080runner setup/adoption/qualification/window commands and migration steps are
+in docs/team_50_15_35.md. Use own NVIDIA_KEY;backup optional. New entry requires
+valid local qualification and does not inherit an old one-window history waiver.
+Unreviewed interruptions still block instead of replaying/resetting episodes.
+New read-only team_allocation_progress.py exports/merges registered three-worker
+snapshots,never mixes old/new ownership. Shared ALLOCATION_50_15_35.json records
+prepared targets,protected IDs,known counts and blockers;legacy SUMMARY stays put.
+No assistant model/VM/qualification/study launch. New allocation not active yet.
+
+Full setup and migration commands: [team_50_15_35.md](../team_50_15_35.md).

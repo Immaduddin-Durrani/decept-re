@@ -1,0 +1,46 @@
+"""Opt-in three-worker Windows launcher;existing scientific runtime is reused."""
+import argparse,os,sys
+from pathlib import Path
+from .team_allocation import HOME,ROOT,ALLOCATION_ID,load,validate_assignment,require_activation
+
+def configure(assignment,original=False):
+ require_activation(assignment)
+ marker=load(ROOT/'data/team-allocation-local/ADOPTED.json')
+ if marker['assignment_sha256']!=assignment['assignment_sha256']:raise ValueError('Adopt this assignment on this PC first')
+ import portable.tier1_windows.milestones as scheduling
+ ranks={e:i for i,e in enumerate(assignment['episode_ids'])}
+ def ordered(cells):
+  if any(c.episode_id not in ranks for c in cells):raise ValueError('Ordering contains unowned episodes')
+  return sorted(cells,key=lambda c:ranks[c.episode_id])
+ scheduling.ordered=ordered
+ if original:
+  sys.path.insert(0,str(ROOT/'tools/route_screen'))
+  import tier1_emh_handoff_assigned_run as runner
+ else:
+  import portable.tier1_windows.runner as runner
+ return runner
+
+def main():
+ p=argparse.ArgumentParser();mode=p.add_mutually_exclusive_group(required=True);mode.add_argument('--run',action='store_true');mode.add_argument('--worker',action='store_true');p.add_argument('--assignment',type=Path);p.add_argument('--hours',type=float,default=12);p.add_argument('--confirm');p.add_argument('--original',action='store_true');a=p.parse_args()
+ path=a.assignment or Path(os.environ['TIER1_TEAM_ASSIGNMENT'])
+ assignment=validate_assignment(load(path));require_activation(assignment)
+ if not 4<=a.hours<=18:p.error('Hours4..18')
+ original=a.original or os.environ.get('TIER1_TEAM_ORIGINAL')=='1'
+ os.environ.update(TIER1_TEAM_ASSIGNMENT=str(path.resolve()),TIER1_TEAM_ORIGINAL='1' if original else '0',TIER1_ORIGINAL_ASSIGNMENT=str(path.resolve()),TIER1_WINDOWS_ASSIGNMENT=str(path.resolve()))
+ runner=configure(assignment,original)
+ if a.worker:return runner.worker(a.hours,None,False,False)
+ if a.confirm!=f'AUTHORIZE TEAM WINDOW {a.hours:.2f}H':p.error('Exact authorization required')
+ if original:
+  from portable.tier1_windows.pause_state import require_gate
+  require_gate()
+  from check_vm_handoff import require_gate
+  require_gate()
+  from tier1_emh_qualify import current_qualification
+  current_qualification(load(runner.FREEZE/'CONFIGURATION.json'))
+  return runner.supervise(a.hours,None,False,False,worker_entry=Path(__file__).resolve().parents[2]/'scripts/team_worker_entry.py')
+ from portable.tier1_windows.pause_state import require_gate
+ require_gate()
+ from portable.tier1_windows.qualify import require_gates
+ runner.CTX.verify();require_gates(runner.CTX)
+ return runner.supervise(a.hours,None,False,False,worker_module='portable.tier1_windows.team_worker')
+if __name__=='__main__':main()

@@ -32,6 +32,12 @@ import tier1_campaign_runtime as rt
 
 def ledger_load(rows):
     assignment=load(ASSIGNMENT)
+    from portable.tier1_windows.team_allocation import guard_retired
+    guard_retired(assignment)
+    if assignment.get('allocation_id'):
+        from portable.tier1_windows.team_allocation import require_activation
+        require_activation(assignment)
+        if os.environ.get('TIER1_TEAM_ASSIGNMENT')!=str(ASSIGNMENT.resolve()):raise ValueError('Use the team launcher for new ownership/order')
     from portable.tier1_windows.assignments import validate
     validate(assignment,rows)
     if assignment['config_hash']!=rows[0]['config_hash']:raise ValueError('Assignment belongs to another study')
@@ -255,7 +261,7 @@ def worker(hours, max_episodes, preflight_only, verify=False):
         raise RuntimeError(error or 'Worker failed; evidence preserved')
 
 
-def supervise(hours, max_episodes, preflight_only, verify=False, *, worker_entry=None):
+def supervise(hours, max_episodes, preflight_only, verify=False, *, worker_entry=None, worker_module="portable.tier1_windows.runner"):
     os.environ['EMH_RUN_NAME'] = RUN.name
     os.environ['TIER1_WINDOWS_ASSIGNMENT'] = str(ASSIGNMENT)
     base.dependencies(CODE_ROOT)
@@ -280,7 +286,8 @@ def supervise(hours, max_episodes, preflight_only, verify=False, *, worker_entry
                 env = dict(os.environ)
                 env.update(PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1', OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1',
                            MKL_NUM_THREADS='1', TOKENIZERS_PARALLELISM='false')
-                cmd = [sys.executable, '-B', '-u', '-m','portable.tier1_windows.runner','--worker','--hours',str(hours)]
+                if worker_module not in ('portable.tier1_windows.runner','portable.tier1_windows.team_worker'):raise ValueError('Unapproved worker entry')
+                cmd = [sys.executable, '-B', '-u', '-m',worker_module,'--worker','--hours',str(hours)]
                 if max_episodes is not None:
                     cmd += ['--max-episodes', str(max_episodes)]
                 if preflight_only:
