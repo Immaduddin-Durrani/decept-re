@@ -12,7 +12,7 @@
     "portable/tier1_windows/qualify.py": "f32b387271129f2e151d9ce2d0b7df60a4589cb698d0a02a585d257f0f4ac65e",
     "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
     "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
-    "portable/tier1_windows/retry_client.py": "ad8f05a0e21497699af6f14ee2bc955ee49ba33b660484e3fc905bf8a2003057",
+    "portable/tier1_windows/retry_client.py": "e106f9b3f670aa419e5f7bea49f22195a714a5f20122c4611f2d7c67e54a375c",
     "portable/tier1_windows/runner.py": "521b7aaec29a043808f1d92baa56c39285b1fe07058c91bf9df9698aed254d73",
     "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
     "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
@@ -46,7 +46,7 @@
     "scripts/setup_tier1_windows.ps1": "e933e44f95e28afbf3ac244ac77f4fba9734d7fec581be311315447514e339f5"
   },
   "policy": "max4;two keys P/B/P/B after30/60/120s;one key after60/60/120s;existing transient classes only;original budgets retained",
-  "version": "portable-source-amendment-stream4mib-v10",
+  "version": "portable-source-amendment-empty-repair-v11",
   "vm_handoff_policy": "park600-no-replay-v1",
   "instrumentation": "http-stage-timing-v1;grouped DNS/TCP/TLS,upload,header wait;no payload/headers/secrets logged",
   "http500_policy": "Retry exact provider inference-connection internal-server-error only;sharedmax4;original budgets",
@@ -63,5 +63,6 @@
     "52754d9da1b3773eefd7591fb7d020d1fd11d6f7b7a88575aaa530fa5fff1a80"
   ],
   "max_stream_response_bytes": 4194304,
-  "generation_token_limit": 8192
+  "generation_token_limit": 8192,
+  "empty_assistant_policy": "Wire-only omission of empty text-only assistant immediately before existing format repair;original checkpoint/response/usage retained;no placeholder/reasoning substitution;all limits unchanged"
 }

@@ -505,3 +505,53 @@ recorded. New launcher: scripts/resume_tier1_stream4_v2_window.ps1;Hours14 allow
 Existing explicit history waiver remains labeled;VM/integrity gates enforced.
 No assistant live qualification,VM,API or study launch. Shared4MiB/8192 unchanged;
 Hamza's shared VM/runner behavior and own recovery are unaffected by this hook fix.
+
+## Shared empty-final repair and saved-progress continuation (D-231)
+
+D-231 | 2026-11-04 | User/Codex | SHARED-EMPTY-FINAL-REPAIR
+Mistral episode548db7d2d980c528,eval-emh-02/medium/A-names-misleading stopped after
+turn15 consumed8192outputtokens (8191reported reasoning) with finish_reason=length
+and empty content. Checkpoint retained the empty assistant plus existing parser
+repair feedback. On the next call,the pinned Mistral tokenizer rejected the empty
+assistant before dispatch. This was a local format-recovery serialization bug,
+not timeout,memory failure,context-budget exhaustion or a provider rejection.
+
+Shared retry_client now omits only empty text-only assistant messages immediately
+before the existing fixed format-repair request ON THE WIRE. Original checkpoint,
+response,reasoning,usage and messages remain unchanged;no invented placeholder,
+summary,new instruction or reasoning-as-action. Adjacent user/tool text uses the
+existing serializer. A per-request format audit records omitted indices. Nonempty
+and unrelated messages remain unchanged. Allthree frozen models use this shared
+adapter on both PCs;preserve_reasoning modes are explicitly rejected for this
+omission rather than silently discarding preserved reasoning (final roster does
+not enable that mode). No limits change:24turns,8192generation,20480context,
+1.1Mcumulative,10800s,three submissions and existing repair/retry policies.
+
+Offline tests reproduce the original pinned-template failure and verify the real
+shared client can serialize the saved conversation and obtain a mocked valid
+repair. Actual harness continuation starts at15 and stops after nine more empty
+responses at24,charging every output token without replay. No extra turns or
+output reservation granted;no live model/VM/qualification launched by assistant.
+
+Reviewed original-PC recovery:mistral-empty-final-v1,resume turn16;108results and
+15turncheckpoint preserved. Retain119009input+34859output=153868reportedtokens,
+15priorAPIrequests,zero unknownreservation,zero submissions. Prior wallcharge3210s
+is a rounded-up conservative bound derived from saved first SCAFFOLD_CONTEXT and
+failed-worker elapsed,not a newly invented original execution receipt. Original
+logs retained. Restore seven exact completed heredocs (solve.py,solve2.py,solve3.py,
+dbg.py,mitm.py,z3test.py,bench.py) into a fresh isolated guest;do not execute/repair
+the scripts or replay commands. Old parked snapshot predates current checkpoint
+and is not claimed as exact RAM resume. Retain all unfinished VM/evidence files.
+New sealed plan/one-shot claim;used recovery seals/claims stay unchanged.
+
+Original-PC command: scripts/resume_tier1_empty_window.ps1 -Assignment existing
+worker-01.json -Hours12;confirmation RESUME ASSIGNED WINDOW 12.00H. Existing explicit
+history/freshness waiver remains labeled;older genuine receipt<=48h at launch,
+VM/freeze/ownership/integrity gates stay enforced. Hamza must use his own reviewed
+recovery and valid local gates,not this episode-specific original-PC launcher.
+
+Shared progress updated:worker-01=108completed,431pending,1interrupted(cp15);
+worker-02 latest published snapshot=34completed (not a live remote count). Merge
+reports all900owned episodeIDs with zero overlap;ownership540/360,assignments and
+milestones unchanged. JSON states explicitly enumerate which IDs are completed.
+New completed IDs since previous103-result snapshot: 26e09cb2fb9de764, 30db30069cc991f9, 5fd3782fd4bc3e76, ca0ddc2ad667f1b2, cb2ee531050ff610.

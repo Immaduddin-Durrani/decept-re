@@ -19,6 +19,19 @@ from tier1_emh_prepare import MODELS
 STREAM_BYTE_CAP = 4 * 1024 * 1024
 
 
+def repair_safe_messages(messages):
+    """Omit only empty text-only assistant turns immediately before existing repair feedback.
+
+    The checkpoint/response/usage remain unchanged. No placeholder or reasoning is
+    substituted. This wire-only omission lets the pinned template render feedback.
+    """
+    from high_protocol import REPAIR
+    omitted=[i for i,m in enumerate(messages[:-1])
+        if m.role=='assistant' and m.content=='' and not m.tool_calls
+        and messages[i+1].role=='user' and messages[i+1].content.startswith(REPAIR)]
+    return [m for i,m in enumerate(messages) if i not in omitted],omitted
+
+
 def initial_timeout(model_id):return 240 if model_id=='meta/muse-glimmer-30b' else 180
 
 def transient_failure(failure):
@@ -66,6 +79,13 @@ def raw_client_class():
     spec = importlib.util.spec_from_file_location('_emh_progress900_base', path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    original_conversation=module.conversation
+    current_empty_audit=lambda indices:None
+    def repair_conversation(messages):
+        fitted,omitted=repair_safe_messages(messages)
+        if omitted:current_empty_audit(omitted)
+        return original_conversation(fitted)
+    module.conversation=repair_conversation
     current_initial=180
     current_reader=read_stream
     module.read_stream = lambda response, *, deadline, event, save, name, stamp: audited_read_stream(
@@ -87,12 +107,20 @@ def raw_client_class():
     class Streamed(module.NimClient):
         def complete(self, *args, **kwargs):
             from decept_re.llm.local import ModelUnavailable
-            nonlocal current_save,current_initial,current_reader
+            nonlocal current_save,current_initial,current_reader,current_empty_audit
             current_initial=initial_timeout(getattr(getattr(self,'model',None),'model_id',None))
             current_reader=FunctionType(read_stream.__code__,dict(read_stream.__globals__,POLICY=dict(POLICY,first_token_seconds=current_initial,max_response_bytes=STREAM_BYTE_CAP)),closure=read_stream.__closure__)
             current_reader.__kwdefaults__=read_stream.__kwdefaults__
             reports=[]
             previous_save=self.save
+            def empty_audit(indices):
+                if (self.profile_options or {}).get('preserve_reasoning'):
+                    raise ValueError('Empty-assistant wire amendment does not authorize dropping preserved reasoning')
+                previous_save(f'format/{self.scope}-{self.sequence+1:03d}-empty-assistant-wire.json',
+                    dict(policy='omit-empty-assistant-before-existing-repair-v1',omitted_message_indices=indices,
+                         checkpoint_mutated=False,reasoning_used_as_action=False,budgets_unchanged=True))
+                self.event('EMPTY_ASSISTANT_WIRE_OMITTED',count=len(indices),checkpoint_mutated=False)
+            current_empty_audit=empty_audit
             current_save=lambda value:previous_save(getattr(self,"_trace_name","api/transport") ,value)
             def saved(name,value):
                 if name.endswith('-request.json'):
