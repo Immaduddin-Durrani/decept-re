@@ -946,5 +946,20 @@
       }
     }
   ],
-  "note": "Snapshot only; no synchronized lock or claim service. No ledger modified."
+  "note": "Snapshot only; no synchronized lock or claim service. No ledger modified.",
+  "newer_user_reported_status": {
+    "worker-02": {
+      "report_path": "docs/team-progress/reported/worker-02-20261104T215715-PKT.json",
+      "counts": {
+        "completed": 37,
+        "pending": 322,
+        "interrupted": 1,
+        "paused": 0,
+        "deferred": 0,
+        "in_progress": 0
+      },
+      "interrupted_episode_id": "5e9b8c172023f457",
+      "episode_id_verification": "36completed IDs verified in latest export;37th completion ID unknown;do not infer it or mark runtime work completed from this report"
+    }
+  }
 }
