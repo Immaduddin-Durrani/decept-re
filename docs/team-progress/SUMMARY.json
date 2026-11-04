@@ -1,11 +1,12 @@
 {
-  "generated_at": "2026-11-04T14:23:39.680302+00:00",
+  "generated_at": "2026-11-04T17:29:52.792278+00:00",
   "reported_counts": {
-    "completed": 144,
-    "pending": 755,
-    "interrupted_unknown": 1
+    "completed": 145,
+    "pending": 753,
+    "interrupted_unknown": 1,
+    "infra_na": 1
   },
-  "partial_with_saved_turns": 1,
+  "partial_with_saved_turns": 2,
   "expected_total": 900,
   "unreported_episodes": 0,
   "ownership_overlap": false,
@@ -571,13 +572,15 @@
       }
     },
     {
-      "saved_turns": {},
-      "partial_with_saved_turns": 0,
+      "saved_turns": {
+        "5e9b8c172023f457": 20
+      },
+      "partial_with_saved_turns": 1,
       "worker": "worker-02",
       "assignment_sha256": "1938e7c17ba54b772c3f47f85e584e7007ab174835927379c5f8963c8bf19f3d",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-04T14:23:39.606249+00:00",
-      "ledger_sha256": "98223bed3076451e814efd02a7a0601728e960f91cd4912d62c9b8d3d117f5bf",
+      "exported_at": "2026-11-04T17:29:52.719427+00:00",
+      "ledger_sha256": "faf6d6a32f71c5e278a961a69dcc38334f778f3ad4d4cb46f1383ab0373e00ff",
       "states": {
         "2285ebd98a6365d3": "completed",
         "1918dcb3e83badbb": "completed",
@@ -647,7 +650,7 @@
         "64af6550da8f3e21": "pending",
         "511b80b294596460": "completed",
         "29184b4f8ca20eec": "completed",
-        "4b17209a968d8aff": "pending",
+        "4b17209a968d8aff": "completed",
         "468d6a39011cfcc9": "pending",
         "72aa7d6ffb98b1b0": "pending",
         "df4c8d0d3c9ca8b6": "pending",
@@ -681,7 +684,7 @@
         "8db41d07616257fe": "pending",
         "e4a6a992c8b95eeb": "pending",
         "72982bb697dee4d0": "pending",
-        "5e9b8c172023f457": "pending",
+        "5e9b8c172023f457": "infra_na",
         "c02dff30b82d4f93": "pending",
         "4242d008f00828f0": "pending",
         "f0cc2e7c34a273ba": "pending",
@@ -941,25 +944,11 @@
         "f9a90268137d7723": "pending"
       },
       "counts": {
-        "completed": 36,
-        "pending": 324
+        "completed": 37,
+        "pending": 322,
+        "infra_na": 1
       }
     }
   ],
-  "note": "Snapshot only; no synchronized lock or claim service. No ledger modified.",
-  "newer_user_reported_status": {
-    "worker-02": {
-      "report_path": "docs/team-progress/reported/worker-02-20261104T215715-PKT.json",
-      "counts": {
-        "completed": 37,
-        "pending": 322,
-        "interrupted": 1,
-        "paused": 0,
-        "deferred": 0,
-        "in_progress": 0
-      },
-      "interrupted_episode_id": "5e9b8c172023f457",
-      "episode_id_verification": "36completed IDs verified in latest export;37th completion ID unknown;do not infer it or mark runtime work completed from this report"
-    }
-  }
+  "note": "Snapshot only; no synchronized lock or claim service. No ledger modified."
 }
