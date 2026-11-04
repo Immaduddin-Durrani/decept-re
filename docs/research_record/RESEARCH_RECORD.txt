@@ -13199,3 +13199,52 @@ D-226 | 2026-11-04 | User/Codex | COMPLETE | related:D-225,D-224
     pointers using ORIGINAL completed_epoch. RECEIPT_PUBLICATION_REPAIR.json records zero newVM/APIcalls.
   Deferral remains ENABLED;Muse240 remains ENABLED;no study settings/checkpoints/results/ledger changes.
     Streaming qualification incomplete/expired and stillrequired;no VMrerun needed for this bookkeepingfix.
+
+D-227 | 2026-11-04 | User/Codex | LOCAL-USER-COMMAND-READY | related:D-226,D-224
+  User asks to continue failed qualification at exactMuseprimaryhistory instead of redoing5passedprobes.
+  Add additive resume_tier1_qualification.py:offline-revalidate saved strictcommand/SSEdone/tokenizer/usage,
+    copy fresh passed evidence into newfolder,preserve originalfailure/ledger,then run only7remainingprobes.
+  Explicit --confirm-same-keys required;do not reuse after keychange. Source must be within1hour;retainoriginal
+    1hdeadline and earliest-evidence freshness across resumptions. No successfulcheck or sourcefile overwritten.
+  CarrypriorAPIusage/unknownreservations;requestcap=priorrequests+remainingchecks (13total for this case),
+    not a studybudget change. Finalreceipt requires all12genuine streamed successes and identity agreement.
+  Offline currentfixture verifies5reusablechecks;firstnewrequest Museprimaryhistory;no VM/API launch byassistant.
+  Local-only addition for requested command;not yet pushed.92results/recoverycode/VMgates unchanged.
+
+D-228 | 2026-11-04 | User/Codex | EXPLICIT-ONE-WINDOW-WAIVER | related:D-224,D-227
+  User explicitly requests7h saved-progress launch ignoring current history qualification pass/fail.
+  Add local resume_with_history_waiver.py/PS wrapper:requires explicitflag,keeps VM/freeze/recovery/ownership gates,
+    revalidates genuine priorall-model receipt+evidence hashes but permits48h age AT LAUNCH for this window.
+    This explicitly waives dailyqualification freshness too because lastsuccessful receipt is olderthan24h.
+  Never write a fake successfulqualification or alter originalreceipts. Authorization,preflight,summary andnew
+    expandedresults carry qualification_waiver/current_streaming_qualification_passed=false metadata.
+    Current history results remain failed/incomplete,including observedprimaryprintfready answer.
+  Parent and child use samewrapper;environmentflag stays inside that process tree;no persistentglobalpolicy change.
+  Preserve92completions/cp4/all accounting;Muse240/deferral unchanged. Offlinewaiver evidence/VMgate validated;
+    no assistantAPI/VM/studylaunch. Local-only amendment;report explicitly in analysis rather than pooling silently.
+
+D-229 | 2026-11-04 | User/Codex | SHARED-STREAM4MIB | related:D-224,D-228
+
+Shared streaming guard amendment (2026-11-04; D-229)
+The shared Windows adapter now accepts up to 4 MiB (4,194,304 bytes) of raw SSE
+per request for all three models on both PCs. This includes JSON framing and
+reasoning fragments; it is separate from the unchanged 8192 generation-token
+limit. The original frozen reader remains intact; each shared client uses a
+private policy override. Token/context/turn/time/retry/defer settings are unchanged.
+Streams exceeding 4 MiB still halt for review; partial commands never execute.
+
+Original-PC recovery super-stream4-v1: cb2ee531050ff610, Super, eval-emh-02,
+medium/H_nm. Preserve 103 completed results and six completed turns; resume turn7
+with 18 turns left. Keep 42,362 reported tokens, 20,480 unknown-token reservation,
+seven prior API requests and 990.532s consumed episode time. Restore only exact
+solve.py bytes written by completed turn4; do not rerun the timed-out solver or
+other analysis commands. Fresh-guest continuation is flagged, not exact RAM resume.
+The failed 1MiB stream and all original evidence remain immutable and retained.
+
+Use scripts/resume_tier1_stream4_window.ps1 -Hours7 for this reviewed original-PC
+continuation. It retains the user's explicit current-history/freshness waiver,
+older genuine receipt validation (48h at launch), and all VM/integrity gates.
+No new qualification pass is claimed. Hamza receives the same 4MiB client policy
+when pulling main; his own assignment/checkpoint/recovery and qualification gates
+remain local and must not use Immad's episode-specific recovery. Existing running
+processes are unchanged; adopt between windows. No assistant live runs launched.

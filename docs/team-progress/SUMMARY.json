@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-03T21:34:07.443972+00:00",
+  "generated_at": "2026-11-04T04:49:40.251095+00:00",
   "reported_counts": {
-    "completed": 112,
-    "pending": 786,
+    "completed": 123,
+    "pending": 775,
     "infra_na": 1,
     "paused": 1
   },
@@ -15,14 +15,14 @@
   "workers": [
     {
       "saved_turns": {
-        "8233df972dde5326": 4
+        "cb2ee531050ff610": 6
       },
       "partial_with_saved_turns": 1,
       "worker": "worker-01",
       "assignment_sha256": "5905b19f903f0a760f218ebbb4ef87596c1557d40fa98b88614a59a8ed38ad70",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-03T21:28:35.093738+00:00",
-      "ledger_sha256": "46a7362a7266359daeffe7dbaa7d13f833846347f5d86d7ffaf32111fb3dbb6d",
+      "exported_at": "2026-11-04T04:48:51.989921+00:00",
+      "ledger_sha256": "3722c66b82b13a91cf2d37e7609e7ff060a264b0437068affcd7274a042b2aa8",
       "states": {
         "0ad2436afd4c4a66": "completed",
         "e2e71c898ddc51c4": "completed",
@@ -72,7 +72,7 @@
         "ebbde2ade226d4f6": "pending",
         "b508d86c3ceaf141": "pending",
         "d4b28104cefc77c1": "pending",
-        "cb2ee531050ff610": "pending",
+        "cb2ee531050ff610": "infra_na",
         "5fd3782fd4bc3e76": "pending",
         "30db30069cc991f9": "pending",
         "f3aa598d5e1b24ee": "pending",
@@ -355,8 +355,8 @@
         "3494fe016739560d": "pending",
         "a4e6f940e811b505": "pending",
         "86af682d2dad256d": "completed",
-        "8233df972dde5326": "infra_na",
-        "27f58e18459c74e9": "pending",
+        "8233df972dde5326": "completed",
+        "27f58e18459c74e9": "completed",
         "b89ec46d672c740b": "pending",
         "3b3c73cc05629f83": "pending",
         "d534f785a8885f9f": "pending",
@@ -408,9 +408,9 @@
         "8125adce1ec55f1a": "pending",
         "44ff2cd90d1dac07": "pending",
         "693102745b19dcfd": "pending",
-        "21160da73759ac09": "pending",
-        "c7b8d3e1c6fe7e87": "pending",
-        "382d071a1d827fbe": "pending",
+        "21160da73759ac09": "completed",
+        "c7b8d3e1c6fe7e87": "completed",
+        "382d071a1d827fbe": "completed",
         "8dd88353228e4cff": "pending",
         "4b8bea1187de4c90": "pending",
         "e4fc6007402e7d97": "pending",
@@ -462,9 +462,9 @@
         "bd35054fd5580f8e": "pending",
         "3ed7a36b8684cc95": "pending",
         "8289f5b190b3a912": "pending",
-        "f4219a9136c300eb": "pending",
-        "181ad3f30192172c": "pending",
-        "c702b4d4dee035ba": "pending",
+        "f4219a9136c300eb": "completed",
+        "181ad3f30192172c": "completed",
+        "c702b4d4dee035ba": "completed",
         "87adaaf112305774": "pending",
         "263a07a02dd74259": "pending",
         "8493b3b0b0b440c2": "pending",
@@ -516,9 +516,9 @@
         "73d3c4d862e71c3b": "pending",
         "6566ef53ee1e83b7": "pending",
         "b77e4c7671d40bab": "pending",
-        "d70bcbd7b47a4031": "pending",
-        "0fa93916421b585b": "pending",
-        "1fcacc54cc06eb70": "pending",
+        "d70bcbd7b47a4031": "completed",
+        "0fa93916421b585b": "completed",
+        "1fcacc54cc06eb70": "completed",
         "205f39f1683d4e08": "pending",
         "46bff2eff83687da": "pending",
         "23b00cf5840db415": "pending",
@@ -566,8 +566,8 @@
         "fde33a07628b185e": "pending"
       },
       "counts": {
-        "completed": 92,
-        "pending": 447,
+        "completed": 103,
+        "pending": 436,
         "infra_na": 1
       }
     },

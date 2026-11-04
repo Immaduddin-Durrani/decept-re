@@ -16,6 +16,9 @@ from portable.tier1_windows.transport_trace import open_request
 from tier1_emh_prepare import MODELS
 
 
+STREAM_BYTE_CAP = 4 * 1024 * 1024
+
+
 def initial_timeout(model_id):return 240 if model_id=='meta/muse-glimmer-30b' else 180
 
 def transient_failure(failure):
@@ -86,7 +89,7 @@ def raw_client_class():
             from decept_re.llm.local import ModelUnavailable
             nonlocal current_save,current_initial,current_reader
             current_initial=initial_timeout(getattr(getattr(self,'model',None),'model_id',None))
-            current_reader=FunctionType(read_stream.__code__,dict(read_stream.__globals__,POLICY=dict(POLICY,first_token_seconds=current_initial)),closure=read_stream.__closure__)
+            current_reader=FunctionType(read_stream.__code__,dict(read_stream.__globals__,POLICY=dict(POLICY,first_token_seconds=current_initial,max_response_bytes=STREAM_BYTE_CAP)),closure=read_stream.__closure__)
             current_reader.__kwdefaults__=read_stream.__kwdefaults__
             reports=[]
             previous_save=self.save

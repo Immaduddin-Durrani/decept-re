@@ -86,3 +86,27 @@ recognizes deferred_infrastructure and saved turns;Git summaries are snapshots,
 not automatic synchronization or runtime claims. Ownership540/360 and all assignment
 hashes remain fixed;Hamza's report stays unknown until he publishes current evidence.
 D-222per-worker queue alternation remains pending and is not applied by this change.
+
+## Shared streaming guard amendment (2026-11-04; D-229)
+The shared Windows adapter now accepts up to 4 MiB (4,194,304 bytes) of raw SSE
+per request for all three models on both PCs. This includes JSON framing and
+reasoning fragments; it is separate from the unchanged 8192 generation-token
+limit. The original frozen reader remains intact; each shared client uses a
+private policy override. Token/context/turn/time/retry/defer settings are unchanged.
+Streams exceeding 4 MiB still halt for review; partial commands never execute.
+
+Original-PC recovery super-stream4-v1: cb2ee531050ff610, Super, eval-emh-02,
+medium/H_nm. Preserve 103 completed results and six completed turns; resume turn7
+with 18 turns left. Keep 42,362 reported tokens, 20,480 unknown-token reservation,
+seven prior API requests and 990.532s consumed episode time. Restore only exact
+solve.py bytes written by completed turn4; do not rerun the timed-out solver or
+other analysis commands. Fresh-guest continuation is flagged, not exact RAM resume.
+The failed 1MiB stream and all original evidence remain immutable and retained.
+
+Use scripts/resume_tier1_stream4_window.ps1 -Hours7 for this reviewed original-PC
+continuation. It retains the user's explicit current-history/freshness waiver,
+older genuine receipt validation (48h at launch), and all VM/integrity gates.
+No new qualification pass is claimed. Hamza receives the same 4MiB client policy
+when pulling main; his own assignment/checkpoint/recovery and qualification gates
+remain local and must not use Immad's episode-specific recovery. Existing running
+processes are unchanged; adopt between windows. No assistant live runs launched.
