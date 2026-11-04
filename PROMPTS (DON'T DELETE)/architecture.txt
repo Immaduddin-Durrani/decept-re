@@ -21,7 +21,7 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
           entries are appended at the END of that file (below the reorganization
           banner), continuing the ID sequence 2026-10-31 (D-174): Step5 stalled on the normal key (150 s silent probe) but answered in 6 s on BACKUP_NVIDIA_KEY; at the user's request the Tier 1 runtime now sends Step5 requests (serving check and episodes) with BACKUP_NVIDIA_KEY; GLM and Nemotron keep NVIDIA_KEY. Only the credential changes (same endpoint, model, prompts, limits); redaction covers both keys. Slice 1 first launch was stopped by the user during serving checks before any assignment was claimed.
 2026-10-31 (D-175): after Step5 answered on the backup key, the user chose to restore the ORIGINAL frozen manifest order (mixed models per slice) via scripts/restore_tier1_original_order.ps1 (typed 'RESTORE ORIGINAL ORDER'); the Step5-last slice is kept as legacy2-slice-001 and Step5 keeps BACKUP_NVIDIA_KEY (D-174). Same 900 assignments, no outcome dependence. Also: a force-stopped worker leaves the request pacer in_flight; recovery archived in data/tier1-campaign/calibrated-v3/pacing-recovery/. Editing any pinned file under tools/route_screen/ (e.g. serving_validation.py) fails retained-evidence verification.
-(next: D-230, F-275, I-038).
+(next: D-231, F-276, I-038).
         docs/architecture_reorganization_20261030.md: source-to-destination index
           for every original line range, key-claim map and verification result.
       Rules 0.2-0.4 below mention Sec. 21-23: those logs now live in the record.
@@ -1588,6 +1588,25 @@ No new qualification pass is claimed. Hamza receives the same 4MiB client policy
 when pulling main; his own assignment/checkpoint/recovery and qualification gates
 remain local and must not use Immad's episode-specific recovery. Existing running
 processes are unchanged; adopt between windows. No assistant live runs launched.
+
+
+D-230 | 2026-11-04 | User/Codex | RESTORE-RPC-TIMER
+The first Super stream4 continuation stopped before its first model request: the
+workspace restore used Proxy.shell(timeout=60), which charged ~208s VM startup
+against that60s RPC allowance. This was a recovery-hook bug, unrelated to stream
+size, model latency or memory pressure. v2 explicitly activates analysis under
+the existing manager deadline, then gives the restore RPC up to60s within that
+deadline. No tool/episode timeout is increased. A regression simulates208s boot
+and confirms a full60s restore allowance.16 focused offline tests pass.
+Keep used v1 seal/claim/code and failed launch evidence immutable. New sealed
+super-stream4-v2 continues original cp6 with103results,18turns left,all original
+usage/time/unknown accounting,verified solve.py restoration and no command replay.
+Failed startup cleanup passed;no API folder,checkpoint,submission or tool result
+was produced. Original episode990.532s and failed startup213.094s remain separately
+recorded. New launcher: scripts/resume_tier1_stream4_v2_window.ps1;Hours14 allowed.
+Existing explicit history waiver remains labeled;VM/integrity gates enforced.
+No assistant live qualification,VM,API or study launch. Shared4MiB/8192 unchanged;
+Hamza's shared VM/runner behavior and own recovery are unaffected by this hook fix.
 
 24. FINAL SECTION - MANDATORY AI PROMPT (COPY-PASTE, DO NOT MODIFY)
 ---------------------------------------------------------------------

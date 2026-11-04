@@ -13248,3 +13248,21 @@ No new qualification pass is claimed. Hamza receives the same 4MiB client policy
 when pulling main; his own assignment/checkpoint/recovery and qualification gates
 remain local and must not use Immad's episode-specific recovery. Existing running
 processes are unchanged; adopt between windows. No assistant live runs launched.
+
+D-230 | 2026-11-04 | User/Codex | RESTORE-RPC-TIMER
+The first Super stream4 continuation stopped before its first model request: the
+workspace restore used Proxy.shell(timeout=60), which charged ~208s VM startup
+against that60s RPC allowance. This was a recovery-hook bug, unrelated to stream
+size, model latency or memory pressure. v2 explicitly activates analysis under
+the existing manager deadline, then gives the restore RPC up to60s within that
+deadline. No tool/episode timeout is increased. A regression simulates208s boot
+and confirms a full60s restore allowance.16 focused offline tests pass.
+Keep used v1 seal/claim/code and failed launch evidence immutable. New sealed
+super-stream4-v2 continues original cp6 with103results,18turns left,all original
+usage/time/unknown accounting,verified solve.py restoration and no command replay.
+Failed startup cleanup passed;no API folder,checkpoint,submission or tool result
+was produced. Original episode990.532s and failed startup213.094s remain separately
+recorded. New launcher: scripts/resume_tier1_stream4_v2_window.ps1;Hours14 allowed.
+Existing explicit history waiver remains labeled;VM/integrity gates enforced.
+No assistant live qualification,VM,API or study launch. Shared4MiB/8192 unchanged;
+Hamza's shared VM/runner behavior and own recovery are unaffected by this hook fix.
