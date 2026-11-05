@@ -297,3 +297,7 @@ retain their own validation requirements. No study budget or completed state cha
 Hamza original360assignment:86completed,273pending,1planned pause. Exact episodeIDs and saved turns:worker-02/20261105T163601Z-legacy360.json. All86completed result files and the paused full-state bundle were verified locally;assignment and ledger unchanged.
 
 Activated ownership remains450/135/315. Projected worker02:83completed/52pending. Three completedIDs and one pausedID from the newer Hamza ledger are currently allocated to worker03;see reported/worker-02-20261105T163601Z-allocation-reconciliation.json. Worker03 projection marks those3complete and1paused,retaining311baselinepending as dated evidence. These are source-evidence projections,not allocated-PC adoption/qualification receipts. Preserve Immad latest export unchanged. Reconcile the4IDs before assignment adoption/dispatch;never rerun completed work or lose the paused guest state. SUMMARY counts are dated evidence,not live remote progress. No assignments,launchers or runtime ledgers changed.
+
+## 5080 runner local progress (20261105T182222Z)
+
+Worker-03 local counts: {"claimed":1,"completed":33,"pending":281}. See [snapshot notes](WORKER03_STATUS.md) and [exact episode IDs](worker-03/20261105T182222Z-local-ledger.json). The four legacy-worker02 allocation conflicts remain flagged; shared SUMMARY combines dated source evidence without changing live ledgers. Worker-01/02 reports and timestamps are preserved.

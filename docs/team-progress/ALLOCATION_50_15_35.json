@@ -236,7 +236,9 @@
       "infra_na": 1
     },
     "worker-03": {
-      "pending": 315
+      "claimed": 1,
+      "completed": 33,
+      "pending": 281
     }
   },
   "hamza_verified_additional_completed_id": "4b17209a968d8aff",
@@ -247,7 +249,7 @@
   "local_adoption_status": {
     "worker-01": "adopted;122completed,1paused",
     "worker-02": "must pull activation and adopt;37completed,1infraNA retained",
-    "worker-03": "must pull activation,setup,qualify and adopt;315pending"
+    "worker-03": "Adopted locally;active14h reviewed cold continuation;see worker03 dated report;4legacy-worker02 allocation conflicts remain"
   },
   "next_original_window_hours": 24,
   "paused_original_episode": {
@@ -257,5 +259,7 @@
     "variant": "A-algorithm-neutral",
     "saved_turns": 19,
     "remaining_turns": 5
-  }
+  },
+  "worker03_latest_local_report": "docs/team-progress/worker-03/20261105T182222Z-local-ledger.json",
+  "worker03_reconciliation_required": true
 }
