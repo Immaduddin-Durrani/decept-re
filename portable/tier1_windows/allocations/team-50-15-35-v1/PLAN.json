@@ -1,6 +1,6 @@
 {
   "allocation_id": "team-50-15-35-v1",
-  "status": "prepared-not-active",
+  "status": "activated",
   "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
   "targets": {
     "worker-01": 450,
@@ -394,16 +394,5 @@
   },
   "latest_monitor_reported_hamza_completed": 37,
   "activation_requires": "Fresh stopped-window ledger exports from both original owners;preserve all nonpending IDs;explicit retirement acknowledgment;then per-PC adoption. Current assignments/window untouched.",
-  "source_immad_ledger_sha256": "49a37cf82a112180afada3e2f8a48390d8ad5765f811b01d29f5e71039353fcb",
-  "source_immad_counts": {
-    "pending": 784,
-    "completed": 115,
-    "claimed": 1
-  },
-  "verified_hamza_additional_completed_id": "4b17209a968d8aff",
-  "verified_hamza_checkpoint": {
-    "episode_id": "5e9b8c172023f457",
-    "saved_turns": 20,
-    "status": "infra_na"
-  }
+  "activation_record": "ACTIVATION.json"
 }

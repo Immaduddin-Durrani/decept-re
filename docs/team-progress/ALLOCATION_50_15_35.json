@@ -1,7 +1,6 @@
 {
   "allocation_id": "team-50-15-35-v1",
-  "status": "prepared-not-active",
-  "active_ownership_remains": "Legacy540/360 until existing windows finish and fresh progress reconciled",
+  "status": "activated",
   "targets": {
     "worker-01": {
       "owner": "Immad",
@@ -207,12 +206,7 @@
     900
   ],
   "ordering": "Per-worker easy/medium/hard program blocks within each fixed milestone increment;Hamza original30 prefix exception preserved;completed IDs skipped",
-  "activation_blockers": [
-    "Current original-PC window must finish before migration",
-    "Fresh stopped-window ledger exports from both existing PCs at activation;37 Hamza completed IDs now verified",
-    "Refresh candidate if any newer completed/partial episode falls outside its existing owner assignment",
-    "Explicit old-window retirement acknowledgment and local adoption before new workers start"
-  ],
+  "activation_blockers": [],
   "ownership_overlap": false,
   "study_settings_changed": false,
   "note": "Prepared allocation only;not a live status report or authority to replay results.",
@@ -232,9 +226,9 @@
   },
   "candidate_known_state_counts": {
     "worker-01": {
-      "completed": 115,
-      "pending": 334,
-      "claimed": 1
+      "completed": 122,
+      "pending": 327,
+      "paused": 1
     },
     "worker-02": {
       "completed": 37,
@@ -249,5 +243,19 @@
   "hamza_checkpoint": {
     "episode_id": "5e9b8c172023f457",
     "saved_turns": 20
+  },
+  "local_adoption_status": {
+    "worker-01": "adopted;122completed,1paused",
+    "worker-02": "must pull activation and adopt;37completed,1infraNA retained",
+    "worker-03": "must pull activation,setup,qualify and adopt;315pending"
+  },
+  "next_original_window_hours": 24,
+  "paused_original_episode": {
+    "episode_id": "9200d711cb3e2653",
+    "model": "meta/muse-glimmer-30b",
+    "program_id": "eval-emh-02",
+    "variant": "A-algorithm-neutral",
+    "saved_turns": 19,
+    "remaining_turns": 5
   }
 }

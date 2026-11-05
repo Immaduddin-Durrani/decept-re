@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('worker-01','worker-02','worker-03')][string]$Worker,[ValidateRange(4,18)][double]$Hours=12,[switch]$Original)
+param([Parameter(Mandatory=$true)][ValidateSet('worker-01','worker-02','worker-03')][string]$Worker,[ValidateRange(4,24)][double]$Hours=12,[switch]$Original)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $python=if($Original){Join-Path $projectRoot '.venv\Scripts\python.exe'}else{Join-Path $projectRoot 'data\portable-windows\venv\Scripts\python.exe'}

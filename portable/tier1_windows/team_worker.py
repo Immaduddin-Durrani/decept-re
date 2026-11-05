@@ -24,7 +24,7 @@ def main():
  p=argparse.ArgumentParser();mode=p.add_mutually_exclusive_group(required=True);mode.add_argument('--run',action='store_true');mode.add_argument('--worker',action='store_true');p.add_argument('--assignment',type=Path);p.add_argument('--hours',type=float,default=12);p.add_argument('--confirm');p.add_argument('--original',action='store_true');a=p.parse_args()
  path=a.assignment or Path(os.environ['TIER1_TEAM_ASSIGNMENT'])
  assignment=validate_assignment(load(path));require_activation(assignment)
- if not 4<=a.hours<=18:p.error('Hours4..18')
+ if not 4<=a.hours<=24:p.error('Hours4..24')
  original=a.original or os.environ.get('TIER1_TEAM_ORIGINAL')=='1'
  os.environ.update(TIER1_TEAM_ASSIGNMENT=str(path.resolve()),TIER1_TEAM_ORIGINAL='1' if original else '0',TIER1_ORIGINAL_ASSIGNMENT=str(path.resolve()),TIER1_WINDOWS_ASSIGNMENT=str(path.resolve()))
  runner=configure(assignment,original)

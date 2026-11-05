@@ -611,3 +611,37 @@ prepared targets,protected IDs,known counts and blockers;legacy SUMMARY stays pu
 No assistant model/VM/qualification/study launch. New allocation not active yet.
 
 Full setup and migration commands: [team_50_15_35.md](../../docs/team_50_15_35.md).
+
+## Activated allocation and24h windows (D-233)
+
+D-233 | 2026-11-05 | User/Codex | ACTIVE-50/15/35-24H | related:D-232,D-231
+Original window ended normally with planned_pause and verified cleanup:14new
+completions,122total. Muse9200d711cb3e2653/eval-emh-02/A-algorithm-neutral paused
+at19/24turns;five remain. Verified full analysis/oracle pause-bundle hashes and
+all122completed result hashes before adoption. No rerun,replay or reset needed.
+New completedIDs this window: 548db7d2d980c528, 491b3b9d8548b26a, 6add659d3fdbb8ea, 4ceb8b6154cd16bc, bc89ce8a0194ea7d, da7dd7dfbe47d437, fffe39c242ffdc78, 6766eea49a3b9951, cc7bdd9a2a936351, 074b444d9f17cf3f, 328d580ee30fbb47, 633cd0314328fb8f, 0a9c64ce2256b7ea, 253dd7cbd30499d1.
+
+User confirms Hamza stopped at37completed and held5e9b8c172023f457/cp20 with no
+further runs since verified20261104T173416Z export. Activation records explicit
+unchanged-worker02 attestation and original timestamp/hash;never fabricates a
+fresh export. Freshness exception is explicit and worker02-only,not a global
+qualification/ledger bypass. Existing export remains unchanged.
+Reconciled candidate with fresh122-result coordinator export;activated fixed
+450/135/315ownership and adoptedworker01 locally under lock. Original ledger
+archived;all cell entries,122results,cp19/pause bundle/accounting remain intact.
+Hamza37completed/97pending/1infraNA retained;5080runner315pending. Shared summary
+now159completed,739pending,1paused,1infraNA across900disjointIDs. Worker02counts
+are a labeled source-export projection,user-confirmed unchanged;worker03 is a
+labeled unstarted allocation baseline. Neither is a fresh remotePC adoption or
+qualification claim. Both must pull activation and adopt before new windows.
+
+User changes requested next window14h to24h. Team-only launcher supports4..24h;
+24turns/8192generation/context/cumulative/tool/submission/episode-time limits,
+request quotas,15min cutoff and safe overrun behavior remain unchanged. Child
+worker uses same24h duration. No VM/API/qualification/study launch byassistant.
+VM/isolation gates are expired(>24h),and current streamed qualification is not
+valid. User must refresh check_pause_resume and qualify_tier1_defer before
+run_tier1_team_window.ps1 -Worker worker-01 -Original -Hours24;confirmation
+AUTHORIZE TEAM WINDOW 24.00H. Existing single-window history waiver is not carried
+into this new team entry point. Resume valid pause first,skip122done,then new
+per-worker E/M/H milestone order. Old540/360 commands are now retired.

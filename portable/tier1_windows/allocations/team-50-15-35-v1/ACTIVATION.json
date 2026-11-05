@@ -1,0 +1,38 @@
+{
+  "allocation_id": "team-50-15-35-v1",
+  "assignments": {
+    "worker-01": "e668893adb68033ae308c4db6872158cff5b9bc6005393540b968962c1762157",
+    "worker-02": "f9a0e4f996b1c815a9aa1241da165844f025eec6eddea3f09a24d7f1e969fd9a",
+    "worker-03": "8f0e38ca8bfec80cdbe0dbb888a69f8c4356d0247c2757f40a98da8a1727e13d"
+  },
+  "source_exports": {
+    "worker-01": {
+      "path": "docs\\team-progress\\worker-01\\20261105-window-complete-122.json",
+      "sha256": "e1bcc0a8ce08e0d5301b595dce3b0ce0e7156a59a06117cfd3efaa96f276cb9f",
+      "counts": {
+        "completed": 122,
+        "pending": 417,
+        "paused": 1
+      }
+    },
+    "worker-02": {
+      "path": "docs\\team-progress\\worker-02\\20261104T173416Z.json",
+      "sha256": "daa1ae121ee044822e39fdc8e964e935f75dcda6296cecd99c55b85c7ff20241",
+      "counts": {
+        "completed": 37,
+        "pending": 322,
+        "infra_na": 1
+      }
+    }
+  },
+  "old_windows_stopped_and_retired_acknowledged": true,
+  "worker02_unchanged_attestation": {
+    "user_confirmed": true,
+    "confirmation": "Yes, stopped; no further runs",
+    "original_export_timestamp": "2026-11-04T17:34:16.620940+00:00",
+    "attested_epoch": 1793855815.2920763,
+    "original_export_not_modified": true
+  },
+  "activated_epoch": 1793855815.2920763,
+  "note": "No runtime launched;each oldPC must adopt locally before new ownership runs. Old Windows commands are retired on adoption."
+}

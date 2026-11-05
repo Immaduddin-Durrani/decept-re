@@ -58,9 +58,11 @@ def test_per_worker_program_block_rotation_inside_each_milestone():
             assert blocks==expected
 
 
-def test_candidate_not_executable_without_activation():
-    assert not (team.HOME/'ACTIVATION.json').exists()
-    with pytest.raises(FileNotFoundError):team.require_activation(team.load(team.HOME/'worker-03.json'))
+def test_candidate_not_executable_without_activation(tmp_path,monkeypatch):
+    assignment=team.load(team.HOME/'worker-03.json')
+    (tmp_path/'worker-03.json').write_text(json.dumps(assignment))
+    monkeypatch.setattr(team,'HOME',tmp_path)
+    with pytest.raises(FileNotFoundError):team.require_activation(assignment)
 
 
 def test_planning_deterministic_and_preserves_newer_completed_work():
@@ -114,3 +116,24 @@ def test_activation_rejects_unreconciled_new_hamza_completion(tmp_path,monkeypat
     monkeypatch.setattr(module,'ROOT',tmp_path);monkeypatch.setattr(module,'HOME',home);monkeypatch.setattr(module,'validate_assignment',lambda r:r)
     with pytest.raises(ValueError,match='would transfer'):module.activate(reports,'ACTIVATE 50 15 35 AFTER BOTH WINDOWS STOPPED')
     assert not (home/'ACTIVATION.json').exists()
+
+
+def test_team24h_supervisor_keeps_episode_budget(monkeypatch):
+    import sys
+    from portable.tier1_windows import team_worker as worker
+    from portable.tier1_windows import pause_state
+    import check_vm_handoff,tier1_emh_qualify
+    calls=[]
+    assignment=team.HOME/'worker-01.json'
+    runner=SimpleNamespace(FREEZE=team.ROOT/'data/tier1-freeze/emh30x1-v2',supervise=lambda hours,*a,**kw:calls.append((hours,kw)))
+    monkeypatch.setattr(worker,'configure',lambda *a:runner)
+    monkeypatch.setattr(pause_state,'require_gate',lambda:None)
+    monkeypatch.setattr(check_vm_handoff,'require_gate',lambda:None)
+    monkeypatch.setattr(tier1_emh_qualify,'current_qualification',lambda cfg:None)
+    for key in ['TIER1_TEAM_ASSIGNMENT','TIER1_TEAM_ORIGINAL','TIER1_ORIGINAL_ASSIGNMENT','TIER1_WINDOWS_ASSIGNMENT']:monkeypatch.setenv(key,'')
+    monkeypatch.setattr(sys,'argv',['team_worker','--run','--assignment',str(assignment),'--original','--hours','24','--confirm','AUTHORIZE TEAM WINDOW 24.00H'])
+    worker.main()
+    assert calls[0][0]==24 and calls[0][1]['worker_entry'].name=='team_worker_entry.py'
+    cfg=team.load(runner.FREEZE/'CONFIGURATION.json')
+    assert all(m['configuration_template']['harness']['max_steps']==24 for m in cfg['model_profiles'])
+    assert all(m['generation_tokens']==8192 for m in cfg['model_profiles'])
