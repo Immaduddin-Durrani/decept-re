@@ -301,3 +301,7 @@ Activated ownership remains450/135/315. Projected worker02:83completed/52pending
 ## 5080 runner local progress (20261105T182222Z)
 
 Worker-03 local counts: {"claimed":1,"completed":33,"pending":281}. See [snapshot notes](WORKER03_STATUS.md) and [exact episode IDs](worker-03/20261105T182222Z-local-ledger.json). The four legacy-worker02 allocation conflicts remain flagged; shared SUMMARY combines dated source evidence without changing live ledgers. Worker-01/02 reports and timestamps are preserved.
+
+## Progress publication: 2026-11-05T18:34:22.212197+00:00
+
+Worker01: {'completed': 154, 'pending': 295, 'claimed': 1}. Source: `docs/team-progress/worker-01/20261105-233421-live.json`. All episode IDs/statuses are enumerated in that export. Worker02 executed86completed and1paused on its legacy assignment;83of those completions map to its new135share. Worker03 local snapshot has33completed,1claimed;combined evidence adds3completed and1paused executed byworker02. These4IDs remain reconciliation-required;do not replay or dispatch them onworker03. SUMMARY retains provenance and conflict flags. OtherPC counts are dated snapshots,not live verification. Active run and ledgers unchanged.
