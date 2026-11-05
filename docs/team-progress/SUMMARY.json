@@ -1,11 +1,10 @@
 {
   "allocation_id": "team-50-15-35-v1",
-  "generated_at": "2026-11-05T05:19:14.646616+00:00",
+  "generated_at": "2026-11-05T16:36:01.618376+00:00",
   "reported_counts": {
-    "completed": 159,
-    "pending": 739,
-    "paused": 1,
-    "infra_na": 1
+    "completed": 208,
+    "pending": 690,
+    "paused": 2
   },
   "missing_workers": [],
   "unreported_episodes": 0,
@@ -484,7 +483,7 @@
       "worker": "worker-02",
       "assignment_sha256": "f9a0e4f996b1c815a9aa1241da165844f025eec6eddea3f09a24d7f1e969fd9a",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-04T17:34:16.620940+00:00",
+      "exported_at": "2026-11-05T16:36:01.540973+00:00",
       "states": {
         "2285ebd98a6365d3": "completed",
         "1918dcb3e83badbb": "completed",
@@ -516,9 +515,9 @@
         "9ec20f8438f2df1c": "pending",
         "7172032522397830": "pending",
         "cbaeac5234a020b5": "pending",
-        "931b6bd3ba80cced": "pending",
-        "e6666b3a4a497b20": "pending",
-        "15f445617a693ea5": "pending",
+        "931b6bd3ba80cced": "completed",
+        "e6666b3a4a497b20": "completed",
+        "15f445617a693ea5": "completed",
         "4847d15fa9ae5542": "completed",
         "0a2bdfa9a1194de4": "completed",
         "c88950dbc8d01109": "completed",
@@ -537,9 +536,9 @@
         "da6b4d12036493eb": "completed",
         "91d6e01436d555f0": "completed",
         "f44ec5c713fa2aad": "completed",
-        "5e9b8c172023f457": "infra_na",
-        "c02dff30b82d4f93": "pending",
-        "4242d008f00828f0": "pending",
+        "5e9b8c172023f457": "completed",
+        "c02dff30b82d4f93": "completed",
+        "4242d008f00828f0": "completed",
         "b2b1de8eb5608205": "pending",
         "60e54649ad151860": "pending",
         "fa4c2c2737977790": "pending",
@@ -548,22 +547,22 @@
         "145be9292b0098ed": "pending",
         "5af4c3dcf1dd87d3": "completed",
         "eef337602077ae09": "completed",
-        "771e4b54b93ce3fc": "pending",
-        "f49e848d6f0a53bd": "pending",
-        "fab158e3a0a7e2de": "pending",
-        "170860ab42868f42": "pending",
+        "771e4b54b93ce3fc": "completed",
+        "f49e848d6f0a53bd": "completed",
+        "fab158e3a0a7e2de": "completed",
+        "170860ab42868f42": "completed",
         "65363e46de4da438": "pending",
         "48c34cab1c81ae92": "pending",
         "1c90634875172004": "pending",
         "1a7c40489b68b8d5": "pending",
         "5499b6b0d6f879a3": "pending",
         "ed4fb03774f2b283": "pending",
-        "0545a6aba10d4e66": "pending",
-        "8c8d27608af09f14": "pending",
-        "2451853c20334018": "pending",
-        "a7d18975abfcf773": "pending",
-        "683f1cdbc6eeef67": "pending",
-        "ae8578a56ae95ead": "pending",
+        "0545a6aba10d4e66": "completed",
+        "8c8d27608af09f14": "completed",
+        "2451853c20334018": "completed",
+        "a7d18975abfcf773": "completed",
+        "683f1cdbc6eeef67": "completed",
+        "ae8578a56ae95ead": "completed",
         "b5f50746796c325a": "pending",
         "d73e689de5a8a3b9": "pending",
         "5305a0102f3cc19b": "pending",
@@ -573,72 +572,306 @@
         "988fc214fee6ad9b": "pending",
         "d8a44f10d0cbeb87": "pending",
         "e169c7702aafa9c2": "pending",
-        "bb696e7fb4395423": "pending",
-        "73a8391e211bc59a": "pending",
-        "bb795dc1c2387892": "pending",
-        "2f00587602fb1c46": "pending",
-        "d0d40ce87b8f69c0": "pending",
-        "68d6aa367b8182ff": "pending",
+        "bb696e7fb4395423": "completed",
+        "73a8391e211bc59a": "completed",
+        "bb795dc1c2387892": "completed",
+        "2f00587602fb1c46": "completed",
+        "d0d40ce87b8f69c0": "completed",
+        "68d6aa367b8182ff": "completed",
         "efc8265d1580033b": "pending",
         "a42ee5fb4887afd6": "pending",
         "7e45bad00f90771b": "pending",
-        "6f505b1dd544391d": "pending",
-        "0f57edef50ce1b89": "pending",
-        "bbea25f9c18538ad": "pending",
-        "0c7b00f29a5207a8": "pending",
-        "7acfc4b7a32387b4": "pending",
-        "f9503a1a4f5fbc99": "pending",
+        "6f505b1dd544391d": "completed",
+        "0f57edef50ce1b89": "completed",
+        "bbea25f9c18538ad": "completed",
+        "0c7b00f29a5207a8": "completed",
+        "7acfc4b7a32387b4": "completed",
+        "f9503a1a4f5fbc99": "completed",
         "4c87ebef5b14ba9f": "pending",
         "cc74e01d3b4f0520": "pending",
         "1a6cf270c1cf2d58": "pending",
-        "b717a13374f68396": "pending",
-        "dc2086deaa0d9a04": "pending",
-        "71140ac42d7774cf": "pending",
-        "ecef7d235e136186": "pending",
-        "a9fc4aaabf1aa4ea": "pending",
-        "9ac0d1b58696e476": "pending",
+        "b717a13374f68396": "completed",
+        "dc2086deaa0d9a04": "completed",
+        "71140ac42d7774cf": "completed",
+        "ecef7d235e136186": "completed",
+        "a9fc4aaabf1aa4ea": "completed",
+        "9ac0d1b58696e476": "completed",
         "1f6233206d357cd6": "pending",
         "10dd928aef97c495": "pending",
         "de694c17e67dc8d3": "pending",
         "dffce7c642203946": "pending",
         "8155565f0ef0eb33": "pending",
         "28f230b54a81f091": "pending",
-        "0c129275d0aeaa05": "pending",
-        "eb07f6069025fc52": "pending",
-        "271df6de1678c442": "pending",
-        "2fe2ab771b031d17": "pending",
-        "e6ed756321d5c10e": "pending",
-        "eec73c195eb70815": "pending",
+        "0c129275d0aeaa05": "completed",
+        "eb07f6069025fc52": "completed",
+        "271df6de1678c442": "completed",
+        "2fe2ab771b031d17": "completed",
+        "e6ed756321d5c10e": "completed",
+        "eec73c195eb70815": "completed",
         "74945f6ca1262bb5": "pending",
         "79d07a621889856e": "pending",
         "b339d7daad2545a4": "pending",
         "b31d8ab8e5fd4e3c": "pending",
         "ddd95f490c599dd9": "pending",
         "d0e8862c3f4c79ee": "pending",
-        "e1423c4a86d0bba3": "pending",
-        "0941bc7b5c0cea2c": "pending",
-        "262c2313ce17aafc": "pending",
-        "9aebe4b908322988": "pending",
-        "87e015e50cd6551f": "pending",
-        "68cd927f4f74c9af": "pending"
+        "e1423c4a86d0bba3": "completed",
+        "0941bc7b5c0cea2c": "completed",
+        "262c2313ce17aafc": "completed",
+        "9aebe4b908322988": "completed",
+        "87e015e50cd6551f": "completed",
+        "68cd927f4f74c9af": "completed"
       },
       "counts": {
-        "completed": 37,
-        "pending": 97,
-        "infra_na": 1
+        "completed": 83,
+        "pending": 52
       },
-      "saved_turns": {
-        "5e9b8c172023f457": 20
+      "saved_turns": {},
+      "status_basis": "Composite source-evidence projection into unchanged active ownership;not a local adoption or fresh allocated-worker ledger export",
+      "local_adoption_required": true,
+      "source_report": "docs/team-progress/worker-02/20261105T163601Z-legacy360.json",
+      "source_assignment_sha256": "1938e7c17ba54b772c3f47f85e584e7007ab174835927379c5f8963c8bf19f3d",
+      "source_ledger_sha256": "aeeca0846feaf11eb1a8e40cda029e1471fccda79ba808da9a485419e56627a4",
+      "previous_allocation_report_exported_at": "2026-11-04T17:34:16.620940+00:00",
+      "changed_states_from_worker02_evidence": {
+        "931b6bd3ba80cced": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "e6666b3a4a497b20": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "15f445617a693ea5": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "5e9b8c172023f457": {
+          "before": "infra_na",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "c02dff30b82d4f93": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "4242d008f00828f0": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "771e4b54b93ce3fc": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "f49e848d6f0a53bd": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "fab158e3a0a7e2de": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "170860ab42868f42": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "0545a6aba10d4e66": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "8c8d27608af09f14": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "2451853c20334018": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "a7d18975abfcf773": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "683f1cdbc6eeef67": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "ae8578a56ae95ead": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "bb696e7fb4395423": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "73a8391e211bc59a": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "bb795dc1c2387892": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "2f00587602fb1c46": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "d0d40ce87b8f69c0": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "68d6aa367b8182ff": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "6f505b1dd544391d": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "0f57edef50ce1b89": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "bbea25f9c18538ad": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "0c7b00f29a5207a8": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "7acfc4b7a32387b4": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "f9503a1a4f5fbc99": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "b717a13374f68396": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "dc2086deaa0d9a04": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "71140ac42d7774cf": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "ecef7d235e136186": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "a9fc4aaabf1aa4ea": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "9ac0d1b58696e476": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "0c129275d0aeaa05": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "eb07f6069025fc52": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "271df6de1678c442": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "2fe2ab771b031d17": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "e6ed756321d5c10e": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "eec73c195eb70815": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "e1423c4a86d0bba3": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "0941bc7b5c0cea2c": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "262c2313ce17aafc": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "9aebe4b908322988": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "87e015e50cd6551f": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "68cd927f4f74c9af": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        }
       },
-      "status_basis": "Verified source exports projected into activated ownership;user confirmed Hamza stopped/no further runs;not a fresh remote PC export",
-      "local_adoption_required": true
+      "reconciliation_required": false
     },
     {
       "allocation_id": "team-50-15-35-v1",
       "worker": "worker-03",
       "assignment_sha256": "8f0e38ca8bfec80cdbe0dbb888a69f8c4356d0247c2757f40a98da8a1727e13d",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": null,
+      "exported_at": "2026-11-05T16:36:01.540973+00:00",
       "states": {
         "9130c1b41126d087": "pending",
         "0be21093964f2797": "pending",
@@ -682,9 +915,9 @@
         "8aa33bc33c8ebfb0": "pending",
         "a3897577d7d3712d": "pending",
         "74f1af319c137daf": "pending",
-        "c4992830844b2c69": "pending",
-        "9ae44f31859447df": "pending",
-        "64af6550da8f3e21": "pending",
+        "c4992830844b2c69": "completed",
+        "9ae44f31859447df": "completed",
+        "64af6550da8f3e21": "completed",
         "468d6a39011cfcc9": "pending",
         "72aa7d6ffb98b1b0": "pending",
         "df4c8d0d3c9ca8b6": "pending",
@@ -718,7 +951,7 @@
         "490a6436d4ece6e6": "pending",
         "980db18b9f1fe617": "pending",
         "b2ca0736afd1b2dd": "pending",
-        "8db41d07616257fe": "pending",
+        "8db41d07616257fe": "paused",
         "e4a6a992c8b95eeb": "pending",
         "72982bb697dee4d0": "pending",
         "f0cc2e7c34a273ba": "pending",
@@ -957,17 +1190,52 @@
         "f9a90268137d7723": "pending"
       },
       "counts": {
-        "pending": 315
+        "pending": 311,
+        "completed": 3,
+        "paused": 1
       },
-      "saved_turns": {},
-      "status_basis": "Activation baseline;all transferred IDs verified previously pending;not a PC installation/qualification receipt",
-      "local_adoption_required": true
+      "saved_turns": {
+        "8db41d07616257fe": 0
+      },
+      "status_basis": "Composite source-evidence projection into unchanged active ownership;not a local adoption or fresh allocated-worker ledger export",
+      "local_adoption_required": true,
+      "source_report": "docs/team-progress/worker-02/20261105T163601Z-legacy360.json",
+      "source_assignment_sha256": "1938e7c17ba54b772c3f47f85e584e7007ab174835927379c5f8963c8bf19f3d",
+      "source_ledger_sha256": "aeeca0846feaf11eb1a8e40cda029e1471fccda79ba808da9a485419e56627a4",
+      "previous_allocation_report_exported_at": null,
+      "changed_states_from_worker02_evidence": {
+        "c4992830844b2c69": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "9ae44f31859447df": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "64af6550da8f3e21": {
+          "before": "pending",
+          "after": "completed",
+          "execution_source_worker": "worker-02"
+        },
+        "8db41d07616257fe": {
+          "before": "pending",
+          "after": "paused",
+          "execution_source_worker": "worker-02"
+        }
+      },
+      "reconciliation_required": true
     }
   ],
-  "note": "Activated50/15/35. Worker01 is an adopted local ledger export;worker02 is its verified unchanged source export projected into new ownership;worker03 is the unstarted activation baseline. RemotePC adoption/qualification is not claimed.",
-  "local_adoption_status": {
-    "worker-01": "adopted;122completed,1paused",
-    "worker-02": "must pull activation and adopt;37completed,1infraNA retained",
-    "worker-03": "must pull activation,setup,qualify and adopt;315pending"
+  "note": "Dated snapshots only;completed results never rerun;ownership unchanged. New worker02/03 projections include verified legacy worker02 evidence;not fresh remote adoption receipts. Four transferred IDs require allocation reconciliation.",
+  "reconciliation_required": true,
+  "reconciliation_report": "docs/team-progress/reported/worker-02-20261105T163601Z-allocation-reconciliation.json",
+  "source_execution_counts": {
+    "worker-02": {
+      "completed": 86,
+      "pending": 273,
+      "paused": 1
+    }
   }
 }

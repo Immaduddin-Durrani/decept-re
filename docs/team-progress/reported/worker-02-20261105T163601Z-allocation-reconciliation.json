@@ -1,0 +1,33 @@
+{
+  "allocation_id": "team-50-15-35-v1",
+  "observed_at": "2026-11-05T16:36:01.540973+00:00",
+  "execution_source_worker": "worker-02",
+  "source_assignment_adopted": false,
+  "source_report": "docs/team-progress/worker-02/20261105T163601Z-legacy360.json",
+  "source_counts": {
+    "completed": 86,
+    "pending": 273,
+    "paused": 1
+  },
+  "nonpending_outside_active_worker02": {
+    "c4992830844b2c69": {
+      "status": "completed",
+      "allocated_worker": "worker-03"
+    },
+    "9ae44f31859447df": {
+      "status": "completed",
+      "allocated_worker": "worker-03"
+    },
+    "64af6550da8f3e21": {
+      "status": "completed",
+      "allocated_worker": "worker-03"
+    },
+    "8db41d07616257fe": {
+      "status": "paused",
+      "allocated_worker": "worker-03"
+    }
+  },
+  "action_required": "Refresh/reconcile activated allocation before adoption or dispatch of these4IDs;preserve completed results and paused full-state evidence;never replay completed episodes",
+  "ownership_changed": false,
+  "runtime_ledger_changed": false
+}

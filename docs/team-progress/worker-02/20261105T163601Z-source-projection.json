@@ -1,0 +1,388 @@
+{
+  "allocation_id": "team-50-15-35-v1",
+  "worker": "worker-02",
+  "assignment_sha256": "f9a0e4f996b1c815a9aa1241da165844f025eec6eddea3f09a24d7f1e969fd9a",
+  "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
+  "exported_at": "2026-11-05T16:36:01.540973+00:00",
+  "states": {
+    "2285ebd98a6365d3": "completed",
+    "1918dcb3e83badbb": "completed",
+    "07502569ea7c4d26": "completed",
+    "7daebb6f44359c3d": "completed",
+    "88557eb7fb33571c": "completed",
+    "67f240cd364cc180": "completed",
+    "91e336fa090a4dd2": "completed",
+    "5d1ea66986ed5c95": "completed",
+    "2816da0a5234fc8d": "completed",
+    "617e0bd20e129249": "completed",
+    "afed4a4fad63db65": "completed",
+    "fb1b9ac90f150410": "completed",
+    "ebbde2ade226d4f6": "pending",
+    "b508d86c3ceaf141": "pending",
+    "d4b28104cefc77c1": "pending",
+    "e8c9186a6e25b122": "completed",
+    "25e74b5cfaf25fbb": "completed",
+    "bb08c04746bd8538": "completed",
+    "f74c3a0545f8b5e8": "completed",
+    "283ec7cf4f349aa0": "completed",
+    "a44fbd8e74f35b60": "completed",
+    "a55b2ff1ee6382a6": "completed",
+    "1c3096ff8cb94b9b": "completed",
+    "78ced12a9a543aa6": "pending",
+    "cf4e30fb1333602a": "completed",
+    "000bcabd27e37448": "completed",
+    "efd0a7aa174302e1": "completed",
+    "9ec20f8438f2df1c": "pending",
+    "7172032522397830": "pending",
+    "cbaeac5234a020b5": "pending",
+    "931b6bd3ba80cced": "completed",
+    "e6666b3a4a497b20": "completed",
+    "15f445617a693ea5": "completed",
+    "4847d15fa9ae5542": "completed",
+    "0a2bdfa9a1194de4": "completed",
+    "c88950dbc8d01109": "completed",
+    "013209bcf7b03751": "pending",
+    "439f9f504df52a9b": "pending",
+    "399afe3fea4220c6": "pending",
+    "3999335e56d45ac7": "completed",
+    "965647e482367eae": "completed",
+    "b27b452e19d5c5bd": "completed",
+    "511b80b294596460": "completed",
+    "29184b4f8ca20eec": "completed",
+    "4b17209a968d8aff": "completed",
+    "580660d911d89718": "pending",
+    "7a49f7d001fa1b58": "pending",
+    "c31d6911c9cb80a9": "pending",
+    "da6b4d12036493eb": "completed",
+    "91d6e01436d555f0": "completed",
+    "f44ec5c713fa2aad": "completed",
+    "5e9b8c172023f457": "completed",
+    "c02dff30b82d4f93": "completed",
+    "4242d008f00828f0": "completed",
+    "b2b1de8eb5608205": "pending",
+    "60e54649ad151860": "pending",
+    "fa4c2c2737977790": "pending",
+    "e6de182ea8d7ddb4": "pending",
+    "4f18a20e455d3313": "pending",
+    "145be9292b0098ed": "pending",
+    "5af4c3dcf1dd87d3": "completed",
+    "eef337602077ae09": "completed",
+    "771e4b54b93ce3fc": "completed",
+    "f49e848d6f0a53bd": "completed",
+    "fab158e3a0a7e2de": "completed",
+    "170860ab42868f42": "completed",
+    "65363e46de4da438": "pending",
+    "48c34cab1c81ae92": "pending",
+    "1c90634875172004": "pending",
+    "1a7c40489b68b8d5": "pending",
+    "5499b6b0d6f879a3": "pending",
+    "ed4fb03774f2b283": "pending",
+    "0545a6aba10d4e66": "completed",
+    "8c8d27608af09f14": "completed",
+    "2451853c20334018": "completed",
+    "a7d18975abfcf773": "completed",
+    "683f1cdbc6eeef67": "completed",
+    "ae8578a56ae95ead": "completed",
+    "b5f50746796c325a": "pending",
+    "d73e689de5a8a3b9": "pending",
+    "5305a0102f3cc19b": "pending",
+    "55b67cfbc7d4ad76": "pending",
+    "b6ce9345d9f98f3e": "pending",
+    "480b34bd27351d1f": "pending",
+    "988fc214fee6ad9b": "pending",
+    "d8a44f10d0cbeb87": "pending",
+    "e169c7702aafa9c2": "pending",
+    "bb696e7fb4395423": "completed",
+    "73a8391e211bc59a": "completed",
+    "bb795dc1c2387892": "completed",
+    "2f00587602fb1c46": "completed",
+    "d0d40ce87b8f69c0": "completed",
+    "68d6aa367b8182ff": "completed",
+    "efc8265d1580033b": "pending",
+    "a42ee5fb4887afd6": "pending",
+    "7e45bad00f90771b": "pending",
+    "6f505b1dd544391d": "completed",
+    "0f57edef50ce1b89": "completed",
+    "bbea25f9c18538ad": "completed",
+    "0c7b00f29a5207a8": "completed",
+    "7acfc4b7a32387b4": "completed",
+    "f9503a1a4f5fbc99": "completed",
+    "4c87ebef5b14ba9f": "pending",
+    "cc74e01d3b4f0520": "pending",
+    "1a6cf270c1cf2d58": "pending",
+    "b717a13374f68396": "completed",
+    "dc2086deaa0d9a04": "completed",
+    "71140ac42d7774cf": "completed",
+    "ecef7d235e136186": "completed",
+    "a9fc4aaabf1aa4ea": "completed",
+    "9ac0d1b58696e476": "completed",
+    "1f6233206d357cd6": "pending",
+    "10dd928aef97c495": "pending",
+    "de694c17e67dc8d3": "pending",
+    "dffce7c642203946": "pending",
+    "8155565f0ef0eb33": "pending",
+    "28f230b54a81f091": "pending",
+    "0c129275d0aeaa05": "completed",
+    "eb07f6069025fc52": "completed",
+    "271df6de1678c442": "completed",
+    "2fe2ab771b031d17": "completed",
+    "e6ed756321d5c10e": "completed",
+    "eec73c195eb70815": "completed",
+    "74945f6ca1262bb5": "pending",
+    "79d07a621889856e": "pending",
+    "b339d7daad2545a4": "pending",
+    "b31d8ab8e5fd4e3c": "pending",
+    "ddd95f490c599dd9": "pending",
+    "d0e8862c3f4c79ee": "pending",
+    "e1423c4a86d0bba3": "completed",
+    "0941bc7b5c0cea2c": "completed",
+    "262c2313ce17aafc": "completed",
+    "9aebe4b908322988": "completed",
+    "87e015e50cd6551f": "completed",
+    "68cd927f4f74c9af": "completed"
+  },
+  "counts": {
+    "completed": 83,
+    "pending": 52
+  },
+  "saved_turns": {},
+  "status_basis": "Composite source-evidence projection into unchanged active ownership;not a local adoption or fresh allocated-worker ledger export",
+  "local_adoption_required": true,
+  "source_report": "docs/team-progress/worker-02/20261105T163601Z-legacy360.json",
+  "source_assignment_sha256": "1938e7c17ba54b772c3f47f85e584e7007ab174835927379c5f8963c8bf19f3d",
+  "source_ledger_sha256": "aeeca0846feaf11eb1a8e40cda029e1471fccda79ba808da9a485419e56627a4",
+  "previous_allocation_report_exported_at": "2026-11-04T17:34:16.620940+00:00",
+  "changed_states_from_worker02_evidence": {
+    "931b6bd3ba80cced": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "e6666b3a4a497b20": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "15f445617a693ea5": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "5e9b8c172023f457": {
+      "before": "infra_na",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "c02dff30b82d4f93": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "4242d008f00828f0": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "771e4b54b93ce3fc": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "f49e848d6f0a53bd": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "fab158e3a0a7e2de": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "170860ab42868f42": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "0545a6aba10d4e66": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "8c8d27608af09f14": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "2451853c20334018": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "a7d18975abfcf773": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "683f1cdbc6eeef67": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "ae8578a56ae95ead": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "bb696e7fb4395423": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "73a8391e211bc59a": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "bb795dc1c2387892": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "2f00587602fb1c46": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "d0d40ce87b8f69c0": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "68d6aa367b8182ff": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "6f505b1dd544391d": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "0f57edef50ce1b89": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "bbea25f9c18538ad": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "0c7b00f29a5207a8": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "7acfc4b7a32387b4": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "f9503a1a4f5fbc99": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "b717a13374f68396": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "dc2086deaa0d9a04": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "71140ac42d7774cf": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "ecef7d235e136186": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "a9fc4aaabf1aa4ea": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "9ac0d1b58696e476": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "0c129275d0aeaa05": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "eb07f6069025fc52": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "271df6de1678c442": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "2fe2ab771b031d17": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "e6ed756321d5c10e": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "eec73c195eb70815": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "e1423c4a86d0bba3": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "0941bc7b5c0cea2c": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "262c2313ce17aafc": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "9aebe4b908322988": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "87e015e50cd6551f": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    },
+    "68cd927f4f74c9af": {
+      "before": "pending",
+      "after": "completed",
+      "execution_source_worker": "worker-02"
+    }
+  },
+  "reconciliation_required": false
+}

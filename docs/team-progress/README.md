@@ -290,3 +290,10 @@ require routine qualification reruns. Reuse selects the latest prior window and
 rejects failed/unfinished/unclean predecessors. Parent/child run folder is pinned
 through the inherited process environment. First-time PCs and material changes
 retain their own validation requirements. No study budget or completed state changes.
+
+
+## Verified Hamza ledger update (2026-11-05T16:36:01.540973+00:00)
+
+Hamza original360assignment:86completed,273pending,1planned pause. Exact episodeIDs and saved turns:worker-02/20261105T163601Z-legacy360.json. All86completed result files and the paused full-state bundle were verified locally;assignment and ledger unchanged.
+
+Activated ownership remains450/135/315. Projected worker02:83completed/52pending. Three completedIDs and one pausedID from the newer Hamza ledger are currently allocated to worker03;see reported/worker-02-20261105T163601Z-allocation-reconciliation.json. Worker03 projection marks those3complete and1paused,retaining311baselinepending as dated evidence. These are source-evidence projections,not allocated-PC adoption/qualification receipts. Preserve Immad latest export unchanged. Reconcile the4IDs before assignment adoption/dispatch;never rerun completed work or lose the paused guest state. SUMMARY counts are dated evidence,not live remote progress. No assignments,launchers or runtime ledgers changed.
