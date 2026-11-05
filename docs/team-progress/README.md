@@ -305,3 +305,7 @@ Worker-03 local counts: {"claimed":1,"completed":33,"pending":281}. See [snapsho
 ## Progress publication: 2026-11-05T18:34:22.212197+00:00
 
 Worker01: {'completed': 154, 'pending': 295, 'claimed': 1}. Source: `docs/team-progress/worker-01/20261105-233421-live.json`. All episode IDs/statuses are enumerated in that export. Worker02 executed86completed and1paused on its legacy assignment;83of those completions map to its new135share. Worker03 local snapshot has33completed,1claimed;combined evidence adds3completed and1paused executed byworker02. These4IDs remain reconciliation-required;do not replay or dispatch them onworker03. SUMMARY retains provenance and conflict flags. OtherPC counts are dated snapshots,not live verification. Active run and ledgers unchanged.
+
+## Duplicate attempt selection
+
+Use the [approved duplicate-attempt policy](DUPLICATE_ATTEMPT_POLICY.md): select the earliest valid, verifiable execution attempt regardless of outcome. If chronology cannot be established, use worker-01, then worker-03, then worker-02. Preserve all duplicate evidence, disclose uncertainty and exclusions, and keep registered dispatch ownership unchanged.
