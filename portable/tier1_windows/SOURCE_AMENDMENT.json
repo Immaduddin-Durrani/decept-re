@@ -12,7 +12,7 @@
     "portable/tier1_windows/qualify.py": "f32b387271129f2e151d9ce2d0b7df60a4589cb698d0a02a585d257f0f4ac65e",
     "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
     "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
-    "portable/tier1_windows/retry_client.py": "e106f9b3f670aa419e5f7bea49f22195a714a5f20122c4611f2d7c67e54a375c",
+    "portable/tier1_windows/retry_client.py": "4bd21cbde52c9c1d749493d038c1838e2d422f4abb4b4f444dc0c6c91a4d220a",
     "portable/tier1_windows/runner.py": "b485d693ca1543fbc2d8587fa5842b67e4af7008bac09535a9993a43b08d60d1",
     "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
     "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
@@ -26,16 +26,18 @@
     "portable/tier1_windows/pause_state.py": "f91b68cb5f6b724cb4e685843547aaa3dab61b2746659bc9639eac800983e2b3",
     "portable/tier1_windows/pause_runtime.py": "fd4fa419fac7c1df23d5f8e5e90bab249c79b14a1b7442cdb3c280af56afde08",
     "portable/tier1_windows/team_allocation.py": "634ad6dd4b94001c9c23c40a1a4cb91994e92cf2d8bd11cfb861cc5078713c41",
-    "portable/tier1_windows/team_worker.py": "0810f4d5b3378cbabbac1a4e833b97dfa7936a4adae029730f19e770e25c4afa",
+    "portable/tier1_windows/team_worker.py": "70a5e17c2c57ede727c0d224835fbf23942957676b55ecce1c65854b2457f376",
     "scripts/prepare_team_50_15_35.py": "09769964686fbe1e6723ce273197398df5ed98bfe03004d24d44e6a28a795c51",
     "scripts/adopt_team_allocation.py": "7b22678c1208c72944b26d7e090f8c4401af299cc8861c6d242bed7e5d4e6e2a",
-    "scripts/run_tier1_team_window.ps1": "7bcdc9d08a53cf72cf8709e2021935fab39600584f621543224e0c10e161f033",
+    "scripts/run_tier1_team_window.ps1": "756aea979d57cfbd4161945077bc90a033d1ee69a15c58ad512a671059f2da1b",
     "scripts/team_worker_entry.py": "ca345811a4d2770142cc6390e9c8946196b214fded4cd3064adfe18dc283b9d4",
     "scripts/team_allocation_progress.py": "163816467bdc6e73c322104f5c7d2230d806356f7d47018585edba458ae01069",
     "tools/route_screen/tier1_emh_handoff_assigned_run.py": "b9576e10ea62cfe3ca4e62b39bd4814e4bd4a20ca68a7a0c1bd304a54ba61742",
-    "portable/tier1_windows/reuse_verified_gates.py": "583979f43d7d0dd25b4c137ac85fbfead29067c1748b67c319f2ec3d88959ec2",
+    "portable/tier1_windows/reuse_verified_gates.py": "30df4f592f408e2cda842fc691305c1201c5a98c99bd4131e732186ea58252ec",
     "portable/tier1_windows/heartbeat_diagnostic.py": "5a280997f922fdfc3d97165631b6353f0e65cf8ab809e05b33b7c3be6f06d4df",
-    "scripts/release_verified_prestart.py": "55b91c8224799786bf127663ee47f612070faf9ac5ac2c84a5efd21c2fb2b052"
+    "scripts/release_verified_prestart.py": "55b91c8224799786bf127663ee47f612070faf9ac5ac2c84a5efd21c2fb2b052",
+    "tools/route_screen/tier1_remote_disconnect_recovery.py": "ed89938e8b83cbee0bf25a84839608f148a6249883b44d20d33cfd94c4c1a434",
+    "tools/route_screen/tier1_remote_disconnect_runtime.py": "90bfdb07c1746fc3e8f4dbac4257dd7f3bc36aed8647e30fe014f89c71940b9c"
   },
   "original_code_sha256": {
     "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
@@ -57,7 +59,7 @@
     "scripts/setup_tier1_windows.ps1": "e933e44f95e28afbf3ac244ac77f4fba9734d7fec581be311315447514e339f5"
   },
   "policy": "max4;two keys P/B/P/B after30/60/120s;one key after60/60/120s;existing transient classes only;original budgets retained",
-  "version": "portable-source-amendment-reviewed-prestart-v15",
+  "version": "portable-source-amendment-remote-disconnect-v16",
   "vm_handoff_policy": "park600-no-replay-v1",
   "instrumentation": "http-stage-timing-v1;grouped DNS/TCP/TLS,upload,header wait;no payload/headers/secrets logged",
   "http500_policy": "Retry exact provider inference-connection internal-server-error only;sharedmax4;original budgets",
@@ -79,5 +81,6 @@
   "team_allocation_policy": "Opt-in prepared50/15/35;activation requires stopped-window exports,then local adoption;legacy assignments unchanged until adoption;new queues rotate E/M/H within fixed milestones;all completed/partial work retained",
   "team_window_max_hours": 24,
   "team_activation_attestation": "Optional explicit coordinator confirmation that stopped worker02 has made no further runs;original export and timestamp retained,not refreshed or fabricated",
-  "verified_gate_reuse": "Explicit original-PC one-window freshness waiver after reviewed safe pause;historical hashes/config/source validated;no fresh qualification pass fabricated"
+  "verified_gate_reuse": "Explicit original-PC one-window freshness waiver after reviewed safe pause;historical hashes/config/source validated;no fresh qualification pass fabricated",
+  "remote_disconnect_policy": "Explicit RemoteDisconnected mapped to bounded transient;original four-attempt/backoff/defer/accounting unchanged;no broad ValueError retry"
 }

@@ -1,10 +1,11 @@
 {
   "allocation_id": "team-50-15-35-v1",
-  "generated_at": "2026-11-06T18:33:38.384771+00:00",
+  "generated_at": "2026-11-06T20:05:57.139438+00:00",
   "reported_counts": {
     "completed": 323,
     "pending": 573,
-    "paused": 3,
+    "infra_na": 1,
+    "paused": 2,
     "claimed": 1
   },
   "missing_workers": [],
@@ -12,12 +13,12 @@
   "ownership_overlap": false,
   "workers": [
     {
-      "worker": "worker-01",
       "allocation_id": "team-50-15-35-v1",
+      "worker": "worker-01",
       "assignment_sha256": "e668893adb68033ae308c4db6872158cff5b9bc6005393540b968962c1762157",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-06T18:33:38.384771+00:00",
-      "ledger_sha256": "ad043679c53d7252ae02b261e7b0d4d0ad0f097c6fcadafd4fe34fe227678075",
+      "exported_at": "2026-11-06T20:05:57.139438+00:00",
+      "ledger_sha256": "d477bcc88ef824ed90a7341984d2288864959d6fb3f2a3784b25c32cc5cda3ed",
       "states": {
         "0ad2436afd4c4a66": "completed",
         "e2e71c898ddc51c4": "completed",
@@ -71,7 +72,7 @@
         "c59dc1a8ead12aa6": "completed",
         "4a736451a2f478bb": "completed",
         "f37593e252ec60d7": "completed",
-        "636a0f259e48b147": "paused",
+        "636a0f259e48b147": "infra_na",
         "88f2c3fdc0751b9e": "pending",
         "05359ebd5b174123": "pending",
         "f52dee405952cf31": "pending",
@@ -473,7 +474,10 @@
       "counts": {
         "completed": 174,
         "pending": 275,
-        "paused": 1
+        "infra_na": 1
+      },
+      "saved_turns": {
+        "636a0f259e48b147": 23
       }
     },
     {
@@ -1087,5 +1091,6 @@
   },
   "source_execution_counts_scope": {
     "worker-02": "Current registered135 ownership;foreign source evidence remains separate"
-  }
+  },
+  "worker01_recovery_note": "174completed/275pending/1infraNA. Muse23savedturns;pendingturn24 request interrupted beforeheaders,internetoutage userreported. Reviewed continuation prepared,no run launched;finaleligibility unchanged."
 }

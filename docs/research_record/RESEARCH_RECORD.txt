@@ -13497,3 +13497,26 @@ Shared SUMMARY outcome coverage updated;worker03 retained35solved/12unsolved fro
 ## Finished12hwindow20261106-114241
 
 174completed(116solved,58unsolved);275pending,1paused.15newcompletions in window. Verified clean plannedpause. Muse636a0f259e48b147/eval-emh-15/B-messages-misleading savedturn5;fullstate hashes verified,remaining original budgets retained. Per-ID completed/pending states and solved/unsolved metadata:docs/team-progress/worker-01/20261106T183338Z-research-outcomes.json. Finaleligibility remains unadjudicated. Nextuserlaunch24huses new450share,reuses verified gates,resumes savedstatefirst,skips174done. No tests/probes/VMs/episodes/ledgerchanges.
+
+D-235 | 2026-11-07 | User/Codex | REVIEWED-REMOTE-DISCONNECT-CONTINUATION
+User reports internet outage caused Muse636a0f259e48b147 request20 RemoteDisconnected
+before response headers.23completed turns remain saved;failed request consumed no
+model turn. Resume same pending turn24,not turn25 or fromstart;one model turnleft.
+Carry outage attempt as1of4transport attempts,26totalpriorrequests,175315input+
+5661output=180976reportedtokens,61440unknownreservation,3543.923spriorwall.
+All174completed results pinned and unchanged. Preserve original failure/checkpoint,
+accounting/tool evidence,old VM snapshots and previous plannedpause bundles.
+Fresh isolated guest restores complete3192byte decompiled C from completed read;
+no analysis replay. Ghidra internal project/log not restored;freshguest limitation
+recorded in sealedplan and requires amendedanalysis. Shared adapter now recognizes
+exact RemoteDisconnected as transient with existing max4/backoff/defer policy;
+no broad malformed-response retry. Limits/prompts/models/binaries unchanged.
+24offline focused tests pass;sealedparent routing/gate validation requires no live
+API/VMchecks. New explicitoriginalPC -ReviewedDisconnect wrapper retains existing
+user-authorized historical-gate reuse with honest waivermetadata. OtherPCs use
+sharedretryfix but must prepare their own reviewed interrupted-state recovery.
+Command run_tier1_team_window.ps1 -Worker worker-01 -Original -Hours14
+-ReuseVerifiedGates -ReviewedDisconnect;confirmation AUTHORIZE TEAM WINDOW 14.00H.
+New claim prevents blind reuse of consumed recovery. No assistantstudylaunch.
+Progress174completed,275pending,1infraNA(cp23),not175done. UnfinishedinfraNA not
+counted unsolved. Internetoutage cause is userreported;logs establish disconnect.

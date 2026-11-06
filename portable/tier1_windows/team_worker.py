@@ -24,13 +24,18 @@ def configure(assignment,original=False):
  return runner
 
 def main():
- p=argparse.ArgumentParser();mode=p.add_mutually_exclusive_group(required=True);mode.add_argument('--run',action='store_true');mode.add_argument('--worker',action='store_true');p.add_argument('--assignment',type=Path);p.add_argument('--hours',type=float,default=12);p.add_argument('--confirm');p.add_argument('--original',action='store_true');p.add_argument('--reuse-verified-gates',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser();mode=p.add_mutually_exclusive_group(required=True);mode.add_argument('--run',action='store_true');mode.add_argument('--worker',action='store_true');p.add_argument('--assignment',type=Path);p.add_argument('--hours',type=float,default=12);p.add_argument('--confirm');p.add_argument('--original',action='store_true');p.add_argument('--reuse-verified-gates',action='store_true');p.add_argument('--reviewed-disconnect',action='store_true');a=p.parse_args()
  path=a.assignment or Path(os.environ['TIER1_TEAM_ASSIGNMENT'])
  assignment=validate_assignment(load(path));require_activation(assignment)
  if not 4<=a.hours<=24:p.error('Hours4..24')
  original=a.original or os.environ.get('TIER1_TEAM_ORIGINAL')=='1'
  os.environ.update(TIER1_TEAM_ASSIGNMENT=str(path.resolve()),TIER1_TEAM_ORIGINAL='1' if original else '0',TIER1_ORIGINAL_ASSIGNMENT=str(path.resolve()),TIER1_WINDOWS_ASSIGNMENT=str(path.resolve()))
  runner=configure(assignment,original)
+ recovery=a.reviewed_disconnect or (a.worker and os.environ.get('TIER1_REVIEWED_DISCONNECT')=='muse23-v1')
+ if recovery:
+  if not original:raise ValueError('OriginalPC reviewed continuation only')
+  from tier1_remote_disconnect_recovery import configure as recover
+  recover(runner);os.environ['TIER1_REVIEWED_DISCONNECT']='muse23-v1'
  reuse=a.reuse_verified_gates or (a.worker and os.environ.get('TIER1_REUSE_VERIFIED_GATES')=='explicit-safe-window')
  if reuse:
   if not original:raise ValueError('This reviewed reuse applies only to the originalPC;otherPCs need their own qualification')
@@ -46,6 +51,13 @@ def main():
   require_gate()
   from tier1_emh_qualify import current_qualification
   current_qualification(load(runner.FREEZE/'CONFIGURATION.json'))
+  if recovery:
+   from tier1_remote_disconnect_recovery import DEST,EPISODE
+   from tier1_campaign import exclusive_lock
+   with exclusive_lock(ROOT/'data/pilot-harder/capability-v1/ACTIVE.lock'):
+    if runner.base.screen.active_qemu():raise ValueError('Guest active;preserve it')
+    if load(runner.LEDGER)['cells'][EPISODE]['status'] not in ('completed','paused','deferred_infrastructure'):
+     with (DEST/'LAUNCH_CLAIM').open('x') as f:f.write('One reviewed continuation;preserve on failure.\n')
   return runner.supervise(a.hours,None,False,False,worker_entry=Path(__file__).resolve().parents[2]/'scripts/team_worker_entry.py')
  from portable.tier1_windows.pause_state import require_gate
  require_gate()

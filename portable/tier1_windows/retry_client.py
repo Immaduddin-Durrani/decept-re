@@ -35,7 +35,7 @@ def repair_safe_messages(messages):
 def initial_timeout(model_id):return 240 if model_id=='meta/muse-glimmer-30b' else 180
 
 def transient_failure(failure):
-    return isinstance(failure,dict) and (failure.get('http_status') in (404,502) or is_inference_connection_500(failure) or any(failure.get(k) is True for k in ('request_timeout','empty_response','incomplete_stream')))
+    return isinstance(failure,dict) and (failure.get('http_status') in (404,502) or is_inference_connection_500(failure) or any(failure.get(k) is True for k in ('request_timeout','empty_response','incomplete_stream','remote_disconnected')))
 
 
 def is_inference_connection_500(failure):
@@ -132,6 +132,9 @@ def raw_client_class():
             try:
                 return super().complete(*args,**kwargs)
             except ModelUnavailable:
+                if isinstance(self.last_failure,dict) and self.last_failure.get('error_type')=='RemoteDisconnected':
+                    self.last_failure=dict(self.last_failure,remote_disconnected=True)
+                    self.event('REMOTE_DISCONNECT_REJECTED',usage_unknown=True,partial_content_executable=False)
                 if reports and is_empty_stream(reports[-1]) and isinstance(self.last_failure,dict) and self.last_failure.get('error_type')=='ValueError':
                     self.last_failure=dict(self.last_failure,empty_response=True)
                     self.event('EMPTY_STREAM_REJECTED',usage_unknown=True)
@@ -188,7 +191,9 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
                         if index>=3 and transient_failure(failure):self.transient_attempts_exhausted=True
                         if not isinstance(failure, dict) or index >= 3:
                             raise
-                        if failure.get('incomplete_stream') is True:
+                        if failure.get('remote_disconnected') is True:
+                            delay=(30,60,120)[index];action='RETRY_AFTER_REMOTE_DISCONNECT'
+                        elif failure.get('incomplete_stream') is True:
                             delay = (30,60,120)[index]
                             action = 'RETRY_AFTER_INCOMPLETE_STREAM'
                         elif failure.get('empty_response') is True:
