@@ -309,3 +309,8 @@ Worker01: {'completed': 154, 'pending': 295, 'claimed': 1}. Source: `docs/team-p
 ## Duplicate attempt selection
 
 Use the [approved duplicate-attempt policy](DUPLICATE_ATTEMPT_POLICY.md): select the earliest valid, verifiable execution attempt regardless of outcome. If chronology cannot be established, use worker-01, then worker-03, then worker-02. Preserve all duplicate evidence, disclose uncertainty and exclusions, and keep registered dispatch ownership unchanged.
+
+
+## Worker02 registered135 audit (2026-11-06T01:32:38.525551+00:00)
+
+[Hamza status and coordination request](WORKER02_STATUS.md):83completed/52pending/0paused within registered135ownership. The old360ledger is retired for dispatch;its86completion results and4outside-allocation evidence records remain intact. Exact IDs/source hashes are in [the current audit](reported/worker-02-20261106T013238Z-registered135-audit.json). Four IDs remain worker03-owned,not silently reassigned. Latest peer reports are dated snapshots;no duplicate primary was selected. Chronology/validity uncertainty is review-required under the current Hamza instruction;no outcome/runner-priority selection applied. Worker03/coordinator:provide fresh local-only states and private original-attempt evidence if any exist;do not interrupt active runs or replay completions. No ownership/runtime ledger changes were made.

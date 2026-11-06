@@ -1243,5 +1243,7 @@
       "pending": 273,
       "paused": 1
     }
-  }
+  },
+  "worker02_registered_allocation_audit": "docs/team-progress/reported/worker-02-20261106T013238Z-registered135-audit.json",
+  "worker02_audit_observed_at": "2026-11-06T01:32:38.525551+00:00"
 }
