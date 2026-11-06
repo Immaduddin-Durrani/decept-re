@@ -336,3 +336,7 @@ Snapshot20261106T100649Z:167completed=114recordedsolved+53recordedunsolved;282pe
 ## Worker02 result-backed reporting (2026-11-06T17:22:46.394625+00:00)
 
 Registered135share:99completed,35pending,1paused. Saved original result records support68solved/31unsolved,with0invalid/missing completed records. All99final eligibility/duplicate decisions are unadjudicated. [Exact outcomes and model/difficulty/condition/program breakdowns](worker-02/20261106T172246Z-research-outcomes.json);[worker status](WORKER02_STATUS.md). Foreign3completed+1paused worker03-owned records remain a separate source appendix,not worker02 outcomes or local worker03 executions. Unknown data remain null;pending/paused/infra/interrupted states are never unsolved. Other workers' reports and timestamps are unchanged. No tests,probes,VMs,episodes,runtime integration,ledger changes,answers or transcripts published.
+
+## Finished12hwindow20261106-114241
+
+174completed(116solved,58unsolved);275pending,1paused.15newcompletions in window. Verified clean plannedpause. Muse636a0f259e48b147/eval-emh-15/B-messages-misleading savedturn5;fullstate hashes verified,remaining original budgets retained. Per-ID completed/pending states and solved/unsolved metadata:docs/team-progress/worker-01/20261106T183338Z-research-outcomes.json. Finaleligibility remains unadjudicated. Nextuserlaunch24huses new450share,reuses verified gates,resumes savedstatefirst,skips174done. No tests/probes/VMs/episodes/ledgerchanges.
