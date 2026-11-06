@@ -323,3 +323,7 @@ Use the [approved duplicate-attempt policy](DUPLICATE_ATTEMPT_POLICY.md): select
 ## Worker03 stopped-window progress (20261106T065101Z)
 
 Local41completed,273pending,1infraNA:72ac9135786436fd,checkpoint10. See [status](WORKER03_STATUS.md) and [exact IDs](worker-03/20261106T065101Z-local-ledger.json). Cleanup passed;diagnostic primary/backup probes passed later without changing study evidence. Preserve all budgets and review continuation before launch. Shared SUMMARY preserves peer snapshots and4legacy-worker02 reconciliation conflicts.
+
+## Mandatory research outcome reporting (2026-11-06)
+
+Follow [Research reporting rules v1](RESEARCH_REPORTING_RULES.md). Completed means finished,not solved. Publish result-backed solved/unsolved counts by model,tier,condition and program,plus per-ID outcome/turn/token/time/submission metadata and hashes. Keep infrastructure and unfinished states separate,peer outcomes unknown until exported,and final analysis eligibility distinct. Worker03 at 2026-11-06T10:01:58.3988749+00:00: 35 recorded solved,12 recorded unsolved from 47 completed records;see [outcome snapshot](worker-03/20261106T100157Z-research-outcomes.json). No historical result is lost or overwritten by this reporting addition.

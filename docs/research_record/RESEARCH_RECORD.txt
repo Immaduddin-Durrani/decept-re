@@ -13426,3 +13426,21 @@ retain their own validation requirements. No study budget or completed state cha
 2026-11-06 window20261105-103222 stopped:159completed(37new),290pending,1interrupted_unknown(db84e5303e16f0f9). Cleanup passed. c.need(900) rejected before episode folder/API/tool creation after heartbeat stopped updating. Not a planned pause;review required before relaunch. All159results retained;no study launch or ledger reset. Shared per-ID export:worker-01/20261106-stopped159.json.
 
 2026-11-06 reviewed prestart recovery:159completed,290pending,1untouched interrupted assignment. Original supervisor still holds ACTIVE.lock;no ledger change made byassistant. Stop stale original launcher withCtrl+C,then run scripts/release_verified_prestart.py under lock;it verifies159results,cleanup,and no episode folder before releasing exactlydb84e5303e16f0f9. Then pending291. team launch -Hours12 -ReuseVerifiedGates accepts this explicit evidence-backed failure review. New heartbeat diagnostics preserve originalstopbehavior and record errorclass/errno without exceptiontext. No qualification,VM orAPI launch.
+
+2026-11-06 | REPORTING-OUTCOMES-v1 | Coordinator-approved mandatory rule
+Execution progress and scientific outcomes must be separate:completed is not solved.
+Every worker publishes per-ID states plus result-backed recorded solved/unsolved,
+termination,turns,tokens,wall time,submission oracle labels,model,tier,condition,
+result/source hashes and recovery/protocol/qualification-waiver disclosures.
+Infrastructure/unfinished/unknown states are not unsolved. Missing peer outcomes
+are unknown,not zero. Final primary eligibility/duplicate adjudication stays
+separate;report eligible denominators and exclusions,never allowned as solve rate.
+Preserve every result/checkpoint/accounting/continuation dependency;no replay or
+status reset. Formatting omissions do not imply underlying result loss.
+Rule:docs/team-progress/RESEARCH_REPORTING_RULES.md.
+Worker03 snapshot 2026-11-06T10:01:58.3988749+00:00:47 completed,35 recordedsolved,
+12 recordedunsolved;1 claimed,267 pending.
+Allcompleted identities/oracle-label consistency checked locally;outcome metadata
+retains turns/time/tokens/hashes. Final primary eligibility not adjudicated.
+Exact IDs and breakdowns:docs/team-progress/worker-03/20261106T100157Z-research-outcomes.json.
+No VM/API calls,runtime changes or private evidence publication.

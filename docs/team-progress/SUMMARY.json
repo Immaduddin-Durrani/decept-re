@@ -1,12 +1,12 @@
 {
   "allocation_id": "team-50-15-35-v1",
-  "generated_at": "2026-11-06T06:51:01.6182205+00:00",
+  "generated_at": "2026-11-06T10:01:58.3988749+00:00",
   "reported_counts": {
-    "completed": 286,
-    "infra_na": 1,
+    "claimed": 1,
+    "completed": 292,
     "interrupted_unknown": 1,
     "paused": 1,
-    "pending": 611
+    "pending": 605
   },
   "missing_workers": [],
   "unreported_episodes": 0,
@@ -638,7 +638,7 @@
       "worker": "worker-03",
       "assignment_sha256": "8f0e38ca8bfec80cdbe0dbb888a69f8c4356d0247c2757f40a98da8a1727e13d",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-06T06:51:01.6182205+00:00",
+      "exported_at": "2026-11-06T10:01:58.3988749+00:00",
       "states": {
         "9130c1b41126d087": "completed",
         "0be21093964f2797": "completed",
@@ -756,7 +756,7 @@
         "2730bb1c041513fa": "pending",
         "6f66d6849270ec32": "completed",
         "9d8942563df78f86": "completed",
-        "72ac9135786436fd": "infra_na",
+        "72ac9135786436fd": "completed",
         "eaac66b60d480265": "pending",
         "0c173121e1ab0da3": "pending",
         "57ca0902356766fd": "pending",
@@ -787,9 +787,9 @@
         "f80c7ed12f8ff1c3": "pending",
         "4dd8af7188ef4319": "pending",
         "74909a9a09b3b1dd": "pending",
-        "e5aba21cb146f730": "pending",
-        "1f6af866acc648d4": "pending",
-        "4d25ad6f7c74da85": "pending",
+        "e5aba21cb146f730": "completed",
+        "1f6af866acc648d4": "completed",
+        "4d25ad6f7c74da85": "completed",
         "a93c88a1a431b50e": "pending",
         "229c43a178e34ea0": "pending",
         "081e586aff89c058": "pending",
@@ -817,9 +817,9 @@
         "a7a51bc62e65395b": "pending",
         "aded435789f2490f": "pending",
         "f5f10c8483ab65c1": "pending",
-        "fa57ae5b85fd5693": "pending",
-        "5980faebc48bf4cf": "pending",
-        "b43998f3058fd927": "pending",
+        "fa57ae5b85fd5693": "completed",
+        "5980faebc48bf4cf": "completed",
+        "b43998f3058fd927": "claimed",
         "ceee9f27881db171": "pending",
         "37556cb8a496cf72": "pending",
         "620beb47ad6cd1f1": "pending",
@@ -957,19 +957,19 @@
         "f9a90268137d7723": "pending"
       },
       "counts": {
-        "completed": 44,
-        "infra_na": 1,
+        "claimed": 1,
+        "completed": 50,
         "paused": 1,
-        "pending": 269
+        "pending": 263
       },
       "saved_turns": {
         "72ac9135786436fd": 10
       },
-      "local_ledger_report": "docs/team-progress/worker-03/20261106T065101Z-local-ledger.json",
+      "local_ledger_report": "docs/team-progress/worker-03/20261106T100157Z-research-outcomes.json",
       "local_ledger_counts": {
-        "completed": 41,
-        "infra_na": 1,
-        "pending": 273
+        "claimed": 1,
+        "completed": 47,
+        "pending": 267
       },
       "external_source_projection": "docs/team-progress/worker-03/20261105T163601Z-source-projection.json",
       "conflicting_external_evidence": {
@@ -999,10 +999,20 @@
         }
       },
       "reconciliation_required": true,
-      "note": "Dated combined evidence projection,not live ledger. Three completed and one paused legacy-worker02 IDs remain locally pending;hold dispatch pending reconciliation."
+      "note": "Combined execution-state projection retains3external completions and1external pause. Outcome counts cover local result records only;external outcomes unknown. No runtime ledger changes.",
+      "recorded_outcomes": {
+        "solved": 35,
+        "unsolved": 12,
+        "completed_records": 47,
+        "invalid_or_missing_completed_records": 0,
+        "primary_eligible_solved": null,
+        "primary_eligible_unsolved": null,
+        "primary_eligibility_not_adjudicated": 47
+      },
+      "outcome_report": "docs/team-progress/worker-03/20261106T100157Z-research-outcomes.json"
     }
   ],
-  "note": "Dated snapshots only. Worker03 local41completed/273pending/1infraNA;combined projection retains3completed/1paused executed onworker02,still locallypending. Worker01/02 reports preserved. Reconciliation required;no ownership or runtime changes.",
+  "note": "Dated execution-state snapshots;completed does not mean solved. Worker03 recorded outcomes are separately verified/exported;peer outcomes unavailable,not zero. Four cross-allocation conflicts remain. No runtime changes.",
   "reconciliation_required": true,
   "reconciliation_report": "docs/team-progress/reported/worker-02-20261105T163601Z-allocation-reconciliation.json",
   "source_execution_counts": {
@@ -1014,5 +1024,28 @@
   },
   "worker02_registered_allocation_audit": "docs/team-progress/reported/worker-02-20261106T013238Z-registered135-audit.json",
   "worker02_audit_observed_at": "2026-11-06T01:32:38.525551+00:00",
-  "worker02_adoption_report": "docs/team-progress/worker-02/20261106T015230Z-adopted135.json"
+  "worker02_adoption_report": "docs/team-progress/worker-02/20261106T015230Z-adopted135.json",
+  "research_outcome_coverage": {
+    "definition": "Recorded results,not final analysis eligibility. Unknown peers/external outcomes are not zeros.",
+    "worker_01": {
+      "available": false,
+      "solved": null,
+      "unsolved": null
+    },
+    "worker_02": {
+      "available": false,
+      "solved": null,
+      "unsolved": null
+    },
+    "worker_03": {
+      "available": true,
+      "solved": 35,
+      "unsolved": 12,
+      "local_completed_records": 47,
+      "external_projected_completed_outcomes_unknown": 3,
+      "report": "docs/team-progress/worker-03/20261106T100157Z-research-outcomes.json"
+    },
+    "study_wide_solve_rate": null,
+    "primary_analysis_eligibility": "not_adjudicated"
+  }
 }
