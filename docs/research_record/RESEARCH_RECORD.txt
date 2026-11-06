@@ -13422,3 +13422,5 @@ require routine qualification reruns. Reuse selects the latest prior window and
 rejects failed/unfinished/unclean predecessors. Parent/child run folder is pinned
 through the inherited process environment. First-time PCs and material changes
 retain their own validation requirements. No study budget or completed state changes.
+
+2026-11-06 window20261105-103222 stopped:159completed(37new),290pending,1interrupted_unknown(db84e5303e16f0f9). Cleanup passed. c.need(900) rejected before episode folder/API/tool creation after heartbeat stopped updating. Not a planned pause;review required before relaunch. All159results retained;no study launch or ledger reset. Shared per-ID export:worker-01/20261106-stopped159.json.

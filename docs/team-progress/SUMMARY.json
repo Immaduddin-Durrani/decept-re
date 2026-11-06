@@ -1,10 +1,11 @@
 {
   "allocation_id": "team-50-15-35-v1",
-  "generated_at": "2026-11-05T18:34:22.212197+00:00",
+  "generated_at": "2026-11-06T06:34:21.748067+00:00",
   "reported_counts": {
-    "completed": 273,
-    "pending": 624,
-    "claimed": 2,
+    "completed": 278,
+    "pending": 619,
+    "interrupted_unknown": 1,
+    "claimed": 1,
     "paused": 1
   },
   "missing_workers": [],
@@ -16,8 +17,8 @@
       "worker": "worker-01",
       "assignment_sha256": "e668893adb68033ae308c4db6872158cff5b9bc6005393540b968962c1762157",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-05T18:34:22.070184+00:00",
-      "ledger_sha256": "05bd99d93128f1debae7338112ee55c16a425bc612f3dab1a219b7afad60bfcc",
+      "exported_at": "2026-11-06T06:34:21.486865+00:00",
+      "ledger_sha256": "0d25cbc92e2ce5d24b95baeab06797d6266fb07535326145a02f1d5f0cca50b1",
       "states": {
         "0ad2436afd4c4a66": "completed",
         "e2e71c898ddc51c4": "completed",
@@ -358,9 +359,9 @@
         "e1303bffe42cd3d8": "pending",
         "04670419fbbe44ca": "pending",
         "3d8bccc32f38b3e2": "pending",
-        "c4ef1c88b2b86218": "claimed",
-        "0df4a6ac1d18967f": "pending",
-        "27e120e045206bf7": "pending",
+        "c4ef1c88b2b86218": "completed",
+        "0df4a6ac1d18967f": "completed",
+        "27e120e045206bf7": "completed",
         "e243e014113d7395": "completed",
         "92aedee7006802df": "completed",
         "439e31dbfb7e93f0": "completed",
@@ -403,9 +404,9 @@
         "bfdc22414cc96d1f": "pending",
         "de4bad1804567ef5": "pending",
         "7c420ad4a15694da": "pending",
-        "7bf71c0b972c9ad0": "pending",
-        "be82e54611986560": "pending",
-        "db84e5303e16f0f9": "pending",
+        "7bf71c0b972c9ad0": "completed",
+        "be82e54611986560": "completed",
+        "db84e5303e16f0f9": "interrupted_unknown",
         "e9ace104263fd2d9": "completed",
         "30581c4b52b45778": "completed",
         "e92a385d02d65b73": "completed",
@@ -471,9 +472,9 @@
         "a40fdb13b7560e82": "pending"
       },
       "counts": {
-        "completed": 154,
-        "pending": 295,
-        "claimed": 1
+        "completed": 159,
+        "pending": 290,
+        "interrupted_unknown": 1
       },
       "saved_turns": {}
     },

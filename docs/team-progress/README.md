@@ -305,3 +305,5 @@ Worker-03 local counts: {"claimed":1,"completed":33,"pending":281}. See [snapsho
 ## Progress publication: 2026-11-05T18:34:22.212197+00:00
 
 Worker01: {'completed': 154, 'pending': 295, 'claimed': 1}. Source: `docs/team-progress/worker-01/20261105-233421-live.json`. All episode IDs/statuses are enumerated in that export. Worker02 executed86completed and1paused on its legacy assignment;83of those completions map to its new135share. Worker03 local snapshot has33completed,1claimed;combined evidence adds3completed and1paused executed byworker02. These4IDs remain reconciliation-required;do not replay or dispatch them onworker03. SUMMARY retains provenance and conflict flags. OtherPC counts are dated snapshots,not live verification. Active run and ledgers unchanged.
+
+2026-11-06 window20261105-103222 stopped:159completed(37new),290pending,1interrupted_unknown(db84e5303e16f0f9). Cleanup passed. c.need(900) rejected before episode folder/API/tool creation after heartbeat stopped updating. Not a planned pause;review required before relaunch. All159results retained;no study launch or ledger reset. Shared per-ID export:worker-01/20261106-stopped159.json.
