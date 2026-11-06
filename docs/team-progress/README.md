@@ -327,3 +327,7 @@ Local41completed,273pending,1infraNA:72ac9135786436fd,checkpoint10. See [status]
 ## Mandatory research outcome reporting (2026-11-06)
 
 Follow [Research reporting rules v1](RESEARCH_REPORTING_RULES.md). Completed means finished,not solved. Publish result-backed solved/unsolved counts by model,tier,condition and program,plus per-ID outcome/turn/token/time/submission metadata and hashes. Keep infrastructure and unfinished states separate,peer outcomes unknown until exported,and final analysis eligibility distinct. Worker03 at 2026-11-06T10:01:58.3988749+00:00: 35 recorded solved,12 recorded unsolved from 47 completed records;see [outcome snapshot](worker-03/20261106T100157Z-research-outcomes.json). No historical result is lost or overwritten by this reporting addition.
+
+## Worker01 saved-result outcome publication (6November2026)
+
+Snapshot20261106T100649Z:167completed=114recordedsolved+53recordedunsolved;282pending,1claimed. See WORKER01_STATUS.md and worker-01/20261106T100649Z-research-outcomes.json for per-model/tier/condition/program counts and per-ID metadata. Eligibility/duplicate decisions are not adjudicated;peer outcome coverage and allocation conflicts stay separate. Reporting only,no runtime or evidence changes.
