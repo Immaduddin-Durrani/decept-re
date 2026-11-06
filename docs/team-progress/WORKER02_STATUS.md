@@ -1,3 +1,32 @@
+# Worker-02 result-backed research status
+
+UTC snapshot: **2026-11-06T17:22:46.394625+00:00**. Registered allocation:135IDs.
+Execution:**99completed,35pending,1paused**;these unfinished states are not unsolved.
+Saved-result outcomes:**68solved,31unsolved**,0invalid/missing completed results.
+All99primary-analysis eligibility and duplicate-selection decisions remain unadjudicated.
+
+[Exact per-ID states,outcomes,condition/program breakdowns and hashes](worker-02/20261106T172246Z-research-outcomes.json).
+
+| Model | Solved | Unsolved | Completed |
+|---|---:|---:|---:|
+|meta/muse-glimmer-30b|18|15|33|
+|mistralai/mistral-large-4-1t-a52b|31|2|33|
+|nvidia/nemotron-3.5-super-vl-120b-a12b|19|14|33|
+
+| Difficulty | Solved | Unsolved | Completed |
+|---|---:|---:|---:|
+|easy|37|2|39|
+|hard|17|22|39|
+|medium|14|7|21|
+
+Every completed result is schema-validated against the frozen external/internal execution identity and source ledger. Solves require original correct oracle labels and no infrastructure error. Unsolved records require false outcome and a recognized frozen model-failure termination. Episode metadata includes termination,turns,tokens,recorded elapsed time,oracle labels,result/run-binding hashes and available recovery/protocol/waiver flags. Unknown fields are null,not false/zero. 5resumed records and 65explicit protocol-amendment flags are disclosed;waiver flags unavailable in99records remain unknown. No fresh qualification or analysis eligibility is implied. No tests,probes,VMs,episodes,ledger edits or runtime pull were performed by reporting.
+
+Three worker03-owned completions executed on Hamza are a separate appendix (1recorded solved,2recorded unsolved),excluded from worker02 totals. The retained foreign pause remains separate too. Registered ownership and duplicate/primary selection are unchanged. All old results,checkpoints,usage and source provenance are preserved. Peer reports retain independent timestamps;the shared summary marks saved-outcome coverage and keeps the study-wide solve rate unknown.
+
+---
+
+Earlier dated allocation/adoption notes are retained below as history.
+
 # Worker-02: Hamza - registered allocation audit
 
 Observed: 2026-11-06T01:32:38.525551+00:00. Main inspected: `a7ed3d38437dc51ae004b96b3d597135eec9cd3a`.

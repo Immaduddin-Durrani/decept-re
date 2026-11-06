@@ -13486,3 +13486,10 @@ outcomes remain unknown. Live work can advance after this timestamp. No tests,
 APIprobes,VMs,episodes,ledger edits or original-evidence modifications performed.
 
 Shared SUMMARY outcome coverage updated;worker03 retained35solved/12unsolved from its own dated47result export;worker02 outcome coverage remains unavailable unless supplied separately. No study-wide solve rate or final eligibility inferred.
+
+
+2026-11-06 | RESULT-BACKED-WORKER02-REPORTING | RESEARCH_REPORTING_RULES-v1
+  UTCsnapshot 2026-11-06T17:22:46.394625+00:00;registeredworker02/135;99completed,35pending,1paused. Saved original outcomes68solved/31unsolved;0invalid/missing. All99primaryeligibility/duplicate decisions remainnotadjudicated.
+  Export:docs/team-progress/worker-02/20261106T172246Z-research-outcomes.json. Per-ID model/program/tier/condition/trial,outcome,termination,turns,input/outputtokens,recordedelapsedtime,submissioncount/oraclelabels,resulthash,run/sourcebindinghash,unknownusage and available recovery/protocol/qualification-waiver flags. Frozen schema/internal+external identity checked;solves require correct oracle evidence;false outcomes require frozen model-failure policy. Difficulty comes from saved PLAN metadata,not ID guesses.
+  Modelsolved/unsolved:Muse18/15,Mistral31/2,Super19/14. Difficulty:easy37/2,medium14/7,hard17/22. Full condition/program breakdowns inJSON. 5resumed records,65explicitprotocol amendments;unavailable waiver flags in99records are unknown,not false. No automatic finaleligibility or solve-rate denominator inferred.
+  Foreign worker03-owned sourceappendix:3completed (1solved/2unsolved),1paused,excluded fromworker02 counts and not falsely attributed tolocalworker03. Historical infrastructure results remain retained/linked,not independent model failures. No duplicate primary selected. SharedSUMMARY outcome coverage updated;peerreports/timestamps preserved. Runtime checkout untouched;no tests/APIprobes/VMs/episodes/ledger or evidence edits;no credentials,answers,commands or transcripts published.

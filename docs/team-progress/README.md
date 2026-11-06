@@ -331,3 +331,8 @@ Follow [Research reporting rules v1](RESEARCH_REPORTING_RULES.md). Completed mea
 ## Worker01 saved-result outcome publication (6November2026)
 
 Snapshot20261106T100649Z:167completed=114recordedsolved+53recordedunsolved;282pending,1claimed. See WORKER01_STATUS.md and worker-01/20261106T100649Z-research-outcomes.json for per-model/tier/condition/program counts and per-ID metadata. Eligibility/duplicate decisions are not adjudicated;peer outcome coverage and allocation conflicts stay separate. Reporting only,no runtime or evidence changes.
+
+
+## Worker02 result-backed reporting (2026-11-06T17:22:46.394625+00:00)
+
+Registered135share:99completed,35pending,1paused. Saved original result records support68solved/31unsolved,with0invalid/missing completed records. All99final eligibility/duplicate decisions are unadjudicated. [Exact outcomes and model/difficulty/condition/program breakdowns](worker-02/20261106T172246Z-research-outcomes.json);[worker status](WORKER02_STATUS.md). Foreign3completed+1paused worker03-owned records remain a separate source appendix,not worker02 outcomes or local worker03 executions. Unknown data remain null;pending/paused/infra/interrupted states are never unsolved. Other workers' reports and timestamps are unchanged. No tests,probes,VMs,episodes,runtime integration,ledger changes,answers or transcripts published.
