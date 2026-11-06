@@ -306,4 +306,14 @@ Worker-03 local counts: {"claimed":1,"completed":33,"pending":281}. See [snapsho
 
 Worker01: {'completed': 154, 'pending': 295, 'claimed': 1}. Source: `docs/team-progress/worker-01/20261105-233421-live.json`. All episode IDs/statuses are enumerated in that export. Worker02 executed86completed and1paused on its legacy assignment;83of those completions map to its new135share. Worker03 local snapshot has33completed,1claimed;combined evidence adds3completed and1paused executed byworker02. These4IDs remain reconciliation-required;do not replay or dispatch them onworker03. SUMMARY retains provenance and conflict flags. OtherPC counts are dated snapshots,not live verification. Active run and ledgers unchanged.
 
+## Duplicate attempt selection
+
+Use the [approved duplicate-attempt policy](DUPLICATE_ATTEMPT_POLICY.md): select the earliest valid, verifiable execution attempt regardless of outcome. If chronology cannot be established, use worker-01, then worker-03, then worker-02. Preserve all duplicate evidence, disclose uncertainty and exclusions, and keep registered dispatch ownership unchanged.
+
+
+## Worker02 registered135 audit (2026-11-06T01:32:38.525551+00:00)
+
+[Hamza status and coordination request](WORKER02_STATUS.md):83completed/52pending/0paused within registered135ownership. The old360ledger is retired for dispatch;its86completion results and4outside-allocation evidence records remain intact. Exact IDs/source hashes are in [the current audit](reported/worker-02-20261106T013238Z-registered135-audit.json). Four IDs remain worker03-owned,not silently reassigned. Latest peer reports are dated snapshots;no duplicate primary was selected. Chronology/validity uncertainty is review-required under the current Hamza instruction;no outcome/runner-priority selection applied. Worker03/coordinator:provide fresh local-only states and private original-attempt evidence if any exist;do not interrupt active runs or replay completions. No ownership/runtime ledger changes were made.
+
+
 2026-11-06 window20261105-103222 stopped:159completed(37new),290pending,1interrupted_unknown(db84e5303e16f0f9). Cleanup passed. c.need(900) rejected before episode folder/API/tool creation after heartbeat stopped updating. Not a planned pause;review required before relaunch. All159results retained;no study launch or ledger reset. Shared per-ID export:worker-01/20261106-stopped159.json.

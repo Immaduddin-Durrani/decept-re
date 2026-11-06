@@ -1,6 +1,6 @@
 {
   "allocation_id": "team-50-15-35-v1",
-  "generated_at": "2026-11-06T06:34:21.748067+00:00",
+  "generated_at": "2026-11-06T06:35:30.700130+00:00",
   "reported_counts": {
     "completed": 278,
     "pending": 619,
@@ -483,7 +483,8 @@
       "worker": "worker-02",
       "assignment_sha256": "f9a0e4f996b1c815a9aa1241da165844f025eec6eddea3f09a24d7f1e969fd9a",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-05T16:36:01.540973+00:00",
+      "exported_at": "2026-11-06T01:52:31.450556+00:00",
+      "ledger_sha256": "5d8e3b02617b987b7d004b185a7f151b8e98e1ff3aa9b8297c56b9c4b8edee9e",
       "states": {
         "2285ebd98a6365d3": "completed",
         "1918dcb3e83badbb": "completed",
@@ -626,245 +627,11 @@
         "pending": 52
       },
       "saved_turns": {},
-      "status_basis": "Composite source-evidence projection into unchanged active ownership;not a local adoption or fresh allocated-worker ledger export",
-      "local_adoption_required": true,
-      "source_report": "docs/team-progress/worker-02/20261105T163601Z-legacy360.json",
-      "source_assignment_sha256": "1938e7c17ba54b772c3f47f85e584e7007ab174835927379c5f8963c8bf19f3d",
-      "source_ledger_sha256": "aeeca0846feaf11eb1a8e40cda029e1471fccda79ba808da9a485419e56627a4",
-      "previous_allocation_report_exported_at": "2026-11-04T17:34:16.620940+00:00",
-      "changed_states_from_worker02_evidence": {
-        "931b6bd3ba80cced": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "e6666b3a4a497b20": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "15f445617a693ea5": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "5e9b8c172023f457": {
-          "before": "infra_na",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "c02dff30b82d4f93": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "4242d008f00828f0": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "771e4b54b93ce3fc": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "f49e848d6f0a53bd": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "fab158e3a0a7e2de": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "170860ab42868f42": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "0545a6aba10d4e66": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "8c8d27608af09f14": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "2451853c20334018": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "a7d18975abfcf773": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "683f1cdbc6eeef67": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "ae8578a56ae95ead": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "bb696e7fb4395423": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "73a8391e211bc59a": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "bb795dc1c2387892": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "2f00587602fb1c46": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "d0d40ce87b8f69c0": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "68d6aa367b8182ff": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "6f505b1dd544391d": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "0f57edef50ce1b89": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "bbea25f9c18538ad": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "0c7b00f29a5207a8": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "7acfc4b7a32387b4": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "f9503a1a4f5fbc99": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "b717a13374f68396": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "dc2086deaa0d9a04": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "71140ac42d7774cf": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "ecef7d235e136186": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "a9fc4aaabf1aa4ea": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "9ac0d1b58696e476": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "0c129275d0aeaa05": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "eb07f6069025fc52": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "271df6de1678c442": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "2fe2ab771b031d17": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "e6ed756321d5c10e": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "eec73c195eb70815": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "e1423c4a86d0bba3": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "0941bc7b5c0cea2c": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "262c2313ce17aafc": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "9aebe4b908322988": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "87e015e50cd6551f": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        },
-        "68cd927f4f74c9af": {
-          "before": "pending",
-          "after": "completed",
-          "execution_source_worker": "worker-02"
-        }
-      },
-      "reconciliation_required": false
+      "local_adoption_required": false,
+      "status_basis": "Actual adopted worker02 ledger export;registered135 ownership only",
+      "foreign_evidence_retained": true,
+      "foreign_dispatch": false,
+      "reviewed_foreign_retention_sha256": "8399e0b6083ce24dfb31bef86ddf89dcc4a713585569ae5be4a16b02768283b5"
     },
     {
       "allocation_id": "team-50-15-35-v1",
@@ -1244,5 +1011,8 @@
       "pending": 273,
       "paused": 1
     }
-  }
+  },
+  "worker02_registered_allocation_audit": "docs/team-progress/reported/worker-02-20261106T013238Z-registered135-audit.json",
+  "worker02_audit_observed_at": "2026-11-06T01:32:38.525551+00:00",
+  "worker02_adoption_report": "docs/team-progress/worker-02/20261106T015230Z-adopted135.json"
 }
