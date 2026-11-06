@@ -19,6 +19,8 @@ def configure(assignment,original=False):
  else:
   import portable.tier1_windows.runner as runner
  os.environ["EMH_RUN_NAME"]=runner.RUN.name  # Parent/child must use exactly the same output folder.
+ from portable.tier1_windows.heartbeat_diagnostic import install
+ install(runner)
  return runner
 
 def main():

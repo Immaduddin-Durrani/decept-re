@@ -24,7 +24,13 @@ def install(runner):
     candidates=[p for p in roots.iterdir() if p.resolve()!=runner.RUN.resolve() and ((p/'PROCESS.json').exists() or (p/'WORKER_SUMMARY.json').exists())]
     source=max(candidates,key=lambda p:(p/'PROCESS.json' if (p/'PROCESS.json').exists() else p/'WORKER_SUMMARY.json').stat().st_mtime)
     summary=load(source/'WORKER_SUMMARY.json')
-    if summary.get('status')=='failed' or summary.get('error') or not summary.get('cleanup_passed') or not load(source/'FINAL_CLEANUP.json').get('passed'):raise ValueError('Latest previous window did not finish safely;review required')
+    review_path=source/'REVIEWED_PRESTART_RELEASE.json'
+    reviewed=False
+    if review_path.exists():
+        review=load(review_path)
+        reviewed=(review.get('safe_to_relaunch') is True and review.get('worker_summary_sha256')==sha(source/'WORKER_SUMMARY.json') and review.get('error_log_sha256')==sha(source/'ERROR.log') and not (source/'episodes'/review['episode_id']).exists())
+    if (summary.get('status')=='failed' or summary.get('error')) and not reviewed:raise ValueError('Latest previous window failed;review required')
+    if not summary.get('cleanup_passed') or not load(source/'FINAL_CLEANUP.json').get('passed'):raise ValueError('Previous window cleanup failed')
     transport=load(source/'TRANSPORT_AMENDMENT.json')
     current=hashlib.sha256((ROOT/'portable/tier1_windows/retry_client.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest()
     if transport.get('client_sha256')!=current:raise ValueError('Model transport changed since safe source window;fresh qualification needed')
@@ -44,7 +50,7 @@ def install(runner):
         previous_safe_window=str(source),previous_safe_summary_sha256=sha(source/'WORKER_SUMMARY.json'),
         historical_qualification_path=historical.get('receipt_path'),historical_completed_epoch=historical.get('completed_epoch'),
         original_vm_completed_epoch=pause_receipt['completed_epoch'],scope='this explicitly requested original-PC window only',
-        limits_changed=False,new_probes_or_vm_tests=0)
+        limits_changed=False,new_probes_or_vm_tests=0,reviewed_prestart_release=reviewed)
     import tier1_emh_episode as episode
     previous_persist=episode.persist_episode
     def persist(output,result,messages):
