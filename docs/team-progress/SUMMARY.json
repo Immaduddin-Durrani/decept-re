@@ -1,12 +1,12 @@
 {
   "allocation_id": "team-50-15-35-v1",
-  "generated_at": "2026-11-06T06:35:30.700130+00:00",
+  "generated_at": "2026-11-06T06:51:01.6182205+00:00",
   "reported_counts": {
-    "completed": 278,
-    "pending": 619,
+    "completed": 286,
+    "infra_na": 1,
     "interrupted_unknown": 1,
-    "claimed": 1,
-    "paused": 1
+    "paused": 1,
+    "pending": 611
   },
   "missing_workers": [],
   "unreported_episodes": 0,
@@ -638,7 +638,7 @@
       "worker": "worker-03",
       "assignment_sha256": "8f0e38ca8bfec80cdbe0dbb888a69f8c4356d0247c2757f40a98da8a1727e13d",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-05T18:22:22.7122643+00:00",
+      "exported_at": "2026-11-06T06:51:01.6182205+00:00",
       "states": {
         "9130c1b41126d087": "completed",
         "0be21093964f2797": "completed",
@@ -685,9 +685,9 @@
         "c4992830844b2c69": "completed",
         "9ae44f31859447df": "completed",
         "64af6550da8f3e21": "completed",
-        "468d6a39011cfcc9": "claimed",
-        "72aa7d6ffb98b1b0": "pending",
-        "df4c8d0d3c9ca8b6": "pending",
+        "468d6a39011cfcc9": "completed",
+        "72aa7d6ffb98b1b0": "completed",
+        "df4c8d0d3c9ca8b6": "completed",
         "214f12b6857df800": "pending",
         "71cb1e8a27205202": "pending",
         "3e5e316cedaf2301": "pending",
@@ -721,9 +721,9 @@
         "8db41d07616257fe": "paused",
         "e4a6a992c8b95eeb": "pending",
         "72982bb697dee4d0": "pending",
-        "f0cc2e7c34a273ba": "pending",
-        "c691046de6441d99": "pending",
-        "76e7985bc2ad927c": "pending",
+        "f0cc2e7c34a273ba": "completed",
+        "c691046de6441d99": "completed",
+        "76e7985bc2ad927c": "completed",
         "e6e926ece20354ce": "pending",
         "53222a838108e263": "pending",
         "82859685e89d8587": "pending",
@@ -754,9 +754,9 @@
         "1a4b1f79f378089b": "pending",
         "945e9410b7f3d480": "pending",
         "2730bb1c041513fa": "pending",
-        "6f66d6849270ec32": "pending",
-        "9d8942563df78f86": "pending",
-        "72ac9135786436fd": "pending",
+        "6f66d6849270ec32": "completed",
+        "9d8942563df78f86": "completed",
+        "72ac9135786436fd": "infra_na",
         "eaac66b60d480265": "pending",
         "0c173121e1ab0da3": "pending",
         "57ca0902356766fd": "pending",
@@ -957,19 +957,19 @@
         "f9a90268137d7723": "pending"
       },
       "counts": {
-        "claimed": 1,
-        "completed": 36,
+        "completed": 44,
+        "infra_na": 1,
         "paused": 1,
-        "pending": 277
+        "pending": 269
       },
       "saved_turns": {
-        "468d6a39011cfcc9": 3
+        "72ac9135786436fd": 10
       },
-      "local_ledger_report": "docs/team-progress/worker-03/20261105T182222Z-local-ledger.json",
+      "local_ledger_report": "docs/team-progress/worker-03/20261106T065101Z-local-ledger.json",
       "local_ledger_counts": {
-        "claimed": 1,
-        "completed": 33,
-        "pending": 281
+        "completed": 41,
+        "infra_na": 1,
+        "pending": 273
       },
       "external_source_projection": "docs/team-progress/worker-03/20261105T163601Z-source-projection.json",
       "conflicting_external_evidence": {
@@ -999,10 +999,10 @@
         }
       },
       "reconciliation_required": true,
-      "note": "Combined dated evidence projection,not this PC ledger. Three completed and one paused legacy-worker02 IDs remain locally pending. No ownership/ledger changes;do not dispatch these IDs before reconciliation."
+      "note": "Dated combined evidence projection,not live ledger. Three completed and one paused legacy-worker02 IDs remain locally pending;hold dispatch pending reconciliation."
     }
   ],
-  "note": "Worker01 live local export refreshed;other workers retain their original published timestamps. Worker03 combined evidence includes3completed/1paused executed on legacyworker02;four allocation conflicts remain flagged. No active run,assignment or runtime ledger modified.",
+  "note": "Dated snapshots only. Worker03 local41completed/273pending/1infraNA;combined projection retains3completed/1paused executed onworker02,still locallypending. Worker01/02 reports preserved. Reconciliation required;no ownership or runtime changes.",
   "reconciliation_required": true,
   "reconciliation_report": "docs/team-progress/reported/worker-02-20261105T163601Z-allocation-reconciliation.json",
   "source_execution_counts": {

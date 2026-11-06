@@ -1,13 +1,13 @@
 # Worker-03: 5080 runner
 
-Snapshot: 2026-11-05T18:22:22.7122643+00:00
-Local ownership: 315. Counts: {"claimed":1,"completed":33,"pending":281}
-Exact episode IDs: [local ledger snapshot](worker-03/20261105T182222Z-local-ledger.json).
+Snapshot: 2026-11-06T06:51:01.6182205+00:00
+Local counts: {"completed":41,"infra_na":1,"pending":273}
+Exact completed/pending/infra-NA IDs: [local ledger snapshot](worker-03/20261106T065101Z-local-ledger.json).
 
-The current 14-hour window is active. This is a dated snapshot. The reviewed cold continuation of 85e43c377c152cd3 completed; its unknown turn-8 tool outcome and prior usage/time remain disclosed in local evidence. Fresh qualification was explicitly waived with historical VM/API evidence revalidation. No fresh qualification pass is claimed.
+The 14-hour window stopped on 6 November at08:10 PKT after approximately9h56m. Ten additional completions brought the local total to41. VM cleanup passed. Mistral episode72ac9135786436fd is infrastructure-NA with turn10 saved and no submissions. Request13 received HTTP200 but failed streaming contract validation;partial output was not executable. Retain prior usage,time and unknown reservations;do not reset or replay. Both exact-payload diagnostic probes later passed,one per key;these are diagnostic evidence only,not study turns or new qualification.
 
-## Allocation reconciliation remains required
+## Cross-allocation reconciliation
 
-Hamza evidence records c4992830844b2c69, 9ae44f31859447df and 64af6550da8f3e21 completed, and 8db41d07616257fe paused. All four remain pending in this PC ledger. Shared SUMMARY retains those source projections alongside the local report. Never rerun the three completions or discard paused state; reconcile before dispatch. No ownership or runtime ledger was changed.
+c4992830844b2c69,9ae44f31859447df,64af6550da8f3e21 are completed in Hamza evidence;8db41d07616257fe is paused there. All4 remain locallypending. Shared projection includes those dated source states separately;no ownership/ledger changes. Do not dispatch these IDs before reconciliation.
 
-Worker-01/02 reports retain their existing timestamps. No credentials, answers, raw transcripts, VM state or large assets are published.
+Other workers retain their own dated snapshots. Raw evidence,credentials,answers and VM images are not published.

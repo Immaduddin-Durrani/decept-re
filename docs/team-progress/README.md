@@ -319,3 +319,7 @@ Use the [approved duplicate-attempt policy](DUPLICATE_ATTEMPT_POLICY.md): select
 2026-11-06 window20261105-103222 stopped:159completed(37new),290pending,1interrupted_unknown(db84e5303e16f0f9). Cleanup passed. c.need(900) rejected before episode folder/API/tool creation after heartbeat stopped updating. Not a planned pause;review required before relaunch. All159results retained;no study launch or ledger reset. Shared per-ID export:worker-01/20261106-stopped159.json.
 
 2026-11-06 reviewed prestart recovery:159completed,290pending,1untouched interrupted assignment. Original supervisor still holds ACTIVE.lock;no ledger change made byassistant. Stop stale original launcher withCtrl+C,then run scripts/release_verified_prestart.py under lock;it verifies159results,cleanup,and no episode folder before releasing exactlydb84e5303e16f0f9. Then pending291. team launch -Hours12 -ReuseVerifiedGates accepts this explicit evidence-backed failure review. New heartbeat diagnostics preserve originalstopbehavior and record errorclass/errno without exceptiontext. No qualification,VM orAPI launch.
+
+## Worker03 stopped-window progress (20261106T065101Z)
+
+Local41completed,273pending,1infraNA:72ac9135786436fd,checkpoint10. See [status](WORKER03_STATUS.md) and [exact IDs](worker-03/20261106T065101Z-local-ledger.json). Cleanup passed;diagnostic primary/backup probes passed later without changing study evidence. Preserve all budgets and review continuation before launch. Shared SUMMARY preserves peer snapshots and4legacy-worker02 reconciliation conflicts.
