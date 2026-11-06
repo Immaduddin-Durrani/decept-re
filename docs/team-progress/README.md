@@ -363,3 +363,7 @@ Command run_tier1_team_window.ps1 -Worker worker-01 -Original -Hours14
 New claim prevents blind reuse of consumed recovery. No assistantstudylaunch.
 Progress174completed,275pending,1infraNA(cp23),not175done. UnfinishedinfraNA not
 counted unsolved. Internetoutage cause is userreported;logs establish disconnect.
+
+## Worker03 verified planned pause (20261106T200527Z)
+
+60local completed:45solved/15unsolved;1paused(cp21,3turns remain),254pending. Last5hwindow added6completions(4solved/2unsolved),then saved full VM state and passed cleanup. [Exact states/outcomes](worker-03/20261106T200527Z-research-outcomes.json);[status](WORKER03_STATUS.md). Retain budgets and repair history. Four foreign-worker02 records remain held;peer reports unchanged.

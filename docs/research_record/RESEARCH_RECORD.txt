@@ -13520,3 +13520,14 @@ Command run_tier1_team_window.ps1 -Worker worker-01 -Original -Hours14
 New claim prevents blind reuse of consumed recovery. No assistantstudylaunch.
 Progress174completed,275pending,1infraNA(cp23),not175done. UnfinishedinfraNA not
 counted unsolved. Internetoutage cause is userreported;logs establish disconnect.
+
+2026-11-07 | WORKER03-PLANNED-PAUSE-60 | result-backed snapshot
+2026-11-06T20:05:32.3804010+00:00:60completed,45solved/15unsolved,1paused,254pending.
+Window20261106-195013 added6completions(4solved/2unsolved),then planned_pause
+and verified cleanup. e4a6a992c8b95eeb cp21/24 retains3705.921s priorwall,
+24requests,131081input/11296output tokens,61440unknownreserved. Both VM states
+and receipt hashes verified. Resume3remaining turns without replay/reset.
+Earlier host-crash cold recoveries retain lost-workspace disclosures;current
+pause is full-state. Peer reports and4foreign reconciliation records preserved.
+Primary eligibility unadjudicated. No VM/API launch or runtime change byassistant.
+Exact IDs/outcomes/turns/hashes:docs/team-progress/worker-03/20261106T200527Z-research-outcomes.json.
