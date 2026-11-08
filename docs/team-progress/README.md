@@ -382,3 +382,6 @@ worker-03/20261108T103235Z-research-outcomes.json
 
 
 2026-11-08 worker-01 saved-evidence snapshot:247completed (160solved/87unsolved),203unfinished:201pending,1claimed,1pending_reviewed_continuation. Saved-turn map:{"59071c56eba25221": 17, "5bbccd93c8283f44": 4}. Latest window20261108-152518 has no final summary; snapshot is not a claim of safe completion. Prior window20261108-022436 added42completions before HTTP chunked disconnect; user reports network outage. Reviewed Super continuation preserves17saved turns,unknown-usage reservation and original failed evidence. Current runtime untouched. Report:docs/team-progress/worker-01/20261108T103733Z-research-outcomes.json. Per-ID states/outcomes and model/difficulty/condition/program breakdowns included;eligibility and duplicates unadjudicated. Peers preserved from latest main9bb0e05.
+
+
+2026-11-08:shared recovery-only workspace transfer now uses bounded2048byte chunks and verifies source/final SHA256, preventing command-size rejection. Reviewed workspace restoration uses this helper;no scientific limits,retry policy,model prompts or active windows changed. OriginalPC recovery59071c56eba25221 v2 preserves248completed results and cp17;failed recovery had no new model request.

@@ -38,11 +38,12 @@
     "tools/route_screen/tier1_remote_disconnect_runtime.py": "90bfdb07c1746fc3e8f4dbac4257dd7f3bc36aed8647e30fe014f89c71940b9c",
     "portable/tier1_windows/team_worker.py": "476428d02d5f840ae0809769ba3088d453d24d59f12682f847537a138ac2e69f",
     "portable/tier1_windows/reviewed_interrupt.py": "badfa6b76ad531564b4e27a2778ea327f68d5e3bab5edfdca725d5c7d95684ef",
-    "portable/tier1_windows/reviewed_mistral_stream.py": "e019bb53f06659dbe4838be67e479784dd20a91b15e50f2c650165d8e702f8e4",
+    "portable/tier1_windows/reviewed_mistral_stream.py": "52d05c307e474c2c14dfa99779dae5af31929731c471a088d7432594f2943ea9",
     "portable/tier1_windows/reviewed_reboot.py": "fd59b9511cc3e925c7314436af53b41939ab492622f3c28e5f6f8ed6c8024605",
     "portable/tier1_windows/reviewed_reboot2.py": "6dc93c4f3e3dc02efdafc974321ae97e04275a4809f41e41b3b192c764e4cc65",
     "portable/tier1_windows/reviewed_dns.py": "a5c4b93fb922059d3bf500b9566c24c4caa2d189bfdd7946d689d15983041575",
-    "scripts/run_tier1_team_window.ps1": "58daa5b9908c08e284e64dd5390211462c751ffc05fdec6fd7a8770ca017f17f"
+    "scripts/run_tier1_team_window.ps1": "58daa5b9908c08e284e64dd5390211462c751ffc05fdec6fd7a8770ca017f17f",
+    "portable/tier1_windows/workspace_transfer.py": "ea62a94c54e1ed9961f9698ddc9f121b811fabe942cf7c03953b649d933d74ed"
   },
   "original_code_sha256": {
     "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",

@@ -204,12 +204,10 @@ def install(runner, *, EPISODE=EPISODE, SOURCE=SOURCE, DEST=DEST, PLAN=PLAN, val
         def restored(*args, **kw):
             with previous_pair(*args, **kw) as pair:
                 _, _, manager = pair
-                contents = {name: (DEST / name).read_bytes().hex() for name in plan['workspace_files']}
-                code = "import hashlib,json;from pathlib import Path;files=" + repr(contents) + ";result={}\nfor name,value in files.items():\n p=Path('/work')/name;p.write_bytes(bytes.fromhex(value));result[name]=hashlib.sha256(p.read_bytes()).hexdigest()\nprint(json.dumps(result,sort_keys=True))"
+                from .workspace_transfer import restore_files
+                contents = {name: (DEST / name).read_bytes() for name in plan['workspace_files']}
                 guest = manager.activate('analysis')
-                result = guest.shell('python3 -c ' + shlex.quote(code), timeout=min(60, manager.deadline - time.monotonic()))
-                if result.returncode or result.timed_out or json.loads(result.output) != plan['workspace_files']:
-                    raise RuntimeError('Workspace restoration failed;no solver replay allowed')
+                restore_files(guest, contents, plan['workspace_files'], manager.deadline)
                 c.event('REVIEWED_WORKSPACE_RESTORED', episode=EPISODE, files=len(contents), solver_replayed=False)
                 yield pair
 
