@@ -236,10 +236,10 @@
       "infra_na": 1
     },
     "worker-03": {
-      "claimed": 1,
       "completed": 147,
       "deferred_infrastructure": 5,
-      "pending": 162
+      "pending": 162,
+      "pending_reviewed_continuation": 1
     }
   },
   "hamza_verified_additional_completed_id": "4b17209a968d8aff",
@@ -250,7 +250,7 @@
   "local_adoption_status": {
     "worker-01": "adopted;122completed,1paused",
     "worker-02": "must pull activation and adopt;37completed,1infraNA retained",
-    "worker-03": "Adopted;graceful stop requested;see dated snapshot;see dated local report;four foreign IDs held"
+    "worker-03": "Adopted;user force-stop completed;see dated snapshot;see dated local report;four foreign IDs held"
   },
   "next_original_window_hours": 24,
   "paused_original_episode": {
@@ -262,7 +262,7 @@
     "remaining_turns": 5
   },
   "worker03_reconciliation_required": true,
-  "worker03_latest_local_report": "docs/team-progress/worker-03/20261108T173023Z-research-outcomes.json",
+  "worker03_latest_local_report": "docs/team-progress/worker-03/20261108T175232Z-research-outcomes.json",
   "worker03_recorded_outcomes": {
     "solved": 96,
     "unsolved": 51,

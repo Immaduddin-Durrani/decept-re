@@ -1,13 +1,13 @@
 {
   "allocation_id": "team-50-15-35-v1",
-  "generated_at": "2026-11-08T17:30:26.9239508+00:00",
+  "generated_at": "2026-11-08T17:52:34.5325431+00:00",
   "reported_counts": {
-    "claimed": 2,
+    "claimed": 1,
     "completed": 496,
     "deferred_infrastructure": 5,
     "paused": 2,
     "pending": 394,
-    "pending_reviewed_continuation": 1
+    "pending_reviewed_continuation": 2
   },
   "missing_workers": [],
   "unreported_episodes": 0,
@@ -659,7 +659,7 @@
       "worker": "worker-03",
       "assignment_sha256": "8f0e38ca8bfec80cdbe0dbb888a69f8c4356d0247c2757f40a98da8a1727e13d",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-08T17:30:26.9239508+00:00",
+      "exported_at": "2026-11-08T17:52:34.5325431+00:00",
       "states": {
         "9130c1b41126d087": "completed",
         "0be21093964f2797": "completed",
@@ -847,7 +847,7 @@
         "66ef02667ac815f2": "completed",
         "889ec6521b63cc4f": "completed",
         "b2196ea742ae9a05": "completed",
-        "07e6ab7cdd10ab89": "claimed",
+        "07e6ab7cdd10ab89": "pending_reviewed_continuation",
         "c2bed7f55f0e8ebf": "pending",
         "c6a924d23b1277b6": "pending",
         "e68d4f5695b0e0d9": "completed",
@@ -978,21 +978,21 @@
         "f9a90268137d7723": "completed"
       },
       "counts": {
-        "claimed": 1,
         "completed": 150,
         "deferred_infrastructure": 5,
         "paused": 1,
-        "pending": 158
+        "pending": 158,
+        "pending_reviewed_continuation": 1
       },
       "saved_turns": {
         "72ac9135786436fd": 10
       },
-      "local_ledger_report": "docs/team-progress/worker-03/20261108T173023Z-research-outcomes.json",
+      "local_ledger_report": "docs/team-progress/worker-03/20261108T175232Z-research-outcomes.json",
       "local_ledger_counts": {
-        "claimed": 1,
         "completed": 147,
         "deferred_infrastructure": 5,
-        "pending": 162
+        "pending": 162,
+        "pending_reviewed_continuation": 1
       },
       "external_source_projection": "docs/team-progress/worker-03/20261105T163601Z-source-projection.json",
       "conflicting_external_evidence": {
@@ -1032,7 +1032,7 @@
         "primary_eligible_unsolved": null,
         "primary_eligibility_not_adjudicated": 147
       },
-      "outcome_report": "docs/team-progress/worker-03/20261108T173023Z-research-outcomes.json",
+      "outcome_report": "docs/team-progress/worker-03/20261108T175232Z-research-outcomes.json",
       "in_progress_episodes": [
         {
           "episode_id": "cbea17cb2b10e0b7",
@@ -1047,7 +1047,7 @@
       "paused_episodes": []
     }
   ],
-  "note": "Dated snapshots;completed is not solved. Worker03 updated from saved results;graceful stop requested;peer reports preserved. Foreign4records remain separately sourced and held;primary eligibility unadjudicated.",
+  "note": "Dated snapshots;completed is not solved. Worker03 updated from saved results;user force-stop completed;peer reports preserved. Foreign4records remain separately sourced and held;primary eligibility unadjudicated.",
   "reconciliation_required": true,
   "reconciliation_report": "docs/team-progress/reported/worker-02-20261105T163601Z-allocation-reconciliation.json",
   "source_execution_counts": {
@@ -1089,10 +1089,10 @@
       "solved": 96,
       "unsolved": 51,
       "local_completed_records": 147,
-      "report": "docs/team-progress/worker-03/20261108T173023Z-research-outcomes.json",
+      "report": "docs/team-progress/worker-03/20261108T175232Z-research-outcomes.json",
       "external_projected_completed_outcomes_unknown": 0,
       "foreign_completed_outcomes_separate_appendix": true,
-      "exported_at": "2026-11-08T17:30:26.9239508+00:00"
+      "exported_at": "2026-11-08T17:52:34.5325431+00:00"
     },
     "study_wide_solve_rate": null,
     "primary_analysis_eligibility": "not_adjudicated",

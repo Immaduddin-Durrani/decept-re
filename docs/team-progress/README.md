@@ -395,4 +395,10 @@ Shared transport update (2026-11-08): Mistral initial-output wait is now240s; Mu
 
 ## Worker03 progress and graceful stop request (20261108T173023Z)
 
-Local147completed:96 solved/51 unsolved;0paused,162pending. Latest window added17completions; graceful stop requested, final cleanup not yet confirmed. Status snapshot: {"claimed":1,"completed":147,"deferred_infrastructure":5,"pending":162}; graceful STOP_REQUESTED marker installed. No forced interruption. Saved paused/deferred episodes precede pending episodes on relaunch. [Exact IDs/outcomes](worker-03/20261108T173023Z-research-outcomes.json). Four foreign IDs remain held;peer reports preserved.
+Local147completed:96 solved/51 unsolved;0paused,162pending. Latest window added17completions; force-stopped; no successful cleanup receipt fabricated. Status snapshot: {"claimed":1,"completed":147,"deferred_infrastructure":5,"pending":162}; User explicitly force-stopped the run; interrupted request accounting retained. Saved paused/deferred episodes precede pending episodes on relaunch. [Exact IDs/outcomes](worker-03/20261108T173023Z-research-outcomes.json). Four foreign IDs remain held;peer reports preserved.
+
+## Worker03 progress and graceful stop request (20261108T175232Z)
+
+Local147completed:96 solved/51 unsolved;0paused,162pending. Latest window added0completions; force-stopped; no successful cleanup receipt fabricated. Status snapshot: {"completed":147,"deferred_infrastructure":5,"pending":162,"pending_reviewed_continuation":1}; User explicitly force-stopped the run; interrupted request accounting retained. Saved paused/deferred episodes precede pending episodes on relaunch. [Exact IDs/outcomes](worker-03/20261108T175232Z-research-outcomes.json). Four foreign IDs remain held;peer reports preserved.
+
+Shared current transport: all three models initial-output300s (2026-11-08);idle60s/absolute900s and scientific budgets unchanged. Worker03 user force-stop is reviewed;147completed(96solved/51unsolved),deferred-first24h resume via scripts/resume_reviewed_worker03.ps1. Historical qualification reuse is an explicit worker03 waiver,not fresh qualification. Other runners adopt between windows using their own valid bindings.

@@ -39,19 +39,23 @@ def configure(assignment,original=False):
   if original or assignment['worker']!='worker-03':raise ValueError('DNS recovery belongs to portable worker-03 only')
   from portable.tier1_windows.reviewed_dns import install
   install(runner)
+ if os.environ.get('TIER1_REVIEWED_INTERRUPTION')=='07e6ab7cdd10ab89':
+  if original or assignment['worker']!='worker-03':raise ValueError('Force-stop recovery belongs to portable worker03 only')
+  from portable.tier1_windows.reviewed_force_stop import install
+  install(runner)
  from portable.tier1_windows.heartbeat_diagnostic import install as install_heartbeat
  install_heartbeat(runner)
  return runner
 
 def main():
- p=argparse.ArgumentParser();mode=p.add_mutually_exclusive_group(required=True);mode.add_argument('--run',action='store_true');mode.add_argument('--worker',action='store_true');p.add_argument('--assignment',type=Path);p.add_argument('--hours',type=float,default=12);p.add_argument('--confirm');p.add_argument('--original',action='store_true');p.add_argument('--reuse-verified-gates',action='store_true');p.add_argument('--reviewed-interruption',action='store_true');p.add_argument('--reviewed-mistral-stream',action='store_true');p.add_argument('--reviewed-reboot',action='store_true');p.add_argument('--reviewed-reboot2',action='store_true');p.add_argument('--reviewed-dns',action='store_true');p.add_argument('--reviewed-disconnect',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser();mode=p.add_mutually_exclusive_group(required=True);mode.add_argument('--run',action='store_true');mode.add_argument('--worker',action='store_true');p.add_argument('--assignment',type=Path);p.add_argument('--hours',type=float,default=12);p.add_argument('--confirm');p.add_argument('--original',action='store_true');p.add_argument('--reuse-verified-gates',action='store_true');p.add_argument('--reviewed-interruption',action='store_true');p.add_argument('--reviewed-mistral-stream',action='store_true');p.add_argument('--reviewed-reboot',action='store_true');p.add_argument('--reviewed-reboot2',action='store_true');p.add_argument('--reviewed-dns',action='store_true');p.add_argument('--reviewed-disconnect',action='store_true');p.add_argument('--reviewed-force-stop',action='store_true');a=p.parse_args()
  path=a.assignment or Path(os.environ['TIER1_TEAM_ASSIGNMENT'])
  assignment=validate_assignment(load(path));require_activation(assignment)
  if not 4<=a.hours<=24:p.error('Hours4..24')
  original=a.original or os.environ.get('TIER1_TEAM_ORIGINAL')=='1'
- if sum((a.reviewed_interruption,a.reviewed_mistral_stream,a.reviewed_reboot,a.reviewed_reboot2,a.reviewed_dns))>1:p.error('Select only one reviewed recovery')
- reviewed_id='cbea17cb2b10e0b7' if a.reviewed_dns else '4c870595a406f919' if a.reviewed_reboot2 else '5eb4c49dc2595096' if a.reviewed_reboot else '72ac9135786436fd' if a.reviewed_mistral_stream else '85e43c377c152cd3' if a.reviewed_interruption else os.environ.get('TIER1_REVIEWED_INTERRUPTION') if a.worker else None
- reviewed=reviewed_id in ('85e43c377c152cd3','72ac9135786436fd','5eb4c49dc2595096','4c870595a406f919','cbea17cb2b10e0b7')
+ if sum((a.reviewed_interruption,a.reviewed_mistral_stream,a.reviewed_reboot,a.reviewed_reboot2,a.reviewed_dns,a.reviewed_force_stop))>1:p.error('Select only one reviewed recovery')
+ reviewed_id='07e6ab7cdd10ab89' if a.reviewed_force_stop else 'cbea17cb2b10e0b7' if a.reviewed_dns else '4c870595a406f919' if a.reviewed_reboot2 else '5eb4c49dc2595096' if a.reviewed_reboot else '72ac9135786436fd' if a.reviewed_mistral_stream else '85e43c377c152cd3' if a.reviewed_interruption else os.environ.get('TIER1_REVIEWED_INTERRUPTION') if a.worker else None
+ reviewed=reviewed_id in ('85e43c377c152cd3','72ac9135786436fd','5eb4c49dc2595096','4c870595a406f919','cbea17cb2b10e0b7','07e6ab7cdd10ab89')
  if reviewed:
   if original or assignment['worker']!='worker-03':raise ValueError('Reviewed cold interruption belongs to portable worker-03 only')
   os.environ['TIER1_REVIEWED_INTERRUPTION']=reviewed_id
@@ -69,7 +73,9 @@ def main():
   os.environ['TIER1_REUSE_VERIFIED_GATES']='explicit-safe-window'
   if not original:
    if not reviewed or assignment['worker']!='worker-03':raise ValueError('Portable reuse requires the reviewed worker03 cold continuation')
-   if reviewed_id=='cbea17cb2b10e0b7':
+   if reviewed_id=='07e6ab7cdd10ab89':
+    from portable.tier1_windows.reviewed_force_stop import install_reuse
+   elif reviewed_id=='cbea17cb2b10e0b7':
     from portable.tier1_windows.reviewed_dns import install_reuse
    elif reviewed_id=='4c870595a406f919':
     from portable.tier1_windows.reviewed_reboot2 import install_reuse

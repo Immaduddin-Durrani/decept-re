@@ -13,13 +13,13 @@ class MistralInitialTimeoutTests(unittest.TestCase):
         namespace = {}
         exec(compile(ast.Module(body=[node], type_ignores=[]), '<timeout-policy>', 'exec'), namespace)
         timeout = namespace['initial_timeout']
-        self.assertEqual(timeout('mistralai/mistral-large-4-1t-a52b'), 240)
-        self.assertEqual(timeout('meta/muse-glimmer-30b'), 240)
-        self.assertEqual(timeout('nvidia/nemotron-3.5-super-vl-120b-a12b'), 180)
-        self.assertEqual(timeout(None), 180)
+        self.assertEqual(timeout('mistralai/mistral-large-4-1t-a52b'), 300)
+        self.assertEqual(timeout('meta/muse-glimmer-30b'), 300)
+        self.assertEqual(timeout('nvidia/nemotron-3.5-super-vl-120b-a12b'), 300)
+        self.assertEqual(timeout(None), 300)
 
     def test_recorded_limits_match_dispatchers(self):
-        expected = {'muse':240, 'super':180, 'mistral':240}
+        expected = {'muse':300, 'super':300, 'mistral':300}
         manifest = json.loads((ROOT/'portable/tier1_windows/SOURCE_AMENDMENT.json').read_text())
         self.assertEqual(manifest['first_output_seconds'], expected)
         for path in ('portable/tier1_windows/runner.py', 'tools/route_screen/tier1_emh_handoff_assigned_run.py'):

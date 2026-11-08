@@ -5,15 +5,15 @@
     "portable/tier1_windows/assignments.py": "cf27837c63297c960e5150b2b7fabf907f2c00fb0f6d409cdebf13305d90986d",
     "portable/tier1_windows/check.py": "c24663d82b232ba9d8cdf0cce41128f9e9ad68dbae0194ed6013e7382afd1bb9",
     "portable/tier1_windows/collect.py": "bd06cb66328fd55207f33825db5de25d2df6e084f6256f3cebb335c95ae11e22",
-    "portable/tier1_windows/common.py": "95d7c303a6cdb05a702c994d021dfbbc5772bf856417481fb598fe228fea3635",
+    "portable/tier1_windows/common.py": "48635193f44e39a5b10e0f26010ef778a73d797cdfbfdf9927aacb89d655f574",
     "portable/tier1_windows/download.py": "73aa78b7b8136ece0c004a2826417c8d4f4f1a0bfabd67a74af6135946f791c6",
     "portable/tier1_windows/package.py": "bfa5ec83159a04175a7c264dc80f4911b0b53251247f4a1415664a62a3d527af",
     "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
     "portable/tier1_windows/qualify.py": "f32b387271129f2e151d9ce2d0b7df60a4589cb698d0a02a585d257f0f4ac65e",
     "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
     "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
-    "portable/tier1_windows/retry_client.py": "f902370890bec94f987520e19885ed92c943bd1d09167d2f23b51a0e89a6e9d1",
-    "portable/tier1_windows/runner.py": "a7b290ce463cc3e9c6404a35f023d768f9d4b9f68add78b83de6a908c6944717",
+    "portable/tier1_windows/retry_client.py": "51aab7598bd8c2ba9aa8333af7bfdddc58781b351d93fc27b84ff7e21bbe228b",
+    "portable/tier1_windows/runner.py": "f2e5d00d6d26a8c96b2f5e4792eca070a2493bcd8615b181f956586c2d474f7f",
     "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
     "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
     "scripts/qualify_tier1_windows.ps1": "10592005293c88b55ba862814ab436b450655f7a6195fce685d4feb238bcc408",
@@ -30,20 +30,22 @@
     "scripts/adopt_team_allocation.py": "7b22678c1208c72944b26d7e090f8c4401af299cc8861c6d242bed7e5d4e6e2a",
     "scripts/team_worker_entry.py": "ca345811a4d2770142cc6390e9c8946196b214fded4cd3064adfe18dc283b9d4",
     "scripts/team_allocation_progress.py": "163816467bdc6e73c322104f5c7d2230d806356f7d47018585edba458ae01069",
-    "tools/route_screen/tier1_emh_handoff_assigned_run.py": "e5f941fea17cfae688563de1d50ebfaad6f873fe245a9d6d66188b6f7f49f83b",
+    "tools/route_screen/tier1_emh_handoff_assigned_run.py": "0f424f2e0c7917da7c313025a90491b91e09ec9e4535922aecfd5bd29d6cbba4",
     "portable/tier1_windows/reuse_verified_gates.py": "30df4f592f408e2cda842fc691305c1201c5a98c99bd4131e732186ea58252ec",
     "portable/tier1_windows/heartbeat_diagnostic.py": "5a280997f922fdfc3d97165631b6353f0e65cf8ab809e05b33b7c3be6f06d4df",
     "scripts/release_verified_prestart.py": "55b91c8224799786bf127663ee47f612070faf9ac5ac2c84a5efd21c2fb2b052",
     "tools/route_screen/tier1_remote_disconnect_recovery.py": "ed89938e8b83cbee0bf25a84839608f148a6249883b44d20d33cfd94c4c1a434",
     "tools/route_screen/tier1_remote_disconnect_runtime.py": "90bfdb07c1746fc3e8f4dbac4257dd7f3bc36aed8647e30fe014f89c71940b9c",
-    "portable/tier1_windows/team_worker.py": "476428d02d5f840ae0809769ba3088d453d24d59f12682f847537a138ac2e69f",
+    "portable/tier1_windows/team_worker.py": "57029853c26038b11feaa5c98bcac9f7b26eb6d5de2309620ed926e86a54921a",
     "portable/tier1_windows/reviewed_interrupt.py": "badfa6b76ad531564b4e27a2778ea327f68d5e3bab5edfdca725d5c7d95684ef",
     "portable/tier1_windows/reviewed_mistral_stream.py": "52d05c307e474c2c14dfa99779dae5af31929731c471a088d7432594f2943ea9",
     "portable/tier1_windows/reviewed_reboot.py": "fd59b9511cc3e925c7314436af53b41939ab492622f3c28e5f6f8ed6c8024605",
     "portable/tier1_windows/reviewed_reboot2.py": "6dc93c4f3e3dc02efdafc974321ae97e04275a4809f41e41b3b192c764e4cc65",
     "portable/tier1_windows/reviewed_dns.py": "a5c4b93fb922059d3bf500b9566c24c4caa2d189bfdd7946d689d15983041575",
-    "scripts/run_tier1_team_window.ps1": "58daa5b9908c08e284e64dd5390211462c751ffc05fdec6fd7a8770ca017f17f",
-    "portable/tier1_windows/workspace_transfer.py": "ea62a94c54e1ed9961f9698ddc9f121b811fabe942cf7c03953b649d933d74ed"
+    "scripts/run_tier1_team_window.ps1": "0ec3bdb0b6e6a8005cac657338aa0adb1feaa7db36d60a380a6e7a5e19c00fa6",
+    "portable/tier1_windows/workspace_transfer.py": "ea62a94c54e1ed9961f9698ddc9f121b811fabe942cf7c03953b649d933d74ed",
+    "portable/tier1_windows/reviewed_force_stop.py": "f64138d4f3151efa459c436b1022e13cf918bf87a53265fab02b870ac9190c57",
+    "portable/tier1_windows/reviewed_deferred_stop.py": "9da2c874115dc7519c39081820ab8859daf600d3aa6cf7018d086110222f2130"
   },
   "original_code_sha256": {
     "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
@@ -65,7 +67,7 @@
     "scripts/setup_tier1_windows.ps1": "e933e44f95e28afbf3ac244ac77f4fba9734d7fec581be311315447514e339f5"
   },
   "policy": "max4;two keys P/B/P/B after30/60/120s;one key after60/60/120s;existing transient classes only;original budgets retained",
-  "version": "portable-source-amendment-mistral240-v22",
+  "version": "portable-source-amendment-all300-reviewed-stop-v24",
   "vm_handoff_policy": "park600-no-replay-v1",
   "instrumentation": "http-stage-timing-v1;grouped DNS/TCP/TLS,upload,header wait;no payload/headers/secrets logged",
   "http500_policy": "Retry exact provider inference-connection internal-server-error only;sharedmax4;original budgets",
@@ -73,9 +75,9 @@
   "pause_policy": "full-state-turn-boundary-v1;15min softcutoff;finish in-flight turn and verified snapshot;retain episode budgets;max11730s emergency finalization grace;requires realVMpausegate",
   "defer_policy": "4 exhausted recognized transient attempts=>verified state deferred_infrastructure;retry only nextwindow;all prior budgets retained",
   "first_output_seconds": {
-    "muse": 240,
-    "super": 180,
-    "mistral": 240
+    "muse": 300,
+    "super": 300,
+    "mistral": 300
   },
   "compatible_pause_bindings": [
     "ab1edd9ed9729e15244a933d752d60df7c88fa5341f942e2bdadd2bce0ed3bb8",
@@ -94,5 +96,7 @@
   "reviewed_reboot": "Explicit reviewed reboot cold continuation;53completions preserved;2checkpoint turns plus complete request3 retained;unknown tool outcome,no solver replay;turn4 next;3requests10446tokens retained;conservative boot-time priorwall;4foreign IDs held;explicit historical qualification reuse",
   "reviewed_reboot2": "Explicit second-host-crash cold continuation:54completions preserved;checkpoint12 plus complete request13 retained;unknown tool outcome;turn14 next;13requests131247reported tokens;conservative boot-bound wall;restore2original sourcefiles only,generatedbucketfiles lost/disclosed;no solver replay;4external IDs held;historical qualification reuse explicit",
   "reviewed_dns": "One-use same-episode first-turn DNS continuation;130completions preserved;gaierror before upload verified;prior23.547seconds/1request/20480unknown reservation retained;0completed turns;initial loop messages from original config;no broad transport retry;4foreign IDs held;qualification reuse explicit",
-  "mistral_initial_output_amendment": "2026-11-08 prospective shared transport amendment: Mistral initial output180=>240seconds;Muse240/Super180 unchanged;idle60/absolute900 and retries/budgets unchanged;exact deferred-payload diagnostic first output182-197seconds;concurrent quota contention not excluded;historical failures retained;adopt between windows with valid source/config bindings,never silently reseal used recovery plans"
+  "mistral_initial_output_amendment": "2026-11-08 prospective shared transport amendment: Mistral initial output180=>240seconds;Muse240/Super180 unchanged;idle60/absolute900 and retries/budgets unchanged;exact deferred-payload diagnostic first output182-197seconds;concurrent quota contention not excluded;historical failures retained;adopt between windows with valid source/config bindings,never silently reseal used recovery plans",
+  "reviewed_force_stop": "Explicit worker03 2026-11-08 cold continuation;147 completions retained;checkpoint9;request10 returned no saved response;retry model turn10 retaining10requests/20480unknown reserve and priorwall;fresh guest/no solver replay;deferred full-state receipts first;new source/240s Mistral transport requires matching qualification;no historical receipt rewritten;user explicitly waives fresh VM/API qualification for this sealed source/timeout amendment;historical evidence revalidated,not relabeled passing",
+  "all_models_initial300": "User-authorized prospective300s initial output for Muse/Super/Mistral;idle60/absolute900/retries/budgets unchanged. Second force-stop retains deferred saved guest state plus1unknown request/20480reserve/184s. Old interrupted cold recovery not yet executed;new one-shot sealed plan retains prior costs. Explicit qualification waiver;historical integrity revalidated,no fresh pass fabricated."
 }

@@ -13582,3 +13582,18 @@ Retain all time/tokens/submissions/repair history. Earlier crash cold recoveries
 remain disclosed; final shutdown not yet confirmed. Peer reports/outcomes and four
 foreign-ID holds preserved. Primary eligibility unadjudicated. No runtime changes.
 Exact IDs/outcomes/turns/hashes:docs/team-progress/worker-03/20261108T173023Z-research-outcomes.json.
+
+2026-11-08 | WORKER03-STOP-REQUESTED-147 | result-backed progress
+2026-11-08T17:52:34.5325431+00:00:147completed,96 solved/51 unsolved;
+0paused,162pending. Window20261108-224525added0completions.
+Status snapshot: {"completed":147,"deferred_infrastructure":5,"pending":162,"pending_reviewed_continuation":1}; graceful STOP_REQUESTED marker installed. No forced interruption. Saved paused/deferred episodes precede pending episodes on relaunch.
+Retain all time/tokens/submissions/repair history. Earlier crash cold recoveries
+remain disclosed; final shutdown not yet confirmed. Peer reports/outcomes and four
+foreign-ID holds preserved. Primary eligibility unadjudicated. No runtime changes.
+Exact IDs/outcomes/turns/hashes:docs/team-progress/worker-03/20261108T175232Z-research-outcomes.json.
+
+2026-11-08 PKT | Shared all-model initial-output300s amendment and reviewed worker03 force-stop
+User explicitly requested force-stop of window20261108-224525, then300seconds initial output for all three models. Muse/Super/Mistral now300s;idle60s/absolute900s, four-attempt policy, backoffs and original scientific budgets remain unchanged. Prospective transport amendment;old failures/receipts remain historical. Adopt between windows;do not modify active source.
+147 completions remain96solved/51unsolved. No new completion in the short restarted window. Deferred episode1f93391ac925c1f2 was stopped during its first resumed model request with no saved response. Reuse its original immutable guest images under a new receipt,retain12total prior requests/184320unknown reserved tokens and add184seconds. No model/tool output fabricated. Original receipt and images unchanged;no guest/tool replay. Other deferred work stays ahead of pending work.
+Earlier interrupted episode07e6ab7cdd10ab89 has not executed its cold continuation;carry checkpoint9,10prior requests,20480unknown reserve and647seconds into a new one-shot plan. Earlier sealed plans retained. User explicitly waives fresh VM/API qualification;historical runtime/config/evidence integrity revalidated against current sealed source,not represented as a new passing qualification. Lost live guest state and analysis limitations remain recorded. Pacing settlement is idempotent only with unchanged counters and verified receipts.
+Worker03 entry:scripts/resume_reviewed_worker03.ps1 -Hours24. Shared model transport change applies across runners;worker03 recovery flags/waiver are not blanket authorization for other workers. Static syntax,source hashes and offline recovery validation passed;tests added/updated for user execution,not run. No VM/API probes/study episodes launched by the agent. Preserve four foreign-evidence holds and earliest-valid-attempt reconciliation rule.
