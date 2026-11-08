@@ -1,4 +1,4 @@
-"""Final roster:Muse240/others180 initial,60 inactivity,900 absolute SSE adapter.
+"""Final roster:Muse/Mistral240/Super180 initial,60 inactivity,900 absolute SSE adapter.
 
 Compose the existing admission, parsing, exposure, accounting and pacing layers.
 At most4attempts per turn/visit;backoff30/60/120s or60/60/120s with one key. All attempts accounted.
@@ -32,7 +32,7 @@ def repair_safe_messages(messages):
     return [m for i,m in enumerate(messages) if i not in omitted],omitted
 
 
-def initial_timeout(model_id):return 240 if model_id=='meta/muse-glimmer-30b' else 180
+def initial_timeout(model_id):return 240 if model_id in ('meta/muse-glimmer-30b','mistralai/mistral-large-4-1t-a52b') else 180
 
 def transient_failure(failure):
     return isinstance(failure,dict) and (failure.get('http_status') in (404,502) or is_inference_connection_500(failure) or any(failure.get(k) is True for k in ('request_timeout','empty_response','incomplete_stream','remote_disconnected')))

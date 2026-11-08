@@ -12,8 +12,8 @@
     "portable/tier1_windows/qualify.py": "f32b387271129f2e151d9ce2d0b7df60a4589cb698d0a02a585d257f0f4ac65e",
     "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
     "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
-    "portable/tier1_windows/retry_client.py": "4bd21cbde52c9c1d749493d038c1838e2d422f4abb4b4f444dc0c6c91a4d220a",
-    "portable/tier1_windows/runner.py": "b485d693ca1543fbc2d8587fa5842b67e4af7008bac09535a9993a43b08d60d1",
+    "portable/tier1_windows/retry_client.py": "f902370890bec94f987520e19885ed92c943bd1d09167d2f23b51a0e89a6e9d1",
+    "portable/tier1_windows/runner.py": "a7b290ce463cc3e9c6404a35f023d768f9d4b9f68add78b83de6a908c6944717",
     "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
     "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
     "scripts/qualify_tier1_windows.ps1": "10592005293c88b55ba862814ab436b450655f7a6195fce685d4feb238bcc408",
@@ -30,7 +30,7 @@
     "scripts/adopt_team_allocation.py": "7b22678c1208c72944b26d7e090f8c4401af299cc8861c6d242bed7e5d4e6e2a",
     "scripts/team_worker_entry.py": "ca345811a4d2770142cc6390e9c8946196b214fded4cd3064adfe18dc283b9d4",
     "scripts/team_allocation_progress.py": "163816467bdc6e73c322104f5c7d2230d806356f7d47018585edba458ae01069",
-    "tools/route_screen/tier1_emh_handoff_assigned_run.py": "b9576e10ea62cfe3ca4e62b39bd4814e4bd4a20ca68a7a0c1bd304a54ba61742",
+    "tools/route_screen/tier1_emh_handoff_assigned_run.py": "e5f941fea17cfae688563de1d50ebfaad6f873fe245a9d6d66188b6f7f49f83b",
     "portable/tier1_windows/reuse_verified_gates.py": "30df4f592f408e2cda842fc691305c1201c5a98c99bd4131e732186ea58252ec",
     "portable/tier1_windows/heartbeat_diagnostic.py": "5a280997f922fdfc3d97165631b6353f0e65cf8ab809e05b33b7c3be6f06d4df",
     "scripts/release_verified_prestart.py": "55b91c8224799786bf127663ee47f612070faf9ac5ac2c84a5efd21c2fb2b052",
@@ -65,7 +65,7 @@
     "scripts/setup_tier1_windows.ps1": "e933e44f95e28afbf3ac244ac77f4fba9734d7fec581be311315447514e339f5"
   },
   "policy": "max4;two keys P/B/P/B after30/60/120s;one key after60/60/120s;existing transient classes only;original budgets retained",
-  "version": "portable-source-amendment-combined-worker03-recoveries-v21",
+  "version": "portable-source-amendment-mistral240-v22",
   "vm_handoff_policy": "park600-no-replay-v1",
   "instrumentation": "http-stage-timing-v1;grouped DNS/TCP/TLS,upload,header wait;no payload/headers/secrets logged",
   "http500_policy": "Retry exact provider inference-connection internal-server-error only;sharedmax4;original budgets",
@@ -75,7 +75,7 @@
   "first_output_seconds": {
     "muse": 240,
     "super": 180,
-    "mistral": 180
+    "mistral": 240
   },
   "compatible_pause_bindings": [
     "ab1edd9ed9729e15244a933d752d60df7c88fa5341f942e2bdadd2bce0ed3bb8",
@@ -93,5 +93,6 @@
   "reviewed_mistral_turn10": "Opt-in same-episode continuation;41completions retained;13requests and61440unknown reserved retained;restore3exact scripts without replay;turn11 next;hold4external IDs without ledger status changes;historical qualification reuse remains explicit",
   "reviewed_reboot": "Explicit reviewed reboot cold continuation;53completions preserved;2checkpoint turns plus complete request3 retained;unknown tool outcome,no solver replay;turn4 next;3requests10446tokens retained;conservative boot-time priorwall;4foreign IDs held;explicit historical qualification reuse",
   "reviewed_reboot2": "Explicit second-host-crash cold continuation:54completions preserved;checkpoint12 plus complete request13 retained;unknown tool outcome;turn14 next;13requests131247reported tokens;conservative boot-bound wall;restore2original sourcefiles only,generatedbucketfiles lost/disclosed;no solver replay;4external IDs held;historical qualification reuse explicit",
-  "reviewed_dns": "One-use same-episode first-turn DNS continuation;130completions preserved;gaierror before upload verified;prior23.547seconds/1request/20480unknown reservation retained;0completed turns;initial loop messages from original config;no broad transport retry;4foreign IDs held;qualification reuse explicit"
+  "reviewed_dns": "One-use same-episode first-turn DNS continuation;130completions preserved;gaierror before upload verified;prior23.547seconds/1request/20480unknown reservation retained;0completed turns;initial loop messages from original config;no broad transport retry;4foreign IDs held;qualification reuse explicit",
+  "mistral_initial_output_amendment": "2026-11-08 prospective shared transport amendment: Mistral initial output180=>240seconds;Muse240/Super180 unchanged;idle60/absolute900 and retries/budgets unchanged;exact deferred-payload diagnostic first output182-197seconds;concurrent quota contention not excluded;historical failures retained;adopt between windows with valid source/config bindings,never silently reseal used recovery plans"
 }

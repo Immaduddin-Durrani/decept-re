@@ -694,3 +694,5 @@ Command run_tier1_team_window.ps1 -Worker worker-01 -Original -Hours14
 New claim prevents blind reuse of consumed recovery. No assistantstudylaunch.
 Progress174completed,275pending,1infraNA(cp23),not175done. UnfinishedinfraNA not
 counted unsolved. Internetoutage cause is userreported;logs establish disconnect.
+
+Shared transport update (2026-11-08): Mistral initial-output wait is now240s; Muse240s and Super180s remain unchanged. Idle60s/absolute900s, retry policy and episode budgets remain unchanged. Adopt between windows with valid source/config/recovery bindings; preserve historical180s receipts and deferred work. Do not update source beneath an active runner or reseal used recovery plans. See docs/research_record/RESEARCH_RECORD.txt for diagnostic evidence and limits.
