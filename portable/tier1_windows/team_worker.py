@@ -19,17 +19,45 @@ def configure(assignment,original=False):
  else:
   import portable.tier1_windows.runner as runner
  os.environ["EMH_RUN_NAME"]=runner.RUN.name  # Parent/child must use exactly the same output folder.
- from portable.tier1_windows.heartbeat_diagnostic import install
- install(runner)
+ if os.environ.get('TIER1_REVIEWED_INTERRUPTION')=='85e43c377c152cd3':
+  if original or assignment['worker']!='worker-03':raise ValueError('Reviewed cold interruption belongs to portable worker-03 only')
+  from portable.tier1_windows.reviewed_interrupt import install
+  install(runner)
+ if os.environ.get('TIER1_REVIEWED_INTERRUPTION')=='72ac9135786436fd':
+  if original or assignment['worker']!='worker-03':raise ValueError('Reviewed Mistral continuation belongs to portable worker-03 only')
+  from portable.tier1_windows.reviewed_mistral_stream import install
+  install(runner)
+ if os.environ.get('TIER1_REVIEWED_INTERRUPTION')=='5eb4c49dc2595096':
+  if original or assignment['worker']!='worker-03':raise ValueError('Reviewed reboot continuation belongs to portable worker-03 only')
+  from portable.tier1_windows.reviewed_reboot import install
+  install(runner)
+ if os.environ.get('TIER1_REVIEWED_INTERRUPTION')=='4c870595a406f919':
+  if original or assignment['worker']!='worker-03':raise ValueError('Second reboot recovery belongs to portable worker-03 only')
+  from portable.tier1_windows.reviewed_reboot2 import install
+  install(runner)
+ if os.environ.get('TIER1_REVIEWED_INTERRUPTION')=='cbea17cb2b10e0b7':
+  if original or assignment['worker']!='worker-03':raise ValueError('DNS recovery belongs to portable worker-03 only')
+  from portable.tier1_windows.reviewed_dns import install
+  install(runner)
+ from portable.tier1_windows.heartbeat_diagnostic import install as install_heartbeat
+ install_heartbeat(runner)
  return runner
 
 def main():
- p=argparse.ArgumentParser();mode=p.add_mutually_exclusive_group(required=True);mode.add_argument('--run',action='store_true');mode.add_argument('--worker',action='store_true');p.add_argument('--assignment',type=Path);p.add_argument('--hours',type=float,default=12);p.add_argument('--confirm');p.add_argument('--original',action='store_true');p.add_argument('--reuse-verified-gates',action='store_true');p.add_argument('--reviewed-disconnect',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser();mode=p.add_mutually_exclusive_group(required=True);mode.add_argument('--run',action='store_true');mode.add_argument('--worker',action='store_true');p.add_argument('--assignment',type=Path);p.add_argument('--hours',type=float,default=12);p.add_argument('--confirm');p.add_argument('--original',action='store_true');p.add_argument('--reuse-verified-gates',action='store_true');p.add_argument('--reviewed-interruption',action='store_true');p.add_argument('--reviewed-mistral-stream',action='store_true');p.add_argument('--reviewed-reboot',action='store_true');p.add_argument('--reviewed-reboot2',action='store_true');p.add_argument('--reviewed-dns',action='store_true');p.add_argument('--reviewed-disconnect',action='store_true');a=p.parse_args()
  path=a.assignment or Path(os.environ['TIER1_TEAM_ASSIGNMENT'])
  assignment=validate_assignment(load(path));require_activation(assignment)
  if not 4<=a.hours<=24:p.error('Hours4..24')
  original=a.original or os.environ.get('TIER1_TEAM_ORIGINAL')=='1'
+ if sum((a.reviewed_interruption,a.reviewed_mistral_stream,a.reviewed_reboot,a.reviewed_reboot2,a.reviewed_dns))>1:p.error('Select only one reviewed recovery')
+ reviewed_id='cbea17cb2b10e0b7' if a.reviewed_dns else '4c870595a406f919' if a.reviewed_reboot2 else '5eb4c49dc2595096' if a.reviewed_reboot else '72ac9135786436fd' if a.reviewed_mistral_stream else '85e43c377c152cd3' if a.reviewed_interruption else os.environ.get('TIER1_REVIEWED_INTERRUPTION') if a.worker else None
+ reviewed=reviewed_id in ('85e43c377c152cd3','72ac9135786436fd','5eb4c49dc2595096','4c870595a406f919','cbea17cb2b10e0b7')
+ if reviewed:
+  if original or assignment['worker']!='worker-03':raise ValueError('Reviewed cold interruption belongs to portable worker-03 only')
+  os.environ['TIER1_REVIEWED_INTERRUPTION']=reviewed_id
+ else:os.environ.pop('TIER1_REVIEWED_INTERRUPTION',None)
  os.environ.update(TIER1_TEAM_ASSIGNMENT=str(path.resolve()),TIER1_TEAM_ORIGINAL='1' if original else '0',TIER1_ORIGINAL_ASSIGNMENT=str(path.resolve()),TIER1_WINDOWS_ASSIGNMENT=str(path.resolve()))
+ if a.reviewed_disconnect and reviewed:p.error('Select only one reviewed recovery')
  runner=configure(assignment,original)
  recovery=a.reviewed_disconnect or (a.worker and os.environ.get('TIER1_REVIEWED_DISCONNECT')=='muse23-v1')
  if recovery:
@@ -38,10 +66,23 @@ def main():
   recover(runner);os.environ['TIER1_REVIEWED_DISCONNECT']='muse23-v1'
  reuse=a.reuse_verified_gates or (a.worker and os.environ.get('TIER1_REUSE_VERIFIED_GATES')=='explicit-safe-window')
  if reuse:
-  if not original:raise ValueError('This reviewed reuse applies only to the originalPC;otherPCs need their own qualification')
   os.environ['TIER1_REUSE_VERIFIED_GATES']='explicit-safe-window'
-  from portable.tier1_windows.reuse_verified_gates import install
-  install(runner)
+  if not original:
+   if not reviewed or assignment['worker']!='worker-03':raise ValueError('Portable reuse requires the reviewed worker03 cold continuation')
+   if reviewed_id=='cbea17cb2b10e0b7':
+    from portable.tier1_windows.reviewed_dns import install_reuse
+   elif reviewed_id=='4c870595a406f919':
+    from portable.tier1_windows.reviewed_reboot2 import install_reuse
+   elif reviewed_id=='5eb4c49dc2595096':
+    from portable.tier1_windows.reviewed_reboot import install_reuse
+   elif reviewed_id=='72ac9135786436fd':
+    from portable.tier1_windows.reviewed_mistral_stream import install_reuse
+   else:
+    from portable.tier1_windows.reviewed_interrupt import install_reuse
+   install_reuse(runner)
+  else:
+   from portable.tier1_windows.reuse_verified_gates import install
+   install(runner)
  if a.worker:return runner.worker(a.hours,None,False,False)
  if a.confirm!=f'AUTHORIZE TEAM WINDOW {a.hours:.2f}H':p.error('Exact authorization required')
  if original:

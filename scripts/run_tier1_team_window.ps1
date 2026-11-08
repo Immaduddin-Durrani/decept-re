@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('worker-01','worker-02','worker-03')][string]$Worker,[ValidateRange(4,24)][double]$Hours=12,[switch]$Original,[switch]$ReuseVerifiedGates,[switch]$ReviewedDisconnect)
+param([Parameter(Mandatory=$true)][ValidateSet('worker-01','worker-02','worker-03')][string]$Worker,[ValidateRange(4,24)][double]$Hours=12,[switch]$Original,[switch]$ReuseVerifiedGates,[switch]$ReviewedInterruption,[switch]$ReviewedMistralStream,[switch]$ReviewedReboot,[switch]$ReviewedReboot2,[switch]$ReviewedDns,[switch]$ReviewedDisconnect)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $python=if($Original){Join-Path $projectRoot '.venv\Scripts\python.exe'}else{Join-Path $projectRoot 'data\portable-windows\venv\Scripts\python.exe'}
@@ -13,6 +13,11 @@ try {
  $taskArgs=@('-B','-u','-m','portable.tier1_windows.team_worker','--run','--assignment',$assignment,'--hours',"$Hours",'--confirm',$expected)
  if($Original){$taskArgs+='--original'}
  if($ReuseVerifiedGates){$taskArgs+='--reuse-verified-gates'}
+ if($ReviewedInterruption){$taskArgs+='--reviewed-interruption'}
+ if($ReviewedMistralStream){$taskArgs+='--reviewed-mistral-stream'}
+ if($ReviewedReboot){$taskArgs+='--reviewed-reboot'}
+ if($ReviewedReboot2){$taskArgs+='--reviewed-reboot2'}
+ if($ReviewedDns){$taskArgs+='--reviewed-dns'}
  if($ReviewedDisconnect){$taskArgs+='--reviewed-disconnect'}
  & $python @taskArgs
  if($LASTEXITCODE -ne 0){throw 'Worker halted;preserve evidence. Do not replay completed/interrupted episodes.'}

@@ -236,9 +236,9 @@
       "infra_na": 1
     },
     "worker-03": {
-      "completed": 100,
-      "paused": 1,
-      "pending": 214
+      "claimed": 1,
+      "completed": 130,
+      "pending": 184
     }
   },
   "hamza_verified_additional_completed_id": "4b17209a968d8aff",
@@ -249,7 +249,7 @@
   "local_adoption_status": {
     "worker-01": "adopted;122completed,1paused",
     "worker-02": "must pull activation and adopt;37completed,1infraNA retained",
-    "worker-03": "Adopted;latest window safely paused;see dated local report;four foreign IDs held"
+    "worker-03": "Adopted;24hDNSrecovery window active at snapshot;130completed,1claimed,184pending;four foreign IDs held"
   },
   "next_original_window_hours": 24,
   "paused_original_episode": {
@@ -261,14 +261,14 @@
     "remaining_turns": 5
   },
   "worker03_reconciliation_required": true,
-  "worker03_latest_local_report": "docs/team-progress/worker-03/20261107T101448Z-research-outcomes.json",
+  "worker03_latest_local_report": "docs/team-progress/worker-03/20261108T103235Z-research-outcomes.json",
   "worker03_recorded_outcomes": {
-    "solved": 58,
-    "unsolved": 42,
-    "completed_records": 100,
+    "solved": 79,
+    "unsolved": 51,
+    "completed_records": 130,
     "invalid_or_missing_completed_records": 0,
     "primary_eligible_solved": null,
     "primary_eligible_unsolved": null,
-    "primary_eligibility_not_adjudicated": 100
+    "primary_eligibility_not_adjudicated": 130
   }
 }
