@@ -385,3 +385,8 @@ worker-03/20261108T103235Z-research-outcomes.json
 
 
 2026-11-08:shared recovery-only workspace transfer now uses bounded2048byte chunks and verifies source/final SHA256, preventing command-size rejection. Reviewed workspace restoration uses this helper;no scientific limits,retry policy,model prompts or active windows changed. OriginalPC recovery59071c56eba25221 v2 preserves248completed results and cp17;failed recovery had no new model request.
+
+
+## Future exploratory follow-ups — 8 November 2026
+
+[Post-Tier 1 options](../tier2_exploratory_options_20261108.md) records conditional repeatability, effort/cue-engagement analysis, verification-access factorials, warnings and task/model expansion with illustrative episode costs. These are proposals only: finish frozen Tier 1 analysis/review, select one focused follow-up prospectively, and retain Tier 3 warning scope unless separately amended. No runtime, limits, assignments or launch authorization changes.

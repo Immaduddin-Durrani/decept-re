@@ -565,6 +565,14 @@ Location of this file: prompts (DON'T DELETE)\architecture.txt
     cost and precision. These are future gates, not extra Tier1 entry conditions
     or authorization to start Tier2 now. General Tier1 tool/isolation/platform
     readiness remains required separately.
+    2026-11-08 exploratory follow-up note (PROPOSED, no launch): see
+    docs/tier2_exploratory_options_20261108.md. First finish frozen Tier1
+    success/effort analysis and eligibility review. Options: balanced repeated
+    trials for response variability; fresh programs for task generalisation;
+    baseline/misleading x verification-access factorial for mechanism; warnings
+    remain Tier3 unless separately re-scoped. New models/carriers conditional.
+    Predefine one bounded follow-up; no search for a desired harmful result,
+    no retroactive equivalence threshold, no change to frozen Tier1 or runs.
 2.4 Tier 3 Defender vs attacker: warning/cross-check countermeasures on
     1-2 models and the 2-3 most damaging cues; attacker cost (extra
     tokens/steps vs penalty recovered).

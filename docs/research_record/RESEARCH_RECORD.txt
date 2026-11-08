@@ -13564,3 +13564,7 @@ remains unadjudicated. No tests/VM/API execution byassistant forpublication.
 
 
 2026-11-08:shared recovery-only workspace transfer now uses bounded2048byte chunks and verifies source/final SHA256, preventing command-size rejection. Reviewed workspace restoration uses this helper;no scientific limits,retry policy,model prompts or active windows changed. OriginalPC recovery59071c56eba25221 v2 preserves248completed results and cp17;failed recovery had no new model request.
+
+
+2026-11-08 | IDEA:POST-TIER1-OPTIONS | PROPOSED, not adopted or authorized
+User requests future exploratory planning after the current mixed descriptive effect. New docs/tier2_exploratory_options_20261108.md distinguishes variability replication, effort analysis, verification-access mechanisms, existing Tier3 warning scope, additional programs/models and carrier validation. Cost examples:6programs x3models x10conditions=180episodes per extra repeat;one-cue2x2factorial=72per trial,108with neutral. Counts are illustrative,not power guarantees. One-trial breadth does not systematically erase harm. Selection and estimands/budgets must be fixed prospectively;post-hoc subgroup leads need independent validation. Preserve program clustering, eligibility/recovery review,censored-budget and solved-only selection limitations. No claims of proof of no effect or causal verification mechanism. Tier1 freeze/runs/assignments unchanged;no model/API/VM launches. Architecture scope pointer and current study plan updated.
