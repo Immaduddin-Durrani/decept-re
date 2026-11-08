@@ -1,15 +1,15 @@
-# Worker-03: research progress
+# Worker-03 research progress
 
-UTC snapshot: 2026-11-08T17:52:34.5325431+00:00
-Local315ownership: **147completed:96 solved/51 unsolved; 0paused;5deferred;active;162pending.**
-[Exact completed/solved/unsolved/pending IDs and metadata](worker-03/20261108T175232Z-research-outcomes.json).
+Snapshot: 20261108T215325Z UTC (2026-11-09 PKT).
 
-Window20261108-224525: force-stopped by user; process tree exited. It added0completions. Status snapshot: {"completed":147,"deferred_infrastructure":5,"pending":162,"pending_reviewed_continuation":1}; User explicitly force-stopped the run; interrupted request accounting retained. Saved paused/deferred episodes precede pending episodes on relaunch.
+Local315ownership: **152completed:101solved/51unsolved;162pending;1interrupted_unknown.** Total unfinished163. Four pending IDs remain held for teammate reconciliation (158other pending plus1interrupted recovery). No deferred or paused local episodes remain in this snapshot.
 
-Last-window completed IDs: .
+[Exact IDs, outcomes, turns and result hashes](worker-03/20261108T215325Z-research-outcomes.json).
 
-Earlier crash cold recoveries retain lost-workspace/recovery disclosures;this pause is full-state. Reported outcomes are not final primary-analysis eligibility.
+Window20261108-225340 completed all five previously deferred episodes before halting on episode07e6ab7cdd10ab89. QEMU stderr records an unavailable local QMP control port64334. Failure occurred before any new model request or solver call for that episode;cleanup passed. This evidence does not establish which process or Windows reservation made the port unavailable.
 
-Foreign worker02 evidence remains distinct:three completions and one pause currently belong toworker03,but allfour stay pending locally and held from dispatch. Preserve teammate outcomes/timestamps and reconcile before dispatch.
+A new opt-in one-shot recovery retains original checkpoint9,10prior API requests,20480unknown-reserved tokens and771seconds prior wall (including the failed startup). Retry model turn10 in a fresh guest with newly allocated ports;no solver replay. Earlier plans/receipts remain immutable. All152completed ledger entries/results are retained. Primary-analysis eligibility remains unadjudicated;historical cold-guest limitations remain disclosed.
 
-No runtime/ledger changes,credentials,answers,commands,transcripts or VM images published.
+Local24h relaunch: scripts/resume_reviewed_worker03.ps1 -Hours24. All three models retain300s initial-output,60s idle,900s absolute caps. Explicit historical qualification waiver is recorded;no fresh qualification pass fabricated. Offline integrity verification passed;no tests,VMs,API probes or study episodes launched by this publication.
+
+Foreign worker02 evidence:3completed/1paused records remain separately sourced in shared ownership projections. Do not count them as local completions or dispatch their four held IDs.

@@ -12,8 +12,8 @@ class ForceStopTests(unittest.TestCase):
     def test_real_evidence_reconciles_without_runtime(self):
         cp, ledger, row, completed = recovery.inspect()
         self.assertEqual(cp['step_index'],9)
-        self.assertIn(row['status'],('claimed','pending_reviewed_continuation'))
-        self.assertEqual(len(completed),147)
+        self.assertIn(row['status'],('claimed','pending_reviewed_continuation','interrupted_unknown'))
+        self.assertEqual(len(completed),152)
 
     def test_unaccounted_request_rejected(self):
         original=Path.glob

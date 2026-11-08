@@ -402,3 +402,7 @@ Local147completed:96 solved/51 unsolved;0paused,162pending. Latest window added1
 Local147completed:96 solved/51 unsolved;0paused,162pending. Latest window added0completions; force-stopped; no successful cleanup receipt fabricated. Status snapshot: {"completed":147,"deferred_infrastructure":5,"pending":162,"pending_reviewed_continuation":1}; User explicitly force-stopped the run; interrupted request accounting retained. Saved paused/deferred episodes precede pending episodes on relaunch. [Exact IDs/outcomes](worker-03/20261108T175232Z-research-outcomes.json). Four foreign IDs remain held;peer reports preserved.
 
 Shared current transport: all three models initial-output300s (2026-11-08);idle60s/absolute900s and scientific budgets unchanged. Worker03 user force-stop is reviewed;147completed(96solved/51unsolved),deferred-first24h resume via scripts/resume_reviewed_worker03.ps1. Historical qualification reuse is an explicit worker03 waiver,not fresh qualification. Other runners adopt between windows using their own valid bindings.
+
+## Worker03 port-failure recovery (2026-11-09 PKT)
+
+Local152completed:101solved/51unsolved;162pending,1interrupted_unknown. The five deferred episodes completed. QEMU then failed to bind a local control port before any new model/tool call in the recovery episode. New one-shot recovery retains checkpoint9/all costs including771prior seconds;fresh guest gets new ports. Four foreign IDs stay held. [Details](WORKER03_STATUS.md). All-model300s timeout and explicit qualification waiver unchanged.

@@ -44,7 +44,7 @@
     "portable/tier1_windows/reviewed_dns.py": "a5c4b93fb922059d3bf500b9566c24c4caa2d189bfdd7946d689d15983041575",
     "scripts/run_tier1_team_window.ps1": "0ec3bdb0b6e6a8005cac657338aa0adb1feaa7db36d60a380a6e7a5e19c00fa6",
     "portable/tier1_windows/workspace_transfer.py": "ea62a94c54e1ed9961f9698ddc9f121b811fabe942cf7c03953b649d933d74ed",
-    "portable/tier1_windows/reviewed_force_stop.py": "f64138d4f3151efa459c436b1022e13cf918bf87a53265fab02b870ac9190c57",
+    "portable/tier1_windows/reviewed_force_stop.py": "006ec3e43f0b3b37f979f0d16f56b8a36511e0c60023b967b9f2992859b0ae83",
     "portable/tier1_windows/reviewed_deferred_stop.py": "9da2c874115dc7519c39081820ab8859daf600d3aa6cf7018d086110222f2130"
   },
   "original_code_sha256": {
@@ -67,7 +67,7 @@
     "scripts/setup_tier1_windows.ps1": "e933e44f95e28afbf3ac244ac77f4fba9734d7fec581be311315447514e339f5"
   },
   "policy": "max4;two keys P/B/P/B after30/60/120s;one key after60/60/120s;existing transient classes only;original budgets retained",
-  "version": "portable-source-amendment-all300-reviewed-stop-v24",
+  "version": "portable-source-amendment-reviewed-port-relaunch-v25",
   "vm_handoff_policy": "park600-no-replay-v1",
   "instrumentation": "http-stage-timing-v1;grouped DNS/TCP/TLS,upload,header wait;no payload/headers/secrets logged",
   "http500_policy": "Retry exact provider inference-connection internal-server-error only;sharedmax4;original budgets",

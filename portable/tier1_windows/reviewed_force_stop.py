@@ -10,7 +10,7 @@ from .reviewed_mistral_stream import HELD
 EPISODE = '07e6ab7cdd10ab89'
 RUN = HOME/'runs/20261108-152931'
 SOURCE = RUN/'episodes'/EPISODE
-DEST = HOME/'recoveries/force-stop-20261108-turn10-v4-all300'
+DEST = HOME/'recoveries/force-stop-20261109-port-relaunch-v6'
 PLAN = DEST/'PLAN.json'
 PACING = ROOT/'data/pilot-harder/capability-v1/SHARED_PACING.json'
 
@@ -38,8 +38,20 @@ def inspect():
         raise ValueError('Workspace history needs another review')
     ledger = load(HOME/'CAMPAIGN_LEDGER.json')
     row = ledger['cells'][EPISODE]
-    if row['status'] not in ('claimed','pending_reviewed_continuation') or Path(row['run_folder']).resolve() != RUN.resolve():
+    if row['status'] not in ('claimed','pending_reviewed_continuation','interrupted_unknown'):
         raise ValueError('Interrupted claim changed')
+    if row['status']=='interrupted_unknown':
+        failed=HOME/'runs/20261108-225340'
+        if Path(row['run_folder']).resolve()!=failed.resolve():
+            raise ValueError('Unexpected failed window')
+        folder=failed/'episodes'/EPISODE
+        if (folder/'api').exists() or (folder/'CHECKPOINT.json').exists():
+            raise ValueError('New model/checkpoint evidence requires review')
+        error=(failed/(EPISODE+'-analysis-qemu-stderr.log.epoch2')).read_text()
+        if 'Failed to find an available port' not in error or not load(failed/'FINAL_CLEANUP.json')['passed']:
+            raise ValueError('Expected verified pre-model port failure')
+    elif Path(row['run_folder']).resolve()!=RUN.resolve():
+        raise ValueError('Unexpected source run')
     if row['status']=='pending_reviewed_continuation':
         previous=HOME/'recoveries/force-stop-20261108-turn10-v3/PLAN.json'
         if row.get('recovery_plan')!=str(previous) or row.get('recovery_plan_sha256')!=sha(previous):
@@ -47,7 +59,7 @@ def inspect():
         if (HOME/'runs/20261108-224525/episodes'/EPISODE).exists():
             raise ValueError('Original recovery already executed;review needed')
     completed = {e:r for e,r in ledger['cells'].items() if r['status'] == 'completed'}
-    if len(completed) != 147 or any(ledger['cells'][e]['status'] != 'pending' for e in HELD):
+    if len(completed) != 152 or any(ledger['cells'][e]['status'] != 'pending' for e in HELD):
         raise ValueError('Completed/foreign evidence changed')
     return cp, ledger, row, completed
 
@@ -61,9 +73,20 @@ def prepare():
     # Timestamp written after verified process exit; includes image preparation.
     stopped = (HOME/'USER_FORCE_STOP.json').stat().st_mtime
     prior = math.ceil(stopped - datetime.fromisoformat(row['claimed_at']).timestamp() + 1)
+    if row['status']=='interrupted_unknown':
+        failed=HOME/'runs/20261108-225340'
+        old_plan=load(HOME/'recoveries/force-stop-20261108-turn10-v4-all300/PLAN.json')
+        events=[json.loads(line) for line in (failed/'PROGRESS.jsonl').read_text().splitlines()]
+        claimed=next(e['elapsed_s'] for e in events if e.get('event')=='ASSIGNMENT_CLAIMED' and e.get('episode')==EPISODE)
+        prior=old_plan['prior_wall_s']+math.ceil(load(failed/'WORKER_SUMMARY.json')['elapsed_s']-claimed+1)
     if not 0 < prior < 10800:
         raise ValueError('Original episode time unavailable')
     files = [p for p in SOURCE.rglob('*') if p.is_file()]
+    if row['status']=='interrupted_unknown':
+        failed=HOME/'runs/20261108-225340'
+        files += [p for p in (failed/'episodes'/EPISODE).rglob('*') if p.is_file()]
+        files += [failed/n for n in ('PROGRESS.jsonl','WORKER_SUMMARY.json','FINAL_CLEANUP.json','API_LEDGER.json',EPISODE+'-analysis-qemu-stderr.log.epoch2')]
+        files.append(HOME/'recoveries/force-stop-20261108-turn10-v4-all300/PLAN.json')
     files += list((RUN/(EPISODE+'-analysis-commands')).glob('*.json'))
     files += [RUN/n for n in ('API_LEDGER.json', 'PROGRESS.jsonl', 'HOST_BINDING.json', 'TRANSPORT_AMENDMENT.json')]
     files += [HOME/'USER_FORCE_STOP.json', PACING]
@@ -116,6 +139,12 @@ def settle_locked():
     if (DEST/'PACING_SETTLED.json').exists():
         if current.get('in_flight'):
             raise ValueError('Another request is active')
+        return
+    if current == before and before.get('in_flight') is False and 'reviewed_force_stop_plan' not in before:
+        failed=HOME/'runs/20261108-225340'
+        if load(failed/'API_LEDGER.json').get('pending_request') or not load(failed/'FINAL_CLEANUP.json')['passed']:
+            raise ValueError('Unexpected pending request/cleanup')
+        write(DEST/'PACING_SETTLED.json',dict(plan_sha256=sha(PLAN),already_idle=True,new_sha256=sha(PACING)))
         return
     if current == before and before.get('in_flight') is False:
         previous = HOME/'recoveries/force-stop-20261108-turn10-v1'
@@ -190,7 +219,7 @@ def main():
     plan=prepare() if args.prepare else validate()
     if args.settle_pacing:
         settle()
-    print(f"PASS offline recovery:147 completions retained;retry turn10;10 requests/20480 unknown reserve;prior wall {plan['prior_wall_s']}s;no VM/API calls.")
+    print(f"PASS offline recovery:152 completions retained;retry turn10;10 requests/20480 unknown reserve;prior wall {plan['prior_wall_s']}s;no VM/API calls.")
 
 
 if __name__=='__main__':
