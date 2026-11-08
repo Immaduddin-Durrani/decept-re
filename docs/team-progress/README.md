@@ -392,3 +392,7 @@ worker-03/20261108T103235Z-research-outcomes.json
 [Post-Tier 1 options](../tier2_exploratory_options_20261108.md) records conditional repeatability, effort/cue-engagement analysis, verification-access factorials, warnings and task/model expansion with illustrative episode costs. These are proposals only: finish frozen Tier 1 analysis/review, select one focused follow-up prospectively, and retain Tier 3 warning scope unless separately amended. No runtime, limits, assignments or launch authorization changes.
 
 Shared transport update (2026-11-08): Mistral initial-output wait is now240s; Muse240s and Super180s remain unchanged. Idle60s/absolute900s, retry policy and episode budgets remain unchanged. Adopt between windows with valid source/config/recovery bindings; preserve historical180s receipts and deferred work. Do not update source beneath an active runner or reseal used recovery plans. See docs/research_record/RESEARCH_RECORD.txt for diagnostic evidence and limits.
+
+## Worker03 progress and graceful stop request (20261108T173023Z)
+
+Local147completed:96 solved/51 unsolved;0paused,162pending. Latest window added17completions; graceful stop requested, final cleanup not yet confirmed. Status snapshot: {"claimed":1,"completed":147,"deferred_infrastructure":5,"pending":162}; graceful STOP_REQUESTED marker installed. No forced interruption. Saved paused/deferred episodes precede pending episodes on relaunch. [Exact IDs/outcomes](worker-03/20261108T173023Z-research-outcomes.json). Four foreign IDs remain held;peer reports preserved.
