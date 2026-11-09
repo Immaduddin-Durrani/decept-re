@@ -237,9 +237,10 @@
       "infra_na": 1
     },
     "worker-03": {
-      "completed": 152,
-      "interrupted_unknown": 1,
-      "pending": 162
+      "claimed": 1,
+      "completed": 191,
+      "deferred_infrastructure": 1,
+      "pending": 122
     }
   },
   "hamza_verified_additional_completed_id": "4b17209a968d8aff",
@@ -250,7 +251,7 @@
   "local_adoption_status": {
     "worker-01": "Adopted; 270 local completions, 173 pending, six deferred, one paused; snapshot 2026-11-09T06:53:44Z.",
     "worker-02": "must pull activation and adopt;37completed,1infraNA retained",
-    "worker-03": "Adopted;152localcompleted(101solved/51unsolved),162pending/1interrupted;pre-model port failure reviewed;4foreign IDs held"
+    "worker-03": "Adopted;accidental host shutdown; interrupted claim requires reviewed recovery;see dated snapshot;see dated local report;four foreign IDs held"
   },
   "next_original_window_hours": 24,
   "paused_original_episode": {
@@ -263,15 +264,15 @@
     "api_requests": 0
   },
   "worker03_reconciliation_required": true,
-  "worker03_latest_local_report": "docs/team-progress/worker-03/20261108T215325Z-research-outcomes.json",
+  "worker03_latest_local_report": "docs/team-progress/worker-03/20261109T074455Z-research-outcomes.json",
   "worker03_recorded_outcomes": {
-    "solved": 101,
-    "unsolved": 51,
-    "completed_records": 152,
+    "solved": 135,
+    "unsolved": 56,
+    "completed_records": 191,
     "invalid_or_missing_completed_records": 0,
     "primary_eligible_solved": null,
     "primary_eligible_unsolved": null,
-    "primary_eligibility_not_adjudicated": 152
+    "primary_eligibility_not_adjudicated": 191
   },
   "worker01_latest_local_report": "docs/team-progress/worker-01/20261109T065344Z-research-outcomes.json",
   "worker01_recorded_outcomes": {

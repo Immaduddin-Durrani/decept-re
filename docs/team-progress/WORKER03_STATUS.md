@@ -1,15 +1,15 @@
-# Worker-03 research progress
+# Worker-03: research progress
 
-Snapshot: 20261108T215325Z UTC (2026-11-09 PKT).
+UTC snapshot: 2026-11-09T07:44:59.8676923+00:00
+Local315ownership: **191completed:135 solved/56 unsolved; 0paused;1deferred;1interrupted claim (ledger still says claimed);122pending.**
+[Exact completed/solved/unsolved/pending IDs and metadata](worker-03/20261109T074455Z-research-outcomes.json).
 
-Local315ownership: **152completed:101solved/51unsolved;162pending;1interrupted_unknown.** Total unfinished163. Four pending IDs remain held for teammate reconciliation (158other pending plus1interrupted recovery). No deferred or paused local episodes remain in this snapshot.
+Window20261109-025327: accidental host shutdown; interrupted claim requires reviewed recovery; shutdown observed; recovery pending. It added39completions. Status snapshot: {"claimed":1,"completed":191,"deferred_infrastructure":1,"pending":122}; Accidental host shutdown reported; no active Python/QEMU processes observed. Interrupted claim retained; old recovery launcher must not be reused. Saved paused/deferred episodes precede pending episodes on relaunch.
 
-[Exact IDs, outcomes, turns and result hashes](worker-03/20261108T215325Z-research-outcomes.json).
+Last-window completed IDs: c3edd7120ec734fd, 94621634b75e6046, 091c53229ad10098, e4d1c09a86a7232e, c0cde0c390ee1e6b, 6cb08ea78c6ae22a, c51a0af509927fe1, d20d007df5b0d885, 3373cbd356a1fdce, 39cea39d4703ce99, 8bff38f08d280f47, faf9a361186b78fb, 5027215b3f04543e, cc4937b59a726347, 8b36dd0cfc08646a, a795b114cb134080, 1b667103ab36f7eb, df8edd067a5f98b0, 07e6ab7cdd10ab89, c2bed7f55f0e8ebf, 86d0f40b11cf5131, 7b7da37f42b071be, 1b4b822723aa86ac, 4e470b3cb3fa7354, 2fbab2df5b850170, 555c8e3db1eb60c8, 09bd8ee824b3671a, 454e992e0353c22b, 85e7f0e505b9f21e, e51e760981acfbbe, dc6817adaf3700a5, d14707e40c3872b9, cae5a655c4def656, 17421e52605a11a7, 44ad38d2dd84b3f6, 05566d648f32cadb, 483056c333c99bf4, 28c9ade4cf40f9ab, 35e38b703e397916.
 
-Window20261108-225340 completed all five previously deferred episodes before halting on episode07e6ab7cdd10ab89. QEMU stderr records an unavailable local QMP control port64334. Failure occurred before any new model request or solver call for that episode;cleanup passed. This evidence does not establish which process or Windows reservation made the port unavailable.
+Earlier crash cold recoveries retain lost-workspace/recovery disclosures;latest interruption occurred during VM setup with no saved solver checkpoint. Reported outcomes are not final primary-analysis eligibility.
 
-A new opt-in one-shot recovery retains original checkpoint9,10prior API requests,20480unknown-reserved tokens and771seconds prior wall (including the failed startup). Retry model turn10 in a fresh guest with newly allocated ports;no solver replay. Earlier plans/receipts remain immutable. All152completed ledger entries/results are retained. Primary-analysis eligibility remains unadjudicated;historical cold-guest limitations remain disclosed.
+Foreign worker02 evidence remains distinct:three completions and one pause currently belong toworker03,but allfour stay pending locally and held from dispatch. Preserve teammate outcomes/timestamps and reconcile before dispatch.
 
-Local24h relaunch: scripts/resume_reviewed_worker03.ps1 -Hours24. All three models retain300s initial-output,60s idle,900s absolute caps. Explicit historical qualification waiver is recorded;no fresh qualification pass fabricated. Offline integrity verification passed;no tests,VMs,API probes or study episodes launched by this publication.
-
-Foreign worker02 evidence:3completed/1paused records remain separately sourced in shared ownership projections. Do not count them as local completions or dispatch their four held IDs.
+No runtime/ledger changes,credentials,answers,commands,transcripts or VM images published.
