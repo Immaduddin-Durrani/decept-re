@@ -228,7 +228,7 @@
     "worker-01": {
       "completed": 285,
       "pending": 164,
-      "claimed": 1
+      "paused": 1
     },
     "worker-02": {
       "completed": 37,
@@ -248,12 +248,17 @@
     "saved_turns": 20
   },
   "local_adoption_status": {
-    "worker-01": "Current450 unchanged; live285completed,164pending,1claimed at 2026-11-09T18:27:27.829949+00:00",
+    "worker-01": "Stopped285;164pending,1paused;current450assignment unchanged",
     "worker-02": "must pull activation and adopt;37completed,1infraNA retained",
     "worker-03": "Adopted;accidental host shutdown; interrupted claim requires reviewed recovery;see dated snapshot;see dated local report;four foreign IDs held"
   },
   "next_original_window_hours": 24,
-  "paused_original_episode": null,
+  "paused_original_episode": {
+    "episode_id": "e5965b3dedefc8f2",
+    "saved_turns": 10,
+    "remaining_turns": 14,
+    "prior_wall_s": 1545.1719999999914
+  },
   "worker03_reconciliation_required": true,
   "worker03_latest_local_report": "docs/team-progress/worker-03/20261109T074455Z-research-outcomes.json",
   "worker03_recorded_outcomes": {
@@ -265,7 +270,7 @@
     "primary_eligible_unsolved": null,
     "primary_eligibility_not_adjudicated": 191
   },
-  "worker01_latest_local_report": "docs/team-progress/worker-01/20261109T182727Z-research-outcomes.json",
+  "worker01_latest_local_report": "docs/team-progress/worker-01/20261109T184751Z-research-outcomes.json",
   "worker01_recorded_outcomes": {
     "solved": 170,
     "unsolved": 115,
@@ -300,9 +305,10 @@
   },
   "worker01_boundary_status": {
     "target_completed": 290,
-    "stopped": false,
+    "stopped": true,
     "bounded_future_launcher": "scripts/resume_worker01_to_290.ps1",
     "current_running_process_patched": false,
-    "guide": "docs/team-progress/WORKER01_290_BOUNDARY.md"
+    "guide": "docs/team-progress/WORKER01_290_BOUNDARY.md",
+    "completed_at_stop": 285
   }
 }
