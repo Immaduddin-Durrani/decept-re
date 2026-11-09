@@ -23,3 +23,5 @@ Approved 9 November 2026 (PKT). Prepared only; current activated allocation rema
 If safe stops overshoot the nominal counts, preserve the actual completed episodes and recompute equal additional work from the real unique-completion total, giving the remainder to worker-03. Protected partial work or unresolved foreign evidence may constrain the exact split;resolve that before activation. Never reset or select a preferred duplicate outcome to fit these totals.
 
 The machine-readable PLAN.json records the pending plan, current assignment hashes, protection rules and activation conditions. No study run, source change, ledger rewrite, assignment replacement or activation is performed by this publication.
+
+Exact ID selection is now frozen in portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/PLAN.json. Use that directory for authoritative next assignments;the earlier deferred-ID wording above is historical. Activation/adoption remains a separate stopped-host operation.

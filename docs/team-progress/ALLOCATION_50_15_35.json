@@ -282,7 +282,7 @@
   },
   "pending_reallocation": {
     "plan_id": "equal-tail-290-135-245-v2",
-    "status": "prepared_not_activated",
+    "status": "exact_ids_frozen_awaiting_stopped_host_adoption",
     "plan": "docs/team-progress/allocations/equal-tail-290-135-245-v2/PLAN.json",
     "guide": "docs/team-progress/allocations/equal-tail-290-135-245-v2/README.md",
     "switch_completed_targets": {
@@ -301,7 +301,31 @@
       "worker-03": 323
     },
     "active_assignments_unchanged": true,
-    "automatic_stop_installed": false
+    "automatic_stop_installed": false,
+    "exact_assignment": {
+      "allocation_id": "team-equal-tail-290-135-245-v2",
+      "status": "exact_ids_frozen_awaiting_stopped_host_adoption",
+      "directory": "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2",
+      "exact_ids_assigned": true,
+      "assignment_sha256": {
+        "worker-01": "2aee6d29d814409261665139ebac4079912b7df67712cd0360a5efdfc9e0faef",
+        "worker-02": "c3ae1b347886a3c17be5d94a54dedb349626a51c5ad746ad1bb8d6176e490819",
+        "worker-03": "b07a7a570cf5aa0f67d0267a6d08bfdbb69a051cf7009d1dab0d5b585b9b1aab"
+      },
+      "final_totals": {
+        "worker-01": 366,
+        "worker-02": 211,
+        "worker-03": 323
+      },
+      "fixed_original_prefix_counts": {
+        "worker-01": 290,
+        "worker-02": 135,
+        "worker-03": 245
+      },
+      "transfers": "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/TRANSFERS.json",
+      "ownership": "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/OWNERSHIP.json",
+      "activation_receipt": false
+    }
   },
   "worker01_boundary_status": {
     "target_completed": 290,

@@ -1146,7 +1146,7 @@
   "worker01_recovery_note": "Worker01 stopped at285completed:170recorded solved/115unsolved;164pending,1paused,0claimed/deferred/infra/interrupted. Window20261109-115915 added15completions and ended run_planned_pause;cleanup passed. Paused Muse/eval-emh-22/H_nm e5965b3dedefc8f2 retains checkpoint10,53784input+1193output tokens,20480unknown reservation,11prior API requests,1545.172prior wall seconds and0submissions. Receipt and both guest-image hashes verified;all285completed result hashes/identities verified. Resume same attempt with original budgets. Explicit historical qualification waiver remains disclosed;no fresh qualification pass. Current450ownership unchanged;equal-tail plan prepared,not activated. Next user-run16hwindow uses scripts/resume_worker01_to_290.ps1 -Hours16 and caps additional completions at5;ordinary cutoff can stop sooner. Await all three stopped exports before coordinated redistribution. Peer evidence/foreign holds retained;primary eligibility unadjudicated. Exact per-ID states/outcomes/accounting: docs/team-progress/worker-01/20261109T184751Z-research-outcomes.json. No tests,VM/API/qualification/study workload or cleanup launched.",
   "pending_reallocation": {
     "plan_id": "equal-tail-290-135-245-v2",
-    "status": "prepared_not_activated",
+    "status": "exact_ids_frozen_awaiting_stopped_host_adoption",
     "plan": "docs/team-progress/allocations/equal-tail-290-135-245-v2/PLAN.json",
     "guide": "docs/team-progress/allocations/equal-tail-290-135-245-v2/README.md",
     "switch_completed_targets": {
@@ -1165,6 +1165,30 @@
       "worker-03": 323
     },
     "active_assignments_unchanged": true,
-    "automatic_stop_installed": false
+    "automatic_stop_installed": false,
+    "exact_assignment": {
+      "allocation_id": "team-equal-tail-290-135-245-v2",
+      "status": "exact_ids_frozen_awaiting_stopped_host_adoption",
+      "directory": "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2",
+      "exact_ids_assigned": true,
+      "assignment_sha256": {
+        "worker-01": "2aee6d29d814409261665139ebac4079912b7df67712cd0360a5efdfc9e0faef",
+        "worker-02": "c3ae1b347886a3c17be5d94a54dedb349626a51c5ad746ad1bb8d6176e490819",
+        "worker-03": "b07a7a570cf5aa0f67d0267a6d08bfdbb69a051cf7009d1dab0d5b585b9b1aab"
+      },
+      "final_totals": {
+        "worker-01": 366,
+        "worker-02": 211,
+        "worker-03": 323
+      },
+      "fixed_original_prefix_counts": {
+        "worker-01": 290,
+        "worker-02": 135,
+        "worker-03": 245
+      },
+      "transfers": "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/TRANSFERS.json",
+      "ownership": "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/OWNERSHIP.json",
+      "activation_receipt": false
+    }
   }
 }
