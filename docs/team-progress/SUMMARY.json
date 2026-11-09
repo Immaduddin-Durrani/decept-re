@@ -1,12 +1,12 @@
 {
   "allocation_id": "team-50-15-35-v1",
-  "generated_at": "2026-11-09T07:44:59.8676923+00:00",
+  "generated_at": "2026-11-09T18:27:27.829949+00:00",
   "reported_counts": {
-    "claimed": 1,
-    "completed": 563,
-    "deferred_infrastructure": 7,
-    "paused": 3,
-    "pending": 326
+    "completed": 578,
+    "claimed": 2,
+    "pending": 317,
+    "paused": 2,
+    "deferred_infrastructure": 1
   },
   "missing_workers": [],
   "unreported_episodes": 0,
@@ -17,8 +17,8 @@
       "allocation_id": "team-50-15-35-v1",
       "assignment_sha256": "e668893adb68033ae308c4db6872158cff5b9bc6005393540b968962c1762157",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-09T06:53:44.758466+00:00",
-      "ledger_sha256": "df53e86ab8ac655f9173cd28a1d214f2aa6bfebd4f37212c41c34819ced449f4",
+      "exported_at": "2026-11-09T18:27:27.829949+00:00",
+      "ledger_sha256": "b3bb2bd9c198940a7fc264c060134eebffdd36e83673418b623fb3b5118a8b68",
       "states": {
         "6fc7fc7f0113c6b4": "completed",
         "02a4df7530e906d6": "completed",
@@ -256,22 +256,22 @@
         "5bbccd93c8283f44": "completed",
         "59071c56eba25221": "completed",
         "85b2ed5d474fc7a7": "completed",
-        "53eaddf430638727": "deferred_infrastructure",
+        "53eaddf430638727": "completed",
         "85e8ed9208ffa319": "completed",
         "1dec59dac97707b1": "completed",
-        "5959d9c4d065e83a": "deferred_infrastructure",
+        "5959d9c4d065e83a": "completed",
         "d225eed05d4c904a": "completed",
         "d8836d537ef08f15": "completed",
-        "7b3ffb719608abef": "deferred_infrastructure",
+        "7b3ffb719608abef": "completed",
         "3aaa71ee4fe70721": "completed",
         "27bd4607e5176398": "completed",
-        "73a1cc17c791f07c": "deferred_infrastructure",
+        "73a1cc17c791f07c": "completed",
         "95f94da2aa8d9ac1": "completed",
         "e697dd9e3f97d9d7": "completed",
-        "9d6a9235d4bc0cad": "deferred_infrastructure",
+        "9d6a9235d4bc0cad": "completed",
         "ce78943ad71b7b67": "completed",
         "15cb7d87285f9f1d": "completed",
-        "59de275ad1545541": "deferred_infrastructure",
+        "59de275ad1545541": "completed",
         "c695445b621e28a8": "completed",
         "dd743ecaf3de1fe2": "completed",
         "4e384fe337982583": "completed",
@@ -282,19 +282,19 @@
         "f713034b4aa5a9ee": "completed",
         "d91403bd000f97b3": "completed",
         "e1303bffe42cd3d8": "completed",
-        "04670419fbbe44ca": "paused",
-        "3d8bccc32f38b3e2": "pending",
-        "bfdc22414cc96d1f": "pending",
-        "de4bad1804567ef5": "pending",
-        "7c420ad4a15694da": "pending",
-        "8161edaa6e94f5b2": "pending",
-        "8521c5e67a4e819a": "pending",
-        "ad2eec3b32786ac3": "pending",
+        "04670419fbbe44ca": "completed",
+        "3d8bccc32f38b3e2": "completed",
+        "bfdc22414cc96d1f": "completed",
+        "de4bad1804567ef5": "completed",
+        "7c420ad4a15694da": "completed",
+        "8161edaa6e94f5b2": "completed",
+        "8521c5e67a4e819a": "completed",
+        "ad2eec3b32786ac3": "completed",
         "0ad2436afd4c4a66": "completed",
         "e2e71c898ddc51c4": "completed",
         "52f5e4c51c5049b7": "completed",
-        "4100da869f89b0c0": "pending",
-        "e5965b3dedefc8f2": "pending",
+        "4100da869f89b0c0": "completed",
+        "e5965b3dedefc8f2": "claimed",
         "c47ef3f483f5f7e6": "pending",
         "111963bb29d92a67": "pending",
         "e4caf293c721ae39": "pending",
@@ -472,30 +472,24 @@
         "998e41e3eb7d4191": "pending"
       },
       "counts": {
-        "completed": 270,
-        "pending": 173,
-        "deferred_infrastructure": 6,
-        "paused": 1
+        "completed": 285,
+        "pending": 164,
+        "claimed": 1
       },
       "saved_turns": {
-        "7b3ffb719608abef": 6,
-        "73a1cc17c791f07c": 13,
-        "9d6a9235d4bc0cad": 3,
-        "59de275ad1545541": 2,
-        "04670419fbbe44ca": 0,
-        "53eaddf430638727": 1,
-        "5959d9c4d065e83a": 0
+        "e5965b3dedefc8f2": 2
       },
       "recorded_outcomes": {
-        "solved": 165,
-        "unsolved": 105,
-        "completed_records": 270,
+        "solved": 170,
+        "unsolved": 115,
+        "completed_records": 285,
         "invalid_or_missing_completed_records": 0,
         "primary_eligible_solved": null,
         "primary_eligible_unsolved": null,
-        "primary_eligibility_not_adjudicated": 270
+        "primary_eligibility_not_adjudicated": 285
       },
-      "outcome_report": "docs/team-progress/worker-01/20261109T065344Z-research-outcomes.json"
+      "outcome_report": "docs/team-progress/worker-01/20261109T182727Z-research-outcomes.json",
+      "stopped_worker_export": false
     },
     {
       "allocation_id": "team-50-15-35-v1",
@@ -1071,7 +1065,7 @@
       }
     }
   ],
-  "note": "Dated snapshots;completed is not solved. Worker03 updated from saved results;accidental host shutdown; interrupted claim requires reviewed recovery;peer reports preserved. Foreign4records remain separately sourced and held;primary eligibility unadjudicated.",
+  "note": "Dated ownership projection; preserve foreign evidence/reconciliation flags and peer timestamps. Worker01 live285=170solved/115unsolved; no stopped-worker export yet. Equal-tail plan prepared, not activated.",
   "reconciliation_required": true,
   "reconciliation_report": "docs/team-progress/reported/worker-02-20261105T163601Z-allocation-reconciliation.json",
   "source_execution_counts": {
@@ -1081,10 +1075,9 @@
       "paused": 1
     },
     "worker-01": {
-      "completed": 270,
-      "pending": 173,
-      "deferred_infrastructure": 6,
-      "paused": 1
+      "completed": 285,
+      "pending": 164,
+      "claimed": 1
     }
   },
   "worker02_registered_allocation_audit": "docs/team-progress/reported/worker-02-20261106T013238Z-registered135-audit.json",
@@ -1094,12 +1087,12 @@
     "definition": "Recorded results,not final analysis eligibility. Unknown peers/external outcomes are not zeros.",
     "worker_01": {
       "available": true,
-      "solved": 165,
-      "unsolved": 105,
-      "local_completed_records": 270,
+      "solved": 170,
+      "unsolved": 115,
+      "local_completed_records": 285,
       "invalid_or_missing_completed_records": 0,
-      "report": "docs/team-progress/worker-01/20261109T065344Z-research-outcomes.json",
-      "exported_at": "2026-11-09T06:53:44.758466+00:00",
+      "report": "docs/team-progress/worker-01/20261109T182727Z-research-outcomes.json",
+      "exported_at": "2026-11-09T18:27:27.829949+00:00",
       "primary_analysis_eligibility": "not_adjudicated"
     },
     "worker_02": {
@@ -1139,18 +1132,18 @@
       "primary_analysis_eligibility": "not_adjudicated"
     },
     "local_worker_exports_total": {
-      "completed_records": 521,
-      "solved": 334,
-      "unsolved": 187,
-      "scope": "Non-overlapping completed IDs from the three dated local-worker outcome exports. Three worker-02 foreign completed records remain separately sourced and require reconciliation.",
+      "completed_records": 575,
+      "solved": 373,
+      "unsolved": 202,
+      "scope": "Dated local-worker exports; foreign worker02 evidence remains separate; not final eligibility.",
       "primary_analysis_eligibility": "not_adjudicated"
     }
   },
   "source_execution_counts_scope": {
     "worker-02": "Current registered135 ownership;foreign source evidence remains separate",
-    "worker-01": "Original-PC local owned ledger, 2026-11-09T06:53:44Z."
+    "worker-01": "Original-PC live snapshot 2026-11-09T18:27:27.829949+00:00"
   },
-  "worker01_recovery_note": "Latest planned pause 20261108-230305, cleanup passed; episode 04670419fbbe44ca saved at checkpoint 0 with original elapsed time and VM state, plus six deferred full-state bundles. All receipt and image hashes verified 2026-11-09. Resume unfinished work with original budgets; historical qualification waiver is not a fresh qualification pass.",
+  "worker01_recovery_note": "285 completed, 164 pending, one claimed. Current window is live, cleanup not yet verified. Bounded next-window launcher prepared to stop at 290; current runner is not patched. Pending equal-tail plan remains inactive.",
   "pending_reallocation": {
     "plan_id": "equal-tail-290-135-245-v2",
     "status": "prepared_not_activated",
