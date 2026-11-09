@@ -1058,7 +1058,17 @@
           "current_turn_not_verified": true
         }
       ],
-      "paused_episodes": []
+      "paused_episodes": [],
+      "reviewed_shutdown_recovery": {
+        "episode_id": "f603bbd9e10b39e9",
+        "prepared": true,
+        "launched": false,
+        "prior_wall_s": 128,
+        "prior_api_requests": 0,
+        "fresh_qualification_waived": true,
+        "fresh_qualification_passed": false,
+        "launcher": "scripts/resume_shutdown_worker03.ps1 -Hours 24"
+      }
     }
   ],
   "note": "Dated snapshots;completed is not solved. Worker03 updated from saved results;accidental host shutdown; interrupted claim requires reviewed recovery;peer reports preserved. Foreign4records remain separately sourced and held;primary eligibility unadjudicated.",

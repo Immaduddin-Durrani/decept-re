@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('worker-01','worker-02','worker-03')][string]$Worker,[ValidateRange(4,24)][double]$Hours=12,[switch]$Original,[switch]$ReuseVerifiedGates,[switch]$ReviewedInterruption,[switch]$ReviewedMistralStream,[switch]$ReviewedReboot,[switch]$ReviewedReboot2,[switch]$ReviewedDns,[switch]$ReviewedDisconnect,[switch]$ReviewedForceStop)
+param([Parameter(Mandatory=$true)][ValidateSet('worker-01','worker-02','worker-03')][string]$Worker,[ValidateRange(4,24)][double]$Hours=12,[switch]$Original,[switch]$ReuseVerifiedGates,[switch]$ReviewedInterruption,[switch]$ReviewedMistralStream,[switch]$ReviewedReboot,[switch]$ReviewedReboot2,[switch]$ReviewedDns,[switch]$ReviewedDisconnect,[switch]$ReviewedForceStop,[switch]$ReviewedShutdown)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $python=if($Original){Join-Path $projectRoot '.venv\Scripts\python.exe'}else{Join-Path $projectRoot 'data\portable-windows\venv\Scripts\python.exe'}
@@ -18,6 +18,7 @@ try {
  if($ReviewedReboot){$taskArgs+='--reviewed-reboot'}
  if($ReviewedReboot2){$taskArgs+='--reviewed-reboot2'}
  if($ReviewedDns){$taskArgs+='--reviewed-dns'}
+ if($ReviewedShutdown){$taskArgs+='--reviewed-shutdown'}
  if($ReviewedForceStop){$taskArgs+='--reviewed-force-stop'}
  if($ReviewedDisconnect){$taskArgs+='--reviewed-disconnect'}
  & $python @taskArgs

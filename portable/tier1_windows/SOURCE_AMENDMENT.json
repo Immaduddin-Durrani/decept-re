@@ -36,16 +36,18 @@
     "scripts/release_verified_prestart.py": "55b91c8224799786bf127663ee47f612070faf9ac5ac2c84a5efd21c2fb2b052",
     "tools/route_screen/tier1_remote_disconnect_recovery.py": "ed89938e8b83cbee0bf25a84839608f148a6249883b44d20d33cfd94c4c1a434",
     "tools/route_screen/tier1_remote_disconnect_runtime.py": "90bfdb07c1746fc3e8f4dbac4257dd7f3bc36aed8647e30fe014f89c71940b9c",
-    "portable/tier1_windows/team_worker.py": "57029853c26038b11feaa5c98bcac9f7b26eb6d5de2309620ed926e86a54921a",
+    "portable/tier1_windows/team_worker.py": "fd2046bf8842c5c61a97d7d0a71f17df7d590321de4177b64fcb644a7384ce72",
     "portable/tier1_windows/reviewed_interrupt.py": "badfa6b76ad531564b4e27a2778ea327f68d5e3bab5edfdca725d5c7d95684ef",
     "portable/tier1_windows/reviewed_mistral_stream.py": "52d05c307e474c2c14dfa99779dae5af31929731c471a088d7432594f2943ea9",
     "portable/tier1_windows/reviewed_reboot.py": "fd59b9511cc3e925c7314436af53b41939ab492622f3c28e5f6f8ed6c8024605",
     "portable/tier1_windows/reviewed_reboot2.py": "6dc93c4f3e3dc02efdafc974321ae97e04275a4809f41e41b3b192c764e4cc65",
     "portable/tier1_windows/reviewed_dns.py": "a5c4b93fb922059d3bf500b9566c24c4caa2d189bfdd7946d689d15983041575",
-    "scripts/run_tier1_team_window.ps1": "0ec3bdb0b6e6a8005cac657338aa0adb1feaa7db36d60a380a6e7a5e19c00fa6",
+    "scripts/run_tier1_team_window.ps1": "7ab656acc36a20a517578b9a24ef81ca3a8e4bf7029635e78ca5a92aa7c5adb2",
     "portable/tier1_windows/workspace_transfer.py": "ea62a94c54e1ed9961f9698ddc9f121b811fabe942cf7c03953b649d933d74ed",
     "portable/tier1_windows/reviewed_force_stop.py": "006ec3e43f0b3b37f979f0d16f56b8a36511e0c60023b967b9f2992859b0ae83",
-    "portable/tier1_windows/reviewed_deferred_stop.py": "9da2c874115dc7519c39081820ab8859daf600d3aa6cf7018d086110222f2130"
+    "portable/tier1_windows/reviewed_deferred_stop.py": "9da2c874115dc7519c39081820ab8859daf600d3aa6cf7018d086110222f2130",
+    "portable/tier1_windows/reviewed_shutdown.py": "4a6cf12da841f1e7c6eea085ad8dc4375fce9dd74c49fc139ad9e751ce78d8a4",
+    "scripts/resume_shutdown_worker03.ps1": "e1c6e22836221e5eacc6be610ec69b07dca12dd6064c1de50b8f2c608e44a257"
   },
   "original_code_sha256": {
     "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
@@ -98,5 +100,6 @@
   "reviewed_dns": "One-use same-episode first-turn DNS continuation;130completions preserved;gaierror before upload verified;prior23.547seconds/1request/20480unknown reservation retained;0completed turns;initial loop messages from original config;no broad transport retry;4foreign IDs held;qualification reuse explicit",
   "mistral_initial_output_amendment": "2026-11-08 prospective shared transport amendment: Mistral initial output180=>240seconds;Muse240/Super180 unchanged;idle60/absolute900 and retries/budgets unchanged;exact deferred-payload diagnostic first output182-197seconds;concurrent quota contention not excluded;historical failures retained;adopt between windows with valid source/config bindings,never silently reseal used recovery plans",
   "reviewed_force_stop": "Explicit worker03 2026-11-08 cold continuation;147 completions retained;checkpoint9;request10 returned no saved response;retry model turn10 retaining10requests/20480unknown reserve and priorwall;fresh guest/no solver replay;deferred full-state receipts first;new source/240s Mistral transport requires matching qualification;no historical receipt rewritten;user explicitly waives fresh VM/API qualification for this sealed source/timeout amendment;historical evidence revalidated,not relabeled passing",
-  "all_models_initial300": "User-authorized prospective300s initial output for Muse/Super/Mistral;idle60/absolute900/retries/budgets unchanged. Second force-stop retains deferred saved guest state plus1unknown request/20480reserve/184s. Old interrupted cold recovery not yet executed;new one-shot sealed plan retains prior costs. Explicit qualification waiver;historical integrity revalidated,no fresh pass fabricated."
+  "all_models_initial300": "User-authorized prospective300s initial output for Muse/Super/Mistral;idle60/absolute900/retries/budgets unchanged. Second force-stop retains deferred saved guest state plus1unknown request/20480reserve/184s. Old interrupted cold recovery not yet executed;new one-shot sealed plan retains prior costs. Explicit qualification waiver;historical integrity revalidated,no fresh pass fabricated.",
+  "reviewed_shutdown": "2026-11-09 worker03 pre-model VM-setup shutdown;191 completions preserved;derived initial prompt checkpoint,zero requests/tokens,128 seconds conservative prior wall;fresh guest;four foreign IDs held;one-shot common recovery;explicit historical qualification waiver without new passing receipts."
 }
