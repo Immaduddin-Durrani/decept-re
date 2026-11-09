@@ -1,0 +1,92 @@
+{
+  "schema": "pending-team-reallocation-v1",
+  "plan_id": "equal-tail-290-135-245-v2",
+  "status": "prepared_not_activated",
+  "approved_by": "user in coordinator chat, 2026-11-09 PKT",
+  "prepared_at": "2026-11-09T17:59:56.789442+00:00",
+  "source_main_commit": "a14afd4f5cbb6b1511384e7dc7f5567f4d2f325d",
+  "active_allocation_id": "team-50-15-35-v1",
+  "active_assignment_sha256": {
+    "worker-01": "e668893adb68033ae308c4db6872158cff5b9bc6005393540b968962c1762157",
+    "worker-02": "f9a0e4f996b1c815a9aa1241da165844f025eec6eddea3f09a24d7f1e969fd9a",
+    "worker-03": "8f0e38ca8bfec80cdbe0dbb888a69f8c4356d0247c2757f40a98da8a1727e13d"
+  },
+  "study_total": 900,
+  "switch_completed_total": 670,
+  "remaining_at_exact_switch": 230,
+  "equal_base_additional": 76,
+  "remainder_to_worker03": 2,
+  "workers": {
+    "worker-01": {
+      "owner": "Immad",
+      "current_owned": 450,
+      "switch_completed_target": 290,
+      "additional_after_switch": 76,
+      "proposed_final_owned": 366
+    },
+    "worker-02": {
+      "owner": "Hamza",
+      "current_owned": 135,
+      "switch_completed_target": 135,
+      "additional_after_switch": 76,
+      "proposed_final_owned": 211
+    },
+    "worker-03": {
+      "owner": "5080 PC",
+      "current_owned": 315,
+      "switch_completed_target": 245,
+      "additional_after_switch": 78,
+      "proposed_final_owned": 323
+    }
+  },
+  "proposed_transfers": [
+    {
+      "from": "worker-01",
+      "to": "worker-02",
+      "untouched_episode_count": 76
+    },
+    {
+      "from": "worker-01",
+      "to": "worker-03",
+      "untouched_episode_count": 8
+    }
+  ],
+  "user_reported_progress_context": {
+    "worker-01": 283,
+    "worker-02": 122,
+    "worker-03": 205,
+    "scope": "User-reported planning context; not replacement verified outcome snapshots; counts may advance while runs continue"
+  },
+  "activation_conditions": [
+    "All three runners reach their completed targets under current assignments; no live assignment/source changes.",
+    "At each target use a safe episode boundary and a verified stopped-worker export; no forced interruption or reset.",
+    "Collect exact episode states and original result/checkpoint/accounting hashes from all workers after stopping.",
+    "Keep all started, completed, claimed, paused, deferred, interrupted and infrastructure-evidence IDs with current owners.",
+    "Reconcile the four foreign worker02 evidence IDs before final ownership/denominator validation; do not dispatch held IDs.",
+    "Select only proven never-started worker01 IDs for transfer, verify complete 900-ID coverage without overlap.",
+    "Prepare versioned assignment/adoption/runtime compatibility changes and validate offline before coordinated activation.",
+    "Activate all three assignments from the same reviewed plan and stopped exports before any worker dispatches transferred IDs."
+  ],
+  "foreign_held_ids": [
+    "c4992830844b2c69",
+    "9ae44f31859447df",
+    "64af6550da8f3e21",
+    "8db41d07616257fe"
+  ],
+  "selection_policy": {
+    "exact_episode_ids": "deferred_until_stopped_exports; no dispatch-authorizing assignments generated",
+    "preserve_existing_order": true,
+    "retain_worker01_untouched": 76,
+    "transfer_count": 84,
+    "recipient_worker02": 76,
+    "recipient_worker03": 8,
+    "three_model_groups": "Prefer intact program-condition groups where compatible with protected work and exact counts; 76 and 8 are not multiples of 3, so exact equality may split ownership of some groups. Every frozen episode remains unchanged.",
+    "balance": "Prefer balanced models, difficulty tiers and conditions when selecting transferable IDs; report actual balance rather than invent exact quotas.",
+    "duplicate_policy": "earliest valid attempt; worker01 then03 then02 only if valid chronology cannot be established"
+  },
+  "overshoot_policy": "If actual completed totals differ at safe stop, retain all work and recompute remaining = 900 - sum(valid unique completed); each gets floor(remaining/3), worker03 receives remainder. Never discard results to fit nominal targets. If protected unfinished work prevents equality, record the constraint for review before activation.",
+  "automatic_stop_installed": false,
+  "runtime_or_ledger_changes": false,
+  "activation_written": false,
+  "research_policy": "Completed is not solved; recorded outcomes and primary eligibility remain separate. Preserve every budget, unknown reservation, failed request, submission, recovery disclosure and original evidence."
+}

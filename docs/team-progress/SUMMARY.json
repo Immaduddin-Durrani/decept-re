@@ -1150,5 +1150,28 @@
     "worker-02": "Current registered135 ownership;foreign source evidence remains separate",
     "worker-01": "Original-PC local owned ledger, 2026-11-09T06:53:44Z."
   },
-  "worker01_recovery_note": "Latest planned pause 20261108-230305, cleanup passed; episode 04670419fbbe44ca saved at checkpoint 0 with original elapsed time and VM state, plus six deferred full-state bundles. All receipt and image hashes verified 2026-11-09. Resume unfinished work with original budgets; historical qualification waiver is not a fresh qualification pass."
+  "worker01_recovery_note": "Latest planned pause 20261108-230305, cleanup passed; episode 04670419fbbe44ca saved at checkpoint 0 with original elapsed time and VM state, plus six deferred full-state bundles. All receipt and image hashes verified 2026-11-09. Resume unfinished work with original budgets; historical qualification waiver is not a fresh qualification pass.",
+  "pending_reallocation": {
+    "plan_id": "equal-tail-290-135-245-v2",
+    "status": "prepared_not_activated",
+    "plan": "docs/team-progress/allocations/equal-tail-290-135-245-v2/PLAN.json",
+    "guide": "docs/team-progress/allocations/equal-tail-290-135-245-v2/README.md",
+    "switch_completed_targets": {
+      "worker-01": 290,
+      "worker-02": 135,
+      "worker-03": 245
+    },
+    "additional_after_switch": {
+      "worker-01": 76,
+      "worker-02": 76,
+      "worker-03": 78
+    },
+    "proposed_final_targets": {
+      "worker-01": 366,
+      "worker-02": 211,
+      "worker-03": 323
+    },
+    "active_assignments_unchanged": true,
+    "automatic_stop_installed": false
+  }
 }

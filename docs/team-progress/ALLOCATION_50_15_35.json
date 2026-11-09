@@ -283,5 +283,28 @@
     "primary_eligible_solved": null,
     "primary_eligible_unsolved": null,
     "primary_eligibility_not_adjudicated": 270
+  },
+  "pending_reallocation": {
+    "plan_id": "equal-tail-290-135-245-v2",
+    "status": "prepared_not_activated",
+    "plan": "docs/team-progress/allocations/equal-tail-290-135-245-v2/PLAN.json",
+    "guide": "docs/team-progress/allocations/equal-tail-290-135-245-v2/README.md",
+    "switch_completed_targets": {
+      "worker-01": 290,
+      "worker-02": 135,
+      "worker-03": 245
+    },
+    "additional_after_switch": {
+      "worker-01": 76,
+      "worker-02": 76,
+      "worker-03": 78
+    },
+    "proposed_final_targets": {
+      "worker-01": 366,
+      "worker-02": 211,
+      "worker-03": 323
+    },
+    "active_assignments_unchanged": true,
+    "automatic_stop_installed": false
   }
 }
