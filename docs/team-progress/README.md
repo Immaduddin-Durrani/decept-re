@@ -406,3 +406,8 @@ Shared current transport: all three models initial-output300s (2026-11-08);idle6
 ## Worker03 port-failure recovery (2026-11-09 PKT)
 
 Local152completed:101solved/51unsolved;162pending,1interrupted_unknown. The five deferred episodes completed. QEMU then failed to bind a local control port before any new model/tool call in the recovery episode. New one-shot recovery retains checkpoint9/all costs including771prior seconds;fresh guest gets new ports. Four foreign IDs stay held. [Details](WORKER03_STATUS.md). All-model300s timeout and explicit qualification waiver unchanged.
+
+
+## Worker-01 research progress (2026-11-09)
+
+Worker-01 snapshot 2026-11-09T06:53:44Z: 270 completed (165 recorded solved, 105 recorded unsolved), 173 pending, six deferred for infrastructure, and one paused: 180 unfinished of 450. Window 20261108-230305 added 12 completions and ended at a planned pause with cleanup passed. Episode 04670419fbbe44ca is paused at checkpoint 0, with 86.969 seconds prior wall time and zero API requests; six deferred continuations retain their own checkpoints and budgets. All seven receipt and guest-image hashes were verified. Completed result and source-binding hashes were checked; final eligibility and duplicate selection remain unadjudicated. Explicit historical-evidence reuse is a qualification waiver, not a fresh passing qualification. See docs/team-progress/worker-01/20261109T065344Z-research-outcomes.json for exact states, per-result metadata and breakdowns. Peer snapshots are dated and unchanged; three foreign completed records and one paused record remain separately sourced and reconciliation-required. No model, API, VM or study workload was launched for this report.

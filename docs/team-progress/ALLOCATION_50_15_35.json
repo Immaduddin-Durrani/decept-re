@@ -226,8 +226,9 @@
   },
   "candidate_known_state_counts": {
     "worker-01": {
-      "completed": 122,
-      "pending": 327,
+      "completed": 270,
+      "pending": 173,
+      "deferred_infrastructure": 6,
       "paused": 1
     },
     "worker-02": {
@@ -247,18 +248,19 @@
     "saved_turns": 20
   },
   "local_adoption_status": {
-    "worker-01": "adopted;122completed,1paused",
+    "worker-01": "Adopted; 270 local completions, 173 pending, six deferred, one paused; snapshot 2026-11-09T06:53:44Z.",
     "worker-02": "must pull activation and adopt;37completed,1infraNA retained",
     "worker-03": "Adopted;152localcompleted(101solved/51unsolved),162pending/1interrupted;pre-model port failure reviewed;4foreign IDs held"
   },
   "next_original_window_hours": 24,
   "paused_original_episode": {
-    "episode_id": "9200d711cb3e2653",
+    "episode_id": "04670419fbbe44ca",
     "model": "meta/muse-glimmer-30b",
-    "program_id": "eval-emh-02",
-    "variant": "A-algorithm-neutral",
-    "saved_turns": 19,
-    "remaining_turns": 5
+    "program_id": "eval-emh-18",
+    "variant": "A-runtime-neutral",
+    "saved_turns": 0,
+    "prior_wall_s": 86.969,
+    "api_requests": 0
   },
   "worker03_reconciliation_required": true,
   "worker03_latest_local_report": "docs/team-progress/worker-03/20261108T215325Z-research-outcomes.json",
@@ -270,5 +272,15 @@
     "primary_eligible_solved": null,
     "primary_eligible_unsolved": null,
     "primary_eligibility_not_adjudicated": 152
+  },
+  "worker01_latest_local_report": "docs/team-progress/worker-01/20261109T065344Z-research-outcomes.json",
+  "worker01_recorded_outcomes": {
+    "solved": 165,
+    "unsolved": 105,
+    "completed_records": 270,
+    "invalid_or_missing_completed_records": 0,
+    "primary_eligible_solved": null,
+    "primary_eligible_unsolved": null,
+    "primary_eligibility_not_adjudicated": 270
   }
 }
