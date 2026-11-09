@@ -227,7 +227,7 @@
   "candidate_known_state_counts": {
     "worker-01": {
       "completed": 285,
-      "pending": 164,
+      "pending": 80,
       "paused": 1
     },
     "worker-02": {
@@ -248,16 +248,24 @@
     "saved_turns": 20
   },
   "local_adoption_status": {
-    "worker-01": "Stopped285;164pending,1paused;current450assignment unchanged",
+    "worker-01": "Adopted exact equal-tail366 retainedIDs;285completed,80pending,1reviewedpause;remote readiness unverified",
     "worker-02": "must pull activation and adopt;37completed,1infraNA retained",
     "worker-03": "Adopted;accidental host shutdown; interrupted claim requires reviewed recovery;see dated snapshot;see dated local report;four foreign IDs held"
   },
   "next_original_window_hours": 24,
   "paused_original_episode": {
     "episode_id": "e5965b3dedefc8f2",
+    "status": "paused_reviewed_force_stop",
     "saved_turns": 10,
-    "remaining_turns": 14,
-    "prior_wall_s": 1545.1719999999914
+    "tokens_in": 53784,
+    "tokens_out": 1193,
+    "unknown_usage_reserved": 20480,
+    "prior_api_requests": 11,
+    "prior_wall_s": 2288.6008079999915,
+    "added_wall_seconds": 743.428808,
+    "submissions": 0,
+    "full_guest_state_retained": true,
+    "source_original_receipt_unchanged": true
   },
   "worker03_reconciliation_required": true,
   "worker03_latest_local_report": "docs/team-progress/worker-03/20261109T074455Z-research-outcomes.json",
@@ -270,7 +278,7 @@
     "primary_eligible_unsolved": null,
     "primary_eligibility_not_adjudicated": 191
   },
-  "worker01_latest_local_report": "docs/team-progress/worker-01/20261109T184751Z-research-outcomes.json",
+  "worker01_latest_local_report": "docs/team-progress/worker-01/20261109T190900Z-research-outcomes.json",
   "worker01_recorded_outcomes": {
     "solved": 170,
     "unsolved": 115,
@@ -282,7 +290,7 @@
   },
   "pending_reallocation": {
     "plan_id": "equal-tail-290-135-245-v2",
-    "status": "exact_ids_frozen_awaiting_stopped_host_adoption",
+    "status": "exact_ids_frozen_worker01_adopted_peers_unverified",
     "plan": "docs/team-progress/allocations/equal-tail-290-135-245-v2/PLAN.json",
     "guide": "docs/team-progress/allocations/equal-tail-290-135-245-v2/README.md",
     "switch_completed_targets": {
@@ -300,7 +308,7 @@
       "worker-02": 211,
       "worker-03": 323
     },
-    "active_assignments_unchanged": true,
+    "active_assignments_unchanged": false,
     "automatic_stop_installed": false,
     "exact_assignment": {
       "allocation_id": "team-equal-tail-290-135-245-v2",
@@ -325,14 +333,15 @@
       "transfers": "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/TRANSFERS.json",
       "ownership": "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/OWNERSHIP.json",
       "activation_receipt": false
-    }
+    },
+    "worker01_locally_adopted": true
   },
   "worker01_boundary_status": {
-    "target_completed": 290,
-    "stopped": true,
-    "bounded_future_launcher": "scripts/resume_worker01_to_290.ps1",
-    "current_running_process_patched": false,
-    "guide": "docs/team-progress/WORKER01_290_BOUNDARY.md",
-    "completed_at_stop": 285
-  }
+    "old290_launcher_superseded": true,
+    "new_local_owned": 366,
+    "current_completed": 285,
+    "scope": "retainedIDsonly"
+  },
+  "worker01_local_adoption_report": "docs/team-progress/worker-01/20261109T190900Z-equal-tail-adoption.json",
+  "allocation_id_scope": "Legacy coordination container; actual adopted ownership is identified per worker and in allocation_rollout/local_adoption_status."
 }
