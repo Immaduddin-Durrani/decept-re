@@ -1,3 +1,23 @@
+# Worker-02 verified stopped-process status — 10 November 2026 PKT
+
+Snapshot UTC: 2026-11-10T06:41:13.466451+00:00. Current adopted ownership is **135**, not211.
+**122 completed:79 recorded solved /43 recorded unsolved;12 pending;1 interrupted stale claim.** No study or QEMU process was observed. The ledger still says claimed; it has not been reset. This is not a clean-stop or cleanup certification. Paused/deferred/current infrastructure-NA counts are zero; historical recovery NA records remain preserved and linked.
+
+[Exact result-backed outcomes, all135 states and hashes](worker-02/20261110T064113Z-research-outcomes.json).
+[Stopped-process and exact-next-allocation review](worker-02/20261110T064113Z-stopped-allocation-review.json).
+
+Interrupted Mistral/eval-emh-29/A-algorithm-neutral `e169c7702aafa9c2` retains checkpoint2:2963input+109output=3072reported tokens,0submissions,22turns remaining. Request3 returned HTTP200 and began streaming; no completion/error/stream-final record, result or final accounting was saved. Preserve its pending20480-token reservation and prior attempt. Exact final elapsed time and remaining token budget are unknown pending review; the historical scaffold budget is in the export and must not be treated as refreshed. Original guest images remain; park records predate checkpoint2 and do not prove faithful full-state restoration. No recovery is sealed or launch command approved for this claim.
+
+Main `12dab60` includes exact equal-tail366/211/323 inventories from `2e4d9ed`: all900 IDs unique, hashes verified;Hamza135 queue is an unchanged prefix with76 incoming worker01 IDs. All incoming IDs are locally pending/unattempted with no local episode folder. This is not fresh proof of remote untouched status or coordinated activation. PLAN.activation_receipt is false; main reports only worker01 local adoption, not worker03 new adoption/global activation. Do not dispatch incoming IDs or relabel135as211. Old135 can finish only after reviewed recovery; at135 it has no extra local ownership to dispatch. Versioned migration must preserve local retention/source seals and every completed/partial record; worker03 flags/waivers are host-specific and must not be used here.
+
+Coordinator request to Immaduddin Durrani: supply matching coordinated activation/stopped-host receipts and worker03 adoption evidence for the exact registered v2 hashes. Supply any original checkpoint2-matched full-state receipt/workspace artifact and pending-request/host-stop accounting for e169c7702aafa9c2. Missing evidence must not be reconstructed. Legacy worker03-owned3completed+1paused records remain unchanged, excluded from Hamza135 and held for reconciliation. Primary eligibility and duplicate selection remain unadjudicated;earliest valid attempt governs,uncertainty requires review.
+
+Qualification receipts observed about18.4hours(streaming)/18.65hours(pauseVM) old during this audit;this is not a fresh passing qualification or a complete gate revalidation. Reporting alone does not change bindings. Any reviewed runtime/allocation migration must reconcile source pins and require matching VM/full-state and streaming qualification before launch;expired hosted/pause receipts must refresh,without worker03 waiver reuse. Do not run the ordinary launcher against this stale claim or reuse historical one-shot recovery launchers. No safe saved-progress launch command is available until checkpoint/workspace/accounting review is sealed.
+
+No tests,qualification,API probes,VMs,episodes,ledger edits,assignment adoption or runtime merge were performed. Main was fetched and reviewed in an isolated checkout; local private recovery additions/source bindings remain untouched. Earlier dated status follows as history.
+
+---
+
 # Worker-02 result-backed research status
 
 UTC snapshot: **2026-11-06T17:22:46.394625+00:00**. Registered allocation:135IDs.
