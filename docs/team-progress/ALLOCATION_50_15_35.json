@@ -249,7 +249,7 @@
   },
   "local_adoption_status": {
     "worker-01": "Adopted exact equal-tail366 retainedIDs;285completed,80pending,1reviewedpause;remote readiness unverified",
-    "worker-02": "must pull activation and adopt;37completed,1infraNA retained",
+    "worker-02": "Adoptedexact211under explicit local user override;135completed=84solved/51unsolved,76pending;peeractivationunverified;qualificationrefreshrequired;no worklaunched",
     "worker-03": "Adopted;accidental host shutdown; interrupted claim requires reviewed recovery;see dated snapshot;see dated local report;four foreign IDs held"
   },
   "next_original_window_hours": 24,
@@ -334,7 +334,11 @@
       "ownership": "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/OWNERSHIP.json",
       "activation_receipt": false
     },
-    "worker01_locally_adopted": true
+    "worker01_locally_adopted": true,
+    "worker02_locally_adopted": true,
+    "worker02_user_activation_override": true,
+    "worker02_current_owned": 211,
+    "coordinated_peer_activation_verified": false
   },
   "worker01_boundary_status": {
     "old290_launcher_superseded": true,
@@ -343,5 +347,6 @@
     "scope": "retainedIDsonly"
   },
   "worker01_local_adoption_report": "docs/team-progress/worker-01/20261109T190900Z-equal-tail-adoption.json",
-  "allocation_id_scope": "Legacy coordination container; actual adopted ownership is identified per worker and in allocation_rollout/local_adoption_status."
+  "allocation_id_scope": "Legacy coordination container; actual adopted ownership is identified per worker and in allocation_rollout/local_adoption_status.",
+  "worker02_local_adoption_report": "docs/team-progress/worker-02/20261110T192330Z-local211-adoption.json"
 }

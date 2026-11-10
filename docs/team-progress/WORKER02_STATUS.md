@@ -1,3 +1,11 @@
+# Worker02 exact211 locally adopted — 11 November2026PKT
+
+UTC snapshot 2026-11-10T19:23:30.802704+00:00: **211owned locally:135completed,76pending;84recorded solved/51unsolved.** Zero current owned claimed/paused/deferred/infrastructure/interrupted. [Exact IDs and result-backed metadata](worker-02/20261110T192330Z-research-outcomes.json); [local adoption receipt](worker-02/20261110T192330Z-local211-adoption.json); [scope and launch instructions](worker-02/HAMZA211_LOCAL_ADOPTION.md).
+
+The user explicitly overrode waiting for coordinated activation. This is Hamza-only local adoption;peer activation/current transfer no-start state remains unverified. UpstreamPLAN activation_receipt=false preserved;no global receipt fabricated. Original135queue/cell entries,all138historical completed results,checkpoints,accounting,unknownusage,budgets and recovery seals preserved. Worker03foreign3completed+1paused held separately. Existing stop marker archived intact. Matchingv18VM/full-state and streaming qualification required;no qualification or study work launched. Eligibility and earliest-valid duplicate review remain open. Teammate reports unchanged.
+
+---
+
 # Worker02 split review — 11 November 2026 PKT
 
 Fresh saved-evidence snapshot UTC 2026-11-10T19:09:25.473305+00:00: **135/135 current-owned completed, 84 recorded solved and 51 unsolved.** Zero pending, claimed, paused, deferred, infrastructure or interrupted current IDs. No active study/QEMU observed. All138 local historical completed-result hashes, including3foreign results, remain unchanged. Per-model/difficulty/condition outcomes, turns, tokens, elapsed time, oracle labels, unknown reservations and recovery/qualification review flags are in the [dated outcome export](worker-02/20261110T190925Z-research-outcomes.json). Original135results and source evidence remain intact;primary eligibility and duplicates are unadjudicated.

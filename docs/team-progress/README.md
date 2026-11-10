@@ -448,3 +448,6 @@ Worker01 locally adopted exact366assignment 2aee6d29d814409261665139ebac4079912b
 
 
 11 November2026PKT: Worker02 fresh135completion audit=84solved/51unsolved,0unfinished. [Outcome export](worker-02/20261110T190925Z-research-outcomes.json); [exact proposed211/incoming76 review](worker-02/20261110T190925Z-next-allocation-review.json). No local adoption/activation;coordinated receipts and guarded runtime migration missing. Peer reports unchanged.
+
+
+11November2026PKT: Worker02exact211locallyadopted under explicit user activation override:135completed=84solved/51unsolved,76pending. [Outcome export](worker-02/20261110T192330Z-research-outcomes.json); [adoption](worker-02/20261110T192330Z-local211-adoption.json). Peeractivation/currentno-startunverified;v18qualificationrequired;no worklaunched. Originalresults/accounting/foreign4preserved.
