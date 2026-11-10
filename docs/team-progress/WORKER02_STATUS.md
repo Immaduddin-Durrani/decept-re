@@ -1,3 +1,11 @@
+# Authorized separate restart preparation — 10 November 2026 PKT
+
+User approved restarting only e169c7702aafa9c2 if continuation cannot be certified,then starting in a new PowerShell. [Restart disclosure](worker-02/20261110T070719Z-reviewed-restart.json). One-shot plan preserves original checkpoint2,3072reported tokens,3APIattempts,pending20480reservation and unknown interrupted time. A new separate attempt has standard24turn/1100000token/10800second caps;it is explicitly not a checkpoint continuation. Source60requests/337725tokens/7539reasoning/40960unknownreserve carries once;pending20480already included. Original attempt/results/checkpoint/images remain immutable. Final eligibility and earliest-valid-attempt adjudication remain open.
+
+Local sourcev16 and retention-binding migration are sealed;122owned completed results and foreign3completed+1paused unchanged. Offline evidence/assignment/accounting/dispatch projection and syntax validation passed;no test suite. New visible PowerShell runs fresh VM/full-state and streaming qualification before any study work. At publication,VM qualification is running;study start not yet verified. No qualification waiver. Dispatch remains currentworker02/135,not incoming76or211. If a qualification fails,the driver stops. Historical stopped-process report below remains dated evidence;its no-restart-ready statement is superseded by this prepared one-shot restart,not by a ledger reset.
+
+---
+
 # Worker-02 verified stopped-process status â€” 10 November 2026 PKT
 
 Snapshot UTC: 2026-11-10T06:41:13.466451+00:00. Current adopted ownership is **135**, not211.

@@ -1275,5 +1275,6 @@
   },
   "allocation_id_scope": "Legacy coordination container; actual adopted ownership is identified per worker and in allocation_rollout/local_adoption_status.",
   "worker02_latest_stopped_review": "docs/team-progress/worker-02/20261110T064113Z-stopped-allocation-review.json",
-  "worker02_recovery_note": "No active study/QEMU;claimed e169c7702aafa9c2 interrupted at checkpoint2/request3;no verified cleanup or sealed continuation;not unsolved. Current135 remains adopted,exact211 is pending local and coordinated activation."
+  "worker02_recovery_note": "Explicitly authorized separate restart for e169c7702aafa9c2;source cp2/3072tokens/3attempts/pending20480 reservation/unknown elapsed retained.122results unchanged. Fresh standard caps apply to new attempt;not checkpoint continuation. Gate-first visible driver started;study launch not yet verified. Current135 only,pending211 not activated. Eligibility unadjudicated.",
+  "worker02_restart_disclosure": "docs/team-progress/worker-02/20261110T070719Z-reviewed-restart.json"
 }
