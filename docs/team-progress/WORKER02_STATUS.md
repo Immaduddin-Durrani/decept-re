@@ -1,3 +1,13 @@
+# Reviewed checkpoint10 continuation prepared — 10 November 2026 PKT
+
+[Sealed continuation disclosure](worker-02/20261110T132944Z-checkpoint10-continuation.json). User authorized resume;new visible PowerShell runs freshVM/full-state then streaming qualification before automatic12hcontinuation. At publication,VM qualification is running;study start is not yet verified. Read-only worker02/135monitor open. No gate waiver.
+
+Muse60e54649ad151860 continues original checkpoint10 at turn11:14turns,1042320token allowance after37200reported+20480unknown;1attempt already spent on nextturn,3newattempts allowed under original4attemptlimit. Sourcewindow35requests/297224tokens/83113reasoning/20480unknown carriesonce,diagnostics excluded. Conservative priorwall2149.016seconds=1249.016claim-to-lastlog+full900absolute-request allowance,deliberate overcharge;exact crash elapsed remains unknown.8650.984seconds remain before newsetup,which is also charged.No original caps reset.
+
+Fresh isolated guest restores only exact3261byte saved decompilation.Original conversation prefix,all original crash evidence and130completed results remain unchanged;no analysis replay,solver hints or exactRAM/cache/log restore claim. Source result never existed;no NA/result fabricated. One-shot process-bound launch,source/evidence seal,resumed=True,analysisreview and unadjudicated primary eligibility retained. Localv17source and source-only retention migration preserve foreign3completed+1paused;current135only,incoming76/211notactivated. Static integrity/configuration/dispatch validation passed;no test suite. Earlier no-sealed-recovery statement below is historical and superseded by this prepared continuation,not proof of study launch.
+
+---
+
 # Worker02 crash investigation — 10 November 2026 PKT
 
 Snapshot UTC:2026-11-10T12:51:35.923822+00:00. **130/135 completed:83recorded solved/47unsolved;4pending;1interrupted ledger claim.** No active study/QEMU observed. Ledger/index unchanged;130completed result hashes/identities and older protected completions verified. [Exact results and states](worker-02/20261110T125135Z-research-outcomes.json);[crash review](worker-02/20261110T125135Z-crash-checkpoint-review.json).

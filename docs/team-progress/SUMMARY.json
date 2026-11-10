@@ -1276,7 +1276,8 @@
   },
   "allocation_id_scope": "Legacy coordination container; actual adopted ownership is identified per worker and in allocation_rollout/local_adoption_status.",
   "worker02_latest_stopped_review": "docs/team-progress/worker-02/20261110T064113Z-stopped-allocation-review.json",
-  "worker02_recovery_note": "Host crash,130owned completions preserved;Muse60e54649ad151860 interrupted onrequest11 aftercheckpoint10;14turns remain. Exact saved decompilation recoverable for reviewed fresh guest,not exact VM restore. Time/accounting/pacing/sealed continuation still required;no launch. Current135only,pending211 unchanged.",
+  "worker02_recovery_note": "Sealed Muse60e54649ad151860 checkpoint10 continuation;14turns,37200reported+20480unknown retained;11priorattempts,3leftonnextturn.Conservative original wall2149.016charged,newsetupalsocharged.Fresh guest exact saved Cfile only,not RAM/cache restore.130completed unchanged;current135only,notincoming211.Visible gate-first12hdriver running VM qualification;studylaunch not yet verified.No waiver.Eligibility unadjudicated.",
   "worker02_restart_disclosure": "docs/team-progress/worker-02/20261110T070719Z-reviewed-restart.json",
-  "worker02_latest_crash_review": "docs/team-progress/worker-02/20261110T125135Z-crash-checkpoint-review.json"
+  "worker02_latest_crash_review": "docs/team-progress/worker-02/20261110T125135Z-crash-checkpoint-review.json",
+  "worker02_latest_continuation_disclosure": "docs/team-progress/worker-02/20261110T132944Z-checkpoint10-continuation.json"
 }
