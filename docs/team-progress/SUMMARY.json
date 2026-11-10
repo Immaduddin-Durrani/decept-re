@@ -1,9 +1,9 @@
 {
   "allocation_id": "team-50-15-35-v1",
-  "generated_at": "2026-11-10T06:41:13.466451+00:00",
+  "generated_at": "2026-11-10T12:51:35.923822+00:00",
   "reported_counts": {
-    "completed": 601,
-    "pending": 210,
+    "completed": 609,
+    "pending": 202,
     "paused": 2,
     "claimed": 2,
     "deferred_infrastructure": 1
@@ -415,8 +415,8 @@
       "worker": "worker-02",
       "assignment_sha256": "f9a0e4f996b1c815a9aa1241da165844f025eec6eddea3f09a24d7f1e969fd9a",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-10T06:41:13.466451+00:00",
-      "ledger_sha256": "dc332f902bb9cf4228dd0710b68199420168c29423c15c97ea3c412866db832a",
+      "exported_at": "2026-11-10T12:51:35.923822+00:00",
+      "ledger_sha256": "c07564a35579a42f0737a959f82d7a4db83ceb584a66709181ad2d3500eeab2a",
       "states": {
         "2285ebd98a6365d3": "completed",
         "1918dcb3e83badbb": "completed",
@@ -472,8 +472,8 @@
         "5e9b8c172023f457": "completed",
         "c02dff30b82d4f93": "completed",
         "4242d008f00828f0": "completed",
-        "b2b1de8eb5608205": "pending",
-        "60e54649ad151860": "pending",
+        "b2b1de8eb5608205": "completed",
+        "60e54649ad151860": "claimed",
         "fa4c2c2737977790": "pending",
         "e6de182ea8d7ddb4": "completed",
         "4f18a20e455d3313": "completed",
@@ -496,15 +496,15 @@
         "a7d18975abfcf773": "completed",
         "683f1cdbc6eeef67": "completed",
         "ae8578a56ae95ead": "completed",
-        "b5f50746796c325a": "pending",
-        "d73e689de5a8a3b9": "pending",
-        "5305a0102f3cc19b": "pending",
+        "b5f50746796c325a": "completed",
+        "d73e689de5a8a3b9": "completed",
+        "5305a0102f3cc19b": "completed",
         "55b67cfbc7d4ad76": "completed",
         "b6ce9345d9f98f3e": "completed",
         "480b34bd27351d1f": "completed",
         "988fc214fee6ad9b": "completed",
         "d8a44f10d0cbeb87": "completed",
-        "e169c7702aafa9c2": "claimed",
+        "e169c7702aafa9c2": "completed",
         "bb696e7fb4395423": "completed",
         "73a8391e211bc59a": "completed",
         "bb795dc1c2387892": "completed",
@@ -529,9 +529,9 @@
         "ecef7d235e136186": "completed",
         "a9fc4aaabf1aa4ea": "completed",
         "9ac0d1b58696e476": "completed",
-        "1f6233206d357cd6": "pending",
-        "10dd928aef97c495": "pending",
-        "de694c17e67dc8d3": "pending",
+        "1f6233206d357cd6": "completed",
+        "10dd928aef97c495": "completed",
+        "de694c17e67dc8d3": "completed",
         "dffce7c642203946": "completed",
         "8155565f0ef0eb33": "completed",
         "28f230b54a81f091": "completed",
@@ -555,9 +555,9 @@
         "68cd927f4f74c9af": "completed"
       },
       "counts": {
-        "completed": 122,
-        "pending": 12,
-        "claimed": 1
+        "completed": 130,
+        "claimed": 1,
+        "pending": 4
       },
       "saved_turns": {
         "65363e46de4da438": 13
@@ -580,7 +580,7 @@
         "primary_solve_rate_denominator": null
       },
       "outcome_report": "docs/team-progress/worker-02/20261106T172246Z-research-outcomes.json",
-      "report": "docs/team-progress/worker-02/20261110T064113Z-research-outcomes.json",
+      "report": "docs/team-progress/worker-02/20261110T125135Z-research-outcomes.json",
       "observed_states": {
         "2285ebd98a6365d3": "completed",
         "1918dcb3e83badbb": "completed",
@@ -636,8 +636,8 @@
         "5e9b8c172023f457": "completed",
         "c02dff30b82d4f93": "completed",
         "4242d008f00828f0": "completed",
-        "b2b1de8eb5608205": "pending",
-        "60e54649ad151860": "pending",
+        "b2b1de8eb5608205": "completed",
+        "60e54649ad151860": "interrupted_unknown",
         "fa4c2c2737977790": "pending",
         "e6de182ea8d7ddb4": "completed",
         "4f18a20e455d3313": "completed",
@@ -660,15 +660,15 @@
         "a7d18975abfcf773": "completed",
         "683f1cdbc6eeef67": "completed",
         "ae8578a56ae95ead": "completed",
-        "b5f50746796c325a": "pending",
-        "d73e689de5a8a3b9": "pending",
-        "5305a0102f3cc19b": "pending",
+        "b5f50746796c325a": "completed",
+        "d73e689de5a8a3b9": "completed",
+        "5305a0102f3cc19b": "completed",
         "55b67cfbc7d4ad76": "completed",
         "b6ce9345d9f98f3e": "completed",
         "480b34bd27351d1f": "completed",
         "988fc214fee6ad9b": "completed",
         "d8a44f10d0cbeb87": "completed",
-        "e169c7702aafa9c2": "interrupted_unknown",
+        "e169c7702aafa9c2": "completed",
         "bb696e7fb4395423": "completed",
         "73a8391e211bc59a": "completed",
         "bb795dc1c2387892": "completed",
@@ -693,9 +693,9 @@
         "ecef7d235e136186": "completed",
         "a9fc4aaabf1aa4ea": "completed",
         "9ac0d1b58696e476": "completed",
-        "1f6233206d357cd6": "pending",
-        "10dd928aef97c495": "pending",
-        "de694c17e67dc8d3": "pending",
+        "1f6233206d357cd6": "completed",
+        "10dd928aef97c495": "completed",
+        "de694c17e67dc8d3": "completed",
         "dffce7c642203946": "completed",
         "8155565f0ef0eb33": "completed",
         "28f230b54a81f091": "completed",
@@ -719,16 +719,17 @@
         "68cd927f4f74c9af": "completed"
       },
       "observed_counts": {
-        "completed": 122,
-        "pending": 12,
-        "interrupted_unknown": 1
+        "completed": 130,
+        "interrupted_unknown": 1,
+        "pending": 4
       },
       "active_window": false,
       "cleanup_verified": false,
       "interrupted_ids": [
-        "e169c7702aafa9c2"
+        "60e54649ad151860"
       ],
-      "stopped_allocation_review": "docs/team-progress/worker-02/20261110T064113Z-stopped-allocation-review.json"
+      "stopped_allocation_review": "docs/team-progress/worker-02/20261110T064113Z-stopped-allocation-review.json",
+      "crash_review": "docs/team-progress/worker-02/20261110T125135Z-crash-checkpoint-review.json"
     },
     {
       "allocation_id": "team-50-15-35-v1",
@@ -1138,9 +1139,9 @@
   "reconciliation_report": "docs/team-progress/reported/worker-02-20261105T163601Z-allocation-reconciliation.json",
   "source_execution_counts": {
     "worker-02": {
-      "completed": 122,
-      "pending": 12,
-      "claimed": 1
+      "completed": 130,
+      "claimed": 1,
+      "pending": 4
     },
     "worker-01": {
       "completed": 285,
@@ -1166,14 +1167,14 @@
     },
     "worker_02": {
       "available": true,
-      "solved": 79,
-      "unsolved": 43,
+      "solved": 83,
+      "unsolved": 47,
       "unknown": 0,
       "infrastructure": 0,
-      "local_completed_records": 122,
+      "local_completed_records": 130,
       "invalid_or_missing_completed_records": 0,
-      "report": "docs/team-progress/worker-02/20261110T064113Z-research-outcomes.json",
-      "exported_at": "2026-11-10T06:41:13.466451+00:00",
+      "report": "docs/team-progress/worker-02/20261110T125135Z-research-outcomes.json",
+      "exported_at": "2026-11-10T12:51:35.923822+00:00",
       "primary_analysis_eligibility": "not_adjudicated",
       "primary_solve_rate_denominator": null
     },
@@ -1190,7 +1191,7 @@
     "study_wide_solve_rate": null,
     "primary_analysis_eligibility": "not_adjudicated",
     "worker02_foreign_source_appendix": {
-      "report": "docs/team-progress/worker-02/20261110T064113Z-research-outcomes.json",
+      "report": "docs/team-progress/worker-02/20261110T125135Z-research-outcomes.json",
       "completed_records": 3,
       "solved": 1,
       "unsolved": 2,
@@ -1201,15 +1202,15 @@
       "primary_analysis_eligibility": "not_adjudicated"
     },
     "local_worker_exports_total": {
-      "completed_records": 598,
-      "solved": 384,
-      "unsolved": 214,
+      "completed_records": 606,
+      "solved": 388,
+      "unsolved": 218,
       "scope": "Dated local-worker exports; foreign worker02 evidence remains separate; not final eligibility.",
       "primary_analysis_eligibility": "not_adjudicated"
     }
   },
   "source_execution_counts_scope": {
-    "worker-02": "Current135;122completed,12pending,1stale claimed observed interrupted;no active process;foreign evidence separate",
+    "worker-02": "Current135;130completed,4pending,1stale claim observed interrupted;no active study/QEMU;foreign evidence separate",
     "worker-01": "Locally adopted366;stopped/reviewed force-stop;2026-11-09T19:09:00.916257+00:00"
   },
   "worker01_recovery_note": "Stopped original-PC366retained-ID adoption;285results unchanged. Forced interruption explicitly reviewed;no new API/solver call;full original guest state and checkpoint10 retained. Historical qualification waiver,not fresh qualification. No remote adoption or global activation asserted. Primary eligibility unadjudicated.",
@@ -1271,10 +1272,11 @@
     "local_receipt": "docs/team-progress/worker-01/20261109T190900Z-equal-tail-adoption.json",
     "worker02_locally_adopted": false,
     "worker02_current_owned": 135,
-    "worker02_stopped_review": "docs/team-progress/worker-02/20261110T064113Z-stopped-allocation-review.json"
+    "worker02_stopped_review": "docs/team-progress/worker-02/20261110T125135Z-crash-checkpoint-review.json"
   },
   "allocation_id_scope": "Legacy coordination container; actual adopted ownership is identified per worker and in allocation_rollout/local_adoption_status.",
   "worker02_latest_stopped_review": "docs/team-progress/worker-02/20261110T064113Z-stopped-allocation-review.json",
-  "worker02_recovery_note": "Explicitly authorized separate restart for e169c7702aafa9c2;source cp2/3072tokens/3attempts/pending20480 reservation/unknown elapsed retained.122results unchanged. Fresh standard caps apply to new attempt;not checkpoint continuation. Gate-first visible driver started;study launch not yet verified. Current135 only,pending211 not activated. Eligibility unadjudicated.",
-  "worker02_restart_disclosure": "docs/team-progress/worker-02/20261110T070719Z-reviewed-restart.json"
+  "worker02_recovery_note": "Host crash,130owned completions preserved;Muse60e54649ad151860 interrupted onrequest11 aftercheckpoint10;14turns remain. Exact saved decompilation recoverable for reviewed fresh guest,not exact VM restore. Time/accounting/pacing/sealed continuation still required;no launch. Current135only,pending211 unchanged.",
+  "worker02_restart_disclosure": "docs/team-progress/worker-02/20261110T070719Z-reviewed-restart.json",
+  "worker02_latest_crash_review": "docs/team-progress/worker-02/20261110T125135Z-crash-checkpoint-review.json"
 }

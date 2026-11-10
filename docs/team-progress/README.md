@@ -439,3 +439,6 @@ Worker01 locally adopted exact366assignment 2aee6d29d814409261665139ebac4079912b
 
 
 10 November 2026 PKT: [Worker02 stopped-process allocation review](worker-02/20261110T064113Z-stopped-allocation-review.json) and [122-result outcome export](worker-02/20261110T064113Z-research-outcomes.json):79solved/43unsolved,12pending,1stale claimed observed interrupted;135currently adopted,211exact inventory pending coordinated adoption. No clean cleanup,qualification or recovery launch implied. Peer snapshots unchanged.
+
+
+10 November 2026 PKT: [Worker02 crash/checkpoint review](worker-02/20261110T125135Z-crash-checkpoint-review.json) and [130-result export](worker-02/20261110T125135Z-research-outcomes.json):83solved/47unsolved,4pending,1interrupted,checkpoint10. No recovery launched;peer snapshots unchanged.

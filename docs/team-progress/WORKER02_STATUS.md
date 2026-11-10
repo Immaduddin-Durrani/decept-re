@@ -1,4 +1,16 @@
-# Authorized separate restart preparation � 10 November 2026 PKT
+# Worker02 crash investigation — 10 November 2026 PKT
+
+Snapshot UTC:2026-11-10T12:51:35.923822+00:00. **130/135 completed:83recorded solved/47unsolved;4pending;1interrupted ledger claim.** No active study/QEMU observed. Ledger/index unchanged;130completed result hashes/identities and older protected completions verified. [Exact results and states](worker-02/20261110T125135Z-research-outcomes.json);[crash review](worker-02/20261110T125135Z-crash-checkpoint-review.json).
+
+Muse/eval-emh-27/A-runtime-misleading60e54649ad151860 has checkpoint10,36358input+842output=37200tokens,0submissions. Resume candidate is turn11 with14original turns remaining;request11 was in flight,with20480unknown usage already reserved. NoHTTP/stream/response/error final record and no clean shutdown/final accounting. Request failure cause is not established. Latest9772seconds remaining predates at least93.078seconds more logged waiting;exact final elapsed/remaining time is unknown and must be conservatively reviewed,not reset. Known cumulative token allowance after reported+unknown is1042320,before further usage.
+
+Old VM snapshots predate checkpoint10. Saved successful head-n800 returned186ASCII lines/3261bytes and EOF newline,below output cap with no truncation. Exact retained ghidra-decompiled.c is recoverable privately. Reviewed fresh guest could retain conversation prefix and that saved file without replaying analysis commands;RAM,caches,Ghidra logs/project state are not verified/restored. No exact-state claim. Prior e169explicit fresh restart remains separately disclosed and review-required;it is not permission to restart this episode automatically.
+
+No recovery launch is sealed yet. Preserve pending request/accounting and abandoned shared-pacing marker. Prepare code/evidence-bound one-shot continuation with original budgets and remaining attempt allowance;require matching qualification before launch. Ordinary launcher cannot clear this stale claim. No ledger reset,assignment adoption,tests,API probes,qualification,VM or study launch occurred. Current135 allocation remains unchanged;incoming76/211notactive. Foreign3completed+1paused remain separate and untouched. Primary eligibility/duplicate decisions remain unadjudicated.
+
+---
+
+# Authorized separate restart preparation — 10 November 2026 PKT
 
 User approved restarting only e169c7702aafa9c2 if continuation cannot be certified,then starting in a new PowerShell. [Restart disclosure](worker-02/20261110T070719Z-reviewed-restart.json). One-shot plan preserves original checkpoint2,3072reported tokens,3APIattempts,pending20480reservation and unknown interrupted time. A new separate attempt has standard24turn/1100000token/10800second caps;it is explicitly not a checkpoint continuation. Source60requests/337725tokens/7539reasoning/40960unknownreserve carries once;pending20480already included. Original attempt/results/checkpoint/images remain immutable. Final eligibility and earliest-valid-attempt adjudication remain open.
 
