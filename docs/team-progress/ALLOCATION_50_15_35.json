@@ -226,9 +226,9 @@
   },
   "candidate_known_state_counts": {
     "worker-01": {
-      "completed": 285,
-      "pending": 80,
-      "paused": 1
+      "completed": 345,
+      "pending": 20,
+      "interrupted_unknown": 1
     },
     "worker-02": {
       "completed": 37,
@@ -247,24 +247,30 @@
     "saved_turns": 20
   },
   "local_adoption_status": {
-    "worker-01": "Adopted exact equal-tail366 retainedIDs;285completed,80pending,1reviewedpause;remote readiness unverified",
+    "worker-01": "Adopted exact366;345completed,20pending,1interrupted under reviewed cp16 recovery",
     "worker-02": "Adoptedexact211under explicit local user override;135completed=84solved/51unsolved,76pending;peeractivationunverified;qualificationrefreshrequired;no worklaunched",
     "worker-03": "Exact equal-tail323adopted;user-force-stopped;reviewed turn23continuation prepared,18hnot launched"
   },
   "next_original_window_hours": 24,
   "paused_original_episode": {
-    "episode_id": "e5965b3dedefc8f2",
-    "status": "paused_reviewed_force_stop",
-    "saved_turns": 10,
-    "tokens_in": 53784,
-    "tokens_out": 1193,
-    "unknown_usage_reserved": 20480,
-    "prior_api_requests": 11,
-    "prior_wall_s": 2288.6008079999915,
-    "added_wall_seconds": 743.428808,
+    "episode_id": "f951345b6f5ad5d7",
+    "status": "interrupted_unknown",
+    "recovery_prepared": true,
+    "checkpoint": 16,
+    "next_turn": 17,
+    "remaining_turns": 8,
+    "tokens_in": 71308,
+    "tokens_out": 2023,
+    "unknown_usage_reserved": 122880,
+    "prior_api_requests": 22,
+    "prior_wall_s": 4430.646168,
     "submissions": 0,
-    "full_guest_state_retained": true,
-    "source_original_receipt_unchanged": true
+    "transport_attempts_consumed_in_pending_turn": 2,
+    "next_transport_attempt": 3,
+    "exact_vm_resume": false,
+    "requires_amended_analysis": true,
+    "workspace_limitation": "Fresh guest;restore complete saved decompiled C. Ghidra project/log,exact RAM/processes and timestamps unavailable;no completed solver/tool call replayed.",
+    "recovery_plan_sha256": "a982a6732a3cf8601db6d430b93487ae7fa97869d08c7e6747f62207e3e3b405"
   },
   "worker03_reconciliation_required": true,
   "worker03_latest_local_report": "docs/team-progress/worker-03/20261110T205113Z-research-outcomes.json",
@@ -277,7 +283,7 @@
     "primary_eligible_unsolved": null,
     "primary_eligibility_not_adjudicated": 240
   },
-  "worker01_latest_local_report": "docs/team-progress/worker-01/20261109T190900Z-research-outcomes.json",
+  "worker01_latest_local_report": "docs/team-progress/worker-01/20261110T205353Z-research-outcomes.json",
   "worker01_recorded_outcomes": {
     "solved": 170,
     "unsolved": 115,
