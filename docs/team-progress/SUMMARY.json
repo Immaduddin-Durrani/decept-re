@@ -1,6 +1,6 @@
 {
   "allocation_id": "team-50-15-35-v1",
-  "generated_at": "2026-11-10T16:26:43.275793+00:00",
+  "generated_at": "2026-11-10T19:09:25.473305+00:00",
   "reported_counts": {
     "completed": 614,
     "pending": 198,
@@ -415,7 +415,7 @@
       "worker": "worker-02",
       "assignment_sha256": "f9a0e4f996b1c815a9aa1241da165844f025eec6eddea3f09a24d7f1e969fd9a",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-10T16:26:43.275793+00:00",
+      "exported_at": "2026-11-10T19:09:25.473305+00:00",
       "ledger_sha256": "a380814e6f7559e0442effd469c75fb26abb1ad897f37606900fb65405d8e280",
       "states": {
         "2285ebd98a6365d3": "completed",
@@ -566,19 +566,19 @@
       "foreign_dispatch": false,
       "reviewed_foreign_retention_sha256": "8399e0b6083ce24dfb31bef86ddf89dcc4a713585569ae5be4a16b02768283b5",
       "recorded_outcomes": {
-        "solved": 68,
-        "unsolved": 31,
+        "solved": 84,
+        "unsolved": 51,
         "unknown": 0,
         "infrastructure": 0,
-        "completed_records": 99,
+        "completed_records": 135,
         "invalid_or_missing_completed_records": 0,
         "primary_eligible_solved": null,
         "primary_eligible_unsolved": null,
-        "primary_eligibility_not_adjudicated": 99,
+        "primary_eligibility_not_adjudicated": 135,
         "primary_solve_rate_denominator": null
       },
-      "outcome_report": "docs/team-progress/worker-02/20261106T172246Z-research-outcomes.json",
-      "report": "docs/team-progress/worker-02/20261110T162643Z-research-outcomes.json",
+      "outcome_report": "docs/team-progress/worker-02/20261110T190925Z-research-outcomes.json",
+      "report": "docs/team-progress/worker-02/20261110T190925Z-research-outcomes.json",
       "observed_states": {
         "2285ebd98a6365d3": "completed",
         "1918dcb3e83badbb": "completed",
@@ -1181,8 +1181,8 @@
       "infrastructure": 0,
       "local_completed_records": 135,
       "invalid_or_missing_completed_records": 0,
-      "report": "docs/team-progress/worker-02/20261110T162643Z-research-outcomes.json",
-      "exported_at": "2026-11-10T16:26:43.275793+00:00",
+      "report": "docs/team-progress/worker-02/20261110T190925Z-research-outcomes.json",
+      "exported_at": "2026-11-10T19:09:25.473305+00:00",
       "primary_analysis_eligibility": "not_adjudicated",
       "primary_solve_rate_denominator": null
     },
@@ -1199,7 +1199,7 @@
     "study_wide_solve_rate": null,
     "primary_analysis_eligibility": "not_adjudicated",
     "worker02_foreign_source_appendix": {
-      "report": "docs/team-progress/worker-02/20261110T162643Z-research-outcomes.json",
+      "report": "docs/team-progress/worker-02/20261110T190925Z-research-outcomes.json",
       "completed_records": 3,
       "solved": 1,
       "unsolved": 2,
@@ -1283,14 +1283,15 @@
     "worker02_stopped_review": "docs/team-progress/worker-02/20261110T125135Z-crash-checkpoint-review.json",
     "worker02_target135_completed": true,
     "worker02_cleanly_stopped": true,
-    "worker02_stopped_report": "docs/team-progress/worker-02/20261110T162643Z-research-outcomes.json",
+    "worker02_stopped_report": "docs/team-progress/worker-02/20261110T190925Z-research-outcomes.json",
     "worker02_incoming76adopted": false
   },
   "allocation_id_scope": "Legacy coordination container; actual adopted ownership is identified per worker and in allocation_rollout/local_adoption_status.",
   "worker02_latest_stopped_review": "docs/team-progress/worker-02/20261110T064113Z-stopped-allocation-review.json",
-  "worker02_recovery_note": "All135currentowned completed and cleanly stopped;84solved/51unsolved. Historical e169freshrestart and Muse60checkpoint10saved-file continuation retained and review-required;no current interrupted/paused/deferred/infra states. Original sources/accounting/foreign4preserved. Pending211/incoming76not adopted;await coordinated activation. Primaryeligibility unadjudicated.",
+  "worker02_recovery_note": "135current-owned completed:84solved/51unsolved;zero unfinished. Proposed76incoming locally untouched;not adopted/activated. Shared activation and fresh coordinated peer readiness missing. Original results,recovery/accounting and foreign4preserved. No work launched.",
   "worker02_restart_disclosure": "docs/team-progress/worker-02/20261110T070719Z-reviewed-restart.json",
   "worker02_latest_crash_review": "docs/team-progress/worker-02/20261110T125135Z-crash-checkpoint-review.json",
   "worker02_latest_continuation_disclosure": "docs/team-progress/worker-02/20261110T132944Z-checkpoint10-continuation.json",
-  "worker02_latest_stopped_report": "docs/team-progress/worker-02/20261110T162643Z-research-outcomes.json"
+  "worker02_latest_stopped_report": "docs/team-progress/worker-02/20261110T190925Z-research-outcomes.json",
+  "worker02_next_allocation_review": "docs/team-progress/worker-02/20261110T190925Z-next-allocation-review.json"
 }

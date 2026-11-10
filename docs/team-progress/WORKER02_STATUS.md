@@ -1,3 +1,13 @@
+# Worker02 split review — 11 November 2026 PKT
+
+Fresh saved-evidence snapshot UTC 2026-11-10T19:09:25.473305+00:00: **135/135 current-owned completed, 84 recorded solved and 51 unsolved.** Zero pending, claimed, paused, deferred, infrastructure or interrupted current IDs. No active study/QEMU observed. All138 local historical completed-result hashes, including3foreign results, remain unchanged. Per-model/difficulty/condition outcomes, turns, tokens, elapsed time, oracle labels, unknown reservations and recovery/qualification review flags are in the [dated outcome export](worker-02/20261110T190925Z-research-outcomes.json). Original135results and source evidence remain intact;primary eligibility and duplicates are unadjudicated.
+
+Exact proposed next assignment: **211IDs =135retained completed +76incoming fromworker01**. All76 are locally untouched pending; this is a proposed projection, not adopted ownership. [Exact incoming IDs, hashes and blockers](worker-02/20261110T190925Z-next-allocation-review.json). Frozen900-ID ownership is disjoint, original135queue prefix unchanged. Foreign c4992830844b2c69,9ae44f31859447df,64af6550da8f3e21 and8db41d07616257fe remain worker03-owned and held separately.
+
+Fetched main34be5db. Exact inventory files copied byte-for-byte into the stopped local checkout; no active assignment, ledger, runtime, recovery seal or result changed. Shared PLAN still has activation_receipt=false and no ACTIVATION.json; worker03 stopped adoption/readiness is unpublished. Coordinator must publish coordinated activation/readiness and current transfer no-start evidence. Then review211runtime/retention migration and refresh source-bound qualification before dispatch. A launch command is withheld while these guards remain unmet. No tests, probes, VMs, qualifications or episodes launched. Other workers' reports retained unchanged.
+
+---
+
 # Worker02 current135 assignment completed — 10 November 2026 PKT
 
 Verified snapshot UTC:2026-11-10T16:26:43.275793+00:00. **135/135 completed:84recorded solved,51unsolved. Zero pending,claimed,paused,deferred,current infrastructure or interrupted IDs.** Every registered ID has a schema/identity/oracle-consistent saved result. Final run20261110-205433 reports campaign_complete,completed_total135,errornull,cleanup_passedtrue;no active study/QEMU observed. [Stopped135export with exact IDs,outcomes,metadata and hashes](worker-02/20261110T162643Z-research-outcomes.json).
