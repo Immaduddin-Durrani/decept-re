@@ -442,3 +442,6 @@ Worker01 locally adopted exact366assignment 2aee6d29d814409261665139ebac4079912b
 
 
 10 November 2026 PKT: [Worker02 crash/checkpoint review](worker-02/20261110T125135Z-crash-checkpoint-review.json) and [130-result export](worker-02/20261110T125135Z-research-outcomes.json):83solved/47unsolved,4pending,1interrupted,checkpoint10. No recovery launched;peer snapshots unchanged.
+
+
+10 November 2026 PKT: [Worker02 stopped135completion export](worker-02/20261110T162643Z-research-outcomes.json):135/135completed,84recorded solved/51unsolved,zero unfinished/currentinfra states,cleanup passed. Historical recovery/foreign evidence preserved;primary eligibility unadjudicated. Incoming76/211notadopted;await coordinated activation. Peer exports unchanged.
