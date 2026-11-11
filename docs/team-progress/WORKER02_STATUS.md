@@ -1,3 +1,11 @@
+# Worker02 bounded same-key qualification retries ? 11 November2026PKT
+
+Fresh qualification previously stopped on the first transient Muse timeout. User-approved localv25now permits atmost4recognized transport attempts per probe onthe samekey,waits60/60/120,within905seconds/probe and1hour overall. Eachconfigured key must independently pass allsixunchanged simple/history probes;semantic failures stillstop,printfready stillrejected,no cross-key substitution. Diagnostic-only requestcap becomes24/48forone/twokeys;2Mdiagnostic token cap andallstudybudgets unchanged. Everyfailure/partialstream preserved;receipts account everyattempt andstrictsuccess.21offline tests passed,noVM/API/qualification/studylaunch. [Policy](../qualification_retry_20261111.md);[preparation hashes](worker-02/20261111T163056Z-qualification-retry-preparation.json).
+
+A new separatelysealedunlaunched Musecda first-turn continuation matchesv25;139completed(85solved/54unsolved),3deferred,68pending,1sourceinfraNA preserved. Failedfirstattempt,20480reservation,originaltime andalloldclaims unchanged. Next no-prompt12hlauncher runsmatchingVM/full-state andstreamqualification thenonlylaunchesifbothpass. Persistentavailabilitymaystillstopqualification. Sharedmain now has a separate provider-degraded cooldown policy;this publication doesnotinstall otherhosts' runtime/recoveryflags or silentlychange Hamza's existing study policy.
+
+---
+
 # Worker02 stopped139 and degraded-function retry fix — 11 November2026PKT
 
 UTC snapshot 2026-11-11T14:20:58.274094+00:00: **139/211completed:85recorded solved/54unsolved;68pending,3deferred,1infrastructure-NA.** No active study/QEMU;finalcleanup passed. [Exact IDs,outcomes,metadata and failure accounting](worker-02/20261111T142058Z-research-outcomes.json);[prospective retryfix](../degraded_function400_retry_20261111.md). Primaryeligibility andduplicates remainunadjudicated;foreignworker03records excluded.
