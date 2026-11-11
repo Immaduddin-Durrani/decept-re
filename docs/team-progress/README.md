@@ -463,3 +463,6 @@ Worker01 force-stopped window20261110-160231 at345completed (218solved/127unsolv
 
 
 11November2026PKT: Worker02 stopped with135completed(84solved/51unsolved),75pending,1knowninterruption rawclaimed atcheckpoint23. VMcurrent;streamrefresh blockedbyMuse240.313s header timeout;userstoppedqualification. Sealedcontinuation notlaunched;streaming-only launchflow prepared. [Exactreport](worker-02/20261111T101010Z-research-outcomes.json).
+
+
+11November2026PKT: [Worker02 explicit freshqualification waiver](worker-02/20261111T102605Z-qualification-waiver.json):one12hwindow,no newVM/streamprobes;historical evidence revalidated,no new servingpass;v20sealedcheckpoint23 successor ready,unlaunched;135completed=84solved/51unsolved,75pending/1interrupted preserved. Allaffected results requireanalysisreview.
