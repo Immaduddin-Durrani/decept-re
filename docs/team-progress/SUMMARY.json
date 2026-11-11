@@ -1486,7 +1486,7 @@
   },
   "allocation_id_scope": "All three linked local adoption snapshots now report equal-tail ownership;does not assert remote process state or scientific eligibility.",
   "worker02_latest_stopped_review": "docs/team-progress/worker-02/20261110T064113Z-stopped-allocation-review.json",
-  "worker02_recovery_note": "Explicit user waiver now permits one12hwindow without newVM/streamqualification tests. Historical passing evidence revalidated;no new serving pass claimed. Checkpoint23,1turnleft,135completed/75pending/1interrupted unchanged. V20newsealed unlaunched continuation preserves oldunconsumed plan,all138results/accounting/foreign4. All resulting episodes require analysisreview;model availability unverified. No study launched.",
+  "worker02_recovery_note": "Latestwaivedlaunch failedbeforeworkerclaim/VM/API becausecachedretiredassignment wasinherited. Startupbindingfixedandactualworker/retired-envregression passedoffline. Consumedv2claim preserved;newv3separatelysealed;notlaunched.135completed=84solved/51unsolved,75pending,sourceinterruptioncheckpoint23 unchanged. Explicitqualificationwaiver andanalysisreviewflags retained;no probes.",
   "worker02_restart_disclosure": "docs/team-progress/worker-02/20261110T070719Z-reviewed-restart.json",
   "worker02_latest_crash_review": "docs/team-progress/worker-02/20261110T125135Z-crash-checkpoint-review.json",
   "worker02_latest_continuation_disclosure": "docs/team-progress/worker-02/20261110T132944Z-checkpoint10-continuation.json",
@@ -1494,5 +1494,7 @@
   "worker02_next_allocation_review": "docs/team-progress/worker-02/20261110T190925Z-next-allocation-review.json",
   "worker02_local211_adoption_report": "docs/team-progress/worker-02/20261110T192330Z-local211-adoption.json",
   "worker02_latest_checkpoint_review": "docs/team-progress/worker-02/20261111T101010Z-research-outcomes.json",
-  "worker02_current_qualification_waiver": "docs/team-progress/worker-02/20261111T102605Z-qualification-waiver.json"
+  "worker02_current_qualification_waiver": "docs/team-progress/worker-02/20261111T102605Z-qualification-waiver.json",
+  "worker02_latest_startup_fix": "docs/team-progress/worker-02/20261111T103412Z-assignment-startup-fix.json",
+  "worker02_current_qualification_waiver_successor": "docs/team-progress/worker-02/20261111T103412Z-assignment-startup-fix.json"
 }

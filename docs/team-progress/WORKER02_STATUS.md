@@ -1,3 +1,11 @@
+# Worker02 startup binding fixed ? 11 November2026PKT
+
+Failedrun20261111-152658 stoppedbefore workerclaim,VM,API orcheckpoint execution:the waiver importedrunner beforebinding the211assignment,so child inherited the retiredassignment. Fix binds the exactsealed211file beforeimport,asserts parent/childidentity beforeclaimconsumption,and makeslauncherplan/assignment explicit. Actual --worker --validate-startup path passed;stale retired-environment regression passed. [Fix,validation andseals](worker-02/20261111T103412Z-assignment-startup-fix.json).
+
+The consumedv2launchclaim/failedlogs remain intact. A new separatelysealedv3successor retains checkpoint23,1remainingturn,368881reportedtokens,20480unknownreservation,24priorAPIattempts,3remainingtransportslots andoriginalwall/caps. All135completions(84solved/51unsolved),75pending,sourceinterruption andforeign4unchanged. No freshqualification,probes,VMtests orstudylaunch duringfix. Existingexplicitone12hqualificationwaiver remains,with no newservingpassclaimed andanalysisreviewrequired. The existing no-qualification launcher now explicitly selectsstartup-fixedv3.
+
+---
+
 # Worker02 user-authorized no-probe launch ? 11 November2026PKT
 
 The user explicitly waived freshqualification for one12hour window. NoVMqualification, simple/history probes orkey checks willrun. Previous passingv19VM andv18stream evidence was revalidated for exacthost/config and unchanged adapter/pause/VM execution. No receipt was edited and no freshservingpass is claimed. RecentMuse timeout remainsunresolved;provider availability is not guaranteed. [Waiver and source/plan hashes](worker-02/20261111T102605Z-qualification-waiver.json).
