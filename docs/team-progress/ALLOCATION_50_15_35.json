@@ -248,7 +248,7 @@
   },
   "local_adoption_status": {
     "worker-01": "Adopted exact366;345completed,20pending,1interrupted under reviewed cp16 recovery",
-    "worker-02": "Adoptedexact211under explicit local user override;135completed=84solved/51unsolved,76pending;peeractivationunverified;qualificationrefreshrequired;no worklaunched",
+    "worker-02": "211locallyadopted:135completed=84solved/51unsolved,75pending,1WindowsUpdate interruption atcheckpoint23;sealedcontinuation unlaunched;VMcurrent,streamrefreshblockedbyMuse pre-header timeout",
     "worker-03": "Exact equal-tail323adopted;provider-degraded;reviewed turn8continuation prepared,24h awaiting user launch"
   },
   "next_original_window_hours": 24,
@@ -353,5 +353,18 @@
   },
   "worker01_local_adoption_report": "docs/team-progress/worker-01/20261109T190900Z-equal-tail-adoption.json",
   "allocation_id_scope": "Legacy coordination container; actual adopted ownership is identified per worker and in allocation_rollout/local_adoption_status.",
-  "worker02_local_adoption_report": "docs/team-progress/worker-02/20261110T192330Z-local211-adoption.json"
+  "worker02_local_adoption_report": "docs/team-progress/worker-02/20261110T192330Z-local211-adoption.json",
+  "worker02_latest_local_report": "docs/team-progress/worker-02/20261111T101010Z-research-outcomes.json",
+  "worker02_recorded_outcomes": {
+    "solved": 84,
+    "unsolved": 51,
+    "unknown": 0,
+    "infrastructure": 0,
+    "completed_records": 135,
+    "invalid_or_missing_completed_records": 0,
+    "primary_eligible_solved": null,
+    "primary_eligible_unsolved": null,
+    "primary_eligibility_not_adjudicated": 135,
+    "primary_solve_rate_denominator": null
+  }
 }
