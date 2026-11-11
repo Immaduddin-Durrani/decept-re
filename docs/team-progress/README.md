@@ -466,3 +466,6 @@ Worker01 force-stopped window20261110-160231 at345completed (218solved/127unsolv
 
 
 11November2026PKT: [Worker02 explicit freshqualification waiver](worker-02/20261111T102605Z-qualification-waiver.json):one12hwindow,no newVM/streamprobes;historical evidence revalidated,no new servingpass;v20sealedcheckpoint23 successor ready,unlaunched;135completed=84solved/51unsolved,75pending/1interrupted preserved. Allaffected results requireanalysisreview.
+
+
+11November2026PKT: [Worker02 stopped139report](worker-02/20261111T142058Z-research-outcomes.json):85recordedsolved/54unsolved,68pending/3deferred/1infraNA. [Exact degradedfunction400 retryfix](../degraded_function400_retry_20261111.md) installedlocally with10offline tests;no replay/relaunch;oldstates/budgets/results/claims preserved.

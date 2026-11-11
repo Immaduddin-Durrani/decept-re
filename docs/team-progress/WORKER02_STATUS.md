@@ -1,3 +1,11 @@
+# Worker02 stopped139 and degraded-function retry fix — 11 November2026PKT
+
+UTC snapshot 2026-11-11T14:20:58.274094+00:00: **139/211completed:85recorded solved/54unsolved;68pending,3deferred,1infrastructure-NA.** No active study/QEMU;finalcleanup passed. [Exact IDs,outcomes,metadata and failure accounting](worker-02/20261111T142058Z-research-outcomes.json);[prospective retryfix](../degraded_function400_retry_20261111.md). Primaryeligibility andduplicates remainunadjudicated;foreignworker03records excluded.
+
+Window20261111-153520added4completions,including the preservedcheckpoint23Supercontinuation. Three provider-timeout episodes retain full-state deferredreceipts. Musecda76d738faea989 firstrequest returnedHTTP400 with exactDEGRADEDfunction detail,retaining0turns,0reported tokens,1attempt,20480unknownreservation andoriginalinfraNA. User-approved localv22fix recognizesonlythisexactstructured response,uses existingfourattempt/key/backoff/accounting andverifieddeferral;ordinary400/auth errorsstillstop. Tenoffline tests plusactualreviewedguard/source/evidence checks passed;all142historicalcompleted results/ledger/index/assignments/pause receipts/seals preserved. No probes,qualification,VMtests orstudylaunch byfix. Consumedplans/waivers retained;currentinfraNArequiresseparatereviewbeforeresume.
+
+---
+
 # Worker02 startup binding fixed ? 11 November2026PKT
 
 Failedrun20261111-152658 stoppedbefore workerclaim,VM,API orcheckpoint execution:the waiver importedrunner beforebinding the211assignment,so child inherited the retiredassignment. Fix binds the exactsealed211file beforeimport,asserts parent/childidentity beforeclaimconsumption,and makeslauncherplan/assignment explicit. Actual --worker --validate-startup path passed;stale retired-environment regression passed. [Fix,validation andseals](worker-02/20261111T103412Z-assignment-startup-fix.json).

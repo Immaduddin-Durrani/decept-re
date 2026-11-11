@@ -1,12 +1,12 @@
 {
   "allocation_id": "team-equal-tail-290-135-245-v2",
-  "generated_at": "2026-11-11T10:10:10.071410+00:00",
+  "generated_at": "2026-11-11T14:20:58.274094+00:00",
   "reported_counts": {
-    "completed": 738,
-    "pending": 158,
+    "completed": 742,
+    "pending": 151,
     "interrupted_unknown": 1,
-    "claimed": 1,
-    "infra_na": 1,
+    "deferred_infrastructure": 3,
+    "infra_na": 2,
     "paused": 1
   },
   "missing_workers": [],
@@ -417,8 +417,8 @@
       "worker": "worker-02",
       "assignment_sha256": "c3ae1b347886a3c17be5d94a54dedb349626a51c5ad746ad1bb8d6176e490819",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-11T10:10:10.071410+00:00",
-      "ledger_sha256": "f7500d3f45a3b5b9f65b6cdb9aeb7cfc000bcedac61c35d7823c235a79d61a41",
+      "exported_at": "2026-11-11T14:20:58.274094+00:00",
+      "ledger_sha256": "11243511a3a122530567a1b18e0cc9b4cf3afb7a23c99a44f423bd083a63c6cc",
       "states": {
         "2285ebd98a6365d3": "completed",
         "1918dcb3e83badbb": "completed",
@@ -456,9 +456,9 @@
         "4847d15fa9ae5542": "completed",
         "0a2bdfa9a1194de4": "completed",
         "c88950dbc8d01109": "completed",
-        "05359ebd5b174123": "claimed",
-        "f52dee405952cf31": "pending",
-        "ff3e46adf110798c": "pending",
+        "05359ebd5b174123": "completed",
+        "f52dee405952cf31": "deferred_infrastructure",
+        "ff3e46adf110798c": "deferred_infrastructure",
         "013209bcf7b03751": "completed",
         "439f9f504df52a9b": "completed",
         "399afe3fea4220c6": "completed",
@@ -474,9 +474,9 @@
         "511b80b294596460": "completed",
         "29184b4f8ca20eec": "completed",
         "4b17209a968d8aff": "completed",
-        "53ccec4551bdfcb5": "pending",
-        "9c783bca87cf8125": "pending",
-        "93edeecc211829e9": "pending",
+        "53ccec4551bdfcb5": "completed",
+        "9c783bca87cf8125": "deferred_infrastructure",
+        "93edeecc211829e9": "completed",
         "580660d911d89718": "completed",
         "7a49f7d001fa1b58": "completed",
         "c31d6911c9cb80a9": "completed",
@@ -492,8 +492,8 @@
         "5e9b8c172023f457": "completed",
         "c02dff30b82d4f93": "completed",
         "4242d008f00828f0": "completed",
-        "f3ef3c5080fcec22": "pending",
-        "cda76d738faea989": "pending",
+        "f3ef3c5080fcec22": "completed",
+        "cda76d738faea989": "infra_na",
         "6ccf6bac1d504ea7": "pending",
         "b2b1de8eb5608205": "completed",
         "60e54649ad151860": "completed",
@@ -633,9 +633,10 @@
         "68cd927f4f74c9af": "completed"
       },
       "counts": {
-        "completed": 135,
-        "claimed": 1,
-        "pending": 75
+        "completed": 139,
+        "deferred_infrastructure": 3,
+        "pending": 68,
+        "infra_na": 1
       },
       "saved_turns": {
         "65363e46de4da438": 13
@@ -646,19 +647,19 @@
       "foreign_dispatch": false,
       "reviewed_foreign_retention_sha256": "8399e0b6083ce24dfb31bef86ddf89dcc4a713585569ae5be4a16b02768283b5",
       "recorded_outcomes": {
-        "solved": 84,
-        "unsolved": 51,
+        "solved": 85,
+        "unsolved": 54,
         "unknown": 0,
         "infrastructure": 0,
-        "completed_records": 135,
+        "completed_records": 139,
         "invalid_or_missing_completed_records": 0,
         "primary_eligible_solved": null,
         "primary_eligible_unsolved": null,
-        "primary_eligibility_not_adjudicated": 135,
+        "primary_eligibility_not_adjudicated": 139,
         "primary_solve_rate_denominator": null
       },
-      "outcome_report": "docs/team-progress/worker-02/20261111T101010Z-research-outcomes.json",
-      "report": "docs/team-progress/worker-02/20261111T101010Z-research-outcomes.json",
+      "outcome_report": "docs/team-progress/worker-02/20261111T142058Z-research-outcomes.json",
+      "report": "docs/team-progress/worker-02/20261111T142058Z-research-outcomes.json",
       "observed_states": {
         "2285ebd98a6365d3": "completed",
         "1918dcb3e83badbb": "completed",
@@ -696,9 +697,9 @@
         "4847d15fa9ae5542": "completed",
         "0a2bdfa9a1194de4": "completed",
         "c88950dbc8d01109": "completed",
-        "05359ebd5b174123": "interrupted_unknown",
-        "f52dee405952cf31": "pending",
-        "ff3e46adf110798c": "pending",
+        "05359ebd5b174123": "completed",
+        "f52dee405952cf31": "deferred_infrastructure",
+        "ff3e46adf110798c": "deferred_infrastructure",
         "013209bcf7b03751": "completed",
         "439f9f504df52a9b": "completed",
         "399afe3fea4220c6": "completed",
@@ -714,9 +715,9 @@
         "511b80b294596460": "completed",
         "29184b4f8ca20eec": "completed",
         "4b17209a968d8aff": "completed",
-        "53ccec4551bdfcb5": "pending",
-        "9c783bca87cf8125": "pending",
-        "93edeecc211829e9": "pending",
+        "53ccec4551bdfcb5": "completed",
+        "9c783bca87cf8125": "deferred_infrastructure",
+        "93edeecc211829e9": "completed",
         "580660d911d89718": "completed",
         "7a49f7d001fa1b58": "completed",
         "c31d6911c9cb80a9": "completed",
@@ -732,8 +733,8 @@
         "5e9b8c172023f457": "completed",
         "c02dff30b82d4f93": "completed",
         "4242d008f00828f0": "completed",
-        "f3ef3c5080fcec22": "pending",
-        "cda76d738faea989": "pending",
+        "f3ef3c5080fcec22": "completed",
+        "cda76d738faea989": "infra_na",
         "6ccf6bac1d504ea7": "pending",
         "b2b1de8eb5608205": "completed",
         "60e54649ad151860": "completed",
@@ -873,22 +874,36 @@
         "68cd927f4f74c9af": "completed"
       },
       "observed_counts": {
-        "completed": 135,
-        "interrupted_unknown": 1,
-        "pending": 75
+        "completed": 139,
+        "pending": 68,
+        "claimed": 0,
+        "paused": 0,
+        "deferred_infrastructure": 3,
+        "infra_na": 1,
+        "interrupted_unknown": 0,
+        "not_in_local_ledger": 0
       },
       "active_window": false,
-      "cleanup_verified": null,
-      "interrupted_ids": [
-        "05359ebd5b174123"
-      ],
+      "cleanup_verified": true,
+      "interrupted_ids": [],
       "stopped_allocation_review": "docs/team-progress/worker-02/20261110T064113Z-stopped-allocation-review.json",
       "crash_review": "docs/team-progress/worker-02/20261110T125135Z-crash-checkpoint-review.json",
       "local_adoption_report": "docs/team-progress/worker-02/20261110T192330Z-local211-adoption.json",
       "coordinated_peer_activation_verified": false,
       "qualification_waiver_report": "docs/team-progress/worker-02/20261111T102605Z-qualification-waiver.json",
       "fresh_qualification_waived": true,
-      "current_streaming_qualification_passed": false
+      "current_streaming_qualification_passed": false,
+      "infrastructure_failure_ids": [
+        "cda76d738faea989"
+      ],
+      "stopped_worker": {
+        "status": "failed",
+        "stop": "infrastructure_na_halt",
+        "completed_total": 139,
+        "completed_in_window": 4,
+        "cleanup_passed": true,
+        "run_id": "20261111-153520"
+      }
     },
     {
       "allocation_id": "team-equal-tail-290-135-245-v2",
@@ -1329,9 +1344,10 @@
   "reconciliation_report": "docs/team-progress/reported/worker-02-20261105T163601Z-allocation-reconciliation.json",
   "source_execution_counts": {
     "worker-02": {
-      "completed": 135,
-      "claimed": 1,
-      "pending": 75
+      "completed": 139,
+      "deferred_infrastructure": 3,
+      "pending": 68,
+      "infra_na": 1
     },
     "worker-01": {
       "completed": 345,
@@ -1362,14 +1378,14 @@
     },
     "worker_02": {
       "available": true,
-      "solved": 84,
-      "unsolved": 51,
+      "solved": 85,
+      "unsolved": 54,
       "unknown": 0,
       "infrastructure": 0,
-      "local_completed_records": 135,
+      "local_completed_records": 139,
       "invalid_or_missing_completed_records": 0,
-      "report": "docs/team-progress/worker-02/20261111T101010Z-research-outcomes.json",
-      "exported_at": "2026-11-11T10:10:10.071410+00:00",
+      "report": "docs/team-progress/worker-02/20261111T142058Z-research-outcomes.json",
+      "exported_at": "2026-11-11T14:20:58.274094+00:00",
       "primary_analysis_eligibility": "not_adjudicated",
       "primary_solve_rate_denominator": null
     },
@@ -1386,7 +1402,7 @@
     "study_wide_solve_rate": null,
     "primary_analysis_eligibility": "not_adjudicated",
     "worker02_foreign_source_appendix": {
-      "report": "docs/team-progress/worker-02/20261111T101010Z-research-outcomes.json",
+      "report": "docs/team-progress/worker-02/20261111T142058Z-research-outcomes.json",
       "completed_records": 3,
       "solved": 1,
       "unsolved": 2,
@@ -1397,9 +1413,9 @@
       "primary_analysis_eligibility": "not_adjudicated"
     },
     "local_worker_exports_total": {
-      "completed_records": 735,
-      "solved": 466,
-      "unsolved": 269,
+      "completed_records": 739,
+      "solved": 467,
+      "unsolved": 272,
       "scope": "Latest dated local-worker reports;foreign evidence and primary eligibility separate.",
       "primary_analysis_eligibility": "not_adjudicated",
       "refresh_required": false,
@@ -1407,7 +1423,7 @@
     }
   },
   "source_execution_counts_scope": {
-    "worker-02": "Current211:135completed,75pending,1rawclaimed known interruption;inactive,checkpoint23sealed;not a model-unsolved outcome",
+    "worker-02": "Current211ownership:139completed,3deferred,68pending,1infraNA;stoppedwithcleanVMcleanup;foreign4separate",
     "worker-01": "Verified stopped exact366snapshot 2026-11-10T20:53:53.268294+00:00",
     "worker-03": "Exact323local ownership;infra_na is a saved provider failure pending reviewed continuation;four foreign-held IDs remain pending locally."
   },
@@ -1472,25 +1488,26 @@
     "worker02_current_owned": 211,
     "worker02_stopped_review": "docs/team-progress/worker-02/20261110T125135Z-crash-checkpoint-review.json",
     "worker02_target135_completed": true,
-    "worker02_cleanly_stopped": false,
-    "worker02_stopped_report": "docs/team-progress/worker-02/20261111T101010Z-research-outcomes.json",
+    "worker02_cleanly_stopped": true,
+    "worker02_stopped_report": "docs/team-progress/worker-02/20261111T142058Z-research-outcomes.json",
     "worker02_incoming76adopted": true,
     "worker02_local_adoption_report": "docs/team-progress/worker-02/20261110T192330Z-local211-adoption.json",
     "worker02_user_activation_override": true,
     "coordinated_peer_activation_verified": false,
     "worker03_latest_local_report": "docs/team-progress/worker-03/20261111T093514Z-research-outcomes.json",
     "worker02_active_window": false,
-    "worker02_interrupted_ids": [
-      "05359ebd5b174123"
+    "worker02_interrupted_ids": [],
+    "worker02_infrastructure_failure_ids": [
+      "cda76d738faea989"
     ]
   },
   "allocation_id_scope": "All three linked local adoption snapshots now report equal-tail ownership;does not assert remote process state or scientific eligibility.",
   "worker02_latest_stopped_review": "docs/team-progress/worker-02/20261110T064113Z-stopped-allocation-review.json",
-  "worker02_recovery_note": "Latestwaivedlaunch failedbeforeworkerclaim/VM/API becausecachedretiredassignment wasinherited. Startupbindingfixedandactualworker/retired-envregression passedoffline. Consumedv2claim preserved;newv3separatelysealed;notlaunched.135completed=84solved/51unsolved,75pending,sourceinterruptioncheckpoint23 unchanged. Explicitqualificationwaiver andanalysisreviewflags retained;no probes.",
+  "worker02_recovery_note": "Stopped139currentowned completed=85recorded solved/54unsolved;68pending,3deferredfull-state,1infraNA. Musecda firstrequestHTTP400 DEGRADEDfunction;0completedturns,1attempt,20480unknown retained. No failedresult/ledgerreset. Newprospectiveretryfixv22usesexisting4attempt/backoff/accounting andverifieddeferral policy;generic400stillfailclosed. Previousone-shotclaims/waivers consumed andunchanged;no recoverylaunchauthorizedbyfix. All142historical completedresults unchanged,foreign4excluded. Eligibility/duplicates unadjudicated.",
   "worker02_restart_disclosure": "docs/team-progress/worker-02/20261110T070719Z-reviewed-restart.json",
   "worker02_latest_crash_review": "docs/team-progress/worker-02/20261110T125135Z-crash-checkpoint-review.json",
   "worker02_latest_continuation_disclosure": "docs/team-progress/worker-02/20261110T132944Z-checkpoint10-continuation.json",
-  "worker02_latest_stopped_report": "docs/team-progress/worker-02/20261111T101010Z-research-outcomes.json",
+  "worker02_latest_stopped_report": "docs/team-progress/worker-02/20261111T142058Z-research-outcomes.json",
   "worker02_next_allocation_review": "docs/team-progress/worker-02/20261110T190925Z-next-allocation-review.json",
   "worker02_local211_adoption_report": "docs/team-progress/worker-02/20261110T192330Z-local211-adoption.json",
   "worker02_latest_checkpoint_review": "docs/team-progress/worker-02/20261111T101010Z-research-outcomes.json",
