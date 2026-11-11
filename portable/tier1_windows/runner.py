@@ -94,7 +94,7 @@ def worker(hours, max_episodes, preflight_only, verify=False):
                 assignment_ids=[c.episode_id for c in cells], output=str(out), seconds=seconds, requests=REQUESTS, tokens=TOKENS)
     auth.update(pause_policy='turn-boundary-full-state-v1',pause_cutoff_seconds=900,window_is_soft=True,emergency_finalization_grace_seconds=11730)
     save(out / 'AUTHORIZATION.json', auth)
-    save(out / 'TRANSPORT_AMENDMENT.json', dict(policy='transient-stream-max4-backoff120-all300-degraded-defer-v9', max_attempts=4, backoff_seconds=[30,60,120], single_key_backoff_seconds=[60,60,120], initial_output_seconds=dict(muse=300,super=300,mistral=300),defer_after_exhausted_transients=True,defer_until_next_window=True,empty_stream_retries=True,provider_degraded_immediate_deferral=True,model_cooldown='remainder_of_window', credential_count=len(__import__('mistral_stream_probe').credentials()), budgets_reset=False))
+    save(out / 'TRANSPORT_AMENDMENT.json', dict(policy='transient-stream-max4-backoff120-all300-degraded-screening503-v10', max_attempts=4, backoff_seconds=[30,60,120], single_key_backoff_seconds=[60,60,120], initial_output_seconds=dict(muse=300,super=300,mistral=300),screening503_bounded_retry=True,screening503_honor_retry_after=True,defer_after_exhausted_transients=True,defer_until_next_window=True,empty_stream_retries=True,provider_degraded_immediate_deferral=True,model_cooldown='remainder_of_window', credential_count=len(__import__('mistral_stream_probe').credentials()), budgets_reset=False))
     run_plan = dict(configuration['runtime_vm_plan'], config=dict(budget_seconds=seconds, export_reserve_seconds=EXPORT_RESERVE))
     c = Tool600Campaign(SimpleNamespace(output=out, root=CODE_ROOT, inputs=ROOT), run_plan)
     launched = worker_started

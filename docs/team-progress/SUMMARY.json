@@ -1,12 +1,14 @@
 {
   "allocation_id": "team-equal-tail-290-135-245-v2",
-  "generated_at": "2026-11-11T14:56:06.092259+00:00",
+  "generated_at": "2026-11-11T21:14:53.901451+00:00",
   "reported_counts": {
-    "completed": 753,
-    "pending": 133,
+    "completed": 755,
+    "pending": 131,
     "interrupted_unknown": 1,
-    "deferred_infrastructure": 10,
-    "infra_na": 2,
+    "deferred_infrastructure": 8,
+    "infra_na": 1,
+    "pending_reviewed_continuation": 2,
+    "claimed": 1,
     "paused": 1
   },
   "missing_workers": [],
@@ -910,7 +912,7 @@
       "worker": "worker-03",
       "assignment_sha256": "b07a7a570cf5aa0f67d0267a6d08bfdbb69a051cf7009d1dab0d5b585b9b1aab",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-11T14:56:06.092259+00:00",
+      "exported_at": "2026-11-11T21:14:53.901451+00:00",
       "states": {
         "9130c1b41126d087": "completed",
         "0be21093964f2797": "completed",
@@ -925,8 +927,8 @@
         "85e43c377c152cd3": "completed",
         "27c30d0605b52085": "completed",
         "5ab7cac30e1983a7": "completed",
-        "3ec065325f53569c": "infra_na",
-        "7ff7cd45da6b3844": "pending",
+        "3ec065325f53569c": "pending_reviewed_continuation",
+        "7ff7cd45da6b3844": "completed",
         "fce822b9a06f9ba5": "completed",
         "d075a91f9e6137d0": "completed",
         "5eeaf29da5c6d09f": "completed",
@@ -949,7 +951,7 @@
         "0fa1e56f07795ca7": "completed",
         "0f53a4e46b24b619": "completed",
         "e6f072dd68a65d52": "completed",
-        "0fb17192edabd5d6": "deferred_infrastructure",
+        "0fb17192edabd5d6": "claimed",
         "0665fa987ba0d4e7": "completed",
         "8aa33bc33c8ebfb0": "completed",
         "a3897577d7d3712d": "completed",
@@ -960,7 +962,7 @@
         "468d6a39011cfcc9": "completed",
         "72aa7d6ffb98b1b0": "completed",
         "df4c8d0d3c9ca8b6": "completed",
-        "214f12b6857df800": "pending",
+        "214f12b6857df800": "pending_reviewed_continuation",
         "71cb1e8a27205202": "pending",
         "3e5e316cedaf2301": "pending",
         "32771b37a3585fee": "completed",
@@ -1118,7 +1120,7 @@
         "b62f703961974f6b": "completed",
         "27edf04c915130d6": "completed",
         "ba169c61e76f34e5": "deferred_infrastructure",
-        "6260caf293d5deb0": "deferred_infrastructure",
+        "6260caf293d5deb0": "completed",
         "131c55d1e3b6c13c": "completed",
         "3f7aac282d31ec13": "completed",
         "1d3c0ded7e59e96b": "completed",
@@ -1237,21 +1239,23 @@
         "f9a90268137d7723": "completed"
       },
       "counts": {
-        "completed": 269,
-        "infra_na": 1,
-        "pending": 45,
-        "deferred_infrastructure": 7,
+        "completed": 271,
+        "pending_reviewed_continuation": 2,
+        "pending": 43,
+        "claimed": 1,
+        "deferred_infrastructure": 5,
         "paused": 1
       },
       "saved_turns": {
         "72ac9135786436fd": 10
       },
-      "local_ledger_report": "docs/team-progress/worker-03/20261111T145606Z-research-outcomes.json",
+      "local_ledger_report": "docs/team-progress/worker-03/20261111T211453Z-research-outcomes.json",
       "local_ledger_counts": {
-        "completed": 266,
-        "infra_na": 1,
-        "pending": 49,
-        "deferred_infrastructure": 7
+        "completed": 268,
+        "pending_reviewed_continuation": 2,
+        "pending": 47,
+        "claimed": 1,
+        "deferred_infrastructure": 5
       },
       "external_source_projection": "docs/team-progress/worker-03/20261105T163601Z-source-projection.json",
       "conflicting_external_evidence": {
@@ -1281,17 +1285,17 @@
         }
       },
       "reconciliation_required": true,
-      "note": "Exact323adopted;266local result-backed completions;67local pending including4held;1infra_na;zero paused;7deferred. Shared projection separately retains3foreign completed/1paused records;these are not local outcomes.",
+      "note": "Exact323 local ownership. Current local ledger counts {'completed': 268, 'pending_reviewed_continuation': 2, 'pending': 47, 'claimed': 1, 'deferred_infrastructure': 5}. Shared projection separately retains three foreign completed and one foreign paused record. Preserve source attribution and original request costs.",
       "recorded_outcomes": {
-        "completed_records": 266,
-        "solved": 174,
+        "completed_records": 268,
+        "solved": 176,
         "unsolved": 92,
         "invalid_or_missing_completed_records": 0,
         "primary_eligible_solved": null,
         "primary_eligible_unsolved": null,
-        "primary_eligibility_not_adjudicated": 266
+        "primary_eligibility_not_adjudicated": 268
       },
-      "outcome_report": "docs/team-progress/worker-03/20261111T145606Z-research-outcomes.json",
+      "outcome_report": "docs/team-progress/worker-03/20261111T211453Z-research-outcomes.json",
       "in_progress_episodes": [
         {
           "episode_id": "cbea17cb2b10e0b7",
@@ -1317,58 +1321,42 @@
       "total_owned": 323,
       "interrupted_episodes": [
         {
-          "episode_id": "3ec065325f53569c",
-          "observed_status": "infra_na",
-          "raw_ledger_status": "infra_na",
+          "episode_id": "214f12b6857df800",
+          "observed_status": "pending_reviewed_continuation",
+          "raw_ledger_status": "pending_reviewed_continuation",
           "checkpoint": 0,
           "retry_model_turn": 1,
-          "prior_api_requests": 2,
-          "unknown_usage_reserved": 40960,
-          "prior_wall_seconds": 468,
+          "prior_api_requests": 1,
+          "unknown_usage_reserved": 20480,
+          "prior_wall_seconds": 130,
           "tokens_in": 0,
           "tokens_out": 0,
           "remaining_turns": 24,
           "exact_vm_resume": false,
           "workspace_restored": [],
           "lost_guest_state_disclosed": true,
-          "recovery_plan_sha256": "6006c483fec90394cf7f5080333091981a5763b6a90db2956d419131c2d555e9",
+          "recovery_plan_sha256": "3821d535ebf914eeb8f29c886bfc8c948866c20ec3fc8056d129fe9f46f679ab",
           "fresh_qualification_waived": true,
           "current_streaming_qualification_passed": false,
           "offline_integrity_passed": true,
-          "launched": false
+          "launched": true
         }
       ],
-      "runtime_status": "stopped_provider_degraded",
+      "runtime_status": "dispatch_observed_during_publication",
       "deferred_episodes": [
-        {
-          "episode_id": "0fb17192edabd5d6",
-          "status": "deferred_infrastructure",
-          "checkpoint": 7,
-          "tokens_in": 13188,
-          "tokens_out": 309,
-          "prior_wall_s": 3127.202000000003,
-          "api_requests": 14,
-          "unknown_usage_reserved": 143360,
-          "receipt_sha256": "039521c1d443b651a1cd491a35f567ebfad7de34972bf34e8bf6f794599a0768",
-          "state_image_sha256": {
-            "analysis.qcow2": "1f250390d1056ae7b526513a79e6ebc76aa678e053dea3d2ce551d0f37facff1",
-            "oracle.qcow2": "427ce98ec571e26195472316eca1efc6176e06fc494b11d13f6dbbcf72fe22a9"
-          },
-          "budgets_retained": true
-        },
         {
           "episode_id": "8afcf172399f154e",
           "status": "deferred_infrastructure",
           "checkpoint": 0,
           "tokens_in": 0,
           "tokens_out": 0,
-          "prior_wall_s": 1455.2969999999987,
-          "api_requests": 4,
-          "unknown_usage_reserved": 81920,
-          "receipt_sha256": "ba6302d7b96a87669161fee457aac388bb37e18c55895ac2738d2df67bb6f22b",
+          "prior_wall_s": 2897.5930000000008,
+          "api_requests": 8,
+          "unknown_usage_reserved": 163840,
+          "receipt_sha256": "be2f9390abe22e4f2fddd2bca539fb86fe02b019ba25748109c687f3917ae44c",
           "state_image_sha256": {
-            "analysis.qcow2": "5830ccdceb587084c718b08b1bfa18bffc8da543096242df48c7a0c32f98b84c",
-            "oracle.qcow2": "f5be3f39059aec14f2847423477d73d53ce550e716bf905a0a1d609e090e8e5d"
+            "analysis.qcow2": "4fec36561f8cbb99dca9123eee5ec5d22a750af4923878e23b3633c285c90489",
+            "oracle.qcow2": "263807a243f5ccc1c01a9ecbdcab75bd5c106672b8747b54a88f0a84d1e64051"
           },
           "budgets_retained": true
         },
@@ -1378,13 +1366,13 @@
           "checkpoint": 0,
           "tokens_in": 0,
           "tokens_out": 0,
-          "prior_wall_s": 1456.625,
-          "api_requests": 4,
-          "unknown_usage_reserved": 81920,
-          "receipt_sha256": "1663b28882b6be1151280efabea8835835dfc27aef1504228d32953df67c496f",
+          "prior_wall_s": 2903.3910000000033,
+          "api_requests": 8,
+          "unknown_usage_reserved": 163840,
+          "receipt_sha256": "2c985357073c7b696c94c19462e18af47f0428a62e833fe8a9721944232474cc",
           "state_image_sha256": {
-            "analysis.qcow2": "99bc283ba32148b63b5ce1982556b7a07bb53a29a91f8450de23a9ad67d1f297",
-            "oracle.qcow2": "977c087c65defa5e328a63e6ccf3325219b4bdf234ca2fd7e1e46534fa4d024e"
+            "analysis.qcow2": "e0d886716047449d30a596aad8492a8fa7a1d9a6332740909297545b870a189f",
+            "oracle.qcow2": "61efec9d26ac4f99dd874d12dfa4553a85baaf416ff80b993e6ff73a461d8b49"
           },
           "budgets_retained": true
         },
@@ -1394,29 +1382,13 @@
           "checkpoint": 0,
           "tokens_in": 0,
           "tokens_out": 0,
-          "prior_wall_s": 1453.436999999998,
-          "api_requests": 4,
-          "unknown_usage_reserved": 81920,
-          "receipt_sha256": "864bd1b6562d18398ea7121e7fb261334cf30b00aea11c348372e6ad542a74a5",
+          "prior_wall_s": 1811.9059999999954,
+          "api_requests": 6,
+          "unknown_usage_reserved": 122880,
+          "receipt_sha256": "efacb2ba4f0504621eef231d9c73b44932d3dd1ede38c17ec9b67165b5945766",
           "state_image_sha256": {
-            "analysis.qcow2": "896668f283349ad0452bfa4f01358148c3a84081a0f32c9097664784f9563229",
-            "oracle.qcow2": "66da7c9463a2b847e6542d2294848c0ff77cadc88598059f85bef66e45764679"
-          },
-          "budgets_retained": true
-        },
-        {
-          "episode_id": "6260caf293d5deb0",
-          "status": "deferred_infrastructure",
-          "checkpoint": 0,
-          "tokens_in": 0,
-          "tokens_out": 0,
-          "prior_wall_s": 1454.4050000000025,
-          "api_requests": 4,
-          "unknown_usage_reserved": 81920,
-          "receipt_sha256": "78d7e6a510fba587cbc0a7c6573ff5615eb63862cd48ba5de8b76571ce821d9f",
-          "state_image_sha256": {
-            "analysis.qcow2": "ecf9e505b44129d89b2853b1a8bc5986a8a1400413608e105d3eee6322814159",
-            "oracle.qcow2": "a5698f04e0d54b1b2867d0f5907b8a81da0663115ca8736edd816e31efca3e96"
+            "analysis.qcow2": "64f87a55b706776650441828b3ed0ea32d82215f8d40fa052df1969ef85e5236",
+            "oracle.qcow2": "04d74bda4132a86b6a7509445854302da07ee17f9e188fb28ec6bfc3a3a1eb77"
           },
           "budgets_retained": true
         },
@@ -1452,10 +1424,26 @@
           },
           "budgets_retained": true
         }
+      ],
+      "reviewed_continuations": [
+        {
+          "episode_id": "214f12b6857df800",
+          "retry_turn": 1,
+          "prior_requests": 1,
+          "unknown_reserved": 20480,
+          "prior_wall_s": 130
+        },
+        {
+          "episode_id": "3ec065325f53569c",
+          "retry_turn": 1,
+          "prior_requests": 2,
+          "unknown_reserved": 40960,
+          "prior_wall_s": 468
+        }
       ]
     }
   ],
-  "note": "Dated worker snapshots;worker03 stopped on Muse DEGRADED HTTP400. Exact323assignment;266local completions,49pending,7deferred,1infra_na. Immediate-deferral amendment and24h turn1continuation prepared. Peer reports preserved;foreign evidence separate;primary eligibility unadjudicated.",
+  "note": "Dated worker snapshots. Worker03 relaunch command supplied before publication;current local counts are in the linked exact-ID snapshot. Shared503andDEGRADEDpolicy prepared across both dispatcher paths. Peer reports preserved.",
   "reconciliation_required": true,
   "reconciliation_report": "docs/team-progress/reported/worker-02-20261105T163601Z-allocation-reconciliation.json",
   "source_execution_counts": {
@@ -1471,10 +1459,11 @@
       "interrupted_unknown": 1
     },
     "worker-03": {
-      "completed": 266,
-      "infra_na": 1,
-      "pending": 49,
-      "deferred_infrastructure": 7
+      "completed": 268,
+      "pending_reviewed_continuation": 2,
+      "pending": 47,
+      "claimed": 1,
+      "deferred_infrastructure": 5
     }
   },
   "worker02_registered_allocation_audit": "docs/team-progress/reported/worker-02-20261106T013238Z-registered135-audit.json",
@@ -1508,13 +1497,13 @@
     },
     "worker_03": {
       "available": true,
-      "solved": 174,
+      "solved": 176,
       "unsolved": 92,
-      "local_completed_records": 266,
-      "report": "docs/team-progress/worker-03/20261111T145606Z-research-outcomes.json",
+      "local_completed_records": 268,
+      "report": "docs/team-progress/worker-03/20261111T211453Z-research-outcomes.json",
       "external_projected_completed_outcomes_unknown": 0,
       "foreign_completed_outcomes_separate_appendix": true,
-      "exported_at": "2026-11-11T14:56:06.092259+00:00"
+      "exported_at": "2026-11-11T21:14:53.901451+00:00"
     },
     "study_wide_solve_rate": null,
     "primary_analysis_eligibility": "not_adjudicated",
@@ -1530,8 +1519,8 @@
       "primary_analysis_eligibility": "not_adjudicated"
     },
     "local_worker_exports_total": {
-      "completed_records": 750,
-      "solved": 477,
+      "completed_records": 752,
+      "solved": 479,
       "unsolved": 273,
       "scope": "Latest dated local-worker reports;foreign evidence and primary eligibility separate.",
       "primary_analysis_eligibility": "not_adjudicated",
@@ -1611,7 +1600,7 @@
     "worker02_local_adoption_report": "docs/team-progress/worker-02/20261110T192330Z-local211-adoption.json",
     "worker02_user_activation_override": true,
     "coordinated_peer_activation_verified": false,
-    "worker03_latest_local_report": "docs/team-progress/worker-03/20261111T145606Z-research-outcomes.json",
+    "worker03_latest_local_report": "docs/team-progress/worker-03/20261111T211453Z-research-outcomes.json",
     "worker02_active_window": false,
     "worker02_interrupted_ids": [],
     "worker02_infrastructure_failure_ids": [
@@ -1632,5 +1621,17 @@
   "worker02_latest_startup_fix": "docs/team-progress/worker-02/20261111T103412Z-assignment-startup-fix.json",
   "worker02_current_qualification_waiver_successor": "docs/team-progress/worker-02/20261111T103412Z-assignment-startup-fix.json",
   "worker02_next_qualification_policy": "docs/team-progress/worker-02/20261111T163056Z-qualification-retry-preparation.json",
-  "worker02_next_reviewed_recovery_plan_sha256": "48a095e3c0bed5073bc32f26376a3ac54ea2472871513fd60221002ec6665532"
+  "worker02_next_reviewed_recovery_plan_sha256": "48a095e3c0bed5073bc32f26376a3ac54ea2472871513fd60221002ec6665532",
+  "shared_provider_error_policy": {
+    "policy": "transient-stream-max4-backoff120-all300-degraded-screening503-v10",
+    "shared_source": "portable/tier1_windows/retry_client.py",
+    "shared_saved_state": "portable/tier1_windows/pause_runtime.py",
+    "dispatchers": [
+      "portable/tier1_windows/runner.py",
+      "tools/route_screen/tier1_emh_handoff_assigned_run.py"
+    ],
+    "remote_live_adoption_verified": false,
+    "worker03_offline_verified": true,
+    "worker01_worker02_action": "Fetch latest main and adopt reviewed source manifests between stopped windows;revalidate historical receipt compatibility and source-sealed recovery bindings before relaunch;preserve assignments and budgets."
+  }
 }

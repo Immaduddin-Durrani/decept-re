@@ -4,10 +4,10 @@ from datetime import datetime
 from pathlib import Path
 from .reviewed_interrupt import ROOT,HOME,load,sha,write,body
 from .reviewed_mistral_stream import HELD
-EPISODE='3ec065325f53569c'
+EPISODE='214f12b6857df800'
 RUN=HOME/'runs/20261111-095018'
 ORIGINAL=RUN/'episodes'/EPISODE
-DEST=HOME/'recoveries/equal-tail-degraded-deferral-20261111-v1'
+DEST=HOME/'recoveries/equal-tail-screening503-20261112-v1'
 SOURCE=DEST/'derived-source'
 PLAN=DEST/'PLAN.json'
 BOOT=ROOT/'data/force-stop-worker03-20261111.json'
@@ -26,7 +26,14 @@ def validate():
 
 def install(runner):
     from .reviewed_mistral_stream import install as common
+    root_plan = validate()
+    def companion_check():
+        validate()
+        return load(DEST/'COMPANION.json')
+    companion = companion_check()
+    common(runner,EPISODE=companion['episode_id'],SOURCE=DEST/'companion-source',DEST=DEST/'companion-launch',PLAN=PLAN,validate=companion_check)
     common(runner,EPISODE=EPISODE,SOURCE=SOURCE,DEST=DEST,PLAN=PLAN,validate=validate)
+
 
 def install_reuse(runner):
     import copy
@@ -37,7 +44,7 @@ def install_reuse(runner):
     historical.check_reuse_binding=checked
     try:
         historical.install_reuse(runner,plan_check=validate)
-        historical.REUSE_MARKER.update(recovery_plan=str(PLAN),fresh_qualification_waived=True,current_streaming_qualification_passed=False,waiver_scope='User-approved exact DEGRADED deferral amendment and24h cold continuation;historical integrity revalidated')
+        historical.REUSE_MARKER.update(recovery_plan=str(PLAN),fresh_qualification_waived=True,current_streaming_qualification_passed=False,waiver_scope='User-approved shared DEGRADED and screening503 transport amendment with two retained cold continuations,24h;historical integrity revalidated')
     finally:historical.check_reuse_binding=original
 
 def main():

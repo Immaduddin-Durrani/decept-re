@@ -4,7 +4,10 @@ Compose the existing admission, parsing, exposure, accounting and pacing layers.
 At most4attempts per turn/visit;backoff30/60/120s or60/60/120s with one key. All attempts accounted.
 """
 import copy
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import importlib.util
+import math
 import re
 from pathlib import Path
 from types import SimpleNamespace,FunctionType
@@ -47,7 +50,34 @@ def is_provider_degraded(failure):
     ) is not None
 
 def transient_failure(failure):
-    return isinstance(failure,dict) and (failure.get('http_status') in (404,502) or is_inference_connection_500(failure) or any(failure.get(k) is True for k in ('request_timeout','empty_response','incomplete_stream','remote_disconnected')))
+    return isinstance(failure,dict) and (failure.get('http_status') in (404,502) or is_inference_connection_500(failure) or is_screening_unavailable(failure) or any(failure.get(k) is True for k in ('request_timeout','empty_response','incomplete_stream','remote_disconnected')))
+
+
+def is_screening_unavailable(failure):
+    if not isinstance(failure, dict) or failure.get('http_status') != 503:
+        return False
+    validation = failure.get('validation')
+    return isinstance(validation, dict) and validation.get('message') == 'content safety screening is temporarily unavailable'
+
+
+def screening_retry_delay(failure, default, *, now=None):
+    """Honor server retry timing without shortening the existing backoff."""
+    value = failure.get('retry_after')
+    if value is None:
+        return default
+    try:
+        seconds = float(value)
+        if not math.isfinite(seconds) or seconds < 0:
+            return default
+    except (TypeError, ValueError):
+        try:
+            date = parsedate_to_datetime(str(value))
+            if date.tzinfo is None:
+                return default
+            seconds = (date - (now or datetime.now(timezone.utc))).total_seconds()
+        except (TypeError, ValueError, OverflowError):
+            return default
+    return max(default, seconds)
 
 
 def is_inference_connection_500(failure):
@@ -182,6 +212,7 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
                 raise ValueError('Primary credential required')
             self.transient_attempts_exhausted=False
             self.provider_degraded=False
+            self.provider_unavailable=False
             started, reserved = clock(), self.scope_unknown_reserved
             try:
                 prior=getattr(self,"reviewed_prior_turn_attempts",0)
@@ -206,10 +237,16 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
                             self.event('PROVIDER_DEGRADED', defer_immediately=True,
                                        model_cooldown='remainder_of_window', budgets_reset=False)
                             raise
+                        screening = is_screening_unavailable(failure)
+                        if screening and index >= 3:
+                            self.provider_unavailable = True
                         if index>=3 and transient_failure(failure):self.transient_attempts_exhausted=True
                         if not isinstance(failure, dict) or index >= 3:
                             raise
-                        if failure.get('remote_disconnected') is True:
+                        if screening:
+                            delay = (30,60,120)[index]
+                            action = 'RETRY_AFTER_SCREENING_HTTP503'
+                        elif failure.get('remote_disconnected') is True:
                             delay=(30,60,120)[index];action='RETRY_AFTER_REMOTE_DISCONNECT'
                         elif failure.get('incomplete_stream') is True:
                             delay = (30,60,120)[index]
@@ -233,7 +270,14 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
                             raise
                         if not backup:
                             delay = (60,60,120)[index]
+                        if screening:
+                            delay = screening_retry_delay(failure, delay)
                         if min(timeout - (clock() - started), self.deadline - clock() - 5) <= delay + 6:
+                            if screening:
+                                self.provider_unavailable = True
+                                self.transient_attempts_exhausted = True
+                                self.event('SCREENING_HTTP503_DEFERRED', retry_wait_s=delay,
+                                           reason='retry_cannot_fit_original_budget', budgets_reset=False)
                             raise
                         self.event(action, backoff_s=delay, budgets_reset=False, max_attempts=4)
                         sleep(delay)

@@ -126,12 +126,14 @@ def run_assignment(c,configuration,cell,*,authorization,key,counter,ledger,limit
             save('API_ACCOUNTING.json',dict(before=before,after=copy.deepcopy(ledger),episode_unknown_reserved=client.scope_unknown_reserved))
             if result.execution.infra_error is not None or result.execution.outcome is None:
                 degraded = getattr(client, 'provider_degraded', False)
+                screening_unavailable = getattr(client, 'provider_unavailable', False)
                 if (degraded or getattr(client,'transient_attempts_exhausted',False)) and latest[0] is not None:
-                    if degraded:
+                    if degraded or screening_unavailable:
                         c.degraded_models = getattr(c, 'degraded_models', set())
                         c.degraded_models.add(cell.model_id)
                     state={k:getattr(client,k) for k in ('scope_unknown_reserved','reasoning_history','previous_wire','previous_tokens','reasoning_observed','reasoning_tokens','total_tokens')}
-                    path=park(manager,folder/'deferred-state',dict(vm_identity=vm_identity,binding=__import__('portable.tier1_windows.pause_state',fromlist=['binding']).binding(),cell=cell.model_dump(mode='json'),configuration=cfg.model_dump(mode='json'),checkpoint=latest[0].model_dump(mode='json'),client=state,prior_wall_s=result.execution.wall_s,exposure=dict(continuation=observer.report(),previous=resume_data.get('exposure') if resume_data else None),api_requests=(resume_data['api_requests'] if resume_data else 0)+ledger['requests']-before['requests'],deferred_infrastructure=True,deferral_reason='provider_degraded' if degraded else 'transient_attempts_exhausted'))
+                    reason = 'provider_degraded' if degraded else 'screening_service_unavailable' if screening_unavailable else 'transient_attempts_exhausted'
+                    path=park(manager,folder/'deferred-state',dict(vm_identity=vm_identity,binding=__import__('portable.tier1_windows.pause_state',fromlist=['binding']).binding(),cell=cell.model_dump(mode='json'),configuration=cfg.model_dump(mode='json'),checkpoint=latest[0].model_dump(mode='json'),client=state,prior_wall_s=result.execution.wall_s,exposure=dict(continuation=observer.report(),previous=resume_data.get('exposure') if resume_data else None),api_requests=(resume_data['api_requests'] if resume_data else 0)+ledger['requests']-before['requests'],deferred_infrastructure=True,deferral_reason=reason))
                     raise Deferred(path)
                 raise RuntimeError('Infrastructure NA retained; halt for review, no automatic replay')
             return result

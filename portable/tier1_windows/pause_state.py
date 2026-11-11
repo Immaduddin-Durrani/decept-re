@@ -5,7 +5,7 @@ from pathlib import Path
 
 CUTOFF=900
 # Explicit compatible full-state schema from982d414/dea4aec;receipts remain immutable.
-COMPATIBLE_PAUSE_BINDINGS=('867b590dc1a734f9be0c98c1f3b360ce923d621b251f485cb2f3bda13827e5f8','ab1edd9ed9729e15244a933d752d60df7c88fa5341f942e2bdadd2bce0ed3bb8','52754d9da1b3773eefd7591fb7d020d1fd11d6f7b7a88575aaa530fa5fff1a80',)
+COMPATIBLE_PAUSE_BINDINGS=('5e762e134223958ed9190d22a6e6e7b56a2be05128511e91ff15807f33e6cb54','867b590dc1a734f9be0c98c1f3b360ce923d621b251f485cb2f3bda13827e5f8','ab1edd9ed9729e15244a933d752d60df7c88fa5341f942e2bdadd2bce0ed3bb8','52754d9da1b3773eefd7591fb7d020d1fd11d6f7b7a88575aaa530fa5fff1a80',)
 class Paused(BaseException):
     def __init__(self,path):self.path=str(path)
 
