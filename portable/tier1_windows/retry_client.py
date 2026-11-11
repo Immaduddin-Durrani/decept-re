@@ -5,6 +5,7 @@ At most4attempts per turn/visit;backoff30/60/120s or60/60/120s with one key. All
 """
 import copy
 import importlib.util
+import re
 from pathlib import Path
 from types import SimpleNamespace,FunctionType
 import time
@@ -33,6 +34,17 @@ def repair_safe_messages(messages):
 
 
 def initial_timeout(model_id):return 300
+
+def is_provider_degraded(failure):
+    """Match NVIDIA's deployment-state error without retrying other HTTP400s."""
+    if not isinstance(failure, dict) or failure.get('http_status') != 400:
+        return False
+    validation = failure.get('validation')
+    detail = validation.get('detail') if isinstance(validation, dict) else None
+    return isinstance(detail, str) and re.fullmatch(
+        r"Function id '[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}': DEGRADED function cannot be invoked",
+        detail,
+    ) is not None
 
 def transient_failure(failure):
     return isinstance(failure,dict) and (failure.get('http_status') in (404,502) or is_inference_connection_500(failure) or any(failure.get(k) is True for k in ('request_timeout','empty_response','incomplete_stream','remote_disconnected')))
@@ -169,6 +181,7 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
             if not primary:
                 raise ValueError('Primary credential required')
             self.transient_attempts_exhausted=False
+            self.provider_degraded=False
             started, reserved = clock(), self.scope_unknown_reserved
             try:
                 prior=getattr(self,"reviewed_prior_turn_attempts",0)
@@ -188,6 +201,11 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
                         return super().complete(messages, seed=seed, timeout=left, remaining_tokens=tokens)
                     except ModelUnavailable:
                         failure = self.last_failure
+                        if is_provider_degraded(failure):
+                            self.provider_degraded = True
+                            self.event('PROVIDER_DEGRADED', defer_immediately=True,
+                                       model_cooldown='remainder_of_window', budgets_reset=False)
+                            raise
                         if index>=3 and transient_failure(failure):self.transient_attempts_exhausted=True
                         if not isinstance(failure, dict) or index >= 3:
                             raise

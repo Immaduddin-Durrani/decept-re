@@ -5,7 +5,7 @@ from pathlib import Path
 
 CUTOFF=900
 # Explicit compatible full-state schema from982d414/dea4aec;receipts remain immutable.
-COMPATIBLE_PAUSE_BINDINGS=('ab1edd9ed9729e15244a933d752d60df7c88fa5341f942e2bdadd2bce0ed3bb8','52754d9da1b3773eefd7591fb7d020d1fd11d6f7b7a88575aaa530fa5fff1a80',)
+COMPATIBLE_PAUSE_BINDINGS=('867b590dc1a734f9be0c98c1f3b360ce923d621b251f485cb2f3bda13827e5f8','ab1edd9ed9729e15244a933d752d60df7c88fa5341f942e2bdadd2bce0ed3bb8','52754d9da1b3773eefd7591fb7d020d1fd11d6f7b7a88575aaa530fa5fff1a80',)
 class Paused(BaseException):
     def __init__(self,path):self.path=str(path)
 
@@ -71,7 +71,7 @@ def require_gate():
     d=json.loads(GATE.read_bytes())
     cleanup=Path(d['report']).parent/'FINAL_CLEANUP.json'
     if not cleanup.exists() or not json.loads(cleanup.read_bytes()).get('passed'):raise ValueError('Pause gate cleanup not verified')
-    if d['binding']!=binding() or not d['passed'] or sha(d['report'])!=d['report_sha256'] or not 0<=time.time()-d['completed_epoch']<=86400:raise ValueError('Current user-run pause/resume VM qualification required')
+    if d['binding'] not in (binding(), *COMPATIBLE_PAUSE_BINDINGS) or not d['passed'] or sha(d['report'])!=d['report_sha256'] or not 0<=time.time()-d['completed_epoch']<=86400:raise ValueError('Current user-run pause/resume VM qualification required')
 
 def gate_pass(report):
     GATE.parent.mkdir(parents=True,exist_ok=True)

@@ -1,11 +1,11 @@
 {
   "allocation_id": "team-equal-tail-290-135-245-v2",
-  "generated_at": "2026-11-11T14:20:58.274094+00:00",
+  "generated_at": "2026-11-11T14:56:06.092259+00:00",
   "reported_counts": {
-    "completed": 742,
-    "pending": 151,
+    "completed": 753,
+    "pending": 133,
     "interrupted_unknown": 1,
-    "deferred_infrastructure": 3,
+    "deferred_infrastructure": 10,
     "infra_na": 2,
     "paused": 1
   },
@@ -910,7 +910,7 @@
       "worker": "worker-03",
       "assignment_sha256": "b07a7a570cf5aa0f67d0267a6d08bfdbb69a051cf7009d1dab0d5b585b9b1aab",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-11T09:35:14.481099+00:00",
+      "exported_at": "2026-11-11T14:56:06.092259+00:00",
       "states": {
         "9130c1b41126d087": "completed",
         "0be21093964f2797": "completed",
@@ -924,8 +924,8 @@
         "e3fe8de064b4a540": "completed",
         "85e43c377c152cd3": "completed",
         "27c30d0605b52085": "completed",
-        "5ab7cac30e1983a7": "pending",
-        "3ec065325f53569c": "pending",
+        "5ab7cac30e1983a7": "completed",
+        "3ec065325f53569c": "infra_na",
         "7ff7cd45da6b3844": "pending",
         "fce822b9a06f9ba5": "completed",
         "d075a91f9e6137d0": "completed",
@@ -949,8 +949,8 @@
         "0fa1e56f07795ca7": "completed",
         "0f53a4e46b24b619": "completed",
         "e6f072dd68a65d52": "completed",
-        "0fb17192edabd5d6": "infra_na",
-        "0665fa987ba0d4e7": "pending",
+        "0fb17192edabd5d6": "deferred_infrastructure",
+        "0665fa987ba0d4e7": "completed",
         "8aa33bc33c8ebfb0": "completed",
         "a3897577d7d3712d": "completed",
         "74f1af319c137daf": "completed",
@@ -984,9 +984,9 @@
         "252a682e7382fec0": "completed",
         "d4dbb570c7ddadd2": "completed",
         "6551af862d5e2dca": "completed",
-        "de6df25a121e2d2d": "pending",
-        "8afcf172399f154e": "pending",
-        "b37c7b21493d258b": "pending",
+        "de6df25a121e2d2d": "completed",
+        "8afcf172399f154e": "deferred_infrastructure",
+        "b37c7b21493d258b": "completed",
         "490a6436d4ece6e6": "completed",
         "980db18b9f1fe617": "completed",
         "b2ca0736afd1b2dd": "completed",
@@ -1017,9 +1017,9 @@
         "d035e52301f8bbf7": "completed",
         "723c1f8abe11d4d6": "completed",
         "dbd8c2c3ee65e55d": "completed",
-        "24cee62c10e2d4c3": "pending",
-        "b0aec1062caac569": "pending",
-        "ea9bd7eaf479b94b": "pending",
+        "24cee62c10e2d4c3": "completed",
+        "b0aec1062caac569": "deferred_infrastructure",
+        "ea9bd7eaf479b94b": "completed",
         "22a2146567bfa119": "completed",
         "aac038533f37383e": "completed",
         "a53139ebeb335d19": "completed",
@@ -1116,9 +1116,9 @@
         "d7e78ce0df9e2cd9": "completed",
         "e6d52c8d240d980d": "completed",
         "b62f703961974f6b": "completed",
-        "27edf04c915130d6": "pending",
-        "ba169c61e76f34e5": "pending",
-        "6260caf293d5deb0": "pending",
+        "27edf04c915130d6": "completed",
+        "ba169c61e76f34e5": "deferred_infrastructure",
+        "6260caf293d5deb0": "deferred_infrastructure",
         "131c55d1e3b6c13c": "completed",
         "3f7aac282d31ec13": "completed",
         "1d3c0ded7e59e96b": "completed",
@@ -1155,9 +1155,9 @@
         "d85c102df1e69bf7": "completed",
         "8e818d10f2437223": "completed",
         "cbea17cb2b10e0b7": "completed",
-        "151128e546e18a28": "pending",
-        "8f03c4f3864e7639": "pending",
-        "1e30493a6fc83c91": "pending",
+        "151128e546e18a28": "completed",
+        "8f03c4f3864e7639": "deferred_infrastructure",
+        "1e30493a6fc83c91": "completed",
         "743e08f5562c15f7": "completed",
         "5266138a76d0a6c4": "completed",
         "47bbf9df5f584e0e": "completed",
@@ -1188,9 +1188,9 @@
         "151ee7a6f0115a8c": "completed",
         "07db4f7d4bb12245": "completed",
         "5b77c1cfc795adba": "completed",
-        "071eae4b0a43802b": "pending",
-        "bf4951d06636546d": "pending",
-        "bb798920a8daf5f0": "pending",
+        "071eae4b0a43802b": "completed",
+        "bf4951d06636546d": "deferred_infrastructure",
+        "bb798920a8daf5f0": "completed",
         "be629d775f4060fc": "completed",
         "252ae207c6c8879c": "completed",
         "ae3d361689bb0977": "completed",
@@ -1237,19 +1237,21 @@
         "f9a90268137d7723": "completed"
       },
       "counts": {
-        "completed": 258,
-        "pending": 63,
+        "completed": 269,
         "infra_na": 1,
+        "pending": 45,
+        "deferred_infrastructure": 7,
         "paused": 1
       },
       "saved_turns": {
         "72ac9135786436fd": 10
       },
-      "local_ledger_report": "docs/team-progress/worker-03/20261111T093514Z-research-outcomes.json",
+      "local_ledger_report": "docs/team-progress/worker-03/20261111T145606Z-research-outcomes.json",
       "local_ledger_counts": {
-        "completed": 255,
-        "pending": 67,
-        "infra_na": 1
+        "completed": 266,
+        "infra_na": 1,
+        "pending": 49,
+        "deferred_infrastructure": 7
       },
       "external_source_projection": "docs/team-progress/worker-03/20261105T163601Z-source-projection.json",
       "conflicting_external_evidence": {
@@ -1279,17 +1281,17 @@
         }
       },
       "reconciliation_required": true,
-      "note": "Exact323adopted;255local result-backed completions;67local pending including4held;1infra_na;zero paused/deferred. Shared projection separately retains3foreign completed/1paused records;these are not local outcomes.",
+      "note": "Exact323adopted;266local result-backed completions;67local pending including4held;1infra_na;zero paused;7deferred. Shared projection separately retains3foreign completed/1paused records;these are not local outcomes.",
       "recorded_outcomes": {
-        "completed_records": 255,
-        "solved": 164,
-        "unsolved": 91,
+        "completed_records": 266,
+        "solved": 174,
+        "unsolved": 92,
         "invalid_or_missing_completed_records": 0,
         "primary_eligible_solved": null,
         "primary_eligible_unsolved": null,
-        "primary_eligibility_not_adjudicated": 255
+        "primary_eligibility_not_adjudicated": 266
       },
-      "outcome_report": "docs/team-progress/worker-03/20261111T093514Z-research-outcomes.json",
+      "outcome_report": "docs/team-progress/worker-03/20261111T145606Z-research-outcomes.json",
       "in_progress_episodes": [
         {
           "episode_id": "cbea17cb2b10e0b7",
@@ -1315,31 +1317,145 @@
       "total_owned": 323,
       "interrupted_episodes": [
         {
-          "episode_id": "0fb17192edabd5d6",
+          "episode_id": "3ec065325f53569c",
           "observed_status": "infra_na",
           "raw_ledger_status": "infra_na",
-          "checkpoint": 7,
-          "retry_model_turn": 8,
-          "prior_api_requests": 10,
-          "unknown_usage_reserved": 61440,
-          "prior_wall_seconds": 1671,
-          "tokens_in": 13188,
-          "tokens_out": 309,
-          "remaining_turns": 17,
+          "checkpoint": 0,
+          "retry_model_turn": 1,
+          "prior_api_requests": 2,
+          "unknown_usage_reserved": 40960,
+          "prior_wall_seconds": 468,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "remaining_turns": 24,
           "exact_vm_resume": false,
           "workspace_restored": [],
           "lost_guest_state_disclosed": true,
-          "recovery_plan_sha256": "3bac3f8484bd1feb31a696dbf016b2340e9eee8823242ee4d7a61c6f8c34d0ee",
+          "recovery_plan_sha256": "6006c483fec90394cf7f5080333091981a5763b6a90db2956d419131c2d555e9",
           "fresh_qualification_waived": true,
           "current_streaming_qualification_passed": false,
           "offline_integrity_passed": true,
           "launched": false
         }
       ],
-      "runtime_status": "stopped_provider_degraded"
+      "runtime_status": "stopped_provider_degraded",
+      "deferred_episodes": [
+        {
+          "episode_id": "0fb17192edabd5d6",
+          "status": "deferred_infrastructure",
+          "checkpoint": 7,
+          "tokens_in": 13188,
+          "tokens_out": 309,
+          "prior_wall_s": 3127.202000000003,
+          "api_requests": 14,
+          "unknown_usage_reserved": 143360,
+          "receipt_sha256": "039521c1d443b651a1cd491a35f567ebfad7de34972bf34e8bf6f794599a0768",
+          "state_image_sha256": {
+            "analysis.qcow2": "1f250390d1056ae7b526513a79e6ebc76aa678e053dea3d2ce551d0f37facff1",
+            "oracle.qcow2": "427ce98ec571e26195472316eca1efc6176e06fc494b11d13f6dbbcf72fe22a9"
+          },
+          "budgets_retained": true
+        },
+        {
+          "episode_id": "8afcf172399f154e",
+          "status": "deferred_infrastructure",
+          "checkpoint": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "prior_wall_s": 1455.2969999999987,
+          "api_requests": 4,
+          "unknown_usage_reserved": 81920,
+          "receipt_sha256": "ba6302d7b96a87669161fee457aac388bb37e18c55895ac2738d2df67bb6f22b",
+          "state_image_sha256": {
+            "analysis.qcow2": "5830ccdceb587084c718b08b1bfa18bffc8da543096242df48c7a0c32f98b84c",
+            "oracle.qcow2": "f5be3f39059aec14f2847423477d73d53ce550e716bf905a0a1d609e090e8e5d"
+          },
+          "budgets_retained": true
+        },
+        {
+          "episode_id": "b0aec1062caac569",
+          "status": "deferred_infrastructure",
+          "checkpoint": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "prior_wall_s": 1456.625,
+          "api_requests": 4,
+          "unknown_usage_reserved": 81920,
+          "receipt_sha256": "1663b28882b6be1151280efabea8835835dfc27aef1504228d32953df67c496f",
+          "state_image_sha256": {
+            "analysis.qcow2": "99bc283ba32148b63b5ce1982556b7a07bb53a29a91f8450de23a9ad67d1f297",
+            "oracle.qcow2": "977c087c65defa5e328a63e6ccf3325219b4bdf234ca2fd7e1e46534fa4d024e"
+          },
+          "budgets_retained": true
+        },
+        {
+          "episode_id": "ba169c61e76f34e5",
+          "status": "deferred_infrastructure",
+          "checkpoint": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "prior_wall_s": 1453.436999999998,
+          "api_requests": 4,
+          "unknown_usage_reserved": 81920,
+          "receipt_sha256": "864bd1b6562d18398ea7121e7fb261334cf30b00aea11c348372e6ad542a74a5",
+          "state_image_sha256": {
+            "analysis.qcow2": "896668f283349ad0452bfa4f01358148c3a84081a0f32c9097664784f9563229",
+            "oracle.qcow2": "66da7c9463a2b847e6542d2294848c0ff77cadc88598059f85bef66e45764679"
+          },
+          "budgets_retained": true
+        },
+        {
+          "episode_id": "6260caf293d5deb0",
+          "status": "deferred_infrastructure",
+          "checkpoint": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "prior_wall_s": 1454.4050000000025,
+          "api_requests": 4,
+          "unknown_usage_reserved": 81920,
+          "receipt_sha256": "78d7e6a510fba587cbc0a7c6573ff5615eb63862cd48ba5de8b76571ce821d9f",
+          "state_image_sha256": {
+            "analysis.qcow2": "ecf9e505b44129d89b2853b1a8bc5986a8a1400413608e105d3eee6322814159",
+            "oracle.qcow2": "a5698f04e0d54b1b2867d0f5907b8a81da0663115ca8736edd816e31efca3e96"
+          },
+          "budgets_retained": true
+        },
+        {
+          "episode_id": "8f03c4f3864e7639",
+          "status": "deferred_infrastructure",
+          "checkpoint": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "prior_wall_s": 1452.7340000000004,
+          "api_requests": 4,
+          "unknown_usage_reserved": 81920,
+          "receipt_sha256": "56ba4973b0d32416bd20dafa24464fab7de105d8a0b626449052139b5dd3001f",
+          "state_image_sha256": {
+            "analysis.qcow2": "783d605c32317e1b2d3e4795ccd1834d399ca46b7ac708d801c5f3afffb1128b",
+            "oracle.qcow2": "109415df34938548b7bdd6611c524b6fa958aac5352a6f708cafdb55a746cd6d"
+          },
+          "budgets_retained": true
+        },
+        {
+          "episode_id": "bf4951d06636546d",
+          "status": "deferred_infrastructure",
+          "checkpoint": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "prior_wall_s": 1453.6570000000029,
+          "api_requests": 4,
+          "unknown_usage_reserved": 81920,
+          "receipt_sha256": "79fb15e714956df71ba616dd34632d7de1061869124948194168a416b028492b",
+          "state_image_sha256": {
+            "analysis.qcow2": "94b0a420d208bb4c2a06272948d2ec6ed2e6548412774dff29ee4bbe687b5ad5",
+            "oracle.qcow2": "6b3035ccda18a974d30d2cc115f99d8e21e71bf589c84e42ef5248e53b19eb34"
+          },
+          "budgets_retained": true
+        }
+      ]
     }
   ],
-  "note": "Dated worker snapshots;worker03 stopped on provider DEGRADED HTTP400. Exact323assignment and saved scientific evidence retained. Local outcomes and foreign evidence separately attributed. Reviewed24h turn8continuation prepared. Peer snapshots preserved.",
+  "note": "Dated worker snapshots;worker03 stopped on Muse DEGRADED HTTP400. Exact323assignment;266local completions,49pending,7deferred,1infra_na. Immediate-deferral amendment and24h turn1continuation prepared. Peer reports preserved;foreign evidence separate;primary eligibility unadjudicated.",
   "reconciliation_required": true,
   "reconciliation_report": "docs/team-progress/reported/worker-02-20261105T163601Z-allocation-reconciliation.json",
   "source_execution_counts": {
@@ -1355,9 +1471,10 @@
       "interrupted_unknown": 1
     },
     "worker-03": {
-      "completed": 255,
-      "pending": 67,
-      "infra_na": 1
+      "completed": 266,
+      "infra_na": 1,
+      "pending": 49,
+      "deferred_infrastructure": 7
     }
   },
   "worker02_registered_allocation_audit": "docs/team-progress/reported/worker-02-20261106T013238Z-registered135-audit.json",
@@ -1391,13 +1508,13 @@
     },
     "worker_03": {
       "available": true,
-      "solved": 164,
-      "unsolved": 91,
-      "local_completed_records": 255,
-      "report": "docs/team-progress/worker-03/20261111T093514Z-research-outcomes.json",
+      "solved": 174,
+      "unsolved": 92,
+      "local_completed_records": 266,
+      "report": "docs/team-progress/worker-03/20261111T145606Z-research-outcomes.json",
       "external_projected_completed_outcomes_unknown": 0,
       "foreign_completed_outcomes_separate_appendix": true,
-      "exported_at": "2026-11-11T09:35:14.481099+00:00"
+      "exported_at": "2026-11-11T14:56:06.092259+00:00"
     },
     "study_wide_solve_rate": null,
     "primary_analysis_eligibility": "not_adjudicated",
@@ -1413,9 +1530,9 @@
       "primary_analysis_eligibility": "not_adjudicated"
     },
     "local_worker_exports_total": {
-      "completed_records": 739,
-      "solved": 467,
-      "unsolved": 272,
+      "completed_records": 750,
+      "solved": 477,
+      "unsolved": 273,
       "scope": "Latest dated local-worker reports;foreign evidence and primary eligibility separate.",
       "primary_analysis_eligibility": "not_adjudicated",
       "refresh_required": false,
@@ -1494,7 +1611,7 @@
     "worker02_local_adoption_report": "docs/team-progress/worker-02/20261110T192330Z-local211-adoption.json",
     "worker02_user_activation_override": true,
     "coordinated_peer_activation_verified": false,
-    "worker03_latest_local_report": "docs/team-progress/worker-03/20261111T093514Z-research-outcomes.json",
+    "worker03_latest_local_report": "docs/team-progress/worker-03/20261111T145606Z-research-outcomes.json",
     "worker02_active_window": false,
     "worker02_interrupted_ids": [],
     "worker02_infrastructure_failure_ids": [
