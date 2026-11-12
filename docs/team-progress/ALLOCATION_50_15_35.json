@@ -226,9 +226,8 @@
   },
   "candidate_known_state_counts": {
     "worker-01": {
-      "completed": 362,
-      "pending": 3,
-      "interrupted_unknown": 1
+      "completed": 365,
+      "deferred_infrastructure": 1
     },
     "worker-02": {
       "completed": 37,
@@ -249,28 +248,35 @@
     "saved_turns": 20
   },
   "local_adoption_status": {
-    "worker-01": "Exact366adopted;362complete,3pending,1pre-model startup interruption",
+    "worker-01": "Exact366adopted;365completed,1MuseHTTP404deferred",
     "worker-02": "211owned:139completed=85solved/54unsolved,3deferred,68pending,1infraNA;stopped snapshot;shared screening/degraded fixes integrated locally;nondeferred non-Muse first;qualification/launch not performed",
     "worker-03": "Exact equal-tail323adopted;screening503;two reviewed turn1continuations retained,24h launch command supplied"
   },
   "next_original_window_hours": 24,
   "paused_original_episode": {
-    "episode_id": "73d3c4d862e71c3b",
-    "status": "interrupted_unknown",
-    "checkpoint": 0,
-    "next_turn": 1,
-    "prior_api_requests": 0,
+    "episode_id": "6566ef53ee1e83b7",
+    "model_id": "meta/muse-glimmer-30b",
+    "program_id": "eval-emh-23",
+    "tier": "hard",
+    "condition": "B0",
+    "status": "deferred_infrastructure",
+    "saved_turns": 0,
     "tokens_in": 0,
     "tokens_out": 0,
-    "unknown_usage_reserved": 0,
     "submissions": 0,
-    "prior_wall_s": 600,
-    "raw_claim_to_failure_s": 13336.234000000004,
-    "windows_sleep_s": 13082.4492597,
-    "active_startup_estimate_s": 253.78474030000325,
-    "wall_accounting": "Reviewed pre-model infrastructure downtime:Windows battery sleep excluded,not model/tool/API time. Charge full600sstartup allowance conservatively above observed active startup estimate;retain original13336.234s elapsed evidence. No completed/model turn or usage exists to refund.",
-    "requires_amended_analysis": true,
-    "recovery_plan_sha256": "e97e866474d88a5e86b3023e679f3dc19d06c577f753a5cb7a450bdc4938622d"
+    "prior_api_requests": 4,
+    "unknown_usage_reserved": 81920,
+    "prior_wall_s": 293.97000000003027,
+    "http_statuses": [
+      404,
+      404,
+      404,
+      404
+    ],
+    "receipt_and_guest_image_hashes_verified": true,
+    "provider_message_user_reported": "degraded/function not found",
+    "provider_response_body_saved": false,
+    "review": "Endpoint infrastructure failure;not an unsolved result or proof of model inability. Precise server-side cause not established."
   },
   "worker03_reconciliation_required": true,
   "worker03_latest_local_report": "docs/team-progress/worker-03/20261111T211453Z-research-outcomes.json",
@@ -283,7 +289,7 @@
     "primary_eligible_unsolved": null,
     "primary_eligibility_not_adjudicated": 268
   },
-  "worker01_latest_local_report": "docs/team-progress/worker-01/20261112T074928Z-research-outcomes.json",
+  "worker01_latest_local_report": "docs/team-progress/worker-01/20261112T090136Z-research-outcomes.json",
   "worker01_recorded_outcomes": {
     "solved": 170,
     "unsolved": 115,

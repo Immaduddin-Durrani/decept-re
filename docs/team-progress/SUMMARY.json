@@ -1,11 +1,10 @@
 {
   "allocation_id": "team-equal-tail-290-135-245-v2",
-  "generated_at": "2026-11-12T07:49:28.430375+00:00",
+  "generated_at": "2026-11-12T09:01:36.814700+00:00",
   "reported_counts": {
-    "completed": 772,
-    "pending": 114,
-    "interrupted_unknown": 1,
-    "deferred_infrastructure": 8,
+    "completed": 775,
+    "deferred_infrastructure": 9,
+    "pending": 111,
     "infra_na": 1,
     "pending_reviewed_continuation": 2,
     "claimed": 1,
@@ -20,8 +19,8 @@
       "allocation_id": "team-equal-tail-290-135-245-v2",
       "assignment_sha256": "2aee6d29d814409261665139ebac4079912b7df67712cd0360a5efdfc9e0faef",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-12T07:49:28.430375+00:00",
-      "ledger_sha256": "a74351baeb93350982b9f251ee918f8eb90c0990d2042bbe3bf7eaf16845a702",
+      "exported_at": "2026-11-12T09:01:36.814700+00:00",
+      "ledger_sha256": "dedffe996b4011b253e2b45300bbfc651447fa0f5d82fe0e43f3c89063c0313e",
       "states": {
         "0ad2436afd4c4a66": "completed",
         "e2e71c898ddc51c4": "completed",
@@ -52,7 +51,7 @@
         "911da7a0df72f48a": "completed",
         "bbd554f79b083f05": "completed",
         "ca9c7df6d3aebc7a": "completed",
-        "45283d6e5692820b": "pending",
+        "45283d6e5692820b": "completed",
         "d225eed05d4c904a": "completed",
         "d8836d537ef08f15": "completed",
         "7b3ffb719608abef": "completed",
@@ -356,9 +355,9 @@
         "fe9936adcd202db1": "completed",
         "fe9b229d08faa500": "completed",
         "8c87cc8ecfa30029": "completed",
-        "73d3c4d862e71c3b": "interrupted_unknown",
-        "6566ef53ee1e83b7": "pending",
-        "b77e4c7671d40bab": "pending",
+        "73d3c4d862e71c3b": "completed",
+        "6566ef53ee1e83b7": "deferred_infrastructure",
+        "b77e4c7671d40bab": "completed",
         "d70bcbd7b47a4031": "completed",
         "0fa93916421b585b": "completed",
         "1fcacc54cc06eb70": "completed",
@@ -391,26 +390,26 @@
         "6533171d9f407449": "completed"
       },
       "counts": {
-        "completed": 362,
-        "pending": 3,
-        "interrupted_unknown": 1
+        "completed": 365,
+        "deferred_infrastructure": 1
       },
-      "saved_turns": {},
+      "saved_turns": {
+        "6566ef53ee1e83b7": 0
+      },
       "recorded_outcomes": {
-        "solved": 220,
-        "unsolved": 142,
-        "completed_records": 362,
+        "solved": 221,
+        "unsolved": 144,
+        "completed_records": 365,
         "invalid_or_missing_completed_records": 0,
         "primary_eligible_solved": null,
         "primary_eligible_unsolved": null,
-        "primary_eligibility_not_adjudicated": 362
+        "primary_eligibility_not_adjudicated": 365
       },
-      "outcome_report": "docs/team-progress/worker-01/20261112T074928Z-research-outcomes.json",
+      "outcome_report": "docs/team-progress/worker-01/20261112T090136Z-research-outcomes.json",
       "stopped_worker_export": true,
       "local_adoption_report": "docs/team-progress/worker-01/20261109T190900Z-equal-tail-adoption.json",
       "clean_shutdown": true,
-      "force_stop_reviewed": false,
-      "recovery_report": "docs/team-progress/worker-01/20261112T074928Z-startup-sleep-review.json"
+      "force_stop_reviewed": false
     },
     {
       "allocation_id": "team-equal-tail-290-135-245-v2",
@@ -1441,7 +1440,7 @@
       ]
     }
   ],
-  "note": "Latest teammate snapshots retained;worker01stopped362 with pre-model battery-sleep startup interruption and reviewed accounting exception.",
+  "note": "Worker01 stopped365/366;only Muse hardbaseline remains deferred after4HTTP404endpoint failures. Teammate reports and foreign holds preserved.",
   "reconciliation_required": true,
   "reconciliation_report": "docs/team-progress/reported/worker-02-20261105T163601Z-allocation-reconciliation.json",
   "source_execution_counts": {
@@ -1452,9 +1451,8 @@
       "infra_na": 1
     },
     "worker-01": {
-      "completed": 362,
-      "pending": 3,
-      "interrupted_unknown": 1
+      "completed": 365,
+      "deferred_infrastructure": 1
     },
     "worker-03": {
       "completed": 268,
@@ -1471,12 +1469,12 @@
     "definition": "Recorded results,not final analysis eligibility. Unknown peers/external outcomes are not zeros.",
     "worker_01": {
       "available": true,
-      "solved": 220,
-      "unsolved": 142,
-      "local_completed_records": 362,
+      "solved": 221,
+      "unsolved": 144,
+      "local_completed_records": 365,
       "invalid_or_missing_completed_records": 0,
-      "report": "docs/team-progress/worker-01/20261112T074928Z-research-outcomes.json",
-      "exported_at": "2026-11-12T07:49:28.430375+00:00",
+      "report": "docs/team-progress/worker-01/20261112T090136Z-research-outcomes.json",
+      "exported_at": "2026-11-12T09:01:36.814700+00:00",
       "primary_analysis_eligibility": "not_adjudicated",
       "allocation_id": "team-equal-tail-290-135-245-v2"
     },
@@ -1517,19 +1515,19 @@
       "primary_analysis_eligibility": "not_adjudicated"
     },
     "local_worker_exports_total": {
-      "completed_records": 769,
-      "solved": 481,
-      "unsolved": 288,
-      "scope": "Dated local saved results;foreign evidence and primary eligibility separate.",
+      "completed_records": 772,
+      "solved": 482,
+      "unsolved": 290,
+      "scope": "Dated local results;foreign evidence and primary eligibility separate.",
       "primary_analysis_eligibility": "not_adjudicated"
     }
   },
   "source_execution_counts_scope": {
     "worker-02": "Current211ownership:139completed,3deferred,68pending,1infraNA;foreign4separate;latest saved stopped export",
-    "worker-01": "Stopped366 snapshot 2026-11-12T07:49:28.430375+00:00",
+    "worker-01": "Stopped exact366snapshot 2026-11-12T09:01:36.814700+00:00",
     "worker-03": "Exact323local ownership;infra_na is a saved provider failure pending reviewed continuation;four foreign-held IDs remain pending locally."
   },
-  "worker01_recovery_note": "Worker01 window20261111-020416 stopped with VM transport timeout during initial Super73d3c4d862e71c3b/eval-emh-23/B0guest startup,isolation probe stage,before readiness/model/scaffold/solver call. Windows logs verify critical battery and battery-triggered sleep12:54:23to16:32:26PKT11Nov;heartbeat gap13084.718s matches sleep13082.449s. No provider/model failure established. Cleanup passed,no live Python/QEMU.362completed=220solved/142unsolved;3pending,1interrupted.17new completions;345previous result hashes unchanged,all362identities/outcomes verified. Reviewed initial prompt cp0 preserves0requests/tokens/submissions. Original13336.234sclaim-to-failure retained;documented pre-model sleep excluded and full600sstartup allowance charged conservatively above253.785sactive estimate. This is a disclosed infrastructure-downtime accounting exception,not hidden budget reset;requires amended eligibility review. Fresh guest retry turn1;no completed turn or solver replay. Original error/VMlogs/images retained,new sealed one-shot plan,no consumed claims deleted. Qualification freshness explicitly waived via unchanged originalPC historical gates;no new passing qualification. Userlaunch scripts/resume_worker01_super_startup.ps1 -Hours12;keep host plugged in and awake. Teammate snapshots retained from main39a9738;no tests/VM/API/qualification/study run or cleanup. ExactIDoutcomes:docs/team-progress/worker-01/20261112T074928Z-research-outcomes.json.",
+  "worker01_recovery_note": "Worker01 exact366ownership:365completed=221recorded solved/144unsolved,1deferred infrastructure,0ordinary pending/claimed/paused/interrupted. Window20261112-125441 added3completions and ended run_deferred_until_next_window;cleanup passed. Only remaining episode6566ef53ee1e83b7 is Muse(meta/muse-glimmer-30b),hard eval-emh-23,B0baseline. Four saved HTTP404errors on12Nov08:19:39/08:20:13/08:21:16/08:23:20UTC;bounded transient policy exhausted and saved full guest state. Checkpoint0,0reported input/output,0submissions,4priorAPIrequests,81920unknown-reserved tokens,293.970priorwall seconds. User reports NVIDIA degraded/function-not-found message;local error records retain404status but no response body,so exact text/servercause is not independently established. This is unfinished endpoint infrastructure work,not an unsolved model result. Receipt/image hashes verified;all365result hashes and identity/oracle classifications verified,362priorresults unchanged. Latest3results:Super73d3c4d862e71c3b unsolved budget_steps,Muse6566ef53ee1e83b7 remainsdeferred,Musebaseline completion is not claimed;Mistralb77e4c7671d40bab unsolved budget_steps,Mistral45283d6e5692820b solved submitted_correct. Original limits,usage,time,reservations and historical qualification waiver retained;no fresh qualification fabricated. Final primary eligibility/duplicate selection unadjudicated. Peer reports preserved from fetched main39a9738. ExactIDmetadata:docs/team-progress/worker-01/20261112T090136Z-research-outcomes.json. No tests,VM/APIprobes,qualifications,studylaunches,ledger edits or cleanup in reporting.",
   "pending_reallocation": {
     "plan_id": "equal-tail-290-135-245-v2",
     "status": "exact_ids_frozen_worker01_adopted_peers_unverified",
