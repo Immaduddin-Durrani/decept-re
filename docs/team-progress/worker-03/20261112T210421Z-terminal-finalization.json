@@ -1,0 +1,17 @@
+{
+  "episode_id": "d681a5748d13575e",
+  "correct_verdict_verified": true,
+  "result_sha256": "1b2166b564f6c8d980c833dec049f1dd5ed32cec3426b99dd44feeffb0c7ac71",
+  "checkpoint_sha256": "0db10a545ee3495fdf0bd7aee42ba2102bb9eade6e5d70a26f4ba37e2be2263d",
+  "pristine_receipt_sha256": "7497fa71296e41deba98ae580d49644d9bbd9d71fba3e7a85a4927250678711f",
+  "local_completed": 297,
+  "local_solved": 189,
+  "local_unsolved": 108,
+  "model_api_or_vm_calls": 0,
+  "terminal_persistence_regression_passed": true,
+  "budgets_retained": true,
+  "unknown_original_submission_disclosed": true,
+  "ledger_before_sha256": "6cedbb6ccc950b420c7b30224dc2f3cd7218012e47da49470f384d1ff10df267",
+  "ledger_after_sha256": "b3e7171cd6dc4a963afb420fdec08f14bac3fe6f466274f46e718d9253821ac5",
+  "wall_s": 1343.0
+}

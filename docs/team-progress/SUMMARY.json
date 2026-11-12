@@ -1,10 +1,10 @@
 {
   "allocation_id": "team-host-local-tail-402-176-322-v3",
-  "generated_at": "2026-11-12T20:42:32.077318+00:00",
+  "generated_at": "2026-11-12T21:04:21.067429+00:00",
   "reported_counts": {
-    "completed": 817,
+    "completed": 818,
     "pending": 53,
-    "infra_na": 3,
+    "infra_na": 2,
     "deferred_infrastructure": 25,
     "paused": 1,
     "interrupted_unknown": 1
@@ -648,7 +648,7 @@
       "allocation_id": "team-host-local-tail-402-176-322-v3",
       "assignment_sha256": "7108cf0aff3810fcb14aaa7863315d1ffdb7fbf969ca26e66c36aa02991ca502",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-12T20:36:51.807628+00:00",
+      "exported_at": "2026-11-12T21:04:21.067429+00:00",
       "ledger_sha256": "cfcd2b4ebcebd1f2ff8335f5f139006dcac259668be6d2e3ebecbb56d91580a0",
       "states": {
         "0135a198f2fe0b21": "completed",
@@ -922,7 +922,7 @@
         "d5494992af8db846": "completed",
         "d5588ef4ccf3896c": "completed",
         "d5ce919b860b07fc": "completed",
-        "d681a5748d13575e": "infra_na",
+        "d681a5748d13575e": "completed",
         "d7e78ce0df9e2cd9": "completed",
         "d85c102df1e69bf7": "completed",
         "d915cf481b31f4fc": "completed",
@@ -975,13 +975,12 @@
         "fde33a07628b185e": "completed"
       },
       "counts": {
-        "completed": 299,
+        "completed": 300,
         "deferred_infrastructure": 21,
-        "interrupted_unknown": 1,
-        "infra_na": 1
+        "interrupted_unknown": 1
       },
-      "report": "docs/team-progress/worker-03/20261112T203651Z-research-outcomes.json",
-      "local_execution_completed": 296,
+      "report": "docs/team-progress/worker-03/20261112T210421Z-research-outcomes.json",
+      "local_execution_completed": 297,
       "foreign_completed_projection": 3,
       "projection_is_not_local_execution": true
     }
@@ -1041,13 +1040,13 @@
     },
     "worker_03": {
       "available": true,
-      "solved": 188,
+      "solved": 189,
       "unsolved": 108,
-      "local_completed_records": 296,
-      "report": "docs/team-progress/worker-03/20261112T203651Z-research-outcomes.json",
+      "local_completed_records": 297,
+      "report": "docs/team-progress/worker-03/20261112T210421Z-research-outcomes.json",
       "external_projected_completed_outcomes_unknown": 0,
       "foreign_completed_outcomes_separate_appendix": true,
-      "exported_at": "2026-11-12T20:36:51.807628+00:00"
+      "exported_at": "2026-11-12T21:04:21.067429+00:00"
     },
     "study_wide_solve_rate": null,
     "primary_analysis_eligibility": "not_adjudicated",
@@ -1063,8 +1062,8 @@
       "primary_analysis_eligibility": "not_adjudicated"
     },
     "local_worker_exports_total": {
-      "completed_records": 800,
-      "solved": 494,
+      "completed_records": 801,
+      "solved": 495,
       "unsolved": 306,
       "scope": "365worker01+139worker02+296worker03local records;3foreigncompleted separate,primary eligibility notadjudicated"
     }
@@ -1297,10 +1296,10 @@
     "worker-03": {
       "status": "locally_adopted_stopped_snapshot",
       "owned": 322,
-      "local_completed": 296,
+      "local_completed": 297,
       "foreign_completed_projection": 3,
-      "remaining_to_execute": 23,
-      "report": "docs/team-progress/worker-03/20261112T203651Z-research-outcomes.json",
+      "remaining_to_execute": 22,
+      "report": "docs/team-progress/worker-03/20261112T210421Z-research-outcomes.json",
       "adoption_receipt": "docs/team-progress/allocations/host-local-tail-402-176-322-v3/worker-03-ADOPTION.json"
     }
   },
@@ -2371,29 +2370,21 @@
     }
   },
   "counts_scope": "Dated mixed-time v3ownership snapshots,not live simultaneous state;worker03includes3separate foreigncompleted projections;worker02refreshed from its unchanged published176report.",
-  "worker03_latest_local_report": "docs/team-progress/worker-03/20261112T203651Z-research-outcomes.json",
+  "worker03_latest_local_report": "docs/team-progress/worker-03/20261112T210421Z-research-outcomes.json",
   "worker03_recovery_note": {
-    "status_at_snapshot": "user_force_stopped",
+    "status_at_snapshot": "stopped_after_terminal_finalization",
     "old_window": "20261112-125217",
     "new_window_launched_by_agent": false,
     "expected_hours": 12,
     "dispatch_order": [
-      "d681a5748d13575e",
-      "remaining22Museincludingdeferred"
+      "22remainingMuseincludingdeferred"
     ],
     "first_episode": {
       "episode_id": "d681a5748d13575e",
-      "next_turn": 8,
-      "completed_turns": 7,
-      "reported_input_tokens": 37690,
-      "reported_output_tokens": 11155,
-      "prior_requests": 7,
-      "prior_wall_s": 1076,
-      "unknown_submission_reserved": 1,
-      "future_submission_allowance": 2,
-      "first_submission_class_unknown": true,
-      "last_command_replayed": false,
-      "workspace": "Cold guest;exact previously saved solve.py restored;generated/live files unavailable"
+      "status": "terminal_completed_solved",
+      "model_or_tool_replayed": false,
+      "completed_turns": 8,
+      "original_submission_outcome_unknown": true
     },
     "interrupted_muse": {
       "episode_id": "50331f7c07bb9901",
@@ -2424,13 +2415,15 @@
       "future_submission_allowance": 2,
       "vm_or_api_tests_run": false
     },
-    "runtime_scope": "Recovery source changes are local to worker03;this publication changes progress/docs only and does not overwrite peers shared runtime or their source bindings"
+    "runtime_scope": "Recovery source changes are local to worker03;this publication changes progress/docs only and does not overwrite peers shared runtime or their source bindings",
+    "local_source_fix": "Removed schema-inconsistent first_submission_class=None override;unknown original verdict remains exposure metadata;reservation code retained",
+    "source_changes_published": false
   },
   "current_ownership_completed_including_foreign": {
-    "completed": 803,
-    "solved": 495,
+    "completed": 804,
+    "solved": 496,
     "unsolved": 308,
-    "not_completed": 97,
+    "not_completed": 96,
     "primary_analysis_eligibility": "not_adjudicated",
     "scope": "Dated snapshots;3foreignrecords counted once only",
     "worker-01": 379
