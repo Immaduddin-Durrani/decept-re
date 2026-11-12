@@ -1,12 +1,12 @@
 {
   "allocation_id": "team-host-local-tail-402-176-322-v3",
-  "generated_at": "2026-11-12T20:36:51.807628+00:00",
+  "generated_at": "2026-11-12T20:42:32.077318+00:00",
   "reported_counts": {
-    "completed": 803,
-    "pending": 68,
+    "completed": 817,
+    "pending": 53,
+    "infra_na": 3,
     "deferred_infrastructure": 25,
     "paused": 1,
-    "infra_na": 2,
     "interrupted_unknown": 1
   },
   "missing_workers": [],
@@ -18,8 +18,8 @@
       "allocation_id": "team-host-local-tail-402-176-322-v3",
       "assignment_sha256": "c448992866f647b1d9b18d2b2e6eed317f8a4d3e3cb4e978e359dec457d75d7c",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-12T10:52:56.317599+00:00",
-      "ledger_sha256": "19221e2834099ba81ef560107ddd02a70720bdffb56fab92e909f195a302dac0",
+      "exported_at": "2026-11-12T20:42:32.077318+00:00",
+      "ledger_sha256": "3e1be8ebb6fade7b2eaf5395595a67ba313fdeb36e68349c3bbc38bdd5fd68ad",
       "states": {
         "02a4df7530e906d6": "completed",
         "04670419fbbe44ca": "completed",
@@ -71,8 +71,8 @@
         "20f47c6edf1021ac": "completed",
         "21160da73759ac09": "completed",
         "21f2b724b6faca7c": "completed",
-        "220d1be9741cb5d0": "pending",
-        "22624206c6a46167": "pending",
+        "220d1be9741cb5d0": "completed",
+        "22624206c6a46167": "infra_na",
         "236bceaa11ec63c8": "pending",
         "23b00cf5840db415": "completed",
         "24704d0b8bd61cea": "completed",
@@ -102,7 +102,7 @@
         "30afa933e006f4e9": "completed",
         "30db30069cc991f9": "completed",
         "313d270d5426c599": "completed",
-        "31eb1731f043c3a1": "pending",
+        "31eb1731f043c3a1": "completed",
         "3220b60fe38e5072": "pending",
         "328d580ee30fbb47": "completed",
         "33c98dfa924f28ee": "completed",
@@ -123,11 +123,11 @@
         "3e25d34a2fb71b17": "completed",
         "3ed7a36b8684cc95": "completed",
         "3f0eed70622e49bf": "completed",
-        "3f300264154cda7d": "pending",
+        "3f300264154cda7d": "completed",
         "404671f652618970": "completed",
         "4100da869f89b0c0": "completed",
         "41298002154721fc": "completed",
-        "414acb0d4a894c38": "pending",
+        "414acb0d4a894c38": "completed",
         "416290575d3117b4": "pending",
         "42479afb7939cc95": "pending",
         "43259fb72326ee5d": "completed",
@@ -158,7 +158,7 @@
         "4ffc4231bbf02bed": "completed",
         "50c3fd73ca3732f5": "completed",
         "51491c2390e4b835": "completed",
-        "525c81c6d5343567": "pending",
+        "525c81c6d5343567": "completed",
         "52e544d2fc543ce1": "completed",
         "52f5e4c51c5049b7": "completed",
         "53eaddf430638727": "completed",
@@ -179,7 +179,7 @@
         "5d60aee0f2ecd2eb": "completed",
         "5e1594809e3ba802": "completed",
         "5fd3782fd4bc3e76": "completed",
-        "62050ec99cf9d695": "pending",
+        "62050ec99cf9d695": "completed",
         "62b88209ddda4674": "completed",
         "633cd0314328fb8f": "completed",
         "636a0f259e48b147": "completed",
@@ -187,7 +187,7 @@
         "6533171d9f407449": "completed",
         "6566ef53ee1e83b7": "deferred_infrastructure",
         "659088a804259777": "completed",
-        "65f62c0cda70332b": "pending",
+        "65f62c0cda70332b": "completed",
         "661ecf0319a25a3e": "completed",
         "6766eea49a3b9951": "completed",
         "6797190fdcccb801": "completed",
@@ -202,7 +202,7 @@
         "6c3f88cca65aa1ef": "pending",
         "6c71b9606fcf3e6a": "completed",
         "6d0850e6a0a4649a": "completed",
-        "6f6ae8894aeadcfe": "pending",
+        "6f6ae8894aeadcfe": "completed",
         "6fc7fc7f0113c6b4": "completed",
         "72379e3d227510be": "completed",
         "73a1cc17c791f07c": "completed",
@@ -211,7 +211,7 @@
         "749d08525e070516": "completed",
         "7505ad3ddf7d75f9": "completed",
         "760d85093cddfeb1": "completed",
-        "7660b264d37032be": "pending",
+        "7660b264d37032be": "completed",
         "7aa2b0ca529ae04d": "completed",
         "7b0ecedcf9e01c24": "completed",
         "7b3ffb719608abef": "completed",
@@ -266,12 +266,12 @@
         "95f94da2aa8d9ac1": "completed",
         "971c84e6b2830c3f": "completed",
         "986dc61ee73d25c0": "completed",
-        "9891a7a4ab4dc4c2": "pending",
+        "9891a7a4ab4dc4c2": "completed",
         "98cbe11e43d79f55": "pending",
         "98e387e5bfad20a0": "completed",
         "9d6a9235d4bc0cad": "completed",
         "9dfd019dfcc45030": "completed",
-        "9ea9237b436801e7": "pending",
+        "9ea9237b436801e7": "completed",
         "9eed576f215dbe74": "completed",
         "9fcd6669e7b5378b": "completed",
         "a3e9d0fbf0cea9c9": "completed",
@@ -296,7 +296,7 @@
         "b1fc7215df3a19c6": "completed",
         "b22ea790c438fc30": "completed",
         "b24f73bd4ff63b4a": "completed",
-        "b65d5e3c91ed4463": "pending",
+        "b65d5e3c91ed4463": "completed",
         "b77e4c7671d40bab": "completed",
         "b89ec46d672c740b": "completed",
         "b8d9c85a70c2e91b": "completed",
@@ -352,10 +352,10 @@
         "d534f785a8885f9f": "completed",
         "d5abcb16c72c0d1a": "completed",
         "d628c3631f2b1f38": "pending",
-        "d62e2fdfc4b12352": "pending",
+        "d62e2fdfc4b12352": "completed",
         "d70bcbd7b47a4031": "completed",
         "d767a372c9e3e2a4": "completed",
-        "d7fda7f8323070e4": "pending",
+        "d7fda7f8323070e4": "completed",
         "d801c29873b87820": "completed",
         "d8836d537ef08f15": "completed",
         "d91403bd000f97b3": "completed",
@@ -425,23 +425,25 @@
         "fffe39c242ffdc78": "completed"
       },
       "counts": {
-        "completed": 365,
-        "pending": 36,
+        "completed": 379,
+        "pending": 21,
+        "infra_na": 1,
         "deferred_infrastructure": 1
       },
       "saved_turns": {
-        "6566ef53ee1e83b7": 0
+        "6566ef53ee1e83b7": 0,
+        "22624206c6a46167": 13
       },
       "recorded_outcomes": {
-        "solved": 221,
+        "solved": 235,
         "unsolved": 144,
-        "completed_records": 365,
+        "completed_records": 379,
         "invalid_or_missing_completed_records": 0,
         "primary_eligible_solved": null,
         "primary_eligible_unsolved": null,
-        "primary_eligibility_not_adjudicated": 365
+        "primary_eligibility_not_adjudicated": 379
       },
-      "outcome_report": "docs/team-progress/worker-01/20261112T105256Z-adopted402.json",
+      "outcome_report": "docs/team-progress/worker-01/20261112T204232Z-halted379-diagnostic-preparation.json",
       "stopped_worker_export": true,
       "local_adoption_report": "docs/team-progress/allocations/host-local-tail-402-176-322-v3/worker-01-ADOPTION.json",
       "clean_shutdown": true,
@@ -995,8 +997,9 @@
       "infra_na": 1
     },
     "worker-01": {
-      "completed": 365,
-      "pending": 36,
+      "completed": 379,
+      "pending": 21,
+      "infra_na": 1,
       "deferred_infrastructure": 1
     },
     "worker-03": {
@@ -1018,8 +1021,8 @@
       "unsolved": 144,
       "local_completed_records": 365,
       "invalid_or_missing_completed_records": 0,
-      "report": "docs/team-progress/worker-01/20261112T105256Z-adopted402.json",
-      "exported_at": "2026-11-12T10:52:56.317599+00:00",
+      "report": "docs/team-progress/worker-01/20261112T204232Z-halted379-diagnostic-preparation.json",
+      "exported_at": "2026-11-12T20:42:32.077318+00:00",
       "primary_analysis_eligibility": "not_adjudicated",
       "allocation_id": "team-host-local-tail-402-176-322-v3"
     },
@@ -1068,10 +1071,10 @@
   },
   "source_execution_counts_scope": {
     "worker-02": "Current211ownership:139completed,3deferred,68pending,1infraNA;foreign4separate;latest saved stopped export",
-    "worker-01": "Stopped402adoption 2026-11-12T10:52:56.317599+00:00",
+    "worker-01": "Stopped 402-owned evidence 2026-11-12T20:42:32.077318+00:00",
     "worker-03": "Exact323local ownership;infra_na is a saved provider failure pending reviewed continuation;four foreign-held IDs remain pending locally."
   },
-  "worker01_recovery_note": "Worker01adopted402under exclusive stopped-worker lock. Canonical Hamza exact36retirement ac108942673fe6d57ef36bd8b3d99c8dbeb1682e0788ad361623eef4e99abbf4 and176adoption9e361877d5df0335fd4bf578f58d8cc6bc05b5499995f204360a77629f37eccb verified against published compatV2projections. Incoming36rechecked untouched locally;all900existing cell objects unchanged;365completed result hashes preserved. Original366assignment/adoption/fullledger backed up. Existing deferredMuse6566ef53ee1e83b7checkpoint0,4requests,81920unknownreserve,293.970spriorwall and both guest snapshots unchanged. Current365complete=221solved/144unsolved;36pending,1deferred. Actual final worker sort partitions24untouched nonMuse(12Mistral12Super)before13Muse(including deferredMuse),stable continuation/original ordering within each class. Versioned process-local source binding changes only registration and final scheduling;all scientific settings and budget accounting retained. No consumed recovery seal/claim changed. Existing explicitly authorized originalPC historical qualification freshness waiver revalidated;not a new qualification pass,not copied from Hamza. Final publication gate must acknowledge exact own receipt from main before launch. No VM/API/model/qualification/test/study workloads or cleanup run. Hamza peer contract fields and canonical release hash included at docs/team-progress/allocations/host-local-tail-402-176-322-v3/worker-01-ADOPTION.json. Exact stopped report:docs/team-progress/worker-01/20261112T105256Z-adopted402.json.",
+  "worker01_recovery_note": "379complete; original Mistral22624206c6a46167 remains infrastructureNA with exhaustedwall and unknownoutcome. One separate fresh diagnostic authorized/prepared, not launched; never replaces original automatically. 21pending,1deferredMuse. Same402ownership; primaryeligibility unadjudicated.",
   "pending_reallocation": {
     "plan_id": "team-host-local-tail-402-176-322-v3",
     "status": "ownership_authorized_local_adoption_pending",
@@ -2429,6 +2432,8 @@
     "unsolved": 308,
     "not_completed": 97,
     "primary_analysis_eligibility": "not_adjudicated",
-    "scope": "Dated snapshots;3foreignrecords counted once only"
-  }
+    "scope": "Dated snapshots;3foreignrecords counted once only",
+    "worker-01": 379
+  },
+  "worker01_latest_stopped_report": "docs/team-progress/worker-01/20261112T204232Z-halted379-diagnostic-preparation.json"
 }

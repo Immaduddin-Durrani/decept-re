@@ -1,0 +1,12 @@
+# Worker-01 reviewed exhausted-wall hold — 13 November 2026 PKT
+
+Local preparation only; no study, qualification, VM or API workload launched. Ownership remains 402. There are 379 completed results and 23 unresolved IDs. Existing cell states, results, source/adoption seals and deferred Muse receipt/budgets were not edited.
+
+Mistral 22624206c6a46167 (eval-emh-28 B0) has a saved infra_error result, outcome null, zero submissions, 14 attempted steps, checkpoint13. Wall time 10808.157s exceeds the original10800s limit. Eighteen API attempts cost9939.895s, four timeout backoffs240s, other time628.262s. Four attempts hit roughly903s each. Successful requests also contained long remote reasoning; this is not proof of endpoint-only failure or model incapability. Other completed Mistral episodes in this window lasted286–2897s. The generic tool infrastructure label does not identify the precise failing component. No reclassification as completed/unsolved and no budget reset/replay is justified.
+
+Versioned launcher scripts/resume_worker01_tail402_review1.ps1 retains the infrastructure-NA cell as a reviewed unresolved hold and excludes only that exact ID from dispatch. It preserves total402 and reports a reviewed hold at queue exhaustion, never campaign_complete. All other unexpected infra/interruption states still halt for review. Final queue:9 pending nonMuse,12 pending Muse,1 deferred Muse. Fresh future interruption requires another review.
+
+Local data/team-allocation-local/tail402-review1/PLAN.json binds source files, original failed summaries, result/checkpoint/accounting, all379 completed result hashes and exact held ledger entry. Publication/adoption and historical VM/qualification integrity gates remain checked. Existing original-PC historical freshness waiver remains disclosed; this is not a fresh qualification pass. The failed summary is retained byte-for-byte; an explicitly reviewed in-memory view permits existing integrity validation of this one cleaned-up failed window, with failed source and hold recorded in the reuse annotation. No prestart or successful-completion receipt is fabricated. The original failed turn cannot be redone within its exhausted budget. Any fresh attempt requires separately reviewed duplicate/retry policy and separate primary-analysis adjudication.
+
+PowerShell: .\scripts\resume_worker01_tail402_review1.ps1 -Hours 24
+Confirmation: AUTHORIZE WORKER01 REVIEW1 24.00H
