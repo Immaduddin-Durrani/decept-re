@@ -250,7 +250,7 @@
   },
   "local_adoption_status": {
     "worker-01": "Adopted exact366;345completed,20pending,1interrupted under reviewed cp16 recovery",
-    "worker-02": "211owned:139completed=85solved/54unsolved,3deferred,68pending,1infraNA;stoppedcleanly afterMuseDEGRADED400;exacterror boundedretryfix installedlocally,notrelaunched",
+    "worker-02": "211owned:139completed=85solved/54unsolved,3deferred,68pending,1infraNA;stopped snapshot;shared screening/degraded fixes integrated locally;nondeferred non-Muse first;qualification/launch not performed",
     "worker-03": "Exact equal-tail323adopted;screening503;two reviewed turn1continuations retained,24h launch command supplied"
   },
   "next_original_window_hours": 24,
@@ -356,7 +356,7 @@
   "worker01_local_adoption_report": "docs/team-progress/worker-01/20261109T190900Z-equal-tail-adoption.json",
   "allocation_id_scope": "Legacy coordination container; actual adopted ownership is identified per worker and in allocation_rollout/local_adoption_status.",
   "worker02_local_adoption_report": "docs/team-progress/worker-02/20261110T192330Z-local211-adoption.json",
-  "worker02_latest_local_report": "docs/team-progress/worker-02/20261111T142058Z-research-outcomes.json",
+  "worker02_latest_local_report": "docs/team-progress/worker-02/20261112T062422Z-research-outcomes.json",
   "worker02_recorded_outcomes": {
     "solved": 85,
     "unsolved": 54,

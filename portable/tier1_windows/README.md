@@ -696,3 +696,6 @@ Progress174completed,275pending,1infraNA(cp23),not175done. UnfinishedinfraNA not
 counted unsolved. Internetoutage cause is userreported;logs establish disconnect.
 
 Shared transport update (2026-11-08): Mistral initial-output wait is now240s; Muse240s and Super180s remain unchanged. Idle60s/absolute900s, retry policy and episode budgets remain unchanged. Adopt between windows with valid source/config/recovery bindings; preserve historical180s receipts and deferred work. Do not update source beneath an active runner or reseal used recovery plans. See docs/research_record/RESEARCH_RECORD.txt for diagnostic evidence and limits.
+
+
+Hamza-specific12Nov integration:see[review](../../docs/hamza_launch_order_20261112.md). Exact211assignment and saved budgets retained;user-requested ordinary non-Muse first,deferred/Muse last order is sealed locally. Fresh qualification required before the supplied one-shot launcher;no other-host recovery flags reused.

@@ -1,3 +1,9 @@
+# Worker02 saved-state refresh — 12 November2026PKT
+
+**139/211completed:85recorded solved,54unsolved;68pending,3deferred,1infrastructure-NA.** [Latest exact IDs/results](worker-02/20261112T062422Z-research-outcomes.json);[shared integration and reviewed launch order](../hamza_launch_order_20261112.md). Snapshot 2026-11-12T06:24:22.158339+00:00;qualification/launch not performed by agent. Nondeferred non-Muse work first;deferred/Muse last. Assignment and saved evidence unchanged;foreign worker03 evidence remains separate;eligibility/duplicates unadjudicated.
+
+---
+
 # Worker02 bounded same-key qualification retries ? 11 November2026PKT
 
 Fresh qualification previously stopped on the first transient Muse timeout. User-approved localv25now permits atmost4recognized transport attempts per probe onthe samekey,waits60/60/120,within905seconds/probe and1hour overall. Eachconfigured key must independently pass allsixunchanged simple/history probes;semantic failures stillstop,printfready stillrejected,no cross-key substitution. Diagnostic-only requestcap becomes24/48forone/twokeys;2Mdiagnostic token cap andallstudybudgets unchanged. Everyfailure/partialstream preserved;receipts account everyattempt andstrictsuccess.21offline tests passed,noVM/API/qualification/studylaunch. [Policy](../qualification_retry_20261111.md);[preparation hashes](worker-02/20261111T163056Z-qualification-retry-preparation.json).
