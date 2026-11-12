@@ -54,10 +54,19 @@ def published(path):
 def donor_receipts(release,adoption,a):
  """Explicit receipt contract; unsupported schemas fail for human review."""
  r=published(release);d=published(adoption);ids=incoming(a)
+ canonical={}
+ for name,value in [('release',r),('adoption',d)]:
+  if value.get('compatibility_projection_only') is not True or value.get('canonical_sealed_receipt_unchanged') is not True:raise ValueError('Explicit canonical compatibility projection required')
+  path=ROOT/value['canonical_receipt_path'];original=published(path)
+  if sha(path)!=value['canonical_receipt_sha256']:raise ValueError('Canonical donor receipt hash differs')
+  for k,v in original.items():
+   if k!='schema' and value.get(k)!=v:raise ValueError('Compatibility projection changes canonical field:'+k)
+  canonical[name]=dict(path=str(path),sha256=sha(path))
  if r.get('worker')!='worker-02' or r.get('allocation_id')!=ID or set(r.get('released_episode_ids',[]))!=ids or r.get('old_queue_retired') is not True or r.get('all_released_ids_untouched') is not True:raise ValueError('Exact36donor release/retirement not verified;review receipt schema')
  donor=load(HOME/'worker-02.json')
  if d.get('worker')!='worker-02' or d.get('allocation_id')!=ID or d.get('assignment_sha256')!=donor['assignment_sha256'] or d.get('adopted') is not True or d.get('total_owned')!=176:raise ValueError('Published176donor adoption not verified;review receipt schema')
- return dict(release_path=str(Path(release).resolve()),release_sha256=sha(release),adoption_path=str(Path(adoption).resolve()),adoption_sha256=sha(adoption))
+ if set(r.get('retired_outgoing_ids',[]))!=ids or d.get('donor_release_sha256')!=canonical['release']['sha256'] or d.get('cells_and_results_preserved') is not True:raise ValueError('Canonical retirement/adoption linkage differs')
+ return dict(release_path=str(Path(release).resolve()),release_sha256=sha(release),adoption_path=str(Path(adoption).resolve()),adoption_sha256=sha(adoption),canonical=canonical)
 def stopped():
  import candidate_integration as base
  if base.screen.active_qemu():raise ValueError('Guest active')
@@ -139,7 +148,7 @@ def main():
  sys.path.insert(0,str(ROOT/'tools/route_screen'))
  if args.adopt:return adopt(args.donor_release,args.donor_adoption)
  if args.export_adoption:
-  r=load(LOCAL/'ADOPTION.json');write(args.export_adoption,dict(schema='published-worker01-tail402-adoption-v1',worker='worker-01',allocation_id=ID,assignment_sha256=r['assignment_sha256'],adopted=True,total_owned=402,local_adoption_sha256=sha(LOCAL/'ADOPTION.json'),receipt=r));return
+  r=load(LOCAL/'ADOPTION.json');write(args.export_adoption,dict(schema='published-worker01-tail402-adoption-v1',worker='worker-01',allocation_id=ID,assignment_sha256=r['assignment_sha256'],adopted=True,total_owned=402,cells_and_results_preserved=True,budgets_reset=False,donor_release_sha256=r['donor']['canonical']['release']['sha256'],donor_release_compat_sha256=r['donor']['release_sha256'],donor_adoption_sha256=r['donor']['canonical']['adoption']['sha256'],local_adoption_sha256=sha(LOCAL/'ADOPTION.json'),receipt=r));return
  if args.ack_publication:
   receipt=published(args.ack_publication)
   if receipt.get('local_adoption_sha256')!=sha(LOCAL/'ADOPTION.json'):raise ValueError('Published adoption differs')
