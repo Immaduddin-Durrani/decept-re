@@ -1,0 +1,21 @@
+{
+  "checked_at_utc": "2026-11-12T10:17:53.540751+00:00",
+  "worker": "worker-01",
+  "execution_since_snapshot_observed": false,
+  "current_ledger_sha256": "dedffe996b4011b253e2b45300bbfc651447fa0f5d82fe0e43f3c89063c0313e",
+  "latest_run": "20261112-125441",
+  "window_status": "run_deferred_until_next_window",
+  "cleanup_passed": true,
+  "python_qemu_processes_observed": false,
+  "current_owned": 366,
+  "completed": 365,
+  "solved": 221,
+  "unsolved": 144,
+  "deferred_infrastructure": 1,
+  "published_report_sha256": "395737a6edc3408097b93263aed06be32b67f57bc3f389968f46748971b0ad91",
+  "original_report_bytes_preserved": true,
+  "sanitization_needed": false,
+  "evidence_publication_only": true,
+  "release_or_activation_receipt": false,
+  "hamza_exact36_release_not_verified_on_this_pc": true
+}
