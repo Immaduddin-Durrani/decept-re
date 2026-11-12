@@ -1,0 +1,29 @@
+{
+  "worker": "worker-01",
+  "allocation_id": "team-equal-tail-290-135-245-v2",
+  "assignment_sha256": "2aee6d29d814409261665139ebac4079912b7df67712cd0360a5efdfc9e0faef",
+  "source_run": "20261111-020416",
+  "power_evidence_sha256": "76974b9418c2113077558d50cc2c79903c37fa1d1e2926a8ec3dd85c5ecb1f87",
+  "recovery": {
+    "episode_id": "73d3c4d862e71c3b",
+    "status": "interrupted_unknown",
+    "checkpoint": 0,
+    "next_turn": 1,
+    "prior_api_requests": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "unknown_usage_reserved": 0,
+    "submissions": 0,
+    "prior_wall_s": 600,
+    "raw_claim_to_failure_s": 13336.234000000004,
+    "windows_sleep_s": 13082.4492597,
+    "active_startup_estimate_s": 253.78474030000325,
+    "wall_accounting": "Reviewed pre-model infrastructure downtime:Windows battery sleep excluded,not model/tool/API time. Charge full600sstartup allowance conservatively above observed active startup estimate;retain original13336.234s elapsed evidence. No completed/model turn or usage exists to refund.",
+    "requires_amended_analysis": true,
+    "recovery_plan_sha256": "e97e866474d88a5e86b3023e679f3dc19d06c577f753a5cb7a450bdc4938622d"
+  },
+  "sleep_reason": "Windows critical battery trigger and sleep reason Battery;12:54:23to16:32:26PKT11November",
+  "qualification": "Historical evidence reuse explicitly waived freshness;not fresh VM/API qualification.",
+  "one_shot_claim": true,
+  "tests_or_workloads_run": false
+}
