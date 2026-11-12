@@ -492,3 +492,6 @@ Worker01 exact366ownership:365completed=221recorded solved/144unsolved,1deferred
 
 
 2026-11-12 | Authorized host-local-tail v3 ownership402/176/322. Exact36 donor candidates verified from hash-pinned published reports;12permodel,4pertier/model. Super8db41d07616257fe returns to existing execution host Hamza;no state transfers. Both peers37unfinished at evidence snapshots. Ownership ACTIVATION.json published;per-PC runtime adoption and donor retirement receipts pending. Current5080window unchanged;adopt322at next safe stop. All900unique IDs verified;all partial costs retained;no study/API/VM calls or qualification performed. Guide:portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/README.md. No historical progress counts or eligibility rewritten.
+
+
+Worker02 v3adopted/stopped:139/176,37unfinished;exact36donor retirement and adoption receipts published. See[local adoption](WORKER02_V3_ADOPTION_20261112.md);peer/qualification gates remain. No study launched.

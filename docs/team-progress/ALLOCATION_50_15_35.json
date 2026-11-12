@@ -393,5 +393,31 @@
     ],
     "historical_worker_snapshots_unchanged": true,
     "active5080window_unchanged": true
+  },
+  "authorized_v3_local_adoption": {
+    "worker-02": {
+      "status": "locally_adopted_stopped_dispatch_gated",
+      "assignment_sha256": "3206ce0989fc233e315d352e983aec3a20625ce7f8f4e8c807ce5687a9c1c0c8",
+      "owned": 176,
+      "completed": 139,
+      "remaining": 37,
+      "counts": {
+        "completed": 139,
+        "pending": 32,
+        "paused": 1,
+        "deferred_infrastructure": 3,
+        "infra_na": 1
+      },
+      "solved": 85,
+      "unsolved": 54,
+      "report": "docs/team-progress/worker-02/20261112T104131Z-adopted176.json",
+      "donor_retirement": "docs/team-progress/allocations/host-local-tail-402-176-322-v3/worker-02-DONOR_RETIREMENT.json",
+      "donor_retirement_sha256": "ac108942673fe6d57ef36bd8b3d99c8dbeb1682e0788ad361623eef4e99abbf4",
+      "adoption_receipt": "docs/team-progress/allocations/host-local-tail-402-176-322-v3/worker-02-ADOPTION.json",
+      "adoption_receipt_sha256": "9e361877d5df0335fd4bf578f58d8cc6bc05b5499995f204360a77629f37eccb",
+      "qualification_required": true,
+      "peer_adoption_verified": false,
+      "study_launched": false
+    }
   }
 }

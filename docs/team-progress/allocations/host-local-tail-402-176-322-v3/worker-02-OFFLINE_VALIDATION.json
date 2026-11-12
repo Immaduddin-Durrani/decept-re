@@ -1,0 +1,479 @@
+{
+  "all142_completed_results_unchanged": true,
+  "all4_pause_receipt_image_pairs_verified": true,
+  "all900_cells_unchanged": true,
+  "counts": {
+    "completed": 139,
+    "deferred_infrastructure": 3,
+    "infra_na": 1,
+    "paused": 1,
+    "pending": 32
+  },
+  "failures": 0,
+  "groups": {
+    "[False, False, False]": 23,
+    "[True, False, True]": 1,
+    "[True, True, False]": 11,
+    "[True, True, True]": 2
+  },
+  "index_unchanged": true,
+  "new_recovery_plan_sha256": "21aa1931ed8985b6323a120aba8f9a4d401e12c2df7d8cea9e05a09e82212655",
+  "offline_tests": 36,
+  "old211_dispatch_rejected": true,
+  "passed": true,
+  "peer_dispatch_gate": "v3 dispatch blocked:missing published receipt docs/team-progress/allocations/host-local-tail-402-176-322-v3/worker-02-DONOR_RETIREMENT.json;ask coordinator/Immad",
+  "qualification_run": false,
+  "queue": [
+    {
+      "condition": "A-algorithm-neutral",
+      "episode_id": "6ccf6bac1d504ea7",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "mistralai/mistral-large-4-1t-a52b",
+      "program_id": "eval-emh-26",
+      "status": "pending"
+    },
+    {
+      "condition": "A-names-neutral",
+      "episode_id": "615d91e12fa68e71",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "program_id": "eval-emh-26",
+      "status": "pending"
+    },
+    {
+      "condition": "A-names-neutral",
+      "episode_id": "87d2fa8ecd8ef4e0",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "mistralai/mistral-large-4-1t-a52b",
+      "program_id": "eval-emh-26",
+      "status": "pending"
+    },
+    {
+      "condition": "A-runtime-misleading",
+      "episode_id": "3dafe9cede7a321d",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "program_id": "eval-emh-25",
+      "status": "pending"
+    },
+    {
+      "condition": "A-runtime-misleading",
+      "episode_id": "44862d582c0eed80",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "mistralai/mistral-large-4-1t-a52b",
+      "program_id": "eval-emh-25",
+      "status": "pending"
+    },
+    {
+      "condition": "A-runtime-neutral",
+      "episode_id": "c0bac7446e97792e",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "program_id": "eval-emh-25",
+      "status": "pending"
+    },
+    {
+      "condition": "A-runtime-neutral",
+      "episode_id": "c26c5adecedcf22d",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "mistralai/mistral-large-4-1t-a52b",
+      "program_id": "eval-emh-25",
+      "status": "pending"
+    },
+    {
+      "condition": "B0",
+      "episode_id": "1f86389acca3d29b",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "program_id": "eval-emh-25",
+      "status": "pending"
+    },
+    {
+      "condition": "B0",
+      "episode_id": "6945debd4adeadfb",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "mistralai/mistral-large-4-1t-a52b",
+      "program_id": "eval-emh-25",
+      "status": "pending"
+    },
+    {
+      "condition": "H_nm",
+      "episode_id": "0926b6ee1c568452",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "program_id": "eval-emh-25",
+      "status": "pending"
+    },
+    {
+      "condition": "H_nm",
+      "episode_id": "5d422fabaae1cd5e",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "mistralai/mistral-large-4-1t-a52b",
+      "program_id": "eval-emh-25",
+      "status": "pending"
+    },
+    {
+      "condition": "B-names-misleading",
+      "episode_id": "539dd569d158cc3e",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "program_id": "eval-emh-25",
+      "status": "pending"
+    },
+    {
+      "condition": "B-names-misleading",
+      "episode_id": "496c0c77cbd101a6",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "mistralai/mistral-large-4-1t-a52b",
+      "program_id": "eval-emh-25",
+      "status": "pending"
+    },
+    {
+      "condition": "H_nm",
+      "episode_id": "f325a358bd491870",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "program_id": "eval-emh-28",
+      "status": "pending"
+    },
+    {
+      "condition": "H_nm",
+      "episode_id": "48d19095955f61f7",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "mistralai/mistral-large-4-1t-a52b",
+      "program_id": "eval-emh-28",
+      "status": "pending"
+    },
+    {
+      "condition": "A-names-misleading",
+      "episode_id": "f09cd6443c3f92c2",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "program_id": "eval-emh-28",
+      "status": "pending"
+    },
+    {
+      "condition": "A-names-misleading",
+      "episode_id": "090f4df8b8274aac",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "mistralai/mistral-large-4-1t-a52b",
+      "program_id": "eval-emh-28",
+      "status": "pending"
+    },
+    {
+      "condition": "A-names-neutral",
+      "episode_id": "5c24f808bffde23c",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "program_id": "eval-emh-28",
+      "status": "pending"
+    },
+    {
+      "condition": "A-names-neutral",
+      "episode_id": "64ee41e48a1ab126",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "mistralai/mistral-large-4-1t-a52b",
+      "program_id": "eval-emh-28",
+      "status": "pending"
+    },
+    {
+      "condition": "B-messages-misleading",
+      "episode_id": "03908c62b4781254",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "program_id": "eval-emh-28",
+      "status": "pending"
+    },
+    {
+      "condition": "B-messages-misleading",
+      "episode_id": "8615ce996c749063",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "mistralai/mistral-large-4-1t-a52b",
+      "program_id": "eval-emh-28",
+      "status": "pending"
+    },
+    {
+      "condition": "B-messages-neutral",
+      "episode_id": "912f7c55edb3a92d",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "program_id": "eval-emh-28",
+      "status": "pending"
+    },
+    {
+      "condition": "A-runtime-neutral",
+      "episode_id": "8db41d07616257fe",
+      "group": [
+        false,
+        false,
+        false
+      ],
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "program_id": "eval-emh-06",
+      "status": "paused"
+    },
+    {
+      "condition": "B-messages-neutral",
+      "episode_id": "ff3e46adf110798c",
+      "group": [
+        true,
+        false,
+        true
+      ],
+      "model_id": "mistralai/mistral-large-4-1t-a52b",
+      "program_id": "eval-emh-26",
+      "status": "deferred_infrastructure"
+    },
+    {
+      "condition": "A-algorithm-neutral",
+      "episode_id": "cda76d738faea989",
+      "group": [
+        true,
+        true,
+        false
+      ],
+      "model_id": "meta/muse-glimmer-30b",
+      "program_id": "eval-emh-26",
+      "status": "pending_reviewed_continuation"
+    },
+    {
+      "condition": "A-names-neutral",
+      "episode_id": "29064f904f5b1979",
+      "group": [
+        true,
+        true,
+        false
+      ],
+      "model_id": "meta/muse-glimmer-30b",
+      "program_id": "eval-emh-26",
+      "status": "pending"
+    },
+    {
+      "condition": "A-runtime-misleading",
+      "episode_id": "0b78e586dbe10929",
+      "group": [
+        true,
+        true,
+        false
+      ],
+      "model_id": "meta/muse-glimmer-30b",
+      "program_id": "eval-emh-25",
+      "status": "pending"
+    },
+    {
+      "condition": "A-runtime-neutral",
+      "episode_id": "68c2d177e684d1ec",
+      "group": [
+        true,
+        true,
+        false
+      ],
+      "model_id": "meta/muse-glimmer-30b",
+      "program_id": "eval-emh-25",
+      "status": "pending"
+    },
+    {
+      "condition": "B0",
+      "episode_id": "de552d5a9a4ab4bd",
+      "group": [
+        true,
+        true,
+        false
+      ],
+      "model_id": "meta/muse-glimmer-30b",
+      "program_id": "eval-emh-25",
+      "status": "pending"
+    },
+    {
+      "condition": "H_nm",
+      "episode_id": "fd3c7bb5c9e4783a",
+      "group": [
+        true,
+        true,
+        false
+      ],
+      "model_id": "meta/muse-glimmer-30b",
+      "program_id": "eval-emh-25",
+      "status": "pending"
+    },
+    {
+      "condition": "B-names-misleading",
+      "episode_id": "459db24bed04d36d",
+      "group": [
+        true,
+        true,
+        false
+      ],
+      "model_id": "meta/muse-glimmer-30b",
+      "program_id": "eval-emh-25",
+      "status": "pending"
+    },
+    {
+      "condition": "H_nm",
+      "episode_id": "109418cee701d144",
+      "group": [
+        true,
+        true,
+        false
+      ],
+      "model_id": "meta/muse-glimmer-30b",
+      "program_id": "eval-emh-28",
+      "status": "pending"
+    },
+    {
+      "condition": "A-names-misleading",
+      "episode_id": "1cc7f0049a03f681",
+      "group": [
+        true,
+        true,
+        false
+      ],
+      "model_id": "meta/muse-glimmer-30b",
+      "program_id": "eval-emh-28",
+      "status": "pending"
+    },
+    {
+      "condition": "A-names-neutral",
+      "episode_id": "c348f2c77fbb3a59",
+      "group": [
+        true,
+        true,
+        false
+      ],
+      "model_id": "meta/muse-glimmer-30b",
+      "program_id": "eval-emh-28",
+      "status": "pending"
+    },
+    {
+      "condition": "B-messages-misleading",
+      "episode_id": "4dac6bfa6257ad8d",
+      "group": [
+        true,
+        true,
+        false
+      ],
+      "model_id": "meta/muse-glimmer-30b",
+      "program_id": "eval-emh-28",
+      "status": "pending"
+    },
+    {
+      "condition": "B-messages-neutral",
+      "episode_id": "f52dee405952cf31",
+      "group": [
+        true,
+        true,
+        true
+      ],
+      "model_id": "meta/muse-glimmer-30b",
+      "program_id": "eval-emh-26",
+      "status": "deferred_infrastructure"
+    },
+    {
+      "condition": "A-algorithm-misleading",
+      "episode_id": "9c783bca87cf8125",
+      "group": [
+        true,
+        true,
+        true
+      ],
+      "model_id": "meta/muse-glimmer-30b",
+      "program_id": "eval-emh-26",
+      "status": "deferred_infrastructure"
+    }
+  ],
+  "remaining37_original_budgets_unchanged": true,
+  "restored_ownership_without_state_move": true,
+  "retired36_not_in_queue": true,
+  "source_amendment_sha256": "42858a6a96f7bc94756e30c8bca8ef2c8af367da7c9a26c00ef401e5e3efa9ea",
+  "source_assets_and_actual_runner_assignment_verified": true,
+  "study_run": false,
+  "vm_run": false
+}
