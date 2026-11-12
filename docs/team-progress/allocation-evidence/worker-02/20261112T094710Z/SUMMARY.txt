@@ -1,0 +1,17 @@
+Worker02 allocation evidence — 2026-11-12T14:47:10.738494+05:00 Asia/Karachi
+EVIDENCE ONLY. No allocation activation,assignment/ledger/runtime edit,worker action,state move or push.
+Fetched main:0a951f8d24c89aea1759855ff09c73109169dd2d;installed runtime:9acf584a7c44a79f7ca2f8ec7e94d8011793e59d. Active study at capture:False.
+Current assignment:team-equal-tail-290-135-245-v2,211IDs,hash c3ae1b347886a3c17be5d94a54dedb349626a51c5ad746ad1bb8d6176e490819.
+139completed:85result-backed solved/54unsolved. States:{'completed': 139, 'deferred_infrastructure': 3, 'pending': 68, 'infra_na': 1}.
+Nontransferable unfinished owned IDs:f52dee405952cf31, ff3e46adf110798c, 9c783bca87cf8125, cda76d738faea989.
+Verified untouched candidates:68. Selected36candidateIDs:12/model,12/difficulty,complete three-model condition blocks. See JSON exact IDs/metadata.
+Return8db41d07616257fe:paused on Hamza;step0,requests0,reported0,unknown0,prior time29.235s;24turns/1100000tokens/10770.765s remain. Snapshot integrity:True. Registered ownership remainsworker03;future reviewed adoption and gates required.
+Projected Hamza:211-36+1=176owned,176-139=37remaining (32untouched+4retained started+1returned paused).
+Projected Immad:366+36=402owned,402-365=37remaining,using dated published evidence only.
+Worker03 published summary/report count mismatch must be reconciled;no peer active-state assumption.
+All protected files and result hashes unchanged:True.
+Scan errors:0;untouched scope excludes Git/dependency internals,off-PC/unmounted evidence. All selections CANDIDATES ONLY;fresh coordinator cross-check required.
+Additional caveats:three completed legacy worker03-owned records were executed on Hamza and require explicit origin/duplicate reconciliation;all142completed result hashes verified unchanged. Returned episode's embedded checkpoint/configuration and current QEMU identity match;no standalone checkpoint or API directory exists;receipt is authoritative. Candidate verification checked2199execution metadata files plus filename/archive-member inventory with0read errors. No off-PC process or raw-result verification was performed.
+Both projected remaining model mixes are12Mistral+12Super+13Muse. Immad retains published deferred6566ef53ee1e83b7(step0,4requests,81920unknown,293.970s);it is not among transfers. Latest registered900ownership is disjoint;selected IDs do not occur in latest peer completed rows. Peers still need fresh stopped/raw-evidence verification before activation.
+Report:C:\Users\kkhil\OneDrive\Documents\decept-re\data\allocation-evidence\worker02-20261112T094710Z\EVIDENCE_REPORT.json
+SHA256:52dce74b9f950ea2dc105d2828f32a8f9819f282de398bd8bab5ab1bd113410f
