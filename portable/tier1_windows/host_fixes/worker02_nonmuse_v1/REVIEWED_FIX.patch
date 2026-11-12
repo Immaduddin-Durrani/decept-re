@@ -1,0 +1,2269 @@
+diff --git a/portable/tier1_windows/MODEL_SCOPES.json b/portable/tier1_windows/MODEL_SCOPES.json
+new file mode 100644
+index 0000000..e9355fb
+--- /dev/null
++++ b/portable/tier1_windows/MODEL_SCOPES.json
+@@ -0,0 +1,30 @@
++{
++  "worker02-nonmuse-v1": {
++    "version": "worker02-nonmuse-window-v1",
++    "worker": "worker-02",
++    "assignment_sha256": "3206ce0989fc233e315d352e983aec3a20625ce7f8f4e8c807ce5687a9c1c0c8",
++    "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
++    "enabled_model_ids": [
++      "mistralai/mistral-large-4-1t-a52b",
++      "nvidia/nemotron-3.5-super-vl-120b-a12b"
++    ],
++    "excluded_unfinished_episode_ids": [
++      "0b78e586dbe10929",
++      "109418cee701d144",
++      "1cc7f0049a03f681",
++      "29064f904f5b1979",
++      "459db24bed04d36d",
++      "4dac6bfa6257ad8d",
++      "68c2d177e684d1ec",
++      "9c783bca87cf8125",
++      "c348f2c77fbb3a59",
++      "cda76d738faea989",
++      "de552d5a9a4ab4bd",
++      "f52dee405952cf31",
++      "fd3c7bb5c9e4783a"
++    ],
++    "reason": "Known prior Muse provider_function_unavailable diagnostic;no model substitution",
++    "ownership_unchanged": true,
++    "scientific_settings_unchanged": true
++  }
++}
+diff --git a/portable/tier1_windows/SOURCE_AMENDMENT.json b/portable/tier1_windows/SOURCE_AMENDMENT.json
+index ac9d694..63dd944 100644
+--- a/portable/tier1_windows/SOURCE_AMENDMENT.json
++++ b/portable/tier1_windows/SOURCE_AMENDMENT.json
+@@ -12,6 +12,7 @@
+   "code_sha256": {
+     "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
+     "portable/tier1_windows/MILESTONES.json": "f8c19ce45dc7a12cd281e2a98962785e952a652c38822eb82565086a95581bb6",
++    "portable/tier1_windows/MODEL_SCOPES.json": "f9a9ba07d613943682b28fb7ce39f552121e4192c22a8bbf503a4d4db8dc3bbc",
+     "portable/tier1_windows/TOOL_FEEDBACK_PROTOCOL.json": "6f739d2e2568e019ed629266c8c6c3dd04827203139f384f1015ec750dac4679",
+     "portable/tier1_windows/__init__.py": "2f78c19df9c8d5d528658f1c68e1320248ab682c891efb852923d0383dd39d6a",
+     "portable/tier1_windows/allocations/team-50-15-35-v1/ACTIVATION.json": "ef0950100aba37c9409c5d46193c5b8fba320d799df8f17a9a99d6f63a845e4e",
+@@ -62,7 +63,9 @@
+     "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-reviewed-recovery-v4.json": "b8c8b1a5ee9570ef5f62e29a4851ec96ae71fd17229a0aaaed3d84049d46bc4a",
+     "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-stream4-v12.json": "1d93d5d9eb71b5062fef4da7bfc591a81494dc35a5da882d039860217916511a",
+     "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-turn18-v6.json": "b99760979419e99b3ed03d559bc390528621ce89d6852ff985b270c9f6b30675",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza176-v28.json": "42858a6a96f7bc94756e30c8bca8ef2c8af367da7c9a26c00ef401e5e3efa9ea",
+     "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza211-v18.json": "c80cf088334372690068f6a192558bb0c2610b6542541e16d895fc6dbf6aeba5",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.nonmuse-v29.json": "e9b34ea9623150da2f7af3a3b13f51707e36ebc1bed2ab60dbce27cee5443b83",
+     "portable/tier1_windows/amendments/SOURCE_AMENDMENT.qualification-retry-v25.json": "7f5274fb09780b3b3cc54db768a1607cc2b9a684dc589d4cdfc39c5a646f3495",
+     "portable/tier1_windows/amendments/SOURCE_AMENDMENT.shared-tail-v26.json": "dee00e5a081890b3ea045d61268de5dc36f89305781b29b39cc11526673de4d9",
+     "portable/tier1_windows/amendments/SOURCE_AMENDMENT.shared-tail-v27.json": "d2a77f5d85c6204394fe85cbd572faaceaf82c500ea8541be1215ff2c9adf2ba",
+@@ -78,29 +81,33 @@
+     "portable/tier1_windows/equal_tail_worker01.py": "14adcee21d2afa7de4ae9bbbabab22da8f0ac2a4bd1bf69205838dc33a1eeece",
+     "portable/tier1_windows/equal_tail_worker03.py": "a7f77b4b8c12a6071ef2654ad948fd74f272c3f0f8bce8e0de49135e8e7b0e0d",
+     "portable/tier1_windows/feedback_view.py": "bb4c044e8f415171f2dd52eb64c3969e04bc8c6929a48b9e9a30bed6f03e8193",
+-    "portable/tier1_windows/hamza176.py": "542282f52898d3a4f7a9b5345a0bc9a7ea9ebd5b48dc38c10adaf23f793fc457",
++    "portable/tier1_windows/hamza176.py": "c166b8aeb2fe3da9f162a186707339e46f2c218620d3da4eb256e54cdede4d9d",
+     "portable/tier1_windows/hamza211.py": "d76ae902d075d8f66869f21474c282861e097b28cd3b3c107f1105cc46241255",
+     "portable/tier1_windows/heartbeat_diagnostic.py": "5a280997f922fdfc3d97165631b6353f0e65cf8ab809e05b33b7c3be6f06d4df",
+     "portable/tier1_windows/milestones.py": "5415236b4612d7b4e27ee7a024d536f0d234253a5e42ad6c3cd42e0df23f99d5",
++    "portable/tier1_windows/model_scope.py": "2a40a0e7d449534775076868a0ae415102115586c7908db8af7fb9f14d111ec2",
++    "portable/tier1_windows/nonmuse_tail176.py": "2aeddb3e4100a367df9448a02590632b07c3381625e62c0eac699aa4a85dc7d1",
+     "portable/tier1_windows/package.py": "bfa5ec83159a04175a7c264dc80f4911b0b53251247f4a1415664a62a3d527af",
+-    "portable/tier1_windows/pause_runtime.py": "a3dbf09aeda65bbd0351549917cd3bfee397acea49529292850ca1700e9e99b8",
++    "portable/tier1_windows/pause_runtime.py": "e38d1f5f8a63143d5efe646462d5073495aeec68c55ebe7f94090526df837205",
+     "portable/tier1_windows/pause_state.py": "08f0ff8b4a1d33fe8a3e69b5bb53d875f6daecfa75ddfcf5b54ab9ca77f4dcb0",
++    "portable/tier1_windows/provider_function_unavailable.py": "b056940616ea28b24a736ad8ced19c9f2f6c55eaecf945d06e6bd3b63bc62cad",
+     "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
+-    "portable/tier1_windows/qualify.py": "6f57adadca4d1fe43700d824986a235bdc16c6b81a4a4af714db0d0b8fef2610",
++    "portable/tier1_windows/qualify.py": "c9031e4896638e82b8633940cd39323a621e01bfc4cdf90ba1c9e52e98400f04",
+     "portable/tier1_windows/recovery.py": "610d1bcbe675fbb2fa6301aea4902bef218f018206a43265fea9d8478f263b63",
+     "portable/tier1_windows/recovery_crash60.py": "dae32916f7763dbd726efb2636b692a0654b085c9ea2c0c25da0707f7af91183",
+     "portable/tier1_windows/recovery_degraded400.py": "0580649dd7e443fc4a15e892c70b76b93ced755aef5ad0c1b26a96061cc47bea",
+     "portable/tier1_windows/recovery_empty.py": "88172a84ddf225f2ce1710824bdb93ae7df400f91e35b07b3561822203f018c0",
+     "portable/tier1_windows/recovery_feedback.py": "8f51a08fb78d4263bca0114f01b51eaaf679daa02e30b189f88c32e18584b5d8",
+     "portable/tier1_windows/recovery_http404.py": "94551adb2d7465173b1b95596979661cbbbebdc2e1a90611d174bb76951a2991",
+-    "portable/tier1_windows/recovery_runtime.py": "a9d466d1216c05d0c11d57abe96e0fb919383002bd8fe03fead884d1a8554f5e",
++    "portable/tier1_windows/recovery_runtime.py": "005e9cf5c7f031792c51601aa504cf426983d5a6750bbbb5809e6446519e00bb",
+     "portable/tier1_windows/recovery_super053.py": "0f8efa1feabc95acf5c3d94fa564ad424939935ddb5234748053ed40d3d154e4",
+     "portable/tier1_windows/recovery_tail176.py": "aa91f7e32005b64ea4ed6433e58c162b9c10137f331fe17c248b9b1ddc45e495",
++    "portable/tier1_windows/recovery_tail176_scoped.py": "236e79e53010eef5c79c6e2cf1bb6ae25bba021c6e657aff88a17bc7041667a4",
+     "portable/tier1_windows/relocation_check.py": "6d4e451b0e5b58223a531c5a544dffb56c162b80c06fd57bbb0e9879d0564b10",
+     "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
+     "portable/tier1_windows/restart_reviewed.py": "92a70ea996a3fadfde150e3334b4474d86b989a397e369dcd3b9712e43a4befd",
+     "portable/tier1_windows/retained_foreign.py": "c57eda9a7ae419b8bccd8a806dd19d3ac960b93f1fd9f22fbd3e0b3f644c1dd2",
+-    "portable/tier1_windows/retry_client.py": "c5c14673ca0be982295b5075ac9aa32201e973d7aed1d684a6716e5ccbd7f4d0",
++    "portable/tier1_windows/retry_client.py": "3c38ad24e5e0e067a409984094a89b4e024619f84a2d29c4e999aa5055c1d716",
+     "portable/tier1_windows/reuse_qualification_super053.py": "78e1465051f97c3338c337a41104eff1ba9bf872b03587a78c1ffd99e370ad7f",
+     "portable/tier1_windows/reuse_verified_gates.py": "30df4f592f408e2cda842fc691305c1201c5a98c99bd4131e732186ea58252ec",
+     "portable/tier1_windows/reviewed_deferred_stop.py": "9da2c874115dc7519c39081820ab8859daf600d3aa6cf7018d086110222f2130",
+@@ -115,7 +122,7 @@
+     "portable/tier1_windows/reviewed_request23.py": "8e9b43eb9bdc34a534303d32d88ea7d31e70700aad46a3a5917a3ce5988acd9c",
+     "portable/tier1_windows/reviewed_shutdown.py": "4a6cf12da841f1e7c6eea085ad8dc4375fce9dd74c49fc139ad9e751ce78d8a4",
+     "portable/tier1_windows/reviewed_super_startup.py": "0cf29d2ee9037b1807d409b260fafb1b47bc3c3090ec294d8b3a1192c277790a",
+-    "portable/tier1_windows/runner.py": "1f7847107dad78933a09c58369ab5561cbf273e3e6a3c7c01a5c6f98f4bf14e4",
++    "portable/tier1_windows/runner.py": "410e2e7302b4987b33724c5a8af5584b9df7e389eb8966d61f677e3b17c64a22",
+     "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
+     "portable/tier1_windows/team_allocation.py": "7e75136524abf2a333c6a586de866e37e7a79778ecf25d5d972d5675f85b67fe",
+     "portable/tier1_windows/team_worker.py": "caadc71a7c848e1d4f16ea38b17d42ae7e3a58e9616c7e5417df21e216320085",
+@@ -129,6 +136,7 @@
+     "scripts/resume_tier1_windows_feedback.ps1": "76067f433007bf33cc691ce878ed9fa7f183fc0143c91d5a9d6a3af1c5dfc41c",
+     "scripts/resume_tier1_windows_http404.ps1": "9cb65bec8df18b5021f992599632c48f78d5847a904dce9bb087e965afba4f33",
+     "scripts/resume_tier1_windows_reviewed.ps1": "aac671ea0f82816ceacc3530934a829ec85bae8b012b57ca2546ff9ea100fbb3",
++    "scripts/resume_worker02_nonmuse12.ps1": "edc9b2e04e294d5d5a8ebe7652a182d912071cc7f4d921d73f46e3c78e12c8d2",
+     "scripts/resume_worker02_tail176.ps1": "ad8625f8b643d987aaf831ac46d3665dad4286adf30ead0dd5e91e95bd624b8b",
+     "scripts/run_tier1_team_window.ps1": "332cf35c8aeacf2a15131d78ced2a3777be77be451f3c561f7cde82a5b15706f",
+     "scripts/run_tier1_windows.ps1": "3a0ef767e3f549bd186ee2803b706dcb9c1bf1cfc2d96d4a3a2785b78dbad443",
+@@ -138,6 +146,7 @@
+     "tests/test_degraded_function400.py": "15a83f23510394984d62a1194fde9bd957562d5419faa541f58895b16b411ad8",
+     "tests/test_hamza176_adoption.py": "277a14bda01e42ce2f6396122a6d091dac477c2b9a6cd61b32e43d55ad6d2d66",
+     "tests/test_qualification_retry.py": "b41e9a939aa8376a7bc1d15db4c9e1180c2bc1de7d3bc468315e229e440632e2",
++    "tests/test_worker02_nonmuse_scope.py": "9b8334ae209c383b762130472025bbec6196c393623962aef26fd22590aaa494",
+     "tests/test_worker02_tail_order.py": "86d5b9d1d306f65312c24d1c02cbb9c75ac1053871bce5240aac153458d64e90",
+     "tools/route_screen/qualify_tier1_defer.py": "37f076a328919d9575818c2aa983de85c6cbcbc1f287f0978795815f21f65fe4",
+     "tools/route_screen/tier1_emh_handoff_assigned_run.py": "13efd378b2fecb0c56a829bd036b7321ec75ee886b50f4a21e8fa32aaaccdf82"
+@@ -498,6 +507,16 @@
+     },
+     "upstream_integrated": "14bbbf9031fb2e62712e7d824003712d74942e3f"
+   },
++  "provider_function_unavailable": {
++    "account_and_key_redacted": true,
++    "body_capture_bounded_bytes": 16384,
++    "exact_structured_404_only": true,
++    "failed_attempt_unknown_reservation_preserved": true,
++    "generic404_retry_policy_unchanged": true,
++    "no_retry_or_key_fallback_for_exact_fault": true,
++    "save_defer_then_model_cooldown": true,
++    "timeouts_unchanged": true
++  },
+   "qualification_retry": {
+     "backoff_seconds": [
+       60,
+@@ -537,6 +556,24 @@
+     "user_authorized": true,
+     "version": "hamza-super053-user-qualification-waiver-v1"
+   },
++  "qualified_model_scope": {
++    "current_window_claims_held_Muse_recovery": false,
++    "enabled": [
++      "mistralai/mistral-large-4-1t-a52b",
++      "nvidia/nemotron-3.5-super-vl-120b-a12b"
++    ],
++    "final_dispatch_filter_required": true,
++    "full_three_model_pass": false,
++    "held_Muse_unfinished": 13,
++    "ownership": 176,
++    "parent_raw_sha256": "42858a6a96f7bc94756e30c8bca8ef2c8af367da7c9a26c00ef401e5e3efa9ea",
++    "qualifying_diagnostic_accounting_separate": true,
++    "scientific_settings_unchanged": true,
++    "strict_simple_history_on_both_keys": true,
++    "user_approved": true,
++    "version": "worker02-nonmuse-v1",
++    "vm_and_stream_scope_binding": true
++  },
+   "remote_disconnect_classification_completion": {
+     "explicitly_classified_remote_disconnected_after_four_attempts_defers": true,
+     "no_extra_attempts_or_budget_reset": true,
+@@ -622,6 +659,13 @@
+     "version": "hamza-super053-crash-turn23-v1",
+     "workspace": "Fresh isolated guest after exact verified read-only command prefix;no persistent solver files to restore;no commands replayed"
+   },
++  "scope_completion_reporting": {
++    "enabled_scope_complete_not_campaign_complete_while_Muse_held": true,
++    "first_v29_scoped_qualification_evidence_preserved": true,
++    "fresh_v30_qualification_required": true,
++    "parent_raw_sha256": "e9b34ea9623150da2f7af3a3b13f51707e36ebc1bed2ab60dbce27cee5443b83",
++    "scientific_behavior_unchanged": true
++  },
+   "shared_main_integration": {
+     "commit": "c46bf01d6365a6790c5c81092ffb971be6e0f276",
+     "host_initial_output_seconds": {
+@@ -642,7 +686,7 @@
+     "sha256": "6f739d2e2568e019ed629266c8c6c3dd04827203139f384f1015ec750dac4679",
+     "version": "hamza-token-aware-tool-feedback-v1"
+   },
+-  "version": "portable-source-amendment-hamza-host-local176-v28",
++  "version": "portable-source-amendment-hamza-qualified-nonmuse-window-v30",
+   "vm_handoff_policy": "park600-no-replay-v1",
+   "worker02_dispatch": {
+     "groups": [
+diff --git a/portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza176-v28.json b/portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza176-v28.json
+new file mode 100644
+index 0000000..ac9d694
+--- /dev/null
++++ b/portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza176-v28.json
+@@ -0,0 +1,664 @@
++{
++  "assignment_startup_fix": {
++    "archived_parent_raw_sha256": "e29724bb4f40133a259fa7d2b0d9999a666769e9e4c014ff229968662bbde1b7",
++    "cause": "Qualification reuse importedrunner before bindingassignment;child inherited retired defaultassignment andfailed before workerclaim/VM/API",
++    "failed_parent_claim_preserved": true,
++    "failed_run": "20261111-152658",
++    "failed_worker_claim_existed": false,
++    "fix": "Bind exactsealed assignment before runner import;enforce parent/child equality before consuming claim;actual offline startup mode",
++    "fresh_qualification_waiver_retained": true,
++    "source_ledger_index_checkpoint_and_budgets_unchanged": true
++  },
++  "code_sha256": {
++    "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
++    "portable/tier1_windows/MILESTONES.json": "f8c19ce45dc7a12cd281e2a98962785e952a652c38822eb82565086a95581bb6",
++    "portable/tier1_windows/TOOL_FEEDBACK_PROTOCOL.json": "6f739d2e2568e019ed629266c8c6c3dd04827203139f384f1015ec750dac4679",
++    "portable/tier1_windows/__init__.py": "2f78c19df9c8d5d528658f1c68e1320248ab682c891efb852923d0383dd39d6a",
++    "portable/tier1_windows/allocations/team-50-15-35-v1/ACTIVATION.json": "ef0950100aba37c9409c5d46193c5b8fba320d799df8f17a9a99d6f63a845e4e",
++    "portable/tier1_windows/allocations/team-50-15-35-v1/worker-01.json": "a078e384e07bc20a2760e9404de875d80991a0cb1267091bddc1b753853edc5d",
++    "portable/tier1_windows/allocations/team-50-15-35-v1/worker-02.json": "53abec16774a8724b7753f70f7f55a018ce3c96268e0bb5adf9b1a17c28ffb7b",
++    "portable/tier1_windows/allocations/team-50-15-35-v1/worker-03.json": "672e32bc9893135c54f335947a4aa516f0e804a84504994cacb9b65b7057afed",
++    "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/OWNERSHIP.json": "cc66d6f8ec95e93dbf15c2ae2d64f74ab31e0ef2f3a64f8f069f195f90894596",
++    "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/PLAN.json": "610ef86b73d53570b71c30c84891e2fa292b1d864f98a4a37075e031ac14d8eb",
++    "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/README.md": "955af9cff5968c68978a0ced21658221e95393af9db9c423c2edb5ec242fff7c",
++    "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/TRANSFERS.json": "e8c59eef58c1c7297378a4add477b42eef37efd6d5098d3a57e2e8648c6259f5",
++    "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/worker-01.json": "219191f5f67b933ed3e0ca132cf74b84f756d02a04e26edd9f891385c702db22",
++    "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/worker-02.json": "21ffa9810fb18fc804e4715d546a9174a1bb8b021c0ed5071d7044f3db3c79ef",
++    "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/worker-03.json": "74515b8cf9b8e8cd318d2998b0b4f3b51274e4725546de31623a09d5475d560c",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/ACTIVATION.json": "ec787157fa3f2f0ce40d308066ef6b2ac7e5a5b540597389c9914b36bcb8a6f0",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/OWNERSHIP.json": "abcd8efac57643e4c6cda2c5836fb2d1f1ae6cc2e7c689b0e44deffeec688bb3",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/PLAN.json": "247f69461252562c0e4c273c201f18f02e5d9761f634ce07044e7c2dbcc79a51",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/README.md": "055bc56d121c24e7094e2909f1d6d9b64176849959b191525bcb0d1922576d92",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/TRANSFERS.json": "c89018b53a31bfd98b7912eee3cb2b8a3db2d049bf2685982b40f79ee2fe3c91",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/worker-01.json": "7c168e0fc36565a480e22ace99d4d89e3972d6466723d95cc1241a319a8b793c",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/worker-02.json": "155a3428a5f25886eaf8fdc09b27c1d914446205a7ac1270353e8fac4fb7960c",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/worker-03.json": "7e5de854e26e9fe5524227fd9ba1edc63ae5d2ff256c35a22f80aa728987ef1a",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.292c0aa.json": "fa21ee702686fd12edbaf1767143a8c2341d9fa5e1e2796963ac7f3d9c11cbc4",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.4c62f55.json": "e4746d10181a7de35747ebc21391bb35466a38424abc254a10d97728d425f4fa",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.59b3775.json": "ebf76b524ffa85eba5450cead27c7d72eb5d99a2f4446315c40a2706ccc98539",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.62c7bd7.json": "9b2be48dca01f1d71c8201fd38b4f2287b04d6c511be113e5039743c6f9bf2d9",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.8a5421b.json": "0bb587f52e962b0441ed12b5088b7435412aa2df67d87b0c9a61ff0114bc44dc",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.982d414.json": "d28da0b3b573613a7227007ecf6f2ce770f76531d0cf71f3c49a590f3ba20a3a",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.9d33ed5.json": "f0b30286211594a4d93211e1bb1d00155cc9acb5954adb5174db5935c625aec2",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.b94bb14.json": "2d0e77442660d3621702c30ff5bfe5da31c6e79ffb04a077cebc0ccf69870bf2",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.caf399b.json": "d965fe6b9f0600ef8d1acf898144c1c913bacea6c78b08e3a44be69431dd78a4",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.degraded-recovery-v23.json": "310cc5e54fa0db1f9a03fa92275632c8f8680b5d677ab2a0f2a466fc43d9e70b",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.degraded-review-v24.json": "a6a24a8fb6a23b579fdb2fc909231fe46209c8cd6d2f357d1148c33f54aadbd6",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.degraded400-v22.json": "0cf40b81e1afee4fa72cfd13a7de558bfd84e211f4e9f3a97f994bda94da1c0f",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.e6c0856.json": "558948bb51525a425c2c7c56341cc3b49d99e10647d810c3625823d98ef274e8",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-client-path-v2.json": "b5e8f1a7f1de7a4f4551932f31719da2497b0815544cf7f23f84a219da4192c5",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-crash60-v17.json": "f17b2b10225f6f45c6133927cd250f971857281257335323014c2304ad88070b",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-empty-v14.json": "a71ed2f46ec3f0c880dec08f96afba9010dbd07218f675d418f183349e6e0a7d",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-feedback-v13.json": "277e80c7bc5ac7840f0d247ff2f33699960d2f49c283e936688e4d528f63e577",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-http404-v8.json": "48910ec52d376ebc1efba3ca1bebcd2aefbd6f4fe2fb2a64670ad4c0df6519f5",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-integrated-v3.json": "8304b6149024ec250d67fb5b2c2453309cd4b9af7fa4d236bc94a7ce29993d76",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-launch-v5.json": "fbf5de571f7d5e2ee73537360fff5c74f0d0227cb8584c161bdc894e4a2df914",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-milestones18-v7.json": "39be0227b53ff684cdc9e4fdd812498e99955ac1540a3b8a44a809b862ab529a",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-muse240-v11.json": "ecbae4a613dfb4ff88c718a417df3cb319710ee77d1ef58fbfaab56ac86601aa",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-onehour-v10.json": "ddd6560b495e0a3849a012f87d8455acd7d6da7c54d2949eee83bb0ea67e2bd7",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-pause15-v9.json": "82d0bb0662e2834b0b06d53540233769ba8a6fbf826ee1a36ea1a41de4982748",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-restart-v16.json": "4ebe5457221777596309d85217731f46e1a6b67dd1f818afbd28ede405945c4a",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-retention-v15.json": "023213031640a5eb6d2af92af852788b7898a9df9e53c0d24102f69d2a72384b",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-reviewed-recovery-v4.json": "b8c8b1a5ee9570ef5f62e29a4851ec96ae71fd17229a0aaaed3d84049d46bc4a",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-stream4-v12.json": "1d93d5d9eb71b5062fef4da7bfc591a81494dc35a5da882d039860217916511a",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-turn18-v6.json": "b99760979419e99b3ed03d559bc390528621ce89d6852ff985b270c9f6b30675",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza211-v18.json": "c80cf088334372690068f6a192558bb0c2610b6542541e16d895fc6dbf6aeba5",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.qualification-retry-v25.json": "7f5274fb09780b3b3cc54db768a1607cc2b9a684dc589d4cdfc39c5a646f3495",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.shared-tail-v26.json": "dee00e5a081890b3ea045d61268de5dc36f89305781b29b39cc11526673de4d9",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.shared-tail-v27.json": "d2a77f5d85c6204394fe85cbd572faaceaf82c500ea8541be1215ff2c9adf2ba",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.super053-startup-v21.json": "0af159eb3401ee72eb14504eae4aaebd2b2619ff1d9479e8794711c6b1f9b1ef",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.super053-v19.json": "bb2929d89f2563fa4ec02e352dce44853bc9a9d51efd10349a0375a6dfd7eeae",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.super053-waiver-v20.json": "e29724bb4f40133a259fa7d2b0d9999a666769e9e4c014ff229968662bbde1b7",
++    "portable/tier1_windows/assignments.py": "cf27837c63297c960e5150b2b7fabf907f2c00fb0f6d409cdebf13305d90986d",
++    "portable/tier1_windows/check.py": "a8eafc0ffc7bbdab9196df7faec0bfdf43415d92ff26fcd41908692dca1683d6",
++    "portable/tier1_windows/collect.py": "bd06cb66328fd55207f33825db5de25d2df6e084f6256f3cebb335c95ae11e22",
++    "portable/tier1_windows/common.py": "6b12a577da150a9d20d9282857e99fc0831e50823995ae94004dce56d80485b5",
++    "portable/tier1_windows/console.py": "7198421aaab2147b8fdae1d8e459170690b0a4d5c6f3e4aefcb8abe38687b815",
++    "portable/tier1_windows/download.py": "73aa78b7b8136ece0c004a2826417c8d4f4f1a0bfabd67a74af6135946f791c6",
++    "portable/tier1_windows/equal_tail_worker01.py": "14adcee21d2afa7de4ae9bbbabab22da8f0ac2a4bd1bf69205838dc33a1eeece",
++    "portable/tier1_windows/equal_tail_worker03.py": "a7f77b4b8c12a6071ef2654ad948fd74f272c3f0f8bce8e0de49135e8e7b0e0d",
++    "portable/tier1_windows/feedback_view.py": "bb4c044e8f415171f2dd52eb64c3969e04bc8c6929a48b9e9a30bed6f03e8193",
++    "portable/tier1_windows/hamza176.py": "542282f52898d3a4f7a9b5345a0bc9a7ea9ebd5b48dc38c10adaf23f793fc457",
++    "portable/tier1_windows/hamza211.py": "d76ae902d075d8f66869f21474c282861e097b28cd3b3c107f1105cc46241255",
++    "portable/tier1_windows/heartbeat_diagnostic.py": "5a280997f922fdfc3d97165631b6353f0e65cf8ab809e05b33b7c3be6f06d4df",
++    "portable/tier1_windows/milestones.py": "5415236b4612d7b4e27ee7a024d536f0d234253a5e42ad6c3cd42e0df23f99d5",
++    "portable/tier1_windows/package.py": "bfa5ec83159a04175a7c264dc80f4911b0b53251247f4a1415664a62a3d527af",
++    "portable/tier1_windows/pause_runtime.py": "a3dbf09aeda65bbd0351549917cd3bfee397acea49529292850ca1700e9e99b8",
++    "portable/tier1_windows/pause_state.py": "08f0ff8b4a1d33fe8a3e69b5bb53d875f6daecfa75ddfcf5b54ab9ca77f4dcb0",
++    "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
++    "portable/tier1_windows/qualify.py": "6f57adadca4d1fe43700d824986a235bdc16c6b81a4a4af714db0d0b8fef2610",
++    "portable/tier1_windows/recovery.py": "610d1bcbe675fbb2fa6301aea4902bef218f018206a43265fea9d8478f263b63",
++    "portable/tier1_windows/recovery_crash60.py": "dae32916f7763dbd726efb2636b692a0654b085c9ea2c0c25da0707f7af91183",
++    "portable/tier1_windows/recovery_degraded400.py": "0580649dd7e443fc4a15e892c70b76b93ced755aef5ad0c1b26a96061cc47bea",
++    "portable/tier1_windows/recovery_empty.py": "88172a84ddf225f2ce1710824bdb93ae7df400f91e35b07b3561822203f018c0",
++    "portable/tier1_windows/recovery_feedback.py": "8f51a08fb78d4263bca0114f01b51eaaf679daa02e30b189f88c32e18584b5d8",
++    "portable/tier1_windows/recovery_http404.py": "94551adb2d7465173b1b95596979661cbbbebdc2e1a90611d174bb76951a2991",
++    "portable/tier1_windows/recovery_runtime.py": "a9d466d1216c05d0c11d57abe96e0fb919383002bd8fe03fead884d1a8554f5e",
++    "portable/tier1_windows/recovery_super053.py": "0f8efa1feabc95acf5c3d94fa564ad424939935ddb5234748053ed40d3d154e4",
++    "portable/tier1_windows/recovery_tail176.py": "aa91f7e32005b64ea4ed6433e58c162b9c10137f331fe17c248b9b1ddc45e495",
++    "portable/tier1_windows/relocation_check.py": "6d4e451b0e5b58223a531c5a544dffb56c162b80c06fd57bbb0e9879d0564b10",
++    "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
++    "portable/tier1_windows/restart_reviewed.py": "92a70ea996a3fadfde150e3334b4474d86b989a397e369dcd3b9712e43a4befd",
++    "portable/tier1_windows/retained_foreign.py": "c57eda9a7ae419b8bccd8a806dd19d3ac960b93f1fd9f22fbd3e0b3f644c1dd2",
++    "portable/tier1_windows/retry_client.py": "c5c14673ca0be982295b5075ac9aa32201e973d7aed1d684a6716e5ccbd7f4d0",
++    "portable/tier1_windows/reuse_qualification_super053.py": "78e1465051f97c3338c337a41104eff1ba9bf872b03587a78c1ffd99e370ad7f",
++    "portable/tier1_windows/reuse_verified_gates.py": "30df4f592f408e2cda842fc691305c1201c5a98c99bd4131e732186ea58252ec",
++    "portable/tier1_windows/reviewed_deferred_stop.py": "9da2c874115dc7519c39081820ab8859daf600d3aa6cf7018d086110222f2130",
++    "portable/tier1_windows/reviewed_dns.py": "a5c4b93fb922059d3bf500b9566c24c4caa2d189bfdd7946d689d15983041575",
++    "portable/tier1_windows/reviewed_equal_stop.py": "7eeef2c0d72f8c54608b2959fe4c5241df834e3780c356e984a40bc22d348c6d",
++    "portable/tier1_windows/reviewed_force_stop.py": "006ec3e43f0b3b37f979f0d16f56b8a36511e0c60023b967b9f2992859b0ae83",
++    "portable/tier1_windows/reviewed_interrupt.py": "badfa6b76ad531564b4e27a2778ea327f68d5e3bab5edfdca725d5c7d95684ef",
++    "portable/tier1_windows/reviewed_mistral_stream.py": "52d05c307e474c2c14dfa99779dae5af31929731c471a088d7432594f2943ea9",
++    "portable/tier1_windows/reviewed_muse16_stop.py": "ecaf1e84d7cddd6dea83827c87b7d9db0d01fc0a8f38d489247014ce09383c21",
++    "portable/tier1_windows/reviewed_reboot.py": "fd59b9511cc3e925c7314436af53b41939ab492622f3c28e5f6f8ed6c8024605",
++    "portable/tier1_windows/reviewed_reboot2.py": "6dc93c4f3e3dc02efdafc974321ae97e04275a4809f41e41b3b192c764e4cc65",
++    "portable/tier1_windows/reviewed_request23.py": "8e9b43eb9bdc34a534303d32d88ea7d31e70700aad46a3a5917a3ce5988acd9c",
++    "portable/tier1_windows/reviewed_shutdown.py": "4a6cf12da841f1e7c6eea085ad8dc4375fce9dd74c49fc139ad9e751ce78d8a4",
++    "portable/tier1_windows/reviewed_super_startup.py": "0cf29d2ee9037b1807d409b260fafb1b47bc3c3090ec294d8b3a1192c277790a",
++    "portable/tier1_windows/runner.py": "1f7847107dad78933a09c58369ab5561cbf273e3e6a3c7c01a5c6f98f4bf14e4",
++    "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
++    "portable/tier1_windows/team_allocation.py": "7e75136524abf2a333c6a586de866e37e7a79778ecf25d5d972d5675f85b67fe",
++    "portable/tier1_windows/team_worker.py": "caadc71a7c848e1d4f16ea38b17d42ae7e3a58e9616c7e5417df21e216320085",
++    "portable/tier1_windows/transport_trace.py": "3f72c738766db72b868ddb30df4dca6296872d65b684a6533b9246ae77ec4b08",
++    "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
++    "portable/tier1_windows/workspace_transfer.py": "ea62a94c54e1ed9961f9698ddc9f121b811fabe942cf7c03953b649d933d74ed",
++    "scripts/adopt_team_allocation.py": "9b2dbbc0e4db35411ccf892e3756d81b65b791807c3e19081d21c469f329e636",
++    "scripts/qualify_tier1_windows.ps1": "10592005293c88b55ba862814ab436b450655f7a6195fce685d4feb238bcc408",
++    "scripts/resume_hamza211.ps1": "d5feea32e33ab7a98a605eb4c41e58e5968a1f6f7bdadbf0a98a37634bc348c3",
++    "scripts/resume_tier1_windows_empty.ps1": "6c067996ae3b53ff23dd18b9054a160643b9297a628edac1a734d026079ab3e1",
++    "scripts/resume_tier1_windows_feedback.ps1": "76067f433007bf33cc691ce878ed9fa7f183fc0143c91d5a9d6a3af1c5dfc41c",
++    "scripts/resume_tier1_windows_http404.ps1": "9cb65bec8df18b5021f992599632c48f78d5847a904dce9bb087e965afba4f33",
++    "scripts/resume_tier1_windows_reviewed.ps1": "aac671ea0f82816ceacc3530934a829ec85bae8b012b57ca2546ff9ea100fbb3",
++    "scripts/resume_worker02_tail176.ps1": "ad8625f8b643d987aaf831ac46d3665dad4286adf30ead0dd5e91e95bd624b8b",
++    "scripts/run_tier1_team_window.ps1": "332cf35c8aeacf2a15131d78ced2a3777be77be451f3c561f7cde82a5b15706f",
++    "scripts/run_tier1_windows.ps1": "3a0ef767e3f549bd186ee2803b706dcb9c1bf1cfc2d96d4a3a2785b78dbad443",
++    "scripts/setup_tier1_windows.ps1": "c0091a44a31d1df0cbec6a2dcb662f44cebe1ecdb0585c5935fcb14d1a68d32e",
++    "scripts/team_allocation_progress.py": "163816467bdc6e73c322104f5c7d2230d806356f7d47018585edba458ae01069",
++    "scripts/team_worker_entry.py": "ca345811a4d2770142cc6390e9c8946196b214fded4cd3064adfe18dc283b9d4",
++    "tests/test_degraded_function400.py": "15a83f23510394984d62a1194fde9bd957562d5419faa541f58895b16b411ad8",
++    "tests/test_hamza176_adoption.py": "277a14bda01e42ce2f6396122a6d091dac477c2b9a6cd61b32e43d55ad6d2d66",
++    "tests/test_qualification_retry.py": "b41e9a939aa8376a7bc1d15db4c9e1180c2bc1de7d3bc468315e229e440632e2",
++    "tests/test_worker02_tail_order.py": "86d5b9d1d306f65312c24d1c02cbb9c75ac1053871bce5240aac153458d64e90",
++    "tools/route_screen/qualify_tier1_defer.py": "37f076a328919d9575818c2aa983de85c6cbcbc1f287f0978795815f21f65fe4",
++    "tools/route_screen/tier1_emh_handoff_assigned_run.py": "13efd378b2fecb0c56a829bd036b7321ec75ee886b50f4a21e8fa32aaaccdf82"
++  },
++  "compatible_pause_bindings": [
++    "ab1edd9ed9729e15244a933d752d60df7c88fa5341f942e2bdadd2bce0ed3bb8",
++    "52754d9da1b3773eefd7591fb7d020d1fd11d6f7b7a88575aaa530fa5fff1a80"
++  ],
++  "defer_policy": "4 exhausted recognized transient attempts=>verified state deferred_infrastructure;retry only nextwindow;all prior budgets retained",
++  "degraded_function400_retry": {
++    "accounting": "All attempts,reported usage,unknown reservations and waiting remain charged to original allowances",
++    "archived_parent_raw_sha256": "0af159eb3401ee72eb14504eae4aaebd2b2619ff1d9479e8794711c6b1f9b1ef",
++    "episodes_launched": false,
++    "exhausted": "Existing verified full-state deferred_infrastructure path;unverifiable state still halts",
++    "future_launch": "Not authorized by installation;currentinfraNA requires separately reviewed continuation;old one-window waiver is consumed and not migrated for launch",
++    "generic400_retry": false,
++    "max_attempts_per_turn": 4,
++    "one_key_waits": [
++      60,
++      60,
++      120
++    ],
++    "original_failed_episode": "cda76d738faea989",
++    "original_result_and_ledger_status_retained": true,
++    "parser_prompts_models_context_generation_turn_token_and_wall_caps_changed": false,
++    "partial_content_execution_allowed": false,
++    "prior_attempt_offsets_retained": true,
++    "prior_consumed_recovery_claims_untouched": true,
++    "qualification_probes_run": false,
++    "recognition": "HTTP400 with validation.detail exactly Function id '<UUID>': DEGRADED function cannot be invoked",
++    "scope": "CurrentHamza portable client;all three unchanged finalroster models",
++    "superseded_by": "v26 shared immediate provider-degraded deferral/cooldown; no immediate repeated invocation of explicitly degraded deployment",
++    "two_distinct_key_order": "primary/backup/primary/backup",
++    "two_key_waits": [
++      30,
++      60,
++      120
++    ],
++    "user_approved": true,
++    "version": "nim-degraded-function400-retry-v1"
++  },
++  "empty_assistant_policy": "Wire-only omission of empty text-only assistant immediately before existing format repair;original checkpoint/response/usage retained;no placeholder/reasoning substitution;all limits unchanged",
++  "first_output_seconds": {
++    "mistral": 180,
++    "muse": 240,
++    "super": 180
++  },
++  "generation_token_limit": 8192,
++  "hamza211_activation_override": {
++    "assignment_sha256": "c3ae1b347886a3c17be5d94a54dedb349626a51c5ad746ad1bb8d6176e490819",
++    "configuration_changed": false,
++    "coordinated_peer_activation_verified": false,
++    "episode_budgets_changed": false,
++    "historical_recoveries": "Consumed one-shot plans stay consumed and bound to their original source;no resealing/replay",
++    "incoming": 76,
++    "parent_amendment_path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-crash60-v17.json",
++    "parent_amendment_raw_sha256": "aa05e50dcc89b832676968ce644c68c6a5924c1732667f374ccbc4271c6478f8",
++    "preserved_completed": 135,
++    "qualification_required": "Fresh VM/full-state and streaming forv18;all old receipts preserved;no waiver",
++    "qualification_waived": false,
++    "receipt": "data/team-allocation-local/hamza211-user-override-v1/ACTIVATION_OVERRIDE.json",
++    "retained_foreign_policy": "Exact4worker03records preserved;no dispatch;135priorcompleted entries and all original evidence immutable",
++    "total": 211,
++    "user_authorization": "Override this activation receipt and make the start available for the new eps",
++    "version": "hamza211-user-activation-override-v1",
++    "worker": "worker-02"
++  },
++  "host_local176_adoption": {
++    "allocation_id": "team-host-local-tail-402-176-322-v3",
++    "assignment_sha256": "3206ce0989fc233e315d352e983aec3a20625ce7f8f4e8c807ce5687a9c1c0c8",
++    "completed139_and_all900_cells_preserved": true,
++    "exact36_untouched_released": true,
++    "matching_vm_and_streaming_qualification_required": true,
++    "no_qualification_waiver": true,
++    "no_study_limit_prompt_model_or_timeout_changes": true,
++    "nondeferred_nonmuse_then_deferred_nonmuse_then_muse": true,
++    "original_211_queue_retired": true,
++    "parent_raw_sha256": "d2a77f5d85c6204394fe85cbd572faaceaf82c500ea8541be1215ff2c9adf2ba",
++    "paused_super_returned_without_restart": true,
++    "peer_adoption_dispatch_gate": true,
++    "shared_ownership_commit": "65b911d4a9a6bfb4b4e2aff9f0bac536b4487154"
++  },
++  "http404_policy": "RetryHTTP404 withsameendpoint/model andoriginalmax4;no substitution or budgetreset",
++  "http500_policy": "Retry exact provider inference-connection internal-server-error only;sharedmax4;original budgets",
++  "instrumentation": "http-stage-timing-v1;grouped DNS/TCP/TLS,upload,header wait;no payload/headers/secrets logged",
++  "max_stream_response_bytes": 4194304,
++  "original_code_sha256": {
++    "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
++    "portable/tier1_windows/__init__.py": "2f78c19df9c8d5d528658f1c68e1320248ab682c891efb852923d0383dd39d6a",
++    "portable/tier1_windows/assignments.py": "cf27837c63297c960e5150b2b7fabf907f2c00fb0f6d409cdebf13305d90986d",
++    "portable/tier1_windows/check.py": "c24663d82b232ba9d8cdf0cce41128f9e9ad68dbae0194ed6013e7382afd1bb9",
++    "portable/tier1_windows/collect.py": "bd06cb66328fd55207f33825db5de25d2df6e084f6256f3cebb335c95ae11e22",
++    "portable/tier1_windows/common.py": "cb56697b6acf2bf07aa43ab87b13fcfbcc130ae0f42ad97d821a761420b526e8",
++    "portable/tier1_windows/download.py": "73aa78b7b8136ece0c004a2826417c8d4f4f1a0bfabd67a74af6135946f791c6",
++    "portable/tier1_windows/package.py": "bfa5ec83159a04175a7c264dc80f4911b0b53251247f4a1415664a62a3d527af",
++    "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
++    "portable/tier1_windows/qualify.py": "b002461ae193080c92dcc8d5bed663bbd4c0ffa06ab5a50cb97f9f718cd871e7",
++    "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
++    "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
++    "portable/tier1_windows/runner.py": "6b80f89c99ac536d973298c5258fcc9c4fb2f5e28a516530b6e8fca382eb4682",
++    "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
++    "scripts/qualify_tier1_windows.ps1": "e013759986b42a786dfbd9c01f862d483075490dfbee18465a14a4a179c68bc5",
++    "scripts/run_tier1_windows.ps1": "854288d21484e6952fa28fe60faee5f866a29b730a7b010b407e63562b6094c9",
++    "scripts/setup_tier1_windows.ps1": "e933e44f95e28afbf3ac244ac77f4fba9734d7fec581be311315447514e339f5"
++  },
++  "pause_policy": "full-state-turn-boundary-v1;15min softcutoff;finish in-flight turn and verified snapshot;retain episode budgets;max11730s emergency finalization grace;requires realVMpausegate",
++  "policy": "max4;two keys P/B/P/B after30/60/120s;one key after60/60/120s;existing transient classes only;original budgets retained",
++  "provenance": {
++    "additional_shared_commits": [
++      "dea4aecd1bd8aaf9144483ad1fc5739ba671fdb8"
++    ],
++    "base_commit": "b94bb14f6791698ce17a19bd28e00ffdaedd2766",
++    "correction": "Integrate shared explicit premature-stream retry with Hamza verified-helper construction and separately reviewed local checkpoint recovery.",
++    "crash60_parent_amendment_sha256": "0616abdc0113a630c5ce0f5ea6fd15aa79df3f21075ab750582c3b02d9c723b4",
++    "hamza_only_scope": "worker-02 only; Immad runner and qualification unchanged; shared adoption requires a separate future decision",
++    "integration": "Shared empty-assistant wire wrapper composed with private verified archive loader and Hamza-only feedback opt-in; generic500 remains fail-closed",
++    "integration_base_commit": "e6c0856c74814fa0c3ca85b28dc341a452ced2d3",
++    "latest_recovery": "New sealed Super checkpoint8 continuation;16turns;restore only exact saved solve.py in fresh guest;no replay;sourceNA retained.",
++    "local_code_sha256": {
++      "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
++      "portable/tier1_windows/__init__.py": "2f78c19df9c8d5d528658f1c68e1320248ab682c891efb852923d0383dd39d6a",
++      "portable/tier1_windows/amendments/SOURCE_AMENDMENT.b94bb14.json": "2d0e77442660d3621702c30ff5bfe5da31c6e79ffb04a077cebc0ccf69870bf2",
++      "portable/tier1_windows/assignments.py": "cf27837c63297c960e5150b2b7fabf907f2c00fb0f6d409cdebf13305d90986d",
++      "portable/tier1_windows/check.py": "a8eafc0ffc7bbdab9196df7faec0bfdf43415d92ff26fcd41908692dca1683d6",
++      "portable/tier1_windows/collect.py": "bd06cb66328fd55207f33825db5de25d2df6e084f6256f3cebb335c95ae11e22",
++      "portable/tier1_windows/common.py": "9689b0d48aefa070bf58fb9687d15b63c0e1a5fbc28415c20e8364479d98f7ef",
++      "portable/tier1_windows/download.py": "73aa78b7b8136ece0c004a2826417c8d4f4f1a0bfabd67a74af6135946f791c6",
++      "portable/tier1_windows/package.py": "bfa5ec83159a04175a7c264dc80f4911b0b53251247f4a1415664a62a3d527af",
++      "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
++      "portable/tier1_windows/qualify.py": "7da1999eb6483ac12f4bbfe39f9118d4f70efed91478ee7a2ed3c7e8ddcace3b",
++      "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
++      "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
++      "portable/tier1_windows/retry_client.py": "61ec06f4eec0ea847102db77f53aadcfafea873b2ceea91912a524d15f5f323e",
++      "portable/tier1_windows/runner.py": "8e3c0fabbc614a259397442d8528fa16995eb36c16e487efc79697755e263cc5",
++      "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
++      "scripts/qualify_tier1_windows.ps1": "10592005293c88b55ba862814ab436b450655f7a6195fce685d4feb238bcc408",
++      "scripts/run_tier1_windows.ps1": "ef5f1187168c07c91dccb8cc05b19b6fb7ecbdd0be93dff17dd1aadbba712b40",
++      "scripts/setup_tier1_windows.ps1": "c0091a44a31d1df0cbec6a2dcb662f44cebe1ecdb0585c5935fcb14d1a68d32e"
++    },
++    "local_decision_namespace": "SharedD-227..230 andF-274..275 retained;unpublishedHamzaD-227..241=>D-231..245,F-274..281=>F-276..283;exact premerge originals retained.",
++    "merged_parent_amendments": [
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.caf399b.json",
++        "role": "upstream-empty-response-v2",
++        "sha256": "d965fe6b9f0600ef8d1acf898144c1c913bacea6c78b08e3a44be69431dd78a4",
++        "version": "portable-source-amendment-empty-response-v2"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-client-path-v2.json",
++        "role": "local-client-path-v2",
++        "sha256": "9709b37cefe4bce59a129579ac0d107939bd50a7b826499f483c8bdcf2049f22",
++        "version": "portable-source-amendment-502-optional-backup-path-v2"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.292c0aa.json",
++        "role": "shared-premature-stream-v3",
++        "sha256": "fa21ee702686fd12edbaf1767143a8c2341d9fa5e1e2796963ac7f3d9c11cbc4",
++        "version": "portable-source-amendment-premature-stream-v3"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-integrated-v3.json",
++        "role": "hamza-integrated-client-path-v3",
++        "sha256": "83e1811e1a103564d8124140e0c13f28af6952169a8cb67207561efc9dca227f",
++        "version": "portable-source-amendment-empty-response-client-path-v3"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-reviewed-recovery-v4.json",
++        "role": "hamza-reviewed-recovery-v4-before-launch-fix",
++        "sha256": "8d473b65cd993d2d75d916855c28e366e4baa6ef77621e92ff4d339681e0e5ac",
++        "version": "portable-source-amendment-premature-stream-hamza-recovery-v4"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-launch-v5.json",
++        "role": "hamza-turn3-recovery-v5",
++        "sha256": "45a9e7fc3c1a9476977a754ee879dee0c913815028b621bbf66f04ffe2e5ccb0",
++        "version": "portable-source-amendment-premature-stream-hamza-launch-v5"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.62c7bd7.json",
++        "role": "shared-four-attempt-park600-console",
++        "sha256": "9b2be48dca01f1d71c8201fd38b4f2287b04d6c511be113e5039743c6f9bf2d9",
++        "version": "portable-source-amendment-park600-v6"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-turn18-v6.json",
++        "role": "hamza-unlaunched-turn18-v3",
++        "sha256": "326a5b2abb215ffda6e267258300ad2d7d0ae4e76c5aabaf54ae487f81431770",
++        "version": "portable-source-amendment-shared4-hamza-turn18-v6"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.9d33ed5.json",
++        "role": "shared-milestones18-backoff120-trace-scoped500",
++        "sha256": "f0b30286211594a4d93211e1bb1d00155cc9acb5954adb5174db5935c625aec2",
++        "version": "portable-source-amendment-backoff120-v7"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-milestones18-v7.json",
++        "role": "exact raw premerge parent",
++        "sha256": "cba6c4ddaeae845b1c3259573ef644a5af08d79f2bb7da8dc04d55d106075dc5",
++        "version": "portable-source-amendment-milestones18-hamza-v7"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.8a5421b.json",
++        "role": "exact raw premerge parent",
++        "sha256": "0bb587f52e962b0441ed12b5088b7435412aa2df67d87b0c9a61ff0114bc44dc",
++        "version": "portable-source-amendment-backoff120-v7"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-http404-v8.json",
++        "role": "exact raw pre-pause parent",
++        "sha256": "a26b920033c080c0aa7971d26c9236ff7d4aaf383c3ca1399de13a10bac4869d",
++        "version": "portable-source-amendment-http404-order-hamza-v8"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.982d414.json",
++        "role": "exact raw pre-pause parent",
++        "sha256": "d28da0b3b573613a7227007ecf6f2ce770f76531d0cf71f3c49a590f3ba20a3a",
++        "version": "portable-source-amendment-pause15-v8"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-pause15-v9.json",
++        "role": "exact raw pre-one-hour parent",
++        "sha256": "8e04779e61811a76816e80ca2d16b069dbd33b12ed723c2e6bd575ace9f2ddf3",
++        "version": "portable-source-amendment-pause15-hamza-v9"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-onehour-v10.json",
++        "role": "exact raw premerge parent",
++        "sha256": "9b3ef4ce1238d634016a27b0fce2c7f8dc83c2609e1a36a711b2aa6d9a2afae6",
++        "version": "portable-source-amendment-pause15-onehour-hamza-v10"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.4c62f55.json",
++        "role": "exact raw premerge parent",
++        "sha256": "e4746d10181a7de35747ebc21391bb35466a38424abc254a10d97728d425f4fa",
++        "version": "portable-source-amendment-muse240-defer-v9"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-muse240-v11.json",
++        "role": "exact raw parent before stream4 integration",
++        "sha256": "b774bc34c9de6386d7b18b076bc1ac14c3c71b104bb8ece52969927a61efb02e",
++        "version": "portable-source-amendment-muse240-defer-hamza-v11"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.e6c0856.json",
++        "role": "exact raw parent before stream4 integration",
++        "sha256": "558948bb51525a425c2c7c56341cc3b49d99e10647d810c3625823d98ef274e8",
++        "version": "portable-source-amendment-stream4mib-v10"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-stream4-v12.json",
++        "role": "exact raw parent before Hamza-only feedback amendment",
++        "sha256": "f0ae31f29d69e81d03d159616db49455ccccd35e9c61b44b534dfac2c735fd83",
++        "version": "portable-source-amendment-stream4mib-hamza-v12"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-feedback-v13.json",
++        "role": "exact raw Hamza v13 from preserved failed-run source",
++        "sha256": "8d459598e3e25bb2117286202e307970308a489e142ac192e57ceba5903ab7fd",
++        "version": "portable-source-amendment-token-feedback-hamza-v13"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.59b3775.json",
++        "role": "exact upstream repository blob at59b3775",
++        "sha256": "ebf76b524ffa85eba5450cead27c7d72eb5d99a2f4446315c40a2706ccc98539",
++        "version": "portable-source-amendment-empty-repair-v11"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-empty-v14.json",
++        "role": "exact raw Hamza v14 before approved retained-foreign adoption",
++        "sha256": "46937c686e56ba8f7fa360bb4eb75de66fcc2ebafe7e98f5c554aa616a372f68",
++        "version": "portable-source-amendment-empty-repair-hamza-v14"
++      }
++    ],
++    "milestone_compatibility": "Shared D-219: preserve worker-02 first20 prefix/order, skip completions, alternate E/M/H blocks within unchanged nested membership; reviewed held episode first.",
++    "model_facing_feedback_policy_changed": true,
++    "one_hour_window": "Only ordinary portable CLI/PowerShell lower bounds change. Existing15min soft cutoff, finishing in-flight turn/full-state save and original episode caps remain; historical one-shot launchers unchanged.",
++    "ordinary_window_range_hours": [
++      1,
++      18
++    ],
++    "parent_amendment_path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.b94bb14.json",
++    "parent_amendment_sha256": "b62704e43cbdffc72916df69b1c59548649c5e5fbcc99e61cedba449e7f8c664",
++    "parent_empty_repair_upstream_version": "portable-source-amendment-empty-repair-v11",
++    "previous_code_sha256": {
++      "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
++      "portable/tier1_windows/__init__.py": "2f78c19df9c8d5d528658f1c68e1320248ab682c891efb852923d0383dd39d6a",
++      "portable/tier1_windows/assignments.py": "cf27837c63297c960e5150b2b7fabf907f2c00fb0f6d409cdebf13305d90986d",
++      "portable/tier1_windows/check.py": "c24663d82b232ba9d8cdf0cce41128f9e9ad68dbae0194ed6013e7382afd1bb9",
++      "portable/tier1_windows/collect.py": "bd06cb66328fd55207f33825db5de25d2df6e084f6256f3cebb335c95ae11e22",
++      "portable/tier1_windows/common.py": "9689b0d48aefa070bf58fb9687d15b63c0e1a5fbc28415c20e8364479d98f7ef",
++      "portable/tier1_windows/download.py": "73aa78b7b8136ece0c004a2826417c8d4f4f1a0bfabd67a74af6135946f791c6",
++      "portable/tier1_windows/package.py": "bfa5ec83159a04175a7c264dc80f4911b0b53251247f4a1415664a62a3d527af",
++      "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
++      "portable/tier1_windows/qualify.py": "7da1999eb6483ac12f4bbfe39f9118d4f70efed91478ee7a2ed3c7e8ddcace3b",
++      "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
++      "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
++      "portable/tier1_windows/retry_client.py": "844092e61e2b4a4079d488ab6e9329519c3c3bbf46a9d72174167e1a397819d3",
++      "portable/tier1_windows/runner.py": "8e3c0fabbc614a259397442d8528fa16995eb36c16e487efc79697755e263cc5",
++      "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
++      "scripts/qualify_tier1_windows.ps1": "10592005293c88b55ba862814ab436b450655f7a6195fce685d4feb238bcc408",
++      "scripts/run_tier1_windows.ps1": "ef5f1187168c07c91dccb8cc05b19b6fb7ecbdd0be93dff17dd1aadbba712b40",
++      "scripts/setup_tier1_windows.ps1": "c0091a44a31d1df0cbec6a2dcb662f44cebe1ecdb0585c5935fcb14d1a68d32e"
++    },
++    "previous_integration_base_commit": "4c62f554067c693b45a111f6d5675e535e5d7609",
++    "protocol_amendment": "D-248;user-approved Hamza-only token-aware model-facing tool-output view;not outcome-neutral repair;stratify changed information exposure",
++    "qualification_fixture_changed": false,
++    "qualification_required": "Fresh Hamza VM/full-state and all-model streaming qualification for v15;no reuse waiver;only registered135 IDs dispatch",
++    "qualified_runtime_archive_changed": false,
++    "qualified_runtime_sha256": "b9958f0462a42407e4f0878ed772eab23261959fff90ef919e0a9446fcca3214",
++    "qualified_source_member": "inputs/tools/route_screen/step5_stream_client.py",
++    "qualified_source_sha256": "4927d636bec4aea5c92214b82bdabcd3fad689a2942158bebb7ed1cb78eb9ef5",
++    "recovery_empty": "New one-shot Super turn20 plan: 37completed preserved,4turns remain,1failed turn21attempt counts,at most3more;generic500 remains unclassified/fail-closed;no new retry cycle",
++    "recovery_launch_fix": "Retain verified Windows supervisor identity and one-shot claims; new unlaunched v4 seals link v3 without consuming or rearming it.",
++    "release_asset_archives_changed": false,
++    "repository_and_archive_source_match": "Byte-identical after CRLF-to-LF normalization only",
++    "repository_source_git_blob_sha256": "482d98e795973586f2a42169bd7b828cc6b253e8862d4550bc2db695e9279f71",
++    "repository_source_path": "tools/route_screen/step5_stream_client.py",
++    "reviewed_restart_parent_sha256": "4b9911f4db1be4d17d9463d27212c7298dcb440b8fccb10db9c1985812cd1002",
++    "reviewed_retry_offset": "Use shared reviewed_prior_turn_attempts=2 on turn19; only slots3/4 remain; apply30/60/120 two-key or60/60/120 one-key waits; no new cycle or allowance.",
++    "scientific_configuration_changed": false,
++    "shared_empty_repair_commit": "59b37750b015f76386c8189d3200634c50808f9d",
++    "shared_pause_commit": "982d414",
++    "shared_policy_decisions": [
++      "D-224",
++      "D-225",
++      "D-226"
++    ],
++    "shared_restore_timer_commit": "e6c0856",
++    "shared_stream_policy_commit": "0d748cc",
++    "team_adoption": "User explicitly approved leave3completed+1paused worker03-owned records unchanged on Hamza;dispatch only activated135 IDs;retention seal and unchanged-evidence checks required",
++    "upstream_code_sha256": {
++      "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
++      "portable/tier1_windows/MILESTONES.json": "f8c19ce45dc7a12cd281e2a98962785e952a652c38822eb82565086a95581bb6",
++      "portable/tier1_windows/__init__.py": "2f78c19df9c8d5d528658f1c68e1320248ab682c891efb852923d0383dd39d6a",
++      "portable/tier1_windows/assignments.py": "cf27837c63297c960e5150b2b7fabf907f2c00fb0f6d409cdebf13305d90986d",
++      "portable/tier1_windows/check.py": "c24663d82b232ba9d8cdf0cce41128f9e9ad68dbae0194ed6013e7382afd1bb9",
++      "portable/tier1_windows/collect.py": "bd06cb66328fd55207f33825db5de25d2df6e084f6256f3cebb335c95ae11e22",
++      "portable/tier1_windows/common.py": "95d7c303a6cdb05a702c994d021dfbbc5772bf856417481fb598fe228fea3635",
++      "portable/tier1_windows/console.py": "7198421aaab2147b8fdae1d8e459170690b0a4d5c6f3e4aefcb8abe38687b815",
++      "portable/tier1_windows/download.py": "73aa78b7b8136ece0c004a2826417c8d4f4f1a0bfabd67a74af6135946f791c6",
++      "portable/tier1_windows/milestones.py": "5415236b4612d7b4e27ee7a024d536f0d234253a5e42ad6c3cd42e0df23f99d5",
++      "portable/tier1_windows/package.py": "bfa5ec83159a04175a7c264dc80f4911b0b53251247f4a1415664a62a3d527af",
++      "portable/tier1_windows/pause_runtime.py": "bd44bd4e1937a4241a7043db24b4b2adb71aa3dd70be574bd3df69811c07973f",
++      "portable/tier1_windows/pause_state.py": "06255aefb39effd8dd20634ddd1357a33123b8aaad85115af3fb4b42e6d2e564",
++      "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
++      "portable/tier1_windows/qualify.py": "f32b387271129f2e151d9ce2d0b7df60a4589cb698d0a02a585d257f0f4ac65e",
++      "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
++      "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
++      "portable/tier1_windows/retry_client.py": "6575e3b5582fba5ddb4655ca58997ed6dfe75d065b5a7f707bf64c51e99ae334",
++      "portable/tier1_windows/runner.py": "25fbbfaf32e866094caf6f9479b1fa74add0cec58cd5737b97c852060f246168",
++      "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
++      "portable/tier1_windows/transport_trace.py": "3f72c738766db72b868ddb30df4dca6296872d65b684a6533b9246ae77ec4b08",
++      "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
++      "scripts/qualify_tier1_windows.ps1": "10592005293c88b55ba862814ab436b450655f7a6195fce685d4feb238bcc408",
++      "scripts/run_tier1_windows.ps1": "1f7f169628390fcbc2c7a0ed6277127aa00ef161090322cd91f33edd4f389c41",
++      "scripts/setup_tier1_windows.ps1": "c0091a44a31d1df0cbec6a2dcb662f44cebe1ecdb0585c5935fcb14d1a68d32e"
++    },
++    "upstream_integrated": "14bbbf9031fb2e62712e7d824003712d74942e3f"
++  },
++  "qualification_retry": {
++    "backoff_seconds": [
++      60,
++      60,
++      120
++    ],
++    "diagnostic_request_cap": "6*configured_key_count*4,max48",
++    "diagnostic_token_cap": 2000000,
++    "failed_attempt_evidence_retained": true,
++    "fresh_vm_and_streaming_required": true,
++    "limitations": "Bounded retries improve intermittent transport failures;persistent provider/network unavailability still fails qualification and prevents study launch",
++    "max_attempts_per_probe": 4,
++    "old_receipts_and_unlaunched_plans_unchanged": true,
++    "parent_raw_sha256": "a6a24a8fb6a23b579fdb2fc909231fe46209c8cd6d2f357d1148c33f54aadbd6",
++    "per_probe_total_seconds": 905,
++    "qualification_total_seconds": 3600,
++    "receipt_records_attempt_count_and_exact_six_successes_per_key": true,
++    "recognized_transient_classes_only": true,
++    "request_timeouts_unchanged": true,
++    "same_credential_only": true,
++    "semantic_probe_errors_retried": false,
++    "strict_probe_messages_and_acceptance_unchanged": true,
++    "study_budgets_changed": false,
++    "user_approved": true,
++    "version": "qualification-same-key-transient4-v1"
++  },
++  "qualification_reuse": {
++    "archived_parent_sha256": "bb2929d89f2563fa4ec02e352dce44853bc9a9d51efd10349a0375a6dfd7eeae",
++    "fresh_qualification_waived": true,
++    "historical_stream_source_version": "v18",
++    "historical_vm_source_version": "v19",
++    "new_serving_pass_claimed": false,
++    "requires_analysis_review": true,
++    "scientific_limits_prompts_adapter_and_vm_execution_unchanged": true,
++    "scope": "One12hour Hamza211 window;reviewedcheckpoint23 then remaining exact ownedIDs",
++    "user_authorization": "I dont want qualification stop probing all3models with simple and history onbothkeys;skip qualification completely;start episodes andVMdirectly",
++    "user_authorized": true,
++    "version": "hamza-super053-user-qualification-waiver-v1"
++  },
++  "remote_disconnect_classification_completion": {
++    "explicitly_classified_remote_disconnected_after_four_attempts_defers": true,
++    "no_extra_attempts_or_budget_reset": true,
++    "old_unlaunched_v4_seal_preserved": true,
++    "parent_raw_sha256": "dee00e5a081890b3ea045d61268de5dc36f89305781b29b39cc11526673de4d9"
++  },
++  "reviewed_crash_continuation": {
++    "conservative_prior_wall_s": 2149.016,
++    "current_ownership": "worker02/135",
++    "episode_id": "60e54649ad151860",
++    "exact_vm_resume": false,
++    "incoming211_not_activated": true,
++    "next_turn_new_attempts": 3,
++    "original_caps_unchanged": true,
++    "original_exact_interrupted_wall_s": null,
++    "prior_api_requests": 11,
++    "prior_next_turn_attempts": 1,
++    "prior_unknown_reserved": 20480,
++    "remaining_turns": 14,
++    "requires_analysis_review": true,
++    "saved_turns": 10,
++    "source_result_missing_not_fabricated": true,
++    "time_debit_policy": "Claim-to-last-logged-progress1249.016seconds plus full900second absolute request allowance. Deliberate conservative overcharge includes VM setup and already-waited request time;not an exact measured crash duration. New recovery setup also charged.",
++    "version": "hamza-muse-crash60-turn10-v1",
++    "workspace": "Exact3261byte saved decompilation only;fresh isolated guest;no analysis replay"
++  },
++  "reviewed_degraded_recovery": {
++    "archive_parent_raw_sha256": "0cf40b81e1afee4fa72cfd13a7de558bfd84e211f4e9f3a97f994bda94da1c0f",
++    "checkpoint_path_consistency": "Saved initial transcript checkpoint used for bothloadandprefixverification;offline integration validated",
++    "dispatch": "Reviewed held first turn first;then three saved deferrals;then remaining exact211order;139completions skipped",
++    "episode_id": "cda76d738faea989",
++    "exact_vm_resume": false,
++    "fresh_qualification_required": true,
++    "initial_messages_source": "Original two-message compressed transcript;not invented prompt",
++    "old_qualification_waiver_reused": false,
++    "original_NA_preserved": true,
++    "prior_api_attempts": 1,
++    "prior_wall_s": 11.31199999999808,
++    "remaining_first_turn_attempts": 3,
++    "remaining_turns": 24,
++    "requires_analysis_review": true,
++    "saved_turns": 0,
++    "unknown_reserved": 20480,
++    "unlaunched_predecessor_plan_sha256": "188a2888fcfcbd64c2d2d6074ffd12b69c3743856626861a181609b80bf0977e",
++    "version": "hamza-muse-degraded-cda76-turn0-v1",
++    "window_accounting": "Carry this held episode delta only. Prior completed-window counters retained as source evidence,not imported again;each deferred episode brings its original accounting exactly once on resume."
++  },
++  "reviewed_restart": {
++    "allocation_unchanged": "worker02/135",
++    "count_as_one_assignment": true,
++    "episode_id": "e169c7702aafa9c2",
++    "new_attempt_budgets": {
++      "seconds": 10800,
++      "tokens": 1100000,
++      "turns": 24
++    },
++    "new_separate_attempt": true,
++    "original_attempt_accounting": "3072reported tokens,20480unknown pending reserve,3attempts and unknown interrupted elapsed preserved separately;not a checkpoint continuation",
++    "original_attempt_preserved": true,
++    "primary_analysis_eligibility": "not_adjudicated",
++    "requires_analysis_review": true,
++    "user_authorization": "Explicit conditional restart, then start in new PowerShell",
++    "version": "hamza-e169-explicit-restart-v1"
++  },
++  "reviewed_super053_continuation": {
++    "cause": "WindowsUpdate plannedrestart duringHTTP200 reasoning stream;no final response/usage or exception retained",
++    "episode_id": "05359ebd5b174123",
++    "exact_vm_resume": false,
++    "original_observer_state_unavailable": true,
++    "original_result_existed": false,
++    "owned": 211,
++    "prior_api_requests": 24,
++    "prior_last_turn_attempts": 1,
++    "prior_raw_amendment_sha256": "c80cf088334372690068f6a192558bb0c2610b6542541e16d895fc6dbf6aeba5",
++    "prior_wall_s": 2147.782,
++    "qualification_required": "FreshVM/full-state andstream;no waiver",
++    "remaining_last_turn_attempts": 3,
++    "remaining_turns": 1,
++    "reported_tokens": 368881,
++    "requires_analysis_review": true,
++    "saved_turns": 23,
++    "unknown_reserved": 20480,
++    "version": "hamza-super053-crash-turn23-v1",
++    "workspace": "Fresh isolated guest after exact verified read-only command prefix;no persistent solver files to restore;no commands replayed"
++  },
++  "shared_main_integration": {
++    "commit": "c46bf01d6365a6790c5c81092ffb971be6e0f276",
++    "host_initial_output_seconds": {
++      "mistral": 180,
++      "muse": 240,
++      "super": 180
++    },
++    "model_cooldown": "remainder_of_window",
++    "parent_amendment_raw_sha256": "7f5274fb09780b3b3cc54db768a1607cc2b9a684dc589d4cdfc39c5a646f3495",
++    "provider_degraded_immediate_deferral": true,
++    "retry_after_honored": true,
++    "scientific_limits_prompts_and_allocation_unchanged": true,
++    "screening503_exact_bounded_retry": true,
++    "shared_all300_timeout_not_adopted": true
++  },
++  "tool_feedback_protocol": {
++    "implementation_sha256": "bb4c044e8f415171f2dd52eb64c3969e04bc8c6929a48b9e9a30bed6f03e8193",
++    "sha256": "6f739d2e2568e019ed629266c8c6c3dd04827203139f384f1015ec750dac4679",
++    "version": "hamza-token-aware-tool-feedback-v1"
++  },
++  "version": "portable-source-amendment-hamza-host-local176-v28",
++  "vm_handoff_policy": "park600-no-replay-v1",
++  "worker02_dispatch": {
++    "groups": [
++      "nondeferred_nonmuse",
++      "deferred_nonmuse",
++      "nondeferred_muse",
++      "deferred_muse"
++    ],
++    "held_reviewed_muse_not_forced_first": true,
++    "original_failed_attempt_carried_once_at_window_start": true,
++    "outcome_independent": true,
++    "preserve_saved_state_and_budgets": true,
++    "registered_assignment_sha256": "c3ae1b347886a3c17be5d94a54dedb349626a51c5ad746ad1bb8d6176e490819",
++    "stable_registered_order_within_groups": true,
++    "user_requested": true,
++    "version": "worker02-nondeferred-nonmuse-first-v1",
++    "worker": "worker-02"
++  }
++}
+diff --git a/portable/tier1_windows/amendments/SOURCE_AMENDMENT.nonmuse-v29.json b/portable/tier1_windows/amendments/SOURCE_AMENDMENT.nonmuse-v29.json
+new file mode 100644
+index 0000000..c2ff900
+--- /dev/null
++++ b/portable/tier1_windows/amendments/SOURCE_AMENDMENT.nonmuse-v29.json
+@@ -0,0 +1,700 @@
++{
++  "assignment_startup_fix": {
++    "archived_parent_raw_sha256": "e29724bb4f40133a259fa7d2b0d9999a666769e9e4c014ff229968662bbde1b7",
++    "cause": "Qualification reuse importedrunner before bindingassignment;child inherited retired defaultassignment andfailed before workerclaim/VM/API",
++    "failed_parent_claim_preserved": true,
++    "failed_run": "20261111-152658",
++    "failed_worker_claim_existed": false,
++    "fix": "Bind exactsealed assignment before runner import;enforce parent/child equality before consuming claim;actual offline startup mode",
++    "fresh_qualification_waiver_retained": true,
++    "source_ledger_index_checkpoint_and_budgets_unchanged": true
++  },
++  "code_sha256": {
++    "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
++    "portable/tier1_windows/MILESTONES.json": "f8c19ce45dc7a12cd281e2a98962785e952a652c38822eb82565086a95581bb6",
++    "portable/tier1_windows/MODEL_SCOPES.json": "f9a9ba07d613943682b28fb7ce39f552121e4192c22a8bbf503a4d4db8dc3bbc",
++    "portable/tier1_windows/TOOL_FEEDBACK_PROTOCOL.json": "6f739d2e2568e019ed629266c8c6c3dd04827203139f384f1015ec750dac4679",
++    "portable/tier1_windows/__init__.py": "2f78c19df9c8d5d528658f1c68e1320248ab682c891efb852923d0383dd39d6a",
++    "portable/tier1_windows/allocations/team-50-15-35-v1/ACTIVATION.json": "ef0950100aba37c9409c5d46193c5b8fba320d799df8f17a9a99d6f63a845e4e",
++    "portable/tier1_windows/allocations/team-50-15-35-v1/worker-01.json": "a078e384e07bc20a2760e9404de875d80991a0cb1267091bddc1b753853edc5d",
++    "portable/tier1_windows/allocations/team-50-15-35-v1/worker-02.json": "53abec16774a8724b7753f70f7f55a018ce3c96268e0bb5adf9b1a17c28ffb7b",
++    "portable/tier1_windows/allocations/team-50-15-35-v1/worker-03.json": "672e32bc9893135c54f335947a4aa516f0e804a84504994cacb9b65b7057afed",
++    "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/OWNERSHIP.json": "cc66d6f8ec95e93dbf15c2ae2d64f74ab31e0ef2f3a64f8f069f195f90894596",
++    "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/PLAN.json": "610ef86b73d53570b71c30c84891e2fa292b1d864f98a4a37075e031ac14d8eb",
++    "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/README.md": "955af9cff5968c68978a0ced21658221e95393af9db9c423c2edb5ec242fff7c",
++    "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/TRANSFERS.json": "e8c59eef58c1c7297378a4add477b42eef37efd6d5098d3a57e2e8648c6259f5",
++    "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/worker-01.json": "219191f5f67b933ed3e0ca132cf74b84f756d02a04e26edd9f891385c702db22",
++    "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/worker-02.json": "21ffa9810fb18fc804e4715d546a9174a1bb8b021c0ed5071d7044f3db3c79ef",
++    "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/worker-03.json": "74515b8cf9b8e8cd318d2998b0b4f3b51274e4725546de31623a09d5475d560c",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/ACTIVATION.json": "ec787157fa3f2f0ce40d308066ef6b2ac7e5a5b540597389c9914b36bcb8a6f0",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/OWNERSHIP.json": "abcd8efac57643e4c6cda2c5836fb2d1f1ae6cc2e7c689b0e44deffeec688bb3",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/PLAN.json": "247f69461252562c0e4c273c201f18f02e5d9761f634ce07044e7c2dbcc79a51",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/README.md": "055bc56d121c24e7094e2909f1d6d9b64176849959b191525bcb0d1922576d92",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/TRANSFERS.json": "c89018b53a31bfd98b7912eee3cb2b8a3db2d049bf2685982b40f79ee2fe3c91",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/worker-01.json": "7c168e0fc36565a480e22ace99d4d89e3972d6466723d95cc1241a319a8b793c",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/worker-02.json": "155a3428a5f25886eaf8fdc09b27c1d914446205a7ac1270353e8fac4fb7960c",
++    "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/worker-03.json": "7e5de854e26e9fe5524227fd9ba1edc63ae5d2ff256c35a22f80aa728987ef1a",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.292c0aa.json": "fa21ee702686fd12edbaf1767143a8c2341d9fa5e1e2796963ac7f3d9c11cbc4",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.4c62f55.json": "e4746d10181a7de35747ebc21391bb35466a38424abc254a10d97728d425f4fa",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.59b3775.json": "ebf76b524ffa85eba5450cead27c7d72eb5d99a2f4446315c40a2706ccc98539",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.62c7bd7.json": "9b2be48dca01f1d71c8201fd38b4f2287b04d6c511be113e5039743c6f9bf2d9",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.8a5421b.json": "0bb587f52e962b0441ed12b5088b7435412aa2df67d87b0c9a61ff0114bc44dc",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.982d414.json": "d28da0b3b573613a7227007ecf6f2ce770f76531d0cf71f3c49a590f3ba20a3a",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.9d33ed5.json": "f0b30286211594a4d93211e1bb1d00155cc9acb5954adb5174db5935c625aec2",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.b94bb14.json": "2d0e77442660d3621702c30ff5bfe5da31c6e79ffb04a077cebc0ccf69870bf2",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.caf399b.json": "d965fe6b9f0600ef8d1acf898144c1c913bacea6c78b08e3a44be69431dd78a4",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.degraded-recovery-v23.json": "310cc5e54fa0db1f9a03fa92275632c8f8680b5d677ab2a0f2a466fc43d9e70b",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.degraded-review-v24.json": "a6a24a8fb6a23b579fdb2fc909231fe46209c8cd6d2f357d1148c33f54aadbd6",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.degraded400-v22.json": "0cf40b81e1afee4fa72cfd13a7de558bfd84e211f4e9f3a97f994bda94da1c0f",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.e6c0856.json": "558948bb51525a425c2c7c56341cc3b49d99e10647d810c3625823d98ef274e8",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-client-path-v2.json": "b5e8f1a7f1de7a4f4551932f31719da2497b0815544cf7f23f84a219da4192c5",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-crash60-v17.json": "f17b2b10225f6f45c6133927cd250f971857281257335323014c2304ad88070b",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-empty-v14.json": "a71ed2f46ec3f0c880dec08f96afba9010dbd07218f675d418f183349e6e0a7d",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-feedback-v13.json": "277e80c7bc5ac7840f0d247ff2f33699960d2f49c283e936688e4d528f63e577",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-http404-v8.json": "48910ec52d376ebc1efba3ca1bebcd2aefbd6f4fe2fb2a64670ad4c0df6519f5",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-integrated-v3.json": "8304b6149024ec250d67fb5b2c2453309cd4b9af7fa4d236bc94a7ce29993d76",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-launch-v5.json": "fbf5de571f7d5e2ee73537360fff5c74f0d0227cb8584c161bdc894e4a2df914",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-milestones18-v7.json": "39be0227b53ff684cdc9e4fdd812498e99955ac1540a3b8a44a809b862ab529a",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-muse240-v11.json": "ecbae4a613dfb4ff88c718a417df3cb319710ee77d1ef58fbfaab56ac86601aa",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-onehour-v10.json": "ddd6560b495e0a3849a012f87d8455acd7d6da7c54d2949eee83bb0ea67e2bd7",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-pause15-v9.json": "82d0bb0662e2834b0b06d53540233769ba8a6fbf826ee1a36ea1a41de4982748",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-restart-v16.json": "4ebe5457221777596309d85217731f46e1a6b67dd1f818afbd28ede405945c4a",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-retention-v15.json": "023213031640a5eb6d2af92af852788b7898a9df9e53c0d24102f69d2a72384b",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-reviewed-recovery-v4.json": "b8c8b1a5ee9570ef5f62e29a4851ec96ae71fd17229a0aaaed3d84049d46bc4a",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-stream4-v12.json": "1d93d5d9eb71b5062fef4da7bfc591a81494dc35a5da882d039860217916511a",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-turn18-v6.json": "b99760979419e99b3ed03d559bc390528621ce89d6852ff985b270c9f6b30675",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza176-v28.json": "42858a6a96f7bc94756e30c8bca8ef2c8af367da7c9a26c00ef401e5e3efa9ea",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza211-v18.json": "c80cf088334372690068f6a192558bb0c2610b6542541e16d895fc6dbf6aeba5",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.qualification-retry-v25.json": "7f5274fb09780b3b3cc54db768a1607cc2b9a684dc589d4cdfc39c5a646f3495",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.shared-tail-v26.json": "dee00e5a081890b3ea045d61268de5dc36f89305781b29b39cc11526673de4d9",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.shared-tail-v27.json": "d2a77f5d85c6204394fe85cbd572faaceaf82c500ea8541be1215ff2c9adf2ba",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.super053-startup-v21.json": "0af159eb3401ee72eb14504eae4aaebd2b2619ff1d9479e8794711c6b1f9b1ef",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.super053-v19.json": "bb2929d89f2563fa4ec02e352dce44853bc9a9d51efd10349a0375a6dfd7eeae",
++    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.super053-waiver-v20.json": "e29724bb4f40133a259fa7d2b0d9999a666769e9e4c014ff229968662bbde1b7",
++    "portable/tier1_windows/assignments.py": "cf27837c63297c960e5150b2b7fabf907f2c00fb0f6d409cdebf13305d90986d",
++    "portable/tier1_windows/check.py": "a8eafc0ffc7bbdab9196df7faec0bfdf43415d92ff26fcd41908692dca1683d6",
++    "portable/tier1_windows/collect.py": "bd06cb66328fd55207f33825db5de25d2df6e084f6256f3cebb335c95ae11e22",
++    "portable/tier1_windows/common.py": "6b12a577da150a9d20d9282857e99fc0831e50823995ae94004dce56d80485b5",
++    "portable/tier1_windows/console.py": "7198421aaab2147b8fdae1d8e459170690b0a4d5c6f3e4aefcb8abe38687b815",
++    "portable/tier1_windows/download.py": "73aa78b7b8136ece0c004a2826417c8d4f4f1a0bfabd67a74af6135946f791c6",
++    "portable/tier1_windows/equal_tail_worker01.py": "14adcee21d2afa7de4ae9bbbabab22da8f0ac2a4bd1bf69205838dc33a1eeece",
++    "portable/tier1_windows/equal_tail_worker03.py": "a7f77b4b8c12a6071ef2654ad948fd74f272c3f0f8bce8e0de49135e8e7b0e0d",
++    "portable/tier1_windows/feedback_view.py": "bb4c044e8f415171f2dd52eb64c3969e04bc8c6929a48b9e9a30bed6f03e8193",
++    "portable/tier1_windows/hamza176.py": "c166b8aeb2fe3da9f162a186707339e46f2c218620d3da4eb256e54cdede4d9d",
++    "portable/tier1_windows/hamza211.py": "d76ae902d075d8f66869f21474c282861e097b28cd3b3c107f1105cc46241255",
++    "portable/tier1_windows/heartbeat_diagnostic.py": "5a280997f922fdfc3d97165631b6353f0e65cf8ab809e05b33b7c3be6f06d4df",
++    "portable/tier1_windows/milestones.py": "5415236b4612d7b4e27ee7a024d536f0d234253a5e42ad6c3cd42e0df23f99d5",
++    "portable/tier1_windows/model_scope.py": "2a40a0e7d449534775076868a0ae415102115586c7908db8af7fb9f14d111ec2",
++    "portable/tier1_windows/nonmuse_tail176.py": "2aeddb3e4100a367df9448a02590632b07c3381625e62c0eac699aa4a85dc7d1",
++    "portable/tier1_windows/package.py": "bfa5ec83159a04175a7c264dc80f4911b0b53251247f4a1415664a62a3d527af",
++    "portable/tier1_windows/pause_runtime.py": "e38d1f5f8a63143d5efe646462d5073495aeec68c55ebe7f94090526df837205",
++    "portable/tier1_windows/pause_state.py": "08f0ff8b4a1d33fe8a3e69b5bb53d875f6daecfa75ddfcf5b54ab9ca77f4dcb0",
++    "portable/tier1_windows/provider_function_unavailable.py": "b056940616ea28b24a736ad8ced19c9f2f6c55eaecf945d06e6bd3b63bc62cad",
++    "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
++    "portable/tier1_windows/qualify.py": "c9031e4896638e82b8633940cd39323a621e01bfc4cdf90ba1c9e52e98400f04",
++    "portable/tier1_windows/recovery.py": "610d1bcbe675fbb2fa6301aea4902bef218f018206a43265fea9d8478f263b63",
++    "portable/tier1_windows/recovery_crash60.py": "dae32916f7763dbd726efb2636b692a0654b085c9ea2c0c25da0707f7af91183",
++    "portable/tier1_windows/recovery_degraded400.py": "0580649dd7e443fc4a15e892c70b76b93ced755aef5ad0c1b26a96061cc47bea",
++    "portable/tier1_windows/recovery_empty.py": "88172a84ddf225f2ce1710824bdb93ae7df400f91e35b07b3561822203f018c0",
++    "portable/tier1_windows/recovery_feedback.py": "8f51a08fb78d4263bca0114f01b51eaaf679daa02e30b189f88c32e18584b5d8",
++    "portable/tier1_windows/recovery_http404.py": "94551adb2d7465173b1b95596979661cbbbebdc2e1a90611d174bb76951a2991",
++    "portable/tier1_windows/recovery_runtime.py": "005e9cf5c7f031792c51601aa504cf426983d5a6750bbbb5809e6446519e00bb",
++    "portable/tier1_windows/recovery_super053.py": "0f8efa1feabc95acf5c3d94fa564ad424939935ddb5234748053ed40d3d154e4",
++    "portable/tier1_windows/recovery_tail176.py": "aa91f7e32005b64ea4ed6433e58c162b9c10137f331fe17c248b9b1ddc45e495",
++    "portable/tier1_windows/recovery_tail176_scoped.py": "73648f6ab488dfab70829bd3be7631e8a6201a3ec332c7f081f214d27b0f6138",
++    "portable/tier1_windows/relocation_check.py": "6d4e451b0e5b58223a531c5a544dffb56c162b80c06fd57bbb0e9879d0564b10",
++    "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
++    "portable/tier1_windows/restart_reviewed.py": "92a70ea996a3fadfde150e3334b4474d86b989a397e369dcd3b9712e43a4befd",
++    "portable/tier1_windows/retained_foreign.py": "c57eda9a7ae419b8bccd8a806dd19d3ac960b93f1fd9f22fbd3e0b3f644c1dd2",
++    "portable/tier1_windows/retry_client.py": "3c38ad24e5e0e067a409984094a89b4e024619f84a2d29c4e999aa5055c1d716",
++    "portable/tier1_windows/reuse_qualification_super053.py": "78e1465051f97c3338c337a41104eff1ba9bf872b03587a78c1ffd99e370ad7f",
++    "portable/tier1_windows/reuse_verified_gates.py": "30df4f592f408e2cda842fc691305c1201c5a98c99bd4131e732186ea58252ec",
++    "portable/tier1_windows/reviewed_deferred_stop.py": "9da2c874115dc7519c39081820ab8859daf600d3aa6cf7018d086110222f2130",
++    "portable/tier1_windows/reviewed_dns.py": "a5c4b93fb922059d3bf500b9566c24c4caa2d189bfdd7946d689d15983041575",
++    "portable/tier1_windows/reviewed_equal_stop.py": "7eeef2c0d72f8c54608b2959fe4c5241df834e3780c356e984a40bc22d348c6d",
++    "portable/tier1_windows/reviewed_force_stop.py": "006ec3e43f0b3b37f979f0d16f56b8a36511e0c60023b967b9f2992859b0ae83",
++    "portable/tier1_windows/reviewed_interrupt.py": "badfa6b76ad531564b4e27a2778ea327f68d5e3bab5edfdca725d5c7d95684ef",
++    "portable/tier1_windows/reviewed_mistral_stream.py": "52d05c307e474c2c14dfa99779dae5af31929731c471a088d7432594f2943ea9",
++    "portable/tier1_windows/reviewed_muse16_stop.py": "ecaf1e84d7cddd6dea83827c87b7d9db0d01fc0a8f38d489247014ce09383c21",
++    "portable/tier1_windows/reviewed_reboot.py": "fd59b9511cc3e925c7314436af53b41939ab492622f3c28e5f6f8ed6c8024605",
++    "portable/tier1_windows/reviewed_reboot2.py": "6dc93c4f3e3dc02efdafc974321ae97e04275a4809f41e41b3b192c764e4cc65",
++    "portable/tier1_windows/reviewed_request23.py": "8e9b43eb9bdc34a534303d32d88ea7d31e70700aad46a3a5917a3ce5988acd9c",
++    "portable/tier1_windows/reviewed_shutdown.py": "4a6cf12da841f1e7c6eea085ad8dc4375fce9dd74c49fc139ad9e751ce78d8a4",
++    "portable/tier1_windows/reviewed_super_startup.py": "0cf29d2ee9037b1807d409b260fafb1b47bc3c3090ec294d8b3a1192c277790a",
++    "portable/tier1_windows/runner.py": "b4291fdf8aeab7f7e848fb8c565c259812160d6615cf3d4fdd98a6e875458934",
++    "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
++    "portable/tier1_windows/team_allocation.py": "7e75136524abf2a333c6a586de866e37e7a79778ecf25d5d972d5675f85b67fe",
++    "portable/tier1_windows/team_worker.py": "caadc71a7c848e1d4f16ea38b17d42ae7e3a58e9616c7e5417df21e216320085",
++    "portable/tier1_windows/transport_trace.py": "3f72c738766db72b868ddb30df4dca6296872d65b684a6533b9246ae77ec4b08",
++    "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
++    "portable/tier1_windows/workspace_transfer.py": "ea62a94c54e1ed9961f9698ddc9f121b811fabe942cf7c03953b649d933d74ed",
++    "scripts/adopt_team_allocation.py": "9b2dbbc0e4db35411ccf892e3756d81b65b791807c3e19081d21c469f329e636",
++    "scripts/qualify_tier1_windows.ps1": "10592005293c88b55ba862814ab436b450655f7a6195fce685d4feb238bcc408",
++    "scripts/resume_hamza211.ps1": "d5feea32e33ab7a98a605eb4c41e58e5968a1f6f7bdadbf0a98a37634bc348c3",
++    "scripts/resume_tier1_windows_empty.ps1": "6c067996ae3b53ff23dd18b9054a160643b9297a628edac1a734d026079ab3e1",
++    "scripts/resume_tier1_windows_feedback.ps1": "76067f433007bf33cc691ce878ed9fa7f183fc0143c91d5a9d6a3af1c5dfc41c",
++    "scripts/resume_tier1_windows_http404.ps1": "9cb65bec8df18b5021f992599632c48f78d5847a904dce9bb087e965afba4f33",
++    "scripts/resume_tier1_windows_reviewed.ps1": "aac671ea0f82816ceacc3530934a829ec85bae8b012b57ca2546ff9ea100fbb3",
++    "scripts/resume_worker02_nonmuse12.ps1": "edc9b2e04e294d5d5a8ebe7652a182d912071cc7f4d921d73f46e3c78e12c8d2",
++    "scripts/resume_worker02_tail176.ps1": "ad8625f8b643d987aaf831ac46d3665dad4286adf30ead0dd5e91e95bd624b8b",
++    "scripts/run_tier1_team_window.ps1": "332cf35c8aeacf2a15131d78ced2a3777be77be451f3c561f7cde82a5b15706f",
++    "scripts/run_tier1_windows.ps1": "3a0ef767e3f549bd186ee2803b706dcb9c1bf1cfc2d96d4a3a2785b78dbad443",
++    "scripts/setup_tier1_windows.ps1": "c0091a44a31d1df0cbec6a2dcb662f44cebe1ecdb0585c5935fcb14d1a68d32e",
++    "scripts/team_allocation_progress.py": "163816467bdc6e73c322104f5c7d2230d806356f7d47018585edba458ae01069",
++    "scripts/team_worker_entry.py": "ca345811a4d2770142cc6390e9c8946196b214fded4cd3064adfe18dc283b9d4",
++    "tests/test_degraded_function400.py": "15a83f23510394984d62a1194fde9bd957562d5419faa541f58895b16b411ad8",
++    "tests/test_hamza176_adoption.py": "277a14bda01e42ce2f6396122a6d091dac477c2b9a6cd61b32e43d55ad6d2d66",
++    "tests/test_qualification_retry.py": "b41e9a939aa8376a7bc1d15db4c9e1180c2bc1de7d3bc468315e229e440632e2",
++    "tests/test_worker02_nonmuse_scope.py": "a4c825fba66dd7665d2ce49f4117413df171968344c546ffb9299e4931091757",
++    "tests/test_worker02_tail_order.py": "86d5b9d1d306f65312c24d1c02cbb9c75ac1053871bce5240aac153458d64e90",
++    "tools/route_screen/qualify_tier1_defer.py": "37f076a328919d9575818c2aa983de85c6cbcbc1f287f0978795815f21f65fe4",
++    "tools/route_screen/tier1_emh_handoff_assigned_run.py": "13efd378b2fecb0c56a829bd036b7321ec75ee886b50f4a21e8fa32aaaccdf82"
++  },
++  "compatible_pause_bindings": [
++    "ab1edd9ed9729e15244a933d752d60df7c88fa5341f942e2bdadd2bce0ed3bb8",
++    "52754d9da1b3773eefd7591fb7d020d1fd11d6f7b7a88575aaa530fa5fff1a80"
++  ],
++  "defer_policy": "4 exhausted recognized transient attempts=>verified state deferred_infrastructure;retry only nextwindow;all prior budgets retained",
++  "degraded_function400_retry": {
++    "accounting": "All attempts,reported usage,unknown reservations and waiting remain charged to original allowances",
++    "archived_parent_raw_sha256": "0af159eb3401ee72eb14504eae4aaebd2b2619ff1d9479e8794711c6b1f9b1ef",
++    "episodes_launched": false,
++    "exhausted": "Existing verified full-state deferred_infrastructure path;unverifiable state still halts",
++    "future_launch": "Not authorized by installation;currentinfraNA requires separately reviewed continuation;old one-window waiver is consumed and not migrated for launch",
++    "generic400_retry": false,
++    "max_attempts_per_turn": 4,
++    "one_key_waits": [
++      60,
++      60,
++      120
++    ],
++    "original_failed_episode": "cda76d738faea989",
++    "original_result_and_ledger_status_retained": true,
++    "parser_prompts_models_context_generation_turn_token_and_wall_caps_changed": false,
++    "partial_content_execution_allowed": false,
++    "prior_attempt_offsets_retained": true,
++    "prior_consumed_recovery_claims_untouched": true,
++    "qualification_probes_run": false,
++    "recognition": "HTTP400 with validation.detail exactly Function id '<UUID>': DEGRADED function cannot be invoked",
++    "scope": "CurrentHamza portable client;all three unchanged finalroster models",
++    "superseded_by": "v26 shared immediate provider-degraded deferral/cooldown; no immediate repeated invocation of explicitly degraded deployment",
++    "two_distinct_key_order": "primary/backup/primary/backup",
++    "two_key_waits": [
++      30,
++      60,
++      120
++    ],
++    "user_approved": true,
++    "version": "nim-degraded-function400-retry-v1"
++  },
++  "empty_assistant_policy": "Wire-only omission of empty text-only assistant immediately before existing format repair;original checkpoint/response/usage retained;no placeholder/reasoning substitution;all limits unchanged",
++  "first_output_seconds": {
++    "mistral": 180,
++    "muse": 240,
++    "super": 180
++  },
++  "generation_token_limit": 8192,
++  "hamza211_activation_override": {
++    "assignment_sha256": "c3ae1b347886a3c17be5d94a54dedb349626a51c5ad746ad1bb8d6176e490819",
++    "configuration_changed": false,
++    "coordinated_peer_activation_verified": false,
++    "episode_budgets_changed": false,
++    "historical_recoveries": "Consumed one-shot plans stay consumed and bound to their original source;no resealing/replay",
++    "incoming": 76,
++    "parent_amendment_path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-crash60-v17.json",
++    "parent_amendment_raw_sha256": "aa05e50dcc89b832676968ce644c68c6a5924c1732667f374ccbc4271c6478f8",
++    "preserved_completed": 135,
++    "qualification_required": "Fresh VM/full-state and streaming forv18;all old receipts preserved;no waiver",
++    "qualification_waived": false,
++    "receipt": "data/team-allocation-local/hamza211-user-override-v1/ACTIVATION_OVERRIDE.json",
++    "retained_foreign_policy": "Exact4worker03records preserved;no dispatch;135priorcompleted entries and all original evidence immutable",
++    "total": 211,
++    "user_authorization": "Override this activation receipt and make the start available for the new eps",
++    "version": "hamza211-user-activation-override-v1",
++    "worker": "worker-02"
++  },
++  "host_local176_adoption": {
++    "allocation_id": "team-host-local-tail-402-176-322-v3",
++    "assignment_sha256": "3206ce0989fc233e315d352e983aec3a20625ce7f8f4e8c807ce5687a9c1c0c8",
++    "completed139_and_all900_cells_preserved": true,
++    "exact36_untouched_released": true,
++    "matching_vm_and_streaming_qualification_required": true,
++    "no_qualification_waiver": true,
++    "no_study_limit_prompt_model_or_timeout_changes": true,
++    "nondeferred_nonmuse_then_deferred_nonmuse_then_muse": true,
++    "original_211_queue_retired": true,
++    "parent_raw_sha256": "d2a77f5d85c6204394fe85cbd572faaceaf82c500ea8541be1215ff2c9adf2ba",
++    "paused_super_returned_without_restart": true,
++    "peer_adoption_dispatch_gate": true,
++    "shared_ownership_commit": "65b911d4a9a6bfb4b4e2aff9f0bac536b4487154"
++  },
++  "http404_policy": "RetryHTTP404 withsameendpoint/model andoriginalmax4;no substitution or budgetreset",
++  "http500_policy": "Retry exact provider inference-connection internal-server-error only;sharedmax4;original budgets",
++  "instrumentation": "http-stage-timing-v1;grouped DNS/TCP/TLS,upload,header wait;no payload/headers/secrets logged",
++  "max_stream_response_bytes": 4194304,
++  "original_code_sha256": {
++    "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
++    "portable/tier1_windows/__init__.py": "2f78c19df9c8d5d528658f1c68e1320248ab682c891efb852923d0383dd39d6a",
++    "portable/tier1_windows/assignments.py": "cf27837c63297c960e5150b2b7fabf907f2c00fb0f6d409cdebf13305d90986d",
++    "portable/tier1_windows/check.py": "c24663d82b232ba9d8cdf0cce41128f9e9ad68dbae0194ed6013e7382afd1bb9",
++    "portable/tier1_windows/collect.py": "bd06cb66328fd55207f33825db5de25d2df6e084f6256f3cebb335c95ae11e22",
++    "portable/tier1_windows/common.py": "cb56697b6acf2bf07aa43ab87b13fcfbcc130ae0f42ad97d821a761420b526e8",
++    "portable/tier1_windows/download.py": "73aa78b7b8136ece0c004a2826417c8d4f4f1a0bfabd67a74af6135946f791c6",
++    "portable/tier1_windows/package.py": "bfa5ec83159a04175a7c264dc80f4911b0b53251247f4a1415664a62a3d527af",
++    "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
++    "portable/tier1_windows/qualify.py": "b002461ae193080c92dcc8d5bed663bbd4c0ffa06ab5a50cb97f9f718cd871e7",
++    "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
++    "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
++    "portable/tier1_windows/runner.py": "6b80f89c99ac536d973298c5258fcc9c4fb2f5e28a516530b6e8fca382eb4682",
++    "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
++    "scripts/qualify_tier1_windows.ps1": "e013759986b42a786dfbd9c01f862d483075490dfbee18465a14a4a179c68bc5",
++    "scripts/run_tier1_windows.ps1": "854288d21484e6952fa28fe60faee5f866a29b730a7b010b407e63562b6094c9",
++    "scripts/setup_tier1_windows.ps1": "e933e44f95e28afbf3ac244ac77f4fba9734d7fec581be311315447514e339f5"
++  },
++  "pause_policy": "full-state-turn-boundary-v1;15min softcutoff;finish in-flight turn and verified snapshot;retain episode budgets;max11730s emergency finalization grace;requires realVMpausegate",
++  "policy": "max4;two keys P/B/P/B after30/60/120s;one key after60/60/120s;existing transient classes only;original budgets retained",
++  "provenance": {
++    "additional_shared_commits": [
++      "dea4aecd1bd8aaf9144483ad1fc5739ba671fdb8"
++    ],
++    "base_commit": "b94bb14f6791698ce17a19bd28e00ffdaedd2766",
++    "correction": "Integrate shared explicit premature-stream retry with Hamza verified-helper construction and separately reviewed local checkpoint recovery.",
++    "crash60_parent_amendment_sha256": "0616abdc0113a630c5ce0f5ea6fd15aa79df3f21075ab750582c3b02d9c723b4",
++    "hamza_only_scope": "worker-02 only; Immad runner and qualification unchanged; shared adoption requires a separate future decision",
++    "integration": "Shared empty-assistant wire wrapper composed with private verified archive loader and Hamza-only feedback opt-in; generic500 remains fail-closed",
++    "integration_base_commit": "e6c0856c74814fa0c3ca85b28dc341a452ced2d3",
++    "latest_recovery": "New sealed Super checkpoint8 continuation;16turns;restore only exact saved solve.py in fresh guest;no replay;sourceNA retained.",
++    "local_code_sha256": {
++      "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
++      "portable/tier1_windows/__init__.py": "2f78c19df9c8d5d528658f1c68e1320248ab682c891efb852923d0383dd39d6a",
++      "portable/tier1_windows/amendments/SOURCE_AMENDMENT.b94bb14.json": "2d0e77442660d3621702c30ff5bfe5da31c6e79ffb04a077cebc0ccf69870bf2",
++      "portable/tier1_windows/assignments.py": "cf27837c63297c960e5150b2b7fabf907f2c00fb0f6d409cdebf13305d90986d",
++      "portable/tier1_windows/check.py": "a8eafc0ffc7bbdab9196df7faec0bfdf43415d92ff26fcd41908692dca1683d6",
++      "portable/tier1_windows/collect.py": "bd06cb66328fd55207f33825db5de25d2df6e084f6256f3cebb335c95ae11e22",
++      "portable/tier1_windows/common.py": "9689b0d48aefa070bf58fb9687d15b63c0e1a5fbc28415c20e8364479d98f7ef",
++      "portable/tier1_windows/download.py": "73aa78b7b8136ece0c004a2826417c8d4f4f1a0bfabd67a74af6135946f791c6",
++      "portable/tier1_windows/package.py": "bfa5ec83159a04175a7c264dc80f4911b0b53251247f4a1415664a62a3d527af",
++      "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
++      "portable/tier1_windows/qualify.py": "7da1999eb6483ac12f4bbfe39f9118d4f70efed91478ee7a2ed3c7e8ddcace3b",
++      "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
++      "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
++      "portable/tier1_windows/retry_client.py": "61ec06f4eec0ea847102db77f53aadcfafea873b2ceea91912a524d15f5f323e",
++      "portable/tier1_windows/runner.py": "8e3c0fabbc614a259397442d8528fa16995eb36c16e487efc79697755e263cc5",
++      "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
++      "scripts/qualify_tier1_windows.ps1": "10592005293c88b55ba862814ab436b450655f7a6195fce685d4feb238bcc408",
++      "scripts/run_tier1_windows.ps1": "ef5f1187168c07c91dccb8cc05b19b6fb7ecbdd0be93dff17dd1aadbba712b40",
++      "scripts/setup_tier1_windows.ps1": "c0091a44a31d1df0cbec6a2dcb662f44cebe1ecdb0585c5935fcb14d1a68d32e"
++    },
++    "local_decision_namespace": "SharedD-227..230 andF-274..275 retained;unpublishedHamzaD-227..241=>D-231..245,F-274..281=>F-276..283;exact premerge originals retained.",
++    "merged_parent_amendments": [
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.caf399b.json",
++        "role": "upstream-empty-response-v2",
++        "sha256": "d965fe6b9f0600ef8d1acf898144c1c913bacea6c78b08e3a44be69431dd78a4",
++        "version": "portable-source-amendment-empty-response-v2"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-client-path-v2.json",
++        "role": "local-client-path-v2",
++        "sha256": "9709b37cefe4bce59a129579ac0d107939bd50a7b826499f483c8bdcf2049f22",
++        "version": "portable-source-amendment-502-optional-backup-path-v2"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.292c0aa.json",
++        "role": "shared-premature-stream-v3",
++        "sha256": "fa21ee702686fd12edbaf1767143a8c2341d9fa5e1e2796963ac7f3d9c11cbc4",
++        "version": "portable-source-amendment-premature-stream-v3"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-integrated-v3.json",
++        "role": "hamza-integrated-client-path-v3",
++        "sha256": "83e1811e1a103564d8124140e0c13f28af6952169a8cb67207561efc9dca227f",
++        "version": "portable-source-amendment-empty-response-client-path-v3"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-reviewed-recovery-v4.json",
++        "role": "hamza-reviewed-recovery-v4-before-launch-fix",
++        "sha256": "8d473b65cd993d2d75d916855c28e366e4baa6ef77621e92ff4d339681e0e5ac",
++        "version": "portable-source-amendment-premature-stream-hamza-recovery-v4"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-launch-v5.json",
++        "role": "hamza-turn3-recovery-v5",
++        "sha256": "45a9e7fc3c1a9476977a754ee879dee0c913815028b621bbf66f04ffe2e5ccb0",
++        "version": "portable-source-amendment-premature-stream-hamza-launch-v5"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.62c7bd7.json",
++        "role": "shared-four-attempt-park600-console",
++        "sha256": "9b2be48dca01f1d71c8201fd38b4f2287b04d6c511be113e5039743c6f9bf2d9",
++        "version": "portable-source-amendment-park600-v6"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-turn18-v6.json",
++        "role": "hamza-unlaunched-turn18-v3",
++        "sha256": "326a5b2abb215ffda6e267258300ad2d7d0ae4e76c5aabaf54ae487f81431770",
++        "version": "portable-source-amendment-shared4-hamza-turn18-v6"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.9d33ed5.json",
++        "role": "shared-milestones18-backoff120-trace-scoped500",
++        "sha256": "f0b30286211594a4d93211e1bb1d00155cc9acb5954adb5174db5935c625aec2",
++        "version": "portable-source-amendment-backoff120-v7"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-milestones18-v7.json",
++        "role": "exact raw premerge parent",
++        "sha256": "cba6c4ddaeae845b1c3259573ef644a5af08d79f2bb7da8dc04d55d106075dc5",
++        "version": "portable-source-amendment-milestones18-hamza-v7"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.8a5421b.json",
++        "role": "exact raw premerge parent",
++        "sha256": "0bb587f52e962b0441ed12b5088b7435412aa2df67d87b0c9a61ff0114bc44dc",
++        "version": "portable-source-amendment-backoff120-v7"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-http404-v8.json",
++        "role": "exact raw pre-pause parent",
++        "sha256": "a26b920033c080c0aa7971d26c9236ff7d4aaf383c3ca1399de13a10bac4869d",
++        "version": "portable-source-amendment-http404-order-hamza-v8"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.982d414.json",
++        "role": "exact raw pre-pause parent",
++        "sha256": "d28da0b3b573613a7227007ecf6f2ce770f76531d0cf71f3c49a590f3ba20a3a",
++        "version": "portable-source-amendment-pause15-v8"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-pause15-v9.json",
++        "role": "exact raw pre-one-hour parent",
++        "sha256": "8e04779e61811a76816e80ca2d16b069dbd33b12ed723c2e6bd575ace9f2ddf3",
++        "version": "portable-source-amendment-pause15-hamza-v9"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-onehour-v10.json",
++        "role": "exact raw premerge parent",
++        "sha256": "9b3ef4ce1238d634016a27b0fce2c7f8dc83c2609e1a36a711b2aa6d9a2afae6",
++        "version": "portable-source-amendment-pause15-onehour-hamza-v10"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.4c62f55.json",
++        "role": "exact raw premerge parent",
++        "sha256": "e4746d10181a7de35747ebc21391bb35466a38424abc254a10d97728d425f4fa",
++        "version": "portable-source-amendment-muse240-defer-v9"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-muse240-v11.json",
++        "role": "exact raw parent before stream4 integration",
++        "sha256": "b774bc34c9de6386d7b18b076bc1ac14c3c71b104bb8ece52969927a61efb02e",
++        "version": "portable-source-amendment-muse240-defer-hamza-v11"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.e6c0856.json",
++        "role": "exact raw parent before stream4 integration",
++        "sha256": "558948bb51525a425c2c7c56341cc3b49d99e10647d810c3625823d98ef274e8",
++        "version": "portable-source-amendment-stream4mib-v10"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-stream4-v12.json",
++        "role": "exact raw parent before Hamza-only feedback amendment",
++        "sha256": "f0ae31f29d69e81d03d159616db49455ccccd35e9c61b44b534dfac2c735fd83",
++        "version": "portable-source-amendment-stream4mib-hamza-v12"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-feedback-v13.json",
++        "role": "exact raw Hamza v13 from preserved failed-run source",
++        "sha256": "8d459598e3e25bb2117286202e307970308a489e142ac192e57ceba5903ab7fd",
++        "version": "portable-source-amendment-token-feedback-hamza-v13"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.59b3775.json",
++        "role": "exact upstream repository blob at59b3775",
++        "sha256": "ebf76b524ffa85eba5450cead27c7d72eb5d99a2f4446315c40a2706ccc98539",
++        "version": "portable-source-amendment-empty-repair-v11"
++      },
++      {
++        "path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza-empty-v14.json",
++        "role": "exact raw Hamza v14 before approved retained-foreign adoption",
++        "sha256": "46937c686e56ba8f7fa360bb4eb75de66fcc2ebafe7e98f5c554aa616a372f68",
++        "version": "portable-source-amendment-empty-repair-hamza-v14"
++      }
++    ],
++    "milestone_compatibility": "Shared D-219: preserve worker-02 first20 prefix/order, skip completions, alternate E/M/H blocks within unchanged nested membership; reviewed held episode first.",
++    "model_facing_feedback_policy_changed": true,
++    "one_hour_window": "Only ordinary portable CLI/PowerShell lower bounds change. Existing15min soft cutoff, finishing in-flight turn/full-state save and original episode caps remain; historical one-shot launchers unchanged.",
++    "ordinary_window_range_hours": [
++      1,
++      18
++    ],
++    "parent_amendment_path": "portable/tier1_windows/amendments/SOURCE_AMENDMENT.b94bb14.json",
++    "parent_amendment_sha256": "b62704e43cbdffc72916df69b1c59548649c5e5fbcc99e61cedba449e7f8c664",
++    "parent_empty_repair_upstream_version": "portable-source-amendment-empty-repair-v11",
++    "previous_code_sha256": {
++      "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
++      "portable/tier1_windows/__init__.py": "2f78c19df9c8d5d528658f1c68e1320248ab682c891efb852923d0383dd39d6a",
++      "portable/tier1_windows/assignments.py": "cf27837c63297c960e5150b2b7fabf907f2c00fb0f6d409cdebf13305d90986d",
++      "portable/tier1_windows/check.py": "c24663d82b232ba9d8cdf0cce41128f9e9ad68dbae0194ed6013e7382afd1bb9",
++      "portable/tier1_windows/collect.py": "bd06cb66328fd55207f33825db5de25d2df6e084f6256f3cebb335c95ae11e22",
++      "portable/tier1_windows/common.py": "9689b0d48aefa070bf58fb9687d15b63c0e1a5fbc28415c20e8364479d98f7ef",
++      "portable/tier1_windows/download.py": "73aa78b7b8136ece0c004a2826417c8d4f4f1a0bfabd67a74af6135946f791c6",
++      "portable/tier1_windows/package.py": "bfa5ec83159a04175a7c264dc80f4911b0b53251247f4a1415664a62a3d527af",
++      "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
++      "portable/tier1_windows/qualify.py": "7da1999eb6483ac12f4bbfe39f9118d4f70efed91478ee7a2ed3c7e8ddcace3b",
++      "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
++      "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
++      "portable/tier1_windows/retry_client.py": "844092e61e2b4a4079d488ab6e9329519c3c3bbf46a9d72174167e1a397819d3",
++      "portable/tier1_windows/runner.py": "8e3c0fabbc614a259397442d8528fa16995eb36c16e487efc79697755e263cc5",
++      "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
++      "scripts/qualify_tier1_windows.ps1": "10592005293c88b55ba862814ab436b450655f7a6195fce685d4feb238bcc408",
++      "scripts/run_tier1_windows.ps1": "ef5f1187168c07c91dccb8cc05b19b6fb7ecbdd0be93dff17dd1aadbba712b40",
++      "scripts/setup_tier1_windows.ps1": "c0091a44a31d1df0cbec6a2dcb662f44cebe1ecdb0585c5935fcb14d1a68d32e"
++    },
++    "previous_integration_base_commit": "4c62f554067c693b45a111f6d5675e535e5d7609",
++    "protocol_amendment": "D-248;user-approved Hamza-only token-aware model-facing tool-output view;not outcome-neutral repair;stratify changed information exposure",
++    "qualification_fixture_changed": false,
++    "qualification_required": "Fresh Hamza VM/full-state and all-model streaming qualification for v15;no reuse waiver;only registered135 IDs dispatch",
++    "qualified_runtime_archive_changed": false,
++    "qualified_runtime_sha256": "b9958f0462a42407e4f0878ed772eab23261959fff90ef919e0a9446fcca3214",
++    "qualified_source_member": "inputs/tools/route_screen/step5_stream_client.py",
++    "qualified_source_sha256": "4927d636bec4aea5c92214b82bdabcd3fad689a2942158bebb7ed1cb78eb9ef5",
++    "recovery_empty": "New one-shot Super turn20 plan: 37completed preserved,4turns remain,1failed turn21attempt counts,at most3more;generic500 remains unclassified/fail-closed;no new retry cycle",
++    "recovery_launch_fix": "Retain verified Windows supervisor identity and one-shot claims; new unlaunched v4 seals link v3 without consuming or rearming it.",
++    "release_asset_archives_changed": false,
++    "repository_and_archive_source_match": "Byte-identical after CRLF-to-LF normalization only",
++    "repository_source_git_blob_sha256": "482d98e795973586f2a42169bd7b828cc6b253e8862d4550bc2db695e9279f71",
++    "repository_source_path": "tools/route_screen/step5_stream_client.py",
++    "reviewed_restart_parent_sha256": "4b9911f4db1be4d17d9463d27212c7298dcb440b8fccb10db9c1985812cd1002",
++    "reviewed_retry_offset": "Use shared reviewed_prior_turn_attempts=2 on turn19; only slots3/4 remain; apply30/60/120 two-key or60/60/120 one-key waits; no new cycle or allowance.",
++    "scientific_configuration_changed": false,
++    "shared_empty_repair_commit": "59b37750b015f76386c8189d3200634c50808f9d",
++    "shared_pause_commit": "982d414",
++    "shared_policy_decisions": [
++      "D-224",
++      "D-225",
++      "D-226"
++    ],
++    "shared_restore_timer_commit": "e6c0856",
++    "shared_stream_policy_commit": "0d748cc",
++    "team_adoption": "User explicitly approved leave3completed+1paused worker03-owned records unchanged on Hamza;dispatch only activated135 IDs;retention seal and unchanged-evidence checks required",
++    "upstream_code_sha256": {
++      "portable/__init__.py": "b4e2410095c7e7672c065a66286544aa25ec05a4e249a4a1edaa50c6f5ef9baa",
++      "portable/tier1_windows/MILESTONES.json": "f8c19ce45dc7a12cd281e2a98962785e952a652c38822eb82565086a95581bb6",
++      "portable/tier1_windows/__init__.py": "2f78c19df9c8d5d528658f1c68e1320248ab682c891efb852923d0383dd39d6a",
++      "portable/tier1_windows/assignments.py": "cf27837c63297c960e5150b2b7fabf907f2c00fb0f6d409cdebf13305d90986d",
++      "portable/tier1_windows/check.py": "c24663d82b232ba9d8cdf0cce41128f9e9ad68dbae0194ed6013e7382afd1bb9",
++      "portable/tier1_windows/collect.py": "bd06cb66328fd55207f33825db5de25d2df6e084f6256f3cebb335c95ae11e22",
++      "portable/tier1_windows/common.py": "95d7c303a6cdb05a702c994d021dfbbc5772bf856417481fb598fe228fea3635",
++      "portable/tier1_windows/console.py": "7198421aaab2147b8fdae1d8e459170690b0a4d5c6f3e4aefcb8abe38687b815",
++      "portable/tier1_windows/download.py": "73aa78b7b8136ece0c004a2826417c8d4f4f1a0bfabd67a74af6135946f791c6",
++      "portable/tier1_windows/milestones.py": "5415236b4612d7b4e27ee7a024d536f0d234253a5e42ad6c3cd42e0df23f99d5",
++      "portable/tier1_windows/package.py": "bfa5ec83159a04175a7c264dc80f4911b0b53251247f4a1415664a62a3d527af",
++      "portable/tier1_windows/pause_runtime.py": "bd44bd4e1937a4241a7043db24b4b2adb71aa3dd70be574bd3df69811c07973f",
++      "portable/tier1_windows/pause_state.py": "06255aefb39effd8dd20634ddd1357a33123b8aaad85115af3fb4b42e6d2e564",
++      "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
++      "portable/tier1_windows/qualify.py": "f32b387271129f2e151d9ce2d0b7df60a4589cb698d0a02a585d257f0f4ac65e",
++      "portable/tier1_windows/relocation_check.py": "86ebc08fa37fb2e679c6996dac9ee17675a59318866ff3627d0ac42c7a1b5ec2",
++      "portable/tier1_windows/requirements.txt": "c972404a248d013de7c7207aff35abfaf3696a03ab9a9106b3ac4b76aacf7d4b",
++      "portable/tier1_windows/retry_client.py": "6575e3b5582fba5ddb4655ca58997ed6dfe75d065b5a7f707bf64c51e99ae334",
++      "portable/tier1_windows/runner.py": "25fbbfaf32e866094caf6f9479b1fa74add0cec58cd5737b97c852060f246168",
++      "portable/tier1_windows/setup.py": "946aef28ee53768833efa01353722c5d5b949952c6a4a73911df9c0d0a710e64",
++      "portable/tier1_windows/transport_trace.py": "3f72c738766db72b868ddb30df4dca6296872d65b684a6533b9246ae77ec4b08",
++      "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
++      "scripts/qualify_tier1_windows.ps1": "10592005293c88b55ba862814ab436b450655f7a6195fce685d4feb238bcc408",
++      "scripts/run_tier1_windows.ps1": "1f7f169628390fcbc2c7a0ed6277127aa00ef161090322cd91f33edd4f389c41",
++      "scripts/setup_tier1_windows.ps1": "c0091a44a31d1df0cbec6a2dcb662f44cebe1ecdb0585c5935fcb14d1a68d32e"
++    },
++    "upstream_integrated": "14bbbf9031fb2e62712e7d824003712d74942e3f"
++  },
++  "provider_function_unavailable": {
++    "account_and_key_redacted": true,
++    "body_capture_bounded_bytes": 16384,
++    "exact_structured_404_only": true,
++    "failed_attempt_unknown_reservation_preserved": true,
++    "generic404_retry_policy_unchanged": true,
++    "no_retry_or_key_fallback_for_exact_fault": true,
++    "save_defer_then_model_cooldown": true,
++    "timeouts_unchanged": true
++  },
++  "qualification_retry": {
++    "backoff_seconds": [
++      60,
++      60,
++      120
++    ],
++    "diagnostic_request_cap": "6*configured_key_count*4,max48",
++    "diagnostic_token_cap": 2000000,
++    "failed_attempt_evidence_retained": true,
++    "fresh_vm_and_streaming_required": true,
++    "limitations": "Bounded retries improve intermittent transport failures;persistent provider/network unavailability still fails qualification and prevents study launch",
++    "max_attempts_per_probe": 4,
++    "old_receipts_and_unlaunched_plans_unchanged": true,
++    "parent_raw_sha256": "a6a24a8fb6a23b579fdb2fc909231fe46209c8cd6d2f357d1148c33f54aadbd6",
++    "per_probe_total_seconds": 905,
++    "qualification_total_seconds": 3600,
++    "receipt_records_attempt_count_and_exact_six_successes_per_key": true,
++    "recognized_transient_classes_only": true,
++    "request_timeouts_unchanged": true,
++    "same_credential_only": true,
++    "semantic_probe_errors_retried": false,
++    "strict_probe_messages_and_acceptance_unchanged": true,
++    "study_budgets_changed": false,
++    "user_approved": true,
++    "version": "qualification-same-key-transient4-v1"
++  },
++  "qualification_reuse": {
++    "archived_parent_sha256": "bb2929d89f2563fa4ec02e352dce44853bc9a9d51efd10349a0375a6dfd7eeae",
++    "fresh_qualification_waived": true,
++    "historical_stream_source_version": "v18",
++    "historical_vm_source_version": "v19",
++    "new_serving_pass_claimed": false,
++    "requires_analysis_review": true,
++    "scientific_limits_prompts_adapter_and_vm_execution_unchanged": true,
++    "scope": "One12hour Hamza211 window;reviewedcheckpoint23 then remaining exact ownedIDs",
++    "user_authorization": "I dont want qualification stop probing all3models with simple and history onbothkeys;skip qualification completely;start episodes andVMdirectly",
++    "user_authorized": true,
++    "version": "hamza-super053-user-qualification-waiver-v1"
++  },
++  "qualified_model_scope": {
++    "current_window_claims_held_Muse_recovery": false,
++    "enabled": [
++      "mistralai/mistral-large-4-1t-a52b",
++      "nvidia/nemotron-3.5-super-vl-120b-a12b"
++    ],
++    "final_dispatch_filter_required": true,
++    "full_three_model_pass": false,
++    "held_Muse_unfinished": 13,
++    "ownership": 176,
++    "parent_raw_sha256": "42858a6a96f7bc94756e30c8bca8ef2c8af367da7c9a26c00ef401e5e3efa9ea",
++    "qualifying_diagnostic_accounting_separate": true,
++    "scientific_settings_unchanged": true,
++    "strict_simple_history_on_both_keys": true,
++    "user_approved": true,
++    "version": "worker02-nonmuse-v1",
++    "vm_and_stream_scope_binding": true
++  },
++  "remote_disconnect_classification_completion": {
++    "explicitly_classified_remote_disconnected_after_four_attempts_defers": true,
++    "no_extra_attempts_or_budget_reset": true,
++    "old_unlaunched_v4_seal_preserved": true,
++    "parent_raw_sha256": "dee00e5a081890b3ea045d61268de5dc36f89305781b29b39cc11526673de4d9"
++  },
++  "reviewed_crash_continuation": {
++    "conservative_prior_wall_s": 2149.016,
++    "current_ownership": "worker02/135",
++    "episode_id": "60e54649ad151860",
++    "exact_vm_resume": false,
++    "incoming211_not_activated": true,
++    "next_turn_new_attempts": 3,
++    "original_caps_unchanged": true,
++    "original_exact_interrupted_wall_s": null,
++    "prior_api_requests": 11,
++    "prior_next_turn_attempts": 1,
++    "prior_unknown_reserved": 20480,
++    "remaining_turns": 14,
++    "requires_analysis_review": true,
++    "saved_turns": 10,
++    "source_result_missing_not_fabricated": true,
++    "time_debit_policy": "Claim-to-last-logged-progress1249.016seconds plus full900second absolute request allowance. Deliberate conservative overcharge includes VM setup and already-waited request time;not an exact measured crash duration. New recovery setup also charged.",
++    "version": "hamza-muse-crash60-turn10-v1",
++    "workspace": "Exact3261byte saved decompilation only;fresh isolated guest;no analysis replay"
++  },
++  "reviewed_degraded_recovery": {
++    "archive_parent_raw_sha256": "0cf40b81e1afee4fa72cfd13a7de558bfd84e211f4e9f3a97f994bda94da1c0f",
++    "checkpoint_path_consistency": "Saved initial transcript checkpoint used for bothloadandprefixverification;offline integration validated",
++    "dispatch": "Reviewed held first turn first;then three saved deferrals;then remaining exact211order;139completions skipped",
++    "episode_id": "cda76d738faea989",
++    "exact_vm_resume": false,
++    "fresh_qualification_required": true,
++    "initial_messages_source": "Original two-message compressed transcript;not invented prompt",
++    "old_qualification_waiver_reused": false,
++    "original_NA_preserved": true,
++    "prior_api_attempts": 1,
++    "prior_wall_s": 11.31199999999808,
++    "remaining_first_turn_attempts": 3,
++    "remaining_turns": 24,
++    "requires_analysis_review": true,
++    "saved_turns": 0,
++    "unknown_reserved": 20480,
++    "unlaunched_predecessor_plan_sha256": "188a2888fcfcbd64c2d2d6074ffd12b69c3743856626861a181609b80bf0977e",
++    "version": "hamza-muse-degraded-cda76-turn0-v1",
++    "window_accounting": "Carry this held episode delta only. Prior completed-window counters retained as source evidence,not imported again;each deferred episode brings its original accounting exactly once on resume."
++  },
++  "reviewed_restart": {
++    "allocation_unchanged": "worker02/135",
++    "count_as_one_assignment": true,
++    "episode_id": "e169c7702aafa9c2",
++    "new_attempt_budgets": {
++      "seconds": 10800,
++      "tokens": 1100000,
++      "turns": 24
++    },
++    "new_separate_attempt": true,
++    "original_attempt_accounting": "3072reported tokens,20480unknown pending reserve,3attempts and unknown interrupted elapsed preserved separately;not a checkpoint continuation",
++    "original_attempt_preserved": true,
++    "primary_analysis_eligibility": "not_adjudicated",
++    "requires_analysis_review": true,
++    "user_authorization": "Explicit conditional restart, then start in new PowerShell",
++    "version": "hamza-e169-explicit-restart-v1"
++  },
++  "reviewed_super053_continuation": {
++    "cause": "WindowsUpdate plannedrestart duringHTTP200 reasoning stream;no final response/usage or exception retained",
++    "episode_id": "05359ebd5b174123",
++    "exact_vm_resume": false,
++    "original_observer_state_unavailable": true,
++    "original_result_existed": false,
++    "owned": 211,
++    "prior_api_requests": 24,
++    "prior_last_turn_attempts": 1,
++    "prior_raw_amendment_sha256": "c80cf088334372690068f6a192558bb0c2610b6542541e16d895fc6dbf6aeba5",
++    "prior_wall_s": 2147.782,
++    "qualification_required": "FreshVM/full-state andstream;no waiver",
++    "remaining_last_turn_attempts": 3,
++    "remaining_turns": 1,
++    "reported_tokens": 368881,
++    "requires_analysis_review": true,
++    "saved_turns": 23,
++    "unknown_reserved": 20480,
++    "version": "hamza-super053-crash-turn23-v1",
++    "workspace": "Fresh isolated guest after exact verified read-only command prefix;no persistent solver files to restore;no commands replayed"
++  },
++  "shared_main_integration": {
++    "commit": "c46bf01d6365a6790c5c81092ffb971be6e0f276",
++    "host_initial_output_seconds": {
++      "mistral": 180,
++      "muse": 240,
++      "super": 180
++    },
++    "model_cooldown": "remainder_of_window",
++    "parent_amendment_raw_sha256": "7f5274fb09780b3b3cc54db768a1607cc2b9a684dc589d4cdfc39c5a646f3495",
++    "provider_degraded_immediate_deferral": true,
++    "retry_after_honored": true,
++    "scientific_limits_prompts_and_allocation_unchanged": true,
++    "screening503_exact_bounded_retry": true,
++    "shared_all300_timeout_not_adopted": true
++  },
++  "tool_feedback_protocol": {
++    "implementation_sha256": "bb4c044e8f415171f2dd52eb64c3969e04bc8c6929a48b9e9a30bed6f03e8193",
++    "sha256": "6f739d2e2568e019ed629266c8c6c3dd04827203139f384f1015ec750dac4679",
++    "version": "hamza-token-aware-tool-feedback-v1"
++  },
++  "version": "portable-source-amendment-hamza-qualified-nonmuse-window-v29",
++  "vm_handoff_policy": "park600-no-replay-v1",
++  "worker02_dispatch": {
++    "groups": [
++      "nondeferred_nonmuse",
++      "deferred_nonmuse",
++      "nondeferred_muse",
++      "deferred_muse"
++    ],
++    "held_reviewed_muse_not_forced_first": true,
++    "original_failed_attempt_carried_once_at_window_start": true,
++    "outcome_independent": true,
++    "preserve_saved_state_and_budgets": true,
++    "registered_assignment_sha256": "c3ae1b347886a3c17be5d94a54dedb349626a51c5ad746ad1bb8d6176e490819",
++    "stable_registered_order_within_groups": true,
++    "user_requested": true,
++    "version": "worker02-nondeferred-nonmuse-first-v1",
++    "worker": "worker-02"
++  }
++}
+diff --git a/portable/tier1_windows/hamza176.py b/portable/tier1_windows/hamza176.py
+index 77ee2a7..21ceff5 100644
+--- a/portable/tier1_windows/hamza176.py
++++ b/portable/tier1_windows/hamza176.py
+@@ -15,10 +15,25 @@ ADOPTION_PATH=PUBLIC+'/worker-02-ADOPTION.json'
+ PEER_PATH=PUBLIC+'/worker-01-ADOPTION.json'
+ 
+ 
+-def sealed(path=PLAN):
+-    path=Path(path)
++def active_plan_path():
++    marker=load(ROOT/'data/team-allocation-local/ADOPTED.json')
++    path=Path(marker.get('transition_plan',str(PLAN))).resolve()
++    if path!=PLAN.resolve() and not path.is_relative_to((LOCAL/'source-bindings').resolve()):raise ValueError('Unreviewed176source-binding child location')
++    return path
++
++
++def sealed(path=None):
++    path=Path(path) if path is not None else active_plan_path()
+     if sha(path)!=path.with_suffix('.sha256').read_text().strip():raise ValueError('176 migration seal changed')
+-    return load(path)
++    p=load(path)
++    if path.resolve()!=PLAN.resolve():
++        root=load(PLAN)
++        if (sha(PLAN)!=PLAN.with_suffix('.sha256').read_text().strip() or p.get('parent_transition_plan_sha256')!=sha(PLAN)
++            or p['source_cells']!=root['source_cells'] or p['protected_completed_entries']!=root['protected_completed_entries']
++            or p['retired_outgoing_ids']!=root['retired_outgoing_ids']
++            or any(p['immutable_sha256'].get(n)!=h for n,h in root['immutable_sha256'].items())):
++            raise ValueError('176source migration must retain parent evidence,cells and retired IDs')
++    return p
+ 
+ 
+ def identity(value):
+@@ -48,7 +63,7 @@ def require_local_activation(a):
+     if a!=registered_assignment('worker-02'):raise ValueError('Hamza176 host-specific adoption only')
+     p=sealed();m=load(ROOT/'data/team-allocation-local/ADOPTED.json');r=load(LOCAL/'ADOPTION.json')
+     if (m.get('allocation_id')!=ALLOCATION or m['assignment_sha256']!=ASSIGNMENT
+-        or m.get('transition_plan_sha256')!=sha(PLAN) or m.get('adoption_receipt_sha256')!=sha(LOCAL/'ADOPTION.json')
++        or m.get('transition_plan_sha256')!=sha(active_plan_path()) or m.get('adoption_receipt_sha256')!=sha(LOCAL/'ADOPTION.json')
+         or r.get('adopted') is not True or r.get('assignment_sha256')!=ASSIGNMENT):
+         raise ValueError('176 stopped-host adoption receipt required')
+     return r
+diff --git a/portable/tier1_windows/model_scope.py b/portable/tier1_windows/model_scope.py
+new file mode 100644
+index 0000000..2235469
+--- /dev/null
++++ b/portable/tier1_windows/model_scope.py
+@@ -0,0 +1,39 @@
++"""Explicit,source-bound per-window model scope;ownership/scientific config never change."""
++import os
++from .common import HERE,load,sha
++
++MUSE='meta/muse-glimmer-30b'
++NONMUSE='worker02-nonmuse-v1'
++PROFILE=HERE/'MODEL_SCOPES.json'
++
++
++def scope_id(value=None):
++    name=value if value is not None else os.environ.get('TIER1_WINDOWS_MODEL_SCOPE','all')
++    if name not in ('all',NONMUSE):raise ValueError('Unknown or unreviewed window model scope')
++    return name
++
++
++def identity(context,value=None):
++    name=scope_id(value);cfg=context.configuration();all_ids=sorted(m['model_id'] for m in cfg['model_profiles'])
++    if name=='all':return dict(scope_id='all',enabled_model_ids=all_ids,excluded_model_ids=[],excluded_unfinished_episode_ids=[],full_three_model_pass=True)
++    p=load(PROFILE);profile=p[name]
++    if cfg['config_hash']!=profile['config_hash'] or set(all_ids)!=set(profile['enabled_model_ids'])|{MUSE}:
++        raise ValueError('NonMuse qualification scope does not match frozen configuration')
++    return dict(scope_id=name,profile_sha256=sha(PROFILE),enabled_model_ids=sorted(profile['enabled_model_ids']),
++        excluded_model_ids=[MUSE],excluded_unfinished_episode_ids=profile['excluded_unfinished_episode_ids'],full_three_model_pass=False)
++
++
++def profiles(context,value=None):
++    enabled=set(identity(context,value)['enabled_model_ids'])
++    return [m for m in context.configuration()['model_profiles'] if m['model_id'] in enabled]
++
++
++def require_assignment_scope(context,assignment,ledger):
++    info=identity(context)
++    if info['scope_id']=='all':return info
++    p=load(PROFILE)[NONMUSE]
++    if assignment['worker']!='worker-02' or assignment['total_owned']!=176 or assignment['assignment_sha256']!=p['assignment_sha256']:
++        raise ValueError('Scoped window requires exact adopted Hamza176ownership')
++    observed=sorted(e for e in assignment['owned_episode_ids'] if ledger['cells'][e]['model_id']==MUSE and ledger['cells'][e]['status']!='completed')
++    if observed!=info['excluded_unfinished_episode_ids']:raise ValueError('Held Muse states changed;review scope,do not silently substitute IDs')
++    return info
+diff --git a/portable/tier1_windows/nonmuse_tail176.py b/portable/tier1_windows/nonmuse_tail176.py
+new file mode 100644
+index 0000000..92be0b9
+--- /dev/null
++++ b/portable/tier1_windows/nonmuse_tail176.py
+@@ -0,0 +1,44 @@
++"""Qualified NON-MUSE-ONLY Hamza176window;held Muse ledger/state is never projected/claimed."""
++import argparse,os,sys
++from .common import Context,bootstrap,load
++from . import hamza176
++from .model_scope import NONMUSE,require_assignment_scope
++
++
++def configure():
++    os.environ['TIER1_WINDOWS_MODEL_SCOPE']=NONMUSE
++    a=hamza176.registered_assignment('worker-02');context=Context.installed()
++    hamza176.require_retained(a,load(context.output/'CAMPAIGN_LEDGER.json'))
++    info=require_assignment_scope(context,a,load(context.output/'CAMPAIGN_LEDGER.json'))
++    path=hamza176.HOME/'worker-02.json'
++    os.environ.update(TIER1_WINDOWS_ASSIGNMENT=str(path.resolve()),TIER1_TEAM_ASSIGNMENT=str(path.resolve()))
++    from .team_worker import configure as team_configure
++    runner=team_configure(a)
++    if runner.ASSIGNMENT.resolve()!=path.resolve():raise ValueError('NonMuse supervisor/worker assignment differs')
++    return runner,info
++
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__);group=parser.add_mutually_exclusive_group(required=True)
++    for mode in ('check','run','worker'):group.add_argument('--'+mode,action='store_true')
++    parser.add_argument('--hours',type=float,default=12);parser.add_argument('--confirm');parser.add_argument('--require-qualified',action='store_true');args=parser.parse_args()
++    if not 4<=args.hours<=18:parser.error('Hours4..18')
++    os.environ['TIER1_WINDOWS_MODEL_SCOPE']=NONMUSE;bootstrap();context=Context.installed();context.verify()
++    runner,info=configure()
++    if args.check:
++        if args.require_qualified:
++            from .qualify import require_gates
++            from .pause_state import require_gate
++            try:require_gates(context);require_gate()
++            except (ValueError,FileNotFoundError):
++                print('Matching scoped VM/stream qualification required;no work launched.');sys.exit(2)
++        print('PASS exact176ownership,source-bound two-model filter,13Museheld;'+('matching scoped VM/stream gates valid.' if args.require_qualified else 'qualification required before dispatch.'));return
++    hamza176.require_dispatch()
++    from .qualify import require_gates
++    from .pause_state import require_gate
++    require_gates(context);require_gate()
++    if args.worker:return runner.worker(args.hours,None,False,False)
++    if args.confirm!=f'AUTHORIZE WORKER02 NONMUSE WINDOW {args.hours:.2f}H':parser.error('Exact scoped-window authorization required')
++    return runner.supervise(args.hours,None,False,False,worker_module='portable.tier1_windows.nonmuse_tail176')
++
++if __name__=='__main__':main()
+diff --git a/portable/tier1_windows/pause_runtime.py b/portable/tier1_windows/pause_runtime.py
+index 8c345df..7ba7df3 100644
+--- a/portable/tier1_windows/pause_runtime.py
++++ b/portable/tier1_windows/pause_runtime.py
+@@ -11,6 +11,15 @@ import time
+ import candidate_integration as base
+ 
+ 
++def infrastructure_deferral(client):
++    if getattr(client,'provider_function_unavailable',False):return 'provider_function_unavailable',True
++    if getattr(client,'provider_degraded',False):return 'provider_degraded',True
++    if getattr(client,'transient_attempts_exhausted',False):
++        if getattr(client,'provider_unavailable',False):return 'screening_service_unavailable',True
++        return 'transient_attempts_exhausted',False
++    return None,False
++
++
+ def run_assignment(c,configuration,cell,*,authorization,key,counter,ledger,limits,save_ledger,pacer,git_sha):
+     if (authorization.get('authorized') is not True or authorization.get('config_hash')!=configuration['config_hash']
+         or cell.episode_id not in authorization.get('assignment_ids',[])
+@@ -127,14 +136,12 @@ def run_assignment(c,configuration,cell,*,authorization,key,counter,ledger,limit
+             persist_episode(c.out,result,messages)
+             save('API_ACCOUNTING.json',dict(before=before,after=copy.deepcopy(ledger),episode_unknown_reserved=client.scope_unknown_reserved))
+             if result.execution.infra_error is not None or result.execution.outcome is None:
+-                degraded = getattr(client, 'provider_degraded', False)
+-                screening_unavailable = getattr(client, 'provider_unavailable', False)
+-                if (degraded or getattr(client,'transient_attempts_exhausted',False)) and latest[0] is not None:
+-                    if degraded or screening_unavailable:
++                reason,cooldown=infrastructure_deferral(client)
++                if reason and latest[0] is not None:
++                    if cooldown:
+                         c.degraded_models = getattr(c, 'degraded_models', set())
+                         c.degraded_models.add(cell.model_id)
+                     state={k:getattr(client,k) for k in ('scope_unknown_reserved','reasoning_history','previous_wire','previous_tokens','reasoning_observed','reasoning_tokens','total_tokens')}
+-                    reason = 'provider_degraded' if degraded else 'screening_service_unavailable' if screening_unavailable else 'transient_attempts_exhausted'
+                     path=park(manager,folder/'deferred-state',dict(vm_identity=vm_identity,binding=__import__('portable.tier1_windows.pause_state',fromlist=['binding']).binding(),cell=cell.model_dump(mode='json'),configuration=cfg.model_dump(mode='json'),checkpoint=latest[0].model_dump(mode='json'),client=state,prior_wall_s=result.execution.wall_s,exposure=dict(continuation=observer.report(),previous=resume_data.get('exposure') if resume_data else None),api_requests=(resume_data['api_requests'] if resume_data else 0)+ledger['requests']-before['requests'],deferred_infrastructure=True,deferral_reason=reason))
+                     raise Deferred(path)
+                 raise RuntimeError('Infrastructure NA retained; halt for review, no automatic replay')
+diff --git a/portable/tier1_windows/provider_function_unavailable.py b/portable/tier1_windows/provider_function_unavailable.py
+new file mode 100644
+index 0000000..31f333d
+--- /dev/null
++++ b/portable/tier1_windows/provider_function_unavailable.py
+@@ -0,0 +1,16 @@
++"""Exact structured NIM404 deployment fault;never classifies all404s alike."""
++import re
++
++_UUID=r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}'
++_DETAIL=re.compile(r"Function id '"+_UUID+r"' version '(?:null|"+_UUID+r")': Specified function in account '[^'\r\n]{1,256}' is not found")
++
++
++def is_provider_function_unavailable(failure):
++    if not isinstance(failure,dict) or type(failure.get('http_status')) is not int or failure['http_status']!=404:return False
++    v=failure.get('validation');detail=v.get('detail') if isinstance(v,dict) else None
++    return isinstance(detail,str) and _DETAIL.fullmatch(detail) is not None
++
++
++def sanitize_validation(value):
++    # Account routing identifiers are useful for support but are not public evidence.
++    return {k:re.sub(r"account '[^']*'","account '[REDACTED_ACCOUNT]'",v) if isinstance(v,str) else v for k,v in value.items()}
+diff --git a/portable/tier1_windows/qualify.py b/portable/tier1_windows/qualify.py
+index 8ed4539..68d60cb 100644
+--- a/portable/tier1_windows/qualify.py
++++ b/portable/tier1_windows/qualify.py
+@@ -2,6 +2,7 @@
+ import argparse
+ import hashlib
+ import json
++import os
+ from pathlib import Path
+ import subprocess
+ import sys
+@@ -47,8 +48,10 @@ def validate_probe_evidence(out,checks,models,key_count):
+     return dict(successful_probes=len(expected),actual_attempts=len(requests),failed_attempts=len(requests)-len(expected))
+ 
+ 
+-def binding_id(context):
++def binding_id(context,scope=None):
+     value=context.binding()
++    from .model_scope import identity
++    value=dict(value,qualified_model_scope=identity(context,scope))
+     return hashlib.sha256(json.dumps(value,sort_keys=True).encode()).hexdigest()
+ 
+ 
+@@ -58,6 +61,13 @@ def require_gates(context):
+     if not path.is_relative_to((context.output/'qualification').resolve()) or sha(path)!=pointer['receipt_sha256']:
+         raise ValueError('Qualification receipt changed')
+     q=load(path);identity=binding_id(context)
++    from .model_scope import identity as scope_identity
++    expected_scope=scope_identity(context)
++    if q.get('model_scope')!=expected_scope or vm.get('model_scope')!=expected_scope:
++        raise ValueError('Qualification/VM scope differs from exact enabled models;no implicit partial/full pass')
++    if q.get('full_three_model_pass') is not expected_scope['full_three_model_pass']:
++        raise ValueError('Qualification coverage label differs from actual enabled models')
++    if set(q['serving_identities'])!=set(expected_scope['enabled_model_ids']):raise ValueError('Serving identity coverage differs from enabled models')
+     from .feedback_view import require_identity
+     require_identity(q)
+     vm_report=Path(vm['report_path']).resolve()
+@@ -99,6 +109,7 @@ def vm_worker(context):
+         save(out/'FINAL_CLEANUP.json',cleanup)
+         if not cleanup['passed']:raise RuntimeError('VM cleanup failed; no qualification granted')
+     save(context.output/'VM_GATE.json',dict(passed=report['passed'],config_hash=config['config_hash'],
++        model_scope=__import__('portable.tier1_windows.model_scope',fromlist=['identity']).identity(context),
+         binding_id=binding_id(context),report_path=str(out/'SINGLE_VM_PREFLIGHT.json'),
+         report_sha256=sha(out/'SINGLE_VM_PREFLIGHT.json'),model_calls=0,episodes_started=0))
+     print('PASS: this PC boot/isolation/oracle/state-restore gate; no model calls or study episodes.',flush=True)
+@@ -114,9 +125,11 @@ def streaming(context):
+     from nim_b0_client import conversation
+     from post60_format_runtime import response_diagnostics
+     cfg=context.configuration();keys=credentials()
++    from .model_scope import identity as scope_identity,profiles
++    scope=scope_identity(context);models=profiles(context)
+     out=context.output/'qualification'/('stream-'+time.strftime('%Y%m%d-%H%M%S'));out.mkdir(parents=True,exist_ok=False)
+     ledger=dict(requests=0,tokens=0,reasoning=0,unknown_usage_reserved=0)
+-    limits=dict(max_requests=6*len(keys)*QUALIFICATION_RETRY_ATTEMPTS,max_api_tokens=2_000_000);deadline=time.monotonic()+3600
++    limits=dict(max_requests=2*len(models)*len(keys)*QUALIFICATION_RETRY_ATTEMPTS,max_api_tokens=2_000_000);deadline=time.monotonic()+3600
+     def keep(path,value):save(path,redacted(value,keys))
+     def save_ledger():keep(out/'API_LEDGER.json',dict(ledger,limits=limits))
+     def event(action,**kw):
+@@ -124,7 +137,7 @@ def streaming(context):
+     identities={};checks=[]
+     try:
+         save_ledger()
+-        for model in cfg['model_profiles']:
++        for model in models:
+             counter=context.counter(model);seen=[]
+             for index,key in enumerate(keys):
+                 folder=out/model['profile']['model']/('primary' if index==0 else 'backup')
+@@ -147,8 +160,9 @@ def streaming(context):
+             ids={v for s in seen for v in s['reported_models']};versions={v for s in seen for v in s['reported_versions']}
+             if len(ids)!=1 or len(versions)>1:raise ValueError('Serving identity missing or changed')
+             identities[model['model_id']]=dict(reported_models=sorted(ids),reported_versions=sorted(versions))
+-        attempts=validate_probe_evidence(out,checks,{m['model_id']:m['profile']['model'] for m in cfg['model_profiles']},len(keys))
++        attempts=validate_probe_evidence(out,checks,{m['model_id']:m['profile']['model'] for m in models},len(keys))
+         receipt=dict(passed=True,config_hash=cfg['config_hash'],binding_id=binding_id(context),
++            model_scope=scope,full_three_model_pass=scope['full_three_model_pass'],
+             tool_feedback_protocol=__import__('portable.tier1_windows.feedback_view',fromlist=['identity']).identity(),
+             completed_epoch=time.time(),serving_identities=identities,checks=checks,
+             qualification_retry_policy=dict(version='qualification-same-key-transient4-v1',max_attempts_per_probe=4,
+@@ -165,7 +179,9 @@ def streaming(context):
+ def main():
+     parser=argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--mode',choices=('vm','streaming','vm-worker'),required=True)
++    parser.add_argument('--scope',choices=('all','worker02-nonmuse-v1'),default=None)
+     parser.add_argument('--confirm');a=parser.parse_args()
++    if a.scope is not None:os.environ['TIER1_WINDOWS_MODEL_SCOPE']=a.scope
+     context=Context.installed();bootstrap();context.verify()
+     import candidate_integration as base
+     from tier1_campaign import exclusive_lock
+@@ -177,7 +193,8 @@ def main():
+         from decept_re.harness.windows_vm import WindowsJob
+         job=WindowsJob(memory_bytes=12*1024**3,cpu_seconds=21600)
+         try:
+-            process=subprocess.Popen([sys.executable,'-B','-u','-m','portable.tier1_windows.qualify','--mode','vm-worker'],cwd=ROOT,
++            from .model_scope import scope_id
++            process=subprocess.Popen([sys.executable,'-B','-u','-m','portable.tier1_windows.qualify','--mode','vm-worker','--scope',scope_id()],cwd=ROOT,
+                 creationflags=subprocess.CREATE_NO_WINDOW)
+             job.assign(process)
+             try:
+diff --git a/portable/tier1_windows/recovery_runtime.py b/portable/tier1_windows/recovery_runtime.py
+index aa51483..b53ff7b 100644
+--- a/portable/tier1_windows/recovery_runtime.py
++++ b/portable/tier1_windows/recovery_runtime.py
+@@ -190,7 +190,7 @@ def run_assignment(c, configuration, cell, *, authorization, key, counter, ledge
+                 prior_api_requests=recovery['prior_api_requests'], diagnostic_accounting_imported=False))
+             write_resolution(recovery, folder / 'RESULT_V2.json')
+             if result.execution.infra_error is not None or result.execution.outcome is None:
+-                if recovery['version']=='hamza-muse-degraded-cda76-turn0-v1' and (getattr(client,'transient_attempts_exhausted',False) or getattr(client,'provider_degraded',False)):
++                if recovery['version']=='hamza-muse-degraded-cda76-turn0-v1' and (getattr(client,'transient_attempts_exhausted',False) or getattr(client,'provider_degraded',False) or getattr(client,'provider_function_unavailable',False)):
+                     from .pause_state import park,Deferred,binding
+                     from .common import sha
+                     if getattr(client,'provider_degraded',False) or getattr(client,'provider_unavailable',False):
+diff --git a/portable/tier1_windows/recovery_tail176_scoped.py b/portable/tier1_windows/recovery_tail176_scoped.py
+new file mode 100644
+index 0000000..e96f2ea
+--- /dev/null
++++ b/portable/tier1_windows/recovery_tail176_scoped.py
+@@ -0,0 +1,78 @@
++"""V3-owned176reviewed continuation;original interrupted request accounting retained."""
++import os,sys
++from pathlib import Path
++from .common import ROOT,HERE,Context,load,sha,code_sha,member
++from . import recovery as base
++
++EPISODE='cda76d738faea989'
++VERSION='hamza-muse-degraded-cda76-turn0-v1'
++ENTRY='portable.tier1_windows.recovery_tail176_scoped'
++DEFAULT=ROOT/'data/portable-windows/worker/recoveries/muse-degraded-cda76-tail176-v8/PLAN.json'
++
++def default_plan(context=None):return DEFAULT
++
++def verify(plan_path=DEFAULT,*,context=None):
++    context=context or Context.installed();path=Path(plan_path).resolve()
++    if path!=DEFAULT.resolve() or sha(path)!=path.with_suffix('.sha256').read_text().strip():raise ValueError('Recovery seal/location changed')
++    p=load(path);p['_plan_path']=str(path)
++    expected=dict(version=VERSION,episode_id=EPISODE,start_step=0,max_steps=24,remaining_turns=24,
++        prior_tokens_in=0,prior_tokens_out=0,prior_reported_tokens=0,prior_unknown_reserved=20480,
++        prior_api_requests=1,prior_failed_turn_attempts=1,first_resumed_turn_new_attempts=3,max_transport_attempts_per_turn=4,
++        max_cumulative_tokens=1100000,cumulative_tokens_remaining=1079520,prior_submissions=0,owned_episodes=176,
++        workspace_files={},workspace_restore_policy='reviewed-read-only-turns-v1',exact_vm_resume=False,
++        requires_analysis_review=True,resumed_label_required=True,recovery_cycle_amendment=None,diagnostic_accounting_imported=False,
++        window_accounting_carry_in=dict(requests=1,tokens=0,reasoning=0,unknown_usage_reserved=20480))
++    if any(p.get(k)!=v for k,v in expected.items()):raise ValueError('First-turn recovery budget/scope differs')
++    if p.get('dispatch_policy')!='worker02-nondeferred-nonmuse-first-v1':raise ValueError('Reviewed worker02 execution order differs')
++    if p['code_sha256']!=load(HERE/'SOURCE_AMENDMENT.json')['code_sha256']:raise ValueError('Recovery source binding changed')
++    for n,h in p['code_sha256'].items():
++        if code_sha(member(ROOT,n))!=h:raise ValueError('Source changed:'+n)
++    for n,h in p['immutable_sha256'].items():
++        if sha(member(ROOT,n))!=h:raise ValueError('Retained evidence changed:'+n)
++    a=load(p['assignment_path'])
++    from .team_allocation import validate_assignment,require_activation
++    validate_assignment(a);require_activation(a)
++    if (a['worker']!='worker-02' or a['total_owned']!=176 or EPISODE not in a['owned_episode_ids']
++        or a['assignment_sha256']!=p['assignment_sha256'] or sha(p['assignment_path'])!=p['assignment_file_sha256']):raise ValueError('Exact176 assignment changed')
++    source=Path(p['source_folder']);result=load(source/'RESULT_V2.json');account=load(source/'API_ACCOUNTING.json')
++    if result['execution']['steps']!=0 or result['execution']['outcome'] is not None or result['execution']['submissions']:raise ValueError('Original failed turn state differs')
++    if p['prior_wall_s']!=result['execution']['wall_s'] or p['remaining_wall_before_new_setup_s']!=10800-p['prior_wall_s']:raise ValueError('Consumed wall time changed')
++    if account['episode_unknown_reserved']!=20480 or account['after']['requests']-account['before']['requests']!=1:raise ValueError('Failed attempt/accounting differs')
++    checkpoint=load(p['checkpoint_path'])
++    if checkpoint['step_index']!=0 or checkpoint['messages']!=p['original_messages'] or checkpoint['submissions']:raise ValueError('Saved initial conversation differs')
++    if sha(p['checkpoint_path'])!=p['source_checkpoint_sha256']:raise ValueError('Checkpoint identity differs')
++    if sha(context.output/'EPISODE_INDEX.jsonl')!=p['initial_index_sha256']:raise ValueError('Completed results advanced;re-review')
++    base.reviewed_ledger(load(context.output/'CAMPAIGN_LEDGER.json'),p)
++    if len(p['completed_ledger_entries'])!=139:raise ValueError('139completions must remain intact')
++    return p
++
++def prepare(*args,**kwargs):raise ValueError('Use offline sealed preparation;never rebuild a consumed plan')
++
++def configure(plan_path):
++    p=verify(plan_path)
++    # Set assignment before runner import in both supervisor and real worker.
++    os.environ['TIER1_TEAM_ASSIGNMENT']=p['assignment_path'];os.environ['TIER1_WINDOWS_ASSIGNMENT']=p['assignment_path']
++    from . import hamza176
++    retained=hamza176.require_retained
++    hamza176.require_retained=lambda a,current:retained(a,base.reviewed_ledger(current,p))
++    from .team_worker import configure as team_configure
++    runner=team_configure(load(p['assignment_path']))
++    runner.DISPATCH_POLICY=p['dispatch_policy']
++    if runner.ASSIGNMENT.resolve()!=Path(p['assignment_path']).resolve():raise ValueError('Runner/worker assignment handoff differs')
++    original=runner.ledger_load
++    runner.ledger_load=lambda rows:base.reviewed_ledger(original(rows),p)
++    import tier1_emh_runtime
++    def run_assignment(c,configuration,cell,**kw):
++        if cell.episode_id!=EPISODE:raise ValueError('Only exact reviewed first turn may use recovery routing')
++        from .recovery_runtime import run_assignment as run
++        return run(c,configuration,cell,recovery=p,**kw)
++    tier1_emh_runtime.run_assignment=run_assignment
++    return runner,p
++
++if __name__=='__main__':
++    from .model_scope import scope_id
++    if scope_id()!='all':raise ValueError('Held Muse recovery requires a future FULL enabled/qualified model window;never claim it in nonMuse scope')
++    if '--run' in sys.argv or '--worker' in sys.argv:
++        from .hamza176 import require_dispatch
++        require_dispatch()
++    base.main(review=sys.modules[__name__])
+diff --git a/portable/tier1_windows/retry_client.py b/portable/tier1_windows/retry_client.py
+index 3e37d4d..478fa8d 100644
+--- a/portable/tier1_windows/retry_client.py
++++ b/portable/tier1_windows/retry_client.py
+@@ -7,6 +7,7 @@ import copy
+ from datetime import datetime, timezone
+ from email.utils import parsedate_to_datetime
+ import importlib.util
++import io
+ import math
+ import re
+ from pathlib import Path
+@@ -19,6 +20,7 @@ from mistral_progress900_transport import POLICY, read_stream
+ from portable.tier1_windows.transport_trace import open_request
+ from tier1_emh_prepare import MODELS
+ from .common import qualified_runtime
++from .provider_function_unavailable import is_provider_function_unavailable,sanitize_validation
+ 
+ 
+ STREAM_BYTE_CAP = 4 * 1024 * 1024
+@@ -142,8 +144,20 @@ def raw_client_class(*, hamza_feedback=False):
+     module.read_stream = lambda response, *, deadline, event, save, name, stamp: audited_read_stream(
+         response, stamp=stamp, absolute_deadline=deadline, event=event,
+         save=lambda n, v: save(name + '-' + n, v),reader=current_reader)
+-    module.urllib = SimpleNamespace(error=urllib.error, request=SimpleNamespace(Request=urllib.request.Request,
+-        urlopen=lambda request, timeout: open_request(request, timeout=min(timeout, getattr(request,'_first_output_timeout',180)))))
++    current_http_failure=None
++    current_key=''
++    def traced_open(request,timeout):
++        nonlocal current_http_failure
++        try:return open_request(request,timeout=min(timeout,getattr(request,'_first_output_timeout',180)))
++        except urllib.error.HTTPError as error:
++            if error.code==404:
++                blob=error.read(16384)
++                validation=sanitize_validation(module.safe_validation_error(blob,current_key))
++                current_http_failure=dict(validation=validation,endpoint=request.full_url)
++                # Restore a bounded in-memory body for the pinned upstream handler.
++                raise urllib.error.HTTPError(error.url,error.code,error.msg,error.headers,io.BytesIO(blob)) from None
++            raise
++    module.urllib = SimpleNamespace(error=urllib.error, request=SimpleNamespace(Request=urllib.request.Request,urlopen=traced_open))
+ 
+     original_request=urllib.request.Request
+     def traced_request(*args,**kwargs):
+@@ -158,7 +172,8 @@ def raw_client_class(*, hamza_feedback=False):
+     class Streamed(module.NimClient):
+         def complete(self, *args, **kwargs):
+             from decept_re.llm.local import ModelUnavailable
+-            nonlocal current_save,current_initial,current_reader,current_tool,current_view_save,current_empty_audit
++            nonlocal current_save,current_initial,current_reader,current_tool,current_view_save,current_empty_audit,current_http_failure,current_key
++            current_http_failure=None;current_key=self.key
+             messages=args[0] if args else kwargs.get('messages',[])
+             current_tool=(messages[-1].content if messages and getattr(messages[-1],'role',None)=='tool' else None)
+             current_view_save=lambda value:self.save(f'feedback-views/{self.scope}-{self.sequence+1:03d}.json',value)
+@@ -177,6 +192,9 @@ def raw_client_class(*, hamza_feedback=False):
+             current_empty_audit=empty_audit
+             current_save=lambda value:previous_save(getattr(self,"_trace_name","api/transport") ,value)
+             def saved(name,value):
++                if name.endswith('-error.json') and current_http_failure:
++                    value=dict(value,**current_http_failure)
++                    if is_provider_function_unavailable(value):value['classification']='provider_function_unavailable'
+                 if name.endswith('-request.json'):
+                     self._trace_name=name[:-len('-request.json')]+'-transport.json'
+                 if name.endswith('-stream.json'):
+@@ -188,6 +206,9 @@ def raw_client_class(*, hamza_feedback=False):
+             try:
+                 return super().complete(*args,**kwargs)
+             except ModelUnavailable:
++                if current_http_failure and isinstance(self.last_failure,dict):
++                    self.last_failure=dict(self.last_failure,**current_http_failure)
++                    if is_provider_function_unavailable(self.last_failure):self.last_failure['classification']='provider_function_unavailable'
+                 if isinstance(self.last_failure,dict) and self.last_failure.get('error_type')=='RemoteDisconnected':
+                     self.last_failure=dict(self.last_failure,remote_disconnected=True)
+                     self.event('REMOTE_DISCONNECT_REJECTED',usage_unknown=True,partial_content_executable=False)
+@@ -228,6 +249,7 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
+             self.transient_attempts_exhausted=False
+             self.provider_degraded=False
+             self.provider_unavailable=False
++            self.provider_function_unavailable=False
+             started, reserved = clock(), self.scope_unknown_reserved
+             try:
+                 prior=getattr(self,"reviewed_prior_turn_attempts",0)
+@@ -255,6 +277,11 @@ def failover_class(parent, backup, *, sleep=time.sleep, clock=time.monotonic):
+                         return super().complete(messages, seed=seed, timeout=left, remaining_tokens=tokens)
+                     except ModelUnavailable:
+                         failure = self.last_failure
++                        if is_provider_function_unavailable(failure):
++                            self.provider_function_unavailable=True;self.provider_unavailable=True
++                            self.event('PROVIDER_FUNCTION_UNAVAILABLE',classification='provider_function_unavailable',
++                                defer_immediately=True,model_cooldown='remainder_of_window',budgets_reset=False,usage_unknown=True)
++                            raise
+                         if is_provider_degraded(failure):
+                             self.provider_degraded = True
+                             self.event('PROVIDER_DEGRADED', defer_immediately=True,
+diff --git a/portable/tier1_windows/runner.py b/portable/tier1_windows/runner.py
+index 30b14cc..2025e56 100644
+--- a/portable/tier1_windows/runner.py
++++ b/portable/tier1_windows/runner.py
+@@ -108,6 +108,10 @@ def worker(hours, max_episodes, preflight_only, verify=False, *, carry_in=None,
+     permitted=set(load(ASSIGNMENT)['episode_ids'])
+     cells=[c for c in cells if c.episode_id in permitted]
+     if len(cells)!=len(permitted):raise ValueError('Worker assignments not in frozen manifest')
++    from .model_scope import require_assignment_scope
++    model_scope=require_assignment_scope(CTX,load(ASSIGNMENT),ledger_state)
++    cells=[c for c in cells if c.model_id in model_scope['enabled_model_ids']]
++    dispatch_ids={c.episode_id for c in cells}
+     if not cells:
+         raise SystemExit('The model/tier filters select no episodes')
+     from portable.tier1_windows.milestones import ordered
+@@ -127,6 +131,8 @@ def worker(hours, max_episodes, preflight_only, verify=False, *, carry_in=None,
+                 assignment_ids=[c.episode_id for c in cells], output=str(out), seconds=seconds, requests=REQUESTS, tokens=TOKENS)
+     auth.update(pause_policy='turn-boundary-full-state-v1',pause_cutoff_seconds=900,window_is_soft=True,emergency_finalization_grace_seconds=11730)
+     auth.update(dispatch_policy=DISPATCH_POLICY,accounting_carry_in=dict(carry_in or {}))
++    auth.update(model_scope=model_scope,total_owned=len(permitted),enabled_owned=len(cells),
++        excluded_unfinished_episode_ids=model_scope['excluded_unfinished_episode_ids'])
+     save(out / 'AUTHORIZATION.json', auth)
+     save(out / 'TRANSPORT_AMENDMENT.json', dict(policy='hamza-screening503-degraded-defer-timeouts240-180-v26', max_attempts=4, backoff_seconds=[30,60,120], single_key_backoff_seconds=[60,60,120], initial_output_seconds=dict(muse=240,super=180,mistral=180),screening503_bounded_retry=True,screening503_honor_retry_after=True,defer_after_exhausted_transients=True,defer_until_next_window=True,empty_stream_retries=True,provider_degraded_immediate_deferral=True,model_cooldown='remainder_of_window', credential_count=len(__import__('mistral_stream_probe').credentials()), budgets_reset=False))
+     run_plan = dict(configuration['runtime_vm_plan'], config=dict(budget_seconds=seconds, export_reserve_seconds=EXPORT_RESERVE))
+@@ -139,7 +145,7 @@ def worker(hours, max_episodes, preflight_only, verify=False, *, carry_in=None,
+     c.stage_deadline = c.deadline
+     c.thread = threading.Thread(target=c.heartbeat, daemon=True)
+     c.thread.start()
+-    c.pause_receipts={eid:dict(path=row['pause_receipt'],sha256=row['pause_receipt_sha256']) for eid,row in ledger_state['cells'].items() if eid in permitted and row.get('status') in ('paused','deferred_infrastructure')}
++    c.pause_receipts={eid:dict(path=row['pause_receipt'],sha256=row['pause_receipt_sha256']) for eid,row in ledger_state['cells'].items() if eid in dispatch_ids and row.get('status') in ('paused','deferred_infrastructure')}
+     from portable.tier1_windows.pause_state import Paused,Deferred
+     status_name, error, key, keys = 'failed', None, None, {}
+     stop_reason, completed_now = None, 0
+@@ -187,6 +193,7 @@ def worker(hours, max_episodes, preflight_only, verify=False, *, carry_in=None,
+         qualification=require_gates(CTX)
+         identities=qualification['serving_identities']
+         keep(out / 'TIER1_RUNTIME_PREFLIGHT.json', dict(passed=True,config_hash=configuration['config_hash'],
++            model_scope=model_scope,full_three_model_pass=qualification['full_three_model_pass'],
+              checked_at=utc(),qualification_path=qualification['receipt_path'],
+              qualification_sha256=qualification['receipt_sha256'],
+             note='Same frozen scientific cells; independently measured VM gate on this PC and current streamed serving gate'))
+@@ -290,7 +297,7 @@ def worker(hours, max_episodes, preflight_only, verify=False, *, carry_in=None,
+             completed_now += 1
+             c.event('ASSIGNMENT_COMPLETED', episode=cell.episode_id, outcome=e.outcome, steps=e.steps, termination=e.termination_reason)
+         else:
+-            stop_reason = 'model_cooldown_until_next_window' if getattr(c, 'degraded_models', set()) else 'deferred_until_next_window' if any(ledger_state['cells'][cell.episode_id]['status']=='deferred_infrastructure' for cell in cells) else 'campaign_complete'
++            stop_reason = 'model_cooldown_until_next_window' if getattr(c, 'degraded_models', set()) else 'deferred_until_next_window' if any(ledger_state['cells'][cell.episode_id]['status']=='deferred_infrastructure' for cell in cells) else 'enabled_scope_complete' if model_scope['excluded_model_ids'] else 'campaign_complete'
+         status_name = 'run_' + (stop_reason or 'running')
+         if stop_reason == 'campaign_complete':
+             status_name = 'campaign_complete'
+@@ -320,7 +327,7 @@ def worker(hours, max_episodes, preflight_only, verify=False, *, carry_in=None,
+         base.SAVE(out / 'FINAL_CLEANUP.json', report)
+         done = sum(1 for eid,v in ledger_state['cells'].items() if eid in permitted and v['status'] == 'completed')
+         base.SAVE(out / 'WORKER_SUMMARY.json', dict(status=status_name, error=error, stop_reason=stop_reason, elapsed_s=time.monotonic() - launched,
+-                  completed_in_launch=completed_now, completed_total=done, total=len(cells), cleanup_passed=report['passed'], study='tier1-emh30x1-v1',portable_windows=True))
++                  completed_in_launch=completed_now, completed_total=done, total=len(permitted),enabled_owned=len(cells),model_scope=model_scope, cleanup_passed=report['passed'], study='tier1-emh30x1-v1',portable_windows=True))
+     if status_name == 'failed':
+         raise RuntimeError(error or 'Worker failed; evidence preserved')
+ 
+@@ -358,7 +365,9 @@ def supervise(hours, max_episodes, preflight_only, verify=False, *, worker_entry
+                                   'portable.tier1_windows.recovery_crash60',
+                                   'portable.tier1_windows.recovery_super053',
+                                   'portable.tier1_windows.recovery_degraded400',
+-                                  'portable.tier1_windows.recovery_tail176'):
++                                  'portable.tier1_windows.recovery_tail176',
++                                  'portable.tier1_windows.nonmuse_tail176',
++                                  'portable.tier1_windows.recovery_tail176_scoped'):
+                     raise ValueError('Unsupported portable worker entrypoint')
+                 cmd = [sys.executable, '-B', '-u', '-m',module,'--worker','--hours',str(hours)]
+                 if max_episodes is not None:
+diff --git a/scripts/resume_worker02_nonmuse12.ps1 b/scripts/resume_worker02_nonmuse12.ps1
+new file mode 100644
+index 0000000..c46439e
+--- /dev/null
++++ b/scripts/resume_worker02_nonmuse12.ps1
+@@ -0,0 +1,22 @@
++param([ValidateRange(4,18)][double]$Hours=12)
++$ErrorActionPreference='Stop'
++$root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
++$python=Join-Path $root 'data\portable-windows\venv\Scripts\python.exe'
++$priorScope=$env:TIER1_WINDOWS_MODEL_SCOPE
++Push-Location $root
++try {
++ & $python -B -m portable.tier1_windows.hamza176 --require-dispatch
++ if($LASTEXITCODE -ne 0){throw '176peer/adoption gate failed;no work launched.'}
++ # Source-bound scope is inherited by the actual supervisor and worker.
++ $env:TIER1_WINDOWS_MODEL_SCOPE='worker02-nonmuse-v1'
++ & $python -B -m portable.tier1_windows.nonmuse_tail176 --check --require-qualified
++ if($LASTEXITCODE -ne 0){
++  & $python -B -u -m portable.tier1_windows.qualify --mode vm --scope worker02-nonmuse-v1 --confirm 'QUALIFY THIS PC'
++  if($LASTEXITCODE -ne 0){throw 'Scoped VM/full-state qualification failed;no episodes launched.'}
++  & $python -B -u -m portable.tier1_windows.qualify --mode streaming --scope worker02-nonmuse-v1 --confirm 'QUALIFY THIS PC'
++  if($LASTEXITCODE -ne 0){throw 'Mistral/Super qualification failed;no episodes launched. No full three-model pass claimed.'}
++ }
++ $phrase=('AUTHORIZE WORKER02 NONMUSE WINDOW {0}H' -f $Hours.ToString('F2',[Globalization.CultureInfo]::InvariantCulture))
++ & $python -B -u -m portable.tier1_windows.nonmuse_tail176 --run --hours $Hours --confirm $phrase
++ if($LASTEXITCODE -ne 0){throw 'Scoped window halted;preserve evidence. Do not replay interrupted work.'}
++} finally {$env:TIER1_WINDOWS_MODEL_SCOPE=$priorScope;Pop-Location}
+diff --git a/tests/test_worker02_nonmuse_scope.py b/tests/test_worker02_nonmuse_scope.py
+new file mode 100644
+index 0000000..85d11e5
+--- /dev/null
++++ b/tests/test_worker02_nonmuse_scope.py
+@@ -0,0 +1,116 @@
++"""Offline exact fault,HTTP capture,qualification coverage and final dispatch tests."""
++import copy,hashlib,io,json,os,tempfile,unittest,urllib.error,urllib.request
++import ast
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++from portable.tier1_windows.common import bootstrap
++bootstrap()
++from portable.tier1_windows.provider_function_unavailable import is_provider_function_unavailable,sanitize_validation
++from portable.tier1_windows import model_scope,qualify,retry_client
++from portable.tier1_windows.pause_runtime import infrastructure_deferral
++from portable.tier1_windows.runner import worker02_tail_priority
++from decept_re.llm.local import ModelUnavailable
++from tests.test_degraded_function400 import client
++
++ROOT=Path(__file__).resolve().parents[1]
++UUID='fd21cc19-b4ff-4949-ba07-90dd663c416a'
++FAULT=dict(http_status=404,validation=dict(detail=f"Function id '{UUID}' version 'null': Specified function in account 'offline-account' is not found"))
++URL='https://integrate.api.nvidia.com/v1/chat/completions'
++
++class ScopeTests(unittest.TestCase):
++    def test_finishing_enabled_queue_does_not_claim_full_allocation_complete(self):
++        tree=ast.parse((ROOT/'portable/tier1_windows/runner.py').read_bytes())
++        assignment=next(n for n in ast.walk(tree) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='stop_reason' for t in n.targets) and isinstance(n.value,ast.IfExp) and 'model_cooldown_until_next_window' in ast.unparse(n))
++        for excluded,expected in (([model_scope.MUSE],'enabled_scope_complete'),([],'campaign_complete')):
++            ns=dict(c=SimpleNamespace(),cells=[],ledger_state={'cells':{}},model_scope=dict(excluded_model_ids=excluded))
++            exec(compile(ast.Module(body=[assignment],type_ignores=[]),'actual_runner_completion_branch','exec'),ns)
++            self.assertEqual(ns['stop_reason'],expected)
++    def context(self):
++        cfg=json.loads((ROOT/'data/portable-windows/assets/9d78a6260e0575b8/CONFIGURATION.json').read_bytes())
++        return SimpleNamespace(configuration=lambda:cfg,binding=lambda:dict(credential_count=2,source='offline-source'))
++    def test_only_exact_structured_function404_matches(self):
++        self.assertTrue(is_provider_function_unavailable(FAULT))
++        values=[None,{},dict(http_status=404),dict(FAULT,http_status=400),dict(FAULT,http_status='404'),dict(FAULT,http_status=404.0),
++            dict(http_status=404,validation=dict(detail='model not found')),dict(http_status=404,validation=dict(detail=FAULT['validation']['detail']+'\n'))]
++        self.assertTrue(all(not is_provider_function_unavailable(v) for v in values))
++    def test_account_sanitization_keeps_fault_recognizable(self):
++        v=sanitize_validation(FAULT['validation']);self.assertNotIn('offline-account',v['detail'])
++        self.assertTrue(is_provider_function_unavailable(dict(FAULT,validation=v)))
++    def test_function404_no_same_or_backup_retry(self):
++        for backup in (None,'backup'):
++            c,calls,waits,events=client(FAULT,backup=backup)
++            with self.assertRaises(ModelUnavailable):c.complete([],seed=1,timeout=900,remaining_tokens=500000)
++            self.assertEqual(len(calls),1);self.assertEqual(waits,[]);self.assertEqual(c.scope_unknown_reserved,20480)
++            self.assertTrue(c.provider_function_unavailable)
++            self.assertEqual(infrastructure_deferral(c),('provider_function_unavailable',True))
++    def test_prior_attempt_and_unknown_reservation_not_reset(self):
++        c,calls,waits,events=client(FAULT,backup='backup',prior=1)
++        with self.assertRaises(ModelUnavailable):c.complete([],seed=1,timeout=900,remaining_tokens=500000)
++        self.assertEqual(len(calls),1);self.assertEqual(calls[0]['key'],'backup');self.assertEqual(waits,[30]);self.assertEqual(c.scope_unknown_reserved,40960)
++    def test_generic404_retains_existing_bounded_policy(self):
++        c,calls,waits,events=client(dict(http_status=404),backup='backup')
++        with self.assertRaises(ModelUnavailable):c.complete([],seed=1,timeout=900,remaining_tokens=500000)
++        self.assertEqual(len(calls),4);self.assertEqual(waits,[30,60,120]);self.assertFalse(c.provider_function_unavailable)
++        self.assertEqual(infrastructure_deferral(c),('transient_attempts_exhausted',False))
++    def test_private_adapter_captures_body_without_network_or_headers(self):
++        cls=retry_client.raw_client_class();parent=cls.__mro__[1];private=parent.complete.__globals__['urllib']
++        saved=[];body=json.dumps(dict(status=404,title='Not Found',**FAULT['validation'])).encode()
++        def opened(request,**kw):raise urllib.error.HTTPError(URL,404,'Not Found',{},io.BytesIO(body))
++        def upstream(self,*args,**kw):
++            self.save('api/001-offline-request.json',dict(payload=dict(model=self.model.model_id)))
++            try:private.request.urlopen(urllib.request.Request(URL),timeout=5)
++            except urllib.error.HTTPError:
++                self.last_failure=dict(http_status=404);self.save('api/001-offline-error.json',self.last_failure)
++                raise ModelUnavailable('offline404')
++        c=cls.__new__(cls);c.key='offline-secret';c.scope='offline';c.sequence=0;c.profile_options={}
++        c.model=SimpleNamespace(model_id='meta/muse-glimmer-30b');c.save=lambda n,v:saved.append((n,copy.deepcopy(v)));c.event=lambda *a,**kw:None
++        with patch.object(retry_client,'open_request',side_effect=opened),patch.object(parent,'complete',upstream):
++            with self.assertRaises(ModelUnavailable):c.complete([],seed=1,timeout=5,remaining_tokens=500000)
++        error=next(v for n,v in saved if n.endswith('-error.json'))
++        self.assertEqual(error['classification'],'provider_function_unavailable');self.assertEqual(error['endpoint'],URL)
++        self.assertNotIn('offline-account',json.dumps(error));self.assertNotIn('offline-secret',json.dumps(error))
++        self.assertTrue(is_provider_function_unavailable(c.last_failure))
++    def test_subset_binding_cannot_equal_full_binding(self):
++        c=self.context()
++        self.assertNotEqual(qualify.binding_id(c,'all'),qualify.binding_id(c,model_scope.NONMUSE))
++        scoped=model_scope.identity(c,model_scope.NONMUSE)
++        self.assertFalse(scoped['full_three_model_pass']);self.assertEqual(len(scoped['enabled_model_ids']),2)
++        self.assertEqual(scoped['excluded_model_ids'],[model_scope.MUSE])
++    def test_unrecognized_scope_cannot_select_arbitrary_models(self):
++        with self.assertRaises(ValueError):model_scope.identity(self.context(),'super-only')
++    def test_actual176_filter_retains_returned_pause_and_exact_queue(self):
++        ledger=json.loads((ROOT/'data/portable-windows/worker/CAMPAIGN_LEDGER.json').read_bytes())
++        a=json.loads((ROOT/'portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/worker-02.json').read_bytes())
++        before=copy.deepcopy(ledger)
++        with patch.dict(os.environ,{'TIER1_WINDOWS_MODEL_SCOPE':model_scope.NONMUSE}):info=model_scope.require_assignment_scope(self.context(),a,ledger)
++        cells=[SimpleNamespace(episode_id=e,model_id=ledger['cells'][e]['model_id']) for e in a['episode_ids'] if ledger['cells'][e]['status']!='completed' and ledger['cells'][e]['model_id'] in info['enabled_model_ids']]
++        cells.sort(key=lambda c:worker02_tail_priority(c,ledger['cells'][c.episode_id]))
++        self.assertEqual(len(cells),24);self.assertTrue(all(c.model_id!=model_scope.MUSE for c in cells))
++        self.assertEqual(sum(ledger['cells'][c.episode_id]['status']=='deferred_infrastructure' for c in cells[:23]),0)
++        self.assertEqual(ledger['cells'][cells[-1].episode_id]['status'],'deferred_infrastructure')
++        self.assertIn('8db41d07616257fe',{c.episode_id for c in cells});self.assertEqual(len(info['excluded_unfinished_episode_ids']),13)
++        self.assertEqual(ledger,before)
++    def test_changed_held_Muse_set_requires_review(self):
++        l=json.loads((ROOT/'data/portable-windows/worker/CAMPAIGN_LEDGER.json').read_bytes());a=json.loads((ROOT/'portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/worker-02.json').read_bytes())
++        e=model_scope.identity(self.context(),model_scope.NONMUSE)['excluded_unfinished_episode_ids'][0];l['cells'][e]['status']='completed'
++        with patch.dict(os.environ,{'TIER1_WINDOWS_MODEL_SCOPE':model_scope.NONMUSE}):
++            with self.assertRaises(ValueError):model_scope.require_assignment_scope(self.context(),a,l)
++    def test_two_models_both_keys_simple_and_history_required(self):
++        with tempfile.TemporaryDirectory() as t:
++            root=Path(t);models={'super-id':'super','mistral-id':'mistral'};checks=[]
++            for model,folder in models.items():
++                for key in range(2):
++                    cred='primary' if key==0 else 'backup'
++                    for n,history in ((1,False),(2,True)):
++                        scope='history' if history else 'simple';prefix=root/folder/cred/'api'/f'{n:03d}-{scope}'
++                        prefix.parent.mkdir(parents=True,exist_ok=True)
++                        for suffix,value in [('request',dict(payload=dict(stream=True,model=model))),('stream',dict(done=True)),('response',{})]:
++                            Path(str(prefix)+'-'+suffix+'.json').write_text(json.dumps(value))
++                        checks.append(dict(model_id=model,credential=key,history=history,attempts=1,first_request_sequence=n,last_request_sequence=n))
++            self.assertEqual(qualify.validate_probe_evidence(root,checks,models,2)['successful_probes'],8)
++            with self.assertRaises(ValueError):qualify.validate_probe_evidence(root,checks[:-1],models,2)
++            (root/'extra-request.json').write_text('{}')
++            with self.assertRaises(ValueError):qualify.validate_probe_evidence(root,checks,models,2)
++
++if __name__=='__main__':unittest.main()

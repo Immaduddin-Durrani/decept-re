@@ -1,0 +1,107 @@
+{
+  "schema": "reviewed-host-source-overlay-v1",
+  "worker": "worker-02",
+  "installed_base_commit": "4f47908",
+  "installed_fix_commit": "7a3952c",
+  "applies_only_to_existing_reviewed_Hamza_runtime": true,
+  "shared_active_runtime_files_overwritten": false,
+  "scientific_assets_or_credentials_or_runtime_ledgers_included": false,
+  "archive_sha256": "399dc3aa62cd365d7f474bd7a66e8f419dd2c617d70306e1b39e6c029947ac53",
+  "patch_sha256": "dfa36db884b9f5c713f4894cd550d143d60253cc79fa4952e2eba2eec1b2d978",
+  "files": {
+    "portable/tier1_windows/MODEL_SCOPES.json": {
+      "raw_sha256": "f9a9ba07d613943682b28fb7ce39f552121e4192c22a8bbf503a4d4db8dc3bbc",
+      "normalized_code_sha256": "f9a9ba07d613943682b28fb7ce39f552121e4192c22a8bbf503a4d4db8dc3bbc"
+    },
+    "portable/tier1_windows/SOURCE_AMENDMENT.json": {
+      "raw_sha256": "aa8f9927bd66f9918326963c08cdf350cd5940683ef27f9d6b1b72e6be50e8b6",
+      "normalized_code_sha256": "aa8f9927bd66f9918326963c08cdf350cd5940683ef27f9d6b1b72e6be50e8b6"
+    },
+    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.hamza176-v28.json": {
+      "raw_sha256": "42858a6a96f7bc94756e30c8bca8ef2c8af367da7c9a26c00ef401e5e3efa9ea",
+      "normalized_code_sha256": "42858a6a96f7bc94756e30c8bca8ef2c8af367da7c9a26c00ef401e5e3efa9ea"
+    },
+    "portable/tier1_windows/amendments/SOURCE_AMENDMENT.nonmuse-v29.json": {
+      "raw_sha256": "e9b34ea9623150da2f7af3a3b13f51707e36ebc1bed2ab60dbce27cee5443b83",
+      "normalized_code_sha256": "e9b34ea9623150da2f7af3a3b13f51707e36ebc1bed2ab60dbce27cee5443b83"
+    },
+    "portable/tier1_windows/hamza176.py": {
+      "raw_sha256": "c166b8aeb2fe3da9f162a186707339e46f2c218620d3da4eb256e54cdede4d9d",
+      "normalized_code_sha256": "c166b8aeb2fe3da9f162a186707339e46f2c218620d3da4eb256e54cdede4d9d"
+    },
+    "portable/tier1_windows/model_scope.py": {
+      "raw_sha256": "2a40a0e7d449534775076868a0ae415102115586c7908db8af7fb9f14d111ec2",
+      "normalized_code_sha256": "2a40a0e7d449534775076868a0ae415102115586c7908db8af7fb9f14d111ec2"
+    },
+    "portable/tier1_windows/nonmuse_tail176.py": {
+      "raw_sha256": "2aeddb3e4100a367df9448a02590632b07c3381625e62c0eac699aa4a85dc7d1",
+      "normalized_code_sha256": "2aeddb3e4100a367df9448a02590632b07c3381625e62c0eac699aa4a85dc7d1"
+    },
+    "portable/tier1_windows/pause_runtime.py": {
+      "raw_sha256": "494107e0856e56e6192d260f8c2b52872cb69e7c7757715621de4f1cec704ab8",
+      "normalized_code_sha256": "e38d1f5f8a63143d5efe646462d5073495aeec68c55ebe7f94090526df837205"
+    },
+    "portable/tier1_windows/provider_function_unavailable.py": {
+      "raw_sha256": "b056940616ea28b24a736ad8ced19c9f2f6c55eaecf945d06e6bd3b63bc62cad",
+      "normalized_code_sha256": "b056940616ea28b24a736ad8ced19c9f2f6c55eaecf945d06e6bd3b63bc62cad"
+    },
+    "portable/tier1_windows/qualify.py": {
+      "raw_sha256": "e2db76ac352de48f13fed307c30b7147249c1ef5b3b9b8b17f5aa735b3c59b6d",
+      "normalized_code_sha256": "c9031e4896638e82b8633940cd39323a621e01bfc4cdf90ba1c9e52e98400f04"
+    },
+    "portable/tier1_windows/recovery_runtime.py": {
+      "raw_sha256": "eca5e08f139a44c3104c31ed1eb41df3c1707186cb314cf0dc806034f8ead5ce",
+      "normalized_code_sha256": "005e9cf5c7f031792c51601aa504cf426983d5a6750bbbb5809e6446519e00bb"
+    },
+    "portable/tier1_windows/recovery_tail176_scoped.py": {
+      "raw_sha256": "236e79e53010eef5c79c6e2cf1bb6ae25bba021c6e657aff88a17bc7041667a4",
+      "normalized_code_sha256": "236e79e53010eef5c79c6e2cf1bb6ae25bba021c6e657aff88a17bc7041667a4"
+    },
+    "portable/tier1_windows/retry_client.py": {
+      "raw_sha256": "3c38ad24e5e0e067a409984094a89b4e024619f84a2d29c4e999aa5055c1d716",
+      "normalized_code_sha256": "3c38ad24e5e0e067a409984094a89b4e024619f84a2d29c4e999aa5055c1d716"
+    },
+    "portable/tier1_windows/runner.py": {
+      "raw_sha256": "410e2e7302b4987b33724c5a8af5584b9df7e389eb8966d61f677e3b17c64a22",
+      "normalized_code_sha256": "410e2e7302b4987b33724c5a8af5584b9df7e389eb8966d61f677e3b17c64a22"
+    },
+    "scripts/resume_worker02_nonmuse12.ps1": {
+      "raw_sha256": "edc9b2e04e294d5d5a8ebe7652a182d912071cc7f4d921d73f46e3c78e12c8d2",
+      "normalized_code_sha256": "edc9b2e04e294d5d5a8ebe7652a182d912071cc7f4d921d73f46e3c78e12c8d2"
+    },
+    "tests/test_worker02_nonmuse_scope.py": {
+      "raw_sha256": "9b8334ae209c383b762130472025bbec6196c393623962aef26fd22590aaa494",
+      "normalized_code_sha256": "9b8334ae209c383b762130472025bbec6196c393623962aef26fd22590aaa494"
+    }
+  },
+  "source_amendment_sha256": "aa8f9927bd66f9918326963c08cdf350cd5940683ef27f9d6b1b72e6be50e8b6",
+  "offline_tests": 48,
+  "qualification_scope": {
+    "enabled_model_ids": [
+      "mistralai/mistral-large-4-1t-a52b",
+      "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    ],
+    "excluded_model_ids": [
+      "meta/muse-glimmer-30b"
+    ],
+    "excluded_unfinished_episode_ids": [
+      "0b78e586dbe10929",
+      "109418cee701d144",
+      "1cc7f0049a03f681",
+      "29064f904f5b1979",
+      "459db24bed04d36d",
+      "4dac6bfa6257ad8d",
+      "68c2d177e684d1ec",
+      "9c783bca87cf8125",
+      "c348f2c77fbb3a59",
+      "cda76d738faea989",
+      "de552d5a9a4ab4bd",
+      "f52dee405952cf31",
+      "fd3c7bb5c9e4783a"
+    ],
+    "full_three_model_pass": false,
+    "profile_sha256": "f9a9ba07d613943682b28fb7ce39f552121e4192c22a8bbf503a4d4db8dc3bbc",
+    "scope_id": "worker02-nonmuse-v1"
+  },
+  "original_seals_and_receipts_retained": true
+}
