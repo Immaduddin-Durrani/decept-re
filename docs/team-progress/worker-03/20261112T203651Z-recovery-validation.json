@@ -1,0 +1,21 @@
+{
+  "report": "docs/team-progress/worker-03/20261112T203651Z-research-outcomes.json",
+  "local_validation": {
+    "offline_only": true,
+    "final_queue": [
+      "d681a5748d13575e",
+      "then22Muse"
+    ],
+    "original_submission_cap": 3,
+    "unknown_submission_reserved": 1,
+    "future_submission_allowance": 2,
+    "vm_or_api_tests_run": false
+  },
+  "integrity_prepare_passed": true,
+  "claims_simulated_only": true,
+  "unknown_submission_budget_check_passed": true,
+  "total900unique_owners": true,
+  "peer_worker01_snapshot_preserved": true,
+  "worker02_export_referenced_not_recomputed": true,
+  "source_changes_published": false
+}

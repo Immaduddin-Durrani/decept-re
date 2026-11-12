@@ -1,0 +1,17 @@
+{
+  "worker": "worker-03",
+  "allocation_id": "team-host-local-tail-402-176-322-v3",
+  "assignment_sha256": "7108cf0aff3810fcb14aaa7863315d1ffdb7fbf969ca26e66c36aa02991ca502",
+  "total_owned": 322,
+  "adopted": true,
+  "returned_episode": "8db41d07616257fe",
+  "state_transfer": false,
+  "completed_results_preserved": true,
+  "ledger_after_sha256": "cfcd2b4ebcebd1f2ff8335f5f139006dcac259668be6d2e3ebecbb56d91580a0",
+  "interrupted_status_change_disclosed": "50331f7c07bb9901",
+  "budgets_reset": false,
+  "cells_and_results_preserved": true,
+  "local_adoption_sha256": "fde55a203099e83fb6643e29da6e86f90ab6f183304654af3681fadfeab6bad1",
+  "exported_at": "2026-11-12T20:36:51.807628+00:00",
+  "report": "docs/team-progress/worker-03/20261112T203651Z-research-outcomes.json"
+}
