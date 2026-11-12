@@ -8847,7 +8847,7 @@
     "active_window_unmodified": true,
     "no_tests_probes_vms_episodes_or_ledger_edits_by_reporter": true
   },
-  "note": "Stopped saved-state snapshot:139/211 completed=85 recorded solved/54unsolved;68pending,3verified full-state deferrals,1original infrastructure-NA. Main c46bf01 integrated locally preserving Hamza recovery and assignment. New one-shotv4 schedules46nondeferred non-Muse,1deferred non-Muse,23nondeferred Muse,2deferred Muse;stable registered order within groups. Original budgets,attempts,unknown usage and progress retained. Fresh qualification required,not performed. No study launched by agent. Current-owned outcomes exclude four foreign worker03 records;eligibility/duplicates remain unadjudicated. Counts are timestamped saved evidence,not a live combined campaign count.",
+  "note": "Stopped saved-state snapshot:139/211 completed=85 recorded solved/54unsolved;68pending,3verified full-state deferrals,1original infrastructure-NA. Main c46bf01 integrated locally preserving Hamza recovery and assignment. New one-shotv5 schedules46nondeferred non-Muse,1deferred non-Muse,23nondeferred Muse,2deferred Muse;stable registered order within groups. Original budgets,attempts,unknown usage and progress retained. Fresh qualification required,not performed. No study launched by agent. Current-owned outcomes exclude four foreign worker03 records;eligibility/duplicates remain unadjudicated. Counts are timestamped saved evidence,not a live combined campaign count.",
   "completed_ids": [
     "2285ebd98a6365d3",
     "1918dcb3e83badbb",
@@ -9215,10 +9215,10 @@
   "interrupted_ids": [],
   "preparation": {
     "shared_main_commit": "c46bf01d6365a6790c5c81092ffb971be6e0f276",
-    "local_runtime_commit": "a75dab2",
-    "source_amendment_version": "portable-source-amendment-hamza-shared-screening-tail-order-v26",
-    "source_amendment_sha256": "dee00e5a081890b3ea045d61268de5dc36f89305781b29b39cc11526673de4d9",
-    "reviewed_plan_sha256": "9b7cf26cd0ad5d553a07e032c877c54169fcbcb5caea540294b7fcf75dd75cf9",
+    "local_runtime_commit": "9acf584",
+    "source_amendment_version": "portable-source-amendment-hamza-shared-screening-tail-order-v27",
+    "source_amendment_sha256": "d2a77f5d85c6204394fe85cbd572faaceaf82c500ea8541be1215ff2c9adf2ba",
+    "reviewed_plan_sha256": "26b3dfc32acec87e8140aa17e9597c638e85ed9b236918d1df3882ba2554992b",
     "dispatch_policy": "worker02-nondeferred-nonmuse-first-v1",
     "dispatch_groups": {
       "(False, False, False)": 46,
@@ -9306,6 +9306,10 @@
     "old_claims_and_plans_preserved": true,
     "fresh_vm_and_streaming_required": true,
     "qualification_or_study_launched_by_agent": false,
-    "launch_command_given_before_progress_publication": true
+    "launch_command_given_before_progress_publication": true,
+    "initial_shared_merge_commit": "a75dab2",
+    "preparation_updated_at": "2026-11-12T06:29:41.625601+00:00",
+    "remote_disconnected_exhaustion_deferral_verified": true,
+    "unlaunched_predecessor_v4_preserved": true
   }
 }
