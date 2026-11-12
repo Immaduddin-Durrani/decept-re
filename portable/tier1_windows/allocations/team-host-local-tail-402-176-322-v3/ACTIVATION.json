@@ -1,0 +1,24 @@
+{
+  "schema": "authorized-ownership-activation-v1",
+  "allocation_id": "team-host-local-tail-402-176-322-v3",
+  "activated_at_utc": "2026-11-12T10:27:08.251512+00:00",
+  "status": "ownership_authorized_local_adoption_pending",
+  "user_authorized": true,
+  "assignments": {
+    "worker-01": "c448992866f647b1d9b18d2b2e6eed317f8a4d3e3cb4e978e359dec457d75d7c",
+    "worker-02": "3206ce0989fc233e315d352e983aec3a20625ce7f8f4e8c807ce5687a9c1c0c8",
+    "worker-03": "7108cf0aff3810fcb14aaa7863315d1ffdb7fbf969ca26e66c36aa02991ca502"
+  },
+  "evidence_sha256": {
+    "docs/team-progress/allocation-evidence/worker-01-20261112T091913Z/REPORT.json": "395737a6edc3408097b93263aed06be32b67f57bc3f389968f46748971b0ad91",
+    "docs/team-progress/allocation-evidence/worker-02/20261112T094710Z/EVIDENCE_REPORT.json": "52dce74b9f950ea2dc105d2828f32a8f9819f282de398bd8bab5ab1bd113410f"
+  },
+  "evidence_parent_commit": "931d9560c865ecaf2fddedb67bada75d1ddd0c76",
+  "no_state_transfer": true,
+  "partial_work_stays_on_execution_host": true,
+  "budgets_reset": false,
+  "local_adoption_receipts": {},
+  "remote_runtime_adoption_verified": false,
+  "current_windows_unchanged": true,
+  "dispatch_gate": "No new-ID dispatch until donor v2 queue is retired and both peers publish compatible v3 adoption receipts;current5080 v2window may finish with existing foreign-IDhold."
+}

@@ -1529,52 +1529,12 @@
   },
   "worker01_recovery_note": "Worker01 exact366ownership:365completed=221recorded solved/144unsolved,1deferred infrastructure,0ordinary pending/claimed/paused/interrupted. Window20261112-125441 added3completions and ended run_deferred_until_next_window;cleanup passed. Only remaining episode6566ef53ee1e83b7 is Muse(meta/muse-glimmer-30b),hard eval-emh-23,B0baseline. Four saved HTTP404errors on12Nov08:19:39/08:20:13/08:21:16/08:23:20UTC;bounded transient policy exhausted and saved full guest state. Checkpoint0,0reported input/output,0submissions,4priorAPIrequests,81920unknown-reserved tokens,293.970priorwall seconds. User reports NVIDIA degraded/function-not-found message;local error records retain404status but no response body,so exact text/servercause is not independently established. This is unfinished endpoint infrastructure work,not an unsolved model result. Receipt/image hashes verified;all365result hashes and identity/oracle classifications verified,362priorresults unchanged. Latest3results:Super73d3c4d862e71c3b unsolved budget_steps,Muse6566ef53ee1e83b7 remainsdeferred,Musebaseline completion is not claimed;Mistralb77e4c7671d40bab unsolved budget_steps,Mistral45283d6e5692820b solved submitted_correct. Original limits,usage,time,reservations and historical qualification waiver retained;no fresh qualification fabricated. Final primary eligibility/duplicate selection unadjudicated. Peer reports preserved from fetched main39a9738. ExactIDmetadata:docs/team-progress/worker-01/20261112T090136Z-research-outcomes.json. No tests,VM/APIprobes,qualifications,studylaunches,ledger edits or cleanup in reporting.",
   "pending_reallocation": {
-    "plan_id": "equal-tail-290-135-245-v2",
-    "status": "exact_ids_frozen_worker01_adopted_peers_unverified",
-    "plan": "docs/team-progress/allocations/equal-tail-290-135-245-v2/PLAN.json",
-    "guide": "docs/team-progress/allocations/equal-tail-290-135-245-v2/README.md",
-    "switch_completed_targets": {
-      "worker-01": 290,
-      "worker-02": 135,
-      "worker-03": 245
-    },
-    "additional_after_switch": {
-      "worker-01": 76,
-      "worker-02": 76,
-      "worker-03": 78
-    },
-    "proposed_final_targets": {
-      "worker-01": 366,
-      "worker-02": 211,
-      "worker-03": 323
-    },
-    "active_assignments_unchanged": false,
-    "automatic_stop_installed": false,
-    "exact_assignment": {
-      "allocation_id": "team-equal-tail-290-135-245-v2",
-      "status": "exact_ids_frozen_awaiting_stopped_host_adoption",
-      "directory": "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2",
-      "exact_ids_assigned": true,
-      "assignment_sha256": {
-        "worker-01": "2aee6d29d814409261665139ebac4079912b7df67712cd0360a5efdfc9e0faef",
-        "worker-02": "c3ae1b347886a3c17be5d94a54dedb349626a51c5ad746ad1bb8d6176e490819",
-        "worker-03": "b07a7a570cf5aa0f67d0267a6d08bfdbb69a051cf7009d1dab0d5b585b9b1aab"
-      },
-      "final_totals": {
-        "worker-01": 366,
-        "worker-02": 211,
-        "worker-03": 323
-      },
-      "fixed_original_prefix_counts": {
-        "worker-01": 290,
-        "worker-02": 135,
-        "worker-03": 245
-      },
-      "transfers": "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/TRANSFERS.json",
-      "ownership": "portable/tier1_windows/allocations/team-equal-tail-290-135-245-v2/OWNERSHIP.json",
-      "activation_receipt": false
-    },
-    "worker01_locally_adopted": true
+    "plan_id": "team-host-local-tail-402-176-322-v3",
+    "status": "ownership_authorized_local_adoption_pending",
+    "plan": "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/PLAN.json",
+    "guide": "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/README.md",
+    "exact_ids_assigned": true,
+    "automatic_adoption_installed": false
   },
   "allocation_rollout": {
     "next_allocation": "team-equal-tail-290-135-245-v2",
@@ -1732,5 +1692,26 @@
     "preparation_updated_at": "2026-11-12T06:29:41.625601+00:00",
     "remote_disconnected_exhaustion_deferral_verified": true,
     "unlaunched_predecessor_v4_preserved": true
+  },
+  "authorized_next_ownership": {
+    "allocation_id": "team-host-local-tail-402-176-322-v3",
+    "activation": "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/ACTIVATION.json",
+    "assignments": {
+      "worker-01": "c448992866f647b1d9b18d2b2e6eed317f8a4d3e3cb4e978e359dec457d75d7c",
+      "worker-02": "3206ce0989fc233e315d352e983aec3a20625ce7f8f4e8c807ce5687a9c1c0c8",
+      "worker-03": "7108cf0aff3810fcb14aaa7863315d1ffdb7fbf969ca26e66c36aa02991ca502"
+    },
+    "totals": {
+      "worker-01": 402,
+      "worker-02": 176,
+      "worker-03": 322
+    },
+    "local_adoption_pending": [
+      "worker-01",
+      "worker-02",
+      "worker-03"
+    ],
+    "historical_worker_snapshots_unchanged": true,
+    "active5080window_unchanged": true
   }
 }

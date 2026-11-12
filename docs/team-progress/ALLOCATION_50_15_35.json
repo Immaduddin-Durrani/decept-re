@@ -372,5 +372,26 @@
     "primary_eligible_unsolved": null,
     "primary_eligibility_not_adjudicated": 139,
     "primary_solve_rate_denominator": null
+  },
+  "authorized_next_ownership": {
+    "allocation_id": "team-host-local-tail-402-176-322-v3",
+    "activation": "portable/tier1_windows/allocations/team-host-local-tail-402-176-322-v3/ACTIVATION.json",
+    "assignments": {
+      "worker-01": "c448992866f647b1d9b18d2b2e6eed317f8a4d3e3cb4e978e359dec457d75d7c",
+      "worker-02": "3206ce0989fc233e315d352e983aec3a20625ce7f8f4e8c807ce5687a9c1c0c8",
+      "worker-03": "7108cf0aff3810fcb14aaa7863315d1ffdb7fbf969ca26e66c36aa02991ca502"
+    },
+    "totals": {
+      "worker-01": 402,
+      "worker-02": 176,
+      "worker-03": 322
+    },
+    "local_adoption_pending": [
+      "worker-01",
+      "worker-02",
+      "worker-03"
+    ],
+    "historical_worker_snapshots_unchanged": true,
+    "active5080window_unchanged": true
   }
 }

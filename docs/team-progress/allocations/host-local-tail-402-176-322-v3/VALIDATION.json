@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-11-12T10:27:08.251512+00:00",
+  "evidence_hashes_match": true,
+  "total_ids": 900,
+  "unique_ids": 900,
+  "ownership_overlap": false,
+  "transferred_untouched_ids": 36,
+  "transferred_per_model": 12,
+  "transferred_per_model_difficulty": 4,
+  "partial_states_moved": 0,
+  "worker03_order_unchanged_except_returned_id": true,
+  "local_runtime_modified": false,
+  "study_launched": false,
+  "historical_workers_unchanged": true
+}
