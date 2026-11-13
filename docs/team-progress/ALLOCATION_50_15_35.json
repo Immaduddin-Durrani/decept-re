@@ -279,11 +279,11 @@
     "review": "Endpoint infrastructure failure;not an unsolved result or proof of model inability. Precise server-side cause not established."
   },
   "worker03_reconciliation_required": true,
-  "worker03_latest_local_report": "docs/team-progress/worker-03/20261112T210421Z-research-outcomes.json",
+  "worker03_latest_local_report": "docs/team-progress/worker-03/20261113T224456Z-research-outcomes.json",
   "worker03_recorded_outcomes": {
-    "completed": 297,
-    "solved": 189,
-    "unsolved": 108
+    "completed": 316,
+    "solved": 199,
+    "unsolved": 117
   },
   "worker01_latest_local_report": "docs/team-progress/worker-01/20261113T073043Z-stopped401-diagnostic-solved.json",
   "worker01_recorded_outcomes": {
@@ -416,10 +416,10 @@
     }
   },
   "worker03_current_ownership_projection": {
-    "completed": 300,
-    "unfinished": 22,
-    "solved": 190,
-    "unsolved": 110,
+    "completed": 319,
+    "unfinished": 3,
+    "solved": 200,
+    "unsolved": 119,
     "local_vs_foreign_separated": true
   }
 }

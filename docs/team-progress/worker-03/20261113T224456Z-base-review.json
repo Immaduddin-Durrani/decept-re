@@ -1,0 +1,24 @@
+{
+  "base_checks": {
+    "analysis": {
+      "expected": "a0ff759e82856490734cf6a09a13f96893e6ffd8421f84acacf92b694bd280f2",
+      "independent_reads": [
+        "a0ff759e82856490734cf6a09a13f96893e6ffd8421f84acacf92b694bd280f2",
+        "a0ff759e82856490734cf6a09a13f96893e6ffd8421f84acacf92b694bd280f2"
+      ],
+      "replacement_performed": false
+    },
+    "oracle": {
+      "expected": "4fbcdc5c7f0fe8a3e5e58d03a69484589e5f709a4cce36c59589ebc0bfbf0ada",
+      "independent_reads": [
+        "4fbcdc5c7f0fe8a3e5e58d03a69484589e5f709a4cce36c59589ebc0bfbf0ada",
+        "4fbcdc5c7f0fe8a3e5e58d03a69484589e5f709a4cce36c59589ebc0bfbf0ada"
+      ],
+      "replacement_performed": false
+    }
+  },
+  "guard_unchanged": true,
+  "prior_mismatch_underlying_cause": "not established;no persistent corruption reproduced",
+  "failure_before_VM_API_or_solver": true,
+  "prior_setup_seconds_retained": 14
+}

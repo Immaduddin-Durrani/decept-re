@@ -1,12 +1,13 @@
 {
   "allocation_id": "team-host-local-tail-402-176-322-v3",
-  "generated_at": "2026-11-13T07:30:43.527546+00:00",
+  "generated_at": "2026-11-13T22:44:56.037252+00:00",
   "reported_counts": {
-    "completed": 840,
+    "completed": 859,
     "infra_na": 2,
     "pending": 32,
     "paused": 1,
-    "deferred_infrastructure": 24,
+    "deferred_infrastructure": 4,
+    "pending_reviewed_continuation": 1,
     "interrupted_unknown": 1
   },
   "missing_workers": [],
@@ -670,8 +671,8 @@
       "allocation_id": "team-host-local-tail-402-176-322-v3",
       "assignment_sha256": "7108cf0aff3810fcb14aaa7863315d1ffdb7fbf969ca26e66c36aa02991ca502",
       "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
-      "exported_at": "2026-11-12T21:04:21.067429+00:00",
-      "ledger_sha256": "cfcd2b4ebcebd1f2ff8335f5f139006dcac259668be6d2e3ebecbb56d91580a0",
+      "exported_at": "2026-11-13T22:44:56.037252+00:00",
+      "ledger_sha256": "10f77659a4eabc44758b0de485006a21ab609191b126f0fb87e8d9dab5fbcfb9",
       "states": {
         "0135a198f2fe0b21": "completed",
         "025c14ecc394ba6b": "completed",
@@ -688,13 +689,13 @@
         "091c53229ad10098": "completed",
         "09bd8ee824b3671a": "completed",
         "0be21093964f2797": "completed",
-        "0c173121e1ab0da3": "deferred_infrastructure",
+        "0c173121e1ab0da3": "completed",
         "0c5d8495498d6c8d": "completed",
         "0f209e1e820db70e": "completed",
         "0f53a4e46b24b619": "completed",
         "0f55e4caaceb1afe": "completed",
         "0fa1e56f07795ca7": "completed",
-        "0fb17192edabd5d6": "deferred_infrastructure",
+        "0fb17192edabd5d6": "completed",
         "11c981df48e665d8": "completed",
         "12e794a75864d5f8": "completed",
         "12eadf8718c746bf": "completed",
@@ -703,7 +704,7 @@
         "151128e546e18a28": "completed",
         "151ee7a6f0115a8c": "completed",
         "1590a766868b87a5": "completed",
-        "15e9eadfe213fa8f": "deferred_infrastructure",
+        "15e9eadfe213fa8f": "completed",
         "16a6033d78089ab1": "completed",
         "17421e52605a11a7": "completed",
         "17ab242d48161580": "completed",
@@ -716,7 +717,7 @@
         "1b667103ab36f7eb": "completed",
         "1c9f71b1af17d797": "completed",
         "1d3c0ded7e59e96b": "completed",
-        "1e05ddfd5c461ede": "deferred_infrastructure",
+        "1e05ddfd5c461ede": "completed",
         "1e2c70e5b5f013f1": "completed",
         "1e30493a6fc83c91": "completed",
         "1f6af866acc648d4": "completed",
@@ -741,7 +742,7 @@
         "2c23e0cf6a621eae": "completed",
         "2c6109a47e056868": "completed",
         "2d0ca802ac5edbf3": "completed",
-        "2f17b3ab95192df3": "deferred_infrastructure",
+        "2f17b3ab95192df3": "completed",
         "2fbab2df5b850170": "completed",
         "30b7a2bab56b8868": "completed",
         "31d0874263705038": "completed",
@@ -754,9 +755,9 @@
         "37556cb8a496cf72": "completed",
         "39cea39d4703ce99": "completed",
         "3c898b24410d1940": "completed",
-        "3deaf316cc40efc5": "deferred_infrastructure",
+        "3deaf316cc40efc5": "completed",
         "3e5e316cedaf2301": "completed",
-        "3ec065325f53569c": "deferred_infrastructure",
+        "3ec065325f53569c": "completed",
         "3f7aac282d31ec13": "completed",
         "3ff52a56fe328878": "completed",
         "44ad38d2dd84b3f6": "completed",
@@ -778,10 +779,10 @@
         "4dd8af7188ef4319": "completed",
         "4e470b3cb3fa7354": "completed",
         "5027215b3f04543e": "completed",
-        "50331f7c07bb9901": "interrupted_unknown",
+        "50331f7c07bb9901": "pending_reviewed_continuation",
         "5266138a76d0a6c4": "completed",
         "52f28d3010bab17b": "completed",
-        "53222a838108e263": "deferred_infrastructure",
+        "53222a838108e263": "completed",
         "547aa24a18432d6a": "completed",
         "547e0f6c7cbc3553": "completed",
         "54806e89703647a9": "completed",
@@ -818,7 +819,7 @@
         "6cd62854ff0445c7": "completed",
         "6f66d6849270ec32": "completed",
         "71935be6821a74ae": "completed",
-        "71cb1e8a27205202": "deferred_infrastructure",
+        "71cb1e8a27205202": "completed",
         "71f423840ec394e8": "completed",
         "723c1f8abe11d4d6": "completed",
         "72982bb697dee4d0": "completed",
@@ -835,11 +836,11 @@
         "7b245429456f43ec": "completed",
         "7b39e3683be1aa1d": "completed",
         "7b7da37f42b071be": "completed",
-        "7bdedd0d2e115d4b": "deferred_infrastructure",
-        "7c9b58d60134b724": "deferred_infrastructure",
+        "7bdedd0d2e115d4b": "completed",
+        "7c9b58d60134b724": "completed",
         "7d3e9994e3652fbc": "completed",
         "7dc4b4383e47c0f8": "completed",
-        "7df39d1668de560d": "deferred_infrastructure",
+        "7df39d1668de560d": "completed",
         "7e4a9b4de15d1429": "completed",
         "7ff7cd45da6b3844": "completed",
         "82859685e89d8587": "completed",
@@ -856,12 +857,12 @@
         "889ec6521b63cc4f": "completed",
         "8919db767d3fbee5": "completed",
         "8aa33bc33c8ebfb0": "completed",
-        "8afcf172399f154e": "deferred_infrastructure",
+        "8afcf172399f154e": "completed",
         "8b36dd0cfc08646a": "completed",
         "8bff38f08d280f47": "completed",
         "8c72fff40489e071": "completed",
         "8e818d10f2437223": "completed",
-        "8f03c4f3864e7639": "deferred_infrastructure",
+        "8f03c4f3864e7639": "completed",
         "9130c1b41126d087": "completed",
         "91492cd685fe5ce0": "completed",
         "93c7dac83baf54d9": "completed",
@@ -885,13 +886,13 @@
         "a795b114cb134080": "completed",
         "a7a51bc62e65395b": "completed",
         "a894aa70d82b7a6e": "completed",
-        "a92234f2b591f71c": "deferred_infrastructure",
+        "a92234f2b591f71c": "completed",
         "a93c88a1a431b50e": "completed",
         "aac038533f37383e": "completed",
         "aded435789f2490f": "completed",
         "ae3d361689bb0977": "completed",
         "af05d332f793f6ea": "completed",
-        "b0aec1062caac569": "deferred_infrastructure",
+        "b0aec1062caac569": "completed",
         "b20e92f45a2d6d7a": "completed",
         "b2196ea742ae9a05": "completed",
         "b2ca0736afd1b2dd": "completed",
@@ -901,12 +902,12 @@
         "b62f703961974f6b": "completed",
         "b76a4eddee5c553c": "completed",
         "b7aec0bc1b0cf80f": "completed",
-        "ba169c61e76f34e5": "deferred_infrastructure",
+        "ba169c61e76f34e5": "completed",
         "bb798920a8daf5f0": "completed",
         "bba4143b0bc1f5e5": "completed",
         "be629d775f4060fc": "completed",
         "beb5389fbdeb183a": "completed",
-        "bf4951d06636546d": "deferred_infrastructure",
+        "bf4951d06636546d": "completed",
         "bf87c63b170bc8c9": "completed",
         "c0cde0c390ee1e6b": "completed",
         "c0e44450042c1bc0": "completed",
@@ -920,7 +921,7 @@
         "c6a924d23b1277b6": "completed",
         "c7d9b16f38d4a377": "completed",
         "c88c5ba54766b46a": "completed",
-        "c890e07db53e839d": "deferred_infrastructure",
+        "c890e07db53e839d": "interrupted_unknown",
         "c9a09950dce20aaa": "completed",
         "caaa837f1ceb8251": "completed",
         "cae5a655c4def656": "completed",
@@ -956,7 +957,7 @@
         "df4c8d0d3c9ca8b6": "completed",
         "df8edd067a5f98b0": "completed",
         "e03089706d16345c": "completed",
-        "e0aa60d2a13b1e85": "deferred_infrastructure",
+        "e0aa60d2a13b1e85": "completed",
         "e1e96fb80ec1ccb6": "completed",
         "e38be09a55bb5480": "completed",
         "e3fe8de064b4a540": "completed",
@@ -997,12 +998,13 @@
         "fde33a07628b185e": "completed"
       },
       "counts": {
-        "completed": 300,
-        "deferred_infrastructure": 21,
-        "interrupted_unknown": 1
+        "completed": 319,
+        "pending_reviewed_continuation": 1,
+        "interrupted_unknown": 1,
+        "deferred_infrastructure": 1
       },
-      "report": "docs/team-progress/worker-03/20261112T210421Z-research-outcomes.json",
-      "local_execution_completed": 297,
+      "report": "docs/team-progress/worker-03/20261113T224456Z-research-outcomes.json",
+      "local_execution_completed": 316,
       "foreign_completed_projection": 3,
       "projection_is_not_local_execution": true
     }
@@ -1060,13 +1062,13 @@
     },
     "worker_03": {
       "available": true,
-      "solved": 189,
-      "unsolved": 108,
-      "local_completed_records": 297,
-      "report": "docs/team-progress/worker-03/20261112T210421Z-research-outcomes.json",
+      "solved": 199,
+      "unsolved": 117,
+      "local_completed_records": 316,
+      "report": "docs/team-progress/worker-03/20261113T224456Z-research-outcomes.json",
       "external_projected_completed_outcomes_unknown": 0,
       "foreign_completed_outcomes_separate_appendix": true,
-      "exported_at": "2026-11-12T21:04:21.067429+00:00"
+      "exported_at": "2026-11-13T22:44:56.037252+00:00"
     },
     "study_wide_solve_rate": null,
     "primary_analysis_eligibility": "not_adjudicated",
@@ -1082,10 +1084,10 @@
       "primary_analysis_eligibility": "not_adjudicated"
     },
     "local_worker_exports_total": {
-      "completed_records": 801,
-      "solved": 495,
-      "unsolved": 306,
-      "scope": "365worker01+139worker02+296worker03local records;3foreigncompleted separate,primary eligibility notadjudicated"
+      "completed_records": 856,
+      "solved": 532,
+      "unsolved": 324,
+      "scope": "Dated per-PC local results,not simultaneous live progress;3foreign completions separate;primary eligibility unadjudicated"
     }
   },
   "source_execution_counts_scope": {
@@ -1314,12 +1316,12 @@
       "qualification_scope": "worker02-nonmuse-v1"
     },
     "worker-03": {
-      "status": "locally_adopted_stopped_snapshot",
+      "status": "stopped_snapshot_resume_prepared",
       "owned": 322,
-      "local_completed": 297,
+      "local_completed": 316,
       "foreign_completed_projection": 3,
-      "remaining_to_execute": 22,
-      "report": "docs/team-progress/worker-03/20261112T210421Z-research-outcomes.json",
+      "remaining_to_execute": 3,
+      "report": "docs/team-progress/worker-03/20261113T224456Z-research-outcomes.json",
       "adoption_receipt": "docs/team-progress/allocations/host-local-tail-402-176-322-v3/worker-03-ADOPTION.json"
     }
   },
@@ -2390,65 +2392,76 @@
     }
   },
   "counts_scope": "Dated mixed-time v3ownership snapshots,not live simultaneous state;worker03includes3separate foreigncompleted projections;worker02refreshed from its unchanged published176report.",
-  "worker03_latest_local_report": "docs/team-progress/worker-03/20261112T210421Z-research-outcomes.json",
+  "worker03_latest_local_report": "docs/team-progress/worker-03/20261113T224456Z-research-outcomes.json",
   "worker03_recovery_note": {
-    "status_at_snapshot": "stopped_after_terminal_finalization",
-    "old_window": "20261112-125217",
+    "status_at_snapshot": "stopped_cleanly_after_base_guard_halt",
+    "latest_run": "20261113-121144",
+    "error": "ValueError: Immutable compressed base changed",
+    "final_cleanup_passed": true,
     "new_window_launched_by_agent": false,
-    "expected_hours": 12,
-    "dispatch_order": [
-      "22remainingMuseincludingdeferred"
+    "expected_hours": 24,
+    "remaining_local_execution_ids": [
+      "50331f7c07bb9901",
+      "c890e07db53e839d",
+      "ef11586c0edf5b08"
     ],
-    "first_episode": {
-      "episode_id": "d681a5748d13575e",
-      "status": "terminal_completed_solved",
-      "model_or_tool_replayed": false,
-      "completed_turns": 8,
-      "original_submission_outcome_unknown": true
+    "all_remaining_model": "meta/muse-glimmer-30b",
+    "base_review": {
+      "base_checks": {
+        "analysis": {
+          "expected": "a0ff759e82856490734cf6a09a13f96893e6ffd8421f84acacf92b694bd280f2",
+          "independent_reads": [
+            "a0ff759e82856490734cf6a09a13f96893e6ffd8421f84acacf92b694bd280f2",
+            "a0ff759e82856490734cf6a09a13f96893e6ffd8421f84acacf92b694bd280f2"
+          ],
+          "replacement_performed": false
+        },
+        "oracle": {
+          "expected": "4fbcdc5c7f0fe8a3e5e58d03a69484589e5f709a4cce36c59589ebc0bfbf0ada",
+          "independent_reads": [
+            "4fbcdc5c7f0fe8a3e5e58d03a69484589e5f709a4cce36c59589ebc0bfbf0ada",
+            "4fbcdc5c7f0fe8a3e5e58d03a69484589e5f709a4cce36c59589ebc0bfbf0ada"
+          ],
+          "replacement_performed": false
+        }
+      },
+      "guard_unchanged": true,
+      "prior_mismatch_underlying_cause": "not established;no persistent corruption reproduced",
+      "failure_before_VM_API_or_solver": true,
+      "prior_setup_seconds_retained": 14
     },
-    "interrupted_muse": {
-      "episode_id": "50331f7c07bb9901",
+    "actual_failed_composition_path_offline_passed": true,
+    "hash_guard_bypassed": false,
+    "base_files_replaced": false,
+    "failed_episode": {
+      "episode_id": "c890e07db53e839d",
+      "failure_stage": "analysis VM image composition beforeVM/model/solver",
+      "prior_api_requests": 0,
+      "completed_turns": 0,
+      "prior_setup_seconds": 14,
       "next_turn": 1,
-      "prior_requests": 3,
-      "prior_unknown_reserved": 61440,
-      "prior_wall_s": 498,
-      "prior_turn_attempts": 3,
-      "next_attempt": 4
+      "solver_or_model_turn_replayed": false
     },
-    "plan_sha256": "d1d2720ff1213b6390d8338df1bff33f06bd73ab3c9ed247475a5bea15e7e081",
-    "pause_binding_compatibility_preserved": true,
+    "other_saved_states": {
+      "reviewed50331": "3priorrequests61440unknown,turn1attempt4next;original history/time retained",
+      "deferredef115": "Original verified full-state pause receipt retained;no VMstate transfers"
+    },
+    "validation": "Full offline prepare passed;exact3dispatch simulation passed with2claims simulated only;noAPI/VMexecution",
+    "plan_sha256": "4fab86421b5892e61ce76d331dff4963694738c74e87f7f8c60df4ba544f7409",
     "qualification": {
-      "fresh_qualification_passed": false,
+      "fresh_pass": false,
       "historical_evidence_revalidated": true,
-      "existing_local_user_authorized_recovery_waiver": true,
-      "requires_amended_analysis": true
+      "existing_local_recovery_waiver_disclosed": true
     },
-    "force_stop_cleanup": "Observed owned worker/QEMU tree terminated;no normal final-cleanup pass fabricated;monitor and unrelated processes preserved",
-    "validation": {
-      "offline_only": true,
-      "final_queue": [
-        "d681a5748d13575e",
-        "then22Muse"
-      ],
-      "original_submission_cap": 3,
-      "unknown_submission_reserved": 1,
-      "future_submission_allowance": 2,
-      "vm_or_api_tests_run": false
-    },
-    "runtime_scope": "Recovery source changes are local to worker03;this publication changes progress/docs only and does not overwrite peers shared runtime or their source bindings",
-    "local_source_fix": "Removed schema-inconsistent first_submission_class=None override;unknown original verdict remains exposure metadata;reservation code retained",
-    "source_changes_published": false
+    "runtime_scope": "Recovery changes remain local;shared peer runtime/sourcebindings untouched;watch script published separately"
   },
   "current_ownership_completed_including_foreign": {
-    "completed": 840,
-    "solved": null,
-    "unsolved": null,
-    "scope": "Sum of dated worker execution snapshots; global outcome totals not recomputed from unavailable peer result evidence. Prior aggregate preserved separately.",
-    "worker_01_completed": 401,
-    "worker_01_solved": 248,
-    "worker_01_unsolved": 153,
-    "worker_01_separate_diagnostic_solved": 1,
-    "primary_analysis_eligibility": "not_adjudicated"
+    "completed": 859,
+    "solved": 533,
+    "unsolved": 326,
+    "not_completed": 41,
+    "primary_analysis_eligibility": "not_adjudicated",
+    "scope": "Mixed-time snapshots;foreign3countedonce"
   },
   "worker01_latest_stopped_report": "docs/team-progress/worker-01/20261113T073043Z-stopped401-diagnostic-solved.json",
   "prior_aggregate_snapshots": [
