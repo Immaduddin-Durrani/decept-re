@@ -226,10 +226,8 @@
   },
   "candidate_known_state_counts": {
     "worker-01": {
-      "completed": 379,
-      "pending": 21,
-      "infra_na": 1,
-      "deferred_infrastructure": 1
+      "completed": 401,
+      "infra_na": 1
     },
     "worker-02": {
       "completed": 37,
@@ -250,7 +248,7 @@
     "saved_turns": 20
   },
   "local_adoption_status": {
-    "worker-01": "402adopted;379completed,21pending,1deferredMuse,1infraNA;diagnostic2prepared not launched",
+    "worker-01": "402owned;401completed248solved153unsolved;0pending/deferred;1originalinfraNA with separate solved diagnostic,not substituted",
     "worker-02": "211owned:139completed=85solved/54unsolved,3deferred,68pending,1infraNA;stopped snapshot;shared screening/degraded fixes integrated locally;nondeferred non-Muse first;qualification/launch not performed",
     "worker-03": "Exact equal-tail323adopted;screening503;two reviewed turn1continuations retained,24h launch command supplied"
   },
@@ -287,7 +285,7 @@
     "solved": 189,
     "unsolved": 108
   },
-  "worker01_latest_local_report": "docs/team-progress/worker-01/20261112T204232Z-halted379-diagnostic-preparation.json",
+  "worker01_latest_local_report": "docs/team-progress/worker-01/20261113T073043Z-stopped401-diagnostic-solved.json",
   "worker01_recorded_outcomes": {
     "solved": 170,
     "unsolved": 115,
