@@ -1,0 +1,53 @@
+{
+  "allocation_id": "team-host-local-tail-402-176-322-v3",
+  "assignment_sha256": "7108cf0aff3810fcb14aaa7863315d1ffdb7fbf969ca26e66c36aa02991ca502",
+  "report": "docs/team-progress/worker-03/20261114T000639Z-allocation-complete-outcomes.json",
+  "totals": {
+    "completed": 322,
+    "solved": 202,
+    "unsolved": 120,
+    "remaining": 0
+  },
+  "local_results": {
+    "completed": 319,
+    "solved": 201,
+    "unsolved": 118
+  },
+  "foreign_completed": [
+    {
+      "episode_id": "c4992830844b2c69",
+      "execution_host": "Hamza PC",
+      "registered_owner": "worker-03",
+      "local_state": "pending",
+      "recorded_outcome": "unsolved",
+      "result_sha256": "b4fb1402742a36b877998c2e284145ba03b317a3d73f56ebf89fce63f01c22d6",
+      "dispatch_prohibited": true,
+      "primary_analysis_eligibility": "not_adjudicated"
+    },
+    {
+      "episode_id": "9ae44f31859447df",
+      "execution_host": "Hamza PC",
+      "registered_owner": "worker-03",
+      "local_state": "pending",
+      "recorded_outcome": "unsolved",
+      "result_sha256": "8c72b1b389290b7ce13d5372f363914cfacc4e9f2d25393ee69e2662d89c4812",
+      "dispatch_prohibited": true,
+      "primary_analysis_eligibility": "not_adjudicated"
+    },
+    {
+      "episode_id": "64af6550da8f3e21",
+      "execution_host": "Hamza PC",
+      "registered_owner": "worker-03",
+      "local_state": "pending",
+      "recorded_outcome": "solved",
+      "result_sha256": "141ce62b7c565529d3f80379d2ee0a5e0ed61ee42c70663aded9c8d538db48d9",
+      "dispatch_prohibited": true,
+      "primary_analysis_eligibility": "not_adjudicated"
+    }
+  ],
+  "all322unique_covered": true,
+  "all319local_schemas_passed": true,
+  "peer_snapshots_unchanged": true,
+  "cleanup_passed": true,
+  "scientific_eligibility": "not_adjudicated"
+}
