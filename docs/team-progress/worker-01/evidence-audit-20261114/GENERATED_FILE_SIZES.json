@@ -1,0 +1,11 @@
+{
+  "source_backup_bytes": 46326717,
+  "source_backup_sha256": "da5e26ee9042f338eea9303c8ecd1b2c4cfff470f0df6ad3319e3387c65dea93",
+  "private_manifest_bytes": 707250,
+  "private_manifest_sha256": "4cef189a5820dc0d7f99dc6e1747b86e110c9e86474f9bcd59b2b4e2d2cfe40d",
+  "superseded_partial_audit_files": 81,
+  "superseded_partial_audit_bytes": 8631978,
+  "compact_sanitized_bytes": 8140643,
+  "no_further_backups": true,
+  "no_deletions": true
+}

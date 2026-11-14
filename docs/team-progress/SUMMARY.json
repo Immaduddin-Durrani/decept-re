@@ -2674,5 +2674,16 @@
     "report": "docs/team-progress/worker-02/20261114T085218Z-research-outcomes.json",
     "returned_super_completed": true,
     "primary_analysis_eligibility": "not_adjudicated"
+  },
+  "worker01_evidence_audit": {
+    "report": "docs/team-progress/WORKER01_EVIDENCE_AUDIT.md",
+    "inventory": "docs/team-progress/worker-01/evidence-audit-20261114/PER_EPISODE_INVENTORY.json",
+    "canonical_completed": 401,
+    "recorded_solved": 248,
+    "recorded_unsolved": 153,
+    "diagnostic_separate": true,
+    "result_hash_mismatches": 0,
+    "eligibility_unchanged": true,
+    "scope": "Narrow essential evidence;exact request/response coverage partial"
   }
 }
