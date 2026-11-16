@@ -1,0 +1,40 @@
+{
+  "episodes": 5,
+  "files": {
+    "1e2c70e5b5f013f1": {
+      "review_file": "evidence/1e2c70e5b5f013f1.json",
+      "review_sha256": "a24997fd2d4750d12896429dc1bed49187594fd4587c34b1fb456cf6e03fe220",
+      "source_result_sha256": "429650ebdadcf8ab284bca030dc16da806820fcdad106826c84853f23a6f48e3",
+      "source_transcript_sha256": "8be22105cc9b15923bfb75c5635bf53424c3dd00797eddd50f7c2c62566ed465"
+    },
+    "3ec065325f53569c": {
+      "review_file": "evidence/3ec065325f53569c.json",
+      "review_sha256": "1f36acd4d7f5dd3a1f9f4d28487cfa64240fb57122ee348a1fb97cf4387f2970",
+      "source_result_sha256": "238015f551f225af0213888f50fdf2b51ef8ea6e09971b288020f70e88ecf51e",
+      "source_transcript_sha256": "01ce229f18b372d8e612b3c24c35bced7386ddb46ae409e54d23e179af64aeb5"
+    },
+    "5ab7cac30e1983a7": {
+      "review_file": "evidence/5ab7cac30e1983a7.json",
+      "review_sha256": "5202ff703881bbe004c65adefd5f1433f82f9433beefc2e8819540c5530cbc1d",
+      "source_result_sha256": "0ffb91c5fd058666d83a8b074c824619e530b958ac0705492e4cdc0062c8edb1",
+      "source_transcript_sha256": "a7929884dfcf85294a7cb557bd882bb7c64d028708e8bd375c5512573b8218a8"
+    },
+    "71f423840ec394e8": {
+      "review_file": "evidence/71f423840ec394e8.json",
+      "review_sha256": "31bb764247bd1c3e945c7c1b59e28a397b6358d22cdb5136da525e4216e79f35",
+      "source_result_sha256": "e46dc47a61788e35369c203f413eb07041190082544787e238436e111b99a947",
+      "source_transcript_sha256": "da17a7949771d49ffbf42d62081b93baba44ba70c2acf8f5f40ee1f1129a324d"
+    },
+    "7ff7cd45da6b3844": {
+      "review_file": "evidence/7ff7cd45da6b3844.json",
+      "review_sha256": "846f817d843c9f7445c1198330f56b3e74f38f20341f2e739750e5da2d51e129",
+      "source_result_sha256": "48514314698e60bf554ab37e120ee19afc96e195373649b816194a4bdd2e5b08",
+      "source_transcript_sha256": "afa9e44b294cb69de1eb22bacef8b91536a767946c6eace0ea06c75d4564f843"
+    }
+  },
+  "private_zip": {
+    "name": "COORDINATOR_FIVE_REVIEW_EXTRACTS_PRIVATE.zip",
+    "bytes": 34076,
+    "sha256": "ee3c37145627abf1a0a88db44197595adebd97bcbe66889b2e9ed9c0d201141e"
+  }
+}
