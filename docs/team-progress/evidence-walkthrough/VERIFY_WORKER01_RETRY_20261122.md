@@ -141,3 +141,34 @@ against their exact local bytes with git show origin/main:path. Return the
 commit URL, report paths, hashes and status. Explicitly tell the coordinator
 to fetch main. A partial verification report is acceptable when originals
 are unavailable; explain the exact missing dependency.
+
+
+## Receipt reconciliation, 22 November 2026
+
+Both host receipts were fetched and their committed bytes checked against
+their manifests. See worker-01/20261122/VERIFICATION.json and SUMMARY.md
+from commit 751063260c93ec884224bc0b4917b23d857dded3, and
+worker-02/20261122/SUMMARY.md from
+52109fa3be5861e38b5c300604878e4956f1616b.
+
+The originating host verified the two expected result hashes, attempt-link
+hash and the retry's recorded oracle acceptance. Its 195 artifact checks
+comprise 179 historical-hash matches, 15 current hashes without prior
+expectations and one mismatch. The retained PLAN.json differs from the
+claim-bound hash. The historical bound plan bytes, change time and cause
+remain unresolved. Keep that exception explicit alongside the fresh-budget
+selection and retained original unavailable outcome.
+
+The coordinator's existing ANALYSIS_RETRY_SELECTION_20261114.md is being
+published with this reconciliation. It documents the post-outcome selection
+for the exploratory analysis. Its publication supplies the missing shared
+reference and does not establish why the earlier plan bytes differ.
+
+The four worker-02 final original results remain unavailable and
+summary-supported. The follow-up had no access to the saved Windows recovery
+stores. It reports zero additional originals, with earlier interrupted
+attempts and partial evidence recorded separately.
+
+The local manuscript and compact supplement now include the receipt findings
+and planning-file limitation. Selected outcome counts and sensitivity flags
+retain the documented selection. No reruns were performed.
