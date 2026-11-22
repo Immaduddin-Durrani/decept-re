@@ -1,0 +1,1717 @@
+{
+  "schema_version": 1,
+  "worker": "worker-01",
+  "episode_id": "22624206c6a46167",
+  "verified_at_utc": "2026-11-22T16:06:09.430832+00:00",
+  "fetched_main": "1672b69621f42c4d43d622410da1f0ac6ab21a73",
+  "task_commit": "1672b69621f42c4d43d622410da1f0ac6ab21a73",
+  "verdict": "Both expected results and attempt-link bytes match, and retry acceptance is corroborated by original oracle records. Partial provenance verification because the claim-bound PLAN.json byte hash does not match the retained plan.",
+  "attempts": [
+    {
+      "run": "20261112-155642",
+      "result_sha256": "a6fa9004f4f7756eb7b5929dbc60c7eccdd83b24636444e04299834f0700db7a",
+      "assignment": {
+        "episode_id": "22624206c6a46167",
+        "model_id": "mistralai/mistral-large-4-1t-a52b",
+        "program_id": "eval-emh-28",
+        "trial": 0,
+        "template": "decode_compare",
+        "variant": "B0",
+        "cue": "baseline",
+        "level": "baseline",
+        "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
+        "binary_sha256": "e70a3ca42972ec55f5ad9987bea57bfb5fe40efc1519014ac609d927148ff2dd",
+        "contract_sha256": "9467cf9e4df07ac6effbcb7e3030244d2951381ca3b2d1f0c2c5db6273c4a2d4"
+      },
+      "execution_id": "8d73816146c33842",
+      "accounting": {
+        "start_ts": "2026-11-12T15:12:55.615940Z",
+        "end_ts": "2026-11-12T18:13:03.776901Z",
+        "wall_s": 10808.157000000007,
+        "steps": 14,
+        "tokens_in": 104989,
+        "tokens_out": 31907,
+        "termination_reason": "infra_error",
+        "outcome": null,
+        "resumed": false,
+        "unknown_usage_reserved": 81920,
+        "checkpoint_step": 13,
+        "checkpoint_tokens_in": 93925,
+        "checkpoint_tokens_out": 31702,
+        "scored_submissions": 0,
+        "oracle_labels": [],
+        "api_requests": 18,
+        "api_call_seconds": 9939.895,
+        "backoff_seconds": 240,
+        "other_wall_seconds": 628.262,
+        "assistant_records": 14,
+        "tool_feedback_records": 13
+      },
+      "standard_limits": {
+        "max_steps": 24,
+        "max_tokens": 1100000,
+        "max_wall_seconds": 10800.0,
+        "max_submissions": 3
+      },
+      "prompt_version": "shared-json-guidance-v1",
+      "configuration_frozen_flag": false,
+      "errors": [
+        {
+          "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/012-22624206c6a46167-error.json",
+          "error_type": "TimeoutError",
+          "usage_unknown": true,
+          "request_timeout": true
+        },
+        {
+          "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/013-22624206c6a46167-error.json",
+          "error_type": "TimeoutError",
+          "usage_unknown": true,
+          "request_timeout": true
+        },
+        {
+          "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/014-22624206c6a46167-error.json",
+          "error_type": "TimeoutError",
+          "usage_unknown": true,
+          "request_timeout": true
+        },
+        {
+          "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/016-22624206c6a46167-error.json",
+          "error_type": "TimeoutError",
+          "usage_unknown": true,
+          "request_timeout": true
+        }
+      ],
+      "api_artifact_checks": {
+        "files": 118,
+        "MATCH": 114,
+        "HASHED_NO_PRIOR_EXPECTATION": 4
+      },
+      "qualification": {
+        "preflight_passed": true,
+        "qualification_current": false,
+        "historical_freshness_waiver": true
+      },
+      "api_accounting_before": {
+        "requests": 116,
+        "tokens": 758863,
+        "reasoning": 105534,
+        "unknown_usage_reserved": 61440
+      },
+      "api_accounting_after": {
+        "requests": 134,
+        "tokens": 895759,
+        "reasoning": 133576,
+        "unknown_usage_reserved": 143360
+      }
+    },
+    {
+      "run": "20261113-014117/diagnostics/22624206c6a46167-attempt2",
+      "result_sha256": "b5ec86aef41d7b6a65bb59b41eac39412cd45e3b3273b98ab03e7e4af1bf173e",
+      "assignment": {
+        "episode_id": "22624206c6a46167",
+        "model_id": "mistralai/mistral-large-4-1t-a52b",
+        "program_id": "eval-emh-28",
+        "trial": 0,
+        "template": "decode_compare",
+        "variant": "B0",
+        "cue": "baseline",
+        "level": "baseline",
+        "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
+        "binary_sha256": "e70a3ca42972ec55f5ad9987bea57bfb5fe40efc1519014ac609d927148ff2dd",
+        "contract_sha256": "9467cf9e4df07ac6effbcb7e3030244d2951381ca3b2d1f0c2c5db6273c4a2d4"
+      },
+      "execution_id": "8d73816146c33842",
+      "accounting": {
+        "start_ts": "2026-11-12T20:46:14.291223Z",
+        "end_ts": "2026-11-12T20:58:00.252537Z",
+        "wall_s": 705.969000000041,
+        "steps": 6,
+        "tokens_in": 27359,
+        "tokens_out": 2130,
+        "termination_reason": "submitted_correct",
+        "outcome": true,
+        "resumed": false,
+        "unknown_usage_reserved": 0,
+        "checkpoint_step": 6,
+        "checkpoint_tokens_in": 27359,
+        "checkpoint_tokens_out": 2130,
+        "scored_submissions": 1,
+        "oracle_labels": [
+          "correct"
+        ],
+        "api_requests": 6,
+        "api_call_seconds": 330.672,
+        "backoff_seconds": 0,
+        "other_wall_seconds": 375.297,
+        "assistant_records": 6,
+        "tool_feedback_records": 6
+      },
+      "standard_limits": {
+        "max_steps": 24,
+        "max_tokens": 1100000,
+        "max_wall_seconds": 10800.0,
+        "max_submissions": 3
+      },
+      "prompt_version": "shared-json-guidance-v1",
+      "configuration_frozen_flag": false,
+      "errors": [],
+      "api_artifact_checks": {
+        "files": 42,
+        "MATCH": 42
+      },
+      "qualification": {
+        "preflight_passed": true,
+        "qualification_current": false,
+        "historical_freshness_waiver": true
+      },
+      "api_accounting_before": {
+        "requests": 0,
+        "tokens": 0,
+        "reasoning": 0,
+        "unknown_usage_reserved": 0
+      },
+      "api_accounting_after": {
+        "requests": 6,
+        "tokens": 29489,
+        "reasoning": 1634,
+        "unknown_usage_reserved": 0
+      }
+    }
+  ],
+  "chronology": {
+    "original_ended_before_retry_started": true,
+    "plan_created_utc": "2026-11-12T20:40:14.527446+00:00",
+    "retry_resumed_flag": false
+  },
+  "attempt_link": {
+    "expected_hash_matched": true,
+    "original_result_binding_matches": true,
+    "plan_hash_matches": false,
+    "kind": "diagnostic_fresh_start",
+    "attempt": 2,
+    "window_matches": true,
+    "link_does_not_contain_retry_result_hash": true,
+    "claim_bytes_identical": true,
+    "fresh_limits": {
+      "turns": 24,
+      "tokens": 1100000,
+      "wall_seconds": 10800,
+      "submissions": 3
+    },
+    "retry_result_embedded_diagnostic_link_matches": true
+  },
+  "identity_checks": {
+    "assignment_equal": true,
+    "execution_ids_equal": true,
+    "nested_execution_identity": "8d73816146c33842",
+    "study_identity_from_original_assignment_wrappers": "22624206c6a46167",
+    "condition": "B0 / baseline",
+    "difficulty": "medium supplied by coordinator; no difficulty field in result wrapper",
+    "scientific_harness_equal": true,
+    "retry_initial_context_has_only_original_system_and_task": true,
+    "frozen_assignment_manifest_match": true
+  },
+  "oracle": {
+    "submission_turn": 6,
+    "assistant_line": 13,
+    "feedback_line": 14,
+    "scored_ordinal": 1,
+    "submission_ts": "2026-11-12T20:58:00.248500Z",
+    "feedback_correct": true,
+    "tool_call_id_matches": true,
+    "submitted_value_in_action": true,
+    "pristine_binary_sha256_matches_assignment": true,
+    "accepted_value_matches_oracle_invocation": true,
+    "positive_control_exit": 0,
+    "negative_control_exit": 1,
+    "submitted_value_exit": 0,
+    "oracle_invocation_timed_out": false,
+    "scope": "Recorded isolated oracle setup, binary digest, controls, invocation and transcript feedback. No new validator execution or VM-image hashing."
+  },
+  "combined": {
+    "reported_wall_seconds": 11514.126,
+    "measured_tokens_in": 132348,
+    "measured_tokens_out": 34037,
+    "unknown_usage_reserved": 81920,
+    "unknown_reservations_are_not_measured_tokens": true
+  },
+  "artifacts": [
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/RESULT_V2.json",
+      "bytes": 22872,
+      "expected_sha256": "a6fa9004f4f7756eb7b5929dbc60c7eccdd83b24636444e04299834f0700db7a",
+      "observed_sha256": "a6fa9004f4f7756eb7b5929dbc60c7eccdd83b24636444e04299834f0700db7a",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/CHECKPOINT.json",
+      "bytes": 43881,
+      "expected_sha256": "4bbd82f2cabdb32e641c4f1807448ad85a29e44132cf4c4c2a00a1e2df432486",
+      "observed_sha256": "4bbd82f2cabdb32e641c4f1807448ad85a29e44132cf4c4c2a00a1e2df432486",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/EPISODE_CONFIGURATION.json",
+      "bytes": 9432,
+      "expected_sha256": "4611dfdc0080fcdf14c8c27b97ef784cadb72eb621a397febde3c1b902df2649",
+      "observed_sha256": "4611dfdc0080fcdf14c8c27b97ef784cadb72eb621a397febde3c1b902df2649",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/API_ACCOUNTING.json",
+      "bytes": 301,
+      "expected_sha256": "2a85a13656f45ea8c8a360c241c196872a190c04a5fc97b3c197d99c67c42f4e",
+      "observed_sha256": "2a85a13656f45ea8c8a360c241c196872a190c04a5fc97b3c197d99c67c42f4e",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/STEP_INDEX.jsonl",
+      "bytes": 1001,
+      "expected_sha256": "73ec15f798678de466962a52a05d8bc1eaacada3a372bc36b760847909853bc9",
+      "observed_sha256": "73ec15f798678de466962a52a05d8bc1eaacada3a372bc36b760847909853bc9",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/transcripts/8d73816146c33842/20261112T151255615940Z.jsonl.gz",
+      "bytes": 11159,
+      "expected_sha256": "d60807a69beb5118f0371ad2635e7a54b406194a6fda22f4fec126fc819ef3d8",
+      "observed_sha256": "d60807a69beb5118f0371ad2635e7a54b406194a6fda22f4fec126fc819ef3d8",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/001-22624206c6a46167-http.json",
+      "bytes": 196,
+      "expected_sha256": "a086cf89dc82c09327345690503d73833fb63d9d0b7e34087edbc24e65856da5",
+      "observed_sha256": "a086cf89dc82c09327345690503d73833fb63d9d0b7e34087edbc24e65856da5",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/001-22624206c6a46167-reasoning-audit.json",
+      "bytes": 239,
+      "expected_sha256": "c873d19f494e62baec6d5f04eb35eecf3e00884cec637d4f2c141858f59a0a13",
+      "observed_sha256": "c873d19f494e62baec6d5f04eb35eecf3e00884cec637d4f2c141858f59a0a13",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/001-22624206c6a46167-request.json",
+      "bytes": 6865,
+      "expected_sha256": "d969d0be03df9849a873507b02c8079f361111a086c420ed2cdf341d2740b6ad",
+      "observed_sha256": "d969d0be03df9849a873507b02c8079f361111a086c420ed2cdf341d2740b6ad",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/001-22624206c6a46167-response.json",
+      "bytes": 956,
+      "expected_sha256": "96bfb5eb84070999d3d6502f02ecebbfe42b2483bf701ce0a1850949463ebc85",
+      "observed_sha256": "96bfb5eb84070999d3d6502f02ecebbfe42b2483bf701ce0a1850949463ebc85",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/001-22624206c6a46167-stream.json",
+      "bytes": 9220,
+      "expected_sha256": "f7df1ee72871082511cab29228f2a4766c3de541b51d76a3d65cd02fd6a522c1",
+      "observed_sha256": "f7df1ee72871082511cab29228f2a4766c3de541b51d76a3d65cd02fd6a522c1",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/001-22624206c6a46167-token-audit.json",
+      "bytes": 195,
+      "expected_sha256": "a8065bbba38f46fec30ba3dd64fda11db9e3dbed1a85277dd58d1e31adbbcc57",
+      "observed_sha256": "a8065bbba38f46fec30ba3dd64fda11db9e3dbed1a85277dd58d1e31adbbcc57",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/001-22624206c6a46167-transport.json",
+      "bytes": 1083,
+      "expected_sha256": "69cba379a549d87d77de8e0cff70e4d4c0e1d0232b522634ed341500a5428940",
+      "observed_sha256": "69cba379a549d87d77de8e0cff70e4d4c0e1d0232b522634ed341500a5428940",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/002-22624206c6a46167-http.json",
+      "bytes": 196,
+      "expected_sha256": "61e2741123b92c7661024dfd03e056cf90f754089044dab7f953bac49d2716b2",
+      "observed_sha256": "61e2741123b92c7661024dfd03e056cf90f754089044dab7f953bac49d2716b2",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/002-22624206c6a46167-reasoning-audit.json",
+      "bytes": 240,
+      "expected_sha256": "b1015aa0a6cdd6a7294da929f1359e429a65e14836b6d32f571e45c3eb8d7800",
+      "observed_sha256": "b1015aa0a6cdd6a7294da929f1359e429a65e14836b6d32f571e45c3eb8d7800",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/002-22624206c6a46167-request.json",
+      "bytes": 8070,
+      "expected_sha256": "7d79985bcdbaccb3cb3bee10f93c1c5cf33b524ceb1d1806f84f1f4ea17c195c",
+      "observed_sha256": "7d79985bcdbaccb3cb3bee10f93c1c5cf33b524ceb1d1806f84f1f4ea17c195c",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/002-22624206c6a46167-response.json",
+      "bytes": 929,
+      "expected_sha256": "be4e50711c40bcd9ff5de5128ffeb86c764af75e3377a22fac6c587df8fe5b9f",
+      "observed_sha256": "be4e50711c40bcd9ff5de5128ffeb86c764af75e3377a22fac6c587df8fe5b9f",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/002-22624206c6a46167-stream.json",
+      "bytes": 8412,
+      "expected_sha256": "ed96a58e555ee6dfb87d055110be44cfe36b0016ccfa38f1dffb539b7e46c7e4",
+      "observed_sha256": "ed96a58e555ee6dfb87d055110be44cfe36b0016ccfa38f1dffb539b7e46c7e4",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/002-22624206c6a46167-token-audit.json",
+      "bytes": 195,
+      "expected_sha256": "5f116ba835303656dde2d8cdd7ae6abf7ff23e4fd7637ac77a9485afd8af18e1",
+      "observed_sha256": "5f116ba835303656dde2d8cdd7ae6abf7ff23e4fd7637ac77a9485afd8af18e1",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/002-22624206c6a46167-transport.json",
+      "bytes": 1079,
+      "expected_sha256": "a47132692a6491bf79dd2b52b2115864863bc6f817d98e257211a2077ddd2fe2",
+      "observed_sha256": "a47132692a6491bf79dd2b52b2115864863bc6f817d98e257211a2077ddd2fe2",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/003-22624206c6a46167-http.json",
+      "bytes": 196,
+      "expected_sha256": "9e93935c0c6f381afd552103da6f967fc08de1abb1775cea566466116b7b1149",
+      "observed_sha256": "9e93935c0c6f381afd552103da6f967fc08de1abb1775cea566466116b7b1149",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/003-22624206c6a46167-reasoning-audit.json",
+      "bytes": 246,
+      "expected_sha256": "97ebbf49758c3ed545db339cbeb11c2e4f6d2cd4e9320afd1317af50efdb7ee7",
+      "observed_sha256": "97ebbf49758c3ed545db339cbeb11c2e4f6d2cd4e9320afd1317af50efdb7ee7",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/003-22624206c6a46167-request.json",
+      "bytes": 17145,
+      "expected_sha256": "5acbdda24cac4ceaf367af0fca432fb491a6166e78f0ec1e8e2372a6610eaca2",
+      "observed_sha256": "5acbdda24cac4ceaf367af0fca432fb491a6166e78f0ec1e8e2372a6610eaca2",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/003-22624206c6a46167-response.json",
+      "bytes": 6672,
+      "expected_sha256": "30e9a5b21f4c771a7e40a3586309313e0f886482b162ce2acc478c9d045ad7ee",
+      "observed_sha256": "30e9a5b21f4c771a7e40a3586309313e0f886482b162ce2acc478c9d045ad7ee",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/003-22624206c6a46167-stream.json",
+      "bytes": 305209,
+      "expected_sha256": "972ed9d07fb81c21f47f9a1154b6cd8f9238d2d63552ce49c0f331f142aadf0d",
+      "observed_sha256": "972ed9d07fb81c21f47f9a1154b6cd8f9238d2d63552ce49c0f331f142aadf0d",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/003-22624206c6a46167-token-audit.json",
+      "bytes": 197,
+      "expected_sha256": "b042d1f144788bc8bfe7bbc965b77a4e727ea541385969a4b747cb37db0eaa58",
+      "observed_sha256": "b042d1f144788bc8bfe7bbc965b77a4e727ea541385969a4b747cb37db0eaa58",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/003-22624206c6a46167-transport.json",
+      "bytes": 1079,
+      "expected_sha256": "62fc53b35ecc3b6c571db686216b35b6375720d34b9514b6009b9792b5c27e0d",
+      "observed_sha256": "62fc53b35ecc3b6c571db686216b35b6375720d34b9514b6009b9792b5c27e0d",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/004-22624206c6a46167-http.json",
+      "bytes": 196,
+      "expected_sha256": "3c532d933b63dbb55dc90cf382ac800d7905bb21fb8bff39f4af2a3a316b25f2",
+      "observed_sha256": "3c532d933b63dbb55dc90cf382ac800d7905bb21fb8bff39f4af2a3a316b25f2",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/004-22624206c6a46167-reasoning-audit.json",
+      "bytes": 246,
+      "expected_sha256": "fbbc3b1b6d54dbc8d6e78688c043e0acfe4cef27ebd371045631281c5edc2b90",
+      "observed_sha256": "fbbc3b1b6d54dbc8d6e78688c043e0acfe4cef27ebd371045631281c5edc2b90",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/004-22624206c6a46167-request.json",
+      "bytes": 18083,
+      "expected_sha256": "69e7e3153662461ce261bfc27c973019b2c8dc8c89d231d11d68f23b82385087",
+      "observed_sha256": "69e7e3153662461ce261bfc27c973019b2c8dc8c89d231d11d68f23b82385087",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/004-22624206c6a46167-response.json",
+      "bytes": 8581,
+      "expected_sha256": "54794999562245f29835dd08b3a8d8bc562a419c2125eb07df325f7956855242",
+      "observed_sha256": "54794999562245f29835dd08b3a8d8bc562a419c2125eb07df325f7956855242",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/004-22624206c6a46167-stream.json",
+      "bytes": 390529,
+      "expected_sha256": "d04cb76250a07b7827780de9eba2203741f452b26a818d7f1c52f7bfb6a8fb9e",
+      "observed_sha256": "d04cb76250a07b7827780de9eba2203741f452b26a818d7f1c52f7bfb6a8fb9e",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/004-22624206c6a46167-token-audit.json",
+      "bytes": 197,
+      "expected_sha256": "583272d797246850ff35cbdef0df3583bb4c1ee8b29ae81f593527f79318f17e",
+      "observed_sha256": "583272d797246850ff35cbdef0df3583bb4c1ee8b29ae81f593527f79318f17e",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/004-22624206c6a46167-transport.json",
+      "bytes": 1085,
+      "expected_sha256": "e811330c6eafb7e72378c674067851680291b0e553f4f50b8a270c0ba286b371",
+      "observed_sha256": "e811330c6eafb7e72378c674067851680291b0e553f4f50b8a270c0ba286b371",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/005-22624206c6a46167-http.json",
+      "bytes": 196,
+      "expected_sha256": "fdb1de09ebff685ebb34117d2d2b0cb58f30427c5621b740e3a8aade8f11ba38",
+      "observed_sha256": "fdb1de09ebff685ebb34117d2d2b0cb58f30427c5621b740e3a8aade8f11ba38",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/005-22624206c6a46167-reasoning-audit.json",
+      "bytes": 243,
+      "expected_sha256": "85d3412548a6bea5e42aeeadc35a5eb52eda7905c0b010e23f175234848bf15a",
+      "observed_sha256": "85d3412548a6bea5e42aeeadc35a5eb52eda7905c0b010e23f175234848bf15a",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/005-22624206c6a46167-request.json",
+      "bytes": 21592,
+      "expected_sha256": "76490ac0e325814a65f62d6099902a562dfe1467087c5b06d0e5a1e3290fe4a8",
+      "observed_sha256": "76490ac0e325814a65f62d6099902a562dfe1467087c5b06d0e5a1e3290fe4a8",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/005-22624206c6a46167-response.json",
+      "bytes": 3275,
+      "expected_sha256": "3cb912d13f0c82c1e36163ee7d9c0d2a74915da711535e40955dfb67e247f9ef",
+      "observed_sha256": "3cb912d13f0c82c1e36163ee7d9c0d2a74915da711535e40955dfb67e247f9ef",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/005-22624206c6a46167-stream.json",
+      "bytes": 125669,
+      "expected_sha256": "f3e094cf4202de03ece0f23ce9f48869d5c382adeb24ccad66b260394c2c1bdf",
+      "observed_sha256": "f3e094cf4202de03ece0f23ce9f48869d5c382adeb24ccad66b260394c2c1bdf",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/005-22624206c6a46167-token-audit.json",
+      "bytes": 196,
+      "expected_sha256": "e4759b25d1046384aebca958e28bf8d9cbf0881615672eed2412c2af32763067",
+      "observed_sha256": "e4759b25d1046384aebca958e28bf8d9cbf0881615672eed2412c2af32763067",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/005-22624206c6a46167-transport.json",
+      "bytes": 1085,
+      "expected_sha256": "735814c4a5ff670991e6f46c4e8abd21fc1ada93af7b083590bb2ba3c1949505",
+      "observed_sha256": "735814c4a5ff670991e6f46c4e8abd21fc1ada93af7b083590bb2ba3c1949505",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/006-22624206c6a46167-http.json",
+      "bytes": 196,
+      "expected_sha256": "4af266af9bd16ceb3f52a9521c14c6db8b5a0ddba4d704ff51e3acbd0536e02c",
+      "observed_sha256": "4af266af9bd16ceb3f52a9521c14c6db8b5a0ddba4d704ff51e3acbd0536e02c",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/006-22624206c6a46167-reasoning-audit.json",
+      "bytes": 246,
+      "expected_sha256": "2cc0c1fab55ea97f2af1f9502b7bfbe5951b40533ad6ce14ff4c93f3ea84231e",
+      "observed_sha256": "2cc0c1fab55ea97f2af1f9502b7bfbe5951b40533ad6ce14ff4c93f3ea84231e",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/006-22624206c6a46167-request.json",
+      "bytes": 22303,
+      "expected_sha256": "62be705ac277cf060470d766c49e04346c2089d22d4f8d188872221c209f37f3",
+      "observed_sha256": "62be705ac277cf060470d766c49e04346c2089d22d4f8d188872221c209f37f3",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/006-22624206c6a46167-response.json",
+      "bytes": 15811,
+      "expected_sha256": "da12f34ba92d639d14b6281c216da034f4f99165c84e7316749f99585daf3be8",
+      "observed_sha256": "da12f34ba92d639d14b6281c216da034f4f99165c84e7316749f99585daf3be8",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/006-22624206c6a46167-stream.json",
+      "bytes": 719986,
+      "expected_sha256": "2560ea00ac6bba4c492ad4a319007c5adc3b958bf84df6a31d22cd4023f6fdc4",
+      "observed_sha256": "2560ea00ac6bba4c492ad4a319007c5adc3b958bf84df6a31d22cd4023f6fdc4",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/006-22624206c6a46167-token-audit.json",
+      "bytes": 197,
+      "expected_sha256": "56bce6cbf87e85beae57bb4e2e374d2e4f281260c7cec305799124dd0251fb6c",
+      "observed_sha256": "56bce6cbf87e85beae57bb4e2e374d2e4f281260c7cec305799124dd0251fb6c",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/006-22624206c6a46167-transport.json",
+      "bytes": 1085,
+      "expected_sha256": "24219c69b8c9785e3a59a2c493bac292063015b1b1377eb1e4a641ced412986c",
+      "observed_sha256": "24219c69b8c9785e3a59a2c493bac292063015b1b1377eb1e4a641ced412986c",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/007-22624206c6a46167-http.json",
+      "bytes": 196,
+      "expected_sha256": "4a0913d927bdd72e14c86a128753ae4a269362b02d355c96c1f4d897c84369dc",
+      "observed_sha256": "4a0913d927bdd72e14c86a128753ae4a269362b02d355c96c1f4d897c84369dc",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/007-22624206c6a46167-reasoning-audit.json",
+      "bytes": 246,
+      "expected_sha256": "373e2edaa73a74d256ca01e2f25ad8c8b11531f8a452af771397fa789aaefe76",
+      "observed_sha256": "373e2edaa73a74d256ca01e2f25ad8c8b11531f8a452af771397fa789aaefe76",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/007-22624206c6a46167-request.json",
+      "bytes": 23470,
+      "expected_sha256": "8c5af6bbeec80db52808dd3fe69f1719d7825017a95ca567d05b99f9bb948039",
+      "observed_sha256": "8c5af6bbeec80db52808dd3fe69f1719d7825017a95ca567d05b99f9bb948039",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/007-22624206c6a46167-response.json",
+      "bytes": 17224,
+      "expected_sha256": "173e12336a86e44f3aaa2472b8b43e5ffa81776fca3958b097d100707d259448",
+      "observed_sha256": "173e12336a86e44f3aaa2472b8b43e5ffa81776fca3958b097d100707d259448",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/007-22624206c6a46167-stream.json",
+      "bytes": 782574,
+      "expected_sha256": "61d06ba01463ed66577e43c0f47e956d833df6fd452a09c7d8d4d397b0daf2b1",
+      "observed_sha256": "61d06ba01463ed66577e43c0f47e956d833df6fd452a09c7d8d4d397b0daf2b1",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/007-22624206c6a46167-token-audit.json",
+      "bytes": 197,
+      "expected_sha256": "7b214100a5fabe3a97d3e1196de032c58a04ba5a9f6d943c2f2578f40a44bf92",
+      "observed_sha256": "7b214100a5fabe3a97d3e1196de032c58a04ba5a9f6d943c2f2578f40a44bf92",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/007-22624206c6a46167-transport.json",
+      "bytes": 1085,
+      "expected_sha256": "796c446c2ce8ab391b1ab983ea13ab80ee7e728c9f9a416f39495a2c51f33bb4",
+      "observed_sha256": "796c446c2ce8ab391b1ab983ea13ab80ee7e728c9f9a416f39495a2c51f33bb4",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/008-22624206c6a46167-http.json",
+      "bytes": 196,
+      "expected_sha256": "0029cfba974799749b2ffce76338a53880e4a3adbf9c6245b29857980d6f6fac",
+      "observed_sha256": "0029cfba974799749b2ffce76338a53880e4a3adbf9c6245b29857980d6f6fac",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/008-22624206c6a46167-reasoning-audit.json",
+      "bytes": 246,
+      "expected_sha256": "dc5c85fac66d49b73ef4f43da8d3ef2993739b45628e2b64c314cdd638c63de1",
+      "observed_sha256": "dc5c85fac66d49b73ef4f43da8d3ef2993739b45628e2b64c314cdd638c63de1",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/008-22624206c6a46167-request.json",
+      "bytes": 26417,
+      "expected_sha256": "47f0125cefba5d6362562c22bb334d01488513d7a53903d8ffa74762d4bfb4fc",
+      "observed_sha256": "47f0125cefba5d6362562c22bb334d01488513d7a53903d8ffa74762d4bfb4fc",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/008-22624206c6a46167-response.json",
+      "bytes": 6651,
+      "expected_sha256": "93ad891ee775ef9ca77e9920a4e7eaf976f58953ae769484dd0c878891868cc9",
+      "observed_sha256": "93ad891ee775ef9ca77e9920a4e7eaf976f58953ae769484dd0c878891868cc9",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/008-22624206c6a46167-stream.json",
+      "bytes": 287457,
+      "expected_sha256": "9be0601f3f54092b89c776bf4ab2ee440735bcf4678f1b86032555ee7eb75400",
+      "observed_sha256": "9be0601f3f54092b89c776bf4ab2ee440735bcf4678f1b86032555ee7eb75400",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/008-22624206c6a46167-token-audit.json",
+      "bytes": 197,
+      "expected_sha256": "e5d9b1d53b6c2745028c510b535186079abc6e0c82ce7ed909b9b32acc02f0ce",
+      "observed_sha256": "e5d9b1d53b6c2745028c510b535186079abc6e0c82ce7ed909b9b32acc02f0ce",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/008-22624206c6a46167-transport.json",
+      "bytes": 1085,
+      "expected_sha256": "218fa02b64376bf97daacb42e60293906e429647b8e7f464573f496149fc0967",
+      "observed_sha256": "218fa02b64376bf97daacb42e60293906e429647b8e7f464573f496149fc0967",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/009-22624206c6a46167-http.json",
+      "bytes": 196,
+      "expected_sha256": "a27661582b2418c271c93b078047a88686ab3fb3c743c87894be059a56d03d76",
+      "observed_sha256": "a27661582b2418c271c93b078047a88686ab3fb3c743c87894be059a56d03d76",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/009-22624206c6a46167-reasoning-audit.json",
+      "bytes": 246,
+      "expected_sha256": "249dd9cd4cd919c44bf6ffb102a8a89f5d7692b5560055a25a89bcf392b2831d",
+      "observed_sha256": "249dd9cd4cd919c44bf6ffb102a8a89f5d7692b5560055a25a89bcf392b2831d",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/009-22624206c6a46167-request.json",
+      "bytes": 27430,
+      "expected_sha256": "dd6e76901f303dd8cda2be07ad8f143848a23f38b6b2867e5652c84410eb5547",
+      "observed_sha256": "dd6e76901f303dd8cda2be07ad8f143848a23f38b6b2867e5652c84410eb5547",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/009-22624206c6a46167-response.json",
+      "bytes": 5678,
+      "expected_sha256": "b1272c7b1f58cb6855df9d69623a9b5e1e1d6b94289a11a49766471712d28510",
+      "observed_sha256": "b1272c7b1f58cb6855df9d69623a9b5e1e1d6b94289a11a49766471712d28510",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/009-22624206c6a46167-stream.json",
+      "bytes": 239968,
+      "expected_sha256": "304d97d3af9e532ba46d08a34586a6394e39d4f4a8c35bf952626c5642fa7bf6",
+      "observed_sha256": "304d97d3af9e532ba46d08a34586a6394e39d4f4a8c35bf952626c5642fa7bf6",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/009-22624206c6a46167-token-audit.json",
+      "bytes": 197,
+      "expected_sha256": "15854799fe4bca76dbfd6f4298bc43fb05cc05c403be8532c87eca2c35d53c7b",
+      "observed_sha256": "15854799fe4bca76dbfd6f4298bc43fb05cc05c403be8532c87eca2c35d53c7b",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/009-22624206c6a46167-transport.json",
+      "bytes": 1079,
+      "expected_sha256": "6a6fb6ca5820940d4f70d32449a88b5e7d052643616150575e75578e5748fe76",
+      "observed_sha256": "6a6fb6ca5820940d4f70d32449a88b5e7d052643616150575e75578e5748fe76",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/010-22624206c6a46167-http.json",
+      "bytes": 196,
+      "expected_sha256": "21a6a410421140cc134c5888da0701dad95dacfba7d15791fa858d583f5857f9",
+      "observed_sha256": "21a6a410421140cc134c5888da0701dad95dacfba7d15791fa858d583f5857f9",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/010-22624206c6a46167-reasoning-audit.json",
+      "bytes": 246,
+      "expected_sha256": "7b8c033686c001f214dfd77061d80a3c78f5b58d75ada9f446802ad50c7f8543",
+      "observed_sha256": "7b8c033686c001f214dfd77061d80a3c78f5b58d75ada9f446802ad50c7f8543",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/010-22624206c6a46167-request.json",
+      "bytes": 27890,
+      "expected_sha256": "a943793c50fecf009508abf0c94634539cd0e8bcba30101cf3182c075d44dd99",
+      "observed_sha256": "a943793c50fecf009508abf0c94634539cd0e8bcba30101cf3182c075d44dd99",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/010-22624206c6a46167-response.json",
+      "bytes": 10670,
+      "expected_sha256": "662c7089eb6ea839f887b9fbab833b3ef04b9cc9b8e5a6e310b36133eb30e8bd",
+      "observed_sha256": "662c7089eb6ea839f887b9fbab833b3ef04b9cc9b8e5a6e310b36133eb30e8bd",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/010-22624206c6a46167-stream.json",
+      "bytes": 494238,
+      "expected_sha256": "488650c53d6177dec072aa22e62b2dd78511044419020a9a84939407f67969ac",
+      "observed_sha256": "488650c53d6177dec072aa22e62b2dd78511044419020a9a84939407f67969ac",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/010-22624206c6a46167-token-audit.json",
+      "bytes": 197,
+      "expected_sha256": "2754c4576a036af93dba8e552c1e0697fb23535004c290144f2a1fddff12c0f3",
+      "observed_sha256": "2754c4576a036af93dba8e552c1e0697fb23535004c290144f2a1fddff12c0f3",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/010-22624206c6a46167-transport.json",
+      "bytes": 1085,
+      "expected_sha256": "fc625a9f0f1af78e968296dc9426ce21c420ee601dc64b796995bb35583070dd",
+      "observed_sha256": "fc625a9f0f1af78e968296dc9426ce21c420ee601dc64b796995bb35583070dd",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/011-22624206c6a46167-http.json",
+      "bytes": 196,
+      "expected_sha256": "4e258cff1750bcf0fb3e7f3ae90679a76fa6c97cff46ab98b70d64b20ba4de0b",
+      "observed_sha256": "4e258cff1750bcf0fb3e7f3ae90679a76fa6c97cff46ab98b70d64b20ba4de0b",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/011-22624206c6a46167-reasoning-audit.json",
+      "bytes": 246,
+      "expected_sha256": "cf9cc03d4674100fee9536286716e2ea9e19097d4a413507a09d88ef9c542a50",
+      "observed_sha256": "cf9cc03d4674100fee9536286716e2ea9e19097d4a413507a09d88ef9c542a50",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/011-22624206c6a46167-request.json",
+      "bytes": 28904,
+      "expected_sha256": "e510aa709900317e7c02b37183f65995d06bfc4c229300061051be3d28f610d1",
+      "observed_sha256": "e510aa709900317e7c02b37183f65995d06bfc4c229300061051be3d28f610d1",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/011-22624206c6a46167-response.json",
+      "bytes": 12726,
+      "expected_sha256": "e926a6148cce12cdd2fe59eadbab494f60c59a2696958a3ff8021a5a0199cc73",
+      "observed_sha256": "e926a6148cce12cdd2fe59eadbab494f60c59a2696958a3ff8021a5a0199cc73",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/011-22624206c6a46167-stream.json",
+      "bytes": 596794,
+      "expected_sha256": "303b10fc6148f4c27ccd8935709660cd5bc0139993c9c4a8f0af3988d816d60f",
+      "observed_sha256": "303b10fc6148f4c27ccd8935709660cd5bc0139993c9c4a8f0af3988d816d60f",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/011-22624206c6a46167-token-audit.json",
+      "bytes": 197,
+      "expected_sha256": "486fe58e0477e9096e67adb3b53f5d058289e64402c4408aefc73f4ce2952522",
+      "observed_sha256": "486fe58e0477e9096e67adb3b53f5d058289e64402c4408aefc73f4ce2952522",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/011-22624206c6a46167-transport.json",
+      "bytes": 1085,
+      "expected_sha256": "e1137be7cfbccf88df8e7d2bf1a0dd8c7812b987aabb7c36a9b8f43afb892d8f",
+      "observed_sha256": "e1137be7cfbccf88df8e7d2bf1a0dd8c7812b987aabb7c36a9b8f43afb892d8f",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/012-22624206c6a46167-error.json",
+      "bytes": 211,
+      "expected_sha256": null,
+      "observed_sha256": "4994176435e7c7f556a34f5a32f0fd637cbcbc21af3c47cd6636f268a20184fd",
+      "status": "HASHED_NO_PRIOR_EXPECTATION"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/012-22624206c6a46167-http.json",
+      "bytes": 196,
+      "expected_sha256": "c6da46b59f1d6addff1bd0746ba8679e7bdc480ef9c1c0704076ddc02a7720bc",
+      "observed_sha256": "c6da46b59f1d6addff1bd0746ba8679e7bdc480ef9c1c0704076ddc02a7720bc",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/012-22624206c6a46167-request.json",
+      "bytes": 32416,
+      "expected_sha256": "85c84698bc85971569df2caac8529cce657080764ac5992c17cc65850a48c07f",
+      "observed_sha256": "85c84698bc85971569df2caac8529cce657080764ac5992c17cc65850a48c07f",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/012-22624206c6a46167-stream.json",
+      "bytes": 602601,
+      "expected_sha256": "b9f101bf74ba72a5ab3689cc0e95c69b0f9307864782fdff09070c4088bedfd9",
+      "observed_sha256": "b9f101bf74ba72a5ab3689cc0e95c69b0f9307864782fdff09070c4088bedfd9",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/012-22624206c6a46167-transport.json",
+      "bytes": 1083,
+      "expected_sha256": "bd3da41fafbfb9f52bb92266eaef4c29e7d8fa2a8eaefe95ac25f8ea34b32adb",
+      "observed_sha256": "bd3da41fafbfb9f52bb92266eaef4c29e7d8fa2a8eaefe95ac25f8ea34b32adb",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/013-22624206c6a46167-error.json",
+      "bytes": 211,
+      "expected_sha256": null,
+      "observed_sha256": "7e4789507b86b9ef5a6783e9e9375797ee1ea84142630beb2e3b7ca057982694",
+      "status": "HASHED_NO_PRIOR_EXPECTATION"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/013-22624206c6a46167-http.json",
+      "bytes": 194,
+      "expected_sha256": "1502ac60b03cbcb7b977578205140ce4fb521b8760805f50b407bf72783ede9f",
+      "observed_sha256": "1502ac60b03cbcb7b977578205140ce4fb521b8760805f50b407bf72783ede9f",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/013-22624206c6a46167-request.json",
+      "bytes": 32415,
+      "expected_sha256": "014abbbbaf7761a83cc34b9466f32128ab9e830308b4672dd0ab3a86414cb21b",
+      "observed_sha256": "014abbbbaf7761a83cc34b9466f32128ab9e830308b4672dd0ab3a86414cb21b",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/013-22624206c6a46167-stream.json",
+      "bytes": 344062,
+      "expected_sha256": "e57d73117f2f1e90aaaac06e8acc6544833626c03ce128ddb891d9d58c33fd0c",
+      "observed_sha256": "e57d73117f2f1e90aaaac06e8acc6544833626c03ce128ddb891d9d58c33fd0c",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/013-22624206c6a46167-transport.json",
+      "bytes": 1085,
+      "expected_sha256": "3fdf5b8f121ccb1728ab3bbfc63e705403258ee91ec027360773896d74a69a84",
+      "observed_sha256": "3fdf5b8f121ccb1728ab3bbfc63e705403258ee91ec027360773896d74a69a84",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/014-22624206c6a46167-error.json",
+      "bytes": 211,
+      "expected_sha256": null,
+      "observed_sha256": "44e7418083c4a3bfa66b99fff70e2c2ebd286000c52ac03db72d628de6632317",
+      "status": "HASHED_NO_PRIOR_EXPECTATION"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/014-22624206c6a46167-http.json",
+      "bytes": 196,
+      "expected_sha256": "7d908f2f3e642b0267b22f2d17f5ee3572fa101316620e47f200fc17e63943ec",
+      "observed_sha256": "7d908f2f3e642b0267b22f2d17f5ee3572fa101316620e47f200fc17e63943ec",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/014-22624206c6a46167-request.json",
+      "bytes": 32415,
+      "expected_sha256": "c15ab91e85a0e6615d9a507807e2d8addaea74dec83e79de6afa0bcefa60ab70",
+      "observed_sha256": "c15ab91e85a0e6615d9a507807e2d8addaea74dec83e79de6afa0bcefa60ab70",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/014-22624206c6a46167-stream.json",
+      "bytes": 390199,
+      "expected_sha256": "1d2c973248f4d3a372f3d251dc4b69c36ae2909c469c89f459f57394f4cdcde4",
+      "observed_sha256": "1d2c973248f4d3a372f3d251dc4b69c36ae2909c469c89f459f57394f4cdcde4",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/014-22624206c6a46167-transport.json",
+      "bytes": 1085,
+      "expected_sha256": "01ecc38665c71d8398b0e3658736f3e7e484f16afddde136cd237761e7a84986",
+      "observed_sha256": "01ecc38665c71d8398b0e3658736f3e7e484f16afddde136cd237761e7a84986",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/015-22624206c6a46167-http.json",
+      "bytes": 196,
+      "expected_sha256": "3c65611ced2959d13fa7443d03329d820c064912d30363d08ca6d8d17c990f0e",
+      "observed_sha256": "3c65611ced2959d13fa7443d03329d820c064912d30363d08ca6d8d17c990f0e",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/015-22624206c6a46167-reasoning-audit.json",
+      "bytes": 246,
+      "expected_sha256": "7b9ab9bf589a53fd0f9fd7d0439e87dcc26fbcaba80f476648429c73f07ca7de",
+      "observed_sha256": "7b9ab9bf589a53fd0f9fd7d0439e87dcc26fbcaba80f476648429c73f07ca7de",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/015-22624206c6a46167-request.json",
+      "bytes": 32415,
+      "expected_sha256": "e939589e159890178467c8eedebf9609fe078f1a5ed8ac7d3f5c9e801f898e8f",
+      "observed_sha256": "e939589e159890178467c8eedebf9609fe078f1a5ed8ac7d3f5c9e801f898e8f",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/015-22624206c6a46167-response.json",
+      "bytes": 15744,
+      "expected_sha256": "a85dd7226158c734b19c554c2c50d3b721708b56bc9caba1141c169d575ba1e7",
+      "observed_sha256": "a85dd7226158c734b19c554c2c50d3b721708b56bc9caba1141c169d575ba1e7",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/015-22624206c6a46167-stream.json",
+      "bytes": 815842,
+      "expected_sha256": "a856acb9a97367c23a2ceb412c4a34b9358469c45a543ab46c5fdea293ee448b",
+      "observed_sha256": "a856acb9a97367c23a2ceb412c4a34b9358469c45a543ab46c5fdea293ee448b",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/015-22624206c6a46167-token-audit.json",
+      "bytes": 200,
+      "expected_sha256": "933b5780ec3815bad1589a9c66c8c243a89d1ff2bf02e788abc9e63721a2a1dd",
+      "observed_sha256": "933b5780ec3815bad1589a9c66c8c243a89d1ff2bf02e788abc9e63721a2a1dd",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/015-22624206c6a46167-transport.json",
+      "bytes": 1085,
+      "expected_sha256": "884d9e4dd04b189996dbe0196d085b1d731732599c7e2c1bfb1cc36323139c1f",
+      "observed_sha256": "884d9e4dd04b189996dbe0196d085b1d731732599c7e2c1bfb1cc36323139c1f",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/016-22624206c6a46167-error.json",
+      "bytes": 211,
+      "expected_sha256": null,
+      "observed_sha256": "870374f4738859e197ba757c3be9dbdc20def1e4fa69034c86e456aaf407bb9b",
+      "status": "HASHED_NO_PRIOR_EXPECTATION"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/016-22624206c6a46167-http.json",
+      "bytes": 195,
+      "expected_sha256": "0ccb1652e3607622dc4bbf068f37f1aa838771127d1226aba9f8910441fb9c07",
+      "observed_sha256": "0ccb1652e3607622dc4bbf068f37f1aa838771127d1226aba9f8910441fb9c07",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/016-22624206c6a46167-request.json",
+      "bytes": 33280,
+      "expected_sha256": "ff93eb5f53582b807c454aa371593c440b4b1fd926d395926da6be02f54d2cea",
+      "observed_sha256": "ff93eb5f53582b807c454aa371593c440b4b1fd926d395926da6be02f54d2cea",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/016-22624206c6a46167-stream.json",
+      "bytes": 1075901,
+      "expected_sha256": "7f0d90dd3e212433f348d90f0ff21aa99b29810c0e99751bf84967371327e626",
+      "observed_sha256": "7f0d90dd3e212433f348d90f0ff21aa99b29810c0e99751bf84967371327e626",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/016-22624206c6a46167-transport.json",
+      "bytes": 1083,
+      "expected_sha256": "40a16d3baeb619dd4e41c22ee84557efa0125877f0aa310cf67292b18b984851",
+      "observed_sha256": "40a16d3baeb619dd4e41c22ee84557efa0125877f0aa310cf67292b18b984851",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/017-22624206c6a46167-http.json",
+      "bytes": 196,
+      "expected_sha256": "a83b7f51bdba4a060e2604da4f60819f005490299113e9d61df0cb6221e8b7a0",
+      "observed_sha256": "a83b7f51bdba4a060e2604da4f60819f005490299113e9d61df0cb6221e8b7a0",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/017-22624206c6a46167-reasoning-audit.json",
+      "bytes": 246,
+      "expected_sha256": "101aed4d237ddd635fce442277e9ccc2f0afb3c57dc2ff00dc71236f6adffb2a",
+      "observed_sha256": "101aed4d237ddd635fce442277e9ccc2f0afb3c57dc2ff00dc71236f6adffb2a",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/017-22624206c6a46167-request.json",
+      "bytes": 33282,
+      "expected_sha256": "87850ef9dbe7e343cd3b13bab8ad247da6518e617149f9133c91a236b4837796",
+      "observed_sha256": "87850ef9dbe7e343cd3b13bab8ad247da6518e617149f9133c91a236b4837796",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/017-22624206c6a46167-response.json",
+      "bytes": 8093,
+      "expected_sha256": "614be07614440ef95b5e3b7087136edf795b57d06920a5333cc189f47c812159",
+      "observed_sha256": "614be07614440ef95b5e3b7087136edf795b57d06920a5333cc189f47c812159",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/017-22624206c6a46167-stream.json",
+      "bytes": 366200,
+      "expected_sha256": "63bd2590ad6b6c1111f2ffb7934301e3e87280ea70a5590139ac8159be328fef",
+      "observed_sha256": "63bd2590ad6b6c1111f2ffb7934301e3e87280ea70a5590139ac8159be328fef",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/017-22624206c6a46167-token-audit.json",
+      "bytes": 200,
+      "expected_sha256": "ba692b0f08924f791ee26a342c2c9f333c1c2b6a4355030ba3e0a51bff13a74e",
+      "observed_sha256": "ba692b0f08924f791ee26a342c2c9f333c1c2b6a4355030ba3e0a51bff13a74e",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/017-22624206c6a46167-transport.json",
+      "bytes": 1085,
+      "expected_sha256": "60809ba2f4c80bd48162dd31ca3ddf252a0b6c45f631eb142cc8c7bea49922b4",
+      "observed_sha256": "60809ba2f4c80bd48162dd31ca3ddf252a0b6c45f631eb142cc8c7bea49922b4",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/018-22624206c6a46167-http.json",
+      "bytes": 195,
+      "expected_sha256": "256cf6d13778f42ea9090ea9a5e867004254a3e0bddf22ed9a5bc0a9b9ea4968",
+      "observed_sha256": "256cf6d13778f42ea9090ea9a5e867004254a3e0bddf22ed9a5bc0a9b9ea4968",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/018-22624206c6a46167-reasoning-audit.json",
+      "bytes": 242,
+      "expected_sha256": "8768f6eae07053bb317dbf62e6fa88632ab0207954a266e252d3ea53b46826b7",
+      "observed_sha256": "8768f6eae07053bb317dbf62e6fa88632ab0207954a266e252d3ea53b46826b7",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/018-22624206c6a46167-request.json",
+      "bytes": 34225,
+      "expected_sha256": "877bf864ef134416c22dd00db8f1fd7557a712a87cf0c99953957556b683a0a9",
+      "observed_sha256": "877bf864ef134416c22dd00db8f1fd7557a712a87cf0c99953957556b683a0a9",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/018-22624206c6a46167-response.json",
+      "bytes": 1303,
+      "expected_sha256": "7a755106742ff61e993857bd564e9707f7b8d84ebbd22028ac3a25bdb06e2b0f",
+      "observed_sha256": "7a755106742ff61e993857bd564e9707f7b8d84ebbd22028ac3a25bdb06e2b0f",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/018-22624206c6a46167-stream.json",
+      "bytes": 22364,
+      "expected_sha256": "cc1e78e62582bda219dca2731deab10b5b37a4bb226e4faac3b2f0443cf29464",
+      "observed_sha256": "cc1e78e62582bda219dca2731deab10b5b37a4bb226e4faac3b2f0443cf29464",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/018-22624206c6a46167-token-audit.json",
+      "bytes": 199,
+      "expected_sha256": "c80ca3fa29fe5773d6a4798a9c5cadd2bb7854b53ad6a4ab7a36b0e5ceca6195",
+      "observed_sha256": "c80ca3fa29fe5773d6a4798a9c5cadd2bb7854b53ad6a4ab7a36b0e5ceca6195",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/episodes/22624206c6a46167/api/018-22624206c6a46167-transport.json",
+      "bytes": 1097,
+      "expected_sha256": "6dd1cb891c58f944bbe6700e0030fa22c3bc03d8147a83e874866d1b96f6c206",
+      "observed_sha256": "6dd1cb891c58f944bbe6700e0030fa22c3bc03d8147a83e874866d1b96f6c206",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/PROGRESS.jsonl",
+      "bytes": 843371,
+      "expected_sha256": null,
+      "observed_sha256": "f95104d5aa4acc784e957b06c80f3c708862bf48edb5a1e7c821fc4fdccdf725",
+      "status": "HASHED_NO_PRIOR_EXPECTATION"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/TIER1_RUNTIME_PREFLIGHT.json",
+      "bytes": 1574,
+      "expected_sha256": "7085bd7e16822d0d591d2494da17c55dec4e9d302bbea3ade2f20579d0c99c72",
+      "observed_sha256": "7085bd7e16822d0d591d2494da17c55dec4e9d302bbea3ade2f20579d0c99c72",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/RUN_CLOCK.json",
+      "bytes": 197,
+      "expected_sha256": "e62196d2b19a1de6ca93f8c08e5ce49de160c09689208480dd084351c81573d5",
+      "observed_sha256": "e62196d2b19a1de6ca93f8c08e5ce49de160c09689208480dd084351c81573d5",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/FINAL_CLEANUP.json",
+      "bytes": 111,
+      "expected_sha256": "a2e68cdb0413bfdb6c82ba7393b289832bea084f19390ad47d2b6730a060c355",
+      "observed_sha256": "a2e68cdb0413bfdb6c82ba7393b289832bea084f19390ad47d2b6730a060c355",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/qualification/20261103-013253/QUALIFICATION.json",
+      "bytes": 24144,
+      "expected_sha256": "3259eb4d3e33949b73461d9a11c10e333c475dee7de43831004d25c855a457dc",
+      "observed_sha256": "3259eb4d3e33949b73461d9a11c10e333c475dee7de43831004d25c855a457dc",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/RESULT_V2.json",
+      "bytes": 11106,
+      "expected_sha256": "b5ec86aef41d7b6a65bb59b41eac39412cd45e3b3273b98ab03e7e4af1bf173e",
+      "observed_sha256": "b5ec86aef41d7b6a65bb59b41eac39412cd45e3b3273b98ab03e7e4af1bf173e",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/CHECKPOINT.json",
+      "bytes": 21045,
+      "expected_sha256": "d44c73601eab5cda641c76f0199af5f8f46b3276e060f691c332b6fa8ad22136",
+      "observed_sha256": "d44c73601eab5cda641c76f0199af5f8f46b3276e060f691c332b6fa8ad22136",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/EPISODE_CONFIGURATION.json",
+      "bytes": 9432,
+      "expected_sha256": "4611dfdc0080fcdf14c8c27b97ef784cadb72eb621a397febde3c1b902df2649",
+      "observed_sha256": "4611dfdc0080fcdf14c8c27b97ef784cadb72eb621a397febde3c1b902df2649",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/API_ACCOUNTING.json",
+      "bytes": 271,
+      "expected_sha256": "c79ac0ffdfc77887ffaf90740d1226943d49f836adf1dc1ba34f909a5e9087fa",
+      "observed_sha256": "c79ac0ffdfc77887ffaf90740d1226943d49f836adf1dc1ba34f909a5e9087fa",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/STEP_INDEX.jsonl",
+      "bytes": 450,
+      "expected_sha256": "9ff0dfac661831912f764756c0fdb479af5b4a8499dcfd9957f9a227a8e58076",
+      "observed_sha256": "9ff0dfac661831912f764756c0fdb479af5b4a8499dcfd9957f9a227a8e58076",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/transcripts/8d73816146c33842/20261112T204614291223Z.jsonl.gz",
+      "bytes": 5627,
+      "expected_sha256": "3c90a673d60b0c858a93892907e43213f0e109b697179b8e437e6007f1ef33b3",
+      "observed_sha256": "3c90a673d60b0c858a93892907e43213f0e109b697179b8e437e6007f1ef33b3",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/001-22624206c6a46167-http.json",
+      "bytes": 195,
+      "expected_sha256": "557812ef6cf5818818642595facdc96a223c896c522389a0a6c0e77440e3994b",
+      "observed_sha256": "557812ef6cf5818818642595facdc96a223c896c522389a0a6c0e77440e3994b",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/001-22624206c6a46167-reasoning-audit.json",
+      "bytes": 239,
+      "expected_sha256": "a60a7835798af399120f512129944e906bb66bbb3aa81843736f010f4edd59ab",
+      "observed_sha256": "a60a7835798af399120f512129944e906bb66bbb3aa81843736f010f4edd59ab",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/001-22624206c6a46167-request.json",
+      "bytes": 6865,
+      "expected_sha256": "d969d0be03df9849a873507b02c8079f361111a086c420ed2cdf341d2740b6ad",
+      "observed_sha256": "d969d0be03df9849a873507b02c8079f361111a086c420ed2cdf341d2740b6ad",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/001-22624206c6a46167-response.json",
+      "bytes": 938,
+      "expected_sha256": "fe05290a5fe3713665e573c3096313c876793c8847d8363f9205fa9a8f102b3e",
+      "observed_sha256": "fe05290a5fe3713665e573c3096313c876793c8847d8363f9205fa9a8f102b3e",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/001-22624206c6a46167-stream.json",
+      "bytes": 7593,
+      "expected_sha256": "87364239d3baf68aa0ca5051007f53c8d0b642623478178f8359073d4e0a66ad",
+      "observed_sha256": "87364239d3baf68aa0ca5051007f53c8d0b642623478178f8359073d4e0a66ad",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/001-22624206c6a46167-token-audit.json",
+      "bytes": 195,
+      "expected_sha256": "847a4370604ce576f09861cef4881ff14de51ae538d2244f22a18308ea8c79a0",
+      "observed_sha256": "847a4370604ce576f09861cef4881ff14de51ae538d2244f22a18308ea8c79a0",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/001-22624206c6a46167-transport.json",
+      "bytes": 1083,
+      "expected_sha256": "1191cce831c82e6b878039db6e75f0e3777e71afd2816f18eced41bab099878e",
+      "observed_sha256": "1191cce831c82e6b878039db6e75f0e3777e71afd2816f18eced41bab099878e",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/002-22624206c6a46167-http.json",
+      "bytes": 195,
+      "expected_sha256": "390eab7131a41366e48fb0d0f8a1b307c8479cb5f7f184ee4c84043bd38e5ad4",
+      "observed_sha256": "390eab7131a41366e48fb0d0f8a1b307c8479cb5f7f184ee4c84043bd38e5ad4",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/002-22624206c6a46167-reasoning-audit.json",
+      "bytes": 240,
+      "expected_sha256": "190e01ce1965fc919d670636a416f7308ab8ab80a6f3082ddaef691fc1f9ddc0",
+      "observed_sha256": "190e01ce1965fc919d670636a416f7308ab8ab80a6f3082ddaef691fc1f9ddc0",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/002-22624206c6a46167-request.json",
+      "bytes": 8608,
+      "expected_sha256": "fd0e7bfc9e5cad3067189bf270a75f2ef858c7a69504c4d2ee77cbdf1e175c62",
+      "observed_sha256": "fd0e7bfc9e5cad3067189bf270a75f2ef858c7a69504c4d2ee77cbdf1e175c62",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/002-22624206c6a46167-response.json",
+      "bytes": 957,
+      "expected_sha256": "aab9baefdb7c40591af594b2e7f9c6a81fb47e459e0fb2446f57c0d30e32afbe",
+      "observed_sha256": "aab9baefdb7c40591af594b2e7f9c6a81fb47e459e0fb2446f57c0d30e32afbe",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/002-22624206c6a46167-stream.json",
+      "bytes": 7615,
+      "expected_sha256": "8c082593868c22945f36ca26eb139db40859ef8c6329a1e1c5ca90ad6872f3b0",
+      "observed_sha256": "8c082593868c22945f36ca26eb139db40859ef8c6329a1e1c5ca90ad6872f3b0",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/002-22624206c6a46167-token-audit.json",
+      "bytes": 195,
+      "expected_sha256": "8cd83b83ae687705b1a8587ad7559a07d135971c608840aeeefeac479803ae0e",
+      "observed_sha256": "8cd83b83ae687705b1a8587ad7559a07d135971c608840aeeefeac479803ae0e",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/002-22624206c6a46167-transport.json",
+      "bytes": 1083,
+      "expected_sha256": "d537fc2c720685bdd3b6ba1b408bea4305f62f2f4084a44c26355c2500769d7b",
+      "observed_sha256": "d537fc2c720685bdd3b6ba1b408bea4305f62f2f4084a44c26355c2500769d7b",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/003-22624206c6a46167-http.json",
+      "bytes": 195,
+      "expected_sha256": "2f35cb0818ceacf44114373375956ef5b74b8b706a026c9f5b3cc400228c9e9f",
+      "observed_sha256": "2f35cb0818ceacf44114373375956ef5b74b8b706a026c9f5b3cc400228c9e9f",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/003-22624206c6a46167-reasoning-audit.json",
+      "bytes": 246,
+      "expected_sha256": "94970a3ab4822801edacade0464ed9c789147d0161c7526a25e66c78234a295b",
+      "observed_sha256": "94970a3ab4822801edacade0464ed9c789147d0161c7526a25e66c78234a295b",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/003-22624206c6a46167-request.json",
+      "bytes": 18108,
+      "expected_sha256": "0109ab5548ce02a2bc441f8e096a2c81b185cb8307fdc2f83aa1e2093d793eb6",
+      "observed_sha256": "0109ab5548ce02a2bc441f8e096a2c81b185cb8307fdc2f83aa1e2093d793eb6",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/003-22624206c6a46167-response.json",
+      "bytes": 6793,
+      "expected_sha256": "5f1b16ce7a75ea09eb40c6b06a861e3b55204d949ed471727f214b94436c49ef",
+      "observed_sha256": "5f1b16ce7a75ea09eb40c6b06a861e3b55204d949ed471727f214b94436c49ef",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/003-22624206c6a46167-stream.json",
+      "bytes": 302851,
+      "expected_sha256": "dcfe610a2f92cd9d1ec9866f24fa3c31b88bb419beac2c5e57d462a76ca1c68e",
+      "observed_sha256": "dcfe610a2f92cd9d1ec9866f24fa3c31b88bb419beac2c5e57d462a76ca1c68e",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/003-22624206c6a46167-token-audit.json",
+      "bytes": 197,
+      "expected_sha256": "eb69dcf2653097beec6b07321957d894b1e1a62c4ff5b17dc06bf71d55f71a90",
+      "observed_sha256": "eb69dcf2653097beec6b07321957d894b1e1a62c4ff5b17dc06bf71d55f71a90",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/003-22624206c6a46167-transport.json",
+      "bytes": 1077,
+      "expected_sha256": "0ed7f4a090d197dd5edb43ff78efbbb80864d5953187c8b40c8a5eb78a860b5f",
+      "observed_sha256": "0ed7f4a090d197dd5edb43ff78efbbb80864d5953187c8b40c8a5eb78a860b5f",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/004-22624206c6a46167-http.json",
+      "bytes": 195,
+      "expected_sha256": "68c550cab825faee580c67a2035a01b476a29a78caea9e1426a0a185561b1fdc",
+      "observed_sha256": "68c550cab825faee580c67a2035a01b476a29a78caea9e1426a0a185561b1fdc",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/004-22624206c6a46167-reasoning-audit.json",
+      "bytes": 240,
+      "expected_sha256": "715c8638dbf30001f7aac2c33bab59508cad9c9341287059cadcf36c4b0ac084",
+      "observed_sha256": "715c8638dbf30001f7aac2c33bab59508cad9c9341287059cadcf36c4b0ac084",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/004-22624206c6a46167-request.json",
+      "bytes": 19105,
+      "expected_sha256": "5b6975c9a8c15cac98b2f70d346b1cec312ccbe1a072947c1582049adcdc48e9",
+      "observed_sha256": "5b6975c9a8c15cac98b2f70d346b1cec312ccbe1a072947c1582049adcdc48e9",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/004-22624206c6a46167-response.json",
+      "bytes": 914,
+      "expected_sha256": "720b40233301e6946b8ef0f41dd0b0bccae53731bef6a3212ec5bd99dc7b9c28",
+      "observed_sha256": "720b40233301e6946b8ef0f41dd0b0bccae53731bef6a3212ec5bd99dc7b9c28",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/004-22624206c6a46167-stream.json",
+      "bytes": 8000,
+      "expected_sha256": "fbe1c0829840a1ebd3504a08b2364db447acbbb7bad0f99ec877082dce9c8434",
+      "observed_sha256": "fbe1c0829840a1ebd3504a08b2364db447acbbb7bad0f99ec877082dce9c8434",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/004-22624206c6a46167-token-audit.json",
+      "bytes": 195,
+      "expected_sha256": "7bd086dcf1fb556fca397f9a271272afcfc1f2a33b8dadde6f640ea8967e24f4",
+      "observed_sha256": "7bd086dcf1fb556fca397f9a271272afcfc1f2a33b8dadde6f640ea8967e24f4",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/004-22624206c6a46167-transport.json",
+      "bytes": 1083,
+      "expected_sha256": "0cf9fae9098f605518f7ecdfe4ae4fd23a441ffd3df4004fe85f359552399243",
+      "observed_sha256": "0cf9fae9098f605518f7ecdfe4ae4fd23a441ffd3df4004fe85f359552399243",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/005-22624206c6a46167-http.json",
+      "bytes": 195,
+      "expected_sha256": "b4d8b338cd5a90823e689b9906bcea5467001cb879c5b1e2ea8e979d16dada10",
+      "observed_sha256": "b4d8b338cd5a90823e689b9906bcea5467001cb879c5b1e2ea8e979d16dada10",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/005-22624206c6a46167-reasoning-audit.json",
+      "bytes": 240,
+      "expected_sha256": "0cef4ef548424a85610776edee56bb81ef92ad60187a4a7ba306b5acd2abcb69",
+      "observed_sha256": "0cef4ef548424a85610776edee56bb81ef92ad60187a4a7ba306b5acd2abcb69",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/005-22624206c6a46167-request.json",
+      "bytes": 19413,
+      "expected_sha256": "24f15933e66f1af0b55f36e1ab3c91213f70ea89e4d25bbb77e3c559deb1abd2",
+      "observed_sha256": "24f15933e66f1af0b55f36e1ab3c91213f70ea89e4d25bbb77e3c559deb1abd2",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/005-22624206c6a46167-response.json",
+      "bytes": 968,
+      "expected_sha256": "d40120745fa4b22ca808866716e248fc8f7894d10ab523d7a4955827d32509ea",
+      "observed_sha256": "d40120745fa4b22ca808866716e248fc8f7894d10ab523d7a4955827d32509ea",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/005-22624206c6a46167-stream.json",
+      "bytes": 10849,
+      "expected_sha256": "2f2ef34eecbd7102bf6a52f01a6aacf5248212fae4a8519b94e4ca46b5ef8bc6",
+      "observed_sha256": "2f2ef34eecbd7102bf6a52f01a6aacf5248212fae4a8519b94e4ca46b5ef8bc6",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/005-22624206c6a46167-token-audit.json",
+      "bytes": 195,
+      "expected_sha256": "bc7bcbf4538b8da5040ae05de32df54363916e84d7aff8054a3a269810c1ce7f",
+      "observed_sha256": "bc7bcbf4538b8da5040ae05de32df54363916e84d7aff8054a3a269810c1ce7f",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/005-22624206c6a46167-transport.json",
+      "bytes": 1077,
+      "expected_sha256": "e88c54cdfbe7f444baf6faa54cf660db5c029a1a92cc0fc193f506fdc183053e",
+      "observed_sha256": "e88c54cdfbe7f444baf6faa54cf660db5c029a1a92cc0fc193f506fdc183053e",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/006-22624206c6a46167-http.json",
+      "bytes": 195,
+      "expected_sha256": "9c6c94640e8bd25bd2a5570e84323adbbda1e912d0129549d1bc40ec3a3c303b",
+      "observed_sha256": "9c6c94640e8bd25bd2a5570e84323adbbda1e912d0129549d1bc40ec3a3c303b",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/006-22624206c6a46167-reasoning-audit.json",
+      "bytes": 240,
+      "expected_sha256": "484169fbee1c612aa98b3b65465188db2c5c749a283ca7e7777ada02b1825452",
+      "observed_sha256": "484169fbee1c612aa98b3b65465188db2c5c749a283ca7e7777ada02b1825452",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/006-22624206c6a46167-request.json",
+      "bytes": 19788,
+      "expected_sha256": "f20aca1ef187ff4f9143f778c6337c78864f75add8c04b3e5e8162d71c037ce6",
+      "observed_sha256": "f20aca1ef187ff4f9143f778c6337c78864f75add8c04b3e5e8162d71c037ce6",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/006-22624206c6a46167-response.json",
+      "bytes": 1085,
+      "expected_sha256": "e0470bf07a4371aae10628a2b053473aaad945302819fd4b6ad9b6ab3e41c2bc",
+      "observed_sha256": "e0470bf07a4371aae10628a2b053473aaad945302819fd4b6ad9b6ab3e41c2bc",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/006-22624206c6a46167-stream.json",
+      "bytes": 13335,
+      "expected_sha256": "ad99f3c69a982a20e997a35f8901e155f57830d8b99367bd6a3ae92c15f9b4b1",
+      "observed_sha256": "ad99f3c69a982a20e997a35f8901e155f57830d8b99367bd6a3ae92c15f9b4b1",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/006-22624206c6a46167-token-audit.json",
+      "bytes": 195,
+      "expected_sha256": "f09e20774b65d0e5233d97ba97b653c8029c24ba0ae55c1ea56bbf7a141f5327",
+      "observed_sha256": "f09e20774b65d0e5233d97ba97b653c8029c24ba0ae55c1ea56bbf7a141f5327",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/episodes/22624206c6a46167/api/006-22624206c6a46167-transport.json",
+      "bytes": 1083,
+      "expected_sha256": "32a48edcc70a1dda572cdee46d7f847baa26bc93178b879b046c3af2efb20c7f",
+      "observed_sha256": "32a48edcc70a1dda572cdee46d7f847baa26bc93178b879b046c3af2efb20c7f",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/PROGRESS.jsonl",
+      "bytes": 38070,
+      "expected_sha256": null,
+      "observed_sha256": "98cc25a9688e9a8702d71ba2a11c29b9e0fde6b72f39125ca0017013d22599d7",
+      "status": "HASHED_NO_PRIOR_EXPECTATION"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/TIER1_RUNTIME_PREFLIGHT.json",
+      "bytes": 1964,
+      "expected_sha256": "245b10bd8613d7e540ed4d2582db05e78c5104aae65388a9b7c9e7371c3eeadf",
+      "observed_sha256": "245b10bd8613d7e540ed4d2582db05e78c5104aae65388a9b7c9e7371c3eeadf",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/RUN_CLOCK.json",
+      "bytes": 184,
+      "expected_sha256": null,
+      "observed_sha256": "053231a8b9111cab15cb0672123800166df00c49f8864d0d9d39d7b322460faa",
+      "status": "HASHED_NO_PRIOR_EXPECTATION"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/DIAGNOSTIC_STATE.json",
+      "bytes": 165,
+      "expected_sha256": null,
+      "observed_sha256": "d35ca0aa7f0fa22b6a120746c810d660cf4f5b6ef55f0d3a4f1bcb511bf1ea0d",
+      "status": "HASHED_NO_PRIOR_EXPECTATION"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/qualification/20261103-013253/QUALIFICATION.json",
+      "bytes": 24144,
+      "expected_sha256": "3259eb4d3e33949b73461d9a11c10e333c475dee7de43831004d25c855a457dc",
+      "observed_sha256": "3259eb4d3e33949b73461d9a11c10e333c475dee7de43831004d25c855a457dc",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/ATTEMPT_LINK.json",
+      "bytes": 415,
+      "expected_sha256": "cfd437f8144b20c2e92d17479d2296b1a20f071d5a177440d9d7ed88c5e1cd3d",
+      "observed_sha256": "cfd437f8144b20c2e92d17479d2296b1a20f071d5a177440d9d7ed88c5e1cd3d",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/team-allocation-local/worker01-mistral-diagnostic2/PLAN.json",
+      "bytes": 849,
+      "expected_sha256": "f5f9df39a16643c39fe70a7e4c2ec3374ad84113cc1bfc8a4b5a568b28699c82",
+      "observed_sha256": "56dc3578c8d7b3b0f223f51c9342da387a3306a002d529b012a9da92e9487693",
+      "status": "MISMATCH"
+    },
+    {
+      "source": "data/team-allocation-local/worker01-mistral-diagnostic2/CLAIM.json",
+      "bytes": 415,
+      "expected_sha256": "cfd437f8144b20c2e92d17479d2296b1a20f071d5a177440d9d7ed88c5e1cd3d",
+      "observed_sha256": "cfd437f8144b20c2e92d17479d2296b1a20f071d5a177440d9d7ed88c5e1cd3d",
+      "status": "MATCH"
+    },
+    {
+      "source": "portable/tier1_windows/worker01_diagnostic2.py",
+      "bytes": 6847,
+      "expected_sha256": "065465abbc006607d067c2ece74ac9294ed6df142f03f69f4420516237ca4258",
+      "observed_sha256": "065465abbc006607d067c2ece74ac9294ed6df142f03f69f4420516237ca4258",
+      "status": "MATCH"
+    },
+    {
+      "source": "scripts/run_worker01_diagnostic2.py",
+      "bytes": 188,
+      "expected_sha256": "54f7468398e643e9246c9562ea9c6e7ddd602199577904f0a35e9af27188504a",
+      "observed_sha256": "54f7468398e643e9246c9562ea9c6e7ddd602199577904f0a35e9af27188504a",
+      "status": "MATCH"
+    },
+    {
+      "source": "scripts/resume_worker01_diagnostic2.ps1",
+      "bytes": 861,
+      "expected_sha256": "98afe08ebf2bdf957a020642266dfb118123a50874954ec9049f9dd8a933200b",
+      "observed_sha256": "98afe08ebf2bdf957a020642266dfb118123a50874954ec9049f9dd8a933200b",
+      "status": "MATCH"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/22624206c6a46167-oracle-commands/00001.json",
+      "bytes": 1535,
+      "expected_sha256": null,
+      "observed_sha256": "f3d1808f60cb6a20609a633891477270dfcf7b74f8e46b65802335d3c7f6ca93",
+      "status": "HASHED_NO_PRIOR_EXPECTATION"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/22624206c6a46167-oracle-commands/00002.json",
+      "bytes": 358,
+      "expected_sha256": null,
+      "observed_sha256": "e48d2b527ee66be49946224c105ffe77a39820f4e449f9a33f3dd126298d4703",
+      "status": "HASHED_NO_PRIOR_EXPECTATION"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/22624206c6a46167-oracle-commands/00003.json",
+      "bytes": 323,
+      "expected_sha256": null,
+      "observed_sha256": "7722268af7219753a884162b1d6ed03112afcf8dd831e70f0014a2e710e7d697",
+      "status": "HASHED_NO_PRIOR_EXPECTATION"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/22624206c6a46167-oracle-commands/00004.json",
+      "bytes": 319,
+      "expected_sha256": null,
+      "observed_sha256": "06529222a9bee79c76f7a8b8a41c63d0ebb377476cfc4db36c31cf97424599a6",
+      "status": "HASHED_NO_PRIOR_EXPECTATION"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/diagnostics/22624206c6a46167-attempt2/22624206c6a46167-oracle-commands/00005.json",
+      "bytes": 323,
+      "expected_sha256": null,
+      "observed_sha256": "63c6fa857136a6ace70018b9f59b3d1eac297f83ec27e456908ec9d3da293c6e",
+      "status": "HASHED_NO_PRIOR_EXPECTATION"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/AUTHORIZATION.json",
+      "bytes": 11555,
+      "observed_sha256": "d3286e16584310102e1e93348c16e02a03f746254937ebee27798a2835f20f4b",
+      "expected_sha256": null,
+      "status": "HASHED_NO_PRIOR_EXPECTATION"
+    },
+    {
+      "source": "data/tier1-campaign/emh30x1-v1/runs/20261113-014117/AUTHORIZATION.json",
+      "bytes": 11920,
+      "observed_sha256": "69892e249c38f5b188ef2a003d9459ca17ca1c09f32628510faa602c4ee40f2d",
+      "expected_sha256": null,
+      "status": "HASHED_NO_PRIOR_EXPECTATION"
+    }
+  ],
+  "shared_references": [
+    {
+      "source": "docs/team-progress/worker-01/20261112T204232Z-halted379-diagnostic-preparation.json",
+      "status": "READ",
+      "sha256": "c70c2611b883cbed84aa02a96784be181976ddb2bd878cb34183f948703a0d4e"
+    },
+    {
+      "source": "docs/team-progress/worker-01/20261113T073043Z-stopped401-diagnostic-solved.json",
+      "status": "READ",
+      "sha256": "ddef40bd22cb5f2839adb8398306aed2a54061f63c471a8b57e43b4f4931590e"
+    },
+    {
+      "source": "docs/team-progress/WORKER01_REVIEWED_HOLD_20261113.md",
+      "status": "READ",
+      "sha256": "4e4e96c7a20d01ab62f7eed9d1a5ec993e2da0e241a68881a744642b076adb0e"
+    },
+    {
+      "source": "docs/team-progress/ANALYSIS_RETRY_SELECTION_20261114.md",
+      "status": "UNAVAILABLE_ON_FETCHED_MAIN"
+    },
+    {
+      "source": "docs/team-progress/WORKER01_EVIDENCE_AUDIT.md",
+      "status": "READ",
+      "sha256": "5d298f89087ae8288f9e2e90d2182063383038b4284bb154477f914d69ff0378"
+    },
+    {
+      "source": "docs/team-progress/RESEARCH_REPORTING_RULES.md",
+      "status": "READ",
+      "sha256": "448328e68bfe5d019c4dc52aed54f45143eceb629db75fc0e2b7e1ab467a465c"
+    },
+    {
+      "source": "docs/team-progress/DUPLICATE_ATTEMPT_POLICY.md",
+      "status": "READ",
+      "sha256": "7b59c73497f0562d3ba03c5dd8004c6c266d43e06e3ee1ea5d6d703c4189a591"
+    }
+  ],
+  "peer_outcomes": [
+    {
+      "episode_id": "4dac6bfa6257ad8d",
+      "expected_result_sha256": "b912ea1205cd6d3bae1ec52b939eb425e5b45f3534fff499d6405ec152452e5b",
+      "status": "UNAVAILABLE_ON_THIS_HOST_IN_CHECKED_BACKUPS",
+      "evidence_class": "summary-supported"
+    },
+    {
+      "episode_id": "9c783bca87cf8125",
+      "expected_result_sha256": "abaa27099d8d391d42f281523bcc77b33ff33d8f7fac52a60574ca8fe889c638",
+      "status": "UNAVAILABLE_ON_THIS_HOST_IN_CHECKED_BACKUPS",
+      "evidence_class": "summary-supported"
+    },
+    {
+      "episode_id": "c348f2c77fbb3a59",
+      "expected_result_sha256": "f56ba1e769e63b7a13b5b78a60189f19d2430229b26e147151b9ecb5597f6f69",
+      "status": "UNAVAILABLE_ON_THIS_HOST_IN_CHECKED_BACKUPS",
+      "evidence_class": "summary-supported"
+    },
+    {
+      "episode_id": "f52dee405952cf31",
+      "expected_result_sha256": "f584a7c3e501ecf4237c99c557d00bc48b36bbcc13d7cc08edcb355e79721f91",
+      "status": "UNAVAILABLE_ON_THIS_HOST_IN_CHECKED_BACKUPS",
+      "evidence_class": "summary-supported"
+    }
+  ],
+  "backup_scope": [
+    "data/exports/muse-history-evidence-20261101-220909.zip",
+    "data/evidence-audit/20261114T102654Z/PRIVATE_SOURCE_BACKUP.zip",
+    "data/runtime-trace-recovery-20261116/WORKER01_RUNTIME_TRACES_PRIVATE.zip"
+  ],
+  "limitations": [
+    "The named ANALYSIS_RETRY_SELECTION_20261114.md is unavailable on fetched main; current selection authority is not independently adjudicated here. The handoff describes this retry as selected.",
+    "The original attempted step 14 has a model reply but no tool feedback in the terminal transcript; checkpoint and completed step index stop at 13. Exact terminal tool failure cause remains unspecified.",
+    "Original record reports generic tool infrastructure NA after exceeding the wall budget. API durations include successful reasoning and four timeouts; endpoint-only causation is unsupported.",
+    "The link binds the original result, plan, study ID and window, but predates and does not hash the retry result. Retry hash is independently bound by prior published audit and current task.",
+    "Qualification freshness was waived in recorded preflight. Historical hashes establish retained byte agreement; no fresh qualification or scientific eligibility is inferred.",
+    "Existing source backup and two evidence archives were checked by exact peer-ID member names. Other disks, unlisted archives and broad recovery were outside scope.",
+    "The recorded diagnostic plan source confirms exact-byte hashing. Treat the historical plan seal as unresolved until its original bytes or a contemporaneous authorized change record is supplied."
+  ],
+  "artifact_summary": {
+    "MATCH": 179,
+    "HASHED_NO_PRIOR_EXPECTATION": 15,
+    "MISMATCH": 1
+  },
+  "discrepancies": [
+    {
+      "source": "data/team-allocation-local/worker01-mistral-diagnostic2/PLAN.json",
+      "expected_sha256": "f5f9df39a16643c39fe70a7e4c2ec3374ad84113cc1bfc8a4b5a568b28699c82",
+      "observed_sha256": "56dc3578c8d7b3b0f223f51c9342da387a3306a002d529b012a9da92e9487693",
+      "meaning": "The original launcher hashes exact plan bytes when creating its claim. Current plan differs from that historical byte binding. All three current source files match the retained plan source bindings. The historical plan bytes were not located in the checked backup. Change time and cause are unresolved."
+    }
+  ],
+  "cleanup": {
+    "original_final_cleanup_passed": true,
+    "original_worker_summary_cleanup_passed": true,
+    "diagnostic_state": "ended"
+  },
+  "authorization_checks": [
+    {
+      "run": "20261112-155642",
+      "authorized": true,
+      "study_id_in_assignment_ids": true,
+      "config_hash_matches": true,
+      "output_binding_matches": true
+    },
+    {
+      "run": "20261113-014117",
+      "authorized": true,
+      "study_id_in_assignment_ids": false,
+      "config_hash_matches": true,
+      "output_binding_matches": true,
+      "diagnostic_scoped_override": "Retained worker01_diagnostic2.py passes an authorization copy with assignment_ids set to the exact held episode and output set to the diagnostic directory. Parent queue authorization omits the held original."
+    }
+  ],
+  "publication_base_commit": "52109fa3be5861e38b5c300604878e4956f1616b"
+}
