@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-23",
+  "previous_freeze_sha256": "c464c46ddc4dcaf15021b8f6506cec4b0e06ab6bf7341b957b47b1c91c60fd84",
+  "scope": "Operational credential selection, reuse of completed VM qualification and compact logging; scientific design unchanged",
+  "cause": "Primary simple/history probes passed; backup credential returned HTTP 403. All 48 worker-03 IDs remain pending. VM and cleanup passed.",
+  "policy": "Fresh configured keys require provider qualification once; same-host passed VM qualification can be reused after host/source/evidence checks. Optional primary-only mode disables backup for this process, including failover. Credentials are bound privately by hashes.",
+  "prelaunch_ledger_migration": "Archive and rebind only an all-pending ledger from this exact previous freeze; no result or budget is replaced",
+  "execution": "No launch performed by coordinator; user runs commands manually"
+}

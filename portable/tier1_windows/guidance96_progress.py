@@ -43,7 +43,11 @@ def snapshot(worker):
             for line in stream:
                 try:
                     event = json.loads(line)
-                    last_event = {k: event[k] for k in ("event", "stage", "elapsed_s") if k in event}
+                    last_event = {k: event[k] for k in (
+                        "event", "stage", "elapsed_s", "study_episode_id", "program", "difficulty",
+                        "runtime_variant", "guidance", "current_turn", "completed_turns",
+                        "request_number", "request_scope", "request_wait_s", "model_waiting",
+                    ) if k in event}
                 except json.JSONDecodeError:
                     pass  # A concurrently written final line is not yet complete.
     terminal = load(latest / "SUMMARY.json") if latest and (latest / "SUMMARY.json").exists() else None
@@ -87,11 +91,14 @@ def main():
             temporary.replace(args.out / "EPISODES.csv")
         current = data["current"]
         event = data["last_event"] or {}
-        detail = (f"{current['episode_id']} {current['runtime_variant']}/{current['guidance']}"
+        detail = (f"{current['episode_id']} {current['program']} {current['difficulty']} {current['runtime_variant']}/{current['guidance']}"
                   if current else "no claimed episode")
-        print(f"{data['snapshot_utc']} | {data['worker']} | {data['counts']} | "
-              f"solved {data['solved']} unsolved {data['unsolved']} | {detail} | "
-              f"{event.get('elapsed_s', '?')}s {event.get('event', data['window_status'])}", flush=True)
+        done = data['counts'].get('completed',0)
+        print(f"{event.get('elapsed_s','?')}s | {done}/{data['assigned']} done | "
+              f"solved={data['solved']} unsolved={data['unsolved']} pending={data['counts'].get('pending',0)} | {detail} | "
+              f"turn={event.get('current_turn','-')} req={event.get('request_number','-')} "
+              f"wait={event.get('request_wait_s',0)}s | "
+              f"{data['window_status']} {event.get('event','')}", flush=True)
         if not args.watch:
             return
         time.sleep(args.interval)

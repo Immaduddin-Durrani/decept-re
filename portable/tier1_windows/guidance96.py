@@ -165,8 +165,11 @@ def main():
     parser.add_argument("--run", action="store_true")
     parser.add_argument("--hours", type=float, default=24)
     parser.add_argument("--confirm")
+    parser.add_argument("--primary-only", action="store_true",
+                        help="Explicitly disable the backup credential in this process")
     args = parser.parse_args()
     binding = bind(args.worker, args.mode)
+    binding["credential_policy"] = "primary-only" if args.primary_only else "configured"
     if not args.run:
         print(f"PASS offline: {args.worker}; {len(binding['jobs'])} assignments; "
               f"{binding['mode']} assets; prompts, schedule and bindings verified")

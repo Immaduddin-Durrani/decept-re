@@ -181,3 +181,23 @@ Monitor in a separate PowerShell window with:
 This read-only monitor exports compact PROGRESS.json and EPISODES.csv under
 data/studies/runtime-guidance96-v1/<worker>/progress-export/. It does not
 launch or modify study attempts. Change the worker identifier on other PCs.
+
+## Qualification 403 recovery and compact logs
+
+Update fresh keys in the local .env without publishing it. Use the normal
+launch command to qualify all configured keys. A retained passed VM check
+is reused only when its host, VM source hashes, configuration and cleanup
+match; it is not reported as newly performed. Fresh keys receive their own
+provider checks. Full successful qualification is then reused across windows.
+
+If intentionally using only the primary key, add -PrimaryOnly to the
+worker launcher. This explicitly disables backup qualification AND failover
+for that process; it does not edit .env. A denied backup is never silently
+treated as qualified. No credentials are printed.
+
+Console and monitor report elapsed seconds, assigned episode ID, program,
+difficulty, condition, turn, request count/wait, and progress within the
+worker split. Detailed events remain in the original PROGRESS.jsonl.
+The all-pending ledger may migrate once from the exact predecessor freeze
+while preserving its original bytes. Unresolved/completed attempts cannot
+use this prelaunch migration.

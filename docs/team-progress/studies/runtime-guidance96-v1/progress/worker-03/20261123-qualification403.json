@@ -1,0 +1,23 @@
+{
+  "worker": "worker-03",
+  "study_id": "runtime-guidance96-v1",
+  "snapshot_date": "2026-11-23",
+  "assigned": 48,
+  "completed": 0,
+  "pending": 48,
+  "solved": 0,
+  "unsolved": 0,
+  "window_status": "halted_during_qualification",
+  "cause": "backup credential HTTP 403; exact denial reason not retained",
+  "vm_qualification_passed": true,
+  "primary_simple_and_history_passed": true,
+  "backup_simple_http_status": 403,
+  "cleanup_passed": true,
+  "episode_requests_started": 0,
+  "qualification_requests": 3,
+  "qualification_reported_tokens": 1142,
+  "qualification_unknown_usage_reserved": 20480,
+  "source_ledger_sha256": "d08823009cf67c9a8d70767ef82a587a8335e71cb88a793f7eccb359f6685a55",
+  "source_summary_sha256": "42ca72a551bde630b731eef2cce654433589b073efbf62c7cab6cfd417ba4e05",
+  "relaunch": "User supplies fresh local keys and launches manually. Reuse matching passed VM check; verify configured fresh keys. No completed episode or budget is replaced."
+}

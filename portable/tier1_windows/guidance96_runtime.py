@@ -59,7 +59,39 @@ def arm_configuration(parent, job):
     return config
 
 
-def qualify_study(campaign, config, counter, keys, ledger, limits, save_ledger, pacer, keep):
+def reuse_vm_check(campaign, config, host_binding, source_hashes):
+    """Reuse a retained successful VM gate, never a failed or different host's gate."""
+    relevant = {k: v for k, v in source_hashes.items()
+                if k.startswith("portable/") and "guidance96" not in k}
+    host = {k: v for k, v in host_binding.items() if k != "credential_count"}
+    for previous in sorted(campaign.out.parent.iterdir(), reverse=True):
+        if previous == campaign.out or not (previous / "SINGLE_VM_PREFLIGHT.json").exists():
+            continue
+        required = ("HOST_BINDING.json", "SOURCE_PROVENANCE.json", "SUMMARY.json", "PAUSE_VM_REPORT.json")
+        if not all((previous / name).exists() for name in required):
+            continue
+        old_host = {k:v for k,v in load(previous / "HOST_BINDING.json").items() if k != "credential_count"}
+        old_sources = load(previous / "SOURCE_PROVENANCE.json")["execution_source_sha256"]
+        report = previous / "SINGLE_VM_PREFLIGHT.json"
+        if (old_host != host or any(old_sources.get(k) != v for k,v in relevant.items())
+                or not load(previous / "SUMMARY.json").get("cleanup_passed")
+                or not load(previous / "PAUSE_VM_REPORT.json").get("passed")
+                or load(report).get("config_hash") != config["config_hash"]
+                or load(report).get("passed") is not True):
+            continue
+        shutil.copyfile(report, campaign.out / report.name)
+        save(campaign.out / "REUSED_VM_CHECK.json", {
+            "source_report": str(report.resolve()), "source_sha256": digest(report),
+            "source_pause_report_sha256": digest(previous / "PAUSE_VM_REPORT.json"),
+            "scope": "Passed identical-host VM check reused; not a new VM qualification",
+        })
+        campaign.event("QUAL_VM_REUSED")
+        return True
+    return False
+
+
+def qualify_study(campaign, config, counter, keys, ledger, limits, save_ledger, pacer, keep,
+                  host_binding, source_hashes):
     """Live checks run only after the explicit study launch, never during preparation."""
     import sequential_vm_preflight_qmp_v2 as validation
     from portable.tier1_windows.pause_state import qualifying_pair
@@ -72,8 +104,9 @@ def qualify_study(campaign, config, counter, keys, ledger, limits, save_ledger, 
 
     validation.pair = qualifying_pair
     assets = Path(config["assets_root"])
-    validation.preflight(campaign, assets, load(assets / "BUILD_RECORDS.json"),
-                         load(config["private_controls_path"]))
+    if not reuse_vm_check(campaign, config, host_binding, source_hashes):
+        validation.preflight(campaign, assets, load(assets / "BUILD_RECORDS.json"),
+                             load(config["private_controls_path"]))
     vm_report = campaign.out / "SINGLE_VM_PREFLIGHT.json"
     if load(vm_report).get("passed") is not True:
         raise ValueError("Study VM qualification failed")
@@ -81,6 +114,7 @@ def qualify_study(campaign, config, counter, keys, ledger, limits, save_ledger, 
     identities = []
     checks = []
     for index, key in enumerate(keys):
+        campaign.stage = f"qual_muse_credential{index}"
         folder = campaign.out / "qualification" / f"credential-{index}"
         client = make_client(
             model, key, counter, lambda n, v: keep(folder / n, v), campaign.event,
@@ -118,7 +152,8 @@ def qualify_study(campaign, config, counter, keys, ledger, limits, save_ledger, 
                 "serving_identity": observed, "vm_report_sha256": digest(vm_report),
                 "study_episodes_started": 0,
                 "evidence_sha256": {p.relative_to(campaign.out).as_posix(): digest(p)
-                                    for p in (campaign.out / "qualification").rglob("*")
+                                    for p in [*(campaign.out / "qualification").rglob("*"),
+                                              *(campaign.out.glob("REUSED_VM_CHECK.json"))]
                                     if p.is_file()}})
     return observed, path
 
@@ -146,6 +181,13 @@ def cached_qualification(home, expected_binding):
         evidence = (path.parent / name).resolve()
         if not evidence.is_relative_to(path.parent) or digest(evidence) != expected:
             raise ValueError("Retained Muse qualification evidence changed")
+    if (path.parent / "REUSED_VM_CHECK.json").exists():
+        reused = load(path.parent / "REUSED_VM_CHECK.json")
+        source = Path(reused["source_report"]).resolve()
+        if (not source.is_relative_to((home / "runs").resolve())
+                or digest(source) != reused["source_sha256"]
+                or digest(source.parent / "PAUSE_VM_REPORT.json") != reused["source_pause_report_sha256"]):
+            raise ValueError("Original reused VM evidence changed")
     return receipt["serving_identity"], path
 
 
@@ -181,6 +223,16 @@ def execute(binding, hours, context):
         "cells": {j["study_episode_id"]: {"status": "pending"} for j in binding["jobs"]},
     }
     if (ledger["freeze_sha256"] != binding["freeze_sha256"]
+            and ledger["freeze_sha256"] == load(HOME / "FREEZE.json").get("previous_freeze_sha256")
+            and all(r["status"] == "pending" for r in ledger["cells"].values())):
+        old = home / "migrations" / (ledger["freeze_sha256"] + "-LEDGER.json")
+        old.parent.mkdir(parents=True, exist_ok=True)
+        if not old.exists():
+            shutil.copyfile(ledger_path, old)
+        ledger["operational_migration"] = {"previous_freeze_sha256": ledger["freeze_sha256"],
+                                           "reason": "Pre-episode qualification/logging fix; all IDs pending"}
+        ledger["freeze_sha256"] = binding["freeze_sha256"]
+    if (ledger["freeze_sha256"] != binding["freeze_sha256"]
             or set(ledger["cells"]) != {j["study_episode_id"] for j in binding["jobs"]}):
         raise ValueError("Existing study ledger has a different identity")
     if any(r["status"] not in ("pending", "completed") for r in ledger["cells"].values()):
@@ -192,7 +244,13 @@ def execute(binding, hours, context):
     pacing_path = ROOT / "data/pilot-harder/capability-v1/SHARED_PACING.json"
     if pacing_path.exists() and load(pacing_path).get("in_flight"):
         raise RuntimeError("Unsettled provider pacing attempt requires review")
-    keys = credentials()
+    if binding.get("credential_policy") == "primary-only":
+        import mistral_stream_probe
+        configured_credentials = credentials
+        mistral_stream_probe.credentials = lambda: configured_credentials()[:1]
+        keys = mistral_stream_probe.credentials()
+    else:
+        keys = credentials()
     if not keys:
         raise RuntimeError("No configured provider credential")
     job_name = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
@@ -232,6 +290,8 @@ def execute(binding, hours, context):
     # Finish admitted episodes within their original budgets; stop between episodes.
     campaign.pause_cutoff = campaign.deadline
     campaign.pause_receipts = {}
+    from .guidance96_console import install_console
+    install_console(campaign, ledger, binding["jobs"])
     campaign.thread = threading.Thread(target=campaign.heartbeat, daemon=True)
     campaign.thread.start()
     save(ledger_path, ledger)
@@ -242,13 +302,16 @@ def execute(binding, hours, context):
         qualification_binding = identity({
             "host": host_binding, "parent_configuration": parent["config_hash"],
             "execution_sources": binding["execution_source_sha256"],
+            "credential_policy": binding.get("credential_policy", "configured"),
+            "credential_hashes": [hashlib.sha256(key.encode()).hexdigest() for key in keys],
         })
         if (home / "HOST_QUALIFICATION.json").exists():
             serving, qualification = cached_qualification(home, qualification_binding)
             print("PASS reused host VM/Muse qualification; no repeated qualification calls", flush=True)
         else:
             serving, qualification = qualify_study(
-                campaign, parent, counter, keys, api_ledger, limits, save_ledger, pacer, keep)
+                campaign, parent, counter, keys, api_ledger, limits, save_ledger, pacer, keep,
+                host_binding, binding["execution_source_sha256"])
             keep(home / "HOST_QUALIFICATION.json", {
                 "passed": True, "binding": qualification_binding,
                 "qualification_path": str(qualification.resolve()),
@@ -290,6 +353,7 @@ def execute(binding, hours, context):
                 kind=STUDY, hours=hours,
             )
             entry.update(status="claimed", run=str(out), runtime_id=cell.episode_id)
+            campaign.study_slot = job["schedule"]
             save(ledger_path, ledger)
             keep(out / f"{eid}-AUTHORIZATION.json", auth)
             print(f"START {eid} {job['schedule']['program']} "

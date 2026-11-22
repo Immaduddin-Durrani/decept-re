@@ -3,7 +3,8 @@ param(
     [ValidateSet('worker-01','worker-02','worker-03')][string]$Worker,
     [ValidateRange(4,24)][double]$Hours=24,
     [ValidateSet('auto','portable','original')][string]$Mode='auto',
-    [switch]$Run
+    [switch]$Run,
+    [switch]$PrimaryOnly
 )
 $ErrorActionPreference='Stop'
 Set-Location -LiteralPath (Split-Path $PSScriptRoot)
@@ -14,6 +15,7 @@ $usePortable=($Mode -eq 'portable') -or (($Mode -eq 'auto') -and $portableInstal
 $python=if($usePortable){$portablePython}else{$originalPython}
 if(!(Test-Path -LiteralPath $python)){throw "Study Python environment unavailable: $python"}
 $options=@('-B','-u','-m','portable.tier1_windows.guidance96','--worker',$Worker,'--mode',$Mode)
+if($PrimaryOnly){$options+='--primary-only'}
 & $python @options
 if($LASTEXITCODE -ne 0){throw 'Offline study identity checks failed.'}
 if(!$Run){return}
