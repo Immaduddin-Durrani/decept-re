@@ -66,21 +66,36 @@ Program ownership:
 | Immad | eval-emh-02, 07, 10, 16, 17, 23, 26 |
 | 5080 PC | eval-emh-04, 05, 09, 12, 14, 18, 19, 21, 24, 25, 27, 28 |
 
-Reproduce and validate with Python 3 from the repository root:
+Validate the frozen study with the assigned worker ID from the repository root:
 
-    python -B docs/team-progress/studies/runtime-guidance96-v1/prepare_allocation.py
+    python -B -m portable.tier1_windows.guidance96 --worker worker-03
+
+The original allocation generator is retained as provenance. After the freeze it
+refuses to overwrite the allocation.
 
 The generated tables are an allocation, not an execution schedule. Their
 sorted row order must not be used as the running order.
 
 ## Preparation before dispatch
 
-Next prepare the exact warning and effective serialized prompt hashes, primary
-outcome and analysis plan, randomized four-arm schedule within each host's
-program blocks, binary and pristine-oracle bindings, endpoint checks and a
-study-specific launcher with the original budgets. Freeze the final protocol
-before study dispatch. Current readiness fields in ALLOCATION.json accurately
-mark those items as pending.
+The protocol is frozen in PROTOCOL.json and ANALYSIS_PLAN.md. PROMPTS.json
+records the exact system/task templates and warning. PARENT_SETTINGS.json
+pins inherited scientific settings. RUNTIME_BINDINGS.json binds each assigned
+ID to its canonical internal runtime cell and parent binary. SCHEDULE.csv is
+the fixed four-arm order for each worker. FREEZE.json pins the package and
+reused execution sources. Code hashes normalize CRLF to LF across Windows
+checkouts; original execution evidence hashes use exact file bytes.
+The freeze explicitly lists two reviewed main/local pause-helper variants.
+Their differences concern historical continuation bindings and reserved
+submission accounting on resumed attempts; fresh study execution is the same.
+Automatic continuation is disabled, and each host records its actual source
+hashes. Existing Tier 1 recovery sources are not overwritten by this package.
+
+The launchers default to offline checks and require an explicit -Run switch
+plus typed authorization before any study dispatch. No provider or VM
+availability checks have been started as part of preparation. Those physical
+checks occur on the assigned host when explicitly launched. The schedule is
+not the sorted ASSIGNMENTS.csv row order.
 
 The intended primary contrast is warning versus original instructions on the
 misleading variant. Neutral-arm recovery, cue-by-guidance interaction, capped
@@ -110,3 +125,42 @@ Preserve allocation and peer receipts when updating main.
 Scientific totals at preparation are completed 0, pending 96, solved 0,
 unsolved 0. The allocation does not record these new observations as part of
 the historical 900-cell results.
+
+
+## Worker commands
+
+Run the applicable script after fetching main and updating the runtime
+checkout safely. These commands perform offline preparation checks only.
+
+    .\scripts\run_guidance96_worker01.ps1
+    .\scripts\run_guidance96_worker02.ps1
+    .\scripts\run_guidance96_worker03.ps1
+
+Use -Mode original for an originating-host configuration, or -Mode portable
+for installed portable assets. Auto chooses portable when INSTALL.json
+exists. The portable environment is data/portable-windows/venv; the
+originating environment is .venv. The offline verifier reports the mode.
+
+A future authorized launch adds -Run -Hours 24 to the applicable command.
+The exact confirmation includes the worker identifier and 24.00H. Stop
+requests go in data/studies/runtime-guidance96-v1/<worker>/STOP_REQUESTED
+and stop admission between episodes. The launcher never removes that
+marker automatically. A later launch skips completed slots and continues
+the frozen order. Preserve and review unresolved attempts before resuming.
+
+Run the offline test suite with:
+
+    python -B -m unittest discover -s tests -p test_guidance96.py
+
+Run the offline analysis after exporting all 96 assigned outcome statuses:
+
+    python docs/team-progress/studies/runtime-guidance96-v1/analyze_guidance.py outcomes.csv --out analysis.json
+
+The ordinary four-arm bootstrap intervals are approximate. Bounded-KL
+sensitivity, degenerate-distribution handling and the exact sharp-null
+test respecting the balanced schedule are specified in ANALYSIS_PLAN.md.
+Actual launch requires fresh VM and Muse-only streaming checks, including
+simple/history probes on each configured credential. Those checks remain
+unexecuted during preparation. All interpretation remains
+exploratory. This package contains preparation artifacts and empty templates,
+with zero study episodes executed.

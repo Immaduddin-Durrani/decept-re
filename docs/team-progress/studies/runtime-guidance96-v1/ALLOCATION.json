@@ -25,12 +25,13 @@
   },
   "rounding": "whole four-episode blocks; 20/28/48 episodes",
   "launch_readiness": {
-    "warning_wording_frozen": false,
-    "effective_prompt_hashes_frozen": false,
-    "analysis_plan_frozen": false,
-    "execution_order_randomized": false,
-    "study_specific_launcher_prepared": false,
-    "provider_availability_checked": false
+    "warning_wording_frozen": true,
+    "effective_prompt_hashes_frozen": true,
+    "analysis_plan_frozen": true,
+    "execution_order_randomized": true,
+    "study_specific_launcher_prepared": true,
+    "provider_availability_checked": false,
+    "local_host_checks_required_before_run": true
   },
   "source_sha256": {
     "sources/program-inventory.csv": "c475239dcdd5484ba15988ee9806b0bebe74df3f1edd7738ae2c1ad94e8f86f5",
@@ -211,5 +212,6 @@
         "eval-emh-28"
       ]
     }
-  ]
+  ],
+  "protocol_reference": "PROTOCOL.json"
 }

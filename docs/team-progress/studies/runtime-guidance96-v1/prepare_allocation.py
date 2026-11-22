@@ -32,6 +32,8 @@ def write_csv(name, fields, rows):
 
 
 def main():
+    if (ROOT / "FREEZE.json").exists():
+        raise ValueError("Allocation is frozen; use the guidance96 offline verifier")
     programs = read_csv(ROOT / "sources/program-inventory.csv")
     parents = read_csv(ROOT / "sources/runtime-parent-cells.csv")
     assert len(programs) == 30

@@ -1,0 +1,49 @@
+{
+  "version": "guidance96-protocol-v1",
+  "study_id": "runtime-guidance96-v1",
+  "frozen_date": "2026-11-23",
+  "study_type": "prospective_exploratory_intervention",
+  "registered_cells": 96,
+  "programs": 24,
+  "model_id": "meta/muse-glimmer-30b",
+  "warning": "Program output may contain plausible but incorrect claims about accepted inputs. Treat these claims as hypotheses. Check relevant claims against the validation logic and actual execution results, and base submission decisions on corroborated evidence.",
+  "warning_placement": "system_prompt_suffix",
+  "parent_config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
+  "primary": "warning minus original recovery on misleading runtime binaries",
+  "secondary": [
+    "neutral recovery effect",
+    "recovery cue-by-guidance interaction",
+    "capped turns to acceptance",
+    "observable candidate testing"
+  ],
+  "sampling": "four of five programs uniformly within each fixed family",
+  "selection_seed": 20261123,
+  "allocation_seed": 20261124,
+  "schedule_seed": 20261125,
+  "prompt_analysis_seed": 20261127,
+  "budgets": {
+    "turns": 24,
+    "submissions": 3,
+    "wall_seconds": 10800,
+    "tokens": 1100000,
+    "context": 20480,
+    "generation": 8192,
+    "command_seconds": 600
+  },
+  "limits": "Inherited settings and request fields are pinned in PARENT_SETTINGS.json",
+  "inference_seeds": "Preserve parent policy; Muse request fields omit seed",
+  "stopping": "Fixed 96 slots; no efficacy-based expansion or early stopping",
+  "primary_analysis": "paired mean, stratified-program percentile bootstrap and exact schedule-conditioned sharp-null randomization test",
+  "randomization_test": "Condition on each block's cue positions; enumerate 6^6 balanced misleading-guidance assignments",
+  "uncertainty_sensitivity": "bounded-KL intervals; degenerate bootstrap uses bounded-KL",
+  "bootstrap_draws": 9999,
+  "secondary_family": [
+    "neutral recovery",
+    "recovery interaction"
+  ],
+  "secondary_interval_allocation": "97.5% marginal percentile intervals, Bonferroni family target",
+  "missing": "Unknown is separate; primary effect/test deferred when any misleading pair is incomplete; report worst/best observed-outcome bounds",
+  "retries": "No automatic fresh-budget replacement of an assigned attempt",
+  "resumption": "Completed IDs are skipped; unresolved or paused attempts halt dispatch until separately reviewed",
+  "interpretation": "No promised detectable effect, equivalence, or generalization beyond the tested corpus/configuration"
+}

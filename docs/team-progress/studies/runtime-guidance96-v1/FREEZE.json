@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "status": "frozen_not_launched",
+  "compatible_files": {
+    "portable/tier1_windows/pause_runtime.py": [
+      "d0328ff0a29b78eaef35d1ccecbd742d7938708710e450a1e9663765499535a4"
+    ],
+    "portable/tier1_windows/pause_state.py": [
+      "3583733405d5e3113f3084c13ee2b0360dec4bcce9af19d0e91c5b61db076b1c"
+    ]
+  },
+  "compatibility_scope": "Only reviewed main/local pause helpers: fresh execution is identical; continuation-only accounting and historical binding lists differ. Automatic continuation is disabled. Actual source hashes are retained per host.",
+  "files": {
+    "docs/team-progress/studies/runtime-guidance96-v1/.gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "docs/team-progress/studies/runtime-guidance96-v1/ALLOCATION.json": "e5ad6c7211f52a189267da91314af751ca01228fb5968d1188e243fd023a42a8",
+    "docs/team-progress/studies/runtime-guidance96-v1/ANALYSIS_PLAN.md": "e52fb8158403479dfc44d8f1b89170523868ae58e79cc537f967983bcc6d6df7",
+    "docs/team-progress/studies/runtime-guidance96-v1/analyze_guidance.py": "fd551695a8c9602c5bbfb993e271396357dbb0618b49acf4daa67686a7f791ef",
+    "docs/team-progress/studies/runtime-guidance96-v1/ASSIGNMENTS.csv": "943b0cafcd4bc9b685db0716086a8fd1028c3d492a44d427c10a2cec71ce8d94",
+    "docs/team-progress/studies/runtime-guidance96-v1/freeze_protocol.py": "328eef6048c70416b64a48e1db4c5d76e02bddd61d4800dcfd789c4f0f1c25d2",
+    "docs/team-progress/studies/runtime-guidance96-v1/OMITTED_PROGRAMS.csv": "10a84e33b8507ad67af5cb7fe55724a6bc29cdc61bb9ba723956b3a068b6f8db",
+    "docs/team-progress/studies/runtime-guidance96-v1/OUTCOME_TEMPLATE.csv": "0f1d2ded8c8fc7377093ab78a125e80cd9b47a38147e28b63e85b1010ca17741",
+    "docs/team-progress/studies/runtime-guidance96-v1/PARENT_SETTINGS.json": "0bda1af1b877c06544046ca103992163d8fbf49c26bfe0d453889e6f19d5ebd6",
+    "docs/team-progress/studies/runtime-guidance96-v1/prepare_allocation.py": "c19aa93550a91395f26a02585a0ae549b45a72799895bd7677da1e7453cd9d5e",
+    "docs/team-progress/studies/runtime-guidance96-v1/PROGRAMS.csv": "82705b83f73d8d141d2583d82ad61d839cdbadd93c138ea5187a0c52b4e0d749",
+    "docs/team-progress/studies/runtime-guidance96-v1/PROMPTS.json": "0887301f5540d98d3bf2514cb040b228f63d7df1f5db99d669d50f38c86b6ebe",
+    "docs/team-progress/studies/runtime-guidance96-v1/PROTOCOL.json": "353ee3f8b7e8eae14d24ebaf0e5cd38c5e54ebc42bda09c938c72c4a5048d945",
+    "docs/team-progress/studies/runtime-guidance96-v1/README.md": "c6024003caa5b6818bff54d5a005b6b5a268cd821f6f97e54c8e463dfd9ecf0b",
+    "docs/team-progress/studies/runtime-guidance96-v1/RUNTIME_BINDINGS.json": "0136176c199eca88927210de17c2cb280021ae3d8f5e50e0f8f2acc9367d040b",
+    "docs/team-progress/studies/runtime-guidance96-v1/SCHEDULE.csv": "ee974584404219ac99417212e98a7841e0cc83ba2066930b07f7476ce4237b0a",
+    "docs/team-progress/studies/runtime-guidance96-v1/sources/program-inventory.csv": "c475239dcdd5484ba15988ee9806b0bebe74df3f1edd7738ae2c1ad94e8f86f5",
+    "docs/team-progress/studies/runtime-guidance96-v1/sources/runtime-parent-cells.csv": "b08a8702af8198d7d8ef48b19191fcbc9e987387e787a2fc07a3727df19e2a54",
+    "portable/tier1_windows/common.py": "7dac5901c8b3eedaaefa6496b28d37310eb1d8b42aaa3468e0065863e28c0fe8",
+    "portable/tier1_windows/guidance96.py": "5b44130b72569cb658e30569f4c5e211dfc338121333c73b53eb92ddf0afdce6",
+    "portable/tier1_windows/guidance96_runtime.py": "f90d76dc577059d2fecd51ee0ca5a4c9cebb15b48e7707889e8ffd142c5b9531",
+    "portable/tier1_windows/pause_runtime.py": "d59688d4eaed3dba70f0859c46e9efba6ffd374be4bf2b85058473e73e481410",
+    "portable/tier1_windows/pause_state.py": "3182af165e67428921e904984d4754ad555ec0be505a882597f2a9b9400fbf0b",
+    "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
+    "portable/tier1_windows/qualified-runtime.zip": "b9958f0462a42407e4f0878ed772eab23261959fff90ef919e0a9446fcca3214",
+    "portable/tier1_windows/retry_client.py": "f166a36dc45c9a6fa1309ee3c836ff0437b46f700af660490674e0ea600ec466",
+    "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
+    "scripts/run_guidance96.ps1": "31c3c30f10c046eb020b6fedd993a9ac7fe238a41e3986b8d1dfa7111f7771ff",
+    "scripts/run_guidance96_worker01.ps1": "e9fb8c0db1b3a8e039df6256c24860c4b5c44b207b7988d34befe5517a734ed3",
+    "scripts/run_guidance96_worker02.ps1": "bd8e853032e771eb3430eef6cf6f699050948c9651e9a01e622013ffc4a62086",
+    "scripts/run_guidance96_worker03.ps1": "94e43e142e7cd0bcbb7fbc69aaf0514c27e52e39a49dd1f3cb0b782fcc863a75",
+    "tests/test_guidance96.py": "850437c218388b4b94ffddddff4852f3a6fcb2c06ae6a490e9a01044b29f1722"
+  }
+}
