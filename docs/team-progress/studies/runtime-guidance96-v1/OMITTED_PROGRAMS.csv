@@ -1,0 +1,7 @@
+program,seed,family,tier,acceptance_checks
+eval-emh-06,285106,bytecode_vm,hard,76
+eval-emh-15,285115,opaque_maze,hard,80
+eval-emh-20,285120,chained_state,medium,76
+eval-emh-22,285122,modular_constraints,easy,80
+eval-emh-29,285129,lcg_key_schedule,easy,80
+eval-emh-30,285130,linear_system_mod,medium,78
