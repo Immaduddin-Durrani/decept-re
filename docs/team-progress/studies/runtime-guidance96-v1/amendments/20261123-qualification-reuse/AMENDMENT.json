@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-23",
+  "scope": "Operational qualification reuse; no scientific design/prompt/schedule/budget changes",
+  "authorization": "User requested VM and Muse qualification once, not on each subsequent window",
+  "previous_freeze_sha256": "d8ace455e5a6bc6da08e691328c35e1e514d39c8f11add49bf3a69c649530a99",
+  "study_episodes_started": 0,
+  "policy": "Reuse successful per-host qualification only for the exact bound execution sources and host configuration; verify retained evidence. Mismatch blocks dispatch for review. Each episode still checks isolation, target identity and pristine oracle controls.",
+  "launching": "User launches and monitors manually; no background launch authorized going forward"
+}

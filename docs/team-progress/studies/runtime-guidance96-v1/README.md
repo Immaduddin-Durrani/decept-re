@@ -159,8 +159,25 @@ Run the offline analysis after exporting all 96 assigned outcome statuses:
 The ordinary four-arm bootstrap intervals are approximate. Bounded-KL
 sensitivity, degenerate-distribution handling and the exact sharp-null
 test respecting the balanced schedule are specified in ANALYSIS_PLAN.md.
-Actual launch requires fresh VM and Muse-only streaming checks, including
+The first launch on each host requires VM and Muse-only streaming checks, including
 simple/history probes on each configured credential. Those checks remain
 unexecuted during preparation. All interpretation remains
 exploratory. This package contains preparation artifacts and empty templates,
 with zero study episodes executed.
+
+## Qualification reuse and monitoring
+
+Successful VM/Muse qualification is retained per host and reused in later
+windows with the same bound sources and configuration. Evidence integrity
+is checked each time; changes block dispatch for review. Ordinary episode
+isolation and oracle controls still run. Preserve HOST_QUALIFICATION.json
+and its referenced original qualification run. See the dated operational
+amendment under amendments/.
+
+Monitor in a separate PowerShell window with:
+
+    .\scripts\monitor_guidance96.ps1 -Worker worker-03
+
+This read-only monitor exports compact PROGRESS.json and EPISODES.csv under
+data/studies/runtime-guidance96-v1/<worker>/progress-export/. It does not
+launch or modify study attempts. Change the worker identifier on other PCs.

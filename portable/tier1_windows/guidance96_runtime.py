@@ -5,11 +5,12 @@ import hashlib
 import json
 import shutil
 import subprocess
+from pathlib import Path
 import threading
 import time
 from types import SimpleNamespace
 
-from .guidance96 import HOME, MODEL, ROOT, STUDY, digest, load, save
+from .guidance96 import HOME, MODEL, ROOT, STUDY, digest, identity, load, save
 
 
 def runtime_context(binding):
@@ -131,6 +132,23 @@ def run(binding, hours):
         execute(binding, hours, context)
 
 
+def cached_qualification(home, expected_binding):
+    cache = load(home / "HOST_QUALIFICATION.json")
+    if cache.get("passed") is not True or cache["binding"] != expected_binding:
+        raise ValueError("Host qualification binding changed; review required, no automatic requalification")
+    path = Path(cache["qualification_path"]).resolve()
+    if not path.is_relative_to((home / "runs").resolve()) or digest(path) != cache["qualification_sha256"]:
+        raise ValueError("Retained host qualification receipt changed or is missing")
+    receipt = load(path)
+    if receipt.get("passed") is not True or digest(path.parent / "SINGLE_VM_PREFLIGHT.json") != receipt["vm_report_sha256"]:
+        raise ValueError("Retained VM qualification evidence changed")
+    for name, expected in receipt["evidence_sha256"].items():
+        evidence = (path.parent / name).resolve()
+        if not evidence.is_relative_to(path.parent) or digest(evidence) != expected:
+            raise ValueError("Retained Muse qualification evidence changed")
+    return receipt["serving_identity"], path
+
+
 def execute(binding, hours, context):
     code, base, parent, bases, counter, host_binding = context
     from tool600_guest import Tool600Campaign
@@ -221,8 +239,21 @@ def execute(binding, hours, context):
     provider_reference = home / "SERVING_REFERENCE.json"
     status = "window_complete"
     try:
-        serving, qualification = qualify_study(
-            campaign, parent, counter, keys, api_ledger, limits, save_ledger, pacer, keep)
+        qualification_binding = identity({
+            "host": host_binding, "parent_configuration": parent["config_hash"],
+            "execution_sources": binding["execution_source_sha256"],
+        })
+        if (home / "HOST_QUALIFICATION.json").exists():
+            serving, qualification = cached_qualification(home, qualification_binding)
+            print("PASS reused host VM/Muse qualification; no repeated qualification calls", flush=True)
+        else:
+            serving, qualification = qualify_study(
+                campaign, parent, counter, keys, api_ledger, limits, save_ledger, pacer, keep)
+            keep(home / "HOST_QUALIFICATION.json", {
+                "passed": True, "binding": qualification_binding,
+                "qualification_path": str(qualification.resolve()),
+                "qualification_sha256": digest(qualification),
+            })
         if provider_reference.exists() and load(provider_reference) != serving:
             raise RuntimeError("Serving identity changed since the earlier study window")
         if not provider_reference.exists():
@@ -249,7 +280,7 @@ def execute(binding, hours, context):
             # and pristine positive/negative controls before its first model call.
             keep(out / "TIER1_RUNTIME_PREFLIGHT.json", {
                 "passed": True, "config_hash": cell.config_hash,
-                "scope": "Fresh VM and Muse-only streaming qualification; per-episode checks mandatory",
+                "scope": "Verified host VM/Muse qualification; per-episode checks mandatory",
                 "qualification_sha256": digest(qualification),
                 "study_id": STUDY, "study_episode_id": eid,
             })

@@ -118,8 +118,8 @@ same episode accounting. A window stops admitting new episodes at its
 deadline and allows the active episode its existing budget and bounded
 VM/finalization allowance.
 
-The launcher verifies frozen assets and effective prompts offline. An
-explicit launch first runs the inherited real-VM isolation, pristine
+The launcher verifies frozen assets and effective prompts offline. The
+first explicit launch on each host runs the inherited real-VM isolation, pristine
 correct/wrong scoring and full-state park/restore checks. It then runs simple
 and history streaming probes for Muse alone on each configured credential,
 checks completion and tokenizer accounting, and records serving identity.
@@ -128,7 +128,11 @@ merely by preparing the package. Before the first study model call in each
 episode, the existing execution path additionally checks
 guest isolation, analysis and pristine binary hashes, and correct/wrong
 oracle controls. No all-model provider qualification is necessary for this
-one-model study. The qualification identity is recorded on each host and
+one-model study. Later windows reuse a successful host qualification after
+checking its bound configuration, execution sources and retained evidence.
+A mismatch blocks dispatch for review; there is no automatic requalification
+and no automatic time-based expiry. Per-episode isolation and oracle checks
+remain mandatory. The qualification identity is recorded on each host and
 later differences halt dispatch. Compare reported identities
 across hosts in the merged audit. An unchanged alias does not prove an
 unchanged provider weight revision.
