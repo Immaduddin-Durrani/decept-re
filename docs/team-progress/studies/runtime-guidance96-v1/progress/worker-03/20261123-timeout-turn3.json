@@ -1,0 +1,19 @@
+{
+  "worker": "worker-03",
+  "study_id": "runtime-guidance96-v1",
+  "completed": 9,
+  "solved": 5,
+  "unsolved": 4,
+  "paused": 1,
+  "pending": 38,
+  "paused_episode": "48e6636cbd3ac152",
+  "program": "eval-emh-28",
+  "condition": "neutral/original",
+  "checkpoint_completed_turns": 2,
+  "next_turn": 3,
+  "used_seconds": 1642.8900000000067,
+  "cause": "Four TimeoutError attempts; some partial streams lacked completion; provider/model/network timeout, no new launcher exception",
+  "exact_server_cause": "not established",
+  "recovery": "Existing full-state continuation is ready; receipt/snapshot hashes and cell identity verified; original qualification and production policy unchanged",
+  "diagnostic": "Separate simple/history fixtures, both keys, 900-second initial/idle/absolute limits, one attempt per case; not run by coordinator"
+}
