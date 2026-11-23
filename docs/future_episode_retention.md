@@ -41,3 +41,8 @@ shared environment evidence and snapshots still needed for active/unresolved
 episodes. It should avoid rereading retired historical VM snapshots. Archive
 verification, where retained externally, can be a separate explicit operation.
 Exact future model outputs are not guaranteed by rebuilding an environment.
+
+
+## Research evidence protection, 24 November 2026
+
+Full prompt/request payloads, returned responses/reasoning, conversations, streams, tool/oracle records and accounting are protected originals across Tier 1 and both follow-ups, including discontinued, failed and diagnostic attempts. Audits must retain these files and existing backups. A compact bundle retains original records by reference or as verified retained bytes. A summary or hash alone cannot replace them. Follow the [research evidence retention rule](research_evidence_retention.md) before proposing any deletion or replacement.

@@ -114,3 +114,6 @@ The CPU-only walking skeleton is available as
 unit tests cover contracts and mock failure handling. See
 [the smoke instructions](docs/walking_skeleton.md) for scope and artifacts.
 The Kaggle CPU smoke verified Linux execution; real-model launches remain gated.
+
+
+Research originals are protected during storage audits and cleanup. Retain complete chat/API/tool/oracle evidence and unresolved recovery state under the [research evidence retention rule](docs/research_evidence_retention.md).

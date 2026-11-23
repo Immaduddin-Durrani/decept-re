@@ -1,0 +1,14 @@
+{
+  "study_id": "runtime-guidance80-nemotron-v3",
+  "worker": "worker-01",
+  "recorded_date": "2026-11-24",
+  "kind": "evidence_retention_instruction",
+  "policy": "docs/research_evidence_retention.md",
+  "local_evidence_root": "data/studies/runtime-guidance80-nemotron-v3/worker-01/",
+  "preserve_full_requests_responses_and_conversations": true,
+  "preserve_prior_attempts_and_partial_streams": true,
+  "preserve_unresolved_vm_state": true,
+  "related_discontinued_study": "runtime-guidance96-v1",
+  "cleanup_default": "retain",
+  "execution_progress_not_asserted": true
+}

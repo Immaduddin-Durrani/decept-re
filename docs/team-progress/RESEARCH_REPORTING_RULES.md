@@ -63,3 +63,8 @@ and research record when publishing progress. Preserve other workers' snapshots
 and timestamps. Mark outcome coverage explicitly when not every worker has
 provided results. Publishing a report never authorizes a run, ledger reset,
 ownership change, replay or fresh qualification claim.
+
+
+## Original-record retention, 24 November 2026
+
+Storage audits must retain full original prompt/request and fitted-message records, responses and returned reasoning, streams including partial/error records, transcripts, tool/oracle evidence, results, checkpoints, accounting and provenance. This covers all attempts and discontinued studies. Protect unresolved recovery snapshots and existing evidence archives. Progress summaries and file hashes are references to preserved bytes. Apply the [research evidence retention rule](../research_evidence_retention.md) before any proposed retirement.

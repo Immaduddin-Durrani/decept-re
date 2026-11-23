@@ -2685,5 +2685,13 @@
     "result_hash_mismatches": 0,
     "eligibility_unchanged": true,
     "scope": "Narrow essential evidence;exact request/response coverage partial"
+  },
+  "research_evidence_retention": {
+    "policy": "docs/research_evidence_retention.md",
+    "recorded_date": "2026-11-24",
+    "protected": "Original request/message/response/stream/transcript/tool/oracle/accounting/provenance evidence and unresolved recovery state across all attempts and studies",
+    "cleanup_default": "retain",
+    "raw_evidence_publication": "private host only; sanitized references in Git",
+    "ownership_and_outcomes_changed": false
   }
 }

@@ -1,0 +1,91 @@
+{
+  "study_id": "runtime-guidance80-nemotron-v3",
+  "worker": "worker-01",
+  "kind": "qualification_identity_review",
+  "date": "2026-11-24",
+  "run": "20261123T205320542308Z",
+  "completed": 0,
+  "pending": 24,
+  "study_episodes_started": 0,
+  "requested_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "reported_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "complete_qualification_responses": 4,
+  "credentials": [
+    "primary",
+    "backup"
+  ],
+  "cases": [
+    "simple",
+    "history"
+  ],
+  "vm_qualification_reused": true,
+  "cleanup_passed": true,
+  "identity_mapping_status": "review_required",
+  "historical_matching_diagnostic_run": "nemotron900-20261123T145635123802Z",
+  "evidence": [
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-0/api/001-simple-request.json",
+      "sha256": "f45f9562ea7d7d1c5c3b64c228c9de2ba1052e7dddb2cafe4f710e27c8c278dd"
+    },
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-0/api/001-simple-response.json",
+      "sha256": "3938236b1f5ef58489392f248c6078e00aa4c8c998e94ce043dc24ae8441653b"
+    },
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-0/api/001-simple-stream.json",
+      "sha256": "831fb3d6a35990554e7acdf7261450890e260d465b3aed09d88b8a440b85420c"
+    },
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-0/api/001-simple-token-audit.json",
+      "sha256": "bb9bdb7ddff58f24da97227058ec9e9298310bdc116f668b261ff133665a3241"
+    },
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-0/api/002-history-request.json",
+      "sha256": "5b07b67ae0a608eb82f07f18b081a00abc3e8d58993c68843ad8323b76684814"
+    },
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-0/api/002-history-response.json",
+      "sha256": "7dce553cc57075de285453c6c9ea7dd953c50a87994f5b80436c7ddabf1c5ec8"
+    },
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-0/api/002-history-stream.json",
+      "sha256": "b35c09331b5e791f03133b663a7b299cd0e43f8ae323c6bcf4f7be0aba4f7aba"
+    },
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-0/api/002-history-token-audit.json",
+      "sha256": "9cc2b120e5813445f997b75cbc851d70de932aa1c7dec8fecbdad17f502d3d94"
+    },
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-1/api/001-simple-request.json",
+      "sha256": "f45f9562ea7d7d1c5c3b64c228c9de2ba1052e7dddb2cafe4f710e27c8c278dd"
+    },
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-1/api/001-simple-response.json",
+      "sha256": "d022a355b7651e5010deb0ae1ed36eecd9941edc77332bf354cea332975a9930"
+    },
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-1/api/001-simple-stream.json",
+      "sha256": "51f41822d630ba0c607aa36257e542cc924757ac73b7570afefae37859bffca8"
+    },
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-1/api/001-simple-token-audit.json",
+      "sha256": "207dfdb7882f9cd8138db75f3de2c3f0084ac0cf8e2fbc1f3373434c146a67d5"
+    },
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-1/api/002-history-request.json",
+      "sha256": "5b07b67ae0a608eb82f07f18b081a00abc3e8d58993c68843ad8323b76684814"
+    },
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-1/api/002-history-response.json",
+      "sha256": "eddc9291ae6aefc7401d3493955c1d421210793fb905831acb55bf3e063ce539"
+    },
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-1/api/002-history-stream.json",
+      "sha256": "93e67a4cb15865f5b576228bccae7b1124f24c883d0ba7129d21fd0cff6ffa00"
+    },
+    {
+      "source": "data/studies/runtime-guidance80-nemotron-v3/worker-01/runs/20261123T205320542308Z/qualification/credential-1/api/002-history-token-audit.json",
+      "sha256": "81b6ef737b2b11cb5ee8516cc3f65c6b712c36f054be7aa72204a2b7440f958b"
+    }
+  ]
+}

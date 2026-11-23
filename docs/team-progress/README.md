@@ -525,3 +525,8 @@ Verified all402ownedIDs against frozen manifest and saved results. Canonical401c
 
 
 2026-11-14 PKT | Worker03 newest322allocation EXECUTION COMPLETE.319localcompleted=201solved118unsolved;3Hamzaexecuted worker03-ownedcompletions=1solved2unsolved. Total322/322=202solved120unsolved;0pending toexecute. Everylocalresult schema/identity/ledger/outcome/infra check passes. Last run20261114-034650 completed final3Muse,stopped held_external_evidence withnoerror andcleancleanup. Local3pending rows are immutable foreigncompletedholds,not unfinished;neverrerun. Exactforeign IDs:c4992830844b2c69unsolved,9ae44f31859447dfunsolved,64af6550da8f3e21solved. Super8db41d07616257fe returned toHamza176ownership,excludedfromthis322;latestpublishedHamzastatuspaused,notliveverified. No claim Hamza176finished. Scientificeligibility/duplicates remain unadjudicated;retain all original waivers,failedattempts,budgets,unknownfirstsubmission and protocol disclosures. No workload,ledger,result orqualification modified by reporting. Report:docs/team-progress/worker-03/20261114T000639Z-allocation-complete-outcomes.json.
+
+
+## Evidence retention, 24 November 2026
+
+All worker progress exports must reference preserved original evidence. Full requests and fitted messages, model replies and returned reasoning, streams, conversations, tool/oracle records, checkpoints and accounting remain private and protected in storage audits. Retain discontinued Muse evidence separately from Nemotron80. See the [research evidence retention rule](../research_evidence_retention.md).
