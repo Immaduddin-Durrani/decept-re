@@ -11,6 +11,7 @@ import time
 from types import SimpleNamespace
 
 from .guidance80 import HOME, MODEL, ROOT, STUDY, digest, identity, load, save
+from .guidance80_identity import matches_requested_model
 
 
 def runtime_context(binding):
@@ -139,7 +140,7 @@ def qualify_study(campaign, config, counter, keys, ledger, limits, save_ledger, 
         telemetry = response_diagnostics(folder)
         identities.append({k: telemetry[k] for k in ("reported_models", "reported_versions")})
     observed = identities[0]
-    if (observed["reported_models"] != [MODEL]
+    if (not matches_requested_model(observed["reported_models"])
             or len(observed["reported_versions"]) > 1
             or any(item != observed for item in identities)):
         raise ValueError("Study serving identity missing or inconsistent")
@@ -392,7 +393,7 @@ def execute(binding, hours, context):
             transcript = out / result.execution.transcript_path
             telemetry = response_diagnostics(record.parent)
             observed = {k: telemetry[k] for k in ("reported_models", "reported_versions")}
-            if not observed["reported_models"] or observed["reported_models"] != [MODEL]:
+            if not observed["reported_models"] or not matches_requested_model(observed["reported_models"]):
                 entry.update(status="provider_identity_review", observed=observed)
                 save(ledger_path, ledger)
                 raise RuntimeError("Reported model identity is missing or differs")

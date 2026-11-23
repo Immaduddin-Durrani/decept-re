@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-24",
+  "authorization": "User explicitly approved fixing only the exact model-name mapping.",
+  "kind": "operational_exact_serving_name",
+  "requested_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "accepted_reported_names": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "private/nvidia/nemotron-3.5-super-120b-a12b"
+  ],
+  "policy": "Accept one exact approved name in qualification and episode identity checks; preserve raw reported names and require unchanged identity across credentials, windows and episode receipts.",
+  "previous_freeze_sha256": "547ab2cd1b1384c4aa78f27ba32e9bf7bc8061cfa2d965a4e8ab037cba6f2155",
+  "evidence": "progress/worker-01/20261124-qualification-identity-review.json",
+  "scientific_settings_changed": false,
+  "assignment_prompt_schedule_budgets_changed": false,
+  "claim": "User-authorized name mapping only; independent provider weight identity is not established."
+}

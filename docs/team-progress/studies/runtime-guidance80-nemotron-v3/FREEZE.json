@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "status": "frozen_not_launched",
   "files": {
     "docs/team-progress/studies/runtime-guidance80-nemotron-v3/.gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
@@ -26,7 +26,7 @@
     "portable/tier1_windows/guidance80_console.py": "17f9dde7ac88bb85451ef2f70409b7706664561729c3df51734dff7aa9de9b84",
     "portable/tier1_windows/guidance80_evidence.py": "058428097c5ffc23defeb908819ca478be6ab364ede3f5aeb793b2f244b26eac",
     "portable/tier1_windows/guidance80_progress.py": "bacd35a47484bf77f15dc6f0eae3964dda4ff68b765c41f6c4ea0d110c915b5b",
-    "portable/tier1_windows/guidance80_runtime.py": "338a1e0cfde78afa459f033983ae707594326e3ffa31d8fd6ae4f87e64fbb0d0",
+    "portable/tier1_windows/guidance80_runtime.py": "c8da5dea3688c03b459f376e148a4cb6d1b66e4391451dd1af24f7683ab31b8b",
     "portable/tier1_windows/pause_runtime.py": "d59688d4eaed3dba70f0859c46e9efba6ffd374be4bf2b85058473e73e481410",
     "portable/tier1_windows/pause_state.py": "3182af165e67428921e904984d4754ad555ec0be505a882597f2a9b9400fbf0b",
     "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
@@ -38,7 +38,11 @@
     "scripts/run_guidance80_worker01.ps1": "0f362ba4f47bc11d68f8ac2678aa837cf5764acf2dd016959c2a2f729efac2fd",
     "scripts/run_guidance80_worker02.ps1": "8ba268873deceda000034307911bbe1ac6d39800af5e16cd7a237d8d7e960dcd",
     "scripts/run_guidance80_worker03.ps1": "e050cb079b2e581a937e1aecf5672af36a3f3b5b1b10da5203cf1b1cba4b2442",
-    "tests/test_guidance80.py": "e5c5a3d683ae62ecb46e4eebc1916d4f4f5f0c65246581c6b09e6bab6ab336aa"
+    "tests/test_guidance80.py": "e5c5a3d683ae62ecb46e4eebc1916d4f4f5f0c65246581c6b09e6bab6ab336aa",
+    "portable/tier1_windows/guidance80_identity.py": "dba0146bbe37b1f7156de733385b9f3e8bee947d9499174f2d026747b214a1f7",
+    "tests/test_guidance80_identity.py": "dd827040402438d16ffbe36e0d6ff04fc232063516898844494c12a6365c3eae",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/amendments/20261124-exact-serving-name/PREVIOUS_FREEZE.json": "547ab2cd1b1384c4aa78f27ba32e9bf7bc8061cfa2d965a4e8ab037cba6f2155",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/amendments/20261124-exact-serving-name/AMENDMENT.json": "bdfced6f14eaa16074f73c03320423d4d92b350d65948a54d576c83f078fb2b5"
   },
   "compatible_files": {
     "portable/tier1_windows/pause_runtime.py": [
@@ -48,5 +52,7 @@
       "3583733405d5e3113f3084c13ee2b0360dec4bcce9af19d0e91c5b61db076b1c"
     ]
   },
-  "compatibility_scope": "Only inherited main/local VM pause helpers differing in legacy continuation bindings/reserved-submission support; fresh study configuration unchanged. Exact active hashes recorded per host."
+  "compatibility_scope": "Only inherited main/local VM pause helpers differing in legacy continuation bindings/reserved-submission support; fresh study configuration unchanged. Exact active hashes recorded per host.",
+  "previous_freeze_sha256": "547ab2cd1b1384c4aa78f27ba32e9bf7bc8061cfa2d965a4e8ab037cba6f2155",
+  "operational_amendment": "20261124-exact-serving-name"
 }
