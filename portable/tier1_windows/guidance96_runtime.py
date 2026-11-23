@@ -191,6 +191,19 @@ def cached_qualification(home, expected_binding):
     return receipt["serving_identity"], path
 
 
+def continuation_receipts(ledger):
+    from portable.tier1_windows.pause_state import checked
+    receipts = {}
+    for row in ledger["cells"].values():
+        if row["status"] != "paused":
+            continue
+        if not row.get("pause_receipt") or digest(row["pause_receipt"]) != row.get("pause_sha256"):
+            raise ValueError("Paused attempt requires an exact reviewed continuation receipt")
+        checked(row["pause_receipt"])
+        receipts[row["runtime_id"]] = {"path":row["pause_receipt"],"sha256":row["pause_sha256"]}
+    return receipts
+
+
 def execute(binding, hours, context):
     code, base, parent, bases, counter, host_binding = context
     from tool600_guest import Tool600Campaign
@@ -235,7 +248,8 @@ def execute(binding, hours, context):
     if (ledger["freeze_sha256"] != binding["freeze_sha256"]
             or set(ledger["cells"]) != {j["study_episode_id"] for j in binding["jobs"]}):
         raise ValueError("Existing study ledger has a different identity")
-    if any(r["status"] not in ("pending", "completed") for r in ledger["cells"].values()):
+    resume_receipts = continuation_receipts(ledger)
+    if any(r["status"] not in ("pending", "completed", "paused") for r in ledger["cells"].values()):
         raise ValueError("An incomplete attempt requires evidence review before more dispatch")
     if base.screen.active_qemu():
         raise RuntimeError("A guest is already active")
@@ -289,7 +303,7 @@ def execute(binding, hours, context):
     campaign.stage_deadline = campaign.deadline
     # Finish admitted episodes within their original budgets; stop between episodes.
     campaign.pause_cutoff = campaign.deadline
-    campaign.pause_receipts = {}
+    campaign.pause_receipts = resume_receipts
     from .guidance96_console import install_console
     install_console(campaign, ledger, binding["jobs"])
     campaign.thread = threading.Thread(target=campaign.heartbeat, daemon=True)
@@ -368,6 +382,8 @@ def execute(binding, hours, context):
             except BaseException as error:
                 entry.update(status="paused" if isinstance(error, Paused) else "infrastructure_unknown",
                              error_type=type(error).__name__)
+                if isinstance(error, Paused):
+                    entry.update(pause_receipt=error.path,pause_sha256=digest(error.path))
                 save(ledger_path, ledger)
                 raise
             record = out / "episodes" / cell.episode_id / "RESULT_V2.json"

@@ -9,12 +9,22 @@ import time
 from types import SimpleNamespace
 import unittest
 
-from portable.tier1_windows.guidance96 import save
+from portable.tier1_windows.guidance96 import save,digest
 from portable.tier1_windows.guidance96_console import install_console
-from portable.tier1_windows.guidance96_runtime import reuse_vm_check
+from portable.tier1_windows.guidance96_runtime import reuse_vm_check,continuation_receipts
 
 
 class OperationalTests(unittest.TestCase):
+    def test_continuation_preserves_receipt_and_rejects_changed_snapshot(self):
+        with TemporaryDirectory() as name:
+            home=Path(name);image=home/'analysis.qcow2';image.write_bytes(b'fixture')
+            receipt=home/'PAUSE.json';save(receipt,{'files':{'analysis.qcow2':digest(image)}})
+            ledger={'cells':{'assigned':{'status':'paused','runtime_id':'internal',
+                     'pause_receipt':str(receipt),'pause_sha256':digest(receipt)}}}
+            self.assertEqual(continuation_receipts(ledger)['internal']['path'],str(receipt))
+            image.write_bytes(b'changed')
+            with self.assertRaises(ValueError):continuation_receipts(ledger)
+
     def test_vm_reuse_requires_matching_host_sources_and_successful_cleanup(self):
         with TemporaryDirectory() as name:
             runs = Path(name)

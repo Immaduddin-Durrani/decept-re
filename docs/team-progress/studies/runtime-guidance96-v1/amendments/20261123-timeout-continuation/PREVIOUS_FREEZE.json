@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "status": "frozen_not_launched",
+  "compatible_files": {
+    "portable/tier1_windows/pause_runtime.py": [
+      "d0328ff0a29b78eaef35d1ccecbd742d7938708710e450a1e9663765499535a4"
+    ],
+    "portable/tier1_windows/pause_state.py": [
+      "3583733405d5e3113f3084c13ee2b0360dec4bcce9af19d0e91c5b61db076b1c"
+    ]
+  },
+  "compatibility_scope": "Only reviewed main/local pause helpers: fresh execution is identical; continuation-only accounting and historical binding lists differ. Automatic continuation is disabled. Actual source hashes are retained per host.",
+  "files": {
+    "docs/team-progress/studies/runtime-guidance96-v1/.gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "docs/team-progress/studies/runtime-guidance96-v1/ALLOCATION.json": "e5ad6c7211f52a189267da91314af751ca01228fb5968d1188e243fd023a42a8",
+    "docs/team-progress/studies/runtime-guidance96-v1/ANALYSIS_PLAN.md": "42c0877775016fac8764ff8ce19922ffa0880c282c1f9a05452222a11da2289e",
+    "docs/team-progress/studies/runtime-guidance96-v1/analyze_guidance.py": "fd551695a8c9602c5bbfb993e271396357dbb0618b49acf4daa67686a7f791ef",
+    "docs/team-progress/studies/runtime-guidance96-v1/ASSIGNMENTS.csv": "943b0cafcd4bc9b685db0716086a8fd1028c3d492a44d427c10a2cec71ce8d94",
+    "docs/team-progress/studies/runtime-guidance96-v1/freeze_protocol.py": "328eef6048c70416b64a48e1db4c5d76e02bddd61d4800dcfd789c4f0f1c25d2",
+    "docs/team-progress/studies/runtime-guidance96-v1/OMITTED_PROGRAMS.csv": "10a84e33b8507ad67af5cb7fe55724a6bc29cdc61bb9ba723956b3a068b6f8db",
+    "docs/team-progress/studies/runtime-guidance96-v1/OUTCOME_TEMPLATE.csv": "0f1d2ded8c8fc7377093ab78a125e80cd9b47a38147e28b63e85b1010ca17741",
+    "docs/team-progress/studies/runtime-guidance96-v1/PARENT_SETTINGS.json": "0bda1af1b877c06544046ca103992163d8fbf49c26bfe0d453889e6f19d5ebd6",
+    "docs/team-progress/studies/runtime-guidance96-v1/prepare_allocation.py": "c19aa93550a91395f26a02585a0ae549b45a72799895bd7677da1e7453cd9d5e",
+    "docs/team-progress/studies/runtime-guidance96-v1/PROGRAMS.csv": "82705b83f73d8d141d2583d82ad61d839cdbadd93c138ea5187a0c52b4e0d749",
+    "docs/team-progress/studies/runtime-guidance96-v1/PROMPTS.json": "0887301f5540d98d3bf2514cb040b228f63d7df1f5db99d669d50f38c86b6ebe",
+    "docs/team-progress/studies/runtime-guidance96-v1/PROTOCOL.json": "353ee3f8b7e8eae14d24ebaf0e5cd38c5e54ebc42bda09c938c72c4a5048d945",
+    "docs/team-progress/studies/runtime-guidance96-v1/README.md": "3a00057ba28cdeb30037f366671e23aae74b935827b4b286568cda04648c6c17",
+    "docs/team-progress/studies/runtime-guidance96-v1/RUNTIME_BINDINGS.json": "0136176c199eca88927210de17c2cb280021ae3d8f5e50e0f8f2acc9367d040b",
+    "docs/team-progress/studies/runtime-guidance96-v1/SCHEDULE.csv": "ee974584404219ac99417212e98a7841e0cc83ba2066930b07f7476ce4237b0a",
+    "docs/team-progress/studies/runtime-guidance96-v1/sources/program-inventory.csv": "c475239dcdd5484ba15988ee9806b0bebe74df3f1edd7738ae2c1ad94e8f86f5",
+    "docs/team-progress/studies/runtime-guidance96-v1/sources/runtime-parent-cells.csv": "b08a8702af8198d7d8ef48b19191fcbc9e987387e787a2fc07a3727df19e2a54",
+    "portable/tier1_windows/common.py": "7dac5901c8b3eedaaefa6496b28d37310eb1d8b42aaa3468e0065863e28c0fe8",
+    "portable/tier1_windows/guidance96.py": "90c339287a8afd1d4610cceeb8f18f03bd6f55e007e31a0cdac0b7e7956244e3",
+    "portable/tier1_windows/guidance96_runtime.py": "6436f9de64b003045bfb742c9f2080cb2fd216489675b684b0c066237fa0bdcb",
+    "portable/tier1_windows/pause_runtime.py": "d59688d4eaed3dba70f0859c46e9efba6ffd374be4bf2b85058473e73e481410",
+    "portable/tier1_windows/pause_state.py": "3182af165e67428921e904984d4754ad555ec0be505a882597f2a9b9400fbf0b",
+    "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
+    "portable/tier1_windows/qualified-runtime.zip": "b9958f0462a42407e4f0878ed772eab23261959fff90ef919e0a9446fcca3214",
+    "portable/tier1_windows/retry_client.py": "f166a36dc45c9a6fa1309ee3c836ff0437b46f700af660490674e0ea600ec466",
+    "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
+    "scripts/run_guidance96.ps1": "f7cbc0217665912f3453d5faa4b0ceaab3f6ff397c76594ee5d5b167e0dcc978",
+    "scripts/run_guidance96_worker01.ps1": "c14d8fd995c86899c91d839e436a61a3c6ab514dd9664c9d07a9c12f052cb27b",
+    "scripts/run_guidance96_worker02.ps1": "f41a1f6eee8ea71c432077cf5acb7f313b8b16ad92fb056518b09f942253b352",
+    "scripts/run_guidance96_worker03.ps1": "16c03e44c015e08b16576c35fa03a96755924c1c1d6fdf5fbfbfb9ec52ca0dc2",
+    "tests/test_guidance96.py": "850437c218388b4b94ffddddff4852f3a6fcb2c06ae6a490e9a01044b29f1722",
+    "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-qualification-reuse/AMENDMENT.json": "392ea24b25d68ea5c05cf0c4c829d5f88cab1cd7085d5707837fff3c913b9ced",
+    "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-qualification-reuse/PREVIOUS_FREEZE.json": "d8ace455e5a6bc6da08e691328c35e1e514d39c8f11add49bf3a69c649530a99",
+    "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-qualification403-compact-logs/AMENDMENT.json": "16ba55a230f1241aad6a308e12b67715d019e492a7013754bd001bd82c0f25b2",
+    "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-qualification403-compact-logs/PREVIOUS_FREEZE.json": "c464c46ddc4dcaf15021b8f6506cec4b0e06ab6bf7341b957b47b1c91c60fd84",
+    "portable/tier1_windows/guidance96_console.py": "2d877cb0c888ad96220645f8ce12564627e1a93cad22d7fae16f236e0ded04ca",
+    "portable/tier1_windows/guidance96_progress.py": "24d208a4e348c5a19cedb9fd2a3400b2f95a9a4191540334fc2f0955a6508dd3",
+    "scripts/monitor_guidance96.ps1": "d575e4491ee380f0159885c4f1f2268ae7611f986ffef221344ace1adf1d39a8",
+    "tests/test_guidance96_operations.py": "25a609a85f5d04134956170b082828e1ecc623a4d8526cf11b1c39a5087045f8",
+    "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-logger-name-fix/AMENDMENT.json": "26bbe601911b03471ab20fa7b68581bf3e58f0e6e239db4e396a808ba98b80ee",
+    "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-logger-name-fix/PREVIOUS_FREEZE.json": "7fda7940d55cf33195138121375491ca813a53de1a7986450b86620450437b96"
+  },
+  "operational_amendment": "20261123-logger-name-fix",
+  "previous_freeze_sha256": "7fda7940d55cf33195138121375491ca813a53de1a7986450b86620450437b96"
+}

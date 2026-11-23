@@ -1,0 +1,18 @@
+{
+  "worker": "worker-03",
+  "study_id": "runtime-guidance96-v1",
+  "completed": 8,
+  "solved": 4,
+  "unsolved": 4,
+  "paused": 1,
+  "pending": 39,
+  "paused_episode": "1beea2d824d16edd",
+  "checkpoint_turns_completed": 12,
+  "next_turn": 13,
+  "used_seconds": 3706.374,
+  "remaining_seconds": 7093.626,
+  "unknown_usage_reserved": 81920,
+  "cause": "Four bounded request attempts timed out across both keys; original full-state deferral retained",
+  "recovery": "Verified exact-state continuation, no budget reset; all eight completed result/transcript hashes and both snapshot hashes verified",
+  "qualification": "Verified and retained; no new VM or API calls during recovery"
+}

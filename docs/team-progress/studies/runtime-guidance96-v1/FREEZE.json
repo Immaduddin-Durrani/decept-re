@@ -31,7 +31,7 @@
     "docs/team-progress/studies/runtime-guidance96-v1/sources/runtime-parent-cells.csv": "b08a8702af8198d7d8ef48b19191fcbc9e987387e787a2fc07a3727df19e2a54",
     "portable/tier1_windows/common.py": "7dac5901c8b3eedaaefa6496b28d37310eb1d8b42aaa3468e0065863e28c0fe8",
     "portable/tier1_windows/guidance96.py": "90c339287a8afd1d4610cceeb8f18f03bd6f55e007e31a0cdac0b7e7956244e3",
-    "portable/tier1_windows/guidance96_runtime.py": "6436f9de64b003045bfb742c9f2080cb2fd216489675b684b0c066237fa0bdcb",
+    "portable/tier1_windows/guidance96_runtime.py": "8a0447759e89198efa595fc6d43a177c1323596b5c7e1874c11eaf1291883095",
     "portable/tier1_windows/pause_runtime.py": "d59688d4eaed3dba70f0859c46e9efba6ffd374be4bf2b85058473e73e481410",
     "portable/tier1_windows/pause_state.py": "3182af165e67428921e904984d4754ad555ec0be505a882597f2a9b9400fbf0b",
     "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
@@ -50,10 +50,12 @@
     "portable/tier1_windows/guidance96_console.py": "2d877cb0c888ad96220645f8ce12564627e1a93cad22d7fae16f236e0ded04ca",
     "portable/tier1_windows/guidance96_progress.py": "24d208a4e348c5a19cedb9fd2a3400b2f95a9a4191540334fc2f0955a6508dd3",
     "scripts/monitor_guidance96.ps1": "d575e4491ee380f0159885c4f1f2268ae7611f986ffef221344ace1adf1d39a8",
-    "tests/test_guidance96_operations.py": "25a609a85f5d04134956170b082828e1ecc623a4d8526cf11b1c39a5087045f8",
+    "tests/test_guidance96_operations.py": "eaac072a4c6c8f2b49b44fa912e7ecc464b1ca37786db4b783d9270bde88dbaa",
     "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-logger-name-fix/AMENDMENT.json": "26bbe601911b03471ab20fa7b68581bf3e58f0e6e239db4e396a808ba98b80ee",
-    "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-logger-name-fix/PREVIOUS_FREEZE.json": "7fda7940d55cf33195138121375491ca813a53de1a7986450b86620450437b96"
+    "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-logger-name-fix/PREVIOUS_FREEZE.json": "7fda7940d55cf33195138121375491ca813a53de1a7986450b86620450437b96",
+    "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-timeout-continuation/AMENDMENT.json": "a3d532b16fcb2ecd0360acb2f19f34055ed09ffe4d5cc536f422079656f029a7",
+    "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-timeout-continuation/PREVIOUS_FREEZE.json": "cd585b56dbd71b7a93daaf831fb6ce0a1868f8b53cd180ac13d0c7b8068007da"
   },
-  "operational_amendment": "20261123-logger-name-fix",
-  "previous_freeze_sha256": "7fda7940d55cf33195138121375491ca813a53de1a7986450b86620450437b96"
+  "operational_amendment": "20261123-timeout-continuation",
+  "previous_freeze_sha256": "cd585b56dbd71b7a93daaf831fb6ce0a1868f8b53cd180ac13d0c7b8068007da"
 }

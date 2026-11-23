@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-23",
+  "previous_freeze_sha256": "cd585b56dbd71b7a93daaf831fb6ce0a1868f8b53cd180ac13d0c7b8068007da",
+  "scope": "Reviewed exact-state continuation after bounded provider timeout retries",
+  "authorization": "User requested resume from saved progress for 24 hours",
+  "policy": "Restore original checkpoint, both VM snapshots and client accounting with unchanged identity/configuration. Preserve used turns, tokens, unknown reservations, submissions and elapsed episode time. Retain original timeout result and completed outcomes. No fresh-budget replacement. New paused receipts are saved automatically.",
+  "qualification": "Rebind existing verified qualification for this operational continuation implementation only; unchanged host and credentials required"
+}
