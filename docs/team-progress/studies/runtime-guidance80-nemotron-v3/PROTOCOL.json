@@ -1,0 +1,35 @@
+{
+  "study_id": "runtime-guidance80-nemotron-v3",
+  "version": 3,
+  "date": "2026-11-23",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "status": "frozen_before_runs",
+  "programs": 10,
+  "fixed_families": [
+    "chained_state",
+    "linear_system_mod"
+  ],
+  "conditions": 4,
+  "trials": 2,
+  "episodes": 80,
+  "allocation_seed": 20261124,
+  "schedule_seed": 20261125,
+  "bootstrap_seed": 20261127,
+  "trial_seed_policy": "Preserve original program seed; inherited harness passes program seed + trial to the supported inference request policy. Trials are 0 and 1.",
+  "extra_budget_slots": 20,
+  "extra_slots_policy": "unallocated; no automatic replacements",
+  "primary_question": "Does guidance about potentially false runtime clues improve Nemotron accepted-input recovery under misleading output, and by how much?",
+  "primary": "signed guided minus original oracle recovery under misleading output, mean of ten program differences after averaging two trials per cell; improvement, zero or harm are allowed",
+  "uncertainty": "95% bounded-KL over ten program-mean differences; stratified program bootstrap sensitivity",
+  "sharp_null_test": "exact independently randomized within-quartet guidance-label sign flips, conditional on cue positions; assumes no interference",
+  "secondary": [
+    "neutral guidance effect",
+    "guidance-by-cue recovery interaction"
+  ],
+  "secondary_family_size": 2,
+  "infrastructure": "same-state continuation under original cumulative caps; unknown if unrecoverable; no fresh-budget replacement",
+  "missing": "full-frame estimate/test withheld for incomplete required cells; publish descriptive complete-program effects and worst/best bounds",
+  "host_policy": "Both fresh four-condition replicate blocks of each program remain on its assigned host; no paused-state transfer",
+  "interpretation": "historically informed medium-only exploratory study; not generalizable to all six families; repeats add no independent programs",
+  "source_parent_config": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee"
+}

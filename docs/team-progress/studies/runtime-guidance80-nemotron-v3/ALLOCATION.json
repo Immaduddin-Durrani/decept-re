@@ -1,0 +1,38 @@
+{
+  "study_id": "runtime-guidance80-nemotron-v3",
+  "execution_status": "not_started",
+  "completed": 0,
+  "pending": 80,
+  "solved": 0,
+  "unsolved": 0,
+  "workers": {
+    "worker-01": {
+      "programs": [
+        "eval-emh-01",
+        "eval-emh-09",
+        "eval-emh-12"
+      ],
+      "episodes": 24,
+      "per_condition": 6
+    },
+    "worker-02": {
+      "programs": [
+        "eval-emh-16",
+        "eval-emh-28"
+      ],
+      "episodes": 16,
+      "per_condition": 4
+    },
+    "worker-03": {
+      "programs": [
+        "eval-emh-02",
+        "eval-emh-03",
+        "eval-emh-20",
+        "eval-emh-21",
+        "eval-emh-30"
+      ],
+      "episodes": 40,
+      "per_condition": 10
+    }
+  }
+}

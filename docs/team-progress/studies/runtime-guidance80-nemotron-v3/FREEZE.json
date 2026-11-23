@@ -1,0 +1,52 @@
+{
+  "version": 3,
+  "status": "frozen_not_launched",
+  "files": {
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/.gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/ALLOCATION.json": "5108c0116577ef2dab1b64a9e07e879e9b580ae8cc89fb3e46ccb1807374fec9",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/analyze.py": "37ceef50bb2fa0f02c52e26227b925ca615d33f91900a94acea4059f0d17fcd1",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/ASSIGNMENTS.csv": "2db101713a9aac21a052913bbd2209d6f12b41de4e33e0fbce10f5bb9ee85c40",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/audit_saved_records.py": "ac90b7744ee8a93615e818d4429c8b26e507acc6e4630c558e1490efeec5c55f",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/OUTCOME_TEMPLATE.csv": "4e1cad5b8f999d255d9ecd32bd5b010c6b87bf672ece842afead4f7232863d34",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/PARENT_SETTINGS.json": "2637c2e538b39389f84b97b78e4b4fda557673b1472d554d6c3cb1250c4fc0cd",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/prepare.py": "712deb2a8ff0283e0674c15a4720fb712f51f89a0d19b476923aae994af53266",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/PROGRAMS.csv": "466acc20672a3b8251e9164eb49c365f2e25c4877c6e2bb1a1b0f236198ec8ad",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/PROMPTS.json": "0887301f5540d98d3bf2514cb040b228f63d7df1f5db99d669d50f38c86b6ebe",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/PROTOCOL.json": "f212c03168f217d1b61c052520e3c25ef3188a8bbeff0d94a732211ab062a116",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/README.md": "49e8ee5c323afd287f2f7e4ea30f2b1580e143cec8656d7c12179d3e31265181",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/RUNTIME_BINDINGS.json": "1a701b152ed197bdfb813225b26c340b72e36ca3b69c27c0b1562406b293d37b",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/SAVED_RECORD_CHECKS.json": "e16a737e7202945b3ebc509cfd197f299be294ff50d90f665bf2c01ad925d9d0",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/SCHEDULE.csv": "6a84fe64f334131c39a2efc799b9e682d98ecf3a6fb5f131bb70f813171cdfd3",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/seal.py": "0b99d5dedc7dbe4bdc5f885b16393097ec30796a475bfe3cf698a4882db1b83d",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/worker-01-HANDOFF.md": "fb6c9f2b5a9fbda651250cbbfa7d2a97ba8b513c65200779e81861828e456881",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/worker-02-HANDOFF.md": "f54b3dad9035a9354417882e26e53fe158f1c8961500862427ac4d9694aef72e",
+    "docs/team-progress/studies/runtime-guidance80-nemotron-v3/worker-03-HANDOFF.md": "7d6c484cdb524d66132bf17d06405a31792ad1428de763430a861d15d10fa719",
+    "portable/tier1_windows/common.py": "7dac5901c8b3eedaaefa6496b28d37310eb1d8b42aaa3468e0065863e28c0fe8",
+    "portable/tier1_windows/guidance80.py": "755600a0555d8cc5511702d85520802889906fc05e28320f29b895e772f0911b",
+    "portable/tier1_windows/guidance80_console.py": "17f9dde7ac88bb85451ef2f70409b7706664561729c3df51734dff7aa9de9b84",
+    "portable/tier1_windows/guidance80_evidence.py": "058428097c5ffc23defeb908819ca478be6ab364ede3f5aeb793b2f244b26eac",
+    "portable/tier1_windows/guidance80_progress.py": "bacd35a47484bf77f15dc6f0eae3964dda4ff68b765c41f6c4ea0d110c915b5b",
+    "portable/tier1_windows/guidance80_runtime.py": "338a1e0cfde78afa459f033983ae707594326e3ffa31d8fd6ae4f87e64fbb0d0",
+    "portable/tier1_windows/pause_runtime.py": "d59688d4eaed3dba70f0859c46e9efba6ffd374be4bf2b85058473e73e481410",
+    "portable/tier1_windows/pause_state.py": "3182af165e67428921e904984d4754ad555ec0be505a882597f2a9b9400fbf0b",
+    "portable/tier1_windows/qualified-runtime.json": "57849144e30fc5ca40a8fe29627beae94aa76703f212e71f96053e71c61a6c15",
+    "portable/tier1_windows/qualified-runtime.zip": "b9958f0462a42407e4f0878ed772eab23261959fff90ef919e0a9446fcca3214",
+    "portable/tier1_windows/retry_client.py": "f166a36dc45c9a6fa1309ee3c836ff0437b46f700af660490674e0ea600ec466",
+    "portable/tier1_windows/vm_handoff.py": "818d0839b46f7573fa26ce94eed65bd4981124ff3bd232f0cdd31b50451333ad",
+    "scripts/monitor_guidance80.ps1": "0a2f5ebde6d94ad5b8e77b682bc1d60fde1f486f16653e426072aa6f31410bb4",
+    "scripts/run_guidance80.ps1": "6f21fc278081178182bdafb90707e37d25283f9e4f8b4aeac069f2394064c9d1",
+    "scripts/run_guidance80_worker01.ps1": "0f362ba4f47bc11d68f8ac2678aa837cf5764acf2dd016959c2a2f729efac2fd",
+    "scripts/run_guidance80_worker02.ps1": "8ba268873deceda000034307911bbe1ac6d39800af5e16cd7a237d8d7e960dcd",
+    "scripts/run_guidance80_worker03.ps1": "e050cb079b2e581a937e1aecf5672af36a3f3b5b1b10da5203cf1b1cba4b2442",
+    "tests/test_guidance80.py": "e5c5a3d683ae62ecb46e4eebc1916d4f4f5f0c65246581c6b09e6bab6ab336aa"
+  },
+  "compatible_files": {
+    "portable/tier1_windows/pause_runtime.py": [
+      "d0328ff0a29b78eaef35d1ccecbd742d7938708710e450a1e9663765499535a4"
+    ],
+    "portable/tier1_windows/pause_state.py": [
+      "3583733405d5e3113f3084c13ee2b0360dec4bcce9af19d0e91c5b61db076b1c"
+    ]
+  },
+  "compatibility_scope": "Only inherited main/local VM pause helpers differing in legacy continuation bindings/reserved-submission support; fresh study configuration unchanged. Exact active hashes recorded per host."
+}

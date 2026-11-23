@@ -1,0 +1,7 @@
+{
+  "status": "superseded_before_activation",
+  "replacement": "runtime-guidance80-nemotron-v3",
+  "reason": "User approved medium-only two-trial 80-episode design after three independent design reviews",
+  "prior_records_retained": true,
+  "episodes_started_under_this_v2_plan": 0
+}

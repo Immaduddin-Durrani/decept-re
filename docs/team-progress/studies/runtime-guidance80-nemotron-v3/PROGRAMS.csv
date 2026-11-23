@@ -1,0 +1,11 @@
+program,seed,family,tier,acceptance_checks,worker
+eval-emh-01,285101,linear_system_mod,medium,78,worker-01
+eval-emh-02,285102,chained_state,medium,76,worker-03
+eval-emh-03,285103,chained_state,medium,76,worker-03
+eval-emh-09,285109,chained_state,medium,76,worker-01
+eval-emh-12,285112,linear_system_mod,medium,78,worker-01
+eval-emh-16,285116,linear_system_mod,medium,78,worker-02
+eval-emh-20,285120,chained_state,medium,76,worker-03
+eval-emh-21,285121,linear_system_mod,medium,78,worker-03
+eval-emh-28,285128,chained_state,medium,76,worker-02
+eval-emh-30,285130,linear_system_mod,medium,78,worker-03
