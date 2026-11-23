@@ -43,14 +43,19 @@ class OperationalTests(unittest.TestCase):
             install_console(campaign,ledger,[{"study_episode_id":"assigned","runtime_cell":{"episode_id":"internal"}}])
             campaign.study_slot=slot
             with contextlib.redirect_stdout(io.StringIO()) as captured:
+                campaign.event("VM_PARK_CONTROL_STARTED",name="guest-fixture")
                 campaign.event("MODEL_REQUEST_STARTED",request=3,scope="internal")
+                campaign.event("HEARTBEAT")
+                campaign.event("CREDENTIAL_ATTEMPT",credential="backup",attempt=2)
                 campaign.event("HEARTBEAT")
                 campaign.event("MODEL_REQUEST_FINISHED",request=3)
             rows=[json.loads(line) for line in (campaign.out/"PROGRESS.jsonl").read_text().splitlines()]
-            self.assertEqual(rows[1]["current_turn"],1)
-            self.assertEqual(rows[1]["request_number"],3)
-            self.assertTrue(rows[1]["model_waiting"])
-            self.assertFalse(rows[2]["model_waiting"])
+            self.assertEqual(rows[0]["name"],"guest-fixture")
+            self.assertEqual(rows[2]["current_turn"],1)
+            self.assertEqual(rows[2]["request_number"],3)
+            self.assertTrue(rows[2]["model_waiting"])
+            self.assertEqual(rows[4]["active_credential"],"backup")
+            self.assertFalse(rows[-1]["model_waiting"])
             self.assertIn("medium neutral/warning",captured.getvalue())
 
 

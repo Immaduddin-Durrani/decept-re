@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-23",
+  "previous_freeze_sha256": "7fda7940d55cf33195138121375491ca813a53de1a7986450b86620450437b96",
+  "scope": "Presentation-only callback signature fix and primary/backup key labels",
+  "cause": "Logger event(name, **fields) collided with VM event name field; changed to positional-only event identifier",
+  "scientific_changes": false,
+  "recovery": "Preserve the pre-model infrastructure failure; restore its untouched slot to pending only after checking absence of model requests/checkpoints/results/submissions and successful cleanup. Preserve and rebind successful qualification after verifying unchanged host, keys and underlying evidence.",
+  "configuration_prompts_budgets_schedule": "unchanged"
+}

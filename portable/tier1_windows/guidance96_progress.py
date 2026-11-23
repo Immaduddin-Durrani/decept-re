@@ -46,7 +46,7 @@ def snapshot(worker):
                     last_event = {k: event[k] for k in (
                         "event", "stage", "elapsed_s", "study_episode_id", "program", "difficulty",
                         "runtime_variant", "guidance", "current_turn", "completed_turns",
-                        "request_number", "request_scope", "request_wait_s", "model_waiting",
+                        "active_credential", "request_number", "request_scope", "request_wait_s", "model_waiting",
                     ) if k in event}
                 except json.JSONDecodeError:
                     pass  # A concurrently written final line is not yet complete.
@@ -96,7 +96,7 @@ def main():
         done = data['counts'].get('completed',0)
         print(f"{event.get('elapsed_s','?')}s | {done}/{data['assigned']} done | "
               f"solved={data['solved']} unsolved={data['unsolved']} pending={data['counts'].get('pending',0)} | {detail} | "
-              f"turn={event.get('current_turn','-')} req={event.get('request_number','-')} "
+              f"key={event.get('active_credential','-')} turn={event.get('current_turn','-')} req={event.get('request_number','-')} "
               f"wait={event.get('request_wait_s',0)}s | "
               f"{data['window_status']} {event.get('event','')}", flush=True)
         if not args.watch:

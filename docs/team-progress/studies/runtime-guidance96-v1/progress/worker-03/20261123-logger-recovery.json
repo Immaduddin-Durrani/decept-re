@@ -1,0 +1,19 @@
+{
+  "study_id": "runtime-guidance96-v1",
+  "worker": "worker-03",
+  "completed": 0,
+  "pending": 48,
+  "solved": 0,
+  "unsolved": 0,
+  "original_infrastructure_attempt_retained": true,
+  "cause": "Logger callback argument name collision with VM name metadata",
+  "episode": "48cd12093e31f716",
+  "episode_model_requests": 0,
+  "episode_turns": 0,
+  "episode_submissions": 0,
+  "qualification_passed": true,
+  "qualification_evidence_revalidated": true,
+  "cleanup_passed": true,
+  "recovery": "Presentation-only fix; untouched slot returned to pending; original ledger/cache/attempt retained; host and keys verified unchanged",
+  "source_ledger_sha256": "be7f1b019f1bdb4c81274fd3cc0a711796278f891291cd0d1877275fbc6f6c3f"
+}

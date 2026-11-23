@@ -47,11 +47,13 @@
     "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-qualification-reuse/PREVIOUS_FREEZE.json": "d8ace455e5a6bc6da08e691328c35e1e514d39c8f11add49bf3a69c649530a99",
     "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-qualification403-compact-logs/AMENDMENT.json": "16ba55a230f1241aad6a308e12b67715d019e492a7013754bd001bd82c0f25b2",
     "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-qualification403-compact-logs/PREVIOUS_FREEZE.json": "c464c46ddc4dcaf15021b8f6506cec4b0e06ab6bf7341b957b47b1c91c60fd84",
-    "portable/tier1_windows/guidance96_console.py": "d917d1659f73bba19dcab60ccfd04ceda7aaafb2994ee93791684641ed1fde41",
-    "portable/tier1_windows/guidance96_progress.py": "cae5c5e47824e6e26f929854e53206cb01de04b24340869f933b1cdb0f83f6d9",
+    "portable/tier1_windows/guidance96_console.py": "2d877cb0c888ad96220645f8ce12564627e1a93cad22d7fae16f236e0ded04ca",
+    "portable/tier1_windows/guidance96_progress.py": "24d208a4e348c5a19cedb9fd2a3400b2f95a9a4191540334fc2f0955a6508dd3",
     "scripts/monitor_guidance96.ps1": "d575e4491ee380f0159885c4f1f2268ae7611f986ffef221344ace1adf1d39a8",
-    "tests/test_guidance96_operations.py": "f02f2e7452e6011ad86907854aaacd7b5d0303f7879150700bb345a093195711"
+    "tests/test_guidance96_operations.py": "25a609a85f5d04134956170b082828e1ecc623a4d8526cf11b1c39a5087045f8",
+    "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-logger-name-fix/AMENDMENT.json": "26bbe601911b03471ab20fa7b68581bf3e58f0e6e239db4e396a808ba98b80ee",
+    "docs/team-progress/studies/runtime-guidance96-v1/amendments/20261123-logger-name-fix/PREVIOUS_FREEZE.json": "7fda7940d55cf33195138121375491ca813a53de1a7986450b86620450437b96"
   },
-  "operational_amendment": "20261123-qualification403-compact-logs",
-  "previous_freeze_sha256": "c464c46ddc4dcaf15021b8f6506cec4b0e06ab6bf7341b957b47b1c91c60fd84"
+  "operational_amendment": "20261123-logger-name-fix",
+  "previous_freeze_sha256": "7fda7940d55cf33195138121375491ca813a53de1a7986450b86620450437b96"
 }
