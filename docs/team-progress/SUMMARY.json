@@ -2692,6 +2692,18 @@
     "protected": "Original request/message/response/stream/transcript/tool/oracle/accounting/provenance evidence and unresolved recovery state across all attempts and studies",
     "cleanup_default": "retain",
     "raw_evidence_publication": "private host only; sanitized references in Git",
-    "ownership_and_outcomes_changed": false
+    "ownership_and_outcomes_changed": false,
+    "machine_readable_policy": "docs/team-progress/EVIDENCE_RETENTION_POLICY.json",
+    "cleanup_precheck": "scripts/check_evidence_retention.py",
+    "agent_instructions": "AGENTS.md",
+    "required_future_progress_fields": [
+      "retention_policy",
+      "capture_coverage_status",
+      "evidence_manifest_hashes",
+      "last_verification_scope_and_time",
+      "approved_retention_exceptions"
+    ],
+    "current_capture_coverage": "Not re-audited by this policy publication; retain prior per-study coverage limitations",
+    "enforcement_scope": "Agent instructions and read-only classification; not an OS deletion lock"
   }
 }

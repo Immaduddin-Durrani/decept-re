@@ -1,0 +1,20 @@
+{
+  "schema": "study-evidence-retention-notice-v1",
+  "recorded_date": "2026-11-24",
+  "study_id": "runtime-guidance80-nemotron-v3",
+  "scope": "All hosts, four conditions, both trials and every provider attempt",
+  "policy": "docs/research_evidence_retention.md",
+  "machine_readable_policy": "docs/team-progress/EVIDENCE_RETENTION_POLICY.json",
+  "cleanup_precheck": "scripts/check_evidence_retention.py",
+  "protected": "Original full request payloads/fitted histories, response/reasoning/stream/partial/error records, transcripts/context/admission/checkpoints, tool/oracle records, accounting, results, manifests, qualification and continuation dependencies",
+  "completed_failed_excluded_disposable": false,
+  "audits_may_delete_originals": false,
+  "capture_coverage_status": "Policy notice only; no claim of new or complete capture verification",
+  "evidence_manifest_hashes": [],
+  "last_verification_scope": "Documentation and synthetic guard tests only; prior host evidence receipts remain authoritative",
+  "approved_retention_exceptions": [],
+  "scientific_freeze_changed": false,
+  "runtime_or_qualification_changed": false,
+  "ledger_or_outcome_changed": false,
+  "raw_evidence_publication": "Private; sanitized metadata only in ordinary Git"
+}

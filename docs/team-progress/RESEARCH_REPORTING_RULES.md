@@ -68,3 +68,7 @@ ownership change, replay or fresh qualification claim.
 ## Original-record retention, 24 November 2026
 
 Storage audits must retain full original prompt/request and fitted-message records, responses and returned reasoning, streams including partial/error records, transcripts, tool/oracle evidence, results, checkpoints, accounting and provenance. This covers all attempts and discontinued studies. Protect unresolved recovery snapshots and existing evidence archives. Progress summaries and file hashes are references to preserved bytes. Apply the [research evidence retention rule](../research_evidence_retention.md) before any proposed retirement.
+
+## Cleanup precheck and future coverage exports
+
+Follow root `AGENTS.md` and [the shared retention policy](EVIDENCE_RETENTION_POLICY.json). Run `python -B scripts/check_evidence_retention.py <candidate-path>` before any cleanup proposal, including broad parent directories and archives. Inspect referenced dependencies separately. A refusal must not be bypassed by moving evidence or editing its metadata. Future progress records must include retention-policy references, capture-coverage status, private manifest hashes, last verification scope/time and any explicitly approved exception. Missing or partial capture remains explicit. This instruction changes no frozen experiment configuration, qualification, outcome or ledger.

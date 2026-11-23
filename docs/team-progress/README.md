@@ -530,3 +530,7 @@ Verified all402ownedIDs against frozen manifest and saved results. Canonical401c
 ## Evidence retention, 24 November 2026
 
 All worker progress exports must reference preserved original evidence. Full requests and fitted messages, model replies and returned reasoning, streams, conversations, tool/oracle records, checkpoints and accounting remain private and protected in storage audits. Retain discontinued Muse evidence separately from Nemotron80. See the [research evidence retention rule](../research_evidence_retention.md).
+
+## Retention reporting requirements, 24 November 2026
+
+Before audits or cleanup, follow [the retention policy](../research_evidence_retention.md) and run `python -B scripts/check_evidence_retention.py <candidate-path>` from the repository root. The guard classifies known evidence; a pass is not deletion authorization or a complete dependency audit. Future dated exports must identify capture coverage, private manifest hashes, verification scope/time and approved exceptions. Do not infer complete capture from completion counts. The [shared policy record](EVIDENCE_RETENTION_POLICY.json) applies to completed, failed and excluded attempts. Earlier ownership paragraphs are historical; use each study's active allocation for dispatch.

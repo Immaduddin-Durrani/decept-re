@@ -1,0 +1,37 @@
+{
+  "schema": "research-evidence-retention-v1",
+  "effective_date": "2026-11-24",
+  "authority": "User explicitly requested retention of complete model requests/responses and chat captures through future audits",
+  "status": "active",
+  "documentation": "docs/research_evidence_retention.md",
+  "guard": "scripts/check_evidence_retention.py",
+  "protected_roots": [
+    "data/studies",
+    "data/diagnostics",
+    "data/portable-windows/worker",
+    "data/portable-windows/diagnostics",
+    "data/tier1-campaign",
+    "data/tier1-freeze",
+    "data/team-allocation-local"
+  ],
+  "protected_directory_names": [
+    "transcripts", "context-snapshots", "admission", "paused-state", "deferred-state"
+  ],
+  "protected_file_patterns": [
+    "*-request.json", "*-response.json", "*-stream.json", "*-error.json",
+    "*-transport.json", "*-http.json", "*ACCOUNTING*.json", "*LEDGER*.json",
+    "*EVIDENCE*MANIFEST*.json", "*QUALIFICATION*.json", "PAUSE.json",
+    "RESULT_V2.json", "RESULTS_V2.jsonl", "CHECKPOINT.json", "STEP_INDEX.jsonl",
+    "*.jsonl.gz", "*transcript*", "REQUEST.json", "RESPONSE.json", "STREAM.json"
+  ],
+  "audits_may_delete_originals": false,
+  "completed_or_excluded_is_disposable": false,
+  "hashes_or_summaries_replace_originals": false,
+  "raw_evidence_may_be_published": false,
+  "required_progress_fields": [
+    "retention_policy", "capture_coverage_status", "evidence_manifest_hashes",
+    "last_verification_scope", "approved_retention_exceptions"
+  ],
+  "exception_policy": "Explicit user instruction for exact targets, retained byte-verified readable copies, restoration check and documented decision",
+  "enforcement_scope": "Agent instructions and read-only cleanup guard; not an OS filesystem lock"
+}

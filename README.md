@@ -117,3 +117,5 @@ The Kaggle CPU smoke verified Linux execution; real-model launches remain gated.
 
 
 Research originals are protected during storage audits and cleanup. Retain complete chat/API/tool/oracle evidence and unresolved recovery state under the [research evidence retention rule](docs/research_evidence_retention.md).
+
+The read-only [cleanup precheck](scripts/check_evidence_retention.py), [machine-readable retention policy](docs/team-progress/EVIDENCE_RETENTION_POLICY.json) and root agent instructions apply before future audits or cleanup. Completed, failed and excluded attempts retain their original captures.

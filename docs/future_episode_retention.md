@@ -46,3 +46,7 @@ Exact future model outputs are not guaranteed by rebuilding an environment.
 ## Research evidence protection, 24 November 2026
 
 Full prompt/request payloads, returned responses/reasoning, conversations, streams, tool/oracle records and accounting are protected originals across Tier 1 and both follow-ups, including discontinued, failed and diagnostic attempts. Audits must retain these files and existing backups. A compact bundle retains original records by reference or as verified retained bytes. A summary or hash alone cannot replace them. Follow the [research evidence retention rule](research_evidence_retention.md) before proposing any deletion or replacement.
+
+## Audit precheck
+
+Before proposing retirement or cleanup, follow root `AGENTS.md` and run `python -B scripts/check_evidence_retention.py <candidate-path>` from the repository root. Review referenced state/qualification dependencies separately. A passing classification does not authorize deletion. Preserve original captures even after completion or exclusion; future progress publications report coverage, manifest hashes, verification scope/time and approved exceptions.
