@@ -13,3 +13,9 @@ The largest retained groups include the current Nemotron working images, the unr
 The three completed Muse episodes already had no remaining working snapshots. No study/qualification/API work was launched by the audit. No active study file or ledger was changed. No compression or broad evidence backup was created.
 
 Private metadata inventories are data/storage-audit/root-20261124/INVENTORY.json and DECISIONS.json. They classify every file at least 100 MiB. Logical file lengths can differ from allocated disk blocks, and concurrent study writes affect free-space readings. This pass makes no claim that all remaining large files are disposable.
+
+## User-directed Muse retirement
+
+The user subsequently retired the discontinued Muse follow-up's VM state after replacing that study with Nemotron. Deleted six remaining Muse qualification/recovery snapshots totaling 13.763 GiB of logical file data. Hashes and disposition are recorded in docs/team-progress/studies/runtime-guidance96-v1/progress/worker-01/20261124-user-retired-vm-state.json.
+
+Verified 1232 original non-image research records unchanged, including full requests/responses, transcripts, results, accounting, pause receipts and qualification reports. Nemotron's retained qualification dependencies still verify. Exact Muse RAM/guest-state continuation is permanently unavailable. Active Nemotron files and shared base assets were preserved. Combined with the earlier three-image retirement, this audit removed approximately 15.987 GiB of logical image data. Physical free-space changes also reflect concurrent study writes.

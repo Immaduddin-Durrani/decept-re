@@ -1,0 +1,44 @@
+{
+  "state": "retired",
+  "authorization": "User explicitly retired Muse follow-up VM state after replacing it with the Nemotron study.",
+  "study_id": "runtime-guidance96-v1",
+  "worker": "worker-01",
+  "retired_at_utc": "2026-11-24T06:30:15.497142+05:00",
+  "files": [
+    {
+      "path": "data/studies/runtime-guidance96-v1/worker-01/runs/20261122T235917868104Z/cross-window-gate/analysis.qcow2",
+      "bytes": 4182441984,
+      "sha256": "7b6642a5507d4365f25bd403db6328ba080b9d63523c56a6ea7f752a5170d754"
+    },
+    {
+      "path": "data/studies/runtime-guidance96-v1/worker-01/runs/20261122T235917868104Z/cross-window-gate/oracle.qcow2",
+      "bytes": 743768064,
+      "sha256": "a9e9758d7ca8ea8d152f307e8641e70dfabae1ffedd6018796fe540525b5d4ac"
+    },
+    {
+      "path": "data/studies/runtime-guidance96-v1/worker-01/runs/20261122T235917868104Z/episodes/9a162dddf75ad490/deferred-state/analysis.qcow2",
+      "bytes": 4180279296,
+      "sha256": "e30ba13791e7aa19919875d8e90348f7c0c23280a0acf1015b2b027ece51cb25"
+    },
+    {
+      "path": "data/studies/runtime-guidance96-v1/worker-01/runs/20261122T235917868104Z/episodes/9a162dddf75ad490/deferred-state/oracle.qcow2",
+      "bytes": 745406464,
+      "sha256": "f5f7a08913e3d98296539d9b056ecfe75e462037b7ec43142b38285ed110fa54"
+    },
+    {
+      "path": "data/studies/runtime-guidance96-v1/worker-01/runs/20261123T075034003625Z/episodes/9a162dddf75ad490/deferred-state/analysis.qcow2",
+      "bytes": 4180410368,
+      "sha256": "42179d82e751007fa13b3ce7696681dc31a712625e0fda4e9a45e81c03c4bd9c"
+    },
+    {
+      "path": "data/studies/runtime-guidance96-v1/worker-01/runs/20261123T075034003625Z/episodes/9a162dddf75ad490/deferred-state/oracle.qcow2",
+      "bytes": 745472000,
+      "sha256": "393df4552535b43981b30b949db71374710a5fe3ee44d51dc28d04dec6c66e9f"
+    }
+  ],
+  "logical_bytes": 14777778176,
+  "loss": "Exact Muse guest/RAM continuation is permanently unavailable after retirement.",
+  "retained": "All original chats, requests, responses, streams, results, tool/oracle records, accounting, pause receipts and qualification/source records; Nemotron reuse-report dependencies retained.",
+  "research_records_verified_unchanged": 1232,
+  "nemotron_qualification_dependencies_verified": true
+}
