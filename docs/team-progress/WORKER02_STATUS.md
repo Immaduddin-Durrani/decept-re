@@ -208,3 +208,7 @@ User explicitly approved leaving3completed+1paused worker03-owned records on Ham
 
 2026-11-14 PKT | Worker02 evidence recovery audit (no runs, no outcome change)
 After accidental local deletion of run evidence, originals were recovered from two pre-deletion C: shadow copies. 172/176 owned original RESULT_V2.json files hash-match the published result_sha256 (114 solved/58 unsolved) with matching accounting hashes; 4 final-window results (finished after the 12:23 PKT snapshot) are supported by the published export and local ledger/index only. All 3 foreign worker03 records recovered and hash-matched, still excluded from 176. 117/59, eligibility and duplicate selection unchanged/unadjudicated. Details: [audit](worker-02/20261114T110000Z-evidence-recovery-audit.md), [per-ID inventory](worker-02/20261114T110000Z-evidence-recovery-inventory.json). Raw evidence stays private and local.
+
+## Nemotron80 completion on 24 November 2026
+
+Worker 02 completed all 16 Nemotron80 assignments. The recorded outcomes are 13 solved and three unsolved, with zero pending, paused, interrupted, or unknown episodes. [See the episode IDs and evidence audit](studies/runtime-guidance80-nemotron-v3/progress/worker-02/20261124-COMPLETE.md).

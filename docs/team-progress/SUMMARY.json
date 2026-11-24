@@ -2707,6 +2707,39 @@
     "enforcement_scope": "Agent instructions and read-only classification; not an OS deletion lock"
   },
   "nemotron80_progress": {
+    "worker-02": {
+      "snapshot_utc": "2026-11-24T12:00:03.168879+00:00",
+      "report": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-02/20261124-completion-progress.json",
+      "report_sha256": "2f6e88b5fcccfa68a66774518191e265b93bc480952996a18277a5273bc2de42",
+      "episode_csv": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-02/20261124-EPISODES.csv",
+      "status_document": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-02/20261124-COMPLETE.md",
+      "assigned": 16,
+      "completed": 16,
+      "solved": 13,
+      "unsolved": 3,
+      "pending_untouched": 0,
+      "paused": 0,
+      "interrupted": 0,
+      "infrastructure_unknown": 0,
+      "remaining": 0,
+      "window_status": "assigned_complete",
+      "cleanup_passed": true,
+      "live_status": false,
+      "capture_coverage_status": {
+        "scope": "Retained request JSON, response JSON, decoded stream events and errors. Logged requests with redaction markers can differ from the original payload hash. Provider-internal reasoning and raw network bytes are outside the audit scope.",
+        "requests": 212,
+        "payloads_with_redacted_fields": 212,
+        "responses": 212,
+        "streams": 212,
+        "complete_streams": 212,
+        "transport_records": 212,
+        "errors": 0,
+        "partial_streams": 0,
+        "without_response_or_error": 0
+      },
+      "retention_policy": "docs/research_evidence_retention.md",
+      "primary_analysis_eligibility": "not_adjudicated"
+    },
     "worker-03": {
       "snapshot_utc": "2026-11-24T01:29:42.413070+00:00",
       "report": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-03/20261124-shutdown-progress.json",
