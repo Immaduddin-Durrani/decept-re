@@ -1,0 +1,49 @@
+{
+  "state": "retired",
+  "authorization": "User requested root audit and retirement of obsolete large VM files, preserving academic evidence.",
+  "files": [
+    {
+      "path": "data/tier1-campaign/emh30x1-v1/qualification/pause-20261103-214154/cross-window-gate/analysis.qcow2",
+      "bytes": 4176871424,
+      "sha256": "214ad13b5cb849edabfb68fa5300e0dec991784f4a2d9b4e1910fbe7397466fe",
+      "reason": "Closed historical qualification RAM state"
+    },
+    {
+      "path": "data/tier1-campaign/emh30x1-v1/qualification/pause-20261103-214154/cross-window-gate/oracle.qcow2",
+      "bytes": 749862912,
+      "sha256": "2da15f6744eee5637d3c56bfc3f9485be0f869b1289abb112d9f7f64785a5bf1",
+      "reason": "Closed historical qualification RAM state"
+    },
+    {
+      "path": "data/tier1-campaign/emh30x1-v1/qualification/pause-20261104-024534/cross-window-gate/analysis.qcow2",
+      "bytes": 4178444288,
+      "sha256": "fa191307a0636a176f8abaadc265be089efba323d1650dffc3585828554f0388",
+      "reason": "Closed historical qualification RAM state"
+    },
+    {
+      "path": "data/tier1-campaign/emh30x1-v1/qualification/pause-20261104-024534/cross-window-gate/oracle.qcow2",
+      "bytes": 748683264,
+      "sha256": "a020a090344cd21140bb390d7923e3db9733fbe0b83e40920c67cfbf76506bdf",
+      "reason": "Closed historical qualification RAM state"
+    },
+    {
+      "path": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/22624206c6a46167-analysis-state.qcow2",
+      "bytes": 4174315520,
+      "sha256": "312179f4cc83e191d3e521ef976f38421deaed64b26588edbf3df9777ae45603",
+      "reason": "Exhausted original attempt; fresh diagnostic is separate; original evidence remains retained"
+    },
+    {
+      "path": "data/tier1-campaign/emh30x1-v1/runs/20261112-155642/22624206c6a46167-oracle-state.qcow2",
+      "bytes": 746127360,
+      "sha256": "de77d2e5a2399648329792c7cf0e9141cffb7cd1e2c3a08e1fd3421a97b7717c",
+      "reason": "Exhausted original attempt; fresh diagnostic is separate; original evidence remains retained"
+    }
+  ],
+  "logical_bytes": 14774304768,
+  "preserved_record_count": 2214,
+  "loss": "Exact historical RAM/guest-state replay unavailable. Base environment recreation does not reproduce original model behavior.",
+  "original_failure_and_diagnostic_outcomes_preserved": true,
+  "preserved_records_verified": 2214,
+  "nemotron24_results_unchanged": true,
+  "nemotron_cached_qualification_verified": true
+}
