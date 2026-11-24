@@ -2705,5 +2705,26 @@
     ],
     "current_capture_coverage": "Not re-audited by this policy publication; retain prior per-study coverage limitations",
     "enforcement_scope": "Agent instructions and read-only classification; not an OS deletion lock"
+  },
+  "nemotron80_progress": {
+    "worker-03": {
+      "snapshot_utc": "2026-11-24T01:29:42.413070+00:00",
+      "report": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-03/20261124-shutdown-progress.json",
+      "status_document": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-03/20261124-SHUTDOWN.md",
+      "assigned": 40,
+      "completed": 5,
+      "solved": 2,
+      "unsolved": 3,
+      "pending_untouched": 34,
+      "interrupted": 1,
+      "remaining": 35,
+      "interrupted_episode_id": "aee2d6ea6f914a10",
+      "next_turn": 15,
+      "exact_vm_resume": false,
+      "prior_budget_preserved": true,
+      "live_status": false,
+      "qualification": "Retained receipt verified offline; no new live calls",
+      "retention_policy": "docs/research_evidence_retention.md"
+    }
   }
 }
