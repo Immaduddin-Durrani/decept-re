@@ -2758,6 +2758,27 @@
       "live_status": false,
       "qualification": "Retained receipt verified offline; no new live calls",
       "retention_policy": "docs/research_evidence_retention.md"
+    },
+    "worker-01": {
+      "snapshot_utc": "2026-11-24T12:00:44.366585+00:00",
+      "report": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-01/20261124-complete24.json",
+      "status_document": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-01/20261124-COMPLETE.md",
+      "episode_export": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-01/20261124-EPISODES.csv",
+      "assigned": 24,
+      "completed": 24,
+      "solved": 13,
+      "unsolved": 11,
+      "pending": 0,
+      "paused": 0,
+      "deferred": 0,
+      "infrastructure_unknown": 0,
+      "remaining": 0,
+      "status": "assigned_complete",
+      "live_status": false,
+      "cleanup_passed": true,
+      "original_results_transcripts_verified": 24,
+      "artifact_hashes_verified": 4539,
+      "retention_policy": "docs/research_evidence_retention.md"
     }
   }
 }
