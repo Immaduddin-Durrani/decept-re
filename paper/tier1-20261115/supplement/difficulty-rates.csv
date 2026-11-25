@@ -1,0 +1,10 @@
+model,tier,solved,n
+meta/muse-glimmer-30b,easy,85,100
+meta/muse-glimmer-30b,hard,18,100
+meta/muse-glimmer-30b,medium,42,100
+mistralai/mistral-large-4-1t-a52b,easy,100,100
+mistralai/mistral-large-4-1t-a52b,hard,60,100
+mistralai/mistral-large-4-1t-a52b,medium,94,100
+nvidia/nemotron-3.5-super-vl-120b-a12b,easy,100,100
+nvidia/nemotron-3.5-super-vl-120b-a12b,hard,7,100
+nvidia/nemotron-3.5-super-vl-120b-a12b,medium,62,100

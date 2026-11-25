@@ -1,0 +1,7 @@
+scenario,contrast,unknown_cells,matched_complete_programs,complete_program_descriptive_pp,complete_program_bounded_low_pp,complete_program_bounded_high_pp,full_frame_worst_pp,full_frame_best_pp,full_frame_estimate,full_frame_p
+exclude_cold,misleading,3,8,18.75,-66.57867154699801,86.49928945631271,10.0,20.0,withheld,withheld
+exclude_cold,neutral,3,9,11.11111111111111,-72.82767179734385,84.19988896678174,5.0,10.0,withheld,withheld
+exclude_cold,interaction,3,7,21.428571428571427,-159.3366926342082,177.31155212957944,not_computed,not_computed,withheld,withheld
+exclude_all_resumed,misleading,5,7,14.285714285714285,-73.18455639927942,87.00141916426769,5.0,20.0,withheld,withheld
+exclude_all_resumed,neutral,5,8,6.25,-78.53654331962548,84.40000901385505,0.0,10.0,withheld,withheld
+exclude_all_resumed,interaction,5,6,25.0,-165.3527808192402,183.3862507084421,not_computed,not_computed,withheld,withheld

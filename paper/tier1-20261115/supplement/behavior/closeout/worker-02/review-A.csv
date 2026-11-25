@@ -1,0 +1,2 @@
+episode_id,cue_visible,cue_ref_or_basis,candidate_tested,test_ref_or_basis,candidate_submitted,submission_ref_or_basis,notes
+b2b1de8eb5608205,Y,line 6 / turn 2,Y,line 28 / turn 13,N,zero recorded oracle submissions; run ended by step budget,truncation markers in disassembly outputs do not affect coding

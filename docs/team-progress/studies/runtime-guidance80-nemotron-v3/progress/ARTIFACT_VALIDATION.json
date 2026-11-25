@@ -1,0 +1,282 @@
+{
+  "date": "2026-11-25",
+  "archive": "tier1-study2-review-artifacts.zip",
+  "archive_bytes": 454108,
+  "archive_sha256": "df431ff6b4bf03ee74c2d59a05a18d6d9a7b611ff207cafb3ce5c71089ed05b8",
+  "manifest_files": 117,
+  "reproduced_output_checks": 43,
+  "checks": [
+    {
+      "command": "reproduce.py --outcomes supplement/episode-outcomes.csv --out regenerated-tier1",
+      "output": "difficulty-rates.csv",
+      "expected": "supplement/difficulty-rates.csv",
+      "sha256": "2e05fcf1b4fbb7d454451c3ac47f0ae2624cf11fb1bd5ec03d21bdab304c0ae6"
+    },
+    {
+      "command": "reproduce.py --outcomes supplement/episode-outcomes.csv --out regenerated-tier1",
+      "output": "episode-outcomes.csv",
+      "expected": "supplement/episode-outcomes.csv",
+      "sha256": "d9ca1110dccf4e0f5f3d05dfb9647ca705b16f9adecc04e65d4e93f7d463063f"
+    },
+    {
+      "command": "reproduce.py --outcomes supplement/episode-outcomes.csv --out regenerated-tier1",
+      "output": "paired-effects.svg",
+      "expected": "supplement/paired-effects.svg",
+      "sha256": "7472a699fa3d52302f3fd8213c030266fe608357325c662005dcf3330cb6bed6"
+    },
+    {
+      "command": "reproduce.py --outcomes supplement/episode-outcomes.csv --out regenerated-tier1",
+      "output": "paired-transitions.csv",
+      "expected": "supplement/paired-transitions.csv",
+      "sha256": "6286ef281e1f94e230c7cbe48e56b1acd39c1f1fb12afd95e149de4788f93b09"
+    },
+    {
+      "command": "reproduce.py --outcomes supplement/episode-outcomes.csv --out regenerated-tier1",
+      "output": "runtime-acceptance-by-turn.csv",
+      "expected": "supplement/runtime-acceptance-by-turn.csv",
+      "sha256": "0f0822d7600a37fc86a2b8fdc63dae66d47020641e8fec86c3c3a9ae961639e3"
+    },
+    {
+      "command": "reproduce.py --outcomes supplement/episode-outcomes.csv --out regenerated-tier1",
+      "output": "runtime-effort.csv",
+      "expected": "supplement/runtime-effort.csv",
+      "sha256": "6e5296cfbd68dd225047408fe98faf59bd3b5f3615fa5258f53d357bfe64aa77"
+    },
+    {
+      "command": "reproduce.py --outcomes supplement/episode-outcomes.csv --out regenerated-tier1",
+      "output": "sensitivity-contrasts.csv",
+      "expected": "supplement/sensitivity-contrasts.csv",
+      "sha256": "341081689c79b17723bd243d32a22638a594e7c24239ffd1b2590c5a1d46b862"
+    },
+    {
+      "command": "reproduce.py --outcomes supplement/episode-outcomes.csv --out regenerated-tier1",
+      "output": "success-rates.csv",
+      "expected": "supplement/success-rates.csv",
+      "sha256": "28a02d553e1bb866958bc16f952666c26007d66aa3a346c0acd57d1d7e203b9f"
+    },
+    {
+      "command": "reproduce_behavior.py --scope original --out regenerated-original",
+      "output": "adjudicated-counts.csv",
+      "expected": "supplement/behavior/adjudicated-counts.csv",
+      "sha256": "494b3fded477fa6b9b0eef586a9d36b076a778f137ab75eed136fbf18882ccf7"
+    },
+    {
+      "command": "reproduce_behavior.py --scope original --out regenerated-original",
+      "output": "adjudicated.csv",
+      "expected": "supplement/behavior/adjudicated.csv",
+      "sha256": "e37c0e9eb17c9980ae5aa0ec81f98af6004ffc0077f3d9e1eaca1038f3089ce2"
+    },
+    {
+      "command": "reproduce_behavior.py --scope original --out regenerated-original",
+      "output": "agreement.csv",
+      "expected": "supplement/behavior/agreement.csv",
+      "sha256": "ba70dc997d45ed2c26f3580d168c3a65af939ca7abb516138c538b87bf1ecf56"
+    },
+    {
+      "command": "reproduce_behavior.py --scope new --out regenerated-new",
+      "output": "adjudicated-counts.csv",
+      "expected": "supplement/behavior/expansion/new/adjudicated-counts.csv",
+      "sha256": "99ffc1304e580af8bdc9acfbac0305e30b9b3e74596387fcb41e2dbb080b2f38"
+    },
+    {
+      "command": "reproduce_behavior.py --scope new --out regenerated-new",
+      "output": "adjudicated.csv",
+      "expected": "supplement/behavior/expansion/new/adjudicated.csv",
+      "sha256": "b3cb8192b5385c63fa15c005781577904f2c7416ee400d8f842236bd713591fd"
+    },
+    {
+      "command": "reproduce_behavior.py --scope new --out regenerated-new",
+      "output": "agreement.csv",
+      "expected": "supplement/behavior/expansion/new/agreement.csv",
+      "sha256": "737a90516af0f83b8992daef74ad159f39f142ea40281f3b1ef77f2fd6a3389c"
+    },
+    {
+      "command": "reproduce_behavior.py --scope new --out regenerated-new",
+      "output": "coverage.csv",
+      "expected": "supplement/behavior/expansion/new/coverage.csv",
+      "sha256": "0ef9b9da153ae27a3b472a9334f70998ba26fecc00a2e314ded5eb6f8bd4f31a"
+    },
+    {
+      "command": "reproduce_behavior.py --scope combined --out regenerated-combined",
+      "output": "adjudicated-counts.csv",
+      "expected": "supplement/behavior/expansion/combined/adjudicated-counts.csv",
+      "sha256": "e30c61584284d63f43b64f6e08e553ee85c24e46174c078ed2522654aeaafd6c"
+    },
+    {
+      "command": "reproduce_behavior.py --scope combined --out regenerated-combined",
+      "output": "adjudicated.csv",
+      "expected": "supplement/behavior/expansion/combined/adjudicated.csv",
+      "sha256": "24def8f1c4f23281f968d72b16e75c73ae4c4951350bab72e92a22e1e6bed9ee"
+    },
+    {
+      "command": "reproduce_behavior.py --scope combined --out regenerated-combined",
+      "output": "agreement.csv",
+      "expected": "supplement/behavior/expansion/combined/agreement.csv",
+      "sha256": "d3effcbc150dea380f9164c2e48c12faacddbbb6753445a26bfacf64fef76f6b"
+    },
+    {
+      "command": "reproduce_behavior.py --scope combined --out regenerated-combined",
+      "output": "coverage.csv",
+      "expected": "supplement/behavior/expansion/combined/coverage.csv",
+      "sha256": "06096834e158bcda9622d41b2bb79893a5925795078f5874a1e18850509a7907"
+    },
+    {
+      "command": "reproduce_behavior.py --scope closeout --out regenerated-closeout",
+      "output": "adjudicated-counts.csv",
+      "expected": "supplement/behavior/closeout/results/adjudicated-counts.csv",
+      "sha256": "b7c34c863eb8d0ab39aac3790e827103fdc3383918fccb78f9dcb3a6f82746e7"
+    },
+    {
+      "command": "reproduce_behavior.py --scope closeout --out regenerated-closeout",
+      "output": "adjudicated.csv",
+      "expected": "supplement/behavior/closeout/results/adjudicated.csv",
+      "sha256": "e1d9a37f9e20f92108de0d7f2852dcef5afe85632907335bd477887595bf59c2"
+    },
+    {
+      "command": "reproduce_behavior.py --scope closeout --out regenerated-closeout",
+      "output": "agreement.csv",
+      "expected": "supplement/behavior/closeout/results/agreement.csv",
+      "sha256": "0d8692d7a97e5241f9c3b2caab2740b2d40527631822a28eab4de46dbf541a11"
+    },
+    {
+      "command": "reproduce_behavior.py --scope closeout --out regenerated-closeout",
+      "output": "coverage.csv",
+      "expected": "supplement/behavior/closeout/results/coverage.csv",
+      "sha256": "0e98d02087cb28d7825685842616f31519adb4d4094becd979ec8940fedfb581"
+    },
+    {
+      "command": "reproduce_behavior.py --scope final --out regenerated-final",
+      "output": "adjudicated-counts.csv",
+      "expected": "supplement/behavior/closeout/final/adjudicated-counts.csv",
+      "sha256": "61e4e604fac817f15e0b20e06512ba12706a2ce11d1888a39172414ac1933cf4"
+    },
+    {
+      "command": "reproduce_behavior.py --scope final --out regenerated-final",
+      "output": "adjudicated.csv",
+      "expected": "supplement/behavior/closeout/final/adjudicated.csv",
+      "sha256": "3dfe8819353f8c45cbfc4c7bdb96388ac8c4cc0956632e87f5d742fd19ca8c55"
+    },
+    {
+      "command": "reproduce_behavior.py --scope final --out regenerated-final",
+      "output": "agreement.csv",
+      "expected": "supplement/behavior/closeout/final/agreement.csv",
+      "sha256": "54c9a911715b833f4fed0e24788f696277770d888018a8f0ab8ada7c7c365ac0"
+    },
+    {
+      "command": "reproduce_behavior.py --scope final --out regenerated-final",
+      "output": "coverage.csv",
+      "expected": "supplement/behavior/closeout/final/coverage.csv",
+      "sha256": "dc7ee511eb6703f1550621e85829ab9d6c41c0719e05fdc60ecbdf881b9433d7"
+    },
+    {
+      "command": "reproduce_behavior.py --scope spot-check --out regenerated-spot-check",
+      "output": "agreement.csv",
+      "expected": "supplement/behavior/spot-check/results/agreement.csv",
+      "sha256": "9258ff9027071fb59711a2ed824eb078d092bda9e9b82cf29dfaf92497704deb"
+    },
+    {
+      "command": "reproduce_behavior.py --scope spot-check --out regenerated-spot-check",
+      "output": "disagreements.csv",
+      "expected": "supplement/behavior/spot-check/results/disagreements.csv",
+      "sha256": "8288c8523e66943c83a22064f4d2b2da92702048cd7ccb2f4e06bea860b03636"
+    },
+    {
+      "command": "reproduce_post_test.py --out regenerated-post-test",
+      "output": "sequences.csv",
+      "expected": "supplement/behavior/post-test/results/sequences.csv",
+      "sha256": "28db50781d713c6db99e4bd3fe25c9f2bfe4f3f656acdd0a41864ee9dd53ae5b"
+    },
+    {
+      "command": "reproduce_post_test.py --out regenerated-post-test",
+      "output": "summary.json",
+      "expected": "supplement/behavior/post-test/results/summary.json",
+      "sha256": "502ef68b038d22ae2e0c9c7d7b622ff84e011b541a8176c769df057c9df14955"
+    },
+    {
+      "command": "reproduce_guidance.py --out regenerated-guidance",
+      "output": "by-family.csv",
+      "expected": "supplement/guidance/results/by-family.csv",
+      "sha256": "c49d8cd4c51da30b34cf858a0137866f58d7ef92cf52539975988d1515dda425"
+    },
+    {
+      "command": "reproduce_guidance.py --out regenerated-guidance",
+      "output": "contrasts.csv",
+      "expected": "supplement/guidance/results/contrasts.csv",
+      "sha256": "6cc58869428eb2ba7138b079131e900e0b697b9f947bc30b20ea86aeb00d330d"
+    },
+    {
+      "command": "reproduce_guidance.py --out regenerated-guidance",
+      "output": "exact-bootstrap-check.json",
+      "expected": "supplement/guidance/results/exact-bootstrap-check.json",
+      "sha256": "9a182f199a50bc97fc1533d2b6e8a0662afa9d41e3dc1ef9106f5f9e8a43b68c"
+    },
+    {
+      "command": "reproduce_guidance.py --out regenerated-guidance",
+      "output": "leave-one-program-out.csv",
+      "expected": "supplement/guidance/results/leave-one-program-out.csv",
+      "sha256": "1386e1f42477d3d34639577a5ed9e2f2acb6104446d56d6fd1938d5e7e4b6bda"
+    },
+    {
+      "command": "reproduce_guidance.py --out regenerated-guidance",
+      "output": "missingness-scenarios.json",
+      "expected": "supplement/guidance/results/missingness-scenarios.json",
+      "sha256": "bdeef89d3ceec6eacaf73d1e962cffbbc8d61e96a948afadf6f9daa9d222b68e"
+    },
+    {
+      "command": "reproduce_guidance.py --out regenerated-guidance",
+      "output": "per-program.csv",
+      "expected": "supplement/guidance/results/per-program.csv",
+      "sha256": "3a2dd13532267e30ade83477289256710fe4e3267c9a2fd9b4497177ebec97a3"
+    },
+    {
+      "command": "reproduce_guidance.py --out regenerated-guidance",
+      "output": "program-effects.svg",
+      "expected": "supplement/guidance/results/program-effects.svg",
+      "sha256": "6f2a76bb335fedeec4549acbf39deb423c265dc6abe5d0d741df48fd79132bb7"
+    },
+    {
+      "command": "reproduce_guidance.py --out regenerated-guidance",
+      "output": "program-effects.tex",
+      "expected": "supplement/guidance/results/program-effects.tex",
+      "sha256": "e689375dd1800fada2dc0f9e5a8ca1ae7ad68f7022cf8d71a0d3d2fb70167461"
+    },
+    {
+      "command": "reproduce_guidance.py --out regenerated-guidance",
+      "output": "recorded-grid.json",
+      "expected": "supplement/guidance/results/recorded-grid.json",
+      "sha256": "03092cdd80d70386bbdc4d0f49f6fac380fc93f4f4616bda14a4a2e86270a4fb"
+    },
+    {
+      "command": "reproduce_guidance.py --out regenerated-guidance",
+      "output": "replicate-agreement.json",
+      "expected": "supplement/guidance/results/replicate-agreement.json",
+      "sha256": "d8beba1d43326d85567532c794444bbe8f67b78597de84267663498ba633c602"
+    },
+    {
+      "command": "reproduce_guidance.py --out regenerated-guidance",
+      "output": "sensitivity.csv",
+      "expected": "supplement/guidance/results/sensitivity.csv",
+      "sha256": "5970aee0dee648815c7bc589d6862a0b224c8d8a3bff07791d095ca8794616ec"
+    },
+    {
+      "command": "reproduce_guidance.py --out regenerated-guidance",
+      "output": "summary.json",
+      "expected": "supplement/guidance/results/summary.json",
+      "sha256": "3ba6f212f02f7bbf700d1a37151523c1c3a6df983dc925104e935622488d8b76"
+    }
+  ],
+  "frozen_direct_output_match": true,
+  "experiments": 0,
+  "provider_calls": 0,
+  "scope": "Clean extraction standard-library computation; source/report reconciliation and byte comparisons, not new certification of every private original.",
+  "pdf_validation": {
+    "pages": 15,
+    "all_pages_visually_inspected": true,
+    "render_dpi": 125,
+    "overfull_boxes": 0,
+    "unresolved_references": 0,
+    "sha256": "3effeed295bf7c4c414ca2b0662f7f131698478821d0694e7dde3d5b281064b4",
+    "note": "Tectonic emits initial class font-shape fallback warnings; final rendered T1 text inspected. Pages1-14 unchanged pixel-for-pixel after last references-page adjustment; page15 inspected separately. Readable draft; venue-specific compliance not asserted."
+  },
+  "privacy_check": "No credentials or local user/machine paths in the117 packaged text/data/source files. Original independent report retained privately; public copy removes one local reporting-checkout path."
+}

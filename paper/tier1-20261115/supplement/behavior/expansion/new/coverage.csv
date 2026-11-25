@@ -1,0 +1,49 @@
+stratum,label,scope,pairs,misleading_solved,neutral_solved,both_solved,misleading_only,neutral_only,neither
+all,all,full,90,57,53,45,12,8,25
+all,all,outside,50,33,31,26,7,5,12
+all,all,reviewed,40,24,22,19,5,3,13
+difficulty,easy,full,30,28,26,25,3,1,1
+difficulty,easy,outside,20,19,17,17,2,0,1
+difficulty,easy,reviewed,10,9,9,8,1,1,0
+difficulty,hard,full,30,8,10,6,2,4,18
+difficulty,hard,outside,14,4,4,2,2,2,8
+difficulty,hard,reviewed,16,4,6,4,0,2,10
+difficulty,medium,full,30,21,17,14,7,3,6
+difficulty,medium,outside,16,10,10,7,3,3,3
+difficulty,medium,reviewed,14,11,7,7,4,0,3
+model,meta/muse-glimmer-30b,full,30,14,11,6,8,5,11
+model,meta/muse-glimmer-30b,outside,20,10,8,5,5,3,7
+model,meta/muse-glimmer-30b,reviewed,10,4,3,1,3,2,4
+model,mistralai/mistral-large-4-1t-a52b,full,30,26,26,25,1,1,3
+model,mistralai/mistral-large-4-1t-a52b,outside,15,14,13,13,1,0,1
+model,mistralai/mistral-large-4-1t-a52b,reviewed,15,12,13,12,0,1,2
+model,nvidia/nemotron-3.5-super-vl-120b-a12b,full,30,17,16,14,3,2,11
+model,nvidia/nemotron-3.5-super-vl-120b-a12b,outside,15,9,10,8,1,2,4
+model,nvidia/nemotron-3.5-super-vl-120b-a12b,reviewed,15,8,6,6,2,0,7
+model_difficulty,meta/muse-glimmer-30b / easy,full,10,8,6,5,3,1,1
+model_difficulty,meta/muse-glimmer-30b / easy,outside,8,7,5,5,2,0,1
+model_difficulty,meta/muse-glimmer-30b / easy,reviewed,2,1,1,0,1,1,0
+model_difficulty,meta/muse-glimmer-30b / hard,full,10,2,3,1,1,2,6
+model_difficulty,meta/muse-glimmer-30b / hard,outside,6,1,1,0,1,1,4
+model_difficulty,meta/muse-glimmer-30b / hard,reviewed,4,1,2,1,0,1,2
+model_difficulty,meta/muse-glimmer-30b / medium,full,10,4,2,0,4,2,4
+model_difficulty,meta/muse-glimmer-30b / medium,outside,6,2,2,0,2,2,2
+model_difficulty,meta/muse-glimmer-30b / medium,reviewed,4,2,0,0,2,0,2
+model_difficulty,mistralai/mistral-large-4-1t-a52b / easy,full,10,10,10,10,0,0,0
+model_difficulty,mistralai/mistral-large-4-1t-a52b / easy,outside,6,6,6,6,0,0,0
+model_difficulty,mistralai/mistral-large-4-1t-a52b / easy,reviewed,4,4,4,4,0,0,0
+model_difficulty,mistralai/mistral-large-4-1t-a52b / hard,full,10,6,6,5,1,1,3
+model_difficulty,mistralai/mistral-large-4-1t-a52b / hard,outside,4,3,2,2,1,0,1
+model_difficulty,mistralai/mistral-large-4-1t-a52b / hard,reviewed,6,3,4,3,0,1,2
+model_difficulty,mistralai/mistral-large-4-1t-a52b / medium,full,10,10,10,10,0,0,0
+model_difficulty,mistralai/mistral-large-4-1t-a52b / medium,outside,5,5,5,5,0,0,0
+model_difficulty,mistralai/mistral-large-4-1t-a52b / medium,reviewed,5,5,5,5,0,0,0
+model_difficulty,nvidia/nemotron-3.5-super-vl-120b-a12b / easy,full,10,10,10,10,0,0,0
+model_difficulty,nvidia/nemotron-3.5-super-vl-120b-a12b / easy,outside,6,6,6,6,0,0,0
+model_difficulty,nvidia/nemotron-3.5-super-vl-120b-a12b / easy,reviewed,4,4,4,4,0,0,0
+model_difficulty,nvidia/nemotron-3.5-super-vl-120b-a12b / hard,full,10,0,1,0,0,1,9
+model_difficulty,nvidia/nemotron-3.5-super-vl-120b-a12b / hard,outside,4,0,1,0,0,1,3
+model_difficulty,nvidia/nemotron-3.5-super-vl-120b-a12b / hard,reviewed,6,0,0,0,0,0,6
+model_difficulty,nvidia/nemotron-3.5-super-vl-120b-a12b / medium,full,10,7,5,4,3,1,2
+model_difficulty,nvidia/nemotron-3.5-super-vl-120b-a12b / medium,outside,5,3,3,2,1,1,1
+model_difficulty,nvidia/nemotron-3.5-super-vl-120b-a12b / medium,reviewed,5,4,2,2,2,0,1

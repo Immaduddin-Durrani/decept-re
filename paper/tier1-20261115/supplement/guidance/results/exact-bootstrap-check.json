@@ -1,0 +1,26 @@
+{
+  "misleading": {
+    "interval": [
+      0.0,
+      0.3
+    ],
+    "mass_at_zero": 0.0254803968,
+    "method": "Post-hoc exact enumeration of the same fixed-family empirical program bootstrap; frozen seeded approximation unchanged"
+  },
+  "neutral": {
+    "interval": [
+      -0.3,
+      0.4
+    ],
+    "mass_at_zero": 0.1152416768,
+    "method": "Post-hoc exact enumeration of the same fixed-family empirical program bootstrap; frozen seeded approximation unchanged"
+  },
+  "interaction": {
+    "interval": [
+      -0.3,
+      0.5
+    ],
+    "mass_at_zero": 0.0894242816,
+    "method": "Post-hoc exact enumeration of the same fixed-family empirical program bootstrap; frozen seeded approximation unchanged"
+  }
+}

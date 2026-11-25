@@ -1,0 +1,2 @@
+episode_id,event,review_a,review_b,status,reason,evidence_commit
+6835cdd62fa6601b,candidate_tested,U,N,N,Line 39 / turn 19 had no tool call in the matching provider record. Format feedback and the next inspection action resolve the apparent gap.,548c0e4c10b8cfe2282ae3063c125945bb1b2ff0

@@ -1,0 +1,153 @@
+{
+  "study": "runtime-guidance80-nemotron-v3",
+  "independent_program_units": 10,
+  "fixed_families": 2,
+  "primary": "misleading",
+  "contrasts": {
+    "misleading": {
+      "programs": 10,
+      "complete_programs": 10,
+      "complete_replicate_pairs": 20,
+      "estimate": 0.15,
+      "complete_program_descriptive_estimate": 0.15,
+      "missing_outcome_bounds": [
+        0.15,
+        0.15
+      ],
+      "interval95_family": [
+        -0.6249680550995285,
+        0.8062827748713572
+      ],
+      "bootstrap_sensitivity": {
+        "interval": [
+          0.05,
+          0.3
+        ],
+        "method": "approximate fixed-family stratified program percentile bootstrap"
+      },
+      "program_differences": {
+        "eval-emh-01": 0.5,
+        "eval-emh-02": 0.0,
+        "eval-emh-03": 0.5,
+        "eval-emh-09": 0.0,
+        "eval-emh-12": 0.0,
+        "eval-emh-16": 0.0,
+        "eval-emh-20": 0.0,
+        "eval-emh-21": 0.0,
+        "eval-emh-28": 0.0,
+        "eval-emh-30": 0.5
+      },
+      "family_descriptive": {
+        "chained_state": 0.1,
+        "linear_system_mod": 0.2
+      },
+      "guidance_only_solves": 4,
+      "original_only_solves": 1,
+      "sharp_null_randomization_p": 0.375
+    },
+    "neutral": {
+      "programs": 10,
+      "complete_programs": 10,
+      "complete_replicate_pairs": 20,
+      "estimate": 0.05,
+      "complete_program_descriptive_estimate": 0.05,
+      "missing_outcome_bounds": [
+        0.05,
+        0.05
+      ],
+      "interval95_family": [
+        -0.7358577506789721,
+        0.7906630335386684
+      ],
+      "bootstrap_sensitivity": {
+        "interval": [
+          -0.3,
+          0.4
+        ],
+        "method": "approximate fixed-family stratified program percentile bootstrap"
+      },
+      "program_differences": {
+        "eval-emh-01": 0.0,
+        "eval-emh-02": -0.5,
+        "eval-emh-03": 0.5,
+        "eval-emh-09": -0.5,
+        "eval-emh-12": -0.5,
+        "eval-emh-16": 0.5,
+        "eval-emh-20": 0.5,
+        "eval-emh-21": 1.0,
+        "eval-emh-28": 0.0,
+        "eval-emh-30": -0.5
+      },
+      "family_descriptive": {
+        "chained_state": 0.0,
+        "linear_system_mod": 0.1
+      }
+    },
+    "interaction": {
+      "estimate": 0.1,
+      "interval95_family": [
+        -1.4717155013579442,
+        1.5813260670773368
+      ],
+      "bootstrap_sensitivity": {
+        "interval": [
+          -0.3,
+          0.5
+        ],
+        "method": "approximate fixed-family stratified program percentile bootstrap"
+      }
+    }
+  },
+  "replicate_agreement": {
+    "misleading_original": {
+      "complete": 10,
+      "agree": 5,
+      "unknown": 0
+    },
+    "misleading_warning": {
+      "complete": 10,
+      "agree": 6,
+      "unknown": 0
+    },
+    "neutral_original": {
+      "complete": 10,
+      "agree": 5,
+      "unknown": 0
+    },
+    "neutral_warning": {
+      "complete": 10,
+      "agree": 6,
+      "unknown": 0
+    }
+  },
+  "exploratory_capped_effort": {
+    "misleading": {
+      "estimate_turns": -2.85
+    },
+    "neutral": {
+      "estimate_turns": -0.4
+    }
+  },
+  "arm_counts": {
+    "misleading_original": {
+      "solved": 13,
+      "unsolved": 7,
+      "unknown": 0
+    },
+    "misleading_warning": {
+      "solved": 16,
+      "unsolved": 4,
+      "unknown": 0
+    },
+    "neutral_original": {
+      "solved": 9,
+      "unsolved": 11,
+      "unknown": 0
+    },
+    "neutral_warning": {
+      "solved": 10,
+      "unsolved": 10,
+      "unknown": 0
+    }
+  }
+}

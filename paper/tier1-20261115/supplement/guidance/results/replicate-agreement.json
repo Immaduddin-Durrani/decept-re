@@ -1,0 +1,22 @@
+{
+  "misleading_original": {
+    "complete": 10,
+    "agree": 5,
+    "unknown": 0
+  },
+  "misleading_warning": {
+    "complete": 10,
+    "agree": 6,
+    "unknown": 0
+  },
+  "neutral_original": {
+    "complete": 10,
+    "agree": 5,
+    "unknown": 0
+  },
+  "neutral_warning": {
+    "complete": 10,
+    "agree": 6,
+    "unknown": 0
+  }
+}

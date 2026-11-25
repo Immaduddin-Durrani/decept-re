@@ -1,0 +1,20 @@
+{
+  "episodes": 29,
+  "continued_investigating": {
+    "Y": 29
+  },
+  "later_submission_status": {
+    "different_candidate": 14,
+    "no_recorded_submission": 15
+  },
+  "first_later_outcome": {
+    "accepted": 14,
+    "none": 15
+  },
+  "episodes_with_later_acceptance": 14,
+  "known_turn_differences": 14,
+  "submission_present_timing_unknown": 0,
+  "turn_difference_min": 3,
+  "turn_difference_median": 7.0,
+  "turn_difference_max": 18
+}

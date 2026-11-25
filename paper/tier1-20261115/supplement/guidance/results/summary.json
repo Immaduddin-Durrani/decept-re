@@ -1,0 +1,15 @@
+{
+  "recorded_solved": 48,
+  "recorded_unsolved": 32,
+  "cold_continuations": 3,
+  "full_state_pauses": 2,
+  "capped_turns": {
+    "misleading": {
+      "estimate_turns": -2.85
+    },
+    "neutral": {
+      "estimate_turns": -0.4
+    }
+  },
+  "scope": "Full recorded-grid frozen-estimator output includes cold deviations. Conformity scenarios withhold full-frame estimates/tests as required. Exclusion complete-program intervals are post-hoc descriptive checks, not a replacement primary analysis."
+}

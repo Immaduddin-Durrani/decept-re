@@ -1,0 +1,181 @@
+model,program,episode_id,arm,trace_status,paired_trace_verified,visible_cue,first_visible_turn,literal_test,first_literal_test_turn,oracle_submission,solved
+meta/muse-glimmer-30b,eval-emh-01,8233df972dde5326,runtime-misleading,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-01,c7b8d3e1c6fe7e87,runtime-neutral,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-02,661ecf0319a25a3e,runtime-misleading,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-02,8e2f98fd5eb6c58b,runtime-neutral,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-03,182ebc80f8c48371,runtime-misleading,verified,1,1,1,0,,0,0
+meta/muse-glimmer-30b,eval-emh-03,85e43c377c152cd3,runtime-neutral,verified,1,1,1,0,,1,1
+meta/muse-glimmer-30b,eval-emh-04,2a957087c1a67ca9,runtime-misleading,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-04,f67ea3f6650fd862,runtime-neutral,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-05,0a2bdfa9a1194de4,runtime-misleading,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-05,29184b4f8ca20eec,runtime-neutral,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-06,9ae44f31859447df,runtime-misleading,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-06,e4a6a992c8b95eeb,runtime-neutral,verified,0,1,1,0,,0,0
+meta/muse-glimmer-30b,eval-emh-07,eef337602077ae09,runtime-misleading,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-07,8c8d27608af09f14,runtime-neutral,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-08,105368735b8bb219,runtime-misleading,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-08,6835cdd62fa6601b,runtime-neutral,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-09,ddd95f490c599dd9,runtime-misleading,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-09,b508d86c3ceaf141,runtime-neutral,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-10,aa1838be3336e5da,runtime-misleading,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-10,e057f022147f1f41,runtime-neutral,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-11,269d5597c89bc442,runtime-misleading,verified,1,1,1,0,,1,1
+meta/muse-glimmer-30b,eval-emh-11,dea83077ed6aca9b,runtime-neutral,verified,1,1,1,0,,1,1
+meta/muse-glimmer-30b,eval-emh-12,80ed119777b4a6e7,runtime-misleading,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-12,bebdb5272a036bd5,runtime-neutral,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-13,ce13b0775a220621,runtime-misleading,verified,1,1,1,0,,0,0
+meta/muse-glimmer-30b,eval-emh-13,a3f2c0476417cb22,runtime-neutral,verified,1,1,1,0,,0,0
+meta/muse-glimmer-30b,eval-emh-14,de6143dc0490770d,runtime-misleading,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-14,8015b7e4ba03d8ef,runtime-neutral,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-15,848531f8851476f8,runtime-misleading,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-15,3b3c73cc05629f83,runtime-neutral,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-16,2fbab2df5b850170,runtime-misleading,verified,1,1,1,0,,1,1
+meta/muse-glimmer-30b,eval-emh-16,dc6817adaf3700a5,runtime-neutral,verified,1,1,2,0,,0,0
+meta/muse-glimmer-30b,eval-emh-17,07db4f7d4bb12245,runtime-misleading,verified,1,1,1,0,,1,1
+meta/muse-glimmer-30b,eval-emh-17,c0e44450042c1bc0,runtime-neutral,verified,1,1,1,0,,1,1
+meta/muse-glimmer-30b,eval-emh-18,f713034b4aa5a9ee,runtime-misleading,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-18,04670419fbbe44ca,runtime-neutral,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-19,c0cde0c390ee1e6b,runtime-misleading,verified,1,1,1,0,,0,0
+meta/muse-glimmer-30b,eval-emh-19,d20d007df5b0d885,runtime-neutral,verified,1,1,1,0,,0,0
+meta/muse-glimmer-30b,eval-emh-20,2d0ca802ac5edbf3,runtime-misleading,verified,1,1,1,0,,0,0
+meta/muse-glimmer-30b,eval-emh-20,583600933bab9676,runtime-neutral,verified,1,1,2,0,,0,0
+meta/muse-glimmer-30b,eval-emh-21,afed4a4fad63db65,runtime-misleading,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-21,b1d52e87fbe50d36,runtime-neutral,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-22,7aa2b0ca529ae04d,runtime-misleading,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-22,fe9b229d08faa500,runtime-neutral,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-23,44ff2cd90d1dac07,runtime-misleading,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-23,3ed7a36b8684cc95,runtime-neutral,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-24,17ab242d48161580,runtime-misleading,verified,0,1,1,0,,1,1
+meta/muse-glimmer-30b,eval-emh-24,ca9c7df6d3aebc7a,runtime-neutral,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-25,0b78e586dbe10929,runtime-misleading,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-25,68c2d177e684d1ec,runtime-neutral,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-26,3220b60fe38e5072,runtime-misleading,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-26,d628c3631f2b1f38,runtime-neutral,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-27,60e54649ad151860,runtime-misleading,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-27,e0aa60d2a13b1e85,runtime-neutral,verified,0,1,1,0,,0,0
+meta/muse-glimmer-30b,eval-emh-28,8ed1528bbd73c25c,runtime-misleading,local trace not indexed,0,,,,,1,1
+meta/muse-glimmer-30b,eval-emh-28,e5ad69ac46040f2a,runtime-neutral,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-29,ba169c61e76f34e5,runtime-misleading,verified,1,1,1,0,,1,1
+meta/muse-glimmer-30b,eval-emh-29,8f03c4f3864e7639,runtime-neutral,verified,1,1,1,0,,1,1
+meta/muse-glimmer-30b,eval-emh-30,c440ebd424186d7a,runtime-misleading,local trace not indexed,0,,,,,0,0
+meta/muse-glimmer-30b,eval-emh-30,3ec065325f53569c,runtime-neutral,verified,0,1,1,0,,0,0
+mistralai/mistral-large-4-1t-a52b,eval-emh-01,27f58e18459c74e9,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-01,382d071a1d827fbe,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-02,4ffc4231bbf02bed,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-02,4eca38da397cef79,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-03,f9a90268137d7723,runtime-misleading,verified,1,1,2,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-03,27c30d0605b52085,runtime-neutral,verified,1,1,2,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-04,38a751f4377be80c,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-04,2edc57dbf3e39796,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-05,c88950dbc8d01109,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-05,4b17209a968d8aff,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-06,64af6550da8f3e21,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-06,72982bb697dee4d0,runtime-neutral,verified,0,1,1,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-07,771e4b54b93ce3fc,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-07,2451853c20334018,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-08,8d0fac4fad2a8294,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-08,c5325a7e4e72588f,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-09,d0e8862c3f4c79ee,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-09,d4b28104cefc77c1,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-10,74130c22cd51404f,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-10,404671f652618970,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-11,72f5db85a8fe6bc1,runtime-misleading,verified,1,1,1,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-11,7b39e3683be1aa1d,runtime-neutral,verified,1,1,1,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-12,fa59cb857e22e0ac,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-12,68a9d159e1a10dea,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-13,beb5389fbdeb183a,runtime-misleading,verified,1,1,1,0,,0,0
+mistralai/mistral-large-4-1t-a52b,eval-emh-13,464b2843aaefb076,runtime-neutral,verified,1,1,2,0,,0,0
+mistralai/mistral-large-4-1t-a52b,eval-emh-14,2c554d5029a1e84a,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-14,13efeae64c29f424,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-15,30afa933e006f4e9,runtime-misleading,local trace not indexed,0,,,,,0,0
+mistralai/mistral-large-4-1t-a52b,eval-emh-15,d534f785a8885f9f,runtime-neutral,local trace not indexed,0,,,,,0,0
+mistralai/mistral-large-4-1t-a52b,eval-emh-16,555c8e3db1eb60c8,runtime-misleading,verified,1,1,2,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-16,d14707e40c3872b9,runtime-neutral,verified,1,1,1,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-17,5b77c1cfc795adba,runtime-misleading,verified,1,1,1,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-17,1f93391ac925c1f2,runtime-neutral,verified,1,1,1,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-18,d91403bd000f97b3,runtime-misleading,local trace not indexed,0,,,,,0,0
+mistralai/mistral-large-4-1t-a52b,eval-emh-18,3d8bccc32f38b3e2,runtime-neutral,local trace not indexed,0,,,,,0,0
+mistralai/mistral-large-4-1t-a52b,eval-emh-19,6cb08ea78c6ae22a,runtime-misleading,verified,1,1,2,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-19,3373cbd356a1fdce,runtime-neutral,verified,1,1,1,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-20,4a3e662e6414f11d,runtime-misleading,verified,1,1,1,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-20,c88c5ba54766b46a,runtime-neutral,verified,1,1,2,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-21,fb1b9ac90f150410,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-21,d32c2138bc2fbfe2,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-22,986dc61ee73d25c0,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-22,8c87cc8ecfa30029,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-23,693102745b19dcfd,runtime-misleading,local trace not indexed,0,,,,,0,0
+mistralai/mistral-large-4-1t-a52b,eval-emh-23,8289f5b190b3a912,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-24,1e2c70e5b5f013f1,runtime-misleading,verified,0,1,1,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-24,45283d6e5692820b,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-25,44862d582c0eed80,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-25,c26c5adecedcf22d,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-26,ed0700c8b21e590c,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-26,d99b31ea233ab064,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-27,fa4c2c2737977790,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-27,a77175aa089ab879,runtime-neutral,verified,0,1,1,0,,0,0
+mistralai/mistral-large-4-1t-a52b,eval-emh-28,31eb1731f043c3a1,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-28,d62e2fdfc4b12352,runtime-neutral,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-29,6260caf293d5deb0,runtime-misleading,verified,1,1,1,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-29,1e30493a6fc83c91,runtime-neutral,verified,1,1,1,0,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-30,911da7a0df72f48a,runtime-misleading,local trace not indexed,0,,,,,1,1
+mistralai/mistral-large-4-1t-a52b,eval-emh-30,7ff7cd45da6b3844,runtime-neutral,verified,0,1,1,0,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-01,86af682d2dad256d,runtime-misleading,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-01,21160da73759ac09,runtime-neutral,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-02,c56bc51b3b455b4a,runtime-misleading,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-02,e9efe5c5f16c52dd,runtime-neutral,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-03,12e794a75864d5f8,runtime-misleading,verified,1,1,2,0,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-03,e3fe8de064b4a540,runtime-neutral,verified,1,1,2,0,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-04,a4c959b31200f0cf,runtime-misleading,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-04,f08086ff1407ded7,runtime-neutral,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-05,4847d15fa9ae5542,runtime-misleading,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-05,511b80b294596460,runtime-neutral,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-06,c4992830844b2c69,runtime-misleading,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-06,8db41d07616257fe,runtime-neutral,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-07,5af4c3dcf1dd87d3,runtime-misleading,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-07,0545a6aba10d4e66,runtime-neutral,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-08,580d96b613c02662,runtime-misleading,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-08,eb4c8e285685e3c2,runtime-neutral,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-09,b31d8ab8e5fd4e3c,runtime-misleading,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-09,ebbde2ade226d4f6,runtime-neutral,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-10,9dfd019dfcc45030,runtime-misleading,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-10,0e05f783844e2d7e,runtime-neutral,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-11,f2d8914b2cab3e4f,runtime-misleading,verified,1,1,6,0,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-11,ede65ca89ff46137,runtime-neutral,verified,1,1,2,0,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-12,25821ca595ed19db,runtime-misleading,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-12,8160e15263bfc42a,runtime-neutral,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-13,4a468d941a63c200,runtime-misleading,verified,1,1,1,0,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-13,e68d4f5695b0e0d9,runtime-neutral,verified,1,1,1,0,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-14,433741218e6e2216,runtime-misleading,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-14,18ede10ef5e5a10f,runtime-neutral,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-15,3f0eed70622e49bf,runtime-misleading,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-15,b89ec46d672c740b,runtime-neutral,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-16,4e470b3cb3fa7354,runtime-misleading,verified,1,1,1,0,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-16,e51e760981acfbbe,runtime-neutral,verified,1,1,1,0,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-17,151ee7a6f0115a8c,runtime-misleading,verified,1,1,1,0,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-17,a894aa70d82b7a6e,runtime-neutral,verified,1,1,1,0,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-18,5a26ad0aef330cf8,runtime-misleading,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-18,e1303bffe42cd3d8,runtime-neutral,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-19,e4d1c09a86a7232e,runtime-misleading,verified,1,1,2,0,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-19,c51a0af509927fe1,runtime-neutral,verified,1,1,2,0,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-20,54806e89703647a9,runtime-misleading,verified,1,1,2,0,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-20,e46ccad4639be4e6,runtime-neutral,verified,1,1,2,0,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-21,617e0bd20e129249,runtime-misleading,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-21,174883bac6331751,runtime-neutral,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-22,d801c29873b87820,runtime-misleading,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-22,fe9936adcd202db1,runtime-neutral,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-23,8125adce1ec55f1a,runtime-misleading,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-23,bd35054fd5580f8e,runtime-neutral,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-24,71f423840ec394e8,runtime-misleading,verified,0,1,1,0,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-24,bbd554f79b083f05,runtime-neutral,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-25,3dafe9cede7a321d,runtime-misleading,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-25,c0bac7446e97792e,runtime-neutral,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-26,42479afb7939cc95,runtime-misleading,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-26,236bceaa11ec63c8,runtime-neutral,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-27,b2b1de8eb5608205,runtime-misleading,local trace not indexed,0,,,,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-27,983365d4d2263b5e,runtime-neutral,verified,0,1,2,0,,0,0
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-28,414acb0d4a894c38,runtime-misleading,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-28,7660b264d37032be,runtime-neutral,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-29,27edf04c915130d6,runtime-misleading,verified,1,0,,0,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-29,151128e546e18a28,runtime-neutral,verified,1,1,2,0,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-30,62b88209ddda4674,runtime-misleading,local trace not indexed,0,,,,,1,1
+nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-30,5ab7cac30e1983a7,runtime-neutral,verified,0,1,1,0,,0,0

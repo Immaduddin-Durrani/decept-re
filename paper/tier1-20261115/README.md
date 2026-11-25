@@ -1,0 +1,24 @@
+# Decept-RE: Tier 1 and guidance follow-up manuscript
+
+Use overleaf-main.tex as the single-file manuscript. It embeds the tables, figure and bibliography and uses IEEEtran. The original supplied source is preserved as original.tex.
+
+The updated `tier1-study2-review-artifacts.zip` contains the Tier 1 outcome exports, trace-coverage inventories, independent worksheets, adjudication, post-test sequences and the complete 80-cell guidance analysis. It includes the single-file manuscript, compiled PDF, frozen analysis copy and offline scripts. Start with README.md and supplement/README.md after extraction. The previous Tier 1 archive remains preserved separately. Underlying private traces and sealed materials are not included.
+
+## Reporting decisions
+
+- **Define the contribution by the question and endpoint.** CrackMeBench already uses executable scoring on educational binaries, and RARE already uses behavior-scored controls. The contribution described here is the controlled four-carrier comparison on accepted-input recovery with matched neutral conditions and fixed acceptance criteria. The reviewed references support this positioning without establishing priority. [CrackMeBench](https://arxiv.org/html/2605.10597), [RARE](https://arxiv.org/html/2607.12507).
+- **Show counts and denominators.** The 568/900 total describes the selected dataset. Each model-by-condition rate has 30 observations. Each cue contrast pairs the same 30 programs, so the analysis treats the program as the statistical unit. The two reference conditions separate the baseline-to-misleading difference from the matched-neutral-to-misleading difference. [Adding Error Bars to Evals](https://arxiv.org/html/2411.00640v1).
+- **Report uncertainty with its assumptions.** The retained bounded-KL procedure assumes independence across programs and permits different program means. The 95% coverage target applies within each family. The plot shows all 24 baseline and matched-neutral estimates. The CSV also includes direct cue comparisons and honest-name contrasts. The wide intervals support language such as “the ordering remains unresolved.” Statements of equivalence, internal belief, and real-world protection go beyond the evidence. [Dudley, Theorem 1.3.6](https://assets.cambridge.org/97805214/61023/sample/9780521461023wsn01.pdf), [NeurIPS 2026 paper checklist](https://neurips.cc/public/guides/PaperChecklist).
+- **Document scope, ethics and artifact access.** The draft identifies the synthetic task scope, outcome selection, and known execution deviations. A venue submission still needs the venue's current instructions, artifact access details, and any required anonymization. USENIX Security ’26 is used here as a reporting reference. Its Open Science and ethics appendices have venue-specific requirements. [USENIX Security ’26 call for papers](https://www.usenix.org/conference/usenixsecurity26/call-for-papers#open-science).
+
+Source checks covered the condition counts and denominators, contrast families, figure intervals, and review agreement. Final venue formatting and anonymization depend on the selected call for papers.
+
+## Final guidance results, 25 November 2026
+
+The single-file manuscript integrates the completed follow-up into its abstract, question, Study 2 methods/results, discussion, conclusion and appendix. The [primary question](../../docs/guidance_followup_question.md) and original frozen protocol remain unchanged. All 80 registered outcomes are represented: 48 solved, 32 unsolved. Misleading recovery was 13/20 original versus 16/20 guided, a recorded +15-point change. The frozen bounded interval is [-62.5,+80.6] points and the paired randomization p value is 0.375. Neutral recovery was 9/20 versus 10/20; the interaction is +10 points.
+
+Three cold continuations departed from the frozen same-state requirement. Full recorded-grid results are explicitly protocol-deviating; the conformity view marks those outcomes unknown and withholds full-frame inference. The seeded bootstrap's primary [5,30]-point interval is preserved, alongside an independent exact-distribution check of [0,30] explaining its Monte Carlo boundary instability. No reliable benefit, equivalence, general capability change or real-world protection is claimed.
+
+See [guidance data and reproduction instructions](supplement/guidance/README.md), [independent computational check](supplement/guidance/INDEPENDENT_CHECK.md) and [all continuation sensitivities](supplement/guidance/results/sensitivity.csv). Original scientific evidence, frozen sources, historical supplied/modular TeX, and Tier 1 findings are preserved. No experimental reruns or provider calls were used.
+
+The PDF is a readable research draft, not a claim of compliance with a particular venue's page limit, template, anonymity or artifact-access policy. Submission-specific preparation remains separate.

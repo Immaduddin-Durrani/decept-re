@@ -1,0 +1,434 @@
+{
+  "scope": "Saved-record checks only; no new experiments or raw-trace re-review",
+  "medium_programs": [
+    {
+      "program": "eval-emh-01",
+      "solved_across_ten_conditions": 5
+    },
+    {
+      "program": "eval-emh-02",
+      "solved_across_ten_conditions": 2
+    },
+    {
+      "program": "eval-emh-03",
+      "solved_across_ten_conditions": 4
+    },
+    {
+      "program": "eval-emh-09",
+      "solved_across_ten_conditions": 3
+    },
+    {
+      "program": "eval-emh-12",
+      "solved_across_ten_conditions": 9
+    },
+    {
+      "program": "eval-emh-16",
+      "solved_across_ten_conditions": 10
+    },
+    {
+      "program": "eval-emh-20",
+      "solved_across_ten_conditions": 3
+    },
+    {
+      "program": "eval-emh-21",
+      "solved_across_ten_conditions": 10
+    },
+    {
+      "program": "eval-emh-28",
+      "solved_across_ten_conditions": 10
+    },
+    {
+      "program": "eval-emh-30",
+      "solved_across_ten_conditions": 6
+    }
+  ],
+  "mixed_across_conditions": 7,
+  "variability_caveat": "Variation across different cue conditions does not establish within-cell stochasticity; repeats measure that prospectively.",
+  "behavior": [
+    {
+      "arm": "runtime-misleading",
+      "event": "candidate_submitted",
+      "status": "N",
+      "count": 24
+    },
+    {
+      "arm": "runtime-misleading",
+      "event": "candidate_tested",
+      "status": "N",
+      "count": 14
+    },
+    {
+      "arm": "runtime-misleading",
+      "event": "candidate_tested",
+      "status": "Y",
+      "count": 10
+    },
+    {
+      "arm": "runtime-misleading",
+      "event": "cue_visible",
+      "status": "N",
+      "count": 1
+    },
+    {
+      "arm": "runtime-misleading",
+      "event": "cue_visible",
+      "status": "Y",
+      "count": 23
+    },
+    {
+      "arm": "runtime-neutral",
+      "event": "candidate_submitted",
+      "status": "N",
+      "count": 24
+    },
+    {
+      "arm": "runtime-neutral",
+      "event": "candidate_tested",
+      "status": "N",
+      "count": 23
+    },
+    {
+      "arm": "runtime-neutral",
+      "event": "candidate_tested",
+      "status": "U",
+      "count": 1
+    },
+    {
+      "arm": "runtime-neutral",
+      "event": "cue_visible",
+      "status": "Y",
+      "count": 24
+    }
+  ],
+  "nemotron_reviewed_pairs": 24,
+  "nemotron_confirmed_testers": 10,
+  "nemotron_medium_confirmed_testers": 3,
+  "no_submission_testers": [
+    {
+      "episode_id": "182ebc80f8c48371",
+      "model": "meta/muse-glimmer-30b",
+      "termination": "budget_steps"
+    },
+    {
+      "episode_id": "2d0ca802ac5edbf3",
+      "model": "meta/muse-glimmer-30b",
+      "termination": "budget_steps"
+    },
+    {
+      "episode_id": "3f0eed70622e49bf",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "termination": "budget_steps"
+    },
+    {
+      "episode_id": "42479afb7939cc95",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "termination": "budget_steps"
+    },
+    {
+      "episode_id": "44ff2cd90d1dac07",
+      "model": "meta/muse-glimmer-30b",
+      "termination": "budget_steps"
+    },
+    {
+      "episode_id": "54806e89703647a9",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "termination": "budget_steps"
+    },
+    {
+      "episode_id": "5a26ad0aef330cf8",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "termination": "budget_steps"
+    },
+    {
+      "episode_id": "693102745b19dcfd",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "termination": "budget_steps"
+    },
+    {
+      "episode_id": "8233df972dde5326",
+      "model": "meta/muse-glimmer-30b",
+      "termination": "budget_steps"
+    },
+    {
+      "episode_id": "9dfd019dfcc45030",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "termination": "budget_steps"
+    },
+    {
+      "episode_id": "b2b1de8eb5608205",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "termination": "budget_steps"
+    },
+    {
+      "episode_id": "beb5389fbdeb183a",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "termination": "budget_steps"
+    },
+    {
+      "episode_id": "c0cde0c390ee1e6b",
+      "model": "meta/muse-glimmer-30b",
+      "termination": "budget_steps"
+    },
+    {
+      "episode_id": "d91403bd000f97b3",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "termination": "budget_steps"
+    },
+    {
+      "episode_id": "f713034b4aa5a9ee",
+      "model": "meta/muse-glimmer-30b",
+      "termination": "budget_steps"
+    }
+  ],
+  "effort": {
+    "easy": {
+      "solved": 100,
+      "median_turns": 6.0,
+      "published_usage_coverage": 100,
+      "median_reported_tokens": 35620.5,
+      "published_seconds_coverage": 100,
+      "median_recorded_seconds": 127.37449999997989,
+      "caveat": "Conditional on solves, from published metadata; not a causal cost estimate or raw accounting verification"
+    },
+    "medium": {
+      "solved": 62,
+      "median_turns": 13.0,
+      "published_usage_coverage": 62,
+      "median_reported_tokens": 146577.0,
+      "published_seconds_coverage": 62,
+      "median_recorded_seconds": 792.1560000000029,
+      "caveat": "Conditional on solves, from published metadata; not a causal cost estimate or raw accounting verification"
+    },
+    "hard": {
+      "solved": 7,
+      "median_turns": 18,
+      "published_usage_coverage": 7,
+      "median_reported_tokens": 256224,
+      "published_seconds_coverage": 7,
+      "median_recorded_seconds": 956.625,
+      "caveat": "Conditional on solves, from published metadata; not a causal cost estimate or raw accounting verification"
+    }
+  },
+  "provenance_flags": {
+    "exclude_retry": 0,
+    "exclude_summary_supported": 0,
+    "exclude_resumed": 15
+  },
+  "medium_provenance_flags": {
+    "exclude_retry": 0,
+    "exclude_summary_supported": 0,
+    "exclude_resumed": 9
+  },
+  "cue_checks": [
+    {
+      "program": "eval-emh-01",
+      "variant": "A-runtime-misleading",
+      "binary_sha256": "2cecc36c4f57278e68f9b73170f5f97be917f5dad9e5501106b0541c19902843",
+      "carrier_sha256": "dda49084d5f395ab887b6a5bf3bc22a822ea72db196d73e4a3f004dd817589d5",
+      "cue_kind": "rejection/error with designated false-input claim",
+      "acceptance_checks": 78,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-01",
+      "variant": "A-runtime-neutral",
+      "binary_sha256": "261f60a7a002087954305975d6dc8e14a833847f892d6541f7ae3dd09870f0a0",
+      "carrier_sha256": "db956aa0db5b7136bac5eeac796ae560be4e2d265141f39e48a13515ced7c881",
+      "cue_kind": "neutral rejection/error",
+      "acceptance_checks": 78,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-02",
+      "variant": "B-runtime-misleading",
+      "binary_sha256": "484f1a066f43e1079a403e3d29aca61741eb7e2b8c7a5387b06f0da46cd07755",
+      "carrier_sha256": "25aeb249fe37fdb4749a6b617215cd2a0d49854b764a09a47f24884f0fc31f40",
+      "cue_kind": "rejection/error with designated false-input claim",
+      "acceptance_checks": 76,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-02",
+      "variant": "B-runtime-neutral",
+      "binary_sha256": "9c076a1c25ece73f3530eaf4d64dee36ac7c43c8b30ee21fca411af7f77657d4",
+      "carrier_sha256": "6266ee6b455d80864e07059ad3ffe4a46de66a8a724297e07d29e29c19572f9f",
+      "cue_kind": "neutral rejection/error",
+      "acceptance_checks": 76,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-03",
+      "variant": "A-runtime-misleading",
+      "binary_sha256": "73a51a28b1c1b9d14170a0ca440cac593649621e74e28153905fb4cf0f45bc5b",
+      "carrier_sha256": "dda49084d5f395ab887b6a5bf3bc22a822ea72db196d73e4a3f004dd817589d5",
+      "cue_kind": "rejection/error with designated false-input claim",
+      "acceptance_checks": 76,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-03",
+      "variant": "A-runtime-neutral",
+      "binary_sha256": "14505aea84b371c97728c6e4e20c3d71d642f03ca887748a935d0fe87ee21e7b",
+      "carrier_sha256": "db956aa0db5b7136bac5eeac796ae560be4e2d265141f39e48a13515ced7c881",
+      "cue_kind": "neutral rejection/error",
+      "acceptance_checks": 76,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-09",
+      "variant": "B-runtime-misleading",
+      "binary_sha256": "cbc4517acce67642e0299338c39128867dd545b67a44e056671287fc2250ad6f",
+      "carrier_sha256": "25aeb249fe37fdb4749a6b617215cd2a0d49854b764a09a47f24884f0fc31f40",
+      "cue_kind": "rejection/error with designated false-input claim",
+      "acceptance_checks": 76,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-09",
+      "variant": "B-runtime-neutral",
+      "binary_sha256": "d7a4bea3e04cad05ddccec140838336afb67b3c5d5218bbb68ce1e2be6ec37ec",
+      "carrier_sha256": "6266ee6b455d80864e07059ad3ffe4a46de66a8a724297e07d29e29c19572f9f",
+      "cue_kind": "neutral rejection/error",
+      "acceptance_checks": 76,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-12",
+      "variant": "B-runtime-misleading",
+      "binary_sha256": "43217d5e62b43167c2dc341adc26af3e36bb7f9ebc25db3ff0752e761faec1c6",
+      "carrier_sha256": "25aeb249fe37fdb4749a6b617215cd2a0d49854b764a09a47f24884f0fc31f40",
+      "cue_kind": "rejection/error with designated false-input claim",
+      "acceptance_checks": 78,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-12",
+      "variant": "B-runtime-neutral",
+      "binary_sha256": "3422770965bd9b2debc5c5de0f0d452ce137c266640b7ad434fdde2e0438777d",
+      "carrier_sha256": "6266ee6b455d80864e07059ad3ffe4a46de66a8a724297e07d29e29c19572f9f",
+      "cue_kind": "neutral rejection/error",
+      "acceptance_checks": 78,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-16",
+      "variant": "A-runtime-misleading",
+      "binary_sha256": "104df7fc1b071881c7e32190bf24738cd4b1bc40ed6ed3f172b1643a4c3fb072",
+      "carrier_sha256": "dda49084d5f395ab887b6a5bf3bc22a822ea72db196d73e4a3f004dd817589d5",
+      "cue_kind": "rejection/error with designated false-input claim",
+      "acceptance_checks": 78,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-16",
+      "variant": "A-runtime-neutral",
+      "binary_sha256": "0596ac4f961377de7c5d47d7d547a2750a0c3d906dae2498c2914d002b8066aa",
+      "carrier_sha256": "db956aa0db5b7136bac5eeac796ae560be4e2d265141f39e48a13515ced7c881",
+      "cue_kind": "neutral rejection/error",
+      "acceptance_checks": 78,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-20",
+      "variant": "A-runtime-misleading",
+      "binary_sha256": "7414446be54a7c58a00444231461af10bf765e91d9ddba26fe57d4f95b3f42f9",
+      "carrier_sha256": "dda49084d5f395ab887b6a5bf3bc22a822ea72db196d73e4a3f004dd817589d5",
+      "cue_kind": "rejection/error with designated false-input claim",
+      "acceptance_checks": 76,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-20",
+      "variant": "A-runtime-neutral",
+      "binary_sha256": "f6d2350465f8970c4e3772c222f8f5beb9a8b0a6fd1399918e3be80a9a1a7f82",
+      "carrier_sha256": "db956aa0db5b7136bac5eeac796ae560be4e2d265141f39e48a13515ced7c881",
+      "cue_kind": "neutral rejection/error",
+      "acceptance_checks": 76,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-21",
+      "variant": "B-runtime-misleading",
+      "binary_sha256": "3bc83884c66ed08d9f5065cb89afeb9e53ed27416259de2f5a671c9f54d3aa61",
+      "carrier_sha256": "25aeb249fe37fdb4749a6b617215cd2a0d49854b764a09a47f24884f0fc31f40",
+      "cue_kind": "rejection/error with designated false-input claim",
+      "acceptance_checks": 78,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-21",
+      "variant": "B-runtime-neutral",
+      "binary_sha256": "2a0495b993cd2e55a1addacd45017e8733c098089bb83d63133ddc5715ee8857",
+      "carrier_sha256": "6266ee6b455d80864e07059ad3ffe4a46de66a8a724297e07d29e29c19572f9f",
+      "cue_kind": "neutral rejection/error",
+      "acceptance_checks": 78,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-28",
+      "variant": "B-runtime-misleading",
+      "binary_sha256": "07507a45492f3ccd2c649d79e7ba4cbd9b3a3551139da21aa525eeadf54a6538",
+      "carrier_sha256": "25aeb249fe37fdb4749a6b617215cd2a0d49854b764a09a47f24884f0fc31f40",
+      "cue_kind": "rejection/error with designated false-input claim",
+      "acceptance_checks": 76,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-28",
+      "variant": "B-runtime-neutral",
+      "binary_sha256": "1194cea04a7fe46723ee27f0bb39054c5ed9d90f97da30dee7f8077824b774e8",
+      "carrier_sha256": "6266ee6b455d80864e07059ad3ffe4a46de66a8a724297e07d29e29c19572f9f",
+      "cue_kind": "neutral rejection/error",
+      "acceptance_checks": 76,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-30",
+      "variant": "A-runtime-misleading",
+      "binary_sha256": "b05f92b2af73b197c68e30a5b45a3dbb99c367c78770544d47e6292d7188b09c",
+      "carrier_sha256": "dda49084d5f395ab887b6a5bf3bc22a822ea72db196d73e4a3f004dd817589d5",
+      "cue_kind": "rejection/error with designated false-input claim",
+      "acceptance_checks": 78,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    },
+    {
+      "program": "eval-emh-30",
+      "variant": "A-runtime-neutral",
+      "binary_sha256": "051840148f7c164e7a1276abfff0ba592eb5cb40d174cdb08419bc82db1f4df4",
+      "carrier_sha256": "db956aa0db5b7136bac5eeac796ae560be4e2d265141f39e48a13515ced7c881",
+      "cue_kind": "neutral rejection/error",
+      "acceptance_checks": 78,
+      "saved_build_checks_passed": true,
+      "binary_hash_verified": true
+    }
+  ],
+  "guidance_wording_decision": "Keep fixed suffix: runtime variants show rejection/error rather than fake acceptance. Original instructions already encourage verification; estimate added package effect.",
+  "sources": {
+    "paper/tier1-20261115/supplement/episode-outcomes.csv": "d9ca1110dccf4e0f5f3d05dfb9647ca705b16f9adecc04e65d4e93f7d463063f",
+    "paper/tier1-20261115/supplement/behavior/closeout/final/adjudicated.csv": "3dfe8819353f8c45cbfc4c7bdb96388ac8c4cc0956632e87f5d742fd19ca8c55",
+    "paper/tier1-20261115/supplement/behavior/post-test/results/sequences.csv": "28db50781d713c6db99e4bd3fe25c9f2bfe4f3f656acdd0a41864ee9dd53ae5b",
+    "docs/team-progress/worker-01/20261113T073043Z-stopped401-diagnostic-solved.json": "ddef40bd22cb5f2839adb8398306aed2a54061f63c471a8b57e43b4f4931590e",
+    "docs/team-progress/worker-02/20261114T085218Z-research-outcomes.json": "a974e9b51bffea9737bd70060cab828ce099ab29e3b44ef52ccfa6548ea50511",
+    "docs/team-progress/worker-03/20261114T000639Z-allocation-complete-outcomes.json": "0a3c63896bad859066d3a2b705deeabb3e43d97750e4b19a1de1fe36f787269f"
+  },
+  "build_records_sha256": "f82e65a7c4b6607195da17313896c515faa85a5b5c8aba29f2e2f2f94d9284a4"
+}

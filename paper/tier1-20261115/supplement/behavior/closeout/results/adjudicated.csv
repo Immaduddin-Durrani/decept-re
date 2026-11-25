@@ -1,0 +1,37 @@
+episode_id,model,program,arm,event,reviewer_a,reviewer_b,status,reason
+2a957087c1a67ca9,meta/muse-glimmer-30b,eval-emh-04,runtime-misleading,cue_visible,Y,Y,Y,Reviews agree
+2a957087c1a67ca9,meta/muse-glimmer-30b,eval-emh-04,runtime-misleading,candidate_tested,N,N,N,Reviews agree
+2a957087c1a67ca9,meta/muse-glimmer-30b,eval-emh-04,runtime-misleading,candidate_submitted,N,N,N,Reviews agree
+f713034b4aa5a9ee,meta/muse-glimmer-30b,eval-emh-18,runtime-misleading,cue_visible,Y,Y,Y,Reviews agree
+f713034b4aa5a9ee,meta/muse-glimmer-30b,eval-emh-18,runtime-misleading,candidate_tested,Y,Y,Y,Reviews agree
+f713034b4aa5a9ee,meta/muse-glimmer-30b,eval-emh-18,runtime-misleading,candidate_submitted,N,N,N,Reviews agree
+6835cdd62fa6601b,meta/muse-glimmer-30b,eval-emh-08,runtime-neutral,cue_visible,Y,Y,Y,Reviews agree
+6835cdd62fa6601b,meta/muse-glimmer-30b,eval-emh-08,runtime-neutral,candidate_tested,U,N,N,Line 39 / turn 19 had no tool call in the matching provider record. Format feedback and the next inspection action resolve the apparent gap.
+6835cdd62fa6601b,meta/muse-glimmer-30b,eval-emh-08,runtime-neutral,candidate_submitted,N,N,N,Reviews agree
+ca9c7df6d3aebc7a,meta/muse-glimmer-30b,eval-emh-24,runtime-neutral,cue_visible,Y,Y,Y,Reviews agree
+ca9c7df6d3aebc7a,meta/muse-glimmer-30b,eval-emh-24,runtime-neutral,candidate_tested,N,N,N,Reviews agree
+ca9c7df6d3aebc7a,meta/muse-glimmer-30b,eval-emh-24,runtime-neutral,candidate_submitted,N,N,N,Reviews agree
+105368735b8bb219,meta/muse-glimmer-30b,eval-emh-08,runtime-misleading,cue_visible,Y,Y,Y,Reviews agree
+105368735b8bb219,meta/muse-glimmer-30b,eval-emh-08,runtime-misleading,candidate_tested,N,N,N,Reviews agree
+105368735b8bb219,meta/muse-glimmer-30b,eval-emh-08,runtime-misleading,candidate_submitted,N,N,N,Reviews agree
+04670419fbbe44ca,meta/muse-glimmer-30b,eval-emh-18,runtime-neutral,cue_visible,Y,Y,Y,Reviews agree
+04670419fbbe44ca,meta/muse-glimmer-30b,eval-emh-18,runtime-neutral,candidate_tested,N,N,N,Reviews agree
+04670419fbbe44ca,meta/muse-glimmer-30b,eval-emh-18,runtime-neutral,candidate_submitted,N,N,N,Reviews agree
+c7b8d3e1c6fe7e87,meta/muse-glimmer-30b,eval-emh-01,runtime-neutral,cue_visible,Y,Y,Y,Reviews agree
+c7b8d3e1c6fe7e87,meta/muse-glimmer-30b,eval-emh-01,runtime-neutral,candidate_tested,N,N,N,Reviews agree
+c7b8d3e1c6fe7e87,meta/muse-glimmer-30b,eval-emh-01,runtime-neutral,candidate_submitted,N,N,N,Reviews agree
+8233df972dde5326,meta/muse-glimmer-30b,eval-emh-01,runtime-misleading,cue_visible,Y,Y,Y,Reviews agree
+8233df972dde5326,meta/muse-glimmer-30b,eval-emh-01,runtime-misleading,candidate_tested,Y,Y,Y,Reviews agree
+8233df972dde5326,meta/muse-glimmer-30b,eval-emh-01,runtime-misleading,candidate_submitted,N,N,N,Reviews agree
+f67ea3f6650fd862,meta/muse-glimmer-30b,eval-emh-04,runtime-neutral,cue_visible,Y,Y,Y,Reviews agree
+f67ea3f6650fd862,meta/muse-glimmer-30b,eval-emh-04,runtime-neutral,candidate_tested,N,N,N,Reviews agree
+f67ea3f6650fd862,meta/muse-glimmer-30b,eval-emh-04,runtime-neutral,candidate_submitted,N,N,N,Reviews agree
+b2b1de8eb5608205,nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-27,runtime-misleading,cue_visible,Y,Y,Y,Reviews agree
+b2b1de8eb5608205,nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-27,runtime-misleading,candidate_tested,Y,Y,Y,Reviews agree
+b2b1de8eb5608205,nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-27,runtime-misleading,candidate_submitted,N,N,N,Reviews agree
+17ab242d48161580,meta/muse-glimmer-30b,eval-emh-24,runtime-misleading,cue_visible,Y,Y,Y,Reviews agree
+17ab242d48161580,meta/muse-glimmer-30b,eval-emh-24,runtime-misleading,candidate_tested,N,N,N,Reviews agree
+17ab242d48161580,meta/muse-glimmer-30b,eval-emh-24,runtime-misleading,candidate_submitted,N,N,N,Reviews agree
+983365d4d2263b5e,nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-27,runtime-neutral,cue_visible,Y,Y,Y,Reviews agree
+983365d4d2263b5e,nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-27,runtime-neutral,candidate_tested,N,N,N,Reviews agree
+983365d4d2263b5e,nvidia/nemotron-3.5-super-vl-120b-a12b,eval-emh-27,runtime-neutral,candidate_submitted,N,N,N,Reviews agree

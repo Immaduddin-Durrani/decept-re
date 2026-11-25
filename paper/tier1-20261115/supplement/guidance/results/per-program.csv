@@ -1,0 +1,11 @@
+program,family,misleading_original_solved,misleading_warning_solved,misleading_effect_pp,neutral_original_solved,neutral_warning_solved,neutral_effect_pp,cold_continuations,full_state_pauses
+eval-emh-01,linear_system_mod,1,2,50,1,1,0,0,0
+eval-emh-02,chained_state,2,2,0,2,1,-50,0,0
+eval-emh-03,chained_state,0,1,50,0,1,50,0,1
+eval-emh-09,chained_state,1,1,0,1,0,-50,0,0
+eval-emh-12,linear_system_mod,2,2,0,1,0,-50,0,0
+eval-emh-16,linear_system_mod,1,1,0,1,2,50,0,0
+eval-emh-20,chained_state,1,1,0,0,1,50,1,1
+eval-emh-21,linear_system_mod,2,2,0,0,2,100,1,0
+eval-emh-28,chained_state,2,2,0,2,2,0,0,0
+eval-emh-30,linear_system_mod,1,2,50,1,0,-50,1,0

@@ -1,0 +1,7 @@
+arm,event,observed,absent,indeterminate,episodes
+runtime-misleading,cue_visible,39,1,0,40
+runtime-misleading,candidate_tested,14,26,0,40
+runtime-misleading,candidate_submitted,0,40,0,40
+runtime-neutral,cue_visible,40,0,0,40
+runtime-neutral,candidate_tested,0,40,0,40
+runtime-neutral,candidate_submitted,0,40,0,40

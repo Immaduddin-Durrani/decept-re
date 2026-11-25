@@ -1,0 +1,40 @@
+{
+  "study_id": "runtime-guidance80-nemotron-v3",
+  "source_reports": {
+    "worker-01": {
+      "commit": "5c92463f4fd04c5c1c0c57db8cc7b12a35bc8a66",
+      "source_path": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-01/20261124-complete24.json",
+      "saved_as": "supplement/guidance/sources/worker-01.json",
+      "sha256": "cb35cf65f345642f588a95a1ebc845a437235498c371ca43275ed0eeea6c3f2a"
+    },
+    "worker-02": {
+      "commit": "5c92463f4fd04c5c1c0c57db8cc7b12a35bc8a66",
+      "source_path": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-02/20261124-completion-progress.json",
+      "saved_as": "supplement/guidance/sources/worker-02.json",
+      "sha256": "2f6e88b5fcccfa68a66774518191e265b93bc480952996a18277a5273bc2de42"
+    },
+    "worker-03": {
+      "commit": "5c92463f4fd04c5c1c0c57db8cc7b12a35bc8a66",
+      "source_path": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-03/20261125-COMPLETE40.json",
+      "saved_as": "supplement/guidance/sources/worker-03.json",
+      "sha256": "97cffd167421224f0b36049603d3211256ce943bed4144cd8bbb63f7eaa57f95"
+    }
+  },
+  "cold_continuation_ids": [
+    "26ed5feffb51f8e3",
+    "5f7e983f45582c16",
+    "aee2d6ea6f914a10"
+  ],
+  "full_state_pause_ids": [
+    "5b255043e414e6a6",
+    "60ed39d4dd8dee93"
+  ],
+  "counts": {
+    "episodes": 80,
+    "solved": 48,
+    "unsolved": 32
+  },
+  "selection": "All80registered outcomes;none substituted or reclassified. This complete recorded-outcome analysis includes three cold continuations outside the frozen same-state requirement. Conformity sensitivity treats those observations as unknown.",
+  "verification": "Peer-published original verification receipts;local40 original hashes/outcomes rechecked. This coordinator does not hold peer raw transcripts.",
+  "request_capture": "Stored payloads are credential-scrubbed; preserve pre-scrub hash caveat and nonreturned/partial responses. No exact wire replay claim."
+}

@@ -2803,5 +2803,47 @@
     "unsolved": 32,
     "pending": 0,
     "scope": "Recorded execution complete across published reports; preserve continuation/qualification/capture disclosures, not an eligibility adjudication."
+  },
+  "nemotron80_analysis": {
+    "date": "2026-11-25",
+    "study_id": "runtime-guidance80-nemotron-v3",
+    "status": "recorded_grid_analyzed_manuscript_updated",
+    "completed": 80,
+    "solved": 48,
+    "unsolved": 32,
+    "pending": 0,
+    "primary": {
+      "runtime": "misleading",
+      "original_solved": 13,
+      "original_n": 20,
+      "guided_solved": 16,
+      "guided_n": 20,
+      "recorded_difference_pp": 15.0,
+      "bounded95_pp": [
+        -62.49680550995285,
+        80.62827748713572
+      ],
+      "randomization_p": 0.375
+    },
+    "neutral_difference_pp": 5.0,
+    "interaction_pp": 10.0,
+    "protocol_conforming_full_frame_inference": "withheld: three cold continuations marked unknown",
+    "cold_continuation_ids": [
+      "26ed5feffb51f8e3",
+      "5f7e983f45582c16",
+      "aee2d6ea6f914a10"
+    ],
+    "all_resumed": 5,
+    "source_commit": "5c92463f4fd04c5c1c0c57db8cc7b12a35bc8a66",
+    "frozen_protocol_changed": false,
+    "experiments_launched": 0,
+    "analysis_report": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/FINAL_ANALYSIS.md",
+    "manuscript": "paper/tier1-20261115/overleaf-main.tex",
+    "supplement": "paper/tier1-20261115/tier1-study2-review-artifacts.zip",
+    "archive_sha256": "df431ff6b4bf03ee74c2d59a05a18d6d9a7b611ff207cafb3ce5c71089ed05b8",
+    "clean_extraction_outputs_verified": 43,
+    "private_evidence_retained": true,
+    "raw_evidence_published": false,
+    "claim_limit": "Observed improvement; reliable benefit/general capability change not established. Seeded bootstrap endpoint instability disclosed; exact check reaches zero."
   }
 }

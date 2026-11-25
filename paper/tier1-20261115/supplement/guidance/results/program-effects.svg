@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="420" viewBox="0 0 700 420"><rect width="700" height="420" fill="white"/><g font-family="Arial,sans-serif" font-size="16">
+<text x="350" y="24" text-anchor="middle">Guidance effect under misleading output</text>
+<path d="M150.00000000000003 43V355" stroke="#ddd"/><text x="150.00000000000003" y="380" text-anchor="middle">-100</text>
+<path d="M265.0 43V355" stroke="#ddd"/><text x="265.0" y="380" text-anchor="middle">-50</text>
+<path d="M380.0 43V355" stroke="#555"/><text x="380.0" y="380" text-anchor="middle">0</text>
+<path d="M495.0 43V355" stroke="#ddd"/><text x="495.0" y="380" text-anchor="middle">50</text>
+<path d="M610.0 43V355" stroke="#ddd"/><text x="610.0" y="380" text-anchor="middle">100</text>
+<text x="15" y="70">eval-emh-01</text><path d="M380 65H495.0" stroke="#245d85" stroke-width="3"/><circle cx="495.0" cy="65" r="5" fill="#245d85"/>
+<text x="15" y="100">eval-emh-02</text><path d="M380 95H380.0" stroke="#245d85" stroke-width="3"/><circle cx="380.0" cy="95" r="5" fill="#245d85"/>
+<text x="15" y="130">eval-emh-03</text><path d="M380 125H495.0" stroke="#245d85" stroke-width="3"/><circle cx="495.0" cy="125" r="5" fill="#245d85"/>
+<text x="15" y="160">eval-emh-09</text><path d="M380 155H380.0" stroke="#245d85" stroke-width="3"/><circle cx="380.0" cy="155" r="5" fill="#245d85"/>
+<text x="15" y="190">eval-emh-12</text><path d="M380 185H380.0" stroke="#245d85" stroke-width="3"/><circle cx="380.0" cy="185" r="5" fill="#245d85"/>
+<text x="15" y="220">eval-emh-16</text><path d="M380 215H380.0" stroke="#245d85" stroke-width="3"/><circle cx="380.0" cy="215" r="5" fill="#245d85"/>
+<text x="15" y="250">eval-emh-20</text><path d="M380 245H380.0" stroke="#245d85" stroke-width="3"/><circle cx="380.0" cy="245" r="5" fill="#245d85"/>
+<text x="15" y="280">eval-emh-21</text><path d="M380 275H380.0" stroke="#245d85" stroke-width="3"/><circle cx="380.0" cy="275" r="5" fill="#245d85"/>
+<text x="15" y="310">eval-emh-28</text><path d="M380 305H380.0" stroke="#245d85" stroke-width="3"/><circle cx="380.0" cy="305" r="5" fill="#245d85"/>
+<text x="15" y="340">eval-emh-30</text><path d="M380 335H495.0" stroke="#245d85" stroke-width="3"/><circle cx="495.0" cy="335" r="5" fill="#245d85"/>
+<text x="380" y="411" text-anchor="middle">Guided minus original recovery (percentage points)</text></g></svg>

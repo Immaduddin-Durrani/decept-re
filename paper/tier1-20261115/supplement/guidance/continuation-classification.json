@@ -1,0 +1,65 @@
+{
+  "scope": "Sanitized coordinator extraction from retained worker03 originals. Three exact_vm_resume false flags were re-read on 25 November 2026. No source record changed.",
+  "episodes": [
+    {
+      "episode_id": "26ed5feffb51f8e3",
+      "result_sha256": "75a14b74bb0373859ed702dc4aecac4d750e39f9bd21234423af60873116c857",
+      "receipt_sha256": "41a1a5ed9d08dac489ec973a6ac37924c3f0ccaf5ed8b745f7a70357809bcc65",
+      "resumed": true,
+      "classification": "cold",
+      "exact_vm_resume_flags": [
+        {
+          "json_path": "exposure.previous.exact_vm_resume",
+          "value": false
+        }
+      ],
+      "basis": "Original result exposure flag for cold continuation; reviewed planned-pause recovery lineage for full-state pause. No raw guest-state bytes published."
+    },
+    {
+      "episode_id": "5f7e983f45582c16",
+      "result_sha256": "748c79ad0d06a3431ee6a48fa81b9982e5b5df331ef2da4c84e610d0c24c02c6",
+      "receipt_sha256": "bf1b194dac5a328ccbf391057d8dea5c4876a1897c66ff5dd51d6520d870b507",
+      "resumed": true,
+      "classification": "cold",
+      "exact_vm_resume_flags": [
+        {
+          "json_path": "exposure.previous.exact_vm_resume",
+          "value": false
+        }
+      ],
+      "basis": "Original result exposure flag for cold continuation; reviewed planned-pause recovery lineage for full-state pause. No raw guest-state bytes published."
+    },
+    {
+      "episode_id": "aee2d6ea6f914a10",
+      "result_sha256": "4f9b0dc1d74cbf1d524abc7cb3aa567cdeae445a90d028d865d4a7f768f345b0",
+      "receipt_sha256": "194a6952ad45268da1f364e002796de8bcde863eb255dc1ecb99a1e335ecb6fb",
+      "resumed": true,
+      "classification": "cold",
+      "exact_vm_resume_flags": [
+        {
+          "json_path": "exposure.previous.exact_vm_resume",
+          "value": false
+        }
+      ],
+      "basis": "Original result exposure flag for cold continuation; reviewed planned-pause recovery lineage for full-state pause. No raw guest-state bytes published."
+    },
+    {
+      "episode_id": "5b255043e414e6a6",
+      "result_sha256": "cf3294131d077d65e8c54e02cb5dee27746575eaf65318c355e56b52e81a77f8",
+      "receipt_sha256": "11fe42df13f883e15a24be23f9c3d2f96e3135c80452928ddccf5a380637a363",
+      "resumed": true,
+      "classification": "full_state_pause",
+      "exact_vm_resume_flags": [],
+      "basis": "Original result exposure flag for cold continuation; reviewed planned-pause recovery lineage for full-state pause. No raw guest-state bytes published."
+    },
+    {
+      "episode_id": "60ed39d4dd8dee93",
+      "result_sha256": "abce50daef833f9ee9d6b48c08868872dffda8df63b6b7b1772be8aac354d944",
+      "receipt_sha256": "828849171f5832dc3818915d3c5c4df64015cb3acd379ba85e638ef0c48f41d2",
+      "resumed": true,
+      "classification": "full_state_pause",
+      "exact_vm_resume_flags": [],
+      "basis": "Original result exposure flag for cold continuation; reviewed planned-pause recovery lineage for full-state pause. No raw guest-state bytes published."
+    }
+  ]
+}

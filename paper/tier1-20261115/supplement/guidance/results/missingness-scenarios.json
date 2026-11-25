@@ -1,0 +1,200 @@
+{
+  "exclude_cold": {
+    "excluded_ids": [
+      "aee2d6ea6f914a10",
+      "5f7e983f45582c16",
+      "26ed5feffb51f8e3"
+    ],
+    "frozen_missing_data_output": {
+      "study": "runtime-guidance80-nemotron-v3",
+      "independent_program_units": 10,
+      "fixed_families": 2,
+      "primary": "misleading",
+      "contrasts": {
+        "misleading": {
+          "programs": 10,
+          "complete_programs": 8,
+          "complete_replicate_pairs": 18,
+          "estimate": null,
+          "complete_program_descriptive_estimate": 0.1875,
+          "missing_outcome_bounds": [
+            0.1,
+            0.2
+          ],
+          "interval95_family": null,
+          "guidance_only_solves": 4,
+          "original_only_solves": 1,
+          "sharp_null_randomization_p": null
+        },
+        "neutral": {
+          "programs": 10,
+          "complete_programs": 9,
+          "complete_replicate_pairs": 19,
+          "estimate": null,
+          "complete_program_descriptive_estimate": 0.1111111111111111,
+          "missing_outcome_bounds": [
+            0.05,
+            0.1
+          ],
+          "interval95_family": null
+        },
+        "interaction": {
+          "estimate": null,
+          "interval95_family": null
+        }
+      },
+      "replicate_agreement": {
+        "misleading_original": {
+          "complete": 9,
+          "agree": 4,
+          "unknown": 1
+        },
+        "misleading_warning": {
+          "complete": 9,
+          "agree": 6,
+          "unknown": 1
+        },
+        "neutral_original": {
+          "complete": 10,
+          "agree": 5,
+          "unknown": 0
+        },
+        "neutral_warning": {
+          "complete": 9,
+          "agree": 5,
+          "unknown": 1
+        }
+      },
+      "exploratory_capped_effort": {
+        "misleading": {
+          "estimate_turns": null
+        },
+        "neutral": {
+          "estimate_turns": null
+        }
+      },
+      "arm_counts": {
+        "misleading_original": {
+          "solved": 12,
+          "unsolved": 7,
+          "unknown": 1
+        },
+        "misleading_warning": {
+          "solved": 15,
+          "unsolved": 4,
+          "unknown": 1
+        },
+        "neutral_original": {
+          "solved": 9,
+          "unsolved": 11,
+          "unknown": 0
+        },
+        "neutral_warning": {
+          "solved": 10,
+          "unsolved": 9,
+          "unknown": 1
+        }
+      }
+    }
+  },
+  "exclude_all_resumed": {
+    "excluded_ids": [
+      "60ed39d4dd8dee93",
+      "aee2d6ea6f914a10",
+      "5b255043e414e6a6",
+      "5f7e983f45582c16",
+      "26ed5feffb51f8e3"
+    ],
+    "frozen_missing_data_output": {
+      "study": "runtime-guidance80-nemotron-v3",
+      "independent_program_units": 10,
+      "fixed_families": 2,
+      "primary": "misleading",
+      "contrasts": {
+        "misleading": {
+          "programs": 10,
+          "complete_programs": 7,
+          "complete_replicate_pairs": 17,
+          "estimate": null,
+          "complete_program_descriptive_estimate": 0.14285714285714285,
+          "missing_outcome_bounds": [
+            0.05,
+            0.2
+          ],
+          "interval95_family": null,
+          "guidance_only_solves": 4,
+          "original_only_solves": 1,
+          "sharp_null_randomization_p": null
+        },
+        "neutral": {
+          "programs": 10,
+          "complete_programs": 8,
+          "complete_replicate_pairs": 18,
+          "estimate": null,
+          "complete_program_descriptive_estimate": 0.0625,
+          "missing_outcome_bounds": [
+            0.0,
+            0.1
+          ],
+          "interval95_family": null
+        },
+        "interaction": {
+          "estimate": null,
+          "interval95_family": null
+        }
+      },
+      "replicate_agreement": {
+        "misleading_original": {
+          "complete": 8,
+          "agree": 3,
+          "unknown": 2
+        },
+        "misleading_warning": {
+          "complete": 9,
+          "agree": 6,
+          "unknown": 1
+        },
+        "neutral_original": {
+          "complete": 9,
+          "agree": 4,
+          "unknown": 1
+        },
+        "neutral_warning": {
+          "complete": 9,
+          "agree": 5,
+          "unknown": 1
+        }
+      },
+      "exploratory_capped_effort": {
+        "misleading": {
+          "estimate_turns": null
+        },
+        "neutral": {
+          "estimate_turns": null
+        }
+      },
+      "arm_counts": {
+        "misleading_original": {
+          "solved": 12,
+          "unsolved": 6,
+          "unknown": 2
+        },
+        "misleading_warning": {
+          "solved": 15,
+          "unsolved": 4,
+          "unknown": 1
+        },
+        "neutral_original": {
+          "solved": 9,
+          "unsolved": 10,
+          "unknown": 1
+        },
+        "neutral_warning": {
+          "solved": 10,
+          "unsolved": 9,
+          "unknown": 1
+        }
+      }
+    }
+  }
+}

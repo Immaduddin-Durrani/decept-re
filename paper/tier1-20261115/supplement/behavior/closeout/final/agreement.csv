@@ -1,0 +1,4 @@
+event,matched_labels,episodes,a_Y_b_Y,a_Y_b_N,a_Y_b_U,a_N_b_Y,a_N_b_N,a_N_b_U,a_U_b_Y,a_U_b_N,a_U_b_U
+cue_visible,139,140,138,0,0,1,1,0,0,0,0
+candidate_tested,138,140,29,0,0,0,109,0,0,2,0
+candidate_submitted,140,140,0,0,0,0,140,0,0,0,0
