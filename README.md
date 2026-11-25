@@ -119,3 +119,7 @@ The Kaggle CPU smoke verified Linux execution; real-model launches remain gated.
 Research originals are protected during storage audits and cleanup. Retain complete chat/API/tool/oracle evidence and unresolved recovery state under the [research evidence retention rule](docs/research_evidence_retention.md).
 
 The read-only [cleanup precheck](scripts/check_evidence_retention.py), [machine-readable retention policy](docs/team-progress/EVIDENCE_RETENTION_POLICY.json) and root agent instructions apply before future audits or cleanup. Completed, failed and excluded attempts retain their original captures.
+
+## Nemotron guidance study completion, 25 November 2026
+
+All80registered follow-up episodes are execution-complete across the three hosts:48solved,32unsolved. This PC completed40(22solved,18unsolved),with no pending episodes. See [the shared completion record](docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/COMPLETION_SUMMARY.json) and [per-episode outcomes,turns and capture coverage](docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-03/20261125-COMPLETE40.md). Raw conversations remain private;retain all continuation and capture disclosures.

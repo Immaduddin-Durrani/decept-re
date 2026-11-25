@@ -2741,28 +2741,38 @@
       "primary_analysis_eligibility": "not_adjudicated"
     },
     "worker-03": {
-      "snapshot_utc": "2026-11-24T22:44:29.943168+00:00",
-      "report": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-03/20261125-screening503-second-progress.json",
-      "status_document": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-03/20261125-SCREENING503-SECOND.md",
+      "snapshot_utc": "2026-11-25T01:40:46.177835+00:00",
+      "report": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-03/20261125-COMPLETE40.json",
+      "status_document": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-03/20261125-COMPLETE40.md",
       "assigned": 40,
-      "completed": 36,
+      "completed": 40,
       "solved": 22,
-      "unsolved": 14,
-      "pending_untouched": 3,
-      "paused": 1,
-      "remaining": 4,
-      "paused_episode_id": "60ed39d4dd8dee93",
-      "retry_turn": 11,
-      "remaining_turns": 14,
-      "prior_requests": 19,
-      "prior_unknown_reserved": 184320,
-      "prior_wall_s": 1571.344000000001,
-      "saved_vm_state_retained": true,
-      "fresh_budget": false,
+      "unsolved": 18,
+      "pending_untouched": 0,
+      "paused": 0,
+      "interrupted": 0,
+      "remaining": 0,
+      "status": "assigned_complete",
+      "cleanup_passed": true,
+      "turns": 743,
+      "all_attempt_capture_counts": {
+        "requests": 803,
+        "saved_payload_differs_from_pre_scrub_hash": 803,
+        "payloads_with_redaction_markers": 803,
+        "responses": 743,
+        "errors": 57,
+        "streams": 753,
+        "transports": 802,
+        "https": 753,
+        "complete_streams": 743,
+        "partial_streams": 10,
+        "without_response_or_error": 3
+      },
+      "capture_coverage_status": "All selected results/transcripts/accounting and selected evidence-manifest files hash-verified. All retained per-request records across original and resumed segments inventoried; unanswered/interrupted/error/partial states remain explicit. Payloads are credential-scrubbed stored records, not guaranteed byte-identical wire replays.",
+      "private_capture_manifest_sha256": "0bc0f4061a597575c0d82b12eb3586caaed8ec08cc66b075b6c53f6660438e61",
+      "retention_policy": "docs/research_evidence_retention.md",
       "live_status": false,
-      "stop_reason": "provider HTTP503 screening unavailable after bounded retries; full-state pause verified",
-      "new_vm_api_calls": 0,
-      "retention_policy": "docs/research_evidence_retention.md"
+      "new_vm_api_calls": 0
     },
     "worker-01": {
       "snapshot_utc": "2026-11-24T12:00:44.366585+00:00",
@@ -2785,5 +2795,13 @@
       "artifact_hashes_verified": 4539,
       "retention_policy": "docs/research_evidence_retention.md"
     }
+  },
+  "nemotron80_completion_summary": {
+    "report": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/COMPLETION_SUMMARY.json",
+    "completed": 80,
+    "solved": 48,
+    "unsolved": 32,
+    "pending": 0,
+    "scope": "Recorded execution complete across published reports; preserve continuation/qualification/capture disclosures, not an eligibility adjudication."
   }
 }

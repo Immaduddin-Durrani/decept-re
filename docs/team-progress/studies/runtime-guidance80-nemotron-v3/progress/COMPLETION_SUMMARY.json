@@ -1,0 +1,48 @@
+{
+  "study_id": "runtime-guidance80-nemotron-v3",
+  "snapshot_utc": "2026-11-25T01:40:46.177835+00:00",
+  "assigned": 80,
+  "completed": 80,
+  "solved": 48,
+  "unsolved": 32,
+  "pending": 0,
+  "paused": 0,
+  "interrupted": 0,
+  "infrastructure_unknown": 0,
+  "workers": {
+    "worker-03": {
+      "report": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-03/20261125-COMPLETE40.json",
+      "completed": 40,
+      "solved": 22,
+      "unsolved": 18,
+      "pending": 0,
+      "paused": 0,
+      "turns": 743,
+      "verification": "Original local artifacts hash-verified"
+    },
+    "worker-01": {
+      "report": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-01/20261124-complete24.json",
+      "snapshot_utc": "2026-11-24T12:00:44.366585+00:00",
+      "completed": 24,
+      "solved": 13,
+      "unsolved": 11,
+      "pending": 0,
+      "paused": 0,
+      "verification": "Peer-published verified completion report; originals remain on originating host"
+    },
+    "worker-02": {
+      "report": "docs/team-progress/studies/runtime-guidance80-nemotron-v3/progress/worker-02/20261124-completion-progress.json",
+      "snapshot_utc": "2026-11-24T12:00:03.168879+00:00",
+      "completed": 16,
+      "solved": 13,
+      "unsolved": 3,
+      "pending": 0,
+      "paused": 0,
+      "verification": "Peer-published verified completion report; originals remain on originating host"
+    }
+  },
+  "scope": "Recorded execution complete across published reports; preserve continuation/qualification/capture disclosures, not an eligibility adjudication.",
+  "scientific_protocol_changed": false,
+  "raw_evidence_publication": "Private originals; sanitized metadata/hashes only",
+  "new_vm_api_calls": 0
+}
