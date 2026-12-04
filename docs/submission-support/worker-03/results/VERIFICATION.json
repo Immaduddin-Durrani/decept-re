@@ -1,0 +1,55 @@
+{
+  "verification_date": "2026-12-05",
+  "baseline_main_commit": "aaca757d05637396ff75174b3c1469fe33a185ff",
+  "study1_owned": 322,
+  "study1_local_original_results_matched": 319,
+  "study1_local_solved": 201,
+  "study1_local_unsolved": 118,
+  "study1_peer_only": 3,
+  "study1_current_artifacts_checked": 1595,
+  "study1_current_artifacts_matching": 1595,
+  "study2_local": 40,
+  "study2_local_solved": 22,
+  "study2_local_unsolved": 18,
+  "study2_results_transcripts_manifests_matching": 40,
+  "study2_manifest_files_matching": 7251,
+  "private_file_inventory_count": 88417,
+  "private_file_inventory_sha256": "84b765fe4e15332da6e5eac8f22b468aa325eb14b21e07dbb4ba29e3d4ab3f2b",
+  "chat_files_inventoried": 1021,
+  "compressed_archives_checked": 539,
+  "compressed_archives_error": 514,
+  "offline_reproduction_runs": [
+    {
+      "check": "tier1",
+      "returncode": 0
+    },
+    {
+      "check": "guidance",
+      "returncode": 0
+    },
+    {
+      "check": "behavior",
+      "returncode": 0
+    },
+    {
+      "check": "post-test",
+      "returncode": 0
+    }
+  ],
+  "offline_saved_output_comparisons": 22,
+  "offline_saved_output_mismatches": 0,
+  "scope": "current original-byte verification and offline analysis; semantic chat/media review has incomplete coverage due damaged sources and pending item review",
+  "existing_offline_tests": {
+    "modules": [
+      "tests.test_guidance80_shutdown2_recovery",
+      "tests.test_guidance80_stream_fix"
+    ],
+    "passed": 5
+  },
+  "privacy_screen": {
+    "known_retained_submitted_values_checked": true,
+    "credential_prefixes_checked": true,
+    "matches": 0,
+    "limitations": "Screen covers known result values >=5 characters and common credential prefixes; originals remain private"
+  }
+}

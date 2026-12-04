@@ -1,0 +1,9 @@
+# Recorded environment
+
+The historical execution binding records Windows 11 build 26300, AMD64, CPU count 20, Python 3.12.14 and QEMU 11.1.0 (v11.1.0-12130-ge470268ff4). Its QEMU SHA-256 is 47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd. The qualified runtime bundle SHA-256 is b9958f0462a42407e4f0878ed772eab23261959fff90ef919e0a9446fcca3214. These are historical recorded values from data/portable-windows/EXECUTION_BINDING.json, separate from current binaries.
+
+The RTX 5080 label identifies the worker PC in the collection request. Selected results record hosted NVIDIA inference and local Windows/QEMU tooling. Nemotron uses the recorded nvidia/nemotron-3.5-super-vl-120b-a12b identifier and a provider-reported private/nvidia/nemotron-3.5-super-120b-a12b alias. The underlying provider weight revision and precision remain unreported. A host GPU does not establish local evaluated-model inference. Other Tier 1 model profiles and generation settings are retained in configuration/source records and the repository history.
+
+Frozen Study 2 seeds are allocation 20261124, schedule 20261125 and bootstrap 20261127. Bootstrap uses 9,999 draws. Program seeds are retained in frozen/PROGRAMS.csv and RUNTIME_BINDINGS.json, with the inherited program-seed-plus-trial policy. Exact historical guest libraries and tools are recorded by qualified runtime manifests. Missing independently pinned provider or guest library versions remain unknown.
+
+The current verification interpreter reports Python 3.12.10. Numerical reproduction uses the standard library. Archive inspection used zstandard 0.25.0 installed in private audit scratch. No VM or inference execution was required for this verification. Dependencies needed to inspect historical derivation source include tools/route_screen/statistical_repair_math.py and the saved private inventories. Current reproduction entry points are listed in SOURCE_HISTORY.md.

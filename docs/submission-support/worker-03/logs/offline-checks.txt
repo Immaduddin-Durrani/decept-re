@@ -1,0 +1,7 @@
+Verification date 2026-12-05
+Four saved-data reproduction entry points passed.
+22 saved CSV/JSON output comparisons matched.
+Five existing synthetic offline unit tests passed.
+Added interrupt recovery helper parsed and imported.
+Synthetic carry_forward check preserves input and prior request/turn/unknown budgets.
+Raw-result submitted-value and credential-prefix screen found zero matches in publication candidates.

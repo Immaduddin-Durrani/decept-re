@@ -1,0 +1,22 @@
+Preserved experiment logs
+Worker-03 | Decept-RE publication evidence
+
+Faithful selected-field rendering of retained reports.
+Rendered 2026-12-05. Historical report dates shown below.
+
+Tier 1 report 2026-11-14
+Owned completed outcomes      322
+Owned solved / unsolved      202 / 120
+Local results                319
+Local solved / unsolved      201 / 118
+Foreign executed outcomes      3
+
+Guidance report 2026-11-25
+Assigned / completed          40 / 40
+Solved / unsolved             22 / 18
+Requests / responses         803 / 743
+Errors / partial streams      57 / 10
+Without response or error      3
+
+Counts preserve the reports' scope and caveats.
+See COVERAGE.md and screenshots/INDEX.csv for provenance.
