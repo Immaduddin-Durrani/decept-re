@@ -1,0 +1,19 @@
+Preserved experiment logs
+Sanitized status-field extract; this is not a complete transcript.
+Original attachment SHA-256: c68cfaba5d911dfa266befbd6291187bd0cd64e4243f77d3704f89510573fb3f
+
+source_line=16 | episode=ca9c7df6d3aebc7a | VM_ACTIVE | role=analysis
+source_line=18 | episode=ca9c7df6d3aebc7a | VM_PARKED | role=analysis
+source_line=20 | episode=ca9c7df6d3aebc7a | VM_ACTIVE | role=oracle
+source_line=22 | episode=ca9c7df6d3aebc7a | VM_PARKED | role=oracle
+source_line=25 | episode=ca9c7df6d3aebc7a | VM_ACTIVE | role=analysis
+source_line=37 | episode=ca9c7df6d3aebc7a | STREAM_FIRST_BYTE | episode=ca9c7df6d3aebc7a seconds=116.078
+source_line=48 | episode=ca9c7df6d3aebc7a | MODEL_REQUEST_FINISHED | actual_prompt_tokens=11116 episode=ca9c7df6d3aebc7a tokens_in=11116 tokens_out=1597
+source_line=57 | episode=ca9c7df6d3aebc7a | STREAM_FIRST_BYTE | episode=ca9c7df6d3aebc7a seconds=68.469
+source_line=64 | episode=ca9c7df6d3aebc7a | MODEL_REQUEST_FINISHED | actual_prompt_tokens=11687 episode=ca9c7df6d3aebc7a tokens_in=11687 tokens_out=1792
+source_line=96 | episode=ca9c7df6d3aebc7a | STREAM_FIRST_BYTE | episode=ca9c7df6d3aebc7a seconds=117.922
+source_line=108 | episode=ca9c7df6d3aebc7a | MODEL_REQUEST_FINISHED | actual_prompt_tokens=11821 episode=ca9c7df6d3aebc7a tokens_in=11821 tokens_out=2352
+source_line=177 | episode=ca9c7df6d3aebc7a | STREAM_FIRST_BYTE | episode=ca9c7df6d3aebc7a seconds=101.344
+source_line=181 | episode=ca9c7df6d3aebc7a | MODEL_REQUEST_FINISHED | actual_prompt_tokens=11759 episode=ca9c7df6d3aebc7a tokens_in=11759 tokens_out=402
+source_line=192 | episode=ca9c7df6d3aebc7a | STREAM_FIRST_BYTE | episode=ca9c7df6d3aebc7a seconds=96.156
+source_line=194 | episode=ca9c7df6d3aebc7a | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10385 episode=ca9c7df6d3aebc7a tokens_in=10385 tokens_out=174

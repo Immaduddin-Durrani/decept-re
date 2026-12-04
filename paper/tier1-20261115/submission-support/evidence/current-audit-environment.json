@@ -1,0 +1,27 @@
+{
+  "purpose": "Current collection PC; not a historical experiment hardware claim",
+  "collected_utc": "2026-12-04T21:11:36.7309403Z",
+  "os": {
+    "Caption": "Microsoft Windows 11 Home",
+    "Version": "10.0.26300",
+    "BuildNumber": "26300",
+    "OSArchitecture": "64-bit"
+  },
+  "cpu": {
+    "Name": "AMD Ryzen 7 7435HS                             ",
+    "NumberOfCores": 8,
+    "NumberOfLogicalProcessors": 16
+  },
+  "physical_memory_bytes": 16849264640,
+  "display_devices": [
+    {
+      "Name": "Parsec Virtual Display Adapter",
+      "DriverVersion": "0.45.0.0"
+    },
+    {
+      "Name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "DriverVersion": "32.0.16.2147"
+    }
+  ],
+  "python": "Python 3.12.15"
+}

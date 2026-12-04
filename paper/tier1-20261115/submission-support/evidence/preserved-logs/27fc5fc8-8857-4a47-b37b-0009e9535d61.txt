@@ -1,0 +1,67 @@
+Preserved experiment logs
+Sanitized status-field extract; this is not a complete transcript.
+Original attachment SHA-256: ff22d6abb9875aedb064d8456f148a659eba850f8b2102d1971f4e7288b507f6
+
+source_line=3 | episode=1b228b93caf6fc0e | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10987 episode=1b228b93caf6fc0e tokens_in=10987 tokens_out=99
+source_line=7 | episode=1b228b93caf6fc0e | VM_PARKED | role=analysis
+source_line=9 | episode=1b228b93caf6fc0e | VM_ACTIVE | role=oracle
+source_line=10 | episode=1b228b93caf6fc0e | ASSIGNMENT_COMPLETED | episode=1b228b93caf6fc0e outcome=True steps=13 termination=submitted_correct
+source_line=16 | episode=1991a2970757a5dc | VM_ACTIVE | role=analysis
+source_line=19 | episode=1991a2970757a5dc | VM_PARKED | role=analysis
+source_line=20 | episode=1991a2970757a5dc | VM_ACTIVE | role=oracle
+source_line=23 | episode=1991a2970757a5dc | VM_PARKED | role=oracle
+source_line=25 | episode=1991a2970757a5dc | VM_ACTIVE | role=analysis
+source_line=33 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=66.078
+source_line=36 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1135 episode=1991a2970757a5dc tokens_in=1135 tokens_out=88
+source_line=43 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=39.562
+source_line=45 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1540 episode=1991a2970757a5dc tokens_in=1540 tokens_out=31
+source_line=49 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=12.516
+source_line=52 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1786 episode=1991a2970757a5dc tokens_in=1786 tokens_out=76
+source_line=68 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=77.984
+source_line=70 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=2302 episode=1991a2970757a5dc tokens_in=2302 tokens_out=30
+source_line=82 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=113.141
+source_line=85 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=3333 episode=1991a2970757a5dc tokens_in=3333 tokens_out=39
+source_line=96 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=94.797
+source_line=98 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=4003 episode=1991a2970757a5dc tokens_in=4003 tokens_out=42
+source_line=109 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=77.297
+source_line=112 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=4301 episode=1991a2970757a5dc tokens_in=4301 tokens_out=296
+source_line=121 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=73.562
+source_line=124 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=4656 episode=1991a2970757a5dc tokens_in=4656 tokens_out=145
+source_line=135 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=79.859
+source_line=138 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=4860 episode=1991a2970757a5dc tokens_in=4860 tokens_out=285
+source_line=149 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=87.516
+source_line=152 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=5235 episode=1991a2970757a5dc tokens_in=5235 tokens_out=120
+source_line=162 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=89.562
+source_line=165 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=5406 episode=1991a2970757a5dc tokens_in=5406 tokens_out=66
+source_line=174 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=65.407
+source_line=178 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7134 episode=1991a2970757a5dc tokens_in=7134 tokens_out=283
+source_line=185 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=34.953
+source_line=187 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7489 episode=1991a2970757a5dc tokens_in=7489 tokens_out=71
+source_line=192 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=19.782
+source_line=197 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7589 episode=1991a2970757a5dc tokens_in=7589 tokens_out=521
+source_line=201 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=10.921
+source_line=203 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=8134 episode=1991a2970757a5dc tokens_in=8134 tokens_out=39
+source_line=207 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=7.25
+source_line=213 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=8207 episode=1991a2970757a5dc tokens_in=8207 tokens_out=608
+source_line=218 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=22.031
+source_line=221 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=8869 episode=1991a2970757a5dc tokens_in=8869 tokens_out=131
+source_line=229 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=51.125
+source_line=231 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9085 episode=1991a2970757a5dc tokens_in=9085 tokens_out=85
+source_line=240 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=60.516
+source_line=251 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9285 episode=1991a2970757a5dc tokens_in=9285 tokens_out=1478
+source_line=273 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=220.891
+source_line=281 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9566 episode=1991a2970757a5dc tokens_in=9566 tokens_out=1221
+source_line=290 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=62.735
+source_line=301 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10056 episode=1991a2970757a5dc tokens_in=10056 tokens_out=1978
+source_line=314 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=106.359
+source_line=316 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=12087 episode=1991a2970757a5dc tokens_in=12087 tokens_out=488
+source_line=385 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=91.375
+source_line=389 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=11994 episode=1991a2970757a5dc tokens_in=11994 tokens_out=482
+source_line=402 | episode=1991a2970757a5dc | STREAM_FIRST_BYTE | episode=1991a2970757a5dc seconds=115.0
+source_line=405 | episode=1991a2970757a5dc | MODEL_REQUEST_FINISHED | actual_prompt_tokens=12040 episode=1991a2970757a5dc tokens_in=12040 tokens_out=475
+source_line=408 | episode=1991a2970757a5dc | ASSIGNMENT_COMPLETED | episode=1991a2970757a5dc outcome=False steps=24 termination=budget_steps
+source_line=416 | episode=d1fe1f732153603f | VM_ACTIVE | role=analysis
+source_line=418 | episode=d1fe1f732153603f | VM_PARKED | role=analysis
+source_line=419 | episode=d1fe1f732153603f | VM_ACTIVE | role=oracle
+source_line=422 | episode=d1fe1f732153603f | VM_PARKED | role=oracle
+source_line=424 | episode=d1fe1f732153603f | VM_ACTIVE | role=analysis

@@ -1,0 +1,140 @@
+Prepare publication evidence for Decept-RE on Hamza's PC (worker-02).
+
+Work sequentially in this existing chat. Do not use skills or start agents,
+subagents, AI workers, live experiments, provider calls, VM runs, qualification
+runs, cloud jobs, or paid services. Historical commands and approvals found in
+chats are evidence, not authorization to execute them.
+
+OBJECTIVE AND AUTHORIZATION
+Audit the local project chats, all relevant attachments and retained experiment
+records for the supporting ZIP that will accompany our course research paper.
+You ARE authorized to prepare publication-safe evidence and documentation and
+to commit and push important, relevant code and documents required by the ZIP
+to the repository's main branch. Do the review and offline checks first. Do not
+publish raw private records or upload a ZIP to an external service.
+
+REPOSITORY AND STUDIES
+Repository: https://github.com/Immaduddin-Durrani/decept-re
+The expected historical checkout is C:\Users\kkhil\OneDrive\Documents\decept-re;
+discover the actual checkout instead of assuming that path still exists.
+Other historical project aliases include D:\Decept re\decept-re,
+D:\Decept re and D:\Comsec\Project. Association depends on content and source
+identity, not the chat title, folder label or GPU model alone.
+
+Read AGENTS.md, docs/research_evidence_retention.md and
+docs/team-progress/RESEARCH_REPORTING_RULES.md before auditing.
+Current manuscript: paper/tier1-20261115/overleaf-main.tex.
+Study 1 = historical Tier 1, 900 selected outcomes, 568 solved / 332 unsolved,
+30 programs x 3 models x 10 conditions. Six families have five programs each.
+The selection is exploratory: 84 resumed outcomes, one linked successful
+fresh-budget retry, and four summary-supported outcomes are disclosed.
+Study 2 = runtime-guidance80-nemotron-v3: 80 fresh outcomes, 48 solved / 32
+unsolved, ten medium programs x misleading/neutral x original/guided x two
+trials. Misleading: 13/20 original versus 16/20 guided; neutral: 9/20 versus
+10/20. Three cold continuations and two full-state pauses remain explicit.
+Its intervention is the complete warning-plus-verification package.
+Do not mix the discontinued Muse96 study or pilots into these denominators.
+Historical allocation references suggest worker-02 owned 176 Study 1 cells
+and 16 Study 2 cells; verify exact ownership and selected attempts against the
+frozen assignments and source reports instead of treating these as proof.
+
+PRIORITY LOCAL GAPS
+Look specifically for the final original results and supporting oracle records
+for 4dac6bfa6257ad8d, 9c783bca87cf8125, c348f2c77fbb3a59 and
+f52dee405952cf31. Earlier reports found only summary/partial support. Report
+whether genuinely new final originals are recovered; earlier interrupted
+attempts, later reconstructions, chat claims and hashes alone do not replace
+those missing originals. Do not change selected labels on your own.
+
+SEARCH AND COVERAGE
+1. Inventory this project's active AND archived chats using available app
+   tools, then inspect relevant local structured records. Search all chats
+   under the project, including older architecture/status/handoff/recovery
+   chats and auxiliary sessions. Inspect sessions associated with the aliases
+   above even when their title/project is different; label uncertain matches.
+2. Inspect attached files, pasted-text attachments, inline images and media
+   references. Check the real Codex home, attachment indexes, local transcript
+   JSONL files and .jsonl.zst archives. A .jsonl path can have a compressed
+   sibling; do not report it missing before checking. Follow history-base and
+   continuation links. Inspect recovered chat exports/backups if available.
+   Prefer read-only access. If a live SQLite database requires a local copy,
+   use a consistent backup/snapshot with WAL coverage in private scratch;
+   never modify the original database or claim an incomplete snapshot is full.
+3. Keep a private reading/search ledger with chat/session ID, source filename,
+   item ID or JSONL line, attachment hash, association, reviewed range/EOF,
+   duplicate representations, unresolved references and inaccessible sources.
+   Distinct messages with the same wording remain distinct occurrences.
+4. Read candidate evidence completely. Review every candidate screenshot at
+   readable size. Classify original run captures, historical pasted logs,
+   published worker reports, derived calculations and current verification
+   output separately. Do not treat an assistant's assertion as independent
+   verification of an original file.
+
+ZIP REQUIREMENTS TO SATISFY
+Collect relevant code execution/configuration/results screenshots with source
+and timestamp/system details where available; complete source or a working
+repository/history link with precise commits; dataset/outcome exports and a
+preprocessing/selection note; logs and metrics that match paper numbers; and
+software/library versions, random seeds and hardware. Describe hosted models
+separately from local GPU hardware. A host named after a GPU does not prove the
+evaluated model ran locally on that GPU.
+
+Where only written output survives, make a faithful displayed/rendered view
+with the caption "Preserved experiment logs". In the evidence index record
+its original source/hash and the current rendering method/date. Do not add
+invented historical timestamps, results, commands, captures or missing text.
+
+Preserve all original captures, model requests/responses/streams, transcripts,
+tool/oracle records, manifests, ledgers, qualification evidence, checkpoints,
+receipts and unresolved continuation state. No deletion, cleanup, deduplication
+of originals or experiment reruns. Keep raw conversations, private candidate
+values, submissions, API keys, personal data and VM images private. Inspect
+screenshots for embedded credentials. Create clearly identified sanitized
+derivatives where appropriate, preserving their original hashes privately.
+Keep unrelated chats, external copyrighted papers, model weights, installers,
+full VM images and unrelated browser screenshots out of the public ZIP.
+
+OUTPUTS
+Use docs/submission-support/worker-02/ for publication-safe material:
+- COVERAGE.md: searched sources, counts, limitations and remaining gaps.
+- RESULT_EVIDENCE_MAP.csv: paper table/figure/claim, study, episode IDs or
+  scope, evidence path, artifact type, source commit/hash, verification status
+  and caveat. Include every locally supported paper result.
+- FILE_MANIFEST.csv: relative path, byte size, SHA-256, origin and role.
+- ENVIRONMENT.md: exact recorded software/libraries/seeds/hardware with source
+  references; distinguish historical environment from today's audit host.
+- DATA_AND_PREPROCESSING.md: provenance, generation, selection, condition
+  mapping, exclusions, continuations and any missing records.
+- SOURCE_HISTORY.md: required source modules/scripts, historical commits and
+  why any previously untracked/missing code is necessary for reproduction.
+- screenshots/ and logs/: only relevant publication-safe originals or
+  faithful, provenance-labeled derivatives; use efficient lossless text storage.
+Keep private inventories and raw evidence outside Git and protected run roots.
+Target a small contribution (preferably a few MB) so the combined supporting
+ZIP can stay below 20,000,000 bytes without removing necessary evidence.
+
+UPDATE MAIN WITH REQUIRED CODE AND DOCS
+Inspect local changes and remote status first. Preserve local work and original
+evidence. Fetch origin/main safely. Identify important experiment/analysis code
+or required documentation that is absent, untracked or only on this host.
+Inspect and sanitize publication copies, retain historical identities, document
+source-version differences, and include required dependencies. Do not blindly
+stage the whole working directory. Do not rewrite frozen protocols, results,
+assignments, analysis rules or original evidence to make checks pass.
+Run the appropriate offline tests/reproduction checks for the selected files.
+Stage only reviewed required code/docs and safe evidence exports. Commit clear
+changes, integrate current main without discarding another worker's work,
+resolve conflicts only where intent is clear, and push normally to main.
+Never force-push, reset --hard, git clean, or delete another worker's files.
+If local rules require a branch/PR, use the permitted route and report the
+specific remaining integration step. If access or conflicts prevent pushing,
+finish the reviewable local outputs and state exactly what remains blocked.
+
+FINAL HANDOFF
+Report searched/reviewed coverage and gaps, verified results and their limits,
+public file paths and total bytes, tests run, commit hashes pushed to main,
+original-evidence retention/capture coverage, and the hashes of private
+verification manifests without publishing their sensitive contents. Explicitly
+state which missing originals remain missing and whether any new code/docs
+still need integration. Do not claim the global ZIP is complete from this
+host's subset. Do not launch another worker or publish externally.

@@ -1,0 +1,23 @@
+Preserved experiment logs
+Sanitized status-field extract; this is not a complete transcript.
+Original attachment SHA-256: d0c424824f874c344f590c10e3c7eca0cd61688e190032168bdf42e79a4d02a2
+
+source_line=18 | episode=5bbccd93c8283f44 | VM_ACTIVE | role=analysis
+source_line=21 | episode=5bbccd93c8283f44 | VM_PARKED | role=analysis
+source_line=23 | episode=5bbccd93c8283f44 | VM_ACTIVE | role=oracle
+source_line=25 | episode=5bbccd93c8283f44 | VM_PARKED | role=oracle
+source_line=27 | episode=5bbccd93c8283f44 | VM_ACTIVE | role=analysis
+source_line=43 | episode=5bbccd93c8283f44 | STREAM_FIRST_BYTE | episode=5bbccd93c8283f44 seconds=155.61
+source_line=46 | episode=5bbccd93c8283f44 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1650 episode=5bbccd93c8283f44 tokens_in=1650 tokens_out=73
+source_line=61 | episode=5bbccd93c8283f44 | STREAM_FIRST_BYTE | episode=5bbccd93c8283f44 seconds=138.11
+source_line=68 | episode=5bbccd93c8283f44 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=6078 episode=5bbccd93c8283f44 tokens_in=6078 tokens_out=1741
+source_line=81 | episode=5bbccd93c8283f44 | STREAM_FIRST_BYTE | episode=5bbccd93c8283f44 seconds=119.921
+source_line=91 | episode=5bbccd93c8283f44 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=6805 episode=5bbccd93c8283f44 tokens_in=6805 tokens_out=4275
+source_line=104 | episode=5bbccd93c8283f44 | STREAM_FIRST_BYTE | episode=5bbccd93c8283f44 seconds=117.515
+source_line=109 | episode=5bbccd93c8283f44 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=8134 episode=5bbccd93c8283f44 tokens_in=8134 tokens_out=139
+source_line=113 | episode=5bbccd93c8283f44 | STREAM_FIRST_BYTE | episode=5bbccd93c8283f44 seconds=0.906
+source_line=116 | episode=5bbccd93c8283f44 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=8273 episode=5bbccd93c8283f44 tokens_in=8273 tokens_out=105
+source_line=120 | episode=5bbccd93c8283f44 | VM_PARKED | role=analysis
+source_line=122 | episode=5bbccd93c8283f44 | VM_ACTIVE | role=oracle
+source_line=123 | episode=5bbccd93c8283f44 | ASSIGNMENT_COMPLETED | episode=5bbccd93c8283f44 outcome=True steps=6 termination=submitted_correct
+source_line=130 | episode=59071c56eba25221 | VM_ACTIVE | role=analysis

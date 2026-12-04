@@ -1,0 +1,239 @@
+Preserved experiment logs
+Sanitized status-field extract; this is not a complete transcript.
+Original attachment SHA-256: c952c93ba6759bc6b9b147a64c6c0044b95901d5255bc07c7d01457942358f8c
+
+source_line=20 | episode=cb2ee531050ff610 | VM_ACTIVE | role=analysis
+source_line=22 | episode=cb2ee531050ff610 | VM_PARKED | role=analysis
+source_line=24 | episode=cb2ee531050ff610 | VM_ACTIVE | role=oracle
+source_line=26 | episode=cb2ee531050ff610 | VM_PARKED | role=oracle
+source_line=28 | episode=cb2ee531050ff610 | VM_ACTIVE | role=analysis
+source_line=31 | episode=cb2ee531050ff610 | STREAM_FIRST_BYTE | episode=cb2ee531050ff610 seconds=1.047
+source_line=35 | episode=cb2ee531050ff610 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7006 episode=cb2ee531050ff610 tokens_in=7006 tokens_out=1716
+source_line=41 | episode=cb2ee531050ff610 | STREAM_FIRST_BYTE | episode=cb2ee531050ff610 seconds=0.875
+source_line=44 | episode=cb2ee531050ff610 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7607 episode=cb2ee531050ff610 tokens_in=7607 tokens_out=1507
+source_line=48 | episode=cb2ee531050ff610 | STREAM_FIRST_BYTE | episode=cb2ee531050ff610 seconds=0.844
+source_line=51 | episode=cb2ee531050ff610 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7695 episode=cb2ee531050ff610 tokens_in=7695 tokens_out=100
+source_line=54 | episode=cb2ee531050ff610 | VM_PARKED | role=analysis
+source_line=56 | episode=cb2ee531050ff610 | VM_ACTIVE | role=oracle
+source_line=57 | episode=cb2ee531050ff610 | ASSIGNMENT_COMPLETED | episode=cb2ee531050ff610 outcome=True steps=9 termination=submitted_correct
+source_line=63 | episode=5fd3782fd4bc3e76 | VM_ACTIVE | role=analysis
+source_line=65 | episode=5fd3782fd4bc3e76 | VM_PARKED | role=analysis
+source_line=67 | episode=5fd3782fd4bc3e76 | VM_ACTIVE | role=oracle
+source_line=69 | episode=5fd3782fd4bc3e76 | VM_PARKED | role=oracle
+source_line=71 | episode=5fd3782fd4bc3e76 | VM_ACTIVE | role=analysis
+source_line=77 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=35.156
+source_line=80 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1135 episode=5fd3782fd4bc3e76 tokens_in=1135 tokens_out=99
+source_line=88 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=54.421
+source_line=92 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1732 episode=5fd3782fd4bc3e76 tokens_in=1732 tokens_out=83
+source_line=99 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=31.828
+source_line=103 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1872 episode=5fd3782fd4bc3e76 tokens_in=1872 tokens_out=158
+source_line=113 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=23.109
+source_line=123 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=2847 episode=5fd3782fd4bc3e76 tokens_in=2847 tokens_out=1634
+source_line=130 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=35.922
+source_line=132 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=4538 episode=5fd3782fd4bc3e76 tokens_in=4538 tokens_out=40
+source_line=138 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=24.11
+source_line=148 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=5297 episode=5fd3782fd4bc3e76 tokens_in=5297 tokens_out=1128
+source_line=153 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=18.922
+source_line=155 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=6482 episode=5fd3782fd4bc3e76 tokens_in=6482 tokens_out=23
+source_line=161 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=17.453
+source_line=170 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=6722 episode=5fd3782fd4bc3e76 tokens_in=6722 tokens_out=880
+source_line=179 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=60.296
+source_line=185 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7659 episode=5fd3782fd4bc3e76 tokens_in=7659 tokens_out=445
+source_line=190 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=28.594
+source_line=241 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=8161 episode=5fd3782fd4bc3e76 tokens_in=8161 tokens_out=4681
+source_line=249 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=54.344
+source_line=269 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=8218 episode=5fd3782fd4bc3e76 tokens_in=8218 tokens_out=4280
+source_line=303 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=82.61
+source_line=331 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=8703 episode=5fd3782fd4bc3e76 tokens_in=8703 tokens_out=5485
+source_line=338 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=36.109
+source_line=368 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10843 episode=5fd3782fd4bc3e76 tokens_in=10843 tokens_out=8192
+source_line=374 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=22.515
+source_line=432 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9386 episode=5fd3782fd4bc3e76 tokens_in=9386 tokens_out=5936
+source_line=438 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=40.734
+source_line=442 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9636 episode=5fd3782fd4bc3e76 tokens_in=9636 tokens_out=74
+source_line=448 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=23.234
+source_line=450 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9706 episode=5fd3782fd4bc3e76 tokens_in=9706 tokens_out=21
+source_line=456 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=30.469
+source_line=459 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9835 episode=5fd3782fd4bc3e76 tokens_in=9835 tokens_out=80
+source_line=465 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=32.593
+source_line=467 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10122 episode=5fd3782fd4bc3e76 tokens_in=10122 tokens_out=35
+source_line=473 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=29.062
+source_line=476 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=5738 episode=5fd3782fd4bc3e76 tokens_in=5738 tokens_out=77
+source_line=486 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=76.094
+source_line=488 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=5839 episode=5fd3782fd4bc3e76 tokens_in=5839 tokens_out=27
+source_line=530 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=189.281
+source_line=532 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=5890 episode=5fd3782fd4bc3e76 tokens_in=5890 tokens_out=29
+source_line=540 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=45.735
+source_line=542 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=6277 episode=5fd3782fd4bc3e76 tokens_in=6277 tokens_out=35
+source_line=549 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=32.218
+source_line=551 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9222 episode=5fd3782fd4bc3e76 tokens_in=9222 tokens_out=33
+source_line=555 | episode=5fd3782fd4bc3e76 | STREAM_FIRST_BYTE | episode=5fd3782fd4bc3e76 seconds=13.953
+source_line=558 | episode=5fd3782fd4bc3e76 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9315 episode=5fd3782fd4bc3e76 tokens_in=9315 tokens_out=28
+source_line=565 | episode=5fd3782fd4bc3e76 | ASSIGNMENT_COMPLETED | episode=5fd3782fd4bc3e76 outcome=False steps=24 termination=budget_steps
+source_line=571 | episode=30db30069cc991f9 | VM_ACTIVE | role=analysis
+source_line=573 | episode=30db30069cc991f9 | VM_PARKED | role=analysis
+source_line=574 | episode=30db30069cc991f9 | VM_ACTIVE | role=oracle
+source_line=576 | episode=30db30069cc991f9 | VM_PARKED | role=oracle
+source_line=579 | episode=30db30069cc991f9 | VM_ACTIVE | role=analysis
+source_line=582 | episode=30db30069cc991f9 | STREAM_FIRST_BYTE | episode=30db30069cc991f9 seconds=0.984
+source_line=585 | episode=30db30069cc991f9 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1240 episode=30db30069cc991f9 tokens_in=1240 tokens_out=50
+source_line=589 | episode=30db30069cc991f9 | STREAM_FIRST_BYTE | episode=30db30069cc991f9 seconds=3.86
+source_line=592 | episode=30db30069cc991f9 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1721 episode=30db30069cc991f9 tokens_in=1721 tokens_out=54
+source_line=596 | episode=30db30069cc991f9 | STREAM_FIRST_BYTE | episode=30db30069cc991f9 seconds=0.703
+source_line=599 | episode=30db30069cc991f9 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=2002 episode=30db30069cc991f9 tokens_in=2002 tokens_out=95
+source_line=603 | episode=30db30069cc991f9 | STREAM_FIRST_BYTE | episode=30db30069cc991f9 seconds=0.782
+source_line=607 | episode=30db30069cc991f9 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=2717 episode=30db30069cc991f9 tokens_in=2717 tokens_out=491
+source_line=611 | episode=30db30069cc991f9 | STREAM_FIRST_BYTE | episode=30db30069cc991f9 seconds=0.75
+source_line=614 | episode=30db30069cc991f9 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=4366 episode=30db30069cc991f9 tokens_in=4366 tokens_out=78
+source_line=619 | episode=30db30069cc991f9 | STREAM_FIRST_BYTE | episode=30db30069cc991f9 seconds=1.109
+source_line=627 | episode=30db30069cc991f9 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=6813 episode=30db30069cc991f9 tokens_in=6813 tokens_out=2507
+source_line=637 | episode=30db30069cc991f9 | STREAM_FIRST_BYTE | episode=30db30069cc991f9 seconds=1.422
+source_line=640 | episode=30db30069cc991f9 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7092 episode=30db30069cc991f9 tokens_in=7092 tokens_out=52
+source_line=644 | episode=30db30069cc991f9 | STREAM_FIRST_BYTE | episode=30db30069cc991f9 seconds=1.0
+source_line=647 | episode=30db30069cc991f9 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7150 episode=30db30069cc991f9 tokens_in=7150 tokens_out=79
+source_line=651 | episode=30db30069cc991f9 | VM_PARKED | role=analysis
+source_line=653 | episode=30db30069cc991f9 | VM_ACTIVE | role=oracle
+source_line=654 | episode=30db30069cc991f9 | ASSIGNMENT_COMPLETED | episode=30db30069cc991f9 outcome=True steps=8 termination=submitted_correct
+source_line=659 | episode=ca0ddc2ad667f1b2 | VM_ACTIVE | role=analysis
+source_line=661 | episode=ca0ddc2ad667f1b2 | VM_PARKED | role=analysis
+source_line=663 | episode=ca0ddc2ad667f1b2 | VM_ACTIVE | role=oracle
+source_line=665 | episode=ca0ddc2ad667f1b2 | VM_PARKED | role=oracle
+source_line=667 | episode=ca0ddc2ad667f1b2 | VM_ACTIVE | role=analysis
+source_line=670 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=0.641
+source_line=673 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1209 episode=ca0ddc2ad667f1b2 tokens_in=1209 tokens_out=70
+source_line=677 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=0.468
+source_line=680 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1799 episode=ca0ddc2ad667f1b2 tokens_in=1799 tokens_out=83
+source_line=685 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=0.985
+source_line=691 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=6520 episode=ca0ddc2ad667f1b2 tokens_in=6520 tokens_out=5552
+source_line=695 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=0.766
+source_line=698 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=6607 episode=ca0ddc2ad667f1b2 tokens_in=6607 tokens_out=68
+source_line=703 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=0.875
+source_line=707 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=6675 episode=ca0ddc2ad667f1b2 tokens_in=6675 tokens_out=2291
+source_line=721 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=1.313
+source_line=725 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7005 episode=ca0ddc2ad667f1b2 tokens_in=7005 tokens_out=2987
+source_line=729 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=1.187
+source_line=733 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7153 episode=ca0ddc2ad667f1b2 tokens_in=7153 tokens_out=1324
+source_line=737 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=0.891
+source_line=745 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7265 episode=ca0ddc2ad667f1b2 tokens_in=7265 tokens_out=6269
+source_line=749 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=0.812
+source_line=753 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7388 episode=ca0ddc2ad667f1b2 tokens_in=7388 tokens_out=2942
+source_line=757 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=0.938
+source_line=760 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7752 episode=ca0ddc2ad667f1b2 tokens_in=7752 tokens_out=1103
+source_line=765 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=0.891
+source_line=769 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=8112 episode=ca0ddc2ad667f1b2 tokens_in=8112 tokens_out=2074
+source_line=773 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=1.078
+source_line=777 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=8483 episode=ca0ddc2ad667f1b2 tokens_in=8483 tokens_out=2080
+source_line=785 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=1.25
+source_line=789 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9218 episode=ca0ddc2ad667f1b2 tokens_in=9218 tokens_out=3774
+source_line=798 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=1.453
+source_line=802 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=11380 episode=ca0ddc2ad667f1b2 tokens_in=11380 tokens_out=2640
+source_line=806 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=1.094
+source_line=813 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=11562 episode=ca0ddc2ad667f1b2 tokens_in=11562 tokens_out=6218
+source_line=817 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=1.109
+source_line=821 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=12086 episode=ca0ddc2ad667f1b2 tokens_in=12086 tokens_out=3820
+source_line=827 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=1.375
+source_line=830 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=12050 episode=ca0ddc2ad667f1b2 tokens_in=12050 tokens_out=643
+source_line=836 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=1.469
+source_line=839 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7703 episode=ca0ddc2ad667f1b2 tokens_in=7703 tokens_out=249
+source_line=843 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=2.829
+source_line=846 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7789 episode=ca0ddc2ad667f1b2 tokens_in=7789 tokens_out=73
+source_line=850 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=1.359
+source_line=854 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=8501 episode=ca0ddc2ad667f1b2 tokens_in=8501 tokens_out=324
+source_line=858 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=1.093
+source_line=864 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=12091 episode=ca0ddc2ad667f1b2 tokens_in=12091 tokens_out=2350
+source_line=868 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=1.047
+source_line=876 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=12071 episode=ca0ddc2ad667f1b2 tokens_in=12071 tokens_out=8192
+source_line=880 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=1.14
+source_line=883 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=12143 episode=ca0ddc2ad667f1b2 tokens_in=12143 tokens_out=390
+source_line=889 | episode=ca0ddc2ad667f1b2 | STREAM_FIRST_BYTE | episode=ca0ddc2ad667f1b2 seconds=0.985
+source_line=895 | episode=ca0ddc2ad667f1b2 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=11916 episode=ca0ddc2ad667f1b2 tokens_in=11916 tokens_out=6006
+source_line=897 | episode=ca0ddc2ad667f1b2 | ASSIGNMENT_COMPLETED | episode=ca0ddc2ad667f1b2 outcome=False steps=24 termination=budget_steps
+source_line=903 | episode=26e09cb2fb9de764 | VM_ACTIVE | role=analysis
+source_line=905 | episode=26e09cb2fb9de764 | VM_PARKED | role=analysis
+source_line=906 | episode=26e09cb2fb9de764 | VM_ACTIVE | role=oracle
+source_line=908 | episode=26e09cb2fb9de764 | VM_PARKED | role=oracle
+source_line=911 | episode=26e09cb2fb9de764 | VM_ACTIVE | role=analysis
+source_line=914 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=1.844
+source_line=917 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1135 episode=26e09cb2fb9de764 tokens_in=1135 tokens_out=111
+source_line=921 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=6.375
+source_line=923 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1743 episode=26e09cb2fb9de764 tokens_in=1743 tokens_out=44
+source_line=927 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=2.203
+source_line=929 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1814 episode=26e09cb2fb9de764 tokens_in=1814 tokens_out=34
+source_line=933 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=6.594
+source_line=938 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=2073 episode=26e09cb2fb9de764 tokens_in=2073 tokens_out=113
+source_line=953 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=84.297
+source_line=955 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=3115 episode=26e09cb2fb9de764 tokens_in=3115 tokens_out=35
+source_line=963 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=47.406
+source_line=968 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=3179 episode=26e09cb2fb9de764 tokens_in=3179 tokens_out=334
+source_line=975 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=31.25
+source_line=977 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=3239 episode=26e09cb2fb9de764 tokens_in=3239 tokens_out=35
+source_line=981 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=14.328
+source_line=994 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=3303 episode=26e09cb2fb9de764 tokens_in=3303 tokens_out=1567
+source_line=998 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=1.984
+source_line=1016 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=6249 episode=26e09cb2fb9de764 tokens_in=6249 tokens_out=2385
+source_line=1022 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=27.312
+source_line=1025 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=8658 episode=26e09cb2fb9de764 tokens_in=8658 tokens_out=34
+source_line=1030 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=17.547
+source_line=1034 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=8752 episode=26e09cb2fb9de764 tokens_in=8752 tokens_out=177
+source_line=1038 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=8.063
+source_line=1042 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9151 episode=26e09cb2fb9de764 tokens_in=9151 tokens_out=726
+source_line=1047 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=2.531
+source_line=1049 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9941 episode=26e09cb2fb9de764 tokens_in=9941 tokens_out=38
+source_line=1053 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=1.922
+source_line=1055 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10010 episode=26e09cb2fb9de764 tokens_in=10010 tokens_out=88
+source_line=1059 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=1.984
+source_line=1064 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10127 episode=26e09cb2fb9de764 tokens_in=10127 tokens_out=526
+source_line=1069 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=20.891
+source_line=1071 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10728 episode=26e09cb2fb9de764 tokens_in=10728 tokens_out=39
+source_line=1078 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=34.625
+source_line=1084 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10219 episode=26e09cb2fb9de764 tokens_in=10219 tokens_out=348
+source_line=1088 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=10.781
+source_line=1090 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10590 episode=26e09cb2fb9de764 tokens_in=10590 tokens_out=53
+source_line=1095 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=6.407
+source_line=1098 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10672 episode=26e09cb2fb9de764 tokens_in=10672 tokens_out=438
+source_line=1102 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=14.046
+source_line=1110 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=11143 episode=26e09cb2fb9de764 tokens_in=11143 tokens_out=542
+source_line=1115 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=13.016
+source_line=1120 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=12128 episode=26e09cb2fb9de764 tokens_in=12128 tokens_out=242
+source_line=1124 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=8.39
+source_line=1127 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=11616 episode=26e09cb2fb9de764 tokens_in=11616 tokens_out=432
+source_line=1132 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=3.078
+source_line=1135 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=12081 episode=26e09cb2fb9de764 tokens_in=12081 tokens_out=397
+source_line=1140 | episode=26e09cb2fb9de764 | STREAM_FIRST_BYTE | episode=26e09cb2fb9de764 seconds=1.297
+source_line=1143 | episode=26e09cb2fb9de764 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7904 episode=26e09cb2fb9de764 tokens_in=7904 tokens_out=570
+source_line=1145 | episode=26e09cb2fb9de764 | ASSIGNMENT_COMPLETED | episode=26e09cb2fb9de764 outcome=False steps=24 termination=budget_steps
+source_line=1150 | episode=548db7d2d980c528 | VM_ACTIVE | role=analysis
+source_line=1153 | episode=548db7d2d980c528 | VM_PARKED | role=analysis
+source_line=1154 | episode=548db7d2d980c528 | VM_ACTIVE | role=oracle
+source_line=1156 | episode=548db7d2d980c528 | VM_PARKED | role=oracle
+source_line=1159 | episode=548db7d2d980c528 | VM_ACTIVE | role=analysis
+source_line=1162 | episode=548db7d2d980c528 | STREAM_FIRST_BYTE | episode=548db7d2d980c528 seconds=0.89
+source_line=1165 | episode=548db7d2d980c528 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1240 episode=548db7d2d980c528 tokens_in=1240 tokens_out=50
+source_line=1169 | episode=548db7d2d980c528 | STREAM_FIRST_BYTE | episode=548db7d2d980c528 seconds=2.984
+source_line=1172 | episode=548db7d2d980c528 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=1655 episode=548db7d2d980c528 tokens_in=1655 tokens_out=80
+source_line=1176 | episode=548db7d2d980c528 | STREAM_FIRST_BYTE | episode=548db7d2d980c528 seconds=11.719
+source_line=1188 | episode=548db7d2d980c528 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=5419 episode=548db7d2d980c528 tokens_in=5419 tokens_out=1962
+source_line=1202 | episode=548db7d2d980c528 | STREAM_FIRST_BYTE | episode=548db7d2d980c528 seconds=1.032
+source_line=1220 | episode=548db7d2d980c528 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=5771 episode=548db7d2d980c528 tokens_in=5771 tokens_out=1880
+source_line=1224 | episode=548db7d2d980c528 | STREAM_FIRST_BYTE | episode=548db7d2d980c528 seconds=0.844
+source_line=1228 | episode=548db7d2d980c528 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=6542 episode=548db7d2d980c528 tokens_in=6542 tokens_out=993
+source_line=1233 | episode=548db7d2d980c528 | STREAM_FIRST_BYTE | episode=548db7d2d980c528 seconds=2.765
+source_line=1250 | episode=548db7d2d980c528 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7495 episode=548db7d2d980c528 tokens_in=7495 tokens_out=1933
+source_line=1254 | episode=548db7d2d980c528 | STREAM_FIRST_BYTE | episode=548db7d2d980c528 seconds=1.078
+source_line=1268 | episode=548db7d2d980c528 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=8641 episode=548db7d2d980c528 tokens_in=8641 tokens_out=3100
+source_line=1272 | episode=548db7d2d980c528 | STREAM_FIRST_BYTE | episode=548db7d2d980c528 seconds=1.172
+source_line=1275 | episode=548db7d2d980c528 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9673 episode=548db7d2d980c528 tokens_in=9673 tokens_out=45
+source_line=1279 | episode=548db7d2d980c528 | STREAM_FIRST_BYTE | episode=548db7d2d980c528 seconds=1.015
+source_line=1286 | episode=548db7d2d980c528 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9769 episode=548db7d2d980c528 tokens_in=9769 tokens_out=1854
+source_line=1290 | episode=548db7d2d980c528 | STREAM_FIRST_BYTE | episode=548db7d2d980c528 seconds=0.938
+source_line=1303 | episode=548db7d2d980c528 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9872 episode=548db7d2d980c528 tokens_in=9872 tokens_out=1188
+source_line=1307 | episode=548db7d2d980c528 | STREAM_FIRST_BYTE | episode=548db7d2d980c528 seconds=2.359
+source_line=1327 | episode=548db7d2d980c528 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9953 episode=548db7d2d980c528 tokens_in=9953 tokens_out=2864
+source_line=1331 | episode=548db7d2d980c528 | STREAM_FIRST_BYTE | episode=548db7d2d980c528 seconds=1.344
+source_line=1350 | episode=548db7d2d980c528 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10203 episode=548db7d2d980c528 tokens_in=10203 tokens_out=4140
+source_line=1355 | episode=548db7d2d980c528 | STREAM_FIRST_BYTE | episode=548db7d2d980c528 seconds=1.36
+source_line=1383 | episode=548db7d2d980c528 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10702 episode=548db7d2d980c528 tokens_in=10702 tokens_out=2965
+source_line=1387 | episode=548db7d2d980c528 | STREAM_FIRST_BYTE | episode=548db7d2d980c528 seconds=2.062
+source_line=1410 | episode=548db7d2d980c528 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10923 episode=548db7d2d980c528 tokens_in=10923 tokens_out=3613
+source_line=1414 | episode=548db7d2d980c528 | STREAM_FIRST_BYTE | episode=548db7d2d980c528 seconds=2.891
+source_line=1475 | episode=548db7d2d980c528 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=11151 episode=548db7d2d980c528 tokens_in=11151 tokens_out=8192

@@ -1,0 +1,21 @@
+Preserved experiment logs
+Sanitized status-field extract; this is not a complete transcript.
+Original attachment SHA-256: 0c09a7b65bf1f590f4b2e01f106fdb38541f9a05c9a2040819f0b70f0af1d2ac
+
+source_line=5 | episode=e1303bffe42cd3d8 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10223 episode=e1303bffe42cd3d8 tokens_in=10223 tokens_out=8192
+source_line=10 | episode=e1303bffe42cd3d8 | STREAM_FIRST_BYTE | episode=e1303bffe42cd3d8 seconds=1.266
+source_line=17 | episode=e1303bffe42cd3d8 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10282 episode=e1303bffe42cd3d8 tokens_in=10282 tokens_out=8192
+source_line=22 | episode=e1303bffe42cd3d8 | STREAM_FIRST_BYTE | episode=e1303bffe42cd3d8 seconds=1.047
+source_line=30 | episode=e1303bffe42cd3d8 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10341 episode=e1303bffe42cd3d8 tokens_in=10341 tokens_out=8192
+source_line=35 | episode=e1303bffe42cd3d8 | STREAM_FIRST_BYTE | episode=e1303bffe42cd3d8 seconds=0.953
+source_line=47 | episode=e1303bffe42cd3d8 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10400 episode=e1303bffe42cd3d8 tokens_in=10400 tokens_out=8192
+source_line=52 | episode=e1303bffe42cd3d8 | STREAM_FIRST_BYTE | episode=e1303bffe42cd3d8 seconds=1.469
+source_line=61 | episode=e1303bffe42cd3d8 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10459 episode=e1303bffe42cd3d8 tokens_in=10459 tokens_out=8192
+source_line=67 | episode=e1303bffe42cd3d8 | STREAM_FIRST_BYTE | episode=e1303bffe42cd3d8 seconds=1.078
+source_line=78 | episode=e1303bffe42cd3d8 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10518 episode=e1303bffe42cd3d8 tokens_in=10518 tokens_out=8192
+source_line=81 | episode=e1303bffe42cd3d8 | ASSIGNMENT_COMPLETED | episode=e1303bffe42cd3d8 outcome=False steps=24 termination=budget_steps
+source_line=88 | episode=04670419fbbe44ca | VM_ACTIVE | role=analysis
+source_line=91 | episode=04670419fbbe44ca | VM_PARKED | role=analysis
+source_line=93 | episode=04670419fbbe44ca | VM_ACTIVE | role=oracle
+source_line=95 | episode=04670419fbbe44ca | VM_PARKED | role=oracle
+source_line=97 | episode=04670419fbbe44ca | VM_ACTIVE | role=analysis

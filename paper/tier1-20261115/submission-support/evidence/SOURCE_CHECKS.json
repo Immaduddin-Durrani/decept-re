@@ -1,0 +1,29 @@
+{
+  "analysis": "Six offline commands passed; 29 outputs byte-identical.",
+  "transport_and_continuation_checks": "20 passed; one historical pilot-manifest test excluded after recording incompatibility.",
+  "historical_test_limitation": "tools/route_screen/test_mistral_plus6.py::test_configured_manifest_contains_only_the_requested_hard_episode expects a different historical pilot_run interface (REQUEST_HEADROOM) and 30-turn configuration; current tracked base has neither that attribute nor the same cap. Original helper/test bytes retained; do not treat it as a validated launcher against the current base. No experiment source or result changed to make this test pass.",
+  "experiments": "No model/provider/VM runs. Existing source entry points were not invoked.",
+  "new_python_files_syntax_checked": [
+    "portable/tier1_windows/guidance96_worker01_recovery.py",
+    "portable/tier1_windows/reviewed_muse16_stop_v2.py",
+    "portable/tier1_windows/reviewed_super_startup_v2.py",
+    "scripts/build_submission_support.py",
+    "scripts/check_nim_endpoints_live.py",
+    "scripts/probe_muse900.py",
+    "scripts/run_worker01_muse16_stop_v2.py",
+    "scripts/run_worker01_super_startup_v2.py",
+    "scripts/watch_tier1_console.py",
+    "tools/route_screen/check_saved_nim_timeout.py",
+    "tools/route_screen/mistral_plus6.py",
+    "tools/route_screen/mistral_turn26.py",
+    "tools/route_screen/test_mistral_plus6.py",
+    "tools/route_screen/test_mistral_progress900.py",
+    "tools/route_screen/test_mistral_stream_transport.py",
+    "tools/route_screen/test_tier1_emh.py",
+    "tools/route_screen/test_tier1_emh_release.py",
+    "tools/route_screen/test_tier1_emh_resume.py",
+    "tools/route_screen/tier1_incomplete_read_recovery.py",
+    "tools/route_screen/tier1_original_stop_recovery.py",
+    "tools/route_screen/tier1_reviewed_cold_runtime.py"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": "tier1-progress900-prospective-v1",
+  "frozen": false,
+  "tier1_launch_authorized": false,
+  "scope": "Common prospective provider policy for all Tier 1 models and conditions; each model's streaming contract must pass before freeze",
+  "model_ids": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "meta/muse-glimmer-30b",
+    "mistralai/mistral-large-4-1t-a52b"
+  ],
+  "streaming": true,
+  "first_meaningful_token_seconds": 180,
+  "inactivity_seconds": 60,
+  "absolute_attempt_seconds": 900,
+  "max_attempts_per_response": 2,
+  "backup_after_timeout_only": true,
+  "failover_backoff_seconds": 15,
+  "reasoning_counts_as_progress": true,
+  "empty_chunks_and_keepalives_count_as_progress": false,
+  "execute_partial_final": false,
+  "episode_spending_resets": false,
+  "unknown_usage_reservations_retained": true,
+  "model_substitution": false,
+  "episode_turn_limit": "24_vs_48_requires_new_freeze_decision; diagnostic_extension_to30_is_separate",
+  "qualification": {
+    "mistral": "540-second streaming probe passed on backup; 900-second episode continuation prepared, not yet run",
+    "nemotron": "streaming validation pending",
+    "muse": "streaming validation pending"
+  }
+}

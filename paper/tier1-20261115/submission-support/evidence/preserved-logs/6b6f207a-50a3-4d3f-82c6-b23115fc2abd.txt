@@ -1,0 +1,21 @@
+Preserved experiment logs
+Sanitized status-field extract; this is not a complete transcript.
+Original attachment SHA-256: 91a60fa1c1108de2b434683471e84be962d72a2b4e9db6c3138be54837a6b396
+
+source_line=6 | episode=6566ef53ee1e83b7 | STREAM_FIRST_BYTE | episode=6566ef53ee1e83b7 seconds=30.891
+source_line=8 | episode=6566ef53ee1e83b7 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=7409 episode=6566ef53ee1e83b7 tokens_in=7409 tokens_out=31
+source_line=14 | episode=6566ef53ee1e83b7 | STREAM_FIRST_BYTE | episode=6566ef53ee1e83b7 seconds=25.14
+source_line=16 | episode=6566ef53ee1e83b7 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=8866 episode=6566ef53ee1e83b7 tokens_in=8866 tokens_out=32
+source_line=20 | episode=6566ef53ee1e83b7 | STREAM_FIRST_BYTE | episode=6566ef53ee1e83b7 seconds=13.172
+source_line=29 | episode=6566ef53ee1e83b7 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9161 episode=6566ef53ee1e83b7 tokens_in=9161 tokens_out=539
+source_line=33 | episode=6566ef53ee1e83b7 | STREAM_FIRST_BYTE | episode=6566ef53ee1e83b7 seconds=1.718
+source_line=36 | episode=6566ef53ee1e83b7 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9456 episode=6566ef53ee1e83b7 tokens_in=9456 tokens_out=195
+source_line=40 | episode=6566ef53ee1e83b7 | STREAM_FIRST_BYTE | episode=6566ef53ee1e83b7 seconds=1.359
+source_line=44 | episode=6566ef53ee1e83b7 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=9956 episode=6566ef53ee1e83b7 tokens_in=9956 tokens_out=199
+source_line=48 | episode=6566ef53ee1e83b7 | STREAM_FIRST_BYTE | episode=6566ef53ee1e83b7 seconds=2.688
+source_line=51 | episode=6566ef53ee1e83b7 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10239 episode=6566ef53ee1e83b7 tokens_in=10239 tokens_out=202
+source_line=55 | episode=6566ef53ee1e83b7 | STREAM_FIRST_BYTE | episode=6566ef53ee1e83b7 seconds=1.422
+source_line=59 | episode=6566ef53ee1e83b7 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=10578 episode=6566ef53ee1e83b7 tokens_in=10578 tokens_out=212
+source_line=63 | episode=6566ef53ee1e83b7 | STREAM_FIRST_BYTE | episode=6566ef53ee1e83b7 seconds=1.516
+source_line=65 | episode=6566ef53ee1e83b7 | MODEL_REQUEST_FINISHED | actual_prompt_tokens=11145 episode=6566ef53ee1e83b7 tokens_in=11145 tokens_out=48
+source_line=67 | episode=6566ef53ee1e83b7 | ASSIGNMENT_COMPLETED | episode=6566ef53ee1e83b7 outcome=False steps=24 termination=budget_steps

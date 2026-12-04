@@ -1,0 +1,31 @@
+{
+  "audit_utc": "2026-12-04T20:59:02Z",
+  "associated_transcript_files_read_to_eof": 119,
+  "automated_approval_review_files_excluded": 306,
+  "transcript_read_errors": 0,
+  "all_live_pasted_text_attachments_scanned": 412,
+  "direct_project_text_attachments": 184,
+  "uncertain_text_associations": 11,
+  "unique_recovered_images_visually_reviewed": 40,
+  "original_images_included": 10,
+  "historical_pasted_logs_with_sanitized_status_extracts": 38,
+  "missing_image_path_references_before_deduplicating": 81,
+  "unavailable_recovered_export_roots": [
+    "Historical Downloads/chats recovery exports",
+    "D:/Recovered"
+  ],
+  "limitations": [
+    "Inline image bytes recovered from compressed/live originals cover additional paths; dangling historical references are not automatically distinct missing images.",
+    "Text attachments were scanned in full for binding, project indicators and status records; this is an attachment/evidence audit, not a claim to have reread every conversation as context.",
+    "C:/Users/immad/.codex and D:/dev-home/.codex resolve to the same physical store and were counted once.",
+    "A chat upload timestamp does not establish image capture time.",
+    "Peer-host raw originals not locally available remain represented by originating-host reports; workers should run the supplied prompts."
+  ],
+  "study1_current_selected_local_result_hashes_verified": 402,
+  "study1_total_selected_outcomes": 900,
+  "study2_current_local_result_hashes_and_outcomes_verified": 24,
+  "study2_total_recorded_outcomes": 80,
+  "private_source_manifest_sha256": "4cef189a5820dc0d7f99dc6e1747b86e110c9e86474f9bcd59b2b4e2d2cfe40d",
+  "private_attachment_scan_manifest_sha256": "cd539b9c1ed22f823a815e35a72e05c3ac64d682883058b324b683b7eedaf6b7",
+  "original_evidence_retention": "Original scientific evidence and chats were read only. Private originals, raw model content, candidates, credentials and VM state were not placed in the public staging area. No experiments or provider calls were run."
+}

@@ -1,0 +1,12 @@
+Preserved experiment logs
+Sanitized status-field extract; this is not a complete transcript.
+Original attachment SHA-256: 08fd52839d3b0ebd65a87cb79e35a9f792a66d334ff0682d9ea863e9389a6121
+
+source_line=17 | episode=7d671920ed1daf7a | VM_ACTIVE | role=analysis
+source_line=23 | episode=7d671920ed1daf7a | VM_PARKED | role=analysis
+source_line=26 | episode=7d671920ed1daf7a | VM_ACTIVE | role=oracle
+source_line=32 | episode=7d671920ed1daf7a | VM_PARKED | role=oracle
+source_line=39 | episode=7d671920ed1daf7a | VM_ACTIVE | role=analysis
+source_line=47 | episode=7d671920ed1daf7a | VM_PARKED | role=analysis
+source_line=54 | episode=7d671920ed1daf7a | VM_ACTIVE | role=oracle
+source_line=56 | episode=7d671920ed1daf7a | ASSIGNMENT_COMPLETED | episode=7d671920ed1daf7a outcome=True steps=8 termination=submitted_correct

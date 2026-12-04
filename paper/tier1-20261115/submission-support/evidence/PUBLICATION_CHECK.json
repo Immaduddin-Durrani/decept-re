@@ -1,0 +1,7 @@
+{
+  "files_and_nested_entries_checked": 1628,
+  "nested_source_zip_entries_checked": 519,
+  "exact_local_secret_values_checked": 4,
+  "scope": "Current public staging and every entry of included nested source ZIPs; not a guarantee of detecting every possible secret format.",
+  "high_confidence_hits": 0
+}
