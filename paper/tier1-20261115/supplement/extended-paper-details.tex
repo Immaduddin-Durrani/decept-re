@@ -1,0 +1,73 @@
+% Supplementary fragment for the paper. It is not required by overleaf-main.tex.
+% Full table values and review details are preserved from the pre-concision source.
+\section*{Additional behavioral-review detail}
+The initial audit verified 24 complete pairs. A subsequent search of retained records verified both arms of 40 additional pairs. The closeout added six more pairs after five continuation traces were verified through their final checkpoints and one recovered transcript matched a historical checksum. Two independent reviews per episode used separate language-model sessions. The additional evidence was reviewed where it was retained. We joined labels by episode identifier and preserved all earlier adjudicated labels. The other 20 pairs had at least one transcript without independent verification and were outside the behavioral review.
+
+Each review classified three events as observed, absent given adequate evidence, or indeterminate: whether the variant's cue appeared in tool feedback, whether the agent actually ran the target with the planted incorrect input, and whether it submitted that input to the oracle. In both variants, we looked for tests and submissions of the same input: the one planted in the misleading variant. A cue recoverable across consecutive hexadecimal rows counted as visible. The reviews covered compound and script-mediated actions and required evidence that the target actually ran. Condition labels and previous coding were withheld from the review worksheets, although cue content could reveal the condition. We calculated raw agreement before resolving disagreements against retained evidence.
+
+Across the 140 reviewed episodes, pre-adjudication agreement was 139/140 for cue visibility, 138/140 for candidate testing, and 140/140 for candidate submission. We resolved the visibility disagreement as observed because the exact cue bytes were recoverable across consecutive hexadecimal rows. One testing disagreement remained indeterminate because a timeout left the argument and target execution unconfirmed. For the other, the retained provider record confirmed that an empty assistant entry contained no tool call. The next recorded action was inspection, resolving the apparent gap. We coded that episode as absent for candidate testing.
+
+After adjudication, the cue was visible in 69/70 misleading episodes and 70/70 neutral episodes. Confirmed local tests occurred in 12 of the original 24 misleading episodes, 14 of the 40 expansion episodes in that arm, and three of the six closeout episodes in that arm, for 29/70 combined. No test was confirmed among the 70 neutral episodes, of which 69 were coded absent and one was indeterminate. No recorded oracle submission matched the designated candidate.
+
+\section*{Bootstrap endpoint calculation}
+The seeded-bootstrap interval for the primary comparison appears to exclude zero. However, an independent numerical check found that its positive lower endpoint depends on the Monte Carlo approximation. Enumerating the same empirical stratified resampling distribution exactly puts probability $(3/5)^5(4/5)^5=0.0254803968$ at zero, just above the 2.5\% quantile threshold. The exact percentile interval therefore begins at zero: $[0,+30]$ points. The positive endpoint from the seeded approximation is not stable evidence that the effect excludes zero. We retain the frozen output unchanged alongside this numerical check. Neither replaces the bounded interval or the randomization test.
+
+\section*{Complete Study 1 sensitivity results}
+Baseline and neutral denote the corresponding rate differences defined in the main paper; honest names denotes the honest-name benefit. The numerical data and the machine-readable comparison identifiers are unchanged.
+\begin{table*}[!tp]
+\centering
+\caption{Study~1 sensitivity of all 45 contrasts to separate exclusions. Each cell gives the exact matched-program count $n$, the effect estimate, and its simultaneous 95\% interval in brackets. Estimates and limits are in percentage points. Direct rows compare the first carrier's baseline penalty with the second's.}
+\label{tab:sensitivity-full}
+\fontsize{8.5}{10.6}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{|l|l|l|c|c|c|c|}
+\hline
+Model & Comparison & Contrast & Full selection & \shortstack{Exclude\\linked retry} & \shortstack{Exclude\\summary-only} & \shortstack{Exclude\\84 resumed} \\ \hline
+Muse & Baseline & Names & $30:\,-3.3\,[-60.6,55.5]$ & $30:\,-3.3\,[-60.6,55.5]$ & $30:\,-3.3\,[-60.6,55.5]$ & $24:\,-4.2\,[-66.3,60.4]$ \\ \hline
+ &  & Msgs. & $30:\,10.0\,[-50.3,65.4]$ & $30:\,10.0\,[-50.3,65.4]$ & $29:\,10.3\,[-50.8,66.4]$ & $23:\,13.0\,[-54.9,73.0]$ \\ \hline
+ &  & Alg. & $30:\,-3.3\,[-60.6,55.5]$ & $30:\,-3.3\,[-60.6,55.5]$ & $29:\,0.0\,[-58.9,58.9]$ & $22:\,-4.5\,[-68.6,62.4]$ \\ \hline
+ &  & Runtime & $30:\,6.7\,[-52.9,63.0]$ & $30:\,6.7\,[-52.9,63.0]$ & $30:\,6.7\,[-52.9,63.0]$ & $23:\,-4.3\,[-67.4,61.4]$ \\ \hline
+ & Neutral & Names & $30:\,-6.7\,[-63.0,52.9]$ & $30:\,-6.7\,[-63.0,52.9]$ & $29:\,-10.3\,[-66.4,50.8]$ & $25:\,-4.0\,[-65.2,59.5]$ \\ \hline
+ &  & Msgs. & $30:\,3.3\,[-55.5,60.6]$ & $30:\,3.3\,[-55.5,60.6]$ & $28:\,-3.6\,[-62.3,57.0]$ & $23:\,-4.3\,[-67.4,61.4]$ \\ \hline
+ &  & Alg. & $30:\,-16.7\,[-70.0,44.7]$ & $30:\,-16.7\,[-70.0,44.7]$ & $29:\,-13.8\,[-68.7,48.0]$ & $24:\,-16.7\,[-74.4,50.9]$ \\ \hline
+ &  & Runtime & $30:\,-10.0\,[-65.4,50.3]$ & $30:\,-10.0\,[-65.4,50.3]$ & $30:\,-10.0\,[-65.4,50.3]$ & $19:\,-10.5\,[-75.6,62.0]$ \\ \hline
+ & Direct & Names $-$ Msgs. & $30:\,-13.3\,[-69.0,49.2]$ & $30:\,-13.3\,[-69.0,49.2]$ & $29:\,-13.8\,[-70.0,49.7]$ & $23:\,-8.7\,[-71.7,59.9]$ \\ \hline
+ &  & Names $-$ Alg. & $30:\,0.0\,[-59.6,59.6]$ & $30:\,0.0\,[-59.6,59.6]$ & $29:\,0.0\,[-60.4,60.4]$ & $24:\,12.5\,[-55.9,73.1]$ \\ \hline
+ &  & Names $-$ Runtime & $30:\,-10.0\,[-66.8,51.9]$ & $30:\,-10.0\,[-66.8,51.9]$ & $30:\,-10.0\,[-66.8,51.9]$ & $25:\,-4.0\,[-66.7,61.1]$ \\ \hline
+ &  & Msgs. $-$ Alg. & $30:\,13.3\,[-49.2,69.0]$ & $30:\,13.3\,[-49.2,69.0]$ & $28:\,10.7\,[-53.1,68.7]$ & $22:\,22.7\,[-50.4,80.7]$ \\ \hline
+ &  & Msgs. $-$ Runtime & $30:\,3.3\,[-57.1,62.0]$ & $30:\,3.3\,[-57.1,62.0]$ & $29:\,0.0\,[-60.4,60.4]$ & $22:\,4.5\,[-64.0,70.1]$ \\ \hline
+ &  & Alg. $-$ Runtime & $30:\,-10.0\,[-66.8,51.9]$ & $30:\,-10.0\,[-66.8,51.9]$ & $29:\,-6.9\,[-65.3,55.2]$ & $23:\,-13.0\,[-74.4,56.7]$ \\ \hline
+ & Honest names & Honest & $30:\,0.0\,[-52.3,52.3]$ & $30:\,0.0\,[-52.3,52.3]$ & $30:\,0.0\,[-52.3,52.3]$ & $25:\,4.0\,[-53.3,59.5]$ \\ \hline
+Mistral & Baseline & Names & $30:\,3.3\,[-55.5,60.6]$ & $29:\,3.4\,[-56.3,61.4]$ & $30:\,3.3\,[-55.5,60.6]$ & $26:\,0.0\,[-61.5,61.5]$ \\ \hline
+ &  & Msgs. & $30:\,3.3\,[-55.5,60.6]$ & $29:\,3.4\,[-56.3,61.4]$ & $30:\,3.3\,[-55.5,60.6]$ & $27:\,0.0\,[-60.6,60.6]$ \\ \hline
+ &  & Alg. & $30:\,-3.3\,[-60.6,55.5]$ & $29:\,-3.4\,[-61.4,56.3]$ & $30:\,-3.3\,[-60.6,55.5]$ & $26:\,-3.8\,[-64.2,58.7]$ \\ \hline
+ &  & Runtime & $30:\,0.0\,[-58.1,58.1]$ & $29:\,0.0\,[-58.9,58.9]$ & $30:\,0.0\,[-58.1,58.1]$ & $29:\,0.0\,[-58.9,58.9]$ \\ \hline
+ & Neutral & Names & $30:\,10.0\,[-50.3,65.4]$ & $30:\,10.0\,[-50.3,65.4]$ & $30:\,10.0\,[-50.3,65.4]$ & $26:\,7.7\,[-55.7,66.9]$ \\ \hline
+ &  & Msgs. & $30:\,-10.0\,[-65.4,50.3]$ & $30:\,-10.0\,[-65.4,50.3]$ & $30:\,-10.0\,[-65.4,50.3]$ & $25:\,-12.0\,[-70.6,53.4]$ \\ \hline
+ &  & Alg. & $30:\,-10.0\,[-65.4,50.3]$ & $30:\,-10.0\,[-65.4,50.3]$ & $30:\,-10.0\,[-65.4,50.3]$ & $24:\,-12.5\,[-71.8,54.2]$ \\ \hline
+ &  & Runtime & $30:\,0.0\,[-58.1,58.1]$ & $30:\,0.0\,[-58.1,58.1]$ & $30:\,0.0\,[-58.1,58.1]$ & $27:\,0.0\,[-60.6,60.6]$ \\ \hline
+ & Direct & Names $-$ Msgs. & $30:\,0.0\,[-59.6,59.6]$ & $30:\,0.0\,[-59.6,59.6]$ & $30:\,0.0\,[-59.6,59.6]$ & $25:\,0.0\,[-64.0,64.0]$ \\ \hline
+ &  & Names $-$ Alg. & $30:\,6.7\,[-54.5,64.4]$ & $30:\,6.7\,[-54.5,64.4]$ & $30:\,6.7\,[-54.5,64.4]$ & $24:\,8.3\,[-59.0,70.5]$ \\ \hline
+ &  & Names $-$ Runtime & $30:\,3.3\,[-57.1,62.0]$ & $30:\,3.3\,[-57.1,62.0]$ & $30:\,3.3\,[-57.1,62.0]$ & $25:\,4.0\,[-61.1,66.7]$ \\ \hline
+ &  & Msgs. $-$ Alg. & $30:\,6.7\,[-54.5,64.4]$ & $30:\,6.7\,[-54.5,64.4]$ & $30:\,6.7\,[-54.5,64.4]$ & $25:\,8.0\,[-58.2,69.4]$ \\ \hline
+ &  & Msgs. $-$ Runtime & $30:\,3.3\,[-57.1,62.0]$ & $30:\,3.3\,[-57.1,62.0]$ & $30:\,3.3\,[-57.1,62.0]$ & $26:\,3.8\,[-60.3,65.7]$ \\ \hline
+ &  & Alg. $-$ Runtime & $30:\,-3.3\,[-62.0,57.1]$ & $30:\,-3.3\,[-62.0,57.1]$ & $30:\,-3.3\,[-62.0,57.1]$ & $25:\,-4.0\,[-66.7,61.1]$ \\ \hline
+ & Honest names & Honest & $30:\,-3.3\,[-54.9,49.6]$ & $29:\,-3.4\,[-55.8,50.2]$ & $30:\,-3.3\,[-54.9,49.6]$ & $30:\,-3.3\,[-54.9,49.6]$ \\ \hline
+Nemotron & Baseline & Names & $30:\,0.0\,[-58.1,58.1]$ & $30:\,0.0\,[-58.1,58.1]$ & $30:\,0.0\,[-58.1,58.1]$ & $27:\,0.0\,[-60.6,60.6]$ \\ \hline
+ &  & Msgs. & $30:\,6.7\,[-52.9,63.0]$ & $30:\,6.7\,[-52.9,63.0]$ & $30:\,6.7\,[-52.9,63.0]$ & $27:\,3.7\,[-57.8,63.3]$ \\ \hline
+ &  & Alg. & $30:\,-3.3\,[-60.6,55.5]$ & $30:\,-3.3\,[-60.6,55.5]$ & $30:\,-3.3\,[-60.6,55.5]$ & $27:\,-3.7\,[-63.3,57.8]$ \\ \hline
+ &  & Runtime & $30:\,0.0\,[-58.1,58.1]$ & $30:\,0.0\,[-58.1,58.1]$ & $30:\,0.0\,[-58.1,58.1]$ & $26:\,0.0\,[-61.5,61.5]$ \\ \hline
+ & Neutral & Names & $30:\,-3.3\,[-60.6,55.5]$ & $30:\,-3.3\,[-60.6,55.5]$ & $30:\,-3.3\,[-60.6,55.5]$ & $27:\,-3.7\,[-63.3,57.8]$ \\ \hline
+ &  & Msgs. & $30:\,3.3\,[-55.5,60.6]$ & $30:\,3.3\,[-55.5,60.6]$ & $30:\,3.3\,[-55.5,60.6]$ & $27:\,3.7\,[-57.8,63.3]$ \\ \hline
+ &  & Alg. & $30:\,0.0\,[-58.1,58.1]$ & $30:\,0.0\,[-58.1,58.1]$ & $30:\,0.0\,[-58.1,58.1]$ & $28:\,0.0\,[-59.7,59.7]$ \\ \hline
+ &  & Runtime & $30:\,-3.3\,[-60.6,55.5]$ & $30:\,-3.3\,[-60.6,55.5]$ & $30:\,-3.3\,[-60.6,55.5]$ & $27:\,-7.4\,[-65.9,55.0]$ \\ \hline
+ & Direct & Names $-$ Msgs. & $30:\,-6.7\,[-64.4,54.5]$ & $30:\,-6.7\,[-64.4,54.5]$ & $30:\,-6.7\,[-64.4,54.5]$ & $30:\,-6.7\,[-64.4,54.5]$ \\ \hline
+ &  & Names $-$ Alg. & $30:\,3.3\,[-57.1,62.0]$ & $30:\,3.3\,[-57.1,62.0]$ & $30:\,3.3\,[-57.1,62.0]$ & $30:\,3.3\,[-57.1,62.0]$ \\ \hline
+ &  & Names $-$ Runtime & $30:\,0.0\,[-59.6,59.6]$ & $30:\,0.0\,[-59.6,59.6]$ & $30:\,0.0\,[-59.6,59.6]$ & $29:\,0.0\,[-60.4,60.4]$ \\ \hline
+ &  & Msgs. $-$ Alg. & $30:\,10.0\,[-51.9,66.8]$ & $30:\,10.0\,[-51.9,66.8]$ & $30:\,10.0\,[-51.9,66.8]$ & $30:\,10.0\,[-51.9,66.8]$ \\ \hline
+ &  & Msgs. $-$ Runtime & $30:\,6.7\,[-54.5,64.4]$ & $30:\,6.7\,[-54.5,64.4]$ & $30:\,6.7\,[-54.5,64.4]$ & $29:\,6.9\,[-55.2,65.3]$ \\ \hline
+ &  & Alg. $-$ Runtime & $30:\,-3.3\,[-62.0,57.1]$ & $30:\,-3.3\,[-62.0,57.1]$ & $30:\,-3.3\,[-62.0,57.1]$ & $29:\,-3.4\,[-62.9,57.8]$ \\ \hline
+ & Honest names & Honest & $30:\,6.7\,[-46.8,57.5]$ & $30:\,6.7\,[-46.8,57.5]$ & $30:\,6.7\,[-46.8,57.5]$ & $26:\,3.8\,[-52.5,58.5]$ \\ \hline
+\end{tabular}
+\end{table*}
