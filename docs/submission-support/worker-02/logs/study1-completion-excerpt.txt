@@ -1,0 +1,24 @@
+Preserved experiment logs
+Historical pasted console excerpt; chat record is the source.
+Source segment: rollout-2026-11-13T11-43-17-01a19b15-378d-7c43-8621-44f28e7a0bf4_01a1d3a5-7321-75c0-875b-6ef9ab623e03.jsonl
+Source JSONL line: 781
+Source SHA256: a32694dc9dff3384f129e0724410a4c15088339e6751a8f03d6d7950093de896
+
+7073s | 9c783bca87cf8125 | SCAFFOLD_CONTEXT budget={'active_seconds_remaining': 7902, ' [..] 81920} episode=9c783bca87cf8125 note_tokens=0 note_truncated=False notes_status=unavailable_or_rejected notes_update_due=False overhe
+7073s | 9c783bca87cf8125 | CREDENTIAL_ATTEMPT attempt=1 credential=primary episode=9c783bca87cf8125
+7078s | 9c783bca87cf8125 | STREAM_FIRST_BYTE episode=9c783bca87cf8125 seconds=2.313
+7078s | 9c783bca87cf8125 | STREAM_CONTENT_STARTED episode=9c783bca87cf8125 seconds=2.313
+7084s | 9c783bca87cf8125 | MODEL_REQUEST_FINISHED actual_prompt_tokens=11014 duration_s=8.03 episode=9c783bca87cf8125 finish_reason=stop malformed=False request=18 scope=9c783bca87cf8125 tokens_in=11014 tokens_out=66
+7084s | 9c783bca87cf8125 | ADAPTER_CALL_TIMING episode=9c783bca87cf8125 request=18 seconds=11.25
+7085s | 9c783bca87cf8125 | SCAFFOLD_CONTEXT budget={'active_seconds_remaining': 7889, ' [..] 81920} episode=9c783bca87cf8125 note_tokens=0 note_truncated=False notes_status=unavailable_or_rejected notes_update_due=False overhe
+7085s | 9c783bca87cf8125 | CREDENTIAL_ATTEMPT attempt=1 credential=primary episode=9c783bca87cf8125
+Alive: 175/176 worker-02 done; 10.03 h left
+7091s | 9c783bca87cf8125 | STREAM_FIRST_BYTE episode=9c783bca87cf8125 seconds=2.641
+7091s | 9c783bca87cf8125 | STREAM_CONTENT_STARTED episode=9c783bca87cf8125 seconds=2.641
+7098s | 9c783bca87cf8125 | MODEL_REQUEST_FINISHED actual_prompt_tokens=11107 duration_s=9.34 episode=9c783bca87cf8125 finish_reason=stop malformed=False request=19 scope=9c783bca87cf8125 tokens_in=11107 tokens_out=67
+7098s | 9c783bca87cf8125 | ADAPTER_CALL_TIMING episode=9c783bca87cf8125 request=19 seconds=12.54699999999957
+7099s | 9c783bca87cf8125 | VM_PARK_SAVE_STARTED role=analysis park_stage=save park_elapsed_s=0.016
+7105s | 9c783bca87cf8125 | VM_PARKED role=analysis
+7106s | 9c783bca87cf8125 | VM_RESTORE_ATTEMPT_STARTED role=oracle attempt=1 remaining_startup_s=600.0
+7107s | 9c783bca87cf8125 | VM_ACTIVE role=oracle pid=12388
+STATUS: run_enabled_scope_complete | stop: enabled_scope_complete | done 176 / 176

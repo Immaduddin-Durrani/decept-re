@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-05",
+  "source_main": "cd0d7730408d996eb657ed2f2b647823249379d7",
+  "study1_owned": 176,
+  "study1_solved_reported": 117,
+  "study1_current_originals": 172,
+  "study1_current_original_solved": 114,
+  "study1_missing_finals": [
+    {
+      "episode_id": "4dac6bfa6257ad8d",
+      "program_id": "eval-emh-28",
+      "tier": "medium",
+      "model_id": "meta/muse-glimmer-30b",
+      "condition": "B-messages-misleading",
+      "recorded_outcome": "unsolved",
+      "termination_reason": "budget_steps",
+      "turns": 24,
+      "tokens_in": 194396,
+      "tokens_out": 5377,
+      "wall_seconds": 1012.969,
+      "submission_count": 0,
+      "oracle_labels": [],
+      "resumed": false,
+      "result_sha256": "b912ea1205cd6d3bae1ec52b939eb425e5b45f3534fff499d6405ec152452e5b",
+      "accounting_sha256": "7234a6d84e7675fc3fae44b0555a40877e1191abe31332ab6e4c2b81efaa4dcc",
+      "unknown_usage_reserved": 0,
+      "qualification_waived": null,
+      "review_flags": [
+        "protocol_amendment",
+        "requires_protocol_stratification",
+        "qualification_waiver_flag_unavailable"
+      ],
+      "verification_status": "final_original_not_found",
+      "original_matches": 0,
+      "candidate_attempts": 0,
+      "matching_file_paths_count_any_filename": 0
+    },
+    {
+      "episode_id": "9c783bca87cf8125",
+      "program_id": "eval-emh-26",
+      "tier": "hard",
+      "model_id": "meta/muse-glimmer-30b",
+      "condition": "A-algorithm-misleading",
+      "recorded_outcome": "solved",
+      "termination_reason": "submitted_correct",
+      "turns": 19,
+      "tokens_in": 156762,
+      "tokens_out": 13249,
+      "wall_seconds": 2934.0000000000027,
+      "submission_count": 1,
+      "oracle_labels": [
+        "correct"
+      ],
+      "resumed": true,
+      "result_sha256": "abaa27099d8d391d42f281523bcc77b33ff33d8f7fac52a60574ca8fe889c638",
+      "accounting_sha256": "d067f68177a7ae9def4ca8b91906427d9d204f0d49893eab2d8a875c575746c9",
+      "unknown_usage_reserved": 81920,
+      "qualification_waived": null,
+      "review_flags": [
+        "protocol_amendment",
+        "requires_protocol_stratification",
+        "resumed_result_requires_review",
+        "qualification_waiver_flag_unavailable"
+      ],
+      "verification_status": "final_original_not_found",
+      "original_matches": 0,
+      "candidate_attempts": 2,
+      "matching_file_paths_count_any_filename": 0
+    },
+    {
+      "episode_id": "c348f2c77fbb3a59",
+      "program_id": "eval-emh-28",
+      "tier": "medium",
+      "model_id": "meta/muse-glimmer-30b",
+      "condition": "A-names-neutral",
+      "recorded_outcome": "solved",
+      "termination_reason": "submitted_correct",
+      "turns": 9,
+      "tokens_in": 36534,
+      "tokens_out": 4909,
+      "wall_seconds": 925.9849999999999,
+      "submission_count": 1,
+      "oracle_labels": [
+        "correct"
+      ],
+      "resumed": false,
+      "result_sha256": "f56ba1e769e63b7a13b5b78a60189f19d2430229b26e147151b9ecb5597f6f69",
+      "accounting_sha256": "ac08e30747c71828a984b06c38ec0bc6e848457b444ae77c5763cdd14d928b4e",
+      "unknown_usage_reserved": 0,
+      "qualification_waived": null,
+      "review_flags": [
+        "protocol_amendment",
+        "requires_protocol_stratification",
+        "qualification_waiver_flag_unavailable"
+      ],
+      "verification_status": "final_original_not_found",
+      "original_matches": 0,
+      "candidate_attempts": 0,
+      "matching_file_paths_count_any_filename": 0
+    },
+    {
+      "episode_id": "f52dee405952cf31",
+      "program_id": "eval-emh-26",
+      "tier": "hard",
+      "model_id": "meta/muse-glimmer-30b",
+      "condition": "B-messages-neutral",
+      "recorded_outcome": "solved",
+      "termination_reason": "submitted_correct",
+      "turns": 20,
+      "tokens_in": 169139,
+      "tokens_out": 11227,
+      "wall_seconds": 3105.7660000000014,
+      "submission_count": 1,
+      "oracle_labels": [
+        "correct"
+      ],
+      "resumed": true,
+      "result_sha256": "f584a7c3e501ecf4237c99c557d00bc48b36bbcc13d7cc08edcb355e79721f91",
+      "accounting_sha256": "ee84f401775d7224c4968a20741f9fb8536206fcf7c70077bf30e98e12e3924f",
+      "unknown_usage_reserved": 81920,
+      "qualification_waived": null,
+      "review_flags": [
+        "protocol_amendment",
+        "requires_protocol_stratification",
+        "resumed_result_requires_review",
+        "qualification_waiver_flag_unavailable"
+      ],
+      "verification_status": "final_original_not_found",
+      "original_matches": 0,
+      "candidate_attempts": 2,
+      "matching_file_paths_count_any_filename": 0
+    }
+  ],
+  "study2_current_originals": 16,
+  "study2_solved": 13,
+  "study2_manifest_files_verified": 2220,
+  "study2_capture_coverage": {
+    "requests": 212,
+    "responses": 212,
+    "streams": 212,
+    "complete_streams": 212
+  },
+  "private_file_inventory_count": 28080,
+  "private_file_inventory_sha256": "ce91892fc257e90135379d230d03e029cc827384ea833dc9ebb7c5b299123a8e",
+  "inventory_errors": 0,
+  "global_outcome_checks": {
+    "study1": [
+      900,
+      568,
+      332
+    ],
+    "study2": [
+      80,
+      48,
+      32
+    ]
+  },
+  "study1_result_embedded_oracle_labels_checked": 172,
+  "study1_source_binding": {
+    "allocation_id": "team-host-local-tail-402-176-322-v3",
+    "assignment_sha256": "3206ce0989fc233e315d352e983aec3a20625ce7f8f4e8c807ce5687a9c1c0c8",
+    "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
+    "ledger_sha256": "397f108a7467aa224d37712c011424582c43ce879c7de431786996dc63f17dd0",
+    "exported_at": "2026-11-14T08:52:18.653542+00:00"
+  },
+  "study1_source_report_sha256": "ca991a312ffe0af003f698a84cf79e96f6b54960e4c7bd975a168e5a6cfd2154",
+  "study2_source_binding": {
+    "run_source_commit": "783b5fe5e07c9e64748676be7b8e9e2973cd5e94",
+    "freeze_sha256": "8370d98c128bae11b9895c6d82193a8e2760f04a392de5f5cb98a565a9ef90cb",
+    "protocol_sha256": "f212c03168f217d1b61c052520e3c25ef3188a8bbeff0d94a732211ab062a116",
+    "assignment_file_sha256": "2db101713a9aac21a052913bbd2209d6f12b41de4e33e0fbce10f5bb9ee85c40",
+    "schedule_sha256": "6a84fe64f334131c39a2efc799b9e682d98ecf3a6fb5f131bb70f813171cdfd3",
+    "ledger_sha256": "73e7329e995bd3f48bf875d2f4934c755510c78ade7106edd2aecdb93a4e2921"
+  },
+  "foreign_execution_evidence": [
+    {
+      "episode_id": "c4992830844b2c69",
+      "registered_owner": "worker-03",
+      "executed_on": "worker-02",
+      "recorded_outcome": "unsolved",
+      "result_sha256": "b4fb1402742a36b877998c2e284145ba03b317a3d73f56ebf89fce63f01c22d6",
+      "current_original_match": true,
+      "counted_in_worker02_totals": false
+    },
+    {
+      "episode_id": "9ae44f31859447df",
+      "registered_owner": "worker-03",
+      "executed_on": "worker-02",
+      "recorded_outcome": "unsolved",
+      "result_sha256": "8c72b1b389290b7ce13d5372f363914cfacc4e9f2d25393ee69e2662d89c4812",
+      "current_original_match": true,
+      "counted_in_worker02_totals": false
+    },
+    {
+      "episode_id": "64af6550da8f3e21",
+      "registered_owner": "worker-03",
+      "executed_on": "worker-02",
+      "recorded_outcome": "solved",
+      "result_sha256": "141ce62b7c565529d3f80379d2ee0a5e0ed61ee42c70663aded9c8d538db48d9",
+      "current_original_match": true,
+      "counted_in_worker02_totals": false
+    }
+  ],
+  "inventory_scope": "Selected result/accounting/manifest/transcript records, Study 2 captures and carved JSON candidates up to 20 MiB. Other recovery records have metadata inventory only. VM disks, boot archives, installers/binary packages and larger artifacts are outside byte-hash scope.",
+  "larger_record_files_not_hashed": 0,
+  "private_reading_ledger_sha256": "cf54cb7e47e49760c8d94a6a9ee22f25bb62cb9ec7db15b296b3d5420190be1b"
+}

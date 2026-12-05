@@ -1,0 +1,418 @@
+[
+  {
+    "path": "historical-source/portable/tier1_windows/assignments.py",
+    "original_repo_path": "portable/tier1_windows/assignments.py",
+    "sha256": "8e8475a779f4823ddf168a323987d4445b42b1900a804b4c036188148f7c8d0c",
+    "bytes": 3604,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/common.py",
+    "original_repo_path": "portable/tier1_windows/common.py",
+    "sha256": "6b12a577da150a9d20d9282857e99fc0831e50823995ae94004dce56d80485b5",
+    "bytes": 10727,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/console.py",
+    "original_repo_path": "portable/tier1_windows/console.py",
+    "sha256": "de0b6bb19f20308844651dc17e006cf1b0adfdc1b4af6a6941d6e8ff5afba699",
+    "bytes": 879,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/feedback_view.py",
+    "original_repo_path": "portable/tier1_windows/feedback_view.py",
+    "sha256": "617bbab2fc14ea8c20cdadbcc91b41190da7466252f793df094f66619af76459",
+    "bytes": 3163,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/hamza176.py",
+    "original_repo_path": "portable/tier1_windows/hamza176.py",
+    "sha256": "c166b8aeb2fe3da9f162a186707339e46f2c218620d3da4eb256e54cdede4d9d",
+    "bytes": 11766,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/hamza211.py",
+    "original_repo_path": "portable/tier1_windows/hamza211.py",
+    "sha256": "d76ae902d075d8f66869f21474c282861e097b28cd3b3c107f1105cc46241255",
+    "bytes": 8751,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/heartbeat_diagnostic.py",
+    "original_repo_path": "portable/tier1_windows/heartbeat_diagnostic.py",
+    "sha256": "b46d73ca6462faa9d1eab9b9f937ef3a0b72275302cb2ce694fbc6899ac7f8ad",
+    "bytes": 760,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/milestones.py",
+    "original_repo_path": "portable/tier1_windows/milestones.py",
+    "sha256": "81ce66b30f3af8f320cd17d6a8fe41e2063abb475b75835c0efcad8e66b09018",
+    "bytes": 728,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/model_scope.py",
+    "original_repo_path": "portable/tier1_windows/model_scope.py",
+    "sha256": "060da51b99c3e506da7a8f5376ebd3e143dc59204d50978cb4adc9217d2f147c",
+    "bytes": 2273,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/nonmuse_tail176.py",
+    "original_repo_path": "portable/tier1_windows/nonmuse_tail176.py",
+    "sha256": "2aeddb3e4100a367df9448a02590632b07c3381625e62c0eac699aa4a85dc7d1",
+    "bytes": 2590,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/pause_runtime.py",
+    "original_repo_path": "portable/tier1_windows/pause_runtime.py",
+    "sha256": "494107e0856e56e6192d260f8c2b52872cb69e7c7757715621de4f1cec704ab8",
+    "bytes": 12132,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/pause_state.py",
+    "original_repo_path": "portable/tier1_windows/pause_state.py",
+    "sha256": "08f0ff8b4a1d33fe8a3e69b5bb53d875f6daecfa75ddfcf5b54ab9ca77f4dcb0",
+    "bytes": 7000,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/provider_function_unavailable.py",
+    "original_repo_path": "portable/tier1_windows/provider_function_unavailable.py",
+    "sha256": "b056940616ea28b24a736ad8ced19c9f2f6c55eaecf945d06e6bd3b63bc62cad",
+    "bytes": 879,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/qualify.py",
+    "original_repo_path": "portable/tier1_windows/qualify.py",
+    "sha256": "15bd42cbcdf2859d874084bd1f69b95f4474811270f206802ba174dc09c016f2",
+    "bytes": 13851,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/recovery.py",
+    "original_repo_path": "portable/tier1_windows/recovery.py",
+    "sha256": "29956ce9c555f53d0ed968bf9c9f7cf56cbdc1c50759758afa2a79e1c0ac0990",
+    "bytes": 41862,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/recovery_crash60.py",
+    "original_repo_path": "portable/tier1_windows/recovery_crash60.py",
+    "sha256": "dae32916f7763dbd726efb2636b692a0654b085c9ea2c0c25da0707f7af91183",
+    "bytes": 6092,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/recovery_degraded400.py",
+    "original_repo_path": "portable/tier1_windows/recovery_degraded400.py",
+    "sha256": "0580649dd7e443fc4a15e892c70b76b93ced755aef5ad0c1b26a96061cc47bea",
+    "bytes": 5246,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/recovery_empty.py",
+    "original_repo_path": "portable/tier1_windows/recovery_empty.py",
+    "sha256": "ac956bfcf35c3ffd5a67f7f59f08b7feaf7c587238bc5ad742084d2d5118627f",
+    "bytes": 14693,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/recovery_feedback.py",
+    "original_repo_path": "portable/tier1_windows/recovery_feedback.py",
+    "sha256": "0a58c0d3550afcfdf0655d10391eb83bf0efe26abfdefdc00c670170fce9118f",
+    "bytes": 13531,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/recovery_http404.py",
+    "original_repo_path": "portable/tier1_windows/recovery_http404.py",
+    "sha256": "41bde5467c260d962991181a7495d172da792da50b7798f6314bbb18a9bfa5be",
+    "bytes": 13139,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/recovery_memory912f.py",
+    "original_repo_path": "portable/tier1_windows/recovery_memory912f.py",
+    "sha256": "4c855496a7d72f00a6312c12e4a002197061144fd08bb03a5fbdc01ceff77821",
+    "bytes": 5115,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/recovery_muse163.py",
+    "original_repo_path": "portable/tier1_windows/recovery_muse163.py",
+    "sha256": "25bfffa119791964a5f0d24e943eeb5b63366698e5c6f62f9395f612833667fd",
+    "bytes": 6014,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/recovery_runtime.py",
+    "original_repo_path": "portable/tier1_windows/recovery_runtime.py",
+    "sha256": "c557fab3cfbffc0694922be01b2ee867f3d631284d4cc65ae7c17a86db04ff43",
+    "bytes": 16207,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/recovery_super053.py",
+    "original_repo_path": "portable/tier1_windows/recovery_super053.py",
+    "sha256": "3bd9850fd358f641b8367751cf694705f825a16e307dfad383927f722f21cf02",
+    "bytes": 6469,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/recovery_tail176.py",
+    "original_repo_path": "portable/tier1_windows/recovery_tail176.py",
+    "sha256": "aa91f7e32005b64ea4ed6433e58c162b9c10137f331fe17c248b9b1ddc45e495",
+    "bytes": 5385,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/recovery_tail176_scoped.py",
+    "original_repo_path": "portable/tier1_windows/recovery_tail176_scoped.py",
+    "sha256": "236e79e53010eef5c79c6e2cf1bb6ae25bba021c6e657aff88a17bc7041667a4",
+    "bytes": 5580,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/restart_reviewed.py",
+    "original_repo_path": "portable/tier1_windows/restart_reviewed.py",
+    "sha256": "92a70ea996a3fadfde150e3334b4474d86b989a397e369dcd3b9712e43a4befd",
+    "bytes": 11049,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/retained_foreign.py",
+    "original_repo_path": "portable/tier1_windows/retained_foreign.py",
+    "sha256": "fd443e84fa53526df32ac5412ad6495291389ed8c8a809c7e15157f585a0282e",
+    "bytes": 7232,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/retry_client.py",
+    "original_repo_path": "portable/tier1_windows/retry_client.py",
+    "sha256": "3c38ad24e5e0e067a409984094a89b4e024619f84a2d29c4e999aa5055c1d716",
+    "bytes": 21620,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/reuse_qualification_super053.py",
+    "original_repo_path": "portable/tier1_windows/reuse_qualification_super053.py",
+    "sha256": "78e1465051f97c3338c337a41104eff1ba9bf872b03587a78c1ffd99e370ad7f",
+    "bytes": 7316,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/reuse_verified_gates.py",
+    "original_repo_path": "portable/tier1_windows/reuse_verified_gates.py",
+    "sha256": "b3484ad337986a0ef5e7a429b0cbf358f26c66466b2ce3106e5c7897c52eda50",
+    "bytes": 5690,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/reviewed_dns.py",
+    "original_repo_path": "portable/tier1_windows/reviewed_dns.py",
+    "sha256": "bc0659f37fcbee6df1e0c4eb1b98468a1545ce0a2a9d16ab65412643ccf07ae5",
+    "bytes": 8191,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/reviewed_force_stop.py",
+    "original_repo_path": "portable/tier1_windows/reviewed_force_stop.py",
+    "sha256": "9a48f10cae71b4e95be4e9a4e2d794fb6dedcf27ce363979d54fc1d86598f90f",
+    "bytes": 12605,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/reviewed_interrupt.py",
+    "original_repo_path": "portable/tier1_windows/reviewed_interrupt.py",
+    "sha256": "c64b2d7162af55ba08dbbba8d27d46ec718ad61eaa976ef4d54a3372abb48bbb",
+    "bytes": 21651,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/reviewed_mistral_stream.py",
+    "original_repo_path": "portable/tier1_windows/reviewed_mistral_stream.py",
+    "sha256": "3015c537759654efdb7e2d060f7f9d25edb58bacb875093265f066f66b52df44",
+    "bytes": 15582,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/reviewed_reboot.py",
+    "original_repo_path": "portable/tier1_windows/reviewed_reboot.py",
+    "sha256": "66fedbaf03c424cb78bbae667e3881cf568300fd2bd22fcad31b1a76de9e3ffe",
+    "bytes": 8479,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/reviewed_reboot2.py",
+    "original_repo_path": "portable/tier1_windows/reviewed_reboot2.py",
+    "sha256": "b3124d75bde4ec6595bfee09d2d409c71229bcabe3a752f09636c1ebcf5508ae",
+    "bytes": 10059,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/reviewed_request23.py",
+    "original_repo_path": "portable/tier1_windows/reviewed_request23.py",
+    "sha256": "b11a4de4d353245977da5b907e1adaed4ad97ae92790d1784d9140f2d203bccd",
+    "bytes": 7031,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/reviewed_shutdown.py",
+    "original_repo_path": "portable/tier1_windows/reviewed_shutdown.py",
+    "sha256": "5a36a45967bd4259b4bc6b217cac36cb93f1b9c24db5459c6136f44314036eb7",
+    "bytes": 6569,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/runner.py",
+    "original_repo_path": "portable/tier1_windows/runner.py",
+    "sha256": "4a71bf9b94158ce52cc4c6427a2c19226212a1d433a0b9b5c69d5c765fb1523f",
+    "bytes": 27228,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/team_allocation.py",
+    "original_repo_path": "portable/tier1_windows/team_allocation.py",
+    "sha256": "abfbde69d9d4527a11896f41b84eb66998c06448da40188ed497e92d5e81e26d",
+    "bytes": 8457,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/team_worker.py",
+    "original_repo_path": "portable/tier1_windows/team_worker.py",
+    "sha256": "7decf502ec287942bc609d5e3aa5fc7f34f1f857e67621f422a63dddae9728cd",
+    "bytes": 10241,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/transport_trace.py",
+    "original_repo_path": "portable/tier1_windows/transport_trace.py",
+    "sha256": "91a2aba5fe4b4188d6e8c9e711106b1f06b6d8285f5f5f70d97d8169f97a0446",
+    "bytes": 2247,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/vm_handoff.py",
+    "original_repo_path": "portable/tier1_windows/vm_handoff.py",
+    "sha256": "cc5dcb0119f5679e82d1167a5dc246c36a1d1868a7d641a1620e2391cbab2316",
+    "bytes": 2636,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/workspace_transfer.py",
+    "original_repo_path": "portable/tier1_windows/workspace_transfer.py",
+    "sha256": "1960160b37264d092d4387c4e08a0478a44d4ced0d8a1bbe0d24bf9cab2d9cfd",
+    "bytes": 1918,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "parsed full AST; relative dependency closure; credential-prefix screen; copied without execution"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/SOURCE_AMENDMENT.json",
+    "original_repo_path": "portable/tier1_windows/SOURCE_AMENDMENT.json",
+    "sha256": "f8da870812e088a6f838c2c7405bbe42228f3f0e298fb7035bca89a8bc863c1c",
+    "bytes": 56037,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "historical dependency metadata"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/requirements.txt",
+    "original_repo_path": "portable/tier1_windows/requirements.txt",
+    "sha256": "2115a2ad56b7669acd94cf976666e8007ef5b2ff2da9a67384bdc2819031a939",
+    "bytes": 587,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "historical dependency metadata"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/DOWNLOADS.json",
+    "original_repo_path": "portable/tier1_windows/DOWNLOADS.json",
+    "sha256": "8082a19b3a2de40795e5d37228dbc58126df609003be9dd8feab8d3a3dc33a22",
+    "bytes": 687,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "historical protocol and dependency metadata; no live use"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/MILESTONES.json",
+    "original_repo_path": "portable/tier1_windows/MILESTONES.json",
+    "sha256": "83b111ccd5d25d438a748d0c85c34b27679ce90ccc959c0ea38aa5adf7611077",
+    "bytes": 5792,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "historical protocol and dependency metadata; no live use"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/MODEL_SCOPES.json",
+    "original_repo_path": "portable/tier1_windows/MODEL_SCOPES.json",
+    "sha256": "68df3e2364c0f5d437e19365345ea3be5a97fbea3ccd9ac8c7e2fdc0e76cde89",
+    "bytes": 1543,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "historical protocol and dependency metadata; no live use"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/qualified-runtime.json",
+    "original_repo_path": "portable/tier1_windows/qualified-runtime.json",
+    "sha256": "42acdcacf23aa8652a6be4eb0ee0b8b8e3f75a6f8a7ade16ffce7aefda1e06a3",
+    "bytes": 43597,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "historical protocol and dependency metadata; no live use"
+  },
+  {
+    "path": "historical-source/portable/tier1_windows/TOOL_FEEDBACK_PROTOCOL.json",
+    "original_repo_path": "portable/tier1_windows/TOOL_FEEDBACK_PROTOCOL.json",
+    "sha256": "937aa66d89766a45cec36c104758233cf8cf3a699117c8bb1e006b897708a957",
+    "bytes": 1261,
+    "original_checkout_commit": "d4820005247f919911b96ff238c085b6fc52b1ab",
+    "review": "historical protocol and dependency metadata; no live use"
+  }
+]

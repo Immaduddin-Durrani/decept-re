@@ -68,6 +68,9 @@ def main() -> None:
             destination = path.name
         elif name.startswith('docs/submission-support/') and path.name.endswith('_COLLECTION_PROMPT.txt'):
             destination = 'collection-prompts/' + path.name
+        elif name.startswith(('docs/submission-support/worker-02/',
+                              'docs/submission-support/worker-03/')):
+            destination = 'host-evidence/' + path.relative_to('docs/submission-support').as_posix()
         elif (path.parts[0] in SOURCE_ROOTS or name in SOURCE_TOP or name in SOURCE_DOCS):
             if path.suffix.lower() not in {'.pdf', '.png', '.jpg', '.jpeg'}:
                 destination = 'source/' + name

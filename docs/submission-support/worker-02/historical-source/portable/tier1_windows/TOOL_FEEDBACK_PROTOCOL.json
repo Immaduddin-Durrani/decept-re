@@ -1,0 +1,14 @@
+{
+  "version": "hamza-token-aware-tool-feedback-v1",
+  "parent": "pinned-tokenizer-whole-round-v3",
+  "scope": "Hamza worker-02 only, all three assigned models; disabled by default for Immad worker-01",
+  "trigger": "Whole-oldest-round trimming cannot admit the protected latest tool feedback",
+  "mutable_view": "Only the output string of the last genuine tool message",
+  "protected": "System/task/scaffold messages, assistant actions, tool metadata, checkpoint and retained evidence",
+  "selection": "Deterministic character head/tail ratio2:1;bounded search;recount complete serialized wire with pinned model tokenizer and existing margins",
+  "marker": "Explicit truncation marker with original output SHA256 and omitted character count",
+  "failure": "Retain admission stop if protected material and minimal feedback marker cannot fit",
+  "budgets": "Context20480,generation8192,turns24,cumulative1100000,wall10800 unchanged",
+  "analysis": "Protocol amendment,not an outcome-neutral adapter repair;label every new result and stratify mixed-protocol continuations;Hamza-only exposure differs from Immad; no shared adoption authorized",
+  "parent_qualified_helper_sha256": "4927d636bec4aea5c92214b82bdabcd3fad689a2942158bebb7ed1cb78eb9ef5"
+}

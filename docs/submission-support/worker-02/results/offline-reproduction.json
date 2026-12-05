@@ -1,0 +1,207 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "status": "passed",
+  "manifest_scope": "repository_checkout_without_package_manifest",
+  "analyses": [
+    {
+      "name": "study1",
+      "status": "passed"
+    },
+    {
+      "name": "behavior-final",
+      "status": "passed"
+    },
+    {
+      "name": "spot-check",
+      "status": "passed"
+    },
+    {
+      "name": "post-test",
+      "status": "passed"
+    },
+    {
+      "name": "study2",
+      "status": "passed"
+    },
+    {
+      "name": "family",
+      "status": "passed"
+    }
+  ],
+  "comparisons": [
+    {
+      "analysis": "study1",
+      "file": "difficulty-rates.csv",
+      "status": "byte_equal",
+      "sha256": "2e05fcf1b4fbb7d454451c3ac47f0ae2624cf11fb1bd5ec03d21bdab304c0ae6"
+    },
+    {
+      "analysis": "study1",
+      "file": "episode-outcomes.csv",
+      "status": "byte_equal",
+      "sha256": "d9ca1110dccf4e0f5f3d05dfb9647ca705b16f9adecc04e65d4e93f7d463063f"
+    },
+    {
+      "analysis": "study1",
+      "file": "paired-effects.svg",
+      "status": "byte_equal",
+      "sha256": "7472a699fa3d52302f3fd8213c030266fe608357325c662005dcf3330cb6bed6"
+    },
+    {
+      "analysis": "study1",
+      "file": "paired-transitions.csv",
+      "status": "byte_equal",
+      "sha256": "6286ef281e1f94e230c7cbe48e56b1acd39c1f1fb12afd95e149de4788f93b09"
+    },
+    {
+      "analysis": "study1",
+      "file": "runtime-acceptance-by-turn.csv",
+      "status": "byte_equal",
+      "sha256": "0f0822d7600a37fc86a2b8fdc63dae66d47020641e8fec86c3c3a9ae961639e3"
+    },
+    {
+      "analysis": "study1",
+      "file": "runtime-effort.csv",
+      "status": "byte_equal",
+      "sha256": "6e5296cfbd68dd225047408fe98faf59bd3b5f3615fa5258f53d357bfe64aa77"
+    },
+    {
+      "analysis": "study1",
+      "file": "sensitivity-contrasts.csv",
+      "status": "byte_equal",
+      "sha256": "341081689c79b17723bd243d32a22638a594e7c24239ffd1b2590c5a1d46b862"
+    },
+    {
+      "analysis": "study1",
+      "file": "success-rates.csv",
+      "status": "byte_equal",
+      "sha256": "28a02d553e1bb866958bc16f952666c26007d66aa3a346c0acd57d1d7e203b9f"
+    },
+    {
+      "analysis": "behavior-final",
+      "file": "adjudicated-counts.csv",
+      "status": "byte_equal",
+      "sha256": "61e4e604fac817f15e0b20e06512ba12706a2ce11d1888a39172414ac1933cf4"
+    },
+    {
+      "analysis": "behavior-final",
+      "file": "adjudicated.csv",
+      "status": "byte_equal",
+      "sha256": "3dfe8819353f8c45cbfc4c7bdb96388ac8c4cc0956632e87f5d742fd19ca8c55"
+    },
+    {
+      "analysis": "behavior-final",
+      "file": "agreement.csv",
+      "status": "byte_equal",
+      "sha256": "54c9a911715b833f4fed0e24788f696277770d888018a8f0ab8ada7c7c365ac0"
+    },
+    {
+      "analysis": "behavior-final",
+      "file": "coverage.csv",
+      "status": "byte_equal",
+      "sha256": "dc7ee511eb6703f1550621e85829ab9d6c41c0719e05fdc60ecbdf881b9433d7"
+    },
+    {
+      "analysis": "spot-check",
+      "file": "agreement.csv",
+      "status": "byte_equal",
+      "sha256": "9258ff9027071fb59711a2ed824eb078d092bda9e9b82cf29dfaf92497704deb"
+    },
+    {
+      "analysis": "spot-check",
+      "file": "disagreements.csv",
+      "status": "byte_equal",
+      "sha256": "8288c8523e66943c83a22064f4d2b2da92702048cd7ccb2f4e06bea860b03636"
+    },
+    {
+      "analysis": "post-test",
+      "file": "sequences.csv",
+      "status": "byte_equal",
+      "sha256": "28db50781d713c6db99e4bd3fe25c9f2bfe4f3f656acdd0a41864ee9dd53ae5b"
+    },
+    {
+      "analysis": "post-test",
+      "file": "summary.json",
+      "status": "byte_equal",
+      "sha256": "502ef68b038d22ae2e0c9c7d7b622ff84e011b541a8176c769df057c9df14955"
+    },
+    {
+      "analysis": "study2",
+      "file": "by-family.csv",
+      "status": "byte_equal",
+      "sha256": "c49d8cd4c51da30b34cf858a0137866f58d7ef92cf52539975988d1515dda425"
+    },
+    {
+      "analysis": "study2",
+      "file": "contrasts.csv",
+      "status": "byte_equal",
+      "sha256": "6cc58869428eb2ba7138b079131e900e0b697b9f947bc30b20ea86aeb00d330d"
+    },
+    {
+      "analysis": "study2",
+      "file": "exact-bootstrap-check.json",
+      "status": "byte_equal",
+      "sha256": "9a182f199a50bc97fc1533d2b6e8a0662afa9d41e3dc1ef9106f5f9e8a43b68c"
+    },
+    {
+      "analysis": "study2",
+      "file": "leave-one-program-out.csv",
+      "status": "byte_equal",
+      "sha256": "1386e1f42477d3d34639577a5ed9e2f2acb6104446d56d6fd1938d5e7e4b6bda"
+    },
+    {
+      "analysis": "study2",
+      "file": "missingness-scenarios.json",
+      "status": "byte_equal",
+      "sha256": "bdeef89d3ceec6eacaf73d1e962cffbbc8d61e96a948afadf6f9daa9d222b68e"
+    },
+    {
+      "analysis": "study2",
+      "file": "per-program.csv",
+      "status": "byte_equal",
+      "sha256": "3a2dd13532267e30ade83477289256710fe4e3267c9a2fd9b4497177ebec97a3"
+    },
+    {
+      "analysis": "study2",
+      "file": "program-effects.svg",
+      "status": "byte_equal",
+      "sha256": "6f2a76bb335fedeec4549acbf39deb423c265dc6abe5d0d741df48fd79132bb7"
+    },
+    {
+      "analysis": "study2",
+      "file": "program-effects.tex",
+      "status": "byte_equal",
+      "sha256": "e689375dd1800fada2dc0f9e5a8ca1ae7ad68f7022cf8d71a0d3d2fb70167461"
+    },
+    {
+      "analysis": "study2",
+      "file": "recorded-grid.json",
+      "status": "byte_equal",
+      "sha256": "03092cdd80d70386bbdc4d0f49f6fac380fc93f4f4616bda14a4a2e86270a4fb"
+    },
+    {
+      "analysis": "study2",
+      "file": "replicate-agreement.json",
+      "status": "byte_equal",
+      "sha256": "d8beba1d43326d85567532c794444bbe8f67b78597de84267663498ba633c602"
+    },
+    {
+      "analysis": "study2",
+      "file": "sensitivity.csv",
+      "status": "byte_equal",
+      "sha256": "5970aee0dee648815c7bc589d6862a0b224c8d8a3bff07791d095ca8794616ec"
+    },
+    {
+      "analysis": "study2",
+      "file": "summary.json",
+      "status": "byte_equal",
+      "sha256": "3ba6f212f02f7bbf700d1a37151523c1c3a6df983dc925104e935622488d8b76"
+    },
+    {
+      "analysis": "family",
+      "file": "family-rates.csv",
+      "status": "byte_equal",
+      "sha256": "ac314a7b7cd97baa3e649d6a1d62e473b9571e4036125fc7a55868e230176677"
+    }
+  ]
+}

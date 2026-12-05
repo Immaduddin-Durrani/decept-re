@@ -1,0 +1,43 @@
+{
+  "worker02-nonmuse-v1": {
+    "version": "worker02-nonmuse-window-v1",
+    "worker": "worker-02",
+    "assignment_sha256": "3206ce0989fc233e315d352e983aec3a20625ce7f8f4e8c807ce5687a9c1c0c8",
+    "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
+    "enabled_model_ids": [
+      "mistralai/mistral-large-4-1t-a52b",
+      "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    ],
+    "excluded_unfinished_episode_ids": [
+      "0b78e586dbe10929",
+      "109418cee701d144",
+      "1cc7f0049a03f681",
+      "29064f904f5b1979",
+      "459db24bed04d36d",
+      "4dac6bfa6257ad8d",
+      "68c2d177e684d1ec",
+      "9c783bca87cf8125",
+      "c348f2c77fbb3a59",
+      "cda76d738faea989",
+      "de552d5a9a4ab4bd",
+      "f52dee405952cf31",
+      "fd3c7bb5c9e4783a"
+    ],
+    "reason": "Known prior Muse provider_function_unavailable diagnostic;no model substitution",
+    "ownership_unchanged": true,
+    "scientific_settings_unchanged": true
+  },
+  "worker02-muse-v1": {
+    "version": "worker02-muse-window-v1",
+    "worker": "worker-02",
+    "assignment_sha256": "3206ce0989fc233e315d352e983aec3a20625ce7f8f4e8c807ce5687a9c1c0c8",
+    "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
+    "enabled_model_ids": [
+      "meta/muse-glimmer-30b"
+    ],
+    "excluded_unfinished_episode_ids": [],
+    "reason": "Both key labels returned Muse200;fresh Muse-scoped qualification and reviewed checkpoint required",
+    "ownership_unchanged": true,
+    "scientific_settings_unchanged": true
+  }
+}

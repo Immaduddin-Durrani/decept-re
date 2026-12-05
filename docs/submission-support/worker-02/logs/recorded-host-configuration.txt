@@ -1,0 +1,17 @@
+Preserved experiment logs
+Selected recorded host-binding fields; hosted inference is separate.
+Source run: 20261124T070132807419Z / HOST_BINDING.json
+Source SHA256: f73e89fdb92e1b0392d7e394f00a9f8b9b4295bb27fcaa91ed872cd601e916c9
+
+{
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "python": "3.12.10",
+    "cpu_count": 16
+  },
+  "qemu_version": "QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)",
+  "qemu_sha256": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+  "qualified_runtime_sha256": "b9958f0462a42407e4f0878ed772eab23261959fff90ef919e0a9446fcca3214",
+  "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee"
+}

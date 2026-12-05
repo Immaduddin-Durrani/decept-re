@@ -1,0 +1,6 @@
+# Worker 02 contribution
+This directory is a small, publication-safe host contribution to the Decept-RE paper support archive. Begin with COVERAGE.md and results/VERIFICATION.json. outcomes/ provides exact selected episode IDs, recorded outcomes, usage and review flags. RESULT_EVIDENCE_MAP.csv links them to the common paper claims. Original private records are retained on their originating host.
+
+Run python -B verify.py from this directory for its offline integrity/count/source checks. Run python -B paper/tier1-20261115/verify_support.py --out <private-scratch> from repository root for the six numerical reproductions. Historical source copies are documentary snapshots and need private seals/assets for operational reconstruction. They must not be launched to validate this package.
+
+FILE_MANIFEST.csv covers every file in this directory except itself. Self-exclusion avoids a circular hash. The outer archive builder provides the enclosing manifest/index. Raw conversations, answers, submissions, provider keys and VM images are excluded. The three screenshots are current provenance-labelled renderings, captioned Preserved experiment logs. Exact final originals for four Study 1 cells remain unavailable. This contribution does not establish completion of the global submission ZIP.

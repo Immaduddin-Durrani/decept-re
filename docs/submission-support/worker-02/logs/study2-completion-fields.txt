@@ -1,0 +1,19 @@
+Preserved experiment logs
+Selected fields from the retained November 24 report.
+Source SHA256: 2f6e88b5fcccfa68a66774518191e265b93bc480952996a18277a5273bc2de42
+
+{
+  "study_id": "runtime-guidance80-nemotron-v3",
+  "worker": "worker-02",
+  "snapshot_utc": "2026-11-24T12:00:03.168879+00:00",
+  "assigned": 16,
+  "completed": 16,
+  "solved": 13,
+  "unsolved": 3,
+  "pending": 0,
+  "paused": 0,
+  "interrupted": 0,
+  "window_status": "assigned_complete",
+  "cleanup_passed": true,
+  "run_id": "20261124T070132807419Z"
+}

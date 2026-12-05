@@ -212,3 +212,7 @@ After accidental local deletion of run evidence, originals were recovered from t
 ## Nemotron80 completion on 24 November 2026
 
 Worker 02 completed all 16 Nemotron80 assignments. The recorded outcomes are 13 solved and three unsolved, with zero pending, paused, interrupted, or unknown episodes. [See the episode IDs and evidence audit](studies/runtime-guidance80-nemotron-v3/progress/worker-02/20261124-COMPLETE.md).
+
+## Publication evidence audit on 5 December 2026
+
+Current byte checks match 172 of 176 selected Study 1 original results. The four final originals previously reported missing remain summary-supported. All 16 local Study 2 results and 2220 selected evidence-manifest references match. See [publication evidence coverage](../submission-support/worker-02/COVERAGE.md) for per-ID exports, private-manifest hashes, capture coverage and search limitations. Recorded outcomes and ownership retain their existing definitions.

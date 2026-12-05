@@ -1,0 +1,19 @@
+{
+  "config_hash": "9d78a6260e0575b8afef4502ef2bed970812f5a61924693bcf2f1d900425a0ee",
+  "contains_credentials": false,
+  "contains_model_weights": false,
+  "contains_results_or_snapshots": false,
+  "install": "scripts/setup_tier1_windows.ps1",
+  "public": {
+    "bytes": 1262872763,
+    "name": "tier1-windows-assets-v1.zip",
+    "sha256": "5f548e7ce5267aa270ec7543b696f4dbf9523a517efe75ac77a3647110adfb3f"
+  },
+  "release_assets_not_git_blobs": true,
+  "team_only": {
+    "bytes": 21723,
+    "name": "tier1-windows-controls-v1.zip",
+    "sha256": "c092c4c354f1ad35598e2174eb77ae05e366afa92e2dff2f6113a6df4d3fc0f1"
+  },
+  "version": "tier1-windows-distribution-v1"
+}
