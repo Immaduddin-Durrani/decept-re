@@ -20,3 +20,5 @@ All six paper reproduction entry points passed; all 29 generated numerical artif
 Private file-manifest SHA-256 ce91892fc257e90135379d230d03e029cc827384ea833dc9ebb7c5b299123a8e.
 Private reading-ledger SHA-256 cf54cb7e47e49760c8d94a6a9ee22f25bb62cb9ec7db15b296b3d5420190be1b.
 Original captures, results, conversations, requests/responses/streams, accounting, qualification and continuation state were retained. No deletion, experiments, qualification, provider calls, VM runs or allocation changes occurred. Primary-analysis eligibility remains unadjudicated. The global ZIP still requires coordinated review of all host contributions and the disclosed missing originals.
+
+A private archive built from commit d360ff49d9615f881bcc8b883aa7f3fcf3588e7d contained both reviewed host contributions and measured 13,190,151 bytes. CRC, 1222 extracted archive-manifest entries and all six numerical entry points passed, with 29 byte-identical outputs. results/PACKAGING_CHECK.json binds that test snapshot. The ZIP stayed local.

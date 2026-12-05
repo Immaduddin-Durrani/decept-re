@@ -1,0 +1,12 @@
+{
+  "tested_source_commit": "d360ff49d9615f881bcc8b883aa7f3fcf3588e7d",
+  "archive_bytes": 13190151,
+  "archive_sha256": "6eb7df4b8eb93346f3a01ebe4ae33382dccab8368dc33d8fd60240f1ecb10689",
+  "crc": "passed",
+  "worker02_files_match_source_bytes": true,
+  "worker03_contribution_included": true,
+  "extracted_archive_manifest_entries_verified": 1222,
+  "extracted_numerical_entry_points_passed": 6,
+  "extracted_numerical_outputs_byte_equal": 29,
+  "scope": "Private packaging test of the named commit; evidence/semantic coverage limitations remain in COVERAGE.md. No external ZIP upload."
+}
