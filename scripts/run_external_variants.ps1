@@ -27,11 +27,11 @@ Write-Host "Private preparation: $prepared"
 if ($PrepareOnly) { return }
 Write-Host "Progress folder: $output"
 Write-Host "Monitor in another PowerShell window: .\scripts\monitor_external_variants.ps1 -RunFolder `"$output`""
-Write-Host "Phase: $Phase. WHPX builds; TCG checks exact artifacts in evaluation-role images. No accelerator fallback."
-Write-Host 'READY requires WHPX qualification AND TCG compatibility. Build-only success is not research-ready.'
+Write-Host "Phase: $Phase. TCG builds; TCG runs full case suites on exact artifacts in evaluation-role images. No accelerator fallback."
+Write-Host 'READY requires TCG qualification AND full TCG evaluation-image qualification. Build-only success is not research-ready.'
 $buildArguments=@('-B','-u',(Join-Path $projectRoot 'tools\external_study\variant_vm_build.py'),'--prepared',$prepared,'--out',$output,'--phase',$Phase,'--max-minutes',"$MaxMinutes")
 if ($Resume) { $buildArguments+='--resume' }
 & $python @buildArguments
 if ($LASTEXITCODE -ne 0) { throw "Not qualified; inspect retained logs in $output. Do not launch research episodes." }
-if ($Phase -eq 'build') { Write-Host "WHPX build qualified: $output\BUILD_QUALIFIED.json. TCG compatibility still required." }
+if ($Phase -eq 'build') { Write-Host "TCG build qualified: $output\BUILD_QUALIFIED.json. full TCG evaluation-image qualification still required." }
 else { Write-Host "Qualification finished: $output\READY.json. Behavioural cue effectiveness remains untested." }

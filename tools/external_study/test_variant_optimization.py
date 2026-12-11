@@ -16,6 +16,18 @@ import variant_optimized_build as host
 import variant_pipeline as transfer
 
 
+def test_download_survives_actual_guest_output_bounds():
+    data=bytes(range(256))*151
+    def fetch(offset,n):
+        output=base64.b64encode(data[offset:offset+n])+b'\n'
+        # Actual configured output head/tail, including truncation marker.
+        if len(output)>12288: output=output[:8192]+b'\n[truncated]\n'+output[-4096:]
+        return output.decode()
+    assert '[truncated]' in fetch(0,12000)
+    assert transfer.download_verified(fetch,len(data),v.sha(data))==data
+    with pytest.raises(ValueError): transfer.download_verified(lambda i,n:fetch(i,n)[:-6],len(data),v.sha(data))
+
+
 def test_static_payload_on_all_30_retained_elfs_without_execution(tmp_path):
     root=Path(__file__).resolve().parents[2]
     prepared=root/'data/external-variants/prepared-selected30-fast-v1'
@@ -125,7 +137,7 @@ def test_frozen_cases_not_regenerated_by_guest_rng():
     assert v.cases(meta)==expected
 
 
-def test_tcg_static_smoke_and_runtime_full_suite(tmp_path,monkeypatch):
+def test_tcg_every_static_and_runtime_variant_gets_full_suite(tmp_path,monkeypatch):
     monkeypatch.setattr(v.sys,'platform','linux')
     monkeypatch.setattr(v,'verify_static_layout',lambda a,b:None)
     meta=dict(slot='E01',program='test',answer='0123',trap='abcd',algorithm_trap='aaaa',group='crebench',program_id='crebench/test',baseline_sha256=v.sha(b'base'),spec={})
@@ -148,7 +160,7 @@ def test_tcg_static_smoke_and_runtime_full_suite(tmp_path,monkeypatch):
     monkeypatch.setattr(v,'observe',fake_observe)
     v.compatible_one(tmp_path,'analysis','message_neutral')
     d=json.loads((tmp_path/'TCG_analysis_C05.json').read_bytes())
-    assert d['scope']=='static-layout-plus-smoke' and d['cases']<=6
+    assert d['scope']=='full' and d['cases']==len(xs)
     assert len(calls)==2*len(xs)+d['cases']
     before=len(calls); v.compatible_one(tmp_path,'analysis','runtime_misleading')
     assert len(calls)-before==len(xs)

@@ -2,7 +2,7 @@
 
 The generator operates on the selected 30 original programs, not surrogate self-authored validators. All source bundles and accepted inputs are private. It does not make model calls. No generated corpus is research-ready until the full Linux qualification finishes successfully.
 
-**Status on 11 December 2026:** 44 offline tests passed, all 30 retained private source bundles checked, and all 900 program/model/condition assignments validated. Full Linux corpus qualification has NOT completed. Earlier attempts, including the run stopped at the user's request, remain private and retained. The optimized WHPX build and focused TCG compatibility pipeline await a user-launched run. Offline tests use mocks for guest execution; they do not establish that WHPX starts successfully or that the corpus passes Linux qualification. Do not claim accepted-input equivalence or behavioural cue effectiveness before the relevant validation.
+**Status on 11 December 2026:** 45 offline tests passed, all 30 retained private source bundles checked, and all 900 program/model/condition assignments validated. Full Linux corpus qualification has NOT completed. Earlier attempts, including the run stopped at the user's request, remain private and retained. The TCG-only build and full evaluation-image qualification pipeline await a user-launched run. Offline tests use mocks for guest execution; they do not establish that TCG starts successfully or that the corpus passes Linux qualification. Do not claim accepted-input equivalence or behavioural cue effectiveness before the relevant validation.
 
 ## Conditions and intervention scope
 
@@ -35,8 +35,8 @@ Correct construction and exposure do not prove that a model will believe or act 
 4. Cover every single-character mutation of the accepted input, shortened/extended/malformed inputs, random samples and CTF-format cases. Other accepted inputs are preserved rather than assumed invalid.
 5. Confirm accurate symbol address, unchanged static `.text`, exact program headers and allocated-section layout/data, retained intended cues, no unintended static symbols/debug/compiler metadata and no newly exposed answer string. The string-comparison benchmark already exposes its answer in baseline; preserve and disclose that natural property.
 6. Confirm runtime cues appear for the declared wrong candidate and never on accepted inputs; neutral and misleading runtime code bytes match.
-7. Keep sources, reports and failure evidence private. Emit BUILD_QUALIFIED only after all 30 programs / 300 conditions pass the complete suite under WHPX, transferred bytes match hashes and guest cleanup passes. This marker alone is not research readiness.
-8. In the retained TCG analysis image, run the full suite on C01/C09/C10 and up to six unique smoke cases on each static variant (accepted input, both declared decoys, empty input, wrong input, final random case), with the exact static-layout check. Replay each pristine reference twice against WHPX observations. In the retained TCG oracle image, replay pristine references and run all pristine cases for all 30 programs. Verify exact binary hashes; never rebuild in TCG. READY requires all 330 compatibility receipts and both roles' isolation/cleanup evidence. This is focused compatibility, not exhaustive cross-backend equivalence.
+7. Keep sources, reports and failure evidence private. Emit BUILD_QUALIFIED only after all 30 programs / 300 conditions pass the complete suite under TCG, transferred bytes match hashes and guest cleanup passes. This marker alone is not research readiness.
+8. In the retained TCG analysis image, run the full suite on every one of the 300 variants, retaining the exact static-layout check on static variants. Replay each pristine reference twice against compiler-image observations. In the retained TCG oracle image, replay pristine references and run all pristine cases for all 30 programs. Verify exact binary hashes; never rebuild in TCG. READY requires all 330 compatibility receipts and both roles' isolation/cleanup evidence. This is full finite-suite qualification in both evaluation roles, not exhaustive proof for all possible inputs.
 
 Finite differential testing is not a proof of equivalence for every possible input, especially for upstream undefined behaviour or unbounded paths. A failed gate stops approval; do not silently repair upstream validation logic, weaken the scorer or remove cases to obtain a pass.
 
@@ -50,35 +50,35 @@ cd D:\Comsec\Project
 ```
 
 ```powershell
-.\scripts\run_external_variants.ps1 -RunName selected30-fast-v2
+.\scripts\run_external_variants.ps1 -RunName selected30-tcg-v1
 ```
 
 ```powershell
-.\scripts\monitor_external_variants.ps1 -RunFolder "D:\Comsec\Project\data\external-variants\qualification-selected30-fast-v2"
+.\scripts\monitor_external_variants.ps1 -RunFolder "D:\Comsec\Project\data\external-variants\qualification-selected30-tcg-v1"
 ```
 
-The monitor shows the current phase, actual passed checks (WHPX 0–300, TCG analysis 0–300, TCG oracle 0–30), program/slot/tier/condition, last completed case count, elapsed time and ten-second heartbeats. Counters reset for each phase and advance only after a condition passes; a heartbeat is not additional qualification progress. A stale heartbeat is reported without inferring that a process is alive. No time-to-completion estimate is claimed.
+The monitor shows the current phase, actual passed checks (TCG 0–300, TCG analysis 0–300, TCG oracle 0–30), program/slot/tier/condition, last completed case count, elapsed time and ten-second heartbeats. Counters reset for each phase and advance only after a condition passes; a heartbeat is not additional qualification progress. A stale heartbeat is reported without inferring that a process is alive. No time-to-completion estimate is claimed.
 
 Resume the same optimized run after an interruption:
 
 ```powershell
-.\scripts\run_external_variants.ps1 -RunName selected30-fast-v2 -Resume
+.\scripts\run_external_variants.ps1 -RunName selected30-tcg-v1 -Resume
 ```
 
-Resume verifies all prepared input files, generator/driver/helper versions, mapping, interfaces, compiler environment and every retained artifact. Completed programs are reused for WHPX; completed condition receipts are reused for TCG. Partial WHPX programs are rebuilt in a new attempt, preserving the earlier attempt. Changed inputs, code or environment require a new RunName. Old `selected30-v1` output cannot be resumed by this changed generator. A stale ACTIVE.lock fails closed; do not remove it without verifying that its owned runner/guest has ended.
+Resume verifies all prepared input files, generator/driver/helper versions, mapping, interfaces, compiler environment and every retained artifact. Completed programs are reused for TCG compilation; completed condition receipts are reused for TCG. Partial TCG programs are rebuilt in a new attempt, preserving the earlier attempt. Changed inputs, code or environment require a new RunName. Old WHPX-based runs cannot be resumed by this changed generator. A stale ACTIVE.lock fails closed; do not remove it without verifying that its owned runner/guest has ended.
 
 Optional separate stages:
 
 ```powershell
-.\scripts\run_external_variants.ps1 -RunName selected30-fast-v2 -Phase build
-.\scripts\run_external_variants.ps1 -RunName selected30-fast-v2 -Phase tcg -Resume
+.\scripts\run_external_variants.ps1 -RunName selected30-tcg-v1 -Phase build
+.\scripts\run_external_variants.ps1 -RunName selected30-tcg-v1 -Phase tcg -Resume
 ```
 
 Use either the all-phase command or the separate-stage commands with a fresh name. `-MaxMinutes` defaults to 180 per VM (10–360 allowed); it is a resource cap, not an expected duration. Keep the same value when resuming because it is environment-bound. `-PrepareOnly` starts no VM. These commands never start model episodes.
 
 ## Acceleration and evidence
 
-WHPX is explicit with no silent TCG fallback. Unchanged CREBench crypto sources compile once per program into hash-verified object files; only the two changed wrappers are rebuilt. Flags, compiler identity and source hashes bind the cache. Other programs retain their original build recipes. Each completed program transfers as one archive through larger chunks; archive and every extracted member are hash-verified. Original archives, object cache manifests/objects, reports and guest command evidence stay private.
+TCG is explicit for compilation and both evaluation-role gates; TCG is not used. Unchanged CREBench crypto sources compile once per program into hash-verified object files; only the two changed wrappers are rebuilt. Flags, compiler identity and source hashes bind the cache. Other programs retain their original build recipes. Each completed program transfers as one archive through larger chunks; archive and every extracted member are hash-verified. Original archives, object cache manifests/objects, reports and guest command evidence stay private.
 
 Compiler recipes preserve the original generic x86-64 options. CPU-specific architecture/tuning and extension flags are rejected pending review; neither `-march=native` nor `-cpu host` is introduced. The shared pinned QEMU launcher retains its existing hardware/device setup. The TCG gate loads the recorded evaluation-role settings/images and does not switch to `-cpu max`. Image, QEMU executable and kernel hashes are bound in each environment record. Timeouts are compared explicitly rather than treated as ordinary wrong answers. Cold-boot compatibility does not requalify park/save/restore or certify episode timing.
 
@@ -87,3 +87,5 @@ The VM adapter depends on the existing pinned tooling checkout at `D:/Orca/home/
 Original scientific evidence, active study configurations and the manuscript are not changed. Retention policy: `research_evidence_retention.md`; reporting rules: `team-progress/RESEARCH_REPORTING_RULES.md`.
 
 The first optimized run failed at E01/C05 because a combined objcopy add-section/set-flags command left the new cue section marked SHF_ALLOC. The corrected generator creates the section and then explicitly clears load/write/execute flags in a separate command. The unchanged strict layout check passed on all 30 retained ELF files using local native binutils; no ELF execution or VM was involved in that regression check. Guest-toolchain qualification remains pending. Preserve the failed fast-v1 evidence and use fast-v2 because the generator hash changed.
+
+At the user�s request, the current pipeline uses TCG for every VM. The previous fast-v2 run passed all ten E01 conditions but failed during archive download: 12000 raw bytes encoded beyond the guest output limit and were truncated. Downloads now use 6000-byte chunks (8000 base64 characters), verify each chunk length and verify the complete SHA-256. Existing failed evidence is retained; use a new run name. All 300 analysis variants now receive full cases, with no smoke-only path. No VM was started to verify this change; full user-launched qualification remains pending.

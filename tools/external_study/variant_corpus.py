@@ -323,39 +323,38 @@ def check_observation(meta, condition, value, verdict, observed, expected, origi
 
 
 def compatible_one(folder, role, only):
-    """No compilation: full runtime/baseline cases, static layout plus smoke."""
+    """No compilation: full cases on every analysis variant and pristine oracle."""
     if not sys.platform.startswith('linux'): raise ValueError('Compatibility requires Linux')
     folder=folder.resolve(); meta=json.loads((folder/'private.json').read_bytes())
     pristine=folder/'pristine'; pristine.chmod(0o500)
     if sha(pristine.read_bytes())!=meta['baseline_sha256']: raise ValueError('Pristine changed')
-    xs=cases(meta); whpx=json.loads((folder/'REFERENCE_PRIVATE.json').read_bytes())
-    if whpx['input_binding']!=sha((folder/'private.json').read_bytes()) or whpx['case_sha256']!=sha(json.dumps(xs).encode()):
-        raise ValueError('WHPX reference binding changed')
-    expected=[(v,{**o,'stdout':base64.b64decode(o['stdout']),'stderr':base64.b64decode(o['stderr'])}) for v,o in whpx['observations']]
+    xs=cases(meta); compiler_reference=json.loads((folder/'REFERENCE_PRIVATE.json').read_bytes())
+    if compiler_reference['input_binding']!=sha((folder/'private.json').read_bytes()) or compiler_reference['case_sha256']!=sha(json.dumps(xs).encode()):
+        raise ValueError('Compiler reference binding changed')
+    expected=[(v,{**o,'stdout':base64.b64decode(o['stdout']),'stderr':base64.b64decode(o['stderr'])}) for v,o in compiler_reference['observations']]
     cache=folder/f'TCG_REFERENCE_{role}_PRIVATE.json'
     if cache.exists():
         data=json.loads(cache.read_bytes())
-        if data['whpx_reference_sha256']!=sha((folder/'REFERENCE_PRIVATE.json').read_bytes()): raise ValueError('Reference cache changed')
+        if data['compiler_reference_sha256']!=sha((folder/'REFERENCE_PRIVATE.json').read_bytes()): raise ValueError('Reference cache changed')
     else:
         first=[observe(pristine,x,meta['spec']) for x in xs]
         second=[observe(pristine,x,meta['spec']) for x in xs]
         if first!=expected or second!=expected: raise ValueError('TCG/pristine backend discrepancy or nondeterminism')
-        save(cache,dict(whpx_reference_sha256=sha((folder/'REFERENCE_PRIVATE.json').read_bytes())))
+        save(cache,dict(compiler_reference_sha256=sha((folder/'REFERENCE_PRIVATE.json').read_bytes())))
     index=CONDITIONS.index(only)+1
     binary=folder/'qualified'/f'C{index:02}'/'program'; binary.chmod(0o500)
     report=json.loads((folder/'QUALIFIED.json').read_bytes())
     bound=next(c for c in report['conditions'] if c['name']==only)
     if sha(binary.read_bytes())!=bound['binary_sha256']: raise ValueError('Compatibility binary hash changed')
     if role=='oracle' and only!='baseline': raise ValueError('Pristine oracle executes baseline only')
-    full=role=='oracle' or only in ('baseline','runtime_neutral','runtime_misleading')
-    if not full: verify_static_layout(pristine.read_bytes(),binary.read_bytes())
-    selected=list(range(len(xs))) if full else sorted({0,xs.index(meta['trap']),xs.index(meta['algorithm_trap']),xs.index(''),xs.index('wrong'),len(xs)-1})
+    if not only.startswith('runtime_'): verify_static_layout(pristine.read_bytes(),binary.read_bytes())
+    selected=list(range(len(xs)))
     for i in selected:
         x=xs[i]; verdict,original=expected[i]
         actual,observed=observe(binary,x,meta['spec'])
         check_observation(meta,only,x,actual,observed,verdict,original)
     save(folder/f'TCG_{role}_C{index:02}.json',dict(status='passed',slot=meta['slot'],role=role,
-        condition=f'C{index:02}',binary_sha256=bound['binary_sha256'],cases=len(selected),scope='full' if full else 'static-layout-plus-smoke',
+        condition=f'C{index:02}',binary_sha256=bound['binary_sha256'],cases=len(selected),scope='full',
         input_binding=sha((folder/'private.json').read_bytes()),reference_sha256=sha((folder/'REFERENCE_PRIVATE.json').read_bytes())))
 
 
@@ -500,11 +499,11 @@ def seal(prepared, output, build_only=False):
          caveat='Finite equivalence and cue-exposure qualification; model influence is not yet measured.')
     if build_only:
         from variant_optimized_build import phase_verified
-        if not phase_verified(output,'whpx-build'): raise ValueError('WHPX successful cleanup evidence missing')
+        if not phase_verified(output,'tcg-build'): raise ValueError('Compiler successful cleanup evidence missing')
         save(output/'BUILD_QUALIFIED.json',qualification)
     else:
         from variant_optimized_build import phase_verified
-        if not all(phase_verified(output,label) for label in ('whpx-build','tcg-analysis','tcg-oracle')):
+        if not all(phase_verified(output,label) for label in ('tcg-build','tcg-analysis','tcg-oracle')):
             raise ValueError('Backend isolation/cleanup evidence incomplete')
         for row in plan['programs']:
             for role,ids in [('analysis',range(1,11)),('oracle',[1])]:

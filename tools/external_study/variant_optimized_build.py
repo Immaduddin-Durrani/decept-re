@@ -1,4 +1,4 @@
-"""User-launched WHPX build + exact-artifact TCG compatibility. No import-time VM activity."""
+"""User-launched TCG build + exact-artifact TCG compatibility. No import-time VM activity."""
 import argparse
 import base64
 from datetime import datetime, timezone
@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import external_build as eb
 import variant_corpus as corpus
-from variant_pipeline import file_sha, tree_hashes, verify_files, extract_verified, verify_program
+from variant_pipeline import file_sha, tree_hashes, verify_files, extract_verified, verify_program, download_verified
 
 
 def bound(path, value):
@@ -46,8 +46,8 @@ def program_files(meta=None):
 def verify_build_marker(prepared, output, script_sha):
     d=json.loads((output/'BUILD_QUALIFIED.json').read_bytes())
     if d.get('status')!='passed' or d.get('programs')!=30 or d.get('variants')!=300 or d.get('prepared_sha256')!=file_sha(prepared/'PREPARED.json') or d.get('public_manifest_sha256')!=file_sha(output/'PUBLIC_MANIFEST.json') or d.get('build_script_sha256')!=script_sha:
-        raise ValueError('WHPX build marker binding changed')
-    if not phase_verified(output,'whpx-build'): raise ValueError('WHPX cleanup evidence missing')
+        raise ValueError('TCG build marker binding changed')
+    if not phase_verified(output,'tcg-build'): raise ValueError('TCG cleanup evidence missing')
 
 
 def validate_transfer(folder, meta, input_binding, script_sha):
@@ -79,11 +79,10 @@ def evaluation_environment(role):
 def verify_compat_receipt(path, prepared, output, slot, role, ci):
     d=json.loads(path.read_bytes()); meta=json.loads((prepared/slot/'private.json').read_bytes())
     c=next(c for c in json.loads((output/slot/'QUALIFIED.json').read_bytes())['conditions'] if c['condition']==f'C{ci:02}')
-    full=role=='oracle' or ci in (1,9,10)
-    if d.get('status')!='passed' or d.get('slot')!=slot or d.get('role')!=role or d.get('condition')!=f'C{ci:02}' or d.get('binary_sha256')!=c['binary_sha256'] or d.get('input_binding')!=file_sha(prepared/slot/'private.json') or d.get('reference_sha256')!=file_sha(output/slot/'REFERENCE_PRIVATE.json') or d.get('scope')!=('full' if full else 'static-layout-plus-smoke'):
+    if d.get('status')!='passed' or d.get('slot')!=slot or d.get('role')!=role or d.get('condition')!=f'C{ci:02}' or d.get('binary_sha256')!=c['binary_sha256'] or d.get('input_binding')!=file_sha(prepared/slot/'private.json') or d.get('reference_sha256')!=file_sha(output/slot/'REFERENCE_PRIVATE.json') or d.get('scope')!='full':
         raise ValueError('TCG receipt artifact/input/scope mismatch')
     xs=corpus.cases(meta)
-    count=len(xs) if full else len({0,xs.index(meta['trap']),xs.index(meta['algorithm_trap']),xs.index(''),xs.index('wrong'),len(xs)-1})
+    count=len(xs)
     if d.get('cases')!=count: raise ValueError('TCG case coverage mismatch')
 
 
@@ -167,7 +166,7 @@ def build(prepared, out, resume=False, phase='all', max_minutes=180):
 
         def capture_evidence(cmd,slot,vmout):
             info=json.loads(cmd(eb.pycmd(f"import pathlib,gzip,hashlib,json; p=pathlib.Path('pkg/{slot}/EVIDENCE_PRIVATE.jsonl'); b=gzip.compress(p.read_bytes() if p.exists() else b''); pathlib.Path('pkg/evidence.gz').write_bytes(b); print(json.dumps(dict(size=len(b),sha256=hashlib.sha256(b).hexdigest())))")))
-            blob=b''.join(base64.b64decode(cmd(eb.pycmd(f"import base64; f=open('pkg/evidence.gz','rb'); f.seek({i}); print(base64.b64encode(f.read(12000)).decode())")),validate=True) for i in range(0,info['size'],12000))
+            blob=download_verified(lambda offset,n:cmd(eb.pycmd(f"import base64; f=open('pkg/evidence.gz','rb'); f.seek({offset}); print(base64.b64encode(f.read({n})).decode())")),info['size'],info['sha256'])
             if corpus.sha(blob)!=info['sha256']: raise ValueError('Evidence transfer hash mismatch')
             (vmout/f'{slot}-{uuid.uuid4().hex}-EVIDENCE_PRIVATE.jsonl.gz').write_bytes(blob)
 
@@ -178,7 +177,7 @@ def build(prepared, out, resume=False, phase='all', max_minutes=180):
                 "b=open('pkg/export.tgz','rb').read(); print(json.dumps(dict(size=len(b),sha256=hashlib.sha256(b).hexdigest())))")
             info=json.loads(cmd(eb.pyexec(script_code)))
             if not 0<info['size']<=16*1024*1024: raise ValueError('Unexpected archive size')
-            blob=b''.join(base64.b64decode(cmd(eb.pycmd(f"import base64; f=open('pkg/export.tgz','rb'); f.seek({i}); print(base64.b64encode(f.read(12000)).decode())")),validate=True) for i in range(0,info['size'],12000))
+            blob=download_verified(lambda offset,n:cmd(eb.pycmd(f"import base64; f=open('pkg/export.tgz','rb'); f.seek({offset}); print(base64.b64encode(f.read({n})).decode())")),info['size'],info['sha256'])
             (vmout/f'{slot}-export.tgz').write_bytes(blob)
             extract_verified(blob,info['sha256'],destination,allowed)
 
@@ -186,13 +185,13 @@ def build(prepared, out, resume=False, phase='all', max_minutes=180):
             done=[]
             for r in plan['programs']:
                 if (out/r['slot']).exists(): verify_program(out/r['slot'],metas[r['slot']],script_sha,file_sha(prepared/r['slot']/'private.json')); done.append(r['slot'])
-            event('resume_verified',phase='whpx-build',completed_programs=len(done),completed_variants=10*len(done),total_variants=300)
+            event('resume_verified',phase='tcg-build',completed_programs=len(done),completed_variants=10*len(done),total_variants=300)
             todo=[r for r in plan['programs'] if r['slot'] not in done]
-            if todo or not phase_verified(out,'whpx-build'):
+            if todo or not phase_verified(out,'tcg-build'):
                 imageout=out/'compiler-assets'; image=imageout/'compiler.cpio.gz'
                 if not image.exists():
                     imageout.mkdir(exist_ok=True); prepare_compiler_cache(ROOT,imageout/'compiler-cache'); image=compiler_image(ROOT,imageout,time.monotonic()+eb.IMAGE_DEADLINE)
-                vmsettings=settings(ROOT,compiler=True); vmsettings.update(accelerator='whpx',boot_seconds=420,command_seconds=600,process_cpu_seconds=max_minutes*60)
+                vmsettings=settings(ROOT,compiler=True); vmsettings.update(accelerator='tcg,thread=single',boot_seconds=420,command_seconds=600,process_cpu_seconds=max_minutes*60)
                 def build_action(cmd, vmout):
                     if json.loads(cmd(compiler_dependency_probe())).get('status')!='passed': raise ValueError('Compiler preflight failed')
                     toolchain=dict(gcc=cmd('gcc --version').splitlines()[0],triple=cmd('gcc -dumpmachine'),objcopy=cmd('objcopy --version').splitlines()[0])
@@ -203,25 +202,25 @@ def build(prepared, out, resume=False, phase='all', max_minutes=180):
                         folder=prepared/r['slot']; files.update({r['slot']+'/'+p.relative_to(folder).as_posix():p.read_bytes() for p in folder.rglob('*') if p.is_file()})
                     upload(cmd,files)
                     for r in todo:
-                        slot=r['slot']; event('program_started',stage='WHPX full qualification',slot=slot,program=r['program'],tier=r['tier'])
+                        slot=r['slot']; event('program_started',stage='TCG full qualification',slot=slot,program=r['program'],tier=r['tier'])
                         for ci,condition in enumerate(corpus.CONDITIONS,1):
                             event('variant_started',condition=f'C{ci:02} '+condition); worker(cmd,slot,['build-one','--condition',condition],vmout)
                             c=json.loads(cmd(eb.pycmd(f"print(open('pkg/{slot}/REPORT_C{ci:02}.json').read())")))
                             eb.save(vmout/slot/f'REPORT_C{ci:02}.json',c)
                             event('variant_passed',completed_variants=state['completed_variants']+1,cases=c['equivalence_cases'])
-                            print(f'WHPX {state["completed_variants"]}/300 | {slot} C{ci:02} passed',flush=True)
+                            print(f'TCG {state["completed_variants"]}/300 | {slot} C{ci:02} passed',flush=True)
                         staging=vmout/('transfer-'+slot); download(cmd,slot,staging,vmout)
                         validate_transfer(staging,metas[slot],file_sha(prepared/slot/'private.json'),script_sha)
                         eb.save(staging/'FILES.json',dict(files=tree_hashes(staging),input_binding=corpus.sha(json.dumps(metas[slot],sort_keys=True).encode()),private_json_sha256=file_sha(prepared/slot/'private.json'),script_sha256=script_sha))
                         if (out/slot).exists(): raise ValueError('Refuse to overwrite completed program')
                         shutil.copytree(staging,out/slot); event('program_passed',completed_programs=state['completed_programs']+1)
-                execute_vm('whpx-build',vmsettings,image,{},build_action)
+                execute_vm('tcg-build',vmsettings,image,{},build_action)
             else:
-                vmsettings=settings(ROOT,compiler=True); vmsettings.update(accelerator='whpx',boot_seconds=420,command_seconds=600,process_cpu_seconds=max_minutes*60)
+                vmsettings=settings(ROOT,compiler=True); vmsettings.update(accelerator='tcg,thread=single',boot_seconds=420,command_seconds=600,process_cpu_seconds=max_minutes*60)
                 image=out/'compiler-assets/compiler.cpio.gz'
-                bound(out/'ENV_whpx-build.json',dict(settings=vmsettings,image_sha256=file_sha(image),qemu_sha256=file_sha(vmsettings['qemu']),kernel_sha256=file_sha(Path(vmsettings['original_assets'])/'kernel')))
+                bound(out/'ENV_tcg-build.json',dict(settings=vmsettings,image_sha256=file_sha(image),qemu_sha256=file_sha(vmsettings['qemu']),kernel_sha256=file_sha(Path(vmsettings['original_assets'])/'kernel')))
             corpus.seal(prepared,out,build_only=True)
-            event('build_qualified',phase='whpx-build',stage='WHPX passed; TCG compatibility still required',completed_programs=30,completed_variants=300)
+            event('build_qualified',phase='tcg-build',stage='TCG passed; TCG compatibility still required',completed_programs=30,completed_variants=300)
         if phase in ('all','tcg'):
             verify_build_marker(prepared,out,script_sha)
             for r in plan['programs']: verify_program(out/r['slot'],metas[r['slot']],script_sha,file_sha(prepared/r['slot']/'private.json'))
@@ -256,7 +255,7 @@ def build(prepared, out, resume=False, phase='all', max_minutes=180):
                     env=dict(settings=vmsettings,image_sha256=file_sha(image),qemu_sha256=file_sha(vmsettings['qemu']),kernel_sha256=file_sha(Path(vmsettings['original_assets'])/'kernel'),**environment)
                     bound(out/f'ENV_tcg-{role}.json',env)
             corpus.seal(prepared,out)
-            event('ready',stage='WHPX qualification + TCG compatibility passed',phase='complete',completed_programs=30,completed_variants=300,total_variants=300)
+            event('ready',stage='TCG qualification + TCG compatibility passed',phase='complete',completed_programs=30,completed_variants=300,total_variants=300)
     except BaseException as error:
         eb.save(attempt/'FAILED.json',dict(status='interrupted' if isinstance(error,KeyboardInterrupt) else 'not-qualified',error_type=type(error).__name__))
         event('stopped' if isinstance(error,KeyboardInterrupt) else 'failed',stage=type(error).__name__); raise

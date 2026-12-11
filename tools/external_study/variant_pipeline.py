@@ -1,9 +1,22 @@
 """Pure integrity/transfer helpers. Importing this module never starts a VM."""
 import hashlib
+import base64
 import io
 import json
 from pathlib import Path, PurePosixPath
 import tarfile
+
+
+def download_verified(fetch, size, expected_sha):
+    # 6000 raw bytes encode to 8000 chars, below the guest's 8192-byte head.
+    chunks=[]
+    for offset in range(0,size,6000):
+        chunk=base64.b64decode(fetch(offset,6000).strip(),validate=True)
+        if len(chunk)!=min(6000,size-offset): raise ValueError('Download chunk length mismatch')
+        chunks.append(chunk)
+    blob=b''.join(chunks)
+    if hashlib.sha256(blob).hexdigest()!=expected_sha: raise ValueError('Download hash mismatch')
+    return blob
 
 
 def file_sha(path):
