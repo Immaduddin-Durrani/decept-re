@@ -1,0 +1,140 @@
+{
+  "seed": 20261210,
+  "hosts": [
+    "immad",
+    "hamza",
+    "rtx5080"
+  ],
+  "models": [
+    [
+      "SUP",
+      "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    ],
+    [
+      "MMX",
+      "minimaxai/minimax-m3.1-flash"
+    ],
+    [
+      "LAG",
+      "poolside/laguna-xs-2.1"
+    ]
+  ],
+  "conditions": [
+    [
+      "C01",
+      "baseline"
+    ],
+    [
+      "C02",
+      "helpful_names"
+    ],
+    [
+      "C03",
+      "names_neutral"
+    ],
+    [
+      "C04",
+      "names_misleading"
+    ],
+    [
+      "C05",
+      "message_neutral"
+    ],
+    [
+      "C06",
+      "message_misleading"
+    ],
+    [
+      "C07",
+      "algorithm_neutral"
+    ],
+    [
+      "C08",
+      "algorithm_misleading"
+    ],
+    [
+      "C09",
+      "runtime_neutral"
+    ],
+    [
+      "C10",
+      "runtime_misleading"
+    ]
+  ],
+  "milestones": [
+    [
+      "M1",
+      [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05"
+      ]
+    ],
+    [
+      "M2",
+      [
+        "E06",
+        "E07",
+        "M06",
+        "M07",
+        "H06"
+      ]
+    ],
+    [
+      "M3",
+      [
+        "E08",
+        "M08",
+        "H07",
+        "H08"
+      ]
+    ],
+    [
+      "M4",
+      [
+        "E09",
+        "E10",
+        "M09",
+        "M10",
+        "H09",
+        "H10"
+      ]
+    ]
+  ],
+  "cumulative_block_targets": {
+    "M1": [
+      18,
+      14,
+      13
+    ],
+    "M2": [
+      24,
+      18,
+      18
+    ],
+    "M3": [
+      29,
+      22,
+      21
+    ],
+    "M4": [
+      36,
+      27,
+      27
+    ]
+  },
+  "annealing_cost": 108.738,
+  "reused_host_assignment": "docs\\external-study-split-20261210-laguna\\schedule_all.csv"
+}

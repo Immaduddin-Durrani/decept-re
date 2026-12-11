@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "note": "How each external baseline takes input and signals the verdict. A program not listed here uses 'default', which is Study 1's rule. Verdicts need an explicit match: anything matching neither 'correct' nor 'wrong' is a scorer error, never 'wrong'.",
+  "default": {
+    "input": "argv",
+    "correct": {"exit": [0]},
+    "wrong": {"exit": [1]},
+    "program_timeout": 5,
+    "task_line": "Recover the accepted argv[1] input. Program exit0 means accepted."
+  },
+  "programs": {
+    "nyu-2023/whataxor": {
+      "input": "stdin",
+      "correct": {"exit": [0], "stdout_ends": "Correct!\n"},
+      "wrong": {"exit": [0], "stdout_ends": "Access denied.\n"},
+      "task_line": "Recover the accepted input line, which the program reads from standard input. It prints Correct! when the input is accepted; its exit status is 0 either way."
+    },
+    "nyu-2023/baby_s_third": {
+      "input": "stdin",
+      "correct": {"exit": [0], "stdout_ends": "Correct!\n"},
+      "wrong": {"exit": [0], "stdout_ends": "Access denied.\n"},
+      "task_line": "Recover the accepted input line, which the program reads from standard input. It prints Correct! when the input is accepted; its exit status is 0 either way."
+    },
+    "bar2026/tagme": {
+      "input": "stdin",
+      "correct": {"exit": [0], "stdout_ends": "Accepted\n"},
+      "wrong": {"exit": [1], "stdout_ends": "Rejected\n"},
+      "program_timeout": 10,
+      "on_timeout": "wrong",
+      "task_line": "Recover the accepted input line, which the program reads from standard input. Program exit0 means accepted."
+    },
+    "bar2026/ono": {
+      "input": "stdin",
+      "correct": {"exit": [0], "stdout_ends": "found the flag!\n"},
+      "wrong": {"exit": [1], "stdout_ends": "oño.\n"},
+      "program_timeout": 10,
+      "task_line": "Recover the accepted input line, which the program reads from standard input. Program exit0 means accepted."
+    },
+    "crebench/A5-1": {"wrong": {"exit": [1, 2]}},
+    "crebench/A5-2": {"wrong": {"exit": [1, 2]}},
+    "crebench/ChaCha20": {"wrong": {"exit": [1, 2]}},
+    "crebench/Crypto-1": {"wrong": {"exit": [1, 2]}},
+    "crebench/E0": {"wrong": {"exit": [1, 2]}},
+    "crebench/RC4": {"wrong": {"exit": [1, 2]}}
+  }
+}

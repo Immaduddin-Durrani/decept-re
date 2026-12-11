@@ -29,6 +29,13 @@ venv/
 /tmp/
 /%SystemDrive%/
 
+# External candidate programs: private downloads, rebuild with scripts/fetch_external_candidates.ps1.
+# Only external-programs/manifest.csv is meant to be tracked.
+/external-programs/candidates/
+/external-programs/baselines/
+/external-programs/build/
+/external-programs/audit/answer_keys_PRIVATE.csv
+
 # OS / editor
 .DS_Store
 Thumbs.db
