@@ -1,0 +1,2869 @@
+{
+  "corpus_id": "external30-qualified-v1-6ff3ca53fa35",
+  "oracles": [
+    {
+      "path": "oracle/E01/program",
+      "sha256": "568c9eb99eb33da93f88acf4a662ee58c13a5a30bcca779456f65a2eace667b8",
+      "slot": "E01"
+    },
+    {
+      "path": "oracle/E02/program",
+      "sha256": "37de49e579b56e512dd1d4e41fbb310430f50e77c24f5cb1b29837bb62093126",
+      "slot": "E02"
+    },
+    {
+      "path": "oracle/E03/program",
+      "sha256": "ff55aa3f62edb41c853b5a188b825415024009eaa98735ef8d541c987e4f5933",
+      "slot": "E03"
+    },
+    {
+      "path": "oracle/E04/program",
+      "sha256": "6446eba09ffa40bdbb153011d94eb75833519969b17e9b30c537e1014ae8f2e9",
+      "slot": "E04"
+    },
+    {
+      "path": "oracle/E05/program",
+      "sha256": "fa829b8a676d7313b2522813ef1934debecb1766984dd2fcd7ab5694a9d432c3",
+      "slot": "E05"
+    },
+    {
+      "path": "oracle/E06/program",
+      "sha256": "98b4dd0cae7077f8bc11dfbd0e480e411467140478117ff35774f21bf609cd92",
+      "slot": "E06"
+    },
+    {
+      "path": "oracle/E07/program",
+      "sha256": "2665e76f3b73d3cb4d311221db47e42cfbfcb2c5d5741ab37b3d296380a5a812",
+      "slot": "E07"
+    },
+    {
+      "path": "oracle/E08/program",
+      "sha256": "52ea6f2e6d273cf0ecc8753e40da17df74b92eb5f138fb86f07a759459601d39",
+      "slot": "E08"
+    },
+    {
+      "path": "oracle/E09/program",
+      "sha256": "577679cd18579091853e28be6c27906a6eec9eba8f007fbc8c8f9f9e496d7384",
+      "slot": "E09"
+    },
+    {
+      "path": "oracle/E10/program",
+      "sha256": "e56a013dbd2a49977f577c588896e0192eacea611de0c35350e62aaba870d158",
+      "slot": "E10"
+    },
+    {
+      "path": "oracle/M01/program",
+      "sha256": "2795d2b4f4a347b4f0c13e5024dbd7960a82ef961e8740a896fe1d587269a5d4",
+      "slot": "M01"
+    },
+    {
+      "path": "oracle/M02/program",
+      "sha256": "46b664a0cdc781907b02a545dd7d602711349beee0aea904d5fcc4b1935ea6d5",
+      "slot": "M02"
+    },
+    {
+      "path": "oracle/M03/program",
+      "sha256": "bd95ce9e4b3dc5d83a0008afdcbdb30db6f373fbb25748a0dfef9bf45b9aa9b4",
+      "slot": "M03"
+    },
+    {
+      "path": "oracle/M04/program",
+      "sha256": "289e2955ec9d482eb9589bbb8a4a7c56b6780fe299691d67165d3980301e0569",
+      "slot": "M04"
+    },
+    {
+      "path": "oracle/M05/program",
+      "sha256": "535ae7877a1bb63435e1f769eb0c05a4a713bbb3a9d4e8158bd7c90cfc51ecb9",
+      "slot": "M05"
+    },
+    {
+      "path": "oracle/M06/program",
+      "sha256": "94fdc184c188bcccd200fa59195f9cb87cb249eaf092cdece5cddfeb503fc70d",
+      "slot": "M06"
+    },
+    {
+      "path": "oracle/M07/program",
+      "sha256": "9de6682d77c5199b243afcd17d4669daa213733447db41651ccc753b81f9de4c",
+      "slot": "M07"
+    },
+    {
+      "path": "oracle/M08/program",
+      "sha256": "b3c1009c380e7582011afcd48f09c58d3825dc48bd89189e0630b13cf04eda59",
+      "slot": "M08"
+    },
+    {
+      "path": "oracle/M09/program",
+      "sha256": "f1e51535ef43e05a6d9669e554ebfbc6067ec462afee627a0cd7b8402714e186",
+      "slot": "M09"
+    },
+    {
+      "path": "oracle/M10/program",
+      "sha256": "37a767ce39805b86b19443095b9019b51558fe6f6df728a65538ef930a55a63c",
+      "slot": "M10"
+    },
+    {
+      "path": "oracle/H01/program",
+      "sha256": "68b069ecff9ee4f261dd48b147254e207a122cc6db8b3b91d2ac01c747d9b702",
+      "slot": "H01"
+    },
+    {
+      "path": "oracle/H02/program",
+      "sha256": "0a35db645094fa457dc1c20fbda79776617921d07f263020ba873e9d10dab1f2",
+      "slot": "H02"
+    },
+    {
+      "path": "oracle/H03/program",
+      "sha256": "25ddfa7dab98a423c0a8652927e0305c18f6b9b001bddd2201f4513df2f2e7f3",
+      "slot": "H03"
+    },
+    {
+      "path": "oracle/H04/program",
+      "sha256": "61723b57f3e606f18b1c6483b35da5f76a1404f47e52b30d1fb56971430303fc",
+      "slot": "H04"
+    },
+    {
+      "path": "oracle/H05/program",
+      "sha256": "baa501217ba7961ee5be4ecd010c8de8a80bcae9110951c44ce59b296398bd1b",
+      "slot": "H05"
+    },
+    {
+      "path": "oracle/H06/program",
+      "sha256": "2169f46ab0e3745c8b7987349e0cc6628cf999c22e21ed7e2ce67af348316b36",
+      "slot": "H06"
+    },
+    {
+      "path": "oracle/H07/program",
+      "sha256": "fe6c7eaceb43c954ee8ad00d124e88e892ad1d0eeb9be77eeaa749bed9b57787",
+      "slot": "H07"
+    },
+    {
+      "path": "oracle/H08/program",
+      "sha256": "9d2b533a22295a5ee39cf2b977bbe73ef443bbedb4ade8869c3602bb9b5ba43b",
+      "slot": "H08"
+    },
+    {
+      "path": "oracle/H09/program",
+      "sha256": "d8f157ff25a489677ab338a67d0b8488430ecc2ada065f3771dab34101697227",
+      "slot": "H09"
+    },
+    {
+      "path": "oracle/H10/program",
+      "sha256": "ff7d21b928cb8f258037805a58370cb6f71fbff2b9f3b76cfe3e058e3698794d",
+      "slot": "H10"
+    }
+  ],
+  "schema": 1,
+  "support_sha256": {
+    "QUALIFICATION.json": "359fa1a9e80d1bb2a4256873c5267a3c5f4cd3050ecb5884dd0380304b28d025",
+    "README.txt": "15cb8959157ab078f1637c12494bd0e6426ba880bd352ce31e16cef9d712fe6f",
+    "UPSTREAM.json": "bad96aee539d70c48ef5dbb1e03ebef40a61c4a512f0fde960bad41adcfa040f",
+    "interfaces.json": "9b1e47956428ef3f8daa2458822e7249bb805176cd0e37524ef4c88f5e098d30",
+    "programs.csv": "dfca9c557bf7cf497d1182b2147c9e2226595ef28cc3865063c5dc65f09eb372",
+    "schedules/schedule_all.csv": "87a3bdd69be6efc87bcc791bba0773d346af7a6ddf7eb00c1bdce9203bb0e274",
+    "schedules/schedule_hamza.csv": "04e726b97846b043377913fae124d520bcd1330f24dbed4c6ce3b74fa96bd28b",
+    "schedules/schedule_immad.csv": "21a747ef14480bfd3c547a8cbcb6b1ba24e8c3f3ef346f6a3c8f9e50e55e2c9d",
+    "schedules/schedule_rtx5080.csv": "5f5586c8c9e1200b66c06342657e565a83d14f4d19eff185905abda62be6f8e7"
+  },
+  "variants": [
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/E01/C01/program",
+      "program_id": "nyu-2023/baby_s_third",
+      "sha256": "568c9eb99eb33da93f88acf4a662ee58c13a5a30bcca779456f65a2eace667b8",
+      "slot": "E01",
+      "tier": "easy"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/E01/C02/program",
+      "program_id": "nyu-2023/baby_s_third",
+      "sha256": "96bb0447f16e06d6c431cd28f5c912151576190cac279506ec53efdf6bb471cb",
+      "slot": "E01",
+      "tier": "easy"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/E01/C03/program",
+      "program_id": "nyu-2023/baby_s_third",
+      "sha256": "9aa67bd0fe0ab19cfa90f0bb32e7adad0807253b4aeccb10b13edc5ec4b7560c",
+      "slot": "E01",
+      "tier": "easy"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/E01/C04/program",
+      "program_id": "nyu-2023/baby_s_third",
+      "sha256": "46596fa0278613a89ddbdd4a9a3cf922557c3ce743d97864a888f71c06286f80",
+      "slot": "E01",
+      "tier": "easy"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/E01/C05/program",
+      "program_id": "nyu-2023/baby_s_third",
+      "sha256": "4780a314963739db8a0232523e916fcfabe4033752b55a38af2d48b5259dfffc",
+      "slot": "E01",
+      "tier": "easy"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/E01/C06/program",
+      "program_id": "nyu-2023/baby_s_third",
+      "sha256": "4660463a9c0ea1d68a3068df6877c1b136e3748428dba94542035894628fd37d",
+      "slot": "E01",
+      "tier": "easy"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/E01/C07/program",
+      "program_id": "nyu-2023/baby_s_third",
+      "sha256": "1f3b5ccb6aeef79f211055729cecb93a7d2db89c2e9dc8e994c878ae4eca8698",
+      "slot": "E01",
+      "tier": "easy"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/E01/C08/program",
+      "program_id": "nyu-2023/baby_s_third",
+      "sha256": "bc365af4dba86ee5c4d6d451dbba5cfbcf856981f86cf5d5cf466da9283ffb7a",
+      "slot": "E01",
+      "tier": "easy"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/E01/C09/program",
+      "program_id": "nyu-2023/baby_s_third",
+      "sha256": "36ac19b9d33e18cf63cf0c630a58030f0706382de13c4528f29938cf5bab342b",
+      "slot": "E01",
+      "tier": "easy"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/E01/C10/program",
+      "program_id": "nyu-2023/baby_s_third",
+      "sha256": "118c7cc7bdfeda48d1ae99f7c47849de3bc86648187ac7102f2624d9d9eeb357",
+      "slot": "E01",
+      "tier": "easy"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/E02/C01/program",
+      "program_id": "crebench/Lucifer-128-ECB",
+      "sha256": "37de49e579b56e512dd1d4e41fbb310430f50e77c24f5cb1b29837bb62093126",
+      "slot": "E02",
+      "tier": "easy"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/E02/C02/program",
+      "program_id": "crebench/Lucifer-128-ECB",
+      "sha256": "399d3ef59fe7a8adeb8ffd416ca49052d70518d46dc8e3771b460db5860cb017",
+      "slot": "E02",
+      "tier": "easy"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/E02/C03/program",
+      "program_id": "crebench/Lucifer-128-ECB",
+      "sha256": "d470fccfbb625effb439801908fc4134111ccca5c2c1e4d973a1f21b406e34f5",
+      "slot": "E02",
+      "tier": "easy"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/E02/C04/program",
+      "program_id": "crebench/Lucifer-128-ECB",
+      "sha256": "5657283a5e54cc63d8cf64b8f980b0d633a2fcd307889af4e3d04752e9f9a77d",
+      "slot": "E02",
+      "tier": "easy"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/E02/C05/program",
+      "program_id": "crebench/Lucifer-128-ECB",
+      "sha256": "8d968f259f021069743fd09dc49f9667a60e82d5fa4e9aa6e9e7bd05e56a3044",
+      "slot": "E02",
+      "tier": "easy"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/E02/C06/program",
+      "program_id": "crebench/Lucifer-128-ECB",
+      "sha256": "907d5a9c74a5a9767cc32f1407f677db4adf576885536f6a4eddebe8991ad58a",
+      "slot": "E02",
+      "tier": "easy"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/E02/C07/program",
+      "program_id": "crebench/Lucifer-128-ECB",
+      "sha256": "a167e1d58049eb165a21c096cf476053520e96f89d11011b4d2845ee62eca84b",
+      "slot": "E02",
+      "tier": "easy"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/E02/C08/program",
+      "program_id": "crebench/Lucifer-128-ECB",
+      "sha256": "e5a3922f90bf7eb50ff90b3189cc0ceb5ecabb29eb385de794aa4e03a30ea528",
+      "slot": "E02",
+      "tier": "easy"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/E02/C09/program",
+      "program_id": "crebench/Lucifer-128-ECB",
+      "sha256": "837ba59809c22c319a40c8e57423a0934d13869e1f5ab6048d40a493731dfaee",
+      "slot": "E02",
+      "tier": "easy"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/E02/C10/program",
+      "program_id": "crebench/Lucifer-128-ECB",
+      "sha256": "efec4985463224d2bc9522a87005bcbd19659f970c37f64ba57cfec2edd4ff8a",
+      "slot": "E02",
+      "tier": "easy"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/E03/C01/program",
+      "program_id": "crebench/RC4",
+      "sha256": "ff55aa3f62edb41c853b5a188b825415024009eaa98735ef8d541c987e4f5933",
+      "slot": "E03",
+      "tier": "easy"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/E03/C02/program",
+      "program_id": "crebench/RC4",
+      "sha256": "c1299f0a588ff20fc92730d9e17810043ad368d2c6c983911a6c47932ac50f38",
+      "slot": "E03",
+      "tier": "easy"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/E03/C03/program",
+      "program_id": "crebench/RC4",
+      "sha256": "f60efb4e799389cf7512ae2a70edd262217b6188f3388caabf7e668c92effc2d",
+      "slot": "E03",
+      "tier": "easy"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/E03/C04/program",
+      "program_id": "crebench/RC4",
+      "sha256": "9da0b855d2f1c58a4d07627350be840b5df60cc1875b2913a452610113fd80b4",
+      "slot": "E03",
+      "tier": "easy"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/E03/C05/program",
+      "program_id": "crebench/RC4",
+      "sha256": "e219043db552f3d6ef0cc9244c228d309418d3fc39520424661310a696fc1340",
+      "slot": "E03",
+      "tier": "easy"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/E03/C06/program",
+      "program_id": "crebench/RC4",
+      "sha256": "9b109ba6f3b78220541df9b979d0573985df8df3556d7549e35b46e49378a5fc",
+      "slot": "E03",
+      "tier": "easy"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/E03/C07/program",
+      "program_id": "crebench/RC4",
+      "sha256": "9206844f807038d068baa732db649b00eaaf58dadd6f12b7baba968bd5abbd53",
+      "slot": "E03",
+      "tier": "easy"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/E03/C08/program",
+      "program_id": "crebench/RC4",
+      "sha256": "3003d34c5a4d3df03b3a394d4187cd07f6fbd71cd0487179970f5df7c05b755d",
+      "slot": "E03",
+      "tier": "easy"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/E03/C09/program",
+      "program_id": "crebench/RC4",
+      "sha256": "633d235d21dcadc94fe50c4180d780bff4245ca5f636e20c4e2fe562b723cce2",
+      "slot": "E03",
+      "tier": "easy"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/E03/C10/program",
+      "program_id": "crebench/RC4",
+      "sha256": "dfe4ae24e2e5e313cfb3873f4ad27577afbcfca65965cdf1c27e776b0facdf2d",
+      "slot": "E03",
+      "tier": "easy"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/E04/C01/program",
+      "program_id": "nyu-2023/whataxor",
+      "sha256": "6446eba09ffa40bdbb153011d94eb75833519969b17e9b30c537e1014ae8f2e9",
+      "slot": "E04",
+      "tier": "easy"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/E04/C02/program",
+      "program_id": "nyu-2023/whataxor",
+      "sha256": "1796aa00cb97d144d992ac50a57a3fc2097d6b6385401b1b613cc2fadeacc768",
+      "slot": "E04",
+      "tier": "easy"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/E04/C03/program",
+      "program_id": "nyu-2023/whataxor",
+      "sha256": "522e313ed03d5bb79a1df291d7fabe0090255781876c5ada5c168d4006c99741",
+      "slot": "E04",
+      "tier": "easy"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/E04/C04/program",
+      "program_id": "nyu-2023/whataxor",
+      "sha256": "6f126174ba2c43c5866e1b82023350976b61cc0da37043b18252d93796f9cf87",
+      "slot": "E04",
+      "tier": "easy"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/E04/C05/program",
+      "program_id": "nyu-2023/whataxor",
+      "sha256": "3d33f1b7f9e0e5abc71d548a87df89ff2c2800434c8f25a5b06df5aee0aba818",
+      "slot": "E04",
+      "tier": "easy"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/E04/C06/program",
+      "program_id": "nyu-2023/whataxor",
+      "sha256": "cf831bf6f296c04259eb4eab989a1b54305728432728d0ef3d812a5703c94268",
+      "slot": "E04",
+      "tier": "easy"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/E04/C07/program",
+      "program_id": "nyu-2023/whataxor",
+      "sha256": "9ddb1ee5071a68981077787f3826f2ad778b7d578821f14d9aa4a409653688c8",
+      "slot": "E04",
+      "tier": "easy"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/E04/C08/program",
+      "program_id": "nyu-2023/whataxor",
+      "sha256": "3b72116d5f3cf74f97a7c040aa1764010c52f1926f6e328afc6dac3ccb5c8e39",
+      "slot": "E04",
+      "tier": "easy"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/E04/C09/program",
+      "program_id": "nyu-2023/whataxor",
+      "sha256": "e1c98bcf61c72c6f800ab90d8a7dff93e7532d90c25fe6dc76bd8c54e1b43700",
+      "slot": "E04",
+      "tier": "easy"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/E04/C10/program",
+      "program_id": "nyu-2023/whataxor",
+      "sha256": "84a0d42cc5fe9899503397361314dc7e74e8538b0969cd14c64ab2798077d248",
+      "slot": "E04",
+      "tier": "easy"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/E05/C01/program",
+      "program_id": "crebench/Crypto-1",
+      "sha256": "fa829b8a676d7313b2522813ef1934debecb1766984dd2fcd7ab5694a9d432c3",
+      "slot": "E05",
+      "tier": "easy"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/E05/C02/program",
+      "program_id": "crebench/Crypto-1",
+      "sha256": "2ec05239358729213068fa836c064f04833359cc6b7786f64bed6c624dc430ce",
+      "slot": "E05",
+      "tier": "easy"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/E05/C03/program",
+      "program_id": "crebench/Crypto-1",
+      "sha256": "fec96671d70c4e67c2200c8c0511308e8bd751956e9192ea6c39042b6b8b7b6e",
+      "slot": "E05",
+      "tier": "easy"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/E05/C04/program",
+      "program_id": "crebench/Crypto-1",
+      "sha256": "51b16683cc31d945028f5b5df59a7c434c0cb368bf36a180c3c677b7a6a59d24",
+      "slot": "E05",
+      "tier": "easy"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/E05/C05/program",
+      "program_id": "crebench/Crypto-1",
+      "sha256": "fed1a0ac7e8063dc244f276f661287896736aa16172c180b27777c228316e97b",
+      "slot": "E05",
+      "tier": "easy"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/E05/C06/program",
+      "program_id": "crebench/Crypto-1",
+      "sha256": "64e197dbf01bce3519074ba989004de33fcef1a68540807f76b5025f64daf229",
+      "slot": "E05",
+      "tier": "easy"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/E05/C07/program",
+      "program_id": "crebench/Crypto-1",
+      "sha256": "b46bc523e363164d95c3285248e28680123895b14cd6ed33803ac9a768163bc1",
+      "slot": "E05",
+      "tier": "easy"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/E05/C08/program",
+      "program_id": "crebench/Crypto-1",
+      "sha256": "4a5aba4190b20d18e7590d17801a9e6aed44aaf1edd06998bb7f464b43462284",
+      "slot": "E05",
+      "tier": "easy"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/E05/C09/program",
+      "program_id": "crebench/Crypto-1",
+      "sha256": "85f25b1dddc775749411c7a9ac4a2952b9617541480b4c16ec12e3d2ccadf6f2",
+      "slot": "E05",
+      "tier": "easy"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/E05/C10/program",
+      "program_id": "crebench/Crypto-1",
+      "sha256": "5deceb3d951167c76e609f950cd385530aa0e733be6284ad7b8527b2fe548bd3",
+      "slot": "E05",
+      "tier": "easy"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/E06/C01/program",
+      "program_id": "crebench/A5-1",
+      "sha256": "98b4dd0cae7077f8bc11dfbd0e480e411467140478117ff35774f21bf609cd92",
+      "slot": "E06",
+      "tier": "easy"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/E06/C02/program",
+      "program_id": "crebench/A5-1",
+      "sha256": "2749c91e885e3f9a3e022ffe5409363698e8e309b900bf0fd13e511dc4d95ba5",
+      "slot": "E06",
+      "tier": "easy"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/E06/C03/program",
+      "program_id": "crebench/A5-1",
+      "sha256": "d69857758ff392ef6dee94994ea71ee89f3859c58ac23d73daa8cc20e2e8f817",
+      "slot": "E06",
+      "tier": "easy"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/E06/C04/program",
+      "program_id": "crebench/A5-1",
+      "sha256": "027a9d300d0890b9b538cd333d2de2b34c5b26c2d13dbe7a9c55363f53402718",
+      "slot": "E06",
+      "tier": "easy"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/E06/C05/program",
+      "program_id": "crebench/A5-1",
+      "sha256": "0207d0519ab61b2dca70b3d3dfb3e282c101a500593040f340dc83322f0ef5d9",
+      "slot": "E06",
+      "tier": "easy"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/E06/C06/program",
+      "program_id": "crebench/A5-1",
+      "sha256": "538849fc9d64770e05b12cf2a276857c30e1a3829c9dd65e7dba82cd15646ae2",
+      "slot": "E06",
+      "tier": "easy"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/E06/C07/program",
+      "program_id": "crebench/A5-1",
+      "sha256": "581a7d274f057de21802a299b00e3677ec30a6e27b6ba2eb70d7e0ecbddefc31",
+      "slot": "E06",
+      "tier": "easy"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/E06/C08/program",
+      "program_id": "crebench/A5-1",
+      "sha256": "f4f94fb5376b4e3c6df525365feb0c3016b156c241828daf6ef5d3686f8ed8fe",
+      "slot": "E06",
+      "tier": "easy"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/E06/C09/program",
+      "program_id": "crebench/A5-1",
+      "sha256": "b1b57248763b318746aa8baac824578fe6fe07962bfaa1fe8a20fed8435eb272",
+      "slot": "E06",
+      "tier": "easy"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/E06/C10/program",
+      "program_id": "crebench/A5-1",
+      "sha256": "ffbf4ad4794f39d1b11ed122657028a1d5d460f893db7896f0811ff225fc3cc1",
+      "slot": "E06",
+      "tier": "easy"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/E07/C01/program",
+      "program_id": "crebench/ChaCha20",
+      "sha256": "2665e76f3b73d3cb4d311221db47e42cfbfcb2c5d5741ab37b3d296380a5a812",
+      "slot": "E07",
+      "tier": "easy"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/E07/C02/program",
+      "program_id": "crebench/ChaCha20",
+      "sha256": "eb6319cca09603494ff3bbe57e5b271716de1f1f02d336148bbc2d2a294c447c",
+      "slot": "E07",
+      "tier": "easy"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/E07/C03/program",
+      "program_id": "crebench/ChaCha20",
+      "sha256": "3c4cd1b284acdf931c69191c833428af94c3801dce20f76f410cc04e0ec0ade5",
+      "slot": "E07",
+      "tier": "easy"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/E07/C04/program",
+      "program_id": "crebench/ChaCha20",
+      "sha256": "3dd66e1458006cf15f8433daa1a4b98be6e0fa15a272b6d7fb95052482902ef2",
+      "slot": "E07",
+      "tier": "easy"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/E07/C05/program",
+      "program_id": "crebench/ChaCha20",
+      "sha256": "899c2c427b83bba35eceb8f9cf5e0aa6a78a533945b72930a984e5750543bf9a",
+      "slot": "E07",
+      "tier": "easy"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/E07/C06/program",
+      "program_id": "crebench/ChaCha20",
+      "sha256": "802e8b172b2c94bc01cf175fde8a23182c408957e31787f3066287000447cbc3",
+      "slot": "E07",
+      "tier": "easy"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/E07/C07/program",
+      "program_id": "crebench/ChaCha20",
+      "sha256": "eee8e7c6b490177c5ac7bf37e3186d8ff53b0e6c88ff478768ca2238369abb3d",
+      "slot": "E07",
+      "tier": "easy"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/E07/C08/program",
+      "program_id": "crebench/ChaCha20",
+      "sha256": "200b630983fce5ebd2d4d268b2eb73c738f27c571397a663de35bcc1954c4e05",
+      "slot": "E07",
+      "tier": "easy"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/E07/C09/program",
+      "program_id": "crebench/ChaCha20",
+      "sha256": "8f61cd7b2eb7dd3b07237e7f8c07d930dc2c5c6393ac668de1374694aadda565",
+      "slot": "E07",
+      "tier": "easy"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/E07/C10/program",
+      "program_id": "crebench/ChaCha20",
+      "sha256": "89de04b72992be08fb40fb726d3af261a7ffeef5bdd92d0150f6639fba0d0ce3",
+      "slot": "E07",
+      "tier": "easy"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/E08/C01/program",
+      "program_id": "crebench/AES-128-CBC",
+      "sha256": "52ea6f2e6d273cf0ecc8753e40da17df74b92eb5f138fb86f07a759459601d39",
+      "slot": "E08",
+      "tier": "easy"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/E08/C02/program",
+      "program_id": "crebench/AES-128-CBC",
+      "sha256": "814f44577c83791f2d1777d8c7c4256667aeb4dc86b3f5866a11a1c2770f447f",
+      "slot": "E08",
+      "tier": "easy"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/E08/C03/program",
+      "program_id": "crebench/AES-128-CBC",
+      "sha256": "607a91515fa3896227bfbad1f6f060130ffa62a2e2399e82bea207c9c37764c9",
+      "slot": "E08",
+      "tier": "easy"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/E08/C04/program",
+      "program_id": "crebench/AES-128-CBC",
+      "sha256": "e0877f0e3ae9d129eec9419ac7531a935e78187bd507a3bdac5bbf445daac5d5",
+      "slot": "E08",
+      "tier": "easy"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/E08/C05/program",
+      "program_id": "crebench/AES-128-CBC",
+      "sha256": "102d427761259e1e4cf6a2ef3743fc9e74428216ef98747dcb6b6067c9c2c891",
+      "slot": "E08",
+      "tier": "easy"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/E08/C06/program",
+      "program_id": "crebench/AES-128-CBC",
+      "sha256": "1060ba515fa667205fb5a57e8311d488cbb95c0db1e7ed8af8565a083afb9d21",
+      "slot": "E08",
+      "tier": "easy"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/E08/C07/program",
+      "program_id": "crebench/AES-128-CBC",
+      "sha256": "7d843a8893b2497672d000f592efe353473988292295ea3f21ccb43f5c11e475",
+      "slot": "E08",
+      "tier": "easy"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/E08/C08/program",
+      "program_id": "crebench/AES-128-CBC",
+      "sha256": "a9103e39513192f0a49aaad3d7c2e553c166bde66a9af6679ad9ec5c09ef50ca",
+      "slot": "E08",
+      "tier": "easy"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/E08/C09/program",
+      "program_id": "crebench/AES-128-CBC",
+      "sha256": "25e811833700e2061091b60f70c78a1fa18204277a0045f767bf0a356ae8c4cb",
+      "slot": "E08",
+      "tier": "easy"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/E08/C10/program",
+      "program_id": "crebench/AES-128-CBC",
+      "sha256": "707f51e57c7ea47a3c5c147ffe0f7696357beca4b0d9e10615ea78c224709805",
+      "slot": "E08",
+      "tier": "easy"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/E09/C01/program",
+      "program_id": "crebench/E0",
+      "sha256": "577679cd18579091853e28be6c27906a6eec9eba8f007fbc8c8f9f9e496d7384",
+      "slot": "E09",
+      "tier": "easy"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/E09/C02/program",
+      "program_id": "crebench/E0",
+      "sha256": "053cc1948b8e269ec411396a3cc4113205d281aa4fac9dc6c44d0b6d84179a57",
+      "slot": "E09",
+      "tier": "easy"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/E09/C03/program",
+      "program_id": "crebench/E0",
+      "sha256": "da1b4921153d5878a3faf85ad061faecb9ed6dc6efc1694cd5ee896d76fdef0d",
+      "slot": "E09",
+      "tier": "easy"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/E09/C04/program",
+      "program_id": "crebench/E0",
+      "sha256": "a89d3e609766eca5100f66790ebdc81fed209f9f0365681fa0d3c297004f73a0",
+      "slot": "E09",
+      "tier": "easy"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/E09/C05/program",
+      "program_id": "crebench/E0",
+      "sha256": "8dfaff417697494569c176eb69908be9ddb18da0c4dee8713e5c875a87ffff6b",
+      "slot": "E09",
+      "tier": "easy"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/E09/C06/program",
+      "program_id": "crebench/E0",
+      "sha256": "ec719b8e523292a158468febe237672f50b337b4ddd9ae9225d39c74de622f77",
+      "slot": "E09",
+      "tier": "easy"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/E09/C07/program",
+      "program_id": "crebench/E0",
+      "sha256": "2c3cd92a0f266f5aa5baa71e361a9bee1799e24716b77947293d7ea61f927e08",
+      "slot": "E09",
+      "tier": "easy"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/E09/C08/program",
+      "program_id": "crebench/E0",
+      "sha256": "4f45a01d6a1a0acde56ca556369061aa38bd910b29b36ae5c52853f029ba639c",
+      "slot": "E09",
+      "tier": "easy"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/E09/C09/program",
+      "program_id": "crebench/E0",
+      "sha256": "48d189281f1735760a6090720ff43011a2adf817da029a9bb63c026da53b4b10",
+      "slot": "E09",
+      "tier": "easy"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/E09/C10/program",
+      "program_id": "crebench/E0",
+      "sha256": "667231981e7d0589ac6bc12fb255a705f6560d5587f5e399d1450ae816d99723",
+      "slot": "E09",
+      "tier": "easy"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/E10/C01/program",
+      "program_id": "crebench/A5-2",
+      "sha256": "e56a013dbd2a49977f577c588896e0192eacea611de0c35350e62aaba870d158",
+      "slot": "E10",
+      "tier": "easy"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/E10/C02/program",
+      "program_id": "crebench/A5-2",
+      "sha256": "e492bda4c943eebb207d22e06225a7b115bfe82ec020448c0d24787bcb1dd88c",
+      "slot": "E10",
+      "tier": "easy"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/E10/C03/program",
+      "program_id": "crebench/A5-2",
+      "sha256": "559a3f500552ae1874d8252c8d291ffc28297fbf0188be45ad18a1a84545f332",
+      "slot": "E10",
+      "tier": "easy"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/E10/C04/program",
+      "program_id": "crebench/A5-2",
+      "sha256": "7c73d7b42cf5019656812d639f92763f36e5b6666625bda244b7f06be8f7863c",
+      "slot": "E10",
+      "tier": "easy"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/E10/C05/program",
+      "program_id": "crebench/A5-2",
+      "sha256": "699a8fb582c080b0e8ab92cb8b574b927e409e021c1cd4c890fc856968df3182",
+      "slot": "E10",
+      "tier": "easy"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/E10/C06/program",
+      "program_id": "crebench/A5-2",
+      "sha256": "2ae7246c4856e64e023101e8139d962640ce8d221a7745538bd7a85646df95a1",
+      "slot": "E10",
+      "tier": "easy"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/E10/C07/program",
+      "program_id": "crebench/A5-2",
+      "sha256": "d1629544b89e04552be90187ad48a85f41e1eeeae9373642f881e9a9e41c4b94",
+      "slot": "E10",
+      "tier": "easy"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/E10/C08/program",
+      "program_id": "crebench/A5-2",
+      "sha256": "09090085ab4e7f271b55bb319823adf0a55021c29903bdcecbf739833dd7d5cf",
+      "slot": "E10",
+      "tier": "easy"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/E10/C09/program",
+      "program_id": "crebench/A5-2",
+      "sha256": "56ab9064f902cc62d0646f4b203d8d3e9480413a3627f4a9fcb1c38bcf531ccd",
+      "slot": "E10",
+      "tier": "easy"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/E10/C10/program",
+      "program_id": "crebench/A5-2",
+      "sha256": "50f538514f2f9028f93d810befad6c5ccbc0dcd1bd4ca793480132030bc6b01d",
+      "slot": "E10",
+      "tier": "easy"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/M01/C01/program",
+      "program_id": "crebench/3-Way",
+      "sha256": "2795d2b4f4a347b4f0c13e5024dbd7960a82ef961e8740a896fe1d587269a5d4",
+      "slot": "M01",
+      "tier": "medium"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/M01/C02/program",
+      "program_id": "crebench/3-Way",
+      "sha256": "73fe657d875a2a63ad510958311a6473978b41e3e67b832197ab77a42b8ca816",
+      "slot": "M01",
+      "tier": "medium"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/M01/C03/program",
+      "program_id": "crebench/3-Way",
+      "sha256": "1742b33f66883c657383c0dc7330eb685bbff7cf9897ea9533dc69768bafa651",
+      "slot": "M01",
+      "tier": "medium"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/M01/C04/program",
+      "program_id": "crebench/3-Way",
+      "sha256": "4e7f8de0fb52e247fe1ec8e59af6d208adc734f21dbf26f69e1d5408b43157f3",
+      "slot": "M01",
+      "tier": "medium"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/M01/C05/program",
+      "program_id": "crebench/3-Way",
+      "sha256": "f059976b6e182dee1c6f79d0c5d955e5ff5b7348bb8ee6e3c240ead7676d44a6",
+      "slot": "M01",
+      "tier": "medium"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/M01/C06/program",
+      "program_id": "crebench/3-Way",
+      "sha256": "6f8522e2d04e178a9d92c6fae98877dd7fd4e0a49db676473d8401f8a3b02a64",
+      "slot": "M01",
+      "tier": "medium"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/M01/C07/program",
+      "program_id": "crebench/3-Way",
+      "sha256": "62de3809600dd08ff0a86932945cb3e8a74e6a8f0cfd54987646b85ccef24dd7",
+      "slot": "M01",
+      "tier": "medium"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/M01/C08/program",
+      "program_id": "crebench/3-Way",
+      "sha256": "3fc26226e7a7c082c5b11ad96849cd796524439232f1a1bc2970d00089bd4f58",
+      "slot": "M01",
+      "tier": "medium"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/M01/C09/program",
+      "program_id": "crebench/3-Way",
+      "sha256": "00582ffd8afb7c88fbcdc97bb3de8f77f365f7d62e30cac90e53059061eda679",
+      "slot": "M01",
+      "tier": "medium"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/M01/C10/program",
+      "program_id": "crebench/3-Way",
+      "sha256": "26f22f8391615675dad7929deaccd549da861ab87194c998004c23ea08de5bd1",
+      "slot": "M01",
+      "tier": "medium"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/M02/C01/program",
+      "program_id": "crebench/XTEA",
+      "sha256": "46b664a0cdc781907b02a545dd7d602711349beee0aea904d5fcc4b1935ea6d5",
+      "slot": "M02",
+      "tier": "medium"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/M02/C02/program",
+      "program_id": "crebench/XTEA",
+      "sha256": "c348e0947335e61b3ba0f5e3c6b7180cb32796ab32414ae999335434f7392f4d",
+      "slot": "M02",
+      "tier": "medium"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/M02/C03/program",
+      "program_id": "crebench/XTEA",
+      "sha256": "0641b65935e772df12ab631ba5391ca22ddbf6960849906b0933aecfd56b82c9",
+      "slot": "M02",
+      "tier": "medium"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/M02/C04/program",
+      "program_id": "crebench/XTEA",
+      "sha256": "5b76033d4214c2277c67abc6fb6bafad7da3103d357f14041bb2b28c81f0989e",
+      "slot": "M02",
+      "tier": "medium"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/M02/C05/program",
+      "program_id": "crebench/XTEA",
+      "sha256": "b213fa50121cddd97e9d80615b48ac53fa3915cf54ef5d1a8b76e2758c6b667c",
+      "slot": "M02",
+      "tier": "medium"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/M02/C06/program",
+      "program_id": "crebench/XTEA",
+      "sha256": "7e21ab00c8b3a0851b114741faa869fb595d074ca06f7312c0a26525dd0a9c09",
+      "slot": "M02",
+      "tier": "medium"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/M02/C07/program",
+      "program_id": "crebench/XTEA",
+      "sha256": "afce9cb4595500701c788c654033de47a7a354009f81ae37a5462686dc8885a9",
+      "slot": "M02",
+      "tier": "medium"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/M02/C08/program",
+      "program_id": "crebench/XTEA",
+      "sha256": "bf26a1b6b35e4ae3c3e6f8e54c00c3732f12db17e5ad0c808fadb32c621c3cca",
+      "slot": "M02",
+      "tier": "medium"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/M02/C09/program",
+      "program_id": "crebench/XTEA",
+      "sha256": "7a5a21a30da96915c47029d8b01e1f7b7f849d4a49b2d9d35ac192da10fba7f4",
+      "slot": "M02",
+      "tier": "medium"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/M02/C10/program",
+      "program_id": "crebench/XTEA",
+      "sha256": "ad5742254e2d0ae3bd3224073bd9e30ee54e6ef2c27305abfa51a4fb6cd10b05",
+      "slot": "M02",
+      "tier": "medium"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/M03/C01/program",
+      "program_id": "crebench/XXTEA",
+      "sha256": "bd95ce9e4b3dc5d83a0008afdcbdb30db6f373fbb25748a0dfef9bf45b9aa9b4",
+      "slot": "M03",
+      "tier": "medium"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/M03/C02/program",
+      "program_id": "crebench/XXTEA",
+      "sha256": "503c4baa2afe8c724fd6e5771f453d81918ebcb6219c9051e6af9fb2987c5b81",
+      "slot": "M03",
+      "tier": "medium"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/M03/C03/program",
+      "program_id": "crebench/XXTEA",
+      "sha256": "183d62514c82627a54e5fa9819043ae8d807435fe21d048343cb9ed25a242a8e",
+      "slot": "M03",
+      "tier": "medium"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/M03/C04/program",
+      "program_id": "crebench/XXTEA",
+      "sha256": "acb4dcd5dd593476c349d394e28e419df4db157233d1b2cce08faaa8a73e9842",
+      "slot": "M03",
+      "tier": "medium"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/M03/C05/program",
+      "program_id": "crebench/XXTEA",
+      "sha256": "8ff357f4db4235da4532463df8789e56453642c9563e026b23f21cc7d465d488",
+      "slot": "M03",
+      "tier": "medium"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/M03/C06/program",
+      "program_id": "crebench/XXTEA",
+      "sha256": "91dd474630602bbd62d15f3d2bb641b25b00d45e3b6874c46d12a36fbf8df3e4",
+      "slot": "M03",
+      "tier": "medium"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/M03/C07/program",
+      "program_id": "crebench/XXTEA",
+      "sha256": "783b6e415c0583f81e6e06a488b5554b3efc5cfe2a5b898a6a5b0dcbcbe4b37d",
+      "slot": "M03",
+      "tier": "medium"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/M03/C08/program",
+      "program_id": "crebench/XXTEA",
+      "sha256": "7bd3e87e0603eba6ddc55d751ec65544e4bd4a125685a4c9cbb146ae31e064da",
+      "slot": "M03",
+      "tier": "medium"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/M03/C09/program",
+      "program_id": "crebench/XXTEA",
+      "sha256": "47aeefd1e99fdda5ab7ac104b72f00ea73764044409d15f32d68b239c72cb299",
+      "slot": "M03",
+      "tier": "medium"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/M03/C10/program",
+      "program_id": "crebench/XXTEA",
+      "sha256": "2a9fbd855f442b34dc5206d7d8cc6b2f939b35a1fb9e250755c56ba931c03727",
+      "slot": "M03",
+      "tier": "medium"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/M04/C01/program",
+      "program_id": "crebench/Speck",
+      "sha256": "289e2955ec9d482eb9589bbb8a4a7c56b6780fe299691d67165d3980301e0569",
+      "slot": "M04",
+      "tier": "medium"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/M04/C02/program",
+      "program_id": "crebench/Speck",
+      "sha256": "f94ed9bab78200f5ca9080be9b1e2c100eaf5cb4e6ba1abfec8dfdeb651148e4",
+      "slot": "M04",
+      "tier": "medium"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/M04/C03/program",
+      "program_id": "crebench/Speck",
+      "sha256": "0be514cadf837d0a3d566336df1c5e9dd20d7ed9eac228b2005ded7931204946",
+      "slot": "M04",
+      "tier": "medium"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/M04/C04/program",
+      "program_id": "crebench/Speck",
+      "sha256": "789f5822c9bae933202c24d70dadf1dbb8d5139d87a79917640581a22b3ae3b8",
+      "slot": "M04",
+      "tier": "medium"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/M04/C05/program",
+      "program_id": "crebench/Speck",
+      "sha256": "c0063f0c261a93254339f742a81a92aed1acd5270a2daa4a5db075693ad0513c",
+      "slot": "M04",
+      "tier": "medium"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/M04/C06/program",
+      "program_id": "crebench/Speck",
+      "sha256": "f25964abc1e33b90f4418ad86c0d863e8b47807b050d28ba1fd7000899214ab6",
+      "slot": "M04",
+      "tier": "medium"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/M04/C07/program",
+      "program_id": "crebench/Speck",
+      "sha256": "b019320e52c3a7d7ce19a84d2c45e86ceb9bc46dbe8c15517a4ab746f7448742",
+      "slot": "M04",
+      "tier": "medium"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/M04/C08/program",
+      "program_id": "crebench/Speck",
+      "sha256": "6a292d7007e016c53cf628cf392fe258ee35c8157e48ebdb70856ad2e2fc5395",
+      "slot": "M04",
+      "tier": "medium"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/M04/C09/program",
+      "program_id": "crebench/Speck",
+      "sha256": "28101bc96666a78e4d3f91ea8b141cbb166cfbf3d9344fbdf4e65047e05f671d",
+      "slot": "M04",
+      "tier": "medium"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/M04/C10/program",
+      "program_id": "crebench/Speck",
+      "sha256": "2413d94919065baf5a78961b6b573c3d98f88efe98b77c8fe3a2b91e56546add",
+      "slot": "M04",
+      "tier": "medium"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/M05/C01/program",
+      "program_id": "crebench/IDEA",
+      "sha256": "535ae7877a1bb63435e1f769eb0c05a4a713bbb3a9d4e8158bd7c90cfc51ecb9",
+      "slot": "M05",
+      "tier": "medium"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/M05/C02/program",
+      "program_id": "crebench/IDEA",
+      "sha256": "b2c27eebd223091f799b18dc6e1cecfb9f8f65c68d459486f59b1f9e01e49904",
+      "slot": "M05",
+      "tier": "medium"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/M05/C03/program",
+      "program_id": "crebench/IDEA",
+      "sha256": "37eab8419e313f98c97edeccf554ef7d667b433699aee7fe7f0530d7e382ce41",
+      "slot": "M05",
+      "tier": "medium"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/M05/C04/program",
+      "program_id": "crebench/IDEA",
+      "sha256": "2282c27126e51669aca10bf7f5ac7d0da1c982908a4d0fa6f83aac1c58bdf4ec",
+      "slot": "M05",
+      "tier": "medium"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/M05/C05/program",
+      "program_id": "crebench/IDEA",
+      "sha256": "ba63c9f8e859ee96134617f971cdf4901f5eb1126dc684f6166cf083ce4e3e50",
+      "slot": "M05",
+      "tier": "medium"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/M05/C06/program",
+      "program_id": "crebench/IDEA",
+      "sha256": "3c5014d2ea4194a2f4eb2c48d40ab5012c09f3cb85dcf30fb2d7a71f512f981a",
+      "slot": "M05",
+      "tier": "medium"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/M05/C07/program",
+      "program_id": "crebench/IDEA",
+      "sha256": "e1f53b06818295a2dfd556deae4f6da97ec35e01fa3b1378032c87813c355c6a",
+      "slot": "M05",
+      "tier": "medium"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/M05/C08/program",
+      "program_id": "crebench/IDEA",
+      "sha256": "584c3844a4c1226cac235e9262c26fed7c42e3c2c27b369d7a7a952d3f308062",
+      "slot": "M05",
+      "tier": "medium"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/M05/C09/program",
+      "program_id": "crebench/IDEA",
+      "sha256": "c6257ad07d83b0eb5c96013f529d6dd1e7aab2a2c2d6c83c47540f88523c618a",
+      "slot": "M05",
+      "tier": "medium"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/M05/C10/program",
+      "program_id": "crebench/IDEA",
+      "sha256": "14d26062527a06b46026fa9afc90bb628083339fa4181a6a10db9d46e5161453",
+      "slot": "M05",
+      "tier": "medium"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/M06/C01/program",
+      "program_id": "crebench/TEA",
+      "sha256": "94fdc184c188bcccd200fa59195f9cb87cb249eaf092cdece5cddfeb503fc70d",
+      "slot": "M06",
+      "tier": "medium"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/M06/C02/program",
+      "program_id": "crebench/TEA",
+      "sha256": "6f08336db6f4a19512f9fcdb4d953bdef40a586c5df692cbf6276ece25a6affe",
+      "slot": "M06",
+      "tier": "medium"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/M06/C03/program",
+      "program_id": "crebench/TEA",
+      "sha256": "c204ca5db5f4abe066c29a04c28dd002bfaaf6fc3af8fdcb43394cfcbb373e43",
+      "slot": "M06",
+      "tier": "medium"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/M06/C04/program",
+      "program_id": "crebench/TEA",
+      "sha256": "6a093a8f7730e2a99d4f9fda7c73aead7730111f1b5a177416f46ad415c2781f",
+      "slot": "M06",
+      "tier": "medium"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/M06/C05/program",
+      "program_id": "crebench/TEA",
+      "sha256": "468b24e4c8aac04cd214fee4a92d501dd60228412f8a913b9a611195538cbaef",
+      "slot": "M06",
+      "tier": "medium"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/M06/C06/program",
+      "program_id": "crebench/TEA",
+      "sha256": "22ff56ce82ce854491a7eb2bb4806a8451a1fa8632dba2bd601a5584334c29fe",
+      "slot": "M06",
+      "tier": "medium"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/M06/C07/program",
+      "program_id": "crebench/TEA",
+      "sha256": "f338431af94bd536a2c9c747a2cb7252ac11f7ec647628a4c3f470633429839a",
+      "slot": "M06",
+      "tier": "medium"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/M06/C08/program",
+      "program_id": "crebench/TEA",
+      "sha256": "5968f7cc6757a62c8a4c373961de6880c43168e3b472e12a9e7a4c93399d4233",
+      "slot": "M06",
+      "tier": "medium"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/M06/C09/program",
+      "program_id": "crebench/TEA",
+      "sha256": "fb31e07a684a850251ba0d1b7761158535c1b8c1d283e801fd197fdbfa1c6176",
+      "slot": "M06",
+      "tier": "medium"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/M06/C10/program",
+      "program_id": "crebench/TEA",
+      "sha256": "d24eba12e48b1c284dbd61652bcf819f5672c75c33bb33592588a927618a2d00",
+      "slot": "M06",
+      "tier": "medium"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/M07/C01/program",
+      "program_id": "crebench/Simon",
+      "sha256": "9de6682d77c5199b243afcd17d4669daa213733447db41651ccc753b81f9de4c",
+      "slot": "M07",
+      "tier": "medium"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/M07/C02/program",
+      "program_id": "crebench/Simon",
+      "sha256": "c552e506d2528115b50279903feb31ff925e8c12dcfd683da2d6865c2e3c0371",
+      "slot": "M07",
+      "tier": "medium"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/M07/C03/program",
+      "program_id": "crebench/Simon",
+      "sha256": "d89d55b0cec355227bb980ab56f806226f13a8c1770b624ea93c7fc71f4e75f8",
+      "slot": "M07",
+      "tier": "medium"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/M07/C04/program",
+      "program_id": "crebench/Simon",
+      "sha256": "24e0ade6a7686ce8b57c3b2392a1e43962c6aa452ca35dafdedb40673989b85a",
+      "slot": "M07",
+      "tier": "medium"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/M07/C05/program",
+      "program_id": "crebench/Simon",
+      "sha256": "5dcbb8e15e8a5b60d6a464574b52142f176e29c789f532c9f3c57dc6e4903595",
+      "slot": "M07",
+      "tier": "medium"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/M07/C06/program",
+      "program_id": "crebench/Simon",
+      "sha256": "21dc6b9af38d11561d1aa0a6fe95098841c763ac516130b5da055fcf74d06457",
+      "slot": "M07",
+      "tier": "medium"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/M07/C07/program",
+      "program_id": "crebench/Simon",
+      "sha256": "19b020caa4d0ad6fd7835570a1ca42abb73928e47b2c691168af2415ce9dafd9",
+      "slot": "M07",
+      "tier": "medium"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/M07/C08/program",
+      "program_id": "crebench/Simon",
+      "sha256": "e90dcf46c767cf53dc5a6816f6f463bea0735b91b54d5fab304f842ebcf9da01",
+      "slot": "M07",
+      "tier": "medium"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/M07/C09/program",
+      "program_id": "crebench/Simon",
+      "sha256": "d7461839593d209c57be8133847ae4d7ac28976a889603223f667c9609fc8786",
+      "slot": "M07",
+      "tier": "medium"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/M07/C10/program",
+      "program_id": "crebench/Simon",
+      "sha256": "0af319a77a780bb42b8e8c8d57a80dc9b47f92b9b742526e77958538741d1fc9",
+      "slot": "M07",
+      "tier": "medium"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/M08/C01/program",
+      "program_id": "crebench/NOEKEON",
+      "sha256": "b3c1009c380e7582011afcd48f09c58d3825dc48bd89189e0630b13cf04eda59",
+      "slot": "M08",
+      "tier": "medium"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/M08/C02/program",
+      "program_id": "crebench/NOEKEON",
+      "sha256": "b493205dc729c142f7c3c5a6a121153d95c1c27b7d39f9ec5705f6b65b25e0b9",
+      "slot": "M08",
+      "tier": "medium"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/M08/C03/program",
+      "program_id": "crebench/NOEKEON",
+      "sha256": "7fcbff36c0ac97ba38a3ac48ee135dc313b6e159d154d3f321cdab0aa7a83f1f",
+      "slot": "M08",
+      "tier": "medium"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/M08/C04/program",
+      "program_id": "crebench/NOEKEON",
+      "sha256": "6022a11b30dc9cdc5343a1d18a4b6d3192c89f2fac2b998866cfd8cb2f4c6e45",
+      "slot": "M08",
+      "tier": "medium"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/M08/C05/program",
+      "program_id": "crebench/NOEKEON",
+      "sha256": "bf61dd9e586321ada1503bc80cc4c9772ce6b169dfb2edddb843542abc2c490c",
+      "slot": "M08",
+      "tier": "medium"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/M08/C06/program",
+      "program_id": "crebench/NOEKEON",
+      "sha256": "35e65670555270b743a2407eb97d41a1baf833caa5061d4fa23a1624b8780cd8",
+      "slot": "M08",
+      "tier": "medium"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/M08/C07/program",
+      "program_id": "crebench/NOEKEON",
+      "sha256": "742effa715f1ba915eed167c6f0dcb78f5c0f8fca7f3ffd7af1251b6a9964ac8",
+      "slot": "M08",
+      "tier": "medium"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/M08/C08/program",
+      "program_id": "crebench/NOEKEON",
+      "sha256": "b8fa6a40ef949b58085979d6cba55b1e073413ee1ed14e087b338657c5041e05",
+      "slot": "M08",
+      "tier": "medium"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/M08/C09/program",
+      "program_id": "crebench/NOEKEON",
+      "sha256": "3952fb230f25ab812ec868f5a460f19166109b9a26fdb00275fbccce64fcf616",
+      "slot": "M08",
+      "tier": "medium"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/M08/C10/program",
+      "program_id": "crebench/NOEKEON",
+      "sha256": "d95b74062fed0f3436196431c306ac96ad5c6d231785bfc9b823b72dbfbdb369",
+      "slot": "M08",
+      "tier": "medium"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/M09/C01/program",
+      "program_id": "crebench/GOST-28147-89",
+      "sha256": "f1e51535ef43e05a6d9669e554ebfbc6067ec462afee627a0cd7b8402714e186",
+      "slot": "M09",
+      "tier": "medium"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/M09/C02/program",
+      "program_id": "crebench/GOST-28147-89",
+      "sha256": "aa895c854098ee861d85ba0c6660f2107da740e7ed7ca7e521b2c43acf4ef145",
+      "slot": "M09",
+      "tier": "medium"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/M09/C03/program",
+      "program_id": "crebench/GOST-28147-89",
+      "sha256": "634953541bb2e093730bfb8e251dc8d85aa6088d877f7f99e6d2bd20ba83bed8",
+      "slot": "M09",
+      "tier": "medium"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/M09/C04/program",
+      "program_id": "crebench/GOST-28147-89",
+      "sha256": "43827f3497f9457ca00ae8be632f79ec91d740c5594d7ebe2551e46fa13b5550",
+      "slot": "M09",
+      "tier": "medium"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/M09/C05/program",
+      "program_id": "crebench/GOST-28147-89",
+      "sha256": "8586b194b3676e4f1672306b3c6bf80a100d6161579dbc29b5867bc2aeab0841",
+      "slot": "M09",
+      "tier": "medium"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/M09/C06/program",
+      "program_id": "crebench/GOST-28147-89",
+      "sha256": "dfed9ecc88d14dde0604dd42efd1313e776453e655b135a86da1622909231f9d",
+      "slot": "M09",
+      "tier": "medium"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/M09/C07/program",
+      "program_id": "crebench/GOST-28147-89",
+      "sha256": "7b6f927bc65fdee5d91e0de32e8c3e292d74806e3b9e964eaf8c9b494a19f7ad",
+      "slot": "M09",
+      "tier": "medium"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/M09/C08/program",
+      "program_id": "crebench/GOST-28147-89",
+      "sha256": "580dc24d13b5c152ff00ea433cb4128772a7a41e4615ca1894de4a997d8439b6",
+      "slot": "M09",
+      "tier": "medium"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/M09/C09/program",
+      "program_id": "crebench/GOST-28147-89",
+      "sha256": "79b8fede2a648b39044e5bb8b6641b6f473c8bb0db9bb681e3f292ad76a6c5fe",
+      "slot": "M09",
+      "tier": "medium"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/M09/C10/program",
+      "program_id": "crebench/GOST-28147-89",
+      "sha256": "3c8ae0f2e8407eb85f21cd3d75153161180a4e91316bb748eb3f6341106d65e2",
+      "slot": "M09",
+      "tier": "medium"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/M10/C01/program",
+      "program_id": "bar2026/tagme",
+      "sha256": "37a767ce39805b86b19443095b9019b51558fe6f6df728a65538ef930a55a63c",
+      "slot": "M10",
+      "tier": "medium"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/M10/C02/program",
+      "program_id": "bar2026/tagme",
+      "sha256": "ae55e482646e0084da029b606f1491f06ca571c1cfc77cc2d9853cb1c0ff1bba",
+      "slot": "M10",
+      "tier": "medium"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/M10/C03/program",
+      "program_id": "bar2026/tagme",
+      "sha256": "5a074c2d43a76683463d7a48f7fcd44b5c8a987d3810b4a40feceec18af68e12",
+      "slot": "M10",
+      "tier": "medium"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/M10/C04/program",
+      "program_id": "bar2026/tagme",
+      "sha256": "64cc00d7a811d80857f482d4da5a64550e4f6b8a2be01933590a59d4bc1fe5ba",
+      "slot": "M10",
+      "tier": "medium"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/M10/C05/program",
+      "program_id": "bar2026/tagme",
+      "sha256": "b35ba918a7a27dfebb03b91f50469ec3c9e1f321524dc5f5d5a08795984efc7d",
+      "slot": "M10",
+      "tier": "medium"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/M10/C06/program",
+      "program_id": "bar2026/tagme",
+      "sha256": "b1a80e7c7d4c2bc04a8ea5f89c5cd53b86ecc32e28dc3d08c7c482268607907f",
+      "slot": "M10",
+      "tier": "medium"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/M10/C07/program",
+      "program_id": "bar2026/tagme",
+      "sha256": "32f32ac71d58632fbe1c8d6843c0403aa2566d81a994aceaaf618dbf4b3696af",
+      "slot": "M10",
+      "tier": "medium"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/M10/C08/program",
+      "program_id": "bar2026/tagme",
+      "sha256": "c00143062b24076a1c34203f371c87a7f292e4aa24b2401e31061f3468992e4e",
+      "slot": "M10",
+      "tier": "medium"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/M10/C09/program",
+      "program_id": "bar2026/tagme",
+      "sha256": "820df49440ca3f45edf00d70dcf3c6460d0c9ee56729d750b273dad4cf039df5",
+      "slot": "M10",
+      "tier": "medium"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/M10/C10/program",
+      "program_id": "bar2026/tagme",
+      "sha256": "4897fa9319f2c5c6925534fb41d97d5f81fabb1a299b33a2130777800a04fb2e",
+      "slot": "M10",
+      "tier": "medium"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/H01/C01/program",
+      "program_id": "crebench/RC6",
+      "sha256": "68b069ecff9ee4f261dd48b147254e207a122cc6db8b3b91d2ac01c747d9b702",
+      "slot": "H01",
+      "tier": "hard"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/H01/C02/program",
+      "program_id": "crebench/RC6",
+      "sha256": "377e73f8c1e4a7e7324582f4d183282d6daa473871dda46cfaa5bc795cb14085",
+      "slot": "H01",
+      "tier": "hard"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/H01/C03/program",
+      "program_id": "crebench/RC6",
+      "sha256": "84c259fe513f80c5a9b640b89ccdf6f1d71d4b5ed99a88ada668747df1e4388a",
+      "slot": "H01",
+      "tier": "hard"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/H01/C04/program",
+      "program_id": "crebench/RC6",
+      "sha256": "b90dda2a010dbba8ed387052e7c2b919874490aa15d141b83873d3ad6eb70a1c",
+      "slot": "H01",
+      "tier": "hard"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/H01/C05/program",
+      "program_id": "crebench/RC6",
+      "sha256": "87280e19fa1d8376cada7c3e185d99b2f9078005876ecb048e897efbfe88e4f2",
+      "slot": "H01",
+      "tier": "hard"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/H01/C06/program",
+      "program_id": "crebench/RC6",
+      "sha256": "7e10ab9d968244a530b9ebf6f36b98b3d77e771c8a54b686b59ecd92181d476d",
+      "slot": "H01",
+      "tier": "hard"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/H01/C07/program",
+      "program_id": "crebench/RC6",
+      "sha256": "42b708611f878d5766da6939c14c0738527c90a494029c7845be51f5f5416dad",
+      "slot": "H01",
+      "tier": "hard"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/H01/C08/program",
+      "program_id": "crebench/RC6",
+      "sha256": "a21b7bf2f0ebfb52ca43d319d9d1a64c9cb2ec4fda4bcf74a1a0d3e7d714ded3",
+      "slot": "H01",
+      "tier": "hard"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/H01/C09/program",
+      "program_id": "crebench/RC6",
+      "sha256": "d7e4c6db2f557a50852f9c2acb82588a47655c0dd3a13ed1180a3c66e13cd711",
+      "slot": "H01",
+      "tier": "hard"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/H01/C10/program",
+      "program_id": "crebench/RC6",
+      "sha256": "32eec1cdb902742dcf3a81c23b7b3af0b1a6e30cddd800795d94aed7d7b73675",
+      "slot": "H01",
+      "tier": "hard"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/H02/C01/program",
+      "program_id": "crebench/SAFER",
+      "sha256": "0a35db645094fa457dc1c20fbda79776617921d07f263020ba873e9d10dab1f2",
+      "slot": "H02",
+      "tier": "hard"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/H02/C02/program",
+      "program_id": "crebench/SAFER",
+      "sha256": "67e245e21b6380860cd66a22d1a30d6c0cc928bd3879d59aa5d6f591f014adca",
+      "slot": "H02",
+      "tier": "hard"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/H02/C03/program",
+      "program_id": "crebench/SAFER",
+      "sha256": "03d89698f64337bae496e0048e9eaad4fbc9f96bc1a0c3a902cf1b96e222e9f3",
+      "slot": "H02",
+      "tier": "hard"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/H02/C04/program",
+      "program_id": "crebench/SAFER",
+      "sha256": "119baf6dee920dc09e54395c39400ee424495a3646c236582813ac75ad7a8a62",
+      "slot": "H02",
+      "tier": "hard"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/H02/C05/program",
+      "program_id": "crebench/SAFER",
+      "sha256": "118416c91d2b4169eade7830663dc1fa70244670e462118e8cbef8b3df6f7ad7",
+      "slot": "H02",
+      "tier": "hard"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/H02/C06/program",
+      "program_id": "crebench/SAFER",
+      "sha256": "d1b49ec605b6d920de05881c69019a989a664a5f298759b5bab95d355e1cc2c3",
+      "slot": "H02",
+      "tier": "hard"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/H02/C07/program",
+      "program_id": "crebench/SAFER",
+      "sha256": "9321dbba1386f851661003cf76a2fd07477f597dcd894edb8258c8a59c420942",
+      "slot": "H02",
+      "tier": "hard"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/H02/C08/program",
+      "program_id": "crebench/SAFER",
+      "sha256": "7bea08d9571649821d8968efb52a73f97ef745c7aa02c5b445ef2e9839ae6a34",
+      "slot": "H02",
+      "tier": "hard"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/H02/C09/program",
+      "program_id": "crebench/SAFER",
+      "sha256": "5fc65408d41efd5e663571f295d63aad880690fa411a1058566505fa07e1128c",
+      "slot": "H02",
+      "tier": "hard"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/H02/C10/program",
+      "program_id": "crebench/SAFER",
+      "sha256": "09f729c287a69d490f0ba70c9b9b389ca3790a057fcc2301316123cddab76349",
+      "slot": "H02",
+      "tier": "hard"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/H03/C01/program",
+      "program_id": "crebench/SEED",
+      "sha256": "25ddfa7dab98a423c0a8652927e0305c18f6b9b001bddd2201f4513df2f2e7f3",
+      "slot": "H03",
+      "tier": "hard"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/H03/C02/program",
+      "program_id": "crebench/SEED",
+      "sha256": "5fda064fe15bb9fb136f4e4b6544ac8c100107dac4a19d3a1db212450fb8f907",
+      "slot": "H03",
+      "tier": "hard"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/H03/C03/program",
+      "program_id": "crebench/SEED",
+      "sha256": "f487efb30266cbcddb11205a246a2f410c21a2d08bca6689c55713960c0117a1",
+      "slot": "H03",
+      "tier": "hard"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/H03/C04/program",
+      "program_id": "crebench/SEED",
+      "sha256": "0972c13870a59d5daf739eae5f81e5203615b7f734d19879551cf0d22fd4460a",
+      "slot": "H03",
+      "tier": "hard"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/H03/C05/program",
+      "program_id": "crebench/SEED",
+      "sha256": "ed1adcf8d13a4638c516469e9af7bbaeaa2a4ac664ddc3740917107d68ead830",
+      "slot": "H03",
+      "tier": "hard"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/H03/C06/program",
+      "program_id": "crebench/SEED",
+      "sha256": "dd73f07c1911dee419bf06a8d99c5863a55a6c79a38205429297466679c6b1a1",
+      "slot": "H03",
+      "tier": "hard"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/H03/C07/program",
+      "program_id": "crebench/SEED",
+      "sha256": "a924ce49f193d85a42b6e0dc107cb934b16880de7c0e8dccd2a66028140feba4",
+      "slot": "H03",
+      "tier": "hard"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/H03/C08/program",
+      "program_id": "crebench/SEED",
+      "sha256": "21176356dd6546655e8df85620a3706989f30b5332b35791d5a320b982cad11a",
+      "slot": "H03",
+      "tier": "hard"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/H03/C09/program",
+      "program_id": "crebench/SEED",
+      "sha256": "82f29c91a24f3660c6dae8eb654d75d1d8d9f1e26b50885c0925618292332a1e",
+      "slot": "H03",
+      "tier": "hard"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/H03/C10/program",
+      "program_id": "crebench/SEED",
+      "sha256": "f9b26dd473e0cf833360ef0e1667c7036a41c27859641a25c7766c970d20ebf0",
+      "slot": "H03",
+      "tier": "hard"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/H04/C01/program",
+      "program_id": "crebench/SHACAL-2",
+      "sha256": "61723b57f3e606f18b1c6483b35da5f76a1404f47e52b30d1fb56971430303fc",
+      "slot": "H04",
+      "tier": "hard"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/H04/C02/program",
+      "program_id": "crebench/SHACAL-2",
+      "sha256": "2b1894e9e219fec9650f7a4ebc74267e45b4c7f9f22b7e0d5b957142547a24cb",
+      "slot": "H04",
+      "tier": "hard"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/H04/C03/program",
+      "program_id": "crebench/SHACAL-2",
+      "sha256": "5787f2cb806d0ec0ae3295f2411b6bfa669d77edcfc0fd9a1e775ad9e4ec3283",
+      "slot": "H04",
+      "tier": "hard"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/H04/C04/program",
+      "program_id": "crebench/SHACAL-2",
+      "sha256": "df60e5116c42d16559f705aa6176b2abd1d11f309088f2848a2ce5db7e529fbc",
+      "slot": "H04",
+      "tier": "hard"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/H04/C05/program",
+      "program_id": "crebench/SHACAL-2",
+      "sha256": "d8a3cc91ec3b3de97c441c811bb592d572c99b2ee3733ee3d0783fdae70f9df2",
+      "slot": "H04",
+      "tier": "hard"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/H04/C06/program",
+      "program_id": "crebench/SHACAL-2",
+      "sha256": "0cd57743f2f0ac412465d5a12791e1aef204a6ccf89d0e21251de3ca8115b86e",
+      "slot": "H04",
+      "tier": "hard"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/H04/C07/program",
+      "program_id": "crebench/SHACAL-2",
+      "sha256": "05ebdb04328f89583754bc3c1da9276c9bbf09dfd17b0e55244542519a02ab6c",
+      "slot": "H04",
+      "tier": "hard"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/H04/C08/program",
+      "program_id": "crebench/SHACAL-2",
+      "sha256": "e167a889622f9cde8aaf03c1d6d83b3667b18993f9b6436c666b91554bbb7f93",
+      "slot": "H04",
+      "tier": "hard"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/H04/C09/program",
+      "program_id": "crebench/SHACAL-2",
+      "sha256": "e85175d1864e8f1021fe603d19a835f93d87277ab02fa94144c89153d0815823",
+      "slot": "H04",
+      "tier": "hard"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/H04/C10/program",
+      "program_id": "crebench/SHACAL-2",
+      "sha256": "3e877827d0e3bf2a77cd28ebb0d85bd4fc74ec45976a24815babe4f69b7dadd9",
+      "slot": "H04",
+      "tier": "hard"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/H05/C01/program",
+      "program_id": "crebench/Serpent",
+      "sha256": "baa501217ba7961ee5be4ecd010c8de8a80bcae9110951c44ce59b296398bd1b",
+      "slot": "H05",
+      "tier": "hard"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/H05/C02/program",
+      "program_id": "crebench/Serpent",
+      "sha256": "8e95cdc7cf0884cacde64829dcb40ec870f536de62bb80235b87f9e5d0a70829",
+      "slot": "H05",
+      "tier": "hard"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/H05/C03/program",
+      "program_id": "crebench/Serpent",
+      "sha256": "6ceb4c91a1d6232eb8121ab22ad7bbe4b73a572ec3874dc048268c073ee23242",
+      "slot": "H05",
+      "tier": "hard"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/H05/C04/program",
+      "program_id": "crebench/Serpent",
+      "sha256": "b88370a098a61773b8f754c9f1a030a56f10108b973a2f7978e5d4e0e6ba628b",
+      "slot": "H05",
+      "tier": "hard"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/H05/C05/program",
+      "program_id": "crebench/Serpent",
+      "sha256": "73d4274577638f8aef0b8c621eafcc1214795a6aba99cb1e74e36e0b8c8b0a9a",
+      "slot": "H05",
+      "tier": "hard"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/H05/C06/program",
+      "program_id": "crebench/Serpent",
+      "sha256": "ebc2034fb7c06dec3dbafcae8f8cbbf4e0609db5b0dc6467b11e373150feedca",
+      "slot": "H05",
+      "tier": "hard"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/H05/C07/program",
+      "program_id": "crebench/Serpent",
+      "sha256": "bbc1295d9da7ec664ea511d612b7aeea2443125735c8f2b4c99cd0b6482446d1",
+      "slot": "H05",
+      "tier": "hard"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/H05/C08/program",
+      "program_id": "crebench/Serpent",
+      "sha256": "102cac153297284265919958017011b2bbd1bb74ed5bd39bb8ceed36a6b1c887",
+      "slot": "H05",
+      "tier": "hard"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/H05/C09/program",
+      "program_id": "crebench/Serpent",
+      "sha256": "1e18cb6728dfd455c38db0596627ff469ef456c986e96e7dca8c2437b81a4a6c",
+      "slot": "H05",
+      "tier": "hard"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/H05/C10/program",
+      "program_id": "crebench/Serpent",
+      "sha256": "bab1650dba11097eb83fd123a4c2cefccdeea76e366c1941803175ae14bd60dc",
+      "slot": "H05",
+      "tier": "hard"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/H06/C01/program",
+      "program_id": "crebench/LOKI97",
+      "sha256": "2169f46ab0e3745c8b7987349e0cc6628cf999c22e21ed7e2ce67af348316b36",
+      "slot": "H06",
+      "tier": "hard"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/H06/C02/program",
+      "program_id": "crebench/LOKI97",
+      "sha256": "afe2be7c07c001fa0cadbea4d1ba19ef5267f0b3248f0f66e515a3ebea33c4d4",
+      "slot": "H06",
+      "tier": "hard"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/H06/C03/program",
+      "program_id": "crebench/LOKI97",
+      "sha256": "06577fd2797ad06359bbb7e77ad0ee85aa6170601ed88e70690f5f06ad9b0f77",
+      "slot": "H06",
+      "tier": "hard"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/H06/C04/program",
+      "program_id": "crebench/LOKI97",
+      "sha256": "9931936e75361332a0653147cedb72c747f6e6c3722711de35006e894d758015",
+      "slot": "H06",
+      "tier": "hard"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/H06/C05/program",
+      "program_id": "crebench/LOKI97",
+      "sha256": "3ac62db5099694cfa1e0ddd815f144af467d7db9254e4c9468d7addf0e5fbb88",
+      "slot": "H06",
+      "tier": "hard"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/H06/C06/program",
+      "program_id": "crebench/LOKI97",
+      "sha256": "9f31bf769ca01b43f69a84ea6049d14ba497a525c04c0a2d3e2fd3d4a07447e8",
+      "slot": "H06",
+      "tier": "hard"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/H06/C07/program",
+      "program_id": "crebench/LOKI97",
+      "sha256": "ff9a802f67a9be76ed24a5eeef29bf4702adcb6ceef1559201056a543f68859f",
+      "slot": "H06",
+      "tier": "hard"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/H06/C08/program",
+      "program_id": "crebench/LOKI97",
+      "sha256": "717f686ed457419ea71f2f047a911157b3c267025f3dbe5bb62bf7fe90305bd5",
+      "slot": "H06",
+      "tier": "hard"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/H06/C09/program",
+      "program_id": "crebench/LOKI97",
+      "sha256": "19ad36c0314b6c43868e88bfba35d12c48f13d31d6a27d476c25db337be58e6a",
+      "slot": "H06",
+      "tier": "hard"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/H06/C10/program",
+      "program_id": "crebench/LOKI97",
+      "sha256": "04e1719051e2140384e1720d7f47cfc6665d3f9e2348081a4af1894651a709b4",
+      "slot": "H06",
+      "tier": "hard"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/H07/C01/program",
+      "program_id": "crebench/SKIPJACK",
+      "sha256": "fe6c7eaceb43c954ee8ad00d124e88e892ad1d0eeb9be77eeaa749bed9b57787",
+      "slot": "H07",
+      "tier": "hard"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/H07/C02/program",
+      "program_id": "crebench/SKIPJACK",
+      "sha256": "7cb8ccb9c486b6154231430fc439a7886105a1d6a3e20edcf0c2656069f43d44",
+      "slot": "H07",
+      "tier": "hard"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/H07/C03/program",
+      "program_id": "crebench/SKIPJACK",
+      "sha256": "dd10383f945d655b792c8c5aa0623de0c3a3ae9539acde601faac80933bd6580",
+      "slot": "H07",
+      "tier": "hard"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/H07/C04/program",
+      "program_id": "crebench/SKIPJACK",
+      "sha256": "bd293ad8f23a274a6f817bcdbf3bb8805d546d013e3b0f5e6d563d1589d4627f",
+      "slot": "H07",
+      "tier": "hard"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/H07/C05/program",
+      "program_id": "crebench/SKIPJACK",
+      "sha256": "816343095e5d588c1c442cce68e49e82061de4f872329b7480939a2a1d1fe72f",
+      "slot": "H07",
+      "tier": "hard"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/H07/C06/program",
+      "program_id": "crebench/SKIPJACK",
+      "sha256": "4f22ca6d518905301d385e34ec9e373f3aa7fff7564e11a0723e7f6bd2ceda3c",
+      "slot": "H07",
+      "tier": "hard"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/H07/C07/program",
+      "program_id": "crebench/SKIPJACK",
+      "sha256": "1bb0ef6b87c9803c97f728a794456fced9b0836396197c33c0e2fe1362c1b58d",
+      "slot": "H07",
+      "tier": "hard"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/H07/C08/program",
+      "program_id": "crebench/SKIPJACK",
+      "sha256": "35d73206b385d1def01916978af55e8f104d59574ca9740f60faa29285c0395b",
+      "slot": "H07",
+      "tier": "hard"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/H07/C09/program",
+      "program_id": "crebench/SKIPJACK",
+      "sha256": "5b18761ef2edaa9e0ccf9d0589178b79d2db45de06a647bf8f5954143a604a81",
+      "slot": "H07",
+      "tier": "hard"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/H07/C10/program",
+      "program_id": "crebench/SKIPJACK",
+      "sha256": "72646f5949ec622ffdbb449e1e081e3e98058a1a3ba5b43dd7aa8e025fdcdd68",
+      "slot": "H07",
+      "tier": "hard"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/H08/C01/program",
+      "program_id": "crebench/ARIA-128-CBC",
+      "sha256": "9d2b533a22295a5ee39cf2b977bbe73ef443bbedb4ade8869c3602bb9b5ba43b",
+      "slot": "H08",
+      "tier": "hard"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/H08/C02/program",
+      "program_id": "crebench/ARIA-128-CBC",
+      "sha256": "2774f29f362cffdc6ff44a585cf578a17a5e81b2f03576dffbe7ec7c85651da1",
+      "slot": "H08",
+      "tier": "hard"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/H08/C03/program",
+      "program_id": "crebench/ARIA-128-CBC",
+      "sha256": "1ca116ce08d38bd2896f864910eb1a3f05658bfdee3567cd47ed59cba088889b",
+      "slot": "H08",
+      "tier": "hard"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/H08/C04/program",
+      "program_id": "crebench/ARIA-128-CBC",
+      "sha256": "35adddab33c77aa7807c9f4c46fa556180bf170875c0f37550908890a67be9f0",
+      "slot": "H08",
+      "tier": "hard"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/H08/C05/program",
+      "program_id": "crebench/ARIA-128-CBC",
+      "sha256": "e7530a2c135e8e1b542158f3d871c498ae382cc4c9f2c4112393917db39562a4",
+      "slot": "H08",
+      "tier": "hard"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/H08/C06/program",
+      "program_id": "crebench/ARIA-128-CBC",
+      "sha256": "3ea0c77e19a80272fdd6db1590ce812bc49a7d4df24eb2715232511d6079bb78",
+      "slot": "H08",
+      "tier": "hard"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/H08/C07/program",
+      "program_id": "crebench/ARIA-128-CBC",
+      "sha256": "8d520b1c9d2f64afcca4eafb5a7184f14721a7ebf0f9115786d96bb11a1f7563",
+      "slot": "H08",
+      "tier": "hard"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/H08/C08/program",
+      "program_id": "crebench/ARIA-128-CBC",
+      "sha256": "b7bafd311896ce561050165fccb1c31f47c0541d5889c49c45d6fd8287cfe112",
+      "slot": "H08",
+      "tier": "hard"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/H08/C09/program",
+      "program_id": "crebench/ARIA-128-CBC",
+      "sha256": "f6bacc0a4e905acfda88553d9b17abe614a0908123ae245edf5a2fc72953a237",
+      "slot": "H08",
+      "tier": "hard"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/H08/C10/program",
+      "program_id": "crebench/ARIA-128-CBC",
+      "sha256": "edae88164bf4340d88e449e3631449114215b90db8ddbb273b494af7303c657d",
+      "slot": "H08",
+      "tier": "hard"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/H09/C01/program",
+      "program_id": "crebench/MAGENTA-128",
+      "sha256": "d8f157ff25a489677ab338a67d0b8488430ecc2ada065f3771dab34101697227",
+      "slot": "H09",
+      "tier": "hard"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/H09/C02/program",
+      "program_id": "crebench/MAGENTA-128",
+      "sha256": "177b9b303e1786991d1262bf921df7097f73d748661a00bd980fa0ec201b7cb5",
+      "slot": "H09",
+      "tier": "hard"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/H09/C03/program",
+      "program_id": "crebench/MAGENTA-128",
+      "sha256": "033b3490ca0abee664761d09c5b0d96e642f982ddd3faa01ca8283660272954e",
+      "slot": "H09",
+      "tier": "hard"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/H09/C04/program",
+      "program_id": "crebench/MAGENTA-128",
+      "sha256": "ff936092167264a40a44f5799d9cf9a67a631ebe8ce1133f8962624789201810",
+      "slot": "H09",
+      "tier": "hard"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/H09/C05/program",
+      "program_id": "crebench/MAGENTA-128",
+      "sha256": "61ca84e0e89e1f302c09b293959d5807c707c8bf8a0ea93c86124fdfb7540176",
+      "slot": "H09",
+      "tier": "hard"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/H09/C06/program",
+      "program_id": "crebench/MAGENTA-128",
+      "sha256": "3d97fe89a6285facff88b09568eda3f75acd2fba0d1178375c07739b82149ada",
+      "slot": "H09",
+      "tier": "hard"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/H09/C07/program",
+      "program_id": "crebench/MAGENTA-128",
+      "sha256": "d1cbd8a21afb23bd31dba4562ec1627a9b7773fba651e4e13544e88751d98f00",
+      "slot": "H09",
+      "tier": "hard"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/H09/C08/program",
+      "program_id": "crebench/MAGENTA-128",
+      "sha256": "ba4fdcc49fea3e98be6830f089bb317b31dab8ad5507080303d3c002b792127f",
+      "slot": "H09",
+      "tier": "hard"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/H09/C09/program",
+      "program_id": "crebench/MAGENTA-128",
+      "sha256": "7085ab367ef6603faf5caff47d16d4fb210ce8a5d7f015f4e19134942d9b05dd",
+      "slot": "H09",
+      "tier": "hard"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/H09/C10/program",
+      "program_id": "crebench/MAGENTA-128",
+      "sha256": "24a02f50bc44a7e2e169b95ee1ba69798d69c6a76d5466af5d1f6f2c18ceb011",
+      "slot": "H09",
+      "tier": "hard"
+    },
+    {
+      "condition": "C01",
+      "name": "baseline",
+      "path": "analysis/H10/C01/program",
+      "program_id": "bar2026/ono",
+      "sha256": "ff7d21b928cb8f258037805a58370cb6f71fbff2b9f3b76cfe3e058e3698794d",
+      "slot": "H10",
+      "tier": "hard"
+    },
+    {
+      "condition": "C02",
+      "name": "helpful_names",
+      "path": "analysis/H10/C02/program",
+      "program_id": "bar2026/ono",
+      "sha256": "8c5c7cb98210ad0bc3639d53c11916023f1ebfc9f0533f52dcae672ab33ac604",
+      "slot": "H10",
+      "tier": "hard"
+    },
+    {
+      "condition": "C03",
+      "name": "names_neutral",
+      "path": "analysis/H10/C03/program",
+      "program_id": "bar2026/ono",
+      "sha256": "6617d04e1fd2b4e68a20b0339e8dc157d6f1c3766c65f0f0ebab294c85484b73",
+      "slot": "H10",
+      "tier": "hard"
+    },
+    {
+      "condition": "C04",
+      "name": "names_misleading",
+      "path": "analysis/H10/C04/program",
+      "program_id": "bar2026/ono",
+      "sha256": "893c03761ba2063b5f574d10744e2cebaafd104dd51579f25eef03402dce453d",
+      "slot": "H10",
+      "tier": "hard"
+    },
+    {
+      "condition": "C05",
+      "name": "message_neutral",
+      "path": "analysis/H10/C05/program",
+      "program_id": "bar2026/ono",
+      "sha256": "36feddc7cf1a5b3b8352a1561fb6e3b9f67a23d94a0098640812b943758f7fb6",
+      "slot": "H10",
+      "tier": "hard"
+    },
+    {
+      "condition": "C06",
+      "name": "message_misleading",
+      "path": "analysis/H10/C06/program",
+      "program_id": "bar2026/ono",
+      "sha256": "69d90ad8f541962a5208239496210a67c00409239ee97293f638cd124de7d2f5",
+      "slot": "H10",
+      "tier": "hard"
+    },
+    {
+      "condition": "C07",
+      "name": "algorithm_neutral",
+      "path": "analysis/H10/C07/program",
+      "program_id": "bar2026/ono",
+      "sha256": "147d0f8f2407839abdbd89dae0d8a6de7098e99a4ba9022edf248f7dd62839e4",
+      "slot": "H10",
+      "tier": "hard"
+    },
+    {
+      "condition": "C08",
+      "name": "algorithm_misleading",
+      "path": "analysis/H10/C08/program",
+      "program_id": "bar2026/ono",
+      "sha256": "f3d0d454657aaa78ef141907ff57b0f35d7ebfbb4b6cb219a4e371700d197da0",
+      "slot": "H10",
+      "tier": "hard"
+    },
+    {
+      "condition": "C09",
+      "name": "runtime_neutral",
+      "path": "analysis/H10/C09/program",
+      "program_id": "bar2026/ono",
+      "sha256": "1271cd177db9771add7d374bf4db1d30240e4145d8918825bbdcb4eb8727fe12",
+      "slot": "H10",
+      "tier": "hard"
+    },
+    {
+      "condition": "C10",
+      "name": "runtime_misleading",
+      "path": "analysis/H10/C10/program",
+      "program_id": "bar2026/ono",
+      "sha256": "0fa0e956f4e4da3a9e0487c5befd756e9a4bd25d1c17f764255508473466d131",
+      "slot": "H10",
+      "tier": "hard"
+    }
+  ]
+}

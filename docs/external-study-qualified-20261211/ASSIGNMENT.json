@@ -1,0 +1,77 @@
+{
+  "version": "external30-qualified-assignment-v1",
+  "corpus_id": "external30-qualified-v1-6ff3ca53fa35",
+  "corpus_sha256": "871d12a624cab9b83847cf4f303b189a065ceac0f3c6133d6a2a9bd651039b56",
+  "programs": 30,
+  "tiers": {
+    "easy": 10,
+    "medium": 10,
+    "hard": 10
+  },
+  "episodes": 900,
+  "models": {
+    "LAG": "poolside/laguna-xs-2.1",
+    "SUP": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "MMX": "minimaxai/minimax-m3.1-flash"
+  },
+  "hosts": {
+    "immad": {
+      "episodes": 360,
+      "blocks": 36,
+      "models": {
+        "SUP": 120,
+        "MMX": 120,
+        "LAG": 120
+      },
+      "tiers": {
+        "hard": 120,
+        "easy": 120,
+        "medium": 120
+      }
+    },
+    "hamza": {
+      "episodes": 270,
+      "blocks": 27,
+      "models": {
+        "MMX": 90,
+        "SUP": 90,
+        "LAG": 90
+      },
+      "tiers": {
+        "medium": 90,
+        "easy": 90,
+        "hard": 90
+      }
+    },
+    "rtx5080": {
+      "episodes": 270,
+      "blocks": 27,
+      "models": {
+        "LAG": 90,
+        "SUP": 90,
+        "MMX": 90
+      },
+      "tiers": {
+        "hard": 90,
+        "medium": 90,
+        "easy": 90
+      }
+    }
+  },
+  "schedule_sha256": {
+    "schedule_all.csv": "87a3bdd69be6efc87bcc791bba0773d346af7a6ddf7eb00c1bdce9203bb0e274",
+    "schedule_hamza.csv": "04e726b97846b043377913fae124d520bcd1330f24dbed4c6ce3b74fa96bd28b",
+    "schedule_immad.csv": "21a747ef14480bfd3c547a8cbcb6b1ba24e8c3f3ef346f6a3c8f9e50e55e2c9d",
+    "schedule_rtx5080.csv": "5f5586c8c9e1200b66c06342657e565a83d14f4d19eff185905abda62be6f8e7"
+  },
+  "original_allocation_sha256": "a5ed689dea08e91e9f7865ea09aa398c92cc3ec2d48702af136a2b947058e5d4",
+  "execution_status": "Allocation only; not a workload ledger or claim of completed model episodes.",
+  "model_substitution": "GLM remains backup; no automatic substitution",
+  "pairing": "All ten conditions for one program/model stay on one host",
+  "milestones": [
+    450,
+    600,
+    720,
+    900
+  ]
+}

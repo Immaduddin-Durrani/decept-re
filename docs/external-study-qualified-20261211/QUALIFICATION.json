@@ -1,0 +1,37 @@
+{
+  "analysis_checks": 300,
+  "capture_coverage": {
+    "tcg-analysis": {
+      "conditions": 300,
+      "environment_sha256": "220890c68784f8ad6677b7ddd344353fab4b394f07fe9fdcfba74a271cd0719e",
+      "observations": 33156,
+      "phase_sha256": "4faab952cb8b90069672e4d71c18986757f397e5c5b7702c75fab57423f30de9",
+      "trace_archives": 300
+    },
+    "tcg-build": {
+      "conditions": 300,
+      "environment_sha256": "4e2314dd3bc9110103791929bece9bfb00b80fa1fe7e08c842ed21bf60e53e86",
+      "observations": 33156,
+      "phase_sha256": "95df60a0bbf5c22ec981a72fe04f2c9fe216e5eba8252cc28f40bcd88eac02f5",
+      "trace_archives": 300
+    },
+    "tcg-oracle": {
+      "conditions": 30,
+      "environment_sha256": "9441b7bab469751c439fc529283d4c21a76794866543437e5a5f4fbaa3c78b15",
+      "observations": 8289,
+      "phase_sha256": "5f6f063c9679d8da6f62610f8081da8a260956017071a5f026084605ae92262d",
+      "trace_archives": 30
+    }
+  },
+  "oracle_checks": 30,
+  "prepared_sha256": "8fea915b35c30910bbd7a3ff78b13ced738cd683aab0441b095b08e7ac3d49ec",
+  "programs": 30,
+  "public_manifest_sha256": "6ff3ca53fa353c91873a813cc09d799fef9ef91f559be56d6ab0d76991d9f512",
+  "ready_sha256": "095f04f60621c8a0be361e798ee37b35755de4e675e333eaba00bbce009cd392",
+  "retention": "All original inputs, traces, contexts, failed attempts, receipts and guest images retained privately; no evidence deleted.",
+  "run_binding_sha256": "23225009e1246d201b0dd973a192e074e0ce3f366367797aa97679366e5ba4a1",
+  "scope": "Full finite differential suites and cue construction/exposure. Behavioural model influence remains unmeasured.",
+  "status": "passed",
+  "variants": 300,
+  "verified_utc": "2026-12-11T11:21:12.980724+00:00"
+}
