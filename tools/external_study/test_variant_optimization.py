@@ -16,6 +16,36 @@ import variant_optimized_build as host
 import variant_pipeline as transfer
 
 
+@pytest.mark.parametrize('role',['analysis','oracle'])
+def test_actual_evaluation_payload_restores_required_targets_without_boot(role):
+    root=Path(__file__).resolve().parents[2]
+    sys.path.insert(0,str(root/'tools/route_screen'))
+    import screen_composition as composition
+    mp=root/'data/tier0-high-qualification/diagnostics/recovered-metadata-v1'/f'BASE-{role}.json'
+    binary_path=root/'data/external-variants/qualification-selected30-tcg-v1/E01/qualified/C01/program'
+    if not mp.exists() or not binary_path.exists(): pytest.skip('Private retained assets required')
+    plan=json.loads(mp.read_bytes()); binary=binary_path.read_bytes()
+    assert 'episode/target' not in plan['inventory']
+    payload,contents=composition.payload_bytes(plan,binary)
+    rows=composition.validate_payload(payload,plan,binary)
+    assert rows['episode/target']['sha256']==v.sha(binary)
+    if role=='analysis':
+        assert rows['runtime/task/program']['sha256']==v.sha(binary)
+        manifest=json.loads(contents[composition.MANIFEST])
+        assert manifest['files']['task/program']==v.sha(binary)
+
+
+def test_composed_environment_preserves_failed_startup_environment(tmp_path):
+    old=tmp_path/'ENV_tcg-analysis.json'; v.save(old,dict(image='task-free-original'))
+    original=old.read_bytes(); new=host.environment_record(tmp_path,'tcg-analysis')
+    assert new!=old
+    v.save(new,dict(image='composed'))
+    cleanup=tmp_path/'attempts/new/CLEANUP.json'; v.save(cleanup,dict(passed=True))
+    v.save(tmp_path/'PHASE_tcg-analysis.json',dict(environment_path=new.name,environment_sha256=transfer.file_sha(new),cleanup_path='attempts/new/CLEANUP.json',cleanup_sha256=transfer.file_sha(cleanup)))
+    assert host.phase_verified(tmp_path,'tcg-analysis')
+    assert old.read_bytes()==original
+
+
 @pytest.mark.parametrize('tamper',[None,'configuration','payload'])
 def test_frozen_identity_covers_provenance_not_only_configuration(tmp_path,tamper):
     core=dict(runtime_vm_plan={'retained':'settings'})

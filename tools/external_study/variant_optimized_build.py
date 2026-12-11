@@ -33,8 +33,8 @@ def bind_run(output, prepared, binding):
     parent='bf0f1c3d83112fb2a032e58e134227fab8d1b9dba60cd8fa4261fea22c9b282d'
     if old.get('driver_sha256')!=parent or {k:v for k,v in old.items() if k!='driver_sha256'}!={k:v for k,v in binding.items() if k!='driver_sha256'}:
         raise ValueError('Resume binding changed; no reviewed recovery applies')
-    if (output/'READY.json').exists() or any((output/f'ENV_tcg-{role}.json').exists() for role in ('analysis','oracle')):
-        raise ValueError('Configuration-reader recovery requires evaluation not yet started')
+    if (output/'READY.json').exists() or any((output/f'PHASE_tcg-{role}.json').exists() for role in ('analysis','oracle')) or any((output/'tcg').glob('*/*/TCG_*.json')):
+        raise ValueError('Reviewed recovery requires no successful evaluation checks')
     verify_build_marker(prepared,output,binding['script_sha256'])
     rows=json.loads((prepared/'PREPARED.json').read_bytes())['programs']
     if len(rows)!=30: raise ValueError('Recovery requires all 30 completed programs')
@@ -42,7 +42,7 @@ def bind_run(output, prepared, binding):
         slot=row['slot']; private=prepared/slot/'private.json'
         verify_program(output/slot,json.loads(private.read_bytes()),binding['script_sha256'],file_sha(private))
     bound(output/f'RECOVERY_{binding["driver_sha256"]}.json',dict(
-        reason='Correct freeze identity payload verification; no build/generator changes',
+        reason='Correct freeze identity reader and compose bootable evaluation images; no build/generator changes',
         original_binding_sha256=file_sha(path),previous_driver_sha256=parent,
         resumed_binding=binding,verified_programs=30,verified_variants=300))
 
@@ -53,9 +53,16 @@ def phase_verified(output,label):
     d=json.loads(p.read_bytes())
     cleanup=output/d['cleanup_path']
     if output.resolve() not in cleanup.resolve().parents: raise ValueError('Invalid cleanup path')
-    if d['environment_sha256']!=file_sha(output/f'ENV_{label}.json') or d['cleanup_sha256']!=file_sha(cleanup) or not json.loads(cleanup.read_bytes()).get('passed'):
+    environment=output/d.get('environment_path',f'ENV_{label}.json')
+    if output.resolve() not in environment.resolve().parents: raise ValueError('Invalid environment path')
+    if d['environment_sha256']!=file_sha(environment) or d['cleanup_sha256']!=file_sha(cleanup) or not json.loads(cleanup.read_bytes()).get('passed'):
         raise ValueError('Phase environment/cleanup evidence changed')
     return True
+
+
+def environment_record(output,label):
+    suffix='-composed-v1' if label in ('tcg-analysis','tcg-oracle') else ''
+    return output/f'ENV_{label}{suffix}.json'
 
 
 def program_files(meta=None):
@@ -110,6 +117,33 @@ def evaluation_environment(role):
     return settings,image,dict(config_sha256=file_sha(config_path),metadata_sha256=file_sha(mp))
 
 
+def compose_evaluation_image(role, base, environment, prepared, output):
+    sys.path.insert(0,str(ROOT/'tools/route_screen'))
+    import screen_composition as composition
+    mp=ROOT/'data/tier0-high-qualification/diagnostics/recovered-metadata-v1'/f'BASE-{role}.json'
+    if file_sha(mp)!=environment['metadata_sha256']: raise ValueError('Base metadata changed')
+    plan=json.loads(mp.read_bytes())
+    if plan['role']!=role or file_sha(base)!=plan['base_sha256']: raise ValueError('Base identity changed')
+    first=json.loads((prepared/'PREPARED.json').read_bytes())['programs'][0]['slot']
+    binary=(output/first/'qualified/C01/program').read_bytes()
+    meta=json.loads((prepared/first/'private.json').read_bytes())
+    if corpus.sha(binary)!=meta['baseline_sha256']: raise ValueError('Bootstrap pristine changed')
+    payload,_=composition.payload_bytes(plan,binary)
+    composition.validate_payload(payload,plan,binary)
+    folder=output/'evaluation-images'/role; folder.mkdir(parents=True,exist_ok=True)
+    image=folder/'composed.cpio.gz'; receipt=folder/'COMPOSITION_PRIVATE.json'
+    identity=dict(role=role,base_sha256=plan['base_sha256'],metadata_sha256=file_sha(mp),
+        bootstrap_sha256=corpus.sha(binary),payload_sha256=corpus.sha(payload),composer_sha256=file_sha(Path(composition.__file__)))
+    if receipt.exists():
+        saved=json.loads(receipt.read_bytes())
+        if saved['identity']!=identity or file_sha(image)!=saved['image_sha256']: raise ValueError('Composed image cache changed')
+    else:
+        if image.exists(): raise ValueError('Unsealed composed image; preserve evidence before recovery')
+        composition.compose(base,image,plan,binary)
+        eb.save(receipt,dict(identity=identity,image_sha256=file_sha(image)))
+    return image,dict(**environment,composition_sha256=file_sha(receipt),base_image_sha256=plan['base_sha256'])
+
+
 def verify_compat_receipt(path, prepared, output, slot, role, ci):
     d=json.loads(path.read_bytes()); meta=json.loads((prepared/slot/'private.json').read_bytes())
     c=next(c for c in json.loads((output/slot/'QUALIFIED.json').read_bytes())['conditions'] if c['condition']==f'C{ci:02}')
@@ -161,7 +195,8 @@ def build(prepared, out, resume=False, phase='all', max_minutes=180):
         def execute_vm(label, vmsettings, image, environment, action):
             vmout=attempt/label; vmout.mkdir()
             env=dict(settings=vmsettings,image_sha256=file_sha(image),qemu_sha256=file_sha(vmsettings['qemu']),kernel_sha256=file_sha(Path(vmsettings['original_assets'])/'kernel'),**environment)
-            bound(out/f'ENV_{label}.json',env)
+            envpath=environment_record(out,label)
+            bound(envpath,env)
             owned=None; primary=None
             try:
                 event('vm_start',phase=label,stage='booting '+label)
@@ -177,7 +212,7 @@ def build(prepared, out, resume=False, phase='all', max_minutes=180):
             except BaseException as error: primary=error; raise
             finally:
                 cleanup=screen.guest_cleanup_report(owned); eb.save(vmout/'CLEANUP.json',cleanup); screen.enforce_guest_cleanup(cleanup,primary)
-            phase_record=dict(environment_sha256=file_sha(out/f'ENV_{label}.json'),cleanup_path=(vmout/'CLEANUP.json').relative_to(out).as_posix(),cleanup_sha256=file_sha(vmout/'CLEANUP.json'))
+            phase_record=dict(environment_path=envpath.relative_to(out).as_posix(),environment_sha256=file_sha(envpath),cleanup_path=(vmout/'CLEANUP.json').relative_to(out).as_posix(),cleanup_sha256=file_sha(vmout/'CLEANUP.json'))
             eb.save(vmout/'PHASE_SUCCESS.json',phase_record)
             pointer=out/f'PHASE_{label}.json'
             if pointer.exists(): (vmout/'PRIOR_PHASE_POINTER.json').write_bytes(pointer.read_bytes())
@@ -259,7 +294,10 @@ def build(prepared, out, resume=False, phase='all', max_minutes=180):
             verify_build_marker(prepared,out,script_sha)
             for r in plan['programs']: verify_program(out/r['slot'],metas[r['slot']],script_sha,file_sha(prepared/r['slot']/'private.json'))
             for role in ('analysis','oracle'):
-                vmsettings,image,environment=evaluation_environment(role); requests=[]; done=0; per_program={r['slot']:0 for r in plan['programs']}
+                vmsettings,image,environment=evaluation_environment(role)
+                event('compose_image',phase='tcg-'+role,stage='verifying bootable role image')
+                image,environment=compose_evaluation_image(role,image,environment,prepared,out)
+                requests=[]; done=0; per_program={r['slot']:0 for r in plan['programs']}
                 for r in plan['programs']:
                     for ci,condition in enumerate(corpus.CONDITIONS if role=='analysis' else ('baseline',),1):
                         receipt=out/'tcg'/role/r['slot']/f'TCG_{role}_C{ci:02}.json'
@@ -287,7 +325,7 @@ def build(prepared, out, resume=False, phase='all', max_minutes=180):
                 if requests or not phase_verified(out,'tcg-'+role): execute_vm('tcg-'+role,vmsettings,image,environment,compat_action)
                 else:
                     env=dict(settings=vmsettings,image_sha256=file_sha(image),qemu_sha256=file_sha(vmsettings['qemu']),kernel_sha256=file_sha(Path(vmsettings['original_assets'])/'kernel'),**environment)
-                    bound(out/f'ENV_tcg-{role}.json',env)
+                    bound(environment_record(out,'tcg-'+role),env)
             corpus.seal(prepared,out)
             event('ready',stage='TCG qualification + TCG compatibility passed',phase='complete',completed_programs=30,completed_variants=300,total_variants=300)
     except BaseException as error:
