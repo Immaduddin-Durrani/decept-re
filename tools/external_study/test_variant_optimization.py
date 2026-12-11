@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import sys
 import tarfile
+import shutil
 
 import pytest
 
@@ -13,6 +14,23 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import variant_corpus as v
 import variant_optimized_build as host
 import variant_pipeline as transfer
+
+
+def test_static_payload_on_all_30_retained_elfs_without_execution(tmp_path):
+    root=Path(__file__).resolve().parents[2]
+    prepared=root/'data/external-variants/prepared-selected30-fast-v1'
+    if not shutil.which('objcopy') or not prepared.exists():
+        pytest.skip('Local ELF binutils and private corpus required')
+    # This invokes native objcopy only. No compiler, VM or ELF execution.
+    binaries=sorted(prepared.glob('*/pristine'))
+    assert len(binaries)==30
+    payload=tmp_path/'payload'; payload.write_bytes(b'Record token id: '+b'x'*64+b'\0')
+    for original in binaries:
+        candidate=tmp_path/original.parent.name
+        candidate.write_bytes(original.read_bytes())
+        v.add_static_payload(candidate,payload)
+        v.verify_static_layout(original.read_bytes(),candidate.read_bytes())
+        assert v.sections(candidate.read_bytes())['.rodata.info']['flags']==0
 
 
 def archive(entries):

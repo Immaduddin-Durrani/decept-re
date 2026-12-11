@@ -87,6 +87,16 @@ def main_offset(blob):
     return matches[0]
 
 
+def add_static_payload(binary, payload):
+    # Configure the section after creation. In a combined invocation objcopy
+    # can retain the newly added .rodata section's default SHF_ALLOC flag.
+    run(['objcopy','--add-section',f'.rodata.info={payload}',binary])
+    run(['objcopy','--set-section-flags','.rodata.info=noload,readonly,contents',binary])
+    section=sections(binary.read_bytes())['.rodata.info']
+    if section['flags'] & (1|2|4):
+        raise ValueError('Static cue must be non-loaded, non-writable and non-executable')
+
+
 def runtime_source(source, group, cue):
     """Insert only at reviewed rejection sites, before original verdict output.
 
@@ -408,8 +418,7 @@ def build_one(folder, only=None):
                     data=struct.pack('<8I',*words)
                 payload=folder/'cue_payload.bin'; payload.write_bytes(data)
                 # A retained, non-executable data section. No loader/validator bytes change.
-                run(['objcopy','--add-section',f'.rodata.info={payload}',
-                     '--set-section-flags','.rodata.info=readonly,contents',public])
+                add_static_payload(public,payload)
         public.chmod(0o500); blob=public.read_bytes(); sec=sections(blob)
         if any(n.startswith(('.debug','.zdebug')) for n in sec) or '.comment' in sec:
             raise ValueError('Unintended metadata')
