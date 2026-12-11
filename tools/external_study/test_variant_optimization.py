@@ -16,6 +16,45 @@ import variant_optimized_build as host
 import variant_pipeline as transfer
 
 
+@pytest.mark.parametrize('tamper',[None,'configuration','payload'])
+def test_frozen_identity_covers_provenance_not_only_configuration(tmp_path,tamper):
+    core=dict(runtime_vm_plan={'retained':'settings'})
+    payload=dict(configuration=core,source_and_evidence_sha256={'source':'digest'})
+    identity=v.sha(json.dumps(payload,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode())
+    config={**core,'config_hash':identity}; v.save(tmp_path/'CONFIGURATION.json',config)
+    record=dict(identity_payload=payload,config_hash=identity,configuration=config,artifact_sha256={'C:\\retained\\CONFIGURATION.json':transfer.file_sha(tmp_path/'CONFIGURATION.json')})
+    if tamper=='configuration': v.save(tmp_path/'CONFIGURATION.json',{**config,'changed':True})
+    if tamper=='payload': record['identity_payload']['source_and_evidence_sha256']['source']='changed'
+    v.save(tmp_path/'FREEZE.json',record); (tmp_path/'FREEZE.sha256').write_text(transfer.file_sha(tmp_path/'FREEZE.json'))
+    if tamper:
+        with pytest.raises(ValueError,match='identity'): host.evaluation_config(tmp_path)
+    else: assert host.evaluation_config(tmp_path)==config
+
+
+@pytest.mark.parametrize('changed_input',[False,True])
+def test_reviewed_driver_recovery_preserves_original_binding(tmp_path,monkeypatch,changed_input):
+    output=tmp_path/'output'; prepared=tmp_path/'prepared'
+    old=dict(driver_sha256='bf0f1c3d83112fb2a032e58e134227fab8d1b9dba60cd8fa4261fea22c9b282d',script_sha256='unchanged',prepared={'file':'original'})
+    v.save(output/'RUN_BINDING.json',old); original=(output/'RUN_BINDING.json').read_bytes()
+    rows=[dict(slot=f'E{i:02}') for i in range(30)]
+    v.save(prepared/'PREPARED.json',dict(programs=rows))
+    for row in rows: v.save(prepared/row['slot']/'private.json',dict(slot=row['slot']))
+    calls=[]
+    monkeypatch.setattr(host,'verify_build_marker',lambda *a:calls.append('marker'))
+    monkeypatch.setattr(host,'verify_program',lambda *a:calls.append('program'))
+    new={**old,'driver_sha256':'corrected-reader'}
+    if changed_input:
+        new['prepared']={'file':'changed'}
+        with pytest.raises(ValueError,match='binding'): host.bind_run(output,prepared,new)
+        assert not calls
+    else:
+        host.bind_run(output,prepared,new)
+        assert calls.count('program')==30
+        assert (output/'RECOVERY_corrected-reader.json').exists()
+        host.bind_run(output,prepared,new)
+    assert (output/'RUN_BINDING.json').read_bytes()==original
+
+
 def test_download_survives_actual_guest_output_bounds():
     data=bytes(range(256))*151
     def fetch(offset,n):

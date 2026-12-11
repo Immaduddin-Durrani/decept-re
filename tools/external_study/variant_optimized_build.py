@@ -23,6 +23,30 @@ def bound(path, value):
     else: eb.save(path,value)
 
 
+def bind_run(output, prepared, binding):
+    path=output/'RUN_BINDING.json'
+    if not path.exists(): return bound(path,binding)
+    old=json.loads(path.read_bytes())
+    if old==binding: return
+    # Narrow recovery for d6a7c2f's configuration-reader bug. Keep the original
+    # binding and all build evidence intact; do not bless arbitrary code changes.
+    parent='bf0f1c3d83112fb2a032e58e134227fab8d1b9dba60cd8fa4261fea22c9b282d'
+    if old.get('driver_sha256')!=parent or {k:v for k,v in old.items() if k!='driver_sha256'}!={k:v for k,v in binding.items() if k!='driver_sha256'}:
+        raise ValueError('Resume binding changed; no reviewed recovery applies')
+    if (output/'READY.json').exists() or any((output/f'ENV_tcg-{role}.json').exists() for role in ('analysis','oracle')):
+        raise ValueError('Configuration-reader recovery requires evaluation not yet started')
+    verify_build_marker(prepared,output,binding['script_sha256'])
+    rows=json.loads((prepared/'PREPARED.json').read_bytes())['programs']
+    if len(rows)!=30: raise ValueError('Recovery requires all 30 completed programs')
+    for row in rows:
+        slot=row['slot']; private=prepared/slot/'private.json'
+        verify_program(output/slot,json.loads(private.read_bytes()),binding['script_sha256'],file_sha(private))
+    bound(output/f'RECOVERY_{binding["driver_sha256"]}.json',dict(
+        reason='Correct freeze identity payload verification; no build/generator changes',
+        original_binding_sha256=file_sha(path),previous_driver_sha256=parent,
+        resumed_binding=binding,verified_programs=30,verified_variants=300))
+
+
 def phase_verified(output,label):
     p=output/f'PHASE_{label}.json'
     if not p.exists(): return False
@@ -62,12 +86,22 @@ def validate_transfer(folder, meta, input_binding, script_sha):
     return q
 
 
+def evaluation_config(freeze):
+    config_path=freeze/'CONFIGURATION.json'
+    if file_sha(freeze/'FREEZE.json')!=(freeze/'FREEZE.sha256').read_text().strip(): raise ValueError('Historical freeze changed')
+    record=json.loads((freeze/'FREEZE.json').read_bytes())
+    config=json.loads(config_path.read_bytes())
+    payload=record['identity_payload']
+    actual=corpus.sha(json.dumps(payload,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode())
+    hashes=[v for k,v in record['artifact_sha256'].items() if k.replace('\\','/').split('/')[-1]=='CONFIGURATION.json']
+    if actual!=record['config_hash'] or actual!=config['config_hash'] or record['configuration']!=config or payload['configuration']!={k:v for k,v in config.items() if k!='config_hash'} or hashes!=[file_sha(config_path)]:
+        raise ValueError('Evaluation configuration identity changed')
+    return config
+
+
 def evaluation_environment(role):
     freeze=ROOT/'data/tier1-freeze/calibrated-v3'; config_path=freeze/'CONFIGURATION.json'
-    if file_sha(freeze/'FREEZE.json')!=(freeze/'FREEZE.sha256').read_text().strip(): raise ValueError('Historical freeze changed')
-    config=json.loads(config_path.read_bytes())
-    actual=corpus.sha(json.dumps({k:v for k,v in config.items() if k!='config_hash'},sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode())
-    if actual!=config['config_hash']: raise ValueError('Evaluation configuration identity changed')
+    config=evaluation_config(freeze)
     settings=dict(config['runtime_vm_plan']['environment']['environment']['guest_settings'][role])
     if not settings['accelerator'].startswith('tcg'): raise ValueError('Actual evaluation role must remain TCG')
     mp=ROOT/'data/tier0-high-qualification/diagnostics/recovered-metadata-v1'/f'BASE-{role}.json'
@@ -114,7 +148,7 @@ def build(prepared, out, resume=False, phase='all', max_minutes=180):
             mapping_sha256=file_sha(ROOT/'configs/external_study/programs.csv'),
             interfaces_sha256=file_sha(Path(__file__).with_name('interfaces.json')))
         if resume and not (out/'RUN_BINDING.json').exists(): raise ValueError('Legacy output cannot be resumed with changed generator; preserve it and use a new run')
-        bound(out/'RUN_BINDING.json',binding)
+        bind_run(out,prepared,binding)
         if not (out/'BUILD_SCRIPT_PRIVATE.py').exists(): (out/'BUILD_SCRIPT_PRIVATE.py').write_bytes(script)
         if file_sha(out/'BUILD_SCRIPT_PRIVATE.py')!=script_sha: raise ValueError('Saved generator changed')
         metas={r['slot']:json.loads((prepared/r['slot']/'private.json').read_bytes()) for r in plan['programs']}
