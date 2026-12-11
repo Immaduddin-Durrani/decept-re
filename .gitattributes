@@ -15,3 +15,6 @@ configs/nim_matrix.json text eol=lf
 configs/nim_matrix_models.json text eol=lf
 configs/kaggle_vm_s4.json text eol=lf
 configs/nim_easy_positive.json text eol=lf
+# Release manifests/schedules carry exact-byte SHA-256 bindings across hosts.
+docs/external-study-qualified-20261211/*.json -text
+docs/external-study-qualified-20261211/*.csv -text
