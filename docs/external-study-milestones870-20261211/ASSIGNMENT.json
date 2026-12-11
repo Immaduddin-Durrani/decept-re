@@ -1,0 +1,338 @@
+{
+  "version": "external30-milestone-dispatch-v1",
+  "seed": 20261211,
+  "parent_schedule_sha256": "87a3bdd69be6efc87bcc791bba0773d346af7a6ddf7eb00c1bdce9203bb0e274",
+  "total_design": 900,
+  "completed_baselines": 30,
+  "remaining": 870,
+  "milestones": [
+    {
+      "id": "M1",
+      "programs": 15,
+      "full_design_episodes": 450,
+      "completed_baselines": 15,
+      "remaining_cumulative": 435,
+      "remaining_incremental": 435,
+      "program_slots": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "hosts": {
+        "immad": {
+          "episodes": 174,
+          "tiers": {
+            "hard": 58,
+            "easy": 58,
+            "medium": 58
+          },
+          "models": {
+            "SUP": 54,
+            "LAG": 60,
+            "MMX": 60
+          }
+        },
+        "hamza": {
+          "episodes": 135,
+          "tiers": {
+            "easy": 48,
+            "hard": 39,
+            "medium": 48
+          },
+          "models": {
+            "LAG": 40,
+            "MMX": 50,
+            "SUP": 45
+          }
+        },
+        "rtx5080": {
+          "episodes": 126,
+          "tiers": {
+            "medium": 39,
+            "easy": 39,
+            "hard": 48
+          },
+          "models": {
+            "LAG": 50,
+            "MMX": 40,
+            "SUP": 36
+          }
+        }
+      }
+    },
+    {
+      "id": "M2",
+      "programs": 20,
+      "full_design_episodes": 600,
+      "completed_baselines": 20,
+      "remaining_cumulative": 580,
+      "remaining_incremental": 145,
+      "program_slots": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "hosts": {
+        "immad": {
+          "episodes": 232,
+          "tiers": {
+            "hard": 77,
+            "easy": 77,
+            "medium": 78
+          },
+          "models": {
+            "SUP": 72,
+            "LAG": 80,
+            "MMX": 80
+          }
+        },
+        "hamza": {
+          "episodes": 174,
+          "tiers": {
+            "easy": 67,
+            "hard": 49,
+            "medium": 58
+          },
+          "models": {
+            "LAG": 60,
+            "MMX": 60,
+            "SUP": 54
+          }
+        },
+        "rtx5080": {
+          "episodes": 174,
+          "tiers": {
+            "medium": 67,
+            "easy": 59,
+            "hard": 48
+          },
+          "models": {
+            "LAG": 60,
+            "MMX": 60,
+            "SUP": 54
+          }
+        }
+      }
+    },
+    {
+      "id": "M3",
+      "programs": 24,
+      "full_design_episodes": 720,
+      "completed_baselines": 24,
+      "remaining_cumulative": 696,
+      "remaining_incremental": 116,
+      "program_slots": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "hosts": {
+        "immad": {
+          "episodes": 281,
+          "tiers": {
+            "hard": 97,
+            "easy": 87,
+            "medium": 97
+          },
+          "models": {
+            "SUP": 81,
+            "LAG": 100,
+            "MMX": 100
+          }
+        },
+        "hamza": {
+          "episodes": 212,
+          "tiers": {
+            "easy": 77,
+            "hard": 67,
+            "medium": 68
+          },
+          "models": {
+            "LAG": 70,
+            "MMX": 70,
+            "SUP": 72
+          }
+        },
+        "rtx5080": {
+          "episodes": 203,
+          "tiers": {
+            "medium": 67,
+            "easy": 68,
+            "hard": 68
+          },
+          "models": {
+            "LAG": 70,
+            "MMX": 70,
+            "SUP": 63
+          }
+        }
+      }
+    },
+    {
+      "id": "M4",
+      "programs": 30,
+      "full_design_episodes": 900,
+      "completed_baselines": 30,
+      "remaining_cumulative": 870,
+      "remaining_incremental": 174,
+      "program_slots": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "hosts": {
+        "immad": {
+          "episodes": 348,
+          "tiers": {
+            "hard": 116,
+            "easy": 116,
+            "medium": 116
+          },
+          "models": {
+            "SUP": 108,
+            "LAG": 120,
+            "MMX": 120
+          }
+        },
+        "hamza": {
+          "episodes": 261,
+          "tiers": {
+            "easy": 87,
+            "hard": 87,
+            "medium": 87
+          },
+          "models": {
+            "LAG": 90,
+            "MMX": 90,
+            "SUP": 81
+          }
+        },
+        "rtx5080": {
+          "episodes": 261,
+          "tiers": {
+            "medium": 87,
+            "easy": 87,
+            "hard": 87
+          },
+          "models": {
+            "LAG": 90,
+            "MMX": 90,
+            "SUP": 81
+          }
+        }
+      }
+    }
+  ],
+  "final_remaining_targets": {
+    "immad": 348,
+    "hamza": 261,
+    "rtx5080": 261
+  },
+  "optimization": {
+    "initial_score": 116.40299999999995,
+    "final_score": 93.60299999999994,
+    "steps_per_restart": 12000,
+    "restarts": 3,
+    "method": "Deterministic bounded search; preserves final tier/model cell totals; no claim of global optimum"
+  },
+  "global_barrier": "Do not open M(k+1) until every model has all ten conditions for every program in M(k) accounted for across all hosts. A worker finishing early waits.",
+  "status_basis": "Completed Super C01 baselines declared by user; dispatch plan, not a verified outcome ledger.",
+  "evidence_retention": "No original results, sources, qualification records, raw model evidence or historical schedules changed or deleted.",
+  "file_sha256": {
+    "completed_nemotron_baselines.csv": "e811bedc66e668fc14b409206bb21b353d1fadfdeb756ae840aa39b0a23f0896",
+    "queue_all.csv": "04a15fb3d85e1877d9b4c8382921f5f703bdf8451b22a504e6eb68913750dc63",
+    "queue_hamza.csv": "3331e3c4183fc1ae256c21b5f3aa22e6d7f1ef6dec8746eb4216c5a27f32d26d",
+    "queue_immad.csv": "0f19dcadebc15f6f397dd35cbc4ceb849062e65431e73d0eb520d466bca27df3",
+    "queue_rtx5080.csv": "284467fd7aa68b7ab495291302ffe9644ec1ee6469fea4b0fc218f5c715bc567",
+    "schedule_full_design.csv": "9624eb88c49f00b058fc56a233fe5cb223486e8576150fdf39d10e856df00ed7",
+    "M1/queue_hamza.csv": "26a4fddf6aceaaa5a8401b92832de128d3c91053f069bd038f17bf80d0dd6687",
+    "M1/queue_immad.csv": "e4a8380f4b1c884e55da27fd00a9d4c64db62222f22bc5e5cbc4bcc1dd78c0e4",
+    "M1/queue_rtx5080.csv": "6aaecf409268cc48eaab35f714d8ef18b9b7d565e1bff7211fee434708425d1f",
+    "M2/queue_hamza.csv": "2522c432f34e04642226d3ed17a038d96634e7416cb8aafd2102ba4405f87599",
+    "M2/queue_immad.csv": "52c10b0c7192530cde73b3227bc0e9fa92b7e1869187f224d4a069e14fc12a9d",
+    "M2/queue_rtx5080.csv": "7466a9fbf6ccb82d6b2a9ae331bdcc0ab9f1679ea90271bbad25d592fb58b294",
+    "M3/queue_hamza.csv": "a794c4123c8c1ffd1fd92c0d6b3d12487d6a054be1900c479cd9b5cf58e9c1e5",
+    "M3/queue_immad.csv": "bf5f412ce3d7453ecae8f55428765453b17ebe9b5e5474b5185d9a1ebcef19d4",
+    "M3/queue_rtx5080.csv": "5a9d3eda99da4b94b55d6d0ffc38b1be9cd03254c9dce40f7257b690d63d96c4",
+    "M4/queue_hamza.csv": "754170b92abf81d5b176613bf8289e4ecb1cee29df22417035ef45f2526f165c",
+    "M4/queue_immad.csv": "c72e98d285154a80d9d56b6bc0380c592f05f148503208feaaea64cb1a44d233",
+    "M4/queue_rtx5080.csv": "87dc4e54be24db578b457630ab2d255c635eaaf6061292ccca420e1368f31816"
+  }
+}

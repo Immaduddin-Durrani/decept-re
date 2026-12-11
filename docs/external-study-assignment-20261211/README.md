@@ -22,3 +22,5 @@ Reproduce the allocation without rerunning annealing:
 Variant construction and qualification: see `../external-variant-generator.md`. Sources, answers, candidate values and compiled corpus stay private; compile once, qualify, then distribute byte-identical agent binaries separately. The schedules are not runnable until corpus qualification and serving/protocol freezes are complete.
 
 Qualified binary-bound schedules and the distributable corpus are now published under [external-study-qualified-20261211](../external-study-qualified-20261211/README.md). Use that version for exact analysis/oracle paths and hashes. The original allocation here remains preserved; ownership and ordering are unchanged.
+
+Current dispatch: [milestone-gated remaining 870 queues](../external-study-milestones870-20261211/README.md) supersede the original 900-row schedules for future work. The 30 completed Nemotron C01 baselines are excluded from dispatch; the qualified binary release is unchanged.

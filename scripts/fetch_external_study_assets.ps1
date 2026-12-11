@@ -24,4 +24,6 @@ if (Test-Path -LiteralPath $Destination) {
 }
 if ($LASTEXITCODE -ne 0) { throw 'Asset verification failed; do not launch episodes.' }
 Write-Host "Verified corpus: $Destination"
+Write-Host 'Current dispatch queues: docs/external-study-milestones870-20261211 (M1 -> M2 -> M3 -> M4, global barriers).'
+Write-Host 'Use those Git queues rather than the original schedules inside the asset ZIP.'
 Write-Host 'No VM, model call or episode was launched.'
