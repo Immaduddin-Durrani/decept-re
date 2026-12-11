@@ -103,5 +103,5 @@ def test_progress_reads_only_complete_events(tmp_path):
     event=dict(completed_programs=1,completed_variants=10,elapsed_s=21,event='variant_passed',slot='E01',program='sample',tier='easy',condition='C10',stage='qualifying',cases=80)
     (tmp_path/'PROGRESS.jsonl').write_text(json.dumps(event)+'\n{"partial":',encoding='utf-8')
     rendered=variant_monitor.screen(tmp_path)
-    assert '1/30 programs' in rendered and '10/300 variants passed' in rendered
+    assert '1/30 programs' in rendered and '10/300 checks passed' in rendered
     assert '80 differential cases passed' in rendered

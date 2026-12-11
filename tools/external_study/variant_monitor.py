@@ -13,7 +13,7 @@ def screen(folder):
             except ValueError: pass
     if last is None: return 'Waiting for build progress in '+str(folder)
     age=max(0,time.time()-path.stat().st_mtime)
-    lines=[f"VARIANT QUALIFICATION | {last['completed_programs']}/30 programs | {last['completed_variants']}/300 variants passed",
+    lines=[f"VARIANT QUALIFICATION | phase: {last.get('phase','legacy')} | {last['completed_programs']}/{last.get('total_programs',30)} programs | {last['completed_variants']}/{last.get('total_variants',300)} checks passed",
            f"Program: {last.get('slot') or '-'} {last.get('program') or '-'} | tier: {last.get('tier') or '-'}",
            f"Condition: {last.get('condition') or '-'} | stage: {last.get('stage') or '-'}",
            f"Elapsed: {last['elapsed_s']/60:.1f} min | last update {age:.0f}s ago | event: {last['event']}"]
