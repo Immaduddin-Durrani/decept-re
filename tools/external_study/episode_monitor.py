@@ -4,6 +4,7 @@ import csv
 import json
 from pathlib import Path
 import time
+from collections import deque
 from datetime import datetime, timezone, timedelta
 import episode_state as state
 
@@ -95,6 +96,69 @@ def activity_lines(rows,eid):
     return lines
 
 
+class EventConsole:
+    """Baseline-style append-only console; no repeated dashboard or duplicate events."""
+    def __init__(self):
+        self.seen=set();self.order=deque();self.run=None;self.wait_at=-1000
+
+    def update(self,worker,ledger,history,run):
+        first=self.run!=str(run)
+        if first:self.run=str(run);self.seen.clear();self.order.clear();self.wait_at=-1000
+        mapping={}
+        path=state.ROOT/'configs/external_study/programs.csv'
+        if path.exists():
+            with path.open(encoding='utf-8',newline='') as f:mapping={r['slot']:r for r in csv.DictReader(f)}
+        positions={eid:i for i,eid in enumerate(ledger['cells'],1)}
+        selected=[]
+        if first:
+            visible=[i for i,r in enumerate(history) if r.get('event') not in ('HEARTBEAT','MODEL_REQUEST_WAITING')]
+            selected=visible[-12:]
+        selected=set(selected);request=key='-';request_started=request_ended=None;episode=None;lines=[]
+        if first:
+            c=state.summarize(ledger)
+            lines=[f"{worker} | completed {c['completed']}/{c['total']} solved {c['solved']} unsolved {c['unsolved']} | scrolling event view",
+                'Recent recorded events, then new events only. Turn is checkpoint-derived; reasoning/content labels mean stream text was observed.']
+        for i,row in enumerate(history):
+            action=row.get('event','?');d=row.get('detail') or {};eid=row.get('episode_id')
+            if eid!=episode:episode=eid;request=key='-';request_started=request_ended=None
+            if action=='MODEL_REQUEST_STARTED':request=d.get('request','-');request_started=row.get('elapsed_s');request_ended=None
+            if action=='MODEL_REQUEST_FINISHED':request_ended=row.get('elapsed_s')
+            if d.get('credential'):key=d['credential']
+            fingerprint=json.dumps(row,sort_keys=True,separators=(',',':'))
+            if fingerprint in self.seen:continue
+            self.seen.add(fingerprint);self.order.append(fingerprint)
+            while len(self.order)>20000:self.seen.discard(self.order.popleft())
+            if first and i not in selected:continue
+            elapsed=row.get('elapsed_s',0)
+            if action in ('HEARTBEAT','MODEL_REQUEST_WAITING'):
+                if elapsed-self.wait_at<30:continue
+                self.wait_at=elapsed
+            slot=row.get('program_slot') or (eid.split('-')[0] if eid else '-')
+            program=mapping.get(slot,{});name=program.get('program','-');tier=program.get('tier','-')
+            model=(eid.split('-')[1] if eid and len(eid.split('-'))>=3 else row.get('model_id') or '-')
+            turn=min(24,int(row.get('turn') or 0)+1)
+            where=f"ep {positions.get(eid,'-')}/{len(ledger['cells'])} [{eid or 'setup'}] {slot} {name} {tier} {model} {row.get('condition') or '-'}"
+            request_time=clock((request_ended if request_ended is not None else elapsed)-request_started) if request_started is not None else '-'
+            fields=' '.join(f'{k}={d[k]}' for k in ('role','attempt','seconds','backoff_s','tokens_in','tokens_out','duration_s','finish_reason','tool') if k in d)
+            counts=row.get('counts') or {}
+            if action in ('EPISODE_COMPLETED','RUN_ENDED'):fields+=f" solved={counts.get('solved','?')} unsolved={counts.get('unsolved','?')} completed={counts.get('completed','?')}"
+            lines.append(f"{local_time(row.get('at'))} +{clock(elapsed)} | {where} turn {turn}/24 req {request} key {key} req-time {request_time} | {action} {fields}".rstrip())
+        return lines
+
+
+def console_update(worker,console):
+    home=state.HOME/worker;path=home/'LEDGER.json'
+    if not path.exists():return []
+    ledger=state.load(path);live=state.load(home/'LIVE_STATUS.json') if (home/'LIVE_STATUS.json').exists() else {}
+    entry=ledger['cells'].get(live.get('episode_id'),{})
+    if entry.get('last_run'):run=Path(entry['last_run'])
+    else:
+        runs=sorted((home/'runs').glob('*')) if (home/'runs').exists() else []
+        if not runs:return []
+        run=runs[-1]
+    return console.update(worker,ledger,events(run/'PROGRESS.jsonl'),run)
+
+
 def screen(worker):
     home=state.HOME/worker;path=home/'LEDGER.json'
     if not path.exists():return f'{worker}: no episode ledger yet. Preparation alone does not launch episodes.'
@@ -141,10 +205,16 @@ def screen(worker):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--worker',choices=state.HOSTS,required=True);p.add_argument('--once',action='store_true');p.add_argument('--every',type=float,default=10);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--worker',choices=state.HOSTS,required=True);p.add_argument('--once',action='store_true');p.add_argument('--every',type=float,default=2);p.add_argument('--view',choices=['events','dashboard'],default='events');a=p.parse_args()
+    console=EventConsole()
     try:
         while True:
-            try:view=screen(a.worker)
+            try:
+                if a.view=='events' and not a.once:
+                    lines=console_update(a.worker,console)
+                    if lines:print('\n'.join(lines),flush=True)
+                    time.sleep(max(2,a.every));continue
+                view=screen(a.worker)
             except (OSError,ValueError,KeyError,TypeError) as error:view=f'Retrying read-only view after concurrent file update ({type(error).__name__}).'
             print(('' if a.once else '\033[2J\033[H')+view,flush=True)
             if a.once:break

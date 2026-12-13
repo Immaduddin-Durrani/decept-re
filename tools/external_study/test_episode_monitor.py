@@ -73,3 +73,23 @@ def test_program_difficulty_model_episode_and_launch_time(tmp_path,monkeypatch):
     assert 'episode 1/1 [H03-SUP-C03]' in text and 'difficulty hard' in text
     assert 'SEED' in text and 'completed turns 8/24' in text and 'launch elapsed 01:01:01' in text
     assert 'Model nvidia/nemotron-3.5-super-vl-120b-a12b' in text
+
+
+def test_scrolling_console_prints_new_events_once_and_retains_context():
+    console=monitor.EventConsole();ledger=dict(cells={'H03-SUP-C03':dict(status='running',outcome=None)})
+    def row(name,elapsed,**detail):return dict(at=state.now(),event=name,episode_id='H03-SUP-C03',program_slot='H03',condition='C03',turn=12,elapsed_s=elapsed,detail=detail)
+    history=[row('CREDENTIAL_ATTEMPT',10,credential='primary'),row('MODEL_REQUEST_STARTED',11,request=13),row('STREAM_REASONING_STARTED',13)]
+    text='\n'.join(console.update('immad',ledger,history,'run1'))
+    assert 'H03-SUP-C03' in text and 'SEED hard SUP C03 turn 13/24 req 13 key primary' in text
+    assert 'STREAM_REASONING_STARTED' in text
+    assert console.update('immad',ledger,history,'run1')==[]
+    history.append(row('STREAM_CONTENT_STARTED',15))
+    new=console.update('immad',ledger,history,'run1')
+    assert len(new)==1 and 'STREAM_CONTENT_STARTED' in new[0] and 'STREAM_REASONING_STARTED' not in new[0]
+
+
+def test_scrolling_request_timer_stops_at_reply_completion():
+    console=monitor.EventConsole();ledger=dict(cells={'one':dict(status='running',outcome=None)})
+    history=[dict(event('MODEL_REQUEST_STARTED',request=1),elapsed_s=10),dict(event('MODEL_REQUEST_FINISHED'),elapsed_s=15),dict(event('TOOL_CALL_TIMING'),elapsed_s=30)]
+    text='\n'.join(console.update('immad',ledger,history,'run'))
+    assert 'req-time 00:00:05 | TOOL_CALL_TIMING' in text
