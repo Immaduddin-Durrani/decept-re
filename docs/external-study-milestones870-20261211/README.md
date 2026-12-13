@@ -40,6 +40,6 @@ After the supervisor exports a JSON list of unique terminal episode IDs from the
 
 This verifies queue hashes, counts the declared completed baselines, reports the first incomplete global stage and lists only its dispatchable IDs. It does not start work or verify scientific outcome evidence. Without `--completed-ids`, it reports the initial M1 plan. A terminal ID must come from the reviewed completion ledger; infrastructure failures requiring continuation are not completed scored observations.
 
-Allocation and gate validation starts no VM, model request or episode. Variant-aware episode launcher integration remains pending. These queues do not authorize substitution of GLM, changes to prompts/budgets, or the use of the old baseline pilot launcher for condition runs.
+Allocation and gate validation starts no VM, model request or episode. The [variant-aware launcher instructions](LAUNCHER.md) provide preparation, user-run launch, monitoring, safe pause/resume and peer-progress gates. These queues do not authorize substitution of GLM, changes to prompts/budgets, or the use of the old baseline pilot launcher for condition runs.
 
 Historical outcome provenance and evidence retention are documented separately in [PROVENANCE.md](PROVENANCE.md). Original schedules, outcome records, failed qualification attempts and raw scientific evidence remain unchanged.

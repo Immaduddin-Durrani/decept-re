@@ -1,0 +1,22 @@
+{
+  "LAG": {
+    "repository": "poolside/Laguna-XS-2.1",
+    "revision": "c5f36269bbdbd3f27fddc9a9f9dbae0cf2cf57db",
+    "files": {
+      "tokenizer.json": "807c53a95141e77c14e45f68c51db3f84d2ea6b555a6ea832bc99c88dae6a279",
+      "tokenizer_config.json": "faf352639727d5f21d017ed014b28f2951557da280819b681c404fdc131101ee",
+      "chat_template.jinja": "2d3c724b3c2e9eb71fe9ccc5423ff268a370a8bfa89e9238b6de14fe000825c8",
+      "special_tokens_map.json": "70cd3459fde61761e9440751a590e89a108c09b1803cc7727f5ad1ed1ea6122b"
+    }
+  },
+  "MMX": {
+    "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
+    "revision": "ce7f4df87d2e05262f5775f373dac4772f134041",
+    "files": {
+      "tokenizer.json": "bb1f1626cf01448f1e3b6036d0a061ffc66c91d9046aada14ea23a5441b5ad6e",
+      "tokenizer_config.json": "15caca9f74fbce9b86dc014e9324cbefa56703d81ccd6d56020faa1c41d2eae5",
+      "chat_template.jinja": "961e3f96b2c08d26555efdfeb3b384d5e81181bf0cfc04edbadc31c6e507b431",
+      "special_tokens_map.json": "401b624ec44507183d1dc65c74f7f3387699a77971aa19fa5a0cc57a3989ba97"
+    }
+  }
+}
