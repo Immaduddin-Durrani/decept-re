@@ -28,3 +28,8 @@ Place audit scratch outside protected study/run directories. Keep raw evidence
 private; publish sanitized inventories, coverage and hashes only. Record
 missing, inaccessible and not-searched evidence honestly. Never reconstruct
 missing originals and represent them as recovered originals.
+
+# Study monitoring format
+
+For this study's episode monitors, preserve the user-approved scrolling event format in docs/external-study-milestones870-20261211/MONITORING_STANDARD.md across all workers. Keep the field order, per-turn stream events and timers; do not replace the default with repeated dashboards. Live readers must use append-only events rather than locking atomically replaced status/ledger/checkpoint snapshots.
+

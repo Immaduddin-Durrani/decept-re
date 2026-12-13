@@ -115,7 +115,7 @@ class EventConsole:
             selected=visible[-12:]
         selected=set(selected);request=key='-';request_started=request_ended=None;episode=None;lines=[]
         if first:
-            c=state.summarize(ledger)
+            c=(history[-1].get('counts') if history else None) or state.summarize(ledger)
             lines=[f"{worker} | completed {c['completed']}/{c['total']} solved {c['solved']} unsolved {c['unsolved']} | scrolling event view",
                 'Recent recorded events, then new events only. Turn is checkpoint-derived; reasoning/content labels mean stream text was observed.']
         for i,row in enumerate(history):
@@ -147,16 +147,25 @@ class EventConsole:
 
 
 def console_update(worker,console):
-    home=state.HOME/worker;path=home/'LEDGER.json'
-    if not path.exists():return []
-    ledger=state.load(path);live=state.load(home/'LIVE_STATUS.json') if (home/'LIVE_STATUS.json').exists() else {}
-    entry=ledger['cells'].get(live.get('episode_id'),{})
-    if entry.get('last_run'):run=Path(entry['last_run'])
-    else:
-        runs=sorted((home/'runs').glob('*')) if (home/'runs').exists() else []
-        if not runs:return []
-        run=runs[-1]
-    return console.update(worker,ledger,events(run/'PROGRESS.jsonl'),run)
+    # Do not open producer-replaced JSON snapshots on Windows: a reader can
+    # deny os.replace even though it does not write. Append logs are sufficient.
+    home=state.HOME/worker
+    runs=sorted((home/'runs').glob('*')) if (home/'runs').exists() else []
+    if not runs:return []
+    run=runs[-1];history=events(run/'PROGRESS.jsonl')
+    if not history:return []
+    queue=state.ASSIGNMENT/f'queue_{worker}.csv'
+    with queue.open(encoding='utf-8',newline='') as f:rows=list(csv.DictReader(f))
+    ledger=dict(cells={r['episode_id']:dict(status='pending',outcome=None) for r in rows})
+    return console.update(worker,ledger,history,run)
+
+
+def snapshot_allowed(worker):
+    home=state.HOME/worker
+    runs=sorted((home/'runs').glob('*')) if (home/'runs').exists() else []
+    if not runs:return True
+    history=events(runs[-1]/'PROGRESS.jsonl')
+    return bool(history and history[-1].get('event')=='RUN_ENDED')
 
 
 def screen(worker):
@@ -214,7 +223,7 @@ if __name__=='__main__':
                     lines=console_update(a.worker,console)
                     if lines:print('\n'.join(lines),flush=True)
                     time.sleep(max(2,a.every));continue
-                view=screen(a.worker)
+                view=screen(a.worker) if snapshot_allowed(a.worker) else 'Snapshot mode is disabled until the run ends, to avoid locking producer files. Use -View events for live progress.'
             except (OSError,ValueError,KeyError,TypeError) as error:view=f'Retrying read-only view after concurrent file update ({type(error).__name__}).'
             print(('' if a.once else '\033[2J\033[H')+view,flush=True)
             if a.once:break

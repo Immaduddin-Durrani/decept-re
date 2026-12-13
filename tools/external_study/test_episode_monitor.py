@@ -93,3 +93,24 @@ def test_scrolling_request_timer_stops_at_reply_completion():
     history=[dict(event('MODEL_REQUEST_STARTED',request=1),elapsed_s=10),dict(event('MODEL_REQUEST_FINISHED'),elapsed_s=15),dict(event('TOOL_CALL_TIMING'),elapsed_s=30)]
     text='\n'.join(console.update('immad',ledger,history,'run'))
     assert 'req-time 00:00:05 | TOOL_CALL_TIMING' in text
+
+
+def test_event_console_never_opens_mutable_snapshots(tmp_path,monkeypatch):
+    monkeypatch.setattr(state,'HOME',tmp_path/'private');monkeypatch.setattr(state,'ASSIGNMENT',tmp_path/'assignment')
+    state.ASSIGNMENT.mkdir();(state.ASSIGNMENT/'queue_immad.csv').write_text('episode_id\none\n')
+    run=state.HOME/'immad/runs/r1';run.mkdir(parents=True)
+    record=event('MODEL_REQUEST_STARTED',request=1);record['counts']=dict(total=1,completed=0,solved=0,unsolved=0)
+    (run/'PROGRESS.jsonl').write_text(json.dumps(record)+'\n')
+    # Simulate snapshots held exclusively. The event view must not need them.
+    def forbidden(*a,**k):raise AssertionError('Snapshot reader must not be called')
+    monkeypatch.setattr(state,'load',forbidden)
+    text='\n'.join(monitor.console_update('immad',monitor.EventConsole()))
+    assert 'MODEL_REQUEST_STARTED' in text and 'completed 0/1' in text
+
+
+def test_user_approved_scrolling_line_contract():
+    console=monitor.EventConsole();ledger=dict(cells={'H03-SUP-C03':dict(status='running',outcome=None)})
+    def row(name,elapsed,**detail):return dict(at='2026-12-13T14:00:00+00:00',event=name,episode_id='H03-SUP-C03',program_slot='H03',condition='C03',turn=12,elapsed_s=elapsed,detail=detail)
+    rows=[row('CREDENTIAL_ATTEMPT',10,credential='primary'),row('MODEL_REQUEST_STARTED',11,request=13),row('STREAM_REASONING_STARTED',13)]
+    lines=console.update('immad',ledger,rows,'run')
+    assert lines[-1]=='19:00:00 +00:00:13 | ep 1/1 [H03-SUP-C03] H03 SEED hard SUP C03 turn 13/24 req 13 key primary req-time 00:00:02 | STREAM_REASONING_STARTED'
