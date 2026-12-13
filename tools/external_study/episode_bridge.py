@@ -165,6 +165,12 @@ def install_runtime_bridge():
     guard="if not gate.get('passed') or gate.get('config_hash')!=cell.config_hash:"
     if source.count(guard)!=1:raise ValueError('Pinned admission bridge changed')
     source=source.replace(guard,"if (not gate.get('passed') and gate.get('admission_policy')!='user-waived') or gate.get('config_hash')!=cell.config_hash:")
+    # Retain a matching full-state bundle for any completed infrastructure-NA
+    # return, not just transient HTTP failures. park() still rejects pending RPCs.
+    deferred="if (degraded or getattr(client,'transient_attempts_exhausted',False)) and latest[0] is not None:"
+    if source.count(deferred)!=1:raise ValueError('Pinned infrastructure pause bridge changed')
+    source=source.replace(deferred,"if latest[0] is not None:")
+    source=source.replace("else 'transient_attempts_exhausted'", "else 'transient_attempts_exhausted' if getattr(client,'transient_attempts_exhausted',False) else 'retained_infrastructure_error'")
     namespace=dict(pause.__dict__);exec(compile(source,'<qualified external episode bridge>','exec'),namespace)
     return namespace['run_assignment']
 

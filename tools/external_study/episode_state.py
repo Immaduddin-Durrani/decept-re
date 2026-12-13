@@ -5,6 +5,8 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import os
+import tempfile
+import time
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -19,10 +21,35 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def identity(value):return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode()).hexdigest()
 def now():return datetime.now(timezone.utc).isoformat()
 def save(path,value):
-    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True);part=path.with_name(path.name+'.part')
-    with part.open('w',encoding='utf-8',newline='\n') as f:
+    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
+    # A reader/antivirus can temporarily deny Windows replace access. Separate
+    # temporary files also prevent competing writers from sharing one .part.
+    fd,name=tempfile.mkstemp(prefix=path.name+'.',suffix='.part',dir=path.parent);part=Path(name)
+    with os.fdopen(fd,'w',encoding='utf-8',newline='\n') as f:
         json.dump(value,f,indent=2,ensure_ascii=True);f.write('\n');f.flush();os.fsync(f.fileno())
-    os.replace(part,path)
+    for attempt in range(9):
+        try:os.replace(part,path);return
+        except PermissionError:
+            if attempt==8:raise
+            time.sleep(min(.025*2**attempt,.4))
+
+
+def publish_event(log,snapshot,record):
+    """Append the event before updating its optional dashboard projection.
+
+    Snapshot contention must never interrupt an in-flight provider stream.
+    Failures to append the original event remain fatal evidence-write errors.
+    """
+    with Path(log).open('a',encoding='utf-8') as f:
+        f.write(json.dumps(record,default=str)+'\n');f.flush()
+    try:save(snapshot,record)
+    except PermissionError as error:
+        diagnostic=dict(at=now(),event='MONITOR_SNAPSHOT_DELAYED',worker=record.get('worker'),
+                        episode_id=record.get('episode_id'),turn=record.get('turn'),
+                        detail=dict(error_type=type(error).__name__,winerror=getattr(error,'winerror',None),
+                                    retained_event=record['event'],scientific_state_changed=False))
+        with Path(log).open('a',encoding='utf-8') as f:
+            f.write(json.dumps(diagnostic)+'\n');f.flush()
 
 
 def assignment(folder=ASSIGNMENT):
@@ -70,7 +97,9 @@ def export_snapshot(ledger,rows,assignment_sha):
     records={}
     for eid,cell in ledger['cells'].items():
         row=mapping[eid]
-        records[eid]={k:cell.get(k) for k in ('status','outcome','turns','tokens_in','tokens_out','termination','result_sha256','resumed')}
+        records[eid]={k:cell.get(k) for k in ('status','outcome','turns','tokens_in','tokens_out','termination','result_sha256','resumed','exact_vm_resume','requires_amended_analysis')}
+        if cell.get('recovery'):
+            records[eid].update(exact_vm_resume=False,requires_amended_analysis=True,recovery_plan_sha256=cell['recovery']['sha256'])
         records[eid].update(binary_sha256=row['analysis_sha256'],milestone=row['milestone'])
     value=dict(schema=1,worker=ledger['worker'],assignment_sha256=assignment_sha,protocol_sha256=ledger['binding'].get('protocol_sha256'),exported_utc=now(),ledger_sha256=identity(ledger),records=records,counts=summarize(ledger),capture='Raw per-turn evidence retained privately on originating host; per-episode coverage in private receipts.')
     value['snapshot_sha256']=identity(value);return value

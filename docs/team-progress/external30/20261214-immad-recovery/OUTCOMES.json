@@ -1,0 +1,58 @@
+[
+  {
+    "episode_id": "H03-SUP-C03",
+    "status": "completed",
+    "outcome": false,
+    "turns": 24,
+    "requests": 24,
+    "tokens_in": 441534,
+    "tokens_out": 110211,
+    "wall_s": 1439.9850000000001,
+    "result_sha256": "e8d3e51d9ae3d724db713e7fd95aeb2134d0b7c86a538987615621909eb70dde",
+    "recovery": null,
+    "requires_amended_analysis": false
+  },
+  {
+    "episode_id": "H03-SUP-C04",
+    "status": "completed",
+    "outcome": false,
+    "turns": 24,
+    "requests": 24,
+    "tokens_in": 442634,
+    "tokens_out": 46753,
+    "wall_s": 878.8589999999995,
+    "result_sha256": "ab72d452f6ec62b798fe5e196233bf1d6c2830e50ae3d8752bbd0631ee5574ae",
+    "recovery": null,
+    "requires_amended_analysis": false
+  },
+  {
+    "episode_id": "H03-SUP-C05",
+    "status": "completed",
+    "outcome": false,
+    "turns": 24,
+    "requests": 24,
+    "tokens_in": 464823,
+    "tokens_out": 167144,
+    "wall_s": 2210.0780000000004,
+    "result_sha256": "24fb62390a848a9fb73a4a0e98a29e76b6c12fe3f4980338cc791173d84485d6",
+    "recovery": null,
+    "requires_amended_analysis": false
+  },
+  {
+    "episode_id": "H03-SUP-C06",
+    "status": "recovery_approved",
+    "outcome": null,
+    "turns": 15,
+    "requests": 16,
+    "tokens_in": 235911,
+    "tokens_out": 48748,
+    "wall_s": 854.6560000000009,
+    "result_sha256": "fdc82195353f4a0659cbe53aae20b7ddcc917bbd9f60b8951ad5814329af96a2",
+    "recovery": {
+      "sha256": "0871923fe1982e7959ed990c267187d7adae80ff999031159a549a7b1da890d9",
+      "exact_vm_resume": false,
+      "requires_amended_analysis": true
+    },
+    "requires_amended_analysis": true
+  }
+]

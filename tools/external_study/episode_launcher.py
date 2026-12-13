@@ -17,6 +17,7 @@ sys.path[:0]=[str(Path(__file__).resolve().parent),str(ROOT)]
 import episode_state as state
 import episode_bridge as bridge
 import turn_log
+import episode_recovery
 
 
 def prepared(worker,download=False):
@@ -27,7 +28,7 @@ def prepared(worker,download=False):
     corpus=verify_folder(state.CORPUS);meta,rows=state.assignment()
     ctx=bridge.context();roster,counters=bridge.profiles(ctx);home=state.HOME/worker
     bridge.prepare_assets(home,rows,state.CORPUS)
-    paths=[Path(__file__),Path(bridge.__file__),Path(state.__file__),ROOT/'tools/external_study/external_oracle.py',ROOT/'tools/external_study/turn_log.py',ROOT/'scripts/external_milestone_status.py',*[ROOT/'tools/external_study'/name for name in ('qualified_assets.py','variant_corpus.py','variant_pipeline.py')],*sorted((ROOT/'portable/tier1_windows').glob('*.py'))]
+    paths=[Path(__file__),Path(bridge.__file__),Path(state.__file__),Path(episode_recovery.__file__),ROOT/'tools/external_study/external_oracle.py',ROOT/'tools/external_study/turn_log.py',ROOT/'scripts/external_milestone_status.py',*[ROOT/'tools/external_study'/name for name in ('qualified_assets.py','variant_corpus.py','variant_pipeline.py')],*sorted((ROOT/'portable/tier1_windows').glob('*.py'))]
     sources={str(p.relative_to(ROOT)).replace('\\','/'):__import__('baseline_study').code_sha(p) for p in paths}
     runtime_sources=__import__('baseline_study').source_hashes()
     protocol=state.identity(dict(parent=ctx[2]['config_hash'],model_profiles={c:r['adapter_sha256'] for c,r in roster.items()},seeds=state.load(ROOT/'configs/external_study/seeds.json'),tokenizers=state.load(ROOT/'configs/external_study/tokenizers.json'),sources=sources,runtime=runtime_sources))
@@ -43,10 +44,12 @@ def prepared(worker,download=False):
     return home,rows,jobs,binding,ctx,roster,counters
 
 
-def ledger_for(home,worker,rows,binding):
+def ledger_for(home,worker,rows,binding,review_io_update=False):
     path=home/'LEDGER.json'
     ledger=state.load(path) if path.exists() else state.initial(worker,rows,binding)
     if ledger['worker']!=worker:raise ValueError('Saved run binding changed; wrong worker')
+    if ledger['binding']!=binding:
+        if review_io_update:ledger=episode_recovery.migrate_binding(home,ledger,binding)
     if ledger['binding']!=binding:
         old=ledger['binding']
         if not old.get('assignment_sha256') or any(old.get(k)!=binding.get(k) for k in ('assignment_sha256','corpus_sha256','runtime_sources')) or any(c['status']!='pending' or c['segments'] for c in ledger['cells'].values()):raise ValueError('Saved run binding changed; started episodes require review')
@@ -66,7 +69,7 @@ def reports(home,ledger,rows):
     meta={r['episode_id']:r for r in rows};records=[]
     for eid,cell in ledger['cells'].items():
         row=meta[eid]
-        records.append(dict(episode_id=eid,worker=ledger['worker'],milestone=row['milestone'],program_slot=row['program_slot'],program_id=row['program_id'],tier=row['tier'],model_id=row['model_id'],condition=row['condition_code'],status=cell['status'],solved='' if cell.get('outcome') is None else cell['outcome'],turns=cell.get('turns',''),tokens_in=cell.get('tokens_in',''),tokens_out=cell.get('tokens_out',''),termination=cell.get('termination',''),segments=len(cell['segments']),resumed=cell.get('resumed',len(cell['segments'])>1),result_sha256=cell.get('result_sha256','')))
+        records.append(dict(episode_id=eid,worker=ledger['worker'],milestone=row['milestone'],program_slot=row['program_slot'],program_id=row['program_id'],tier=row['tier'],model_id=row['model_id'],condition=row['condition_code'],status=cell['status'],solved='' if cell.get('outcome') is None else cell['outcome'],turns=cell.get('turns',''),tokens_in=cell.get('tokens_in',''),tokens_out=cell.get('tokens_out',''),termination=cell.get('termination',''),segments=len(cell['segments']),resumed=cell.get('resumed',len(cell['segments'])>1),result_sha256=cell.get('result_sha256',''),requires_amended_analysis=bool(cell.get('recovery')),exact_vm_resume=False if cell.get('recovery') else ''))
     part=home/'RESULTS.csv.part'
     with part.open('w',newline='',encoding='utf-8') as f:
         writer=csv.DictWriter(f,fieldnames=list(records[0]));writer.writeheader();writer.writerows(records)
@@ -94,7 +97,7 @@ def execute(home,worker,stage,hours,peers,rows,jobs,binding,ctx,roster,counters,
     from qualified_assets import verify_folder
     ledger=ledger_for(home,worker,rows,binding)
     gate=state.gate(stage,worker,rows,ledger,peers,binding['assignment_sha256'])
-    if any(v['status'] not in ('pending','completed','paused') for v in ledger['cells'].values()):raise ValueError('Interrupted/infrastructure episode requires review; no replay or cold-state restart')
+    if any(v['status'] not in ('pending','completed','paused','recovery_approved') for v in ledger['cells'].values()):raise ValueError('Interrupted/infrastructure episode requires review; no replay or cold-state restart')
     resume=continuation_receipts(ledger)
     pacing=home/'SHARED_PACING.json'
     orphan_reserve=0
@@ -135,8 +138,7 @@ def execute(home,worker,stage,hours,peers,rows,jobs,binding,ctx,roster,counters,
             stage_cells=[c for c in ledger['cells'].values() if c['milestone']==stage]
             record['milestone_target']=len(stage_cells);record['milestone_completed']=sum(c['status']=='completed' for c in stage_cells)
             for key in keys:record=redact_record(record,key)
-            keep(home/'LIVE_STATUS.json',record)
-            with (out/'PROGRESS.jsonl').open('a',encoding='utf-8') as f:f.write(json.dumps(record,default=str)+'\n')
+            state.publish_event(out/'PROGRESS.jsonl',home/'LIVE_STATUS.json',record)
             if action in ('EPISODE_STARTED','EPISODE_COMPLETED','EPISODE_PAUSED','RUN_ENDED') or time.monotonic()-last_console[0]>30:
                 c=record['counts'];print(f"{worker} {stage} | completed {c['completed']}/{c['total']} solved {c['solved']} unsolved {c['unsolved']} | {record['episode_id'] or '-'} turn {turn}/24 | {action}",flush=True);last_console[0]=time.monotonic()
     campaign.event=event
@@ -184,7 +186,8 @@ def execute(home,worker,stage,hours,peers,rows,jobs,binding,ctx,roster,counters,
             authorization=dict(authorized=True,config_hash=cell.config_hash,assignment_ids=[cell.episode_id],output=str(out),kind='external30-episodes-v1',worker=worker,milestone=stage,hours=hours)
             keep(out/f'{eid}-AUTHORIZATION.json',authorization);event('EPISODE_STARTED')
             try:
-                result=run_assignment(campaign,config,cell,authorization=authorization,key=keys[0],counter=counters[row['model_code']],ledger=api,limits=limits,save_ledger=lambda:keep(out/'API_LEDGER.json',api),pacer=pacer,git_sha=git_sha)
+                with episode_recovery.install(campaign,entry,cell):
+                    result=run_assignment(campaign,config,cell,authorization=authorization,key=keys[0],counter=counters[row['model_code']],ledger=api,limits=limits,save_ledger=lambda:keep(out/'API_LEDGER.json',api),pacer=pacer,git_sha=git_sha)
             except BaseException as error:
                 if not folder.exists():entry['segments'].pop()
                 if isinstance(error,Paused):
@@ -209,6 +212,10 @@ def execute(home,worker,stage,hours,peers,rows,jobs,binding,ctx,roster,counters,
             receipt=home/'receipts'/f'{eid}.json'
             keep(receipt,dict(episode_id=eid,runtime_id=cell.episode_id,model_id=cell.model_id,condition=row['condition_code'],binary_sha256=row['analysis_sha256'],oracle_sha256=row['oracle_sha256'],config_hash=cell.config_hash,admission_preflight_skipped=skip_preflight,segments=entry['segments'],resumed=len(entry['segments'])>1,outcome=data['execution']['outcome'],turns=data['execution']['steps'],tokens_in=data['execution']['tokens_in'],tokens_out=data['execution']['tokens_out'],result_sha256=state.sha(folder/'RESULT_V2.json'),evidence_manifest_sha256=state.sha(folder/'EVIDENCE_MANIFEST.json'),readable_transcript_sha256=state.sha(transcript),requests=sum(len(turn_log.requests_of(Path(p))) for p in entry['segments']),capture_problems=[]))
             state.record_completion(entry,data,folder,dict(path=str(receipt),sha256=state.sha(receipt)))
+            if entry.get('recovery'):
+                entry['exact_vm_resume']=False;entry['requires_amended_analysis']=True
+                value=state.load(receipt);value.update(recovery=entry['recovery'],exact_vm_resume=False,requires_amended_analysis=True)
+                keep(receipt,value);entry['receipt']['sha256']=state.sha(receipt)
             state.save(home/'LEDGER.json',ledger);reports(home,ledger,rows);event('EPISODE_COMPLETED');current.clear()
         if all(ledger['cells'][r['episode_id']]['status']=='completed' for r in jobs if r['milestone']==stage):status='local_milestone_complete_wait_for_global_gate'
     except BaseException as error:
@@ -225,13 +232,18 @@ def execute(home,worker,stage,hours,peers,rows,jobs,binding,ctx,roster,counters,
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=['prepare','check','run','export']);p.add_argument('--worker',choices=state.HOSTS,required=True);p.add_argument('--milestone',choices=['M1','M2','M3','M4'],default='M1');p.add_argument('--hours',type=float,default=12);p.add_argument('--peer-progress',type=Path,action='append',default=[]);p.add_argument('--skip-preflight',action='store_true')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=['prepare','check','run','export','recover']);p.add_argument('--worker',choices=state.HOSTS,required=True);p.add_argument('--milestone',choices=['M1','M2','M3','M4'],default='M1');p.add_argument('--hours',type=float,default=12);p.add_argument('--peer-progress',type=Path,action='append',default=[]);p.add_argument('--skip-preflight',action='store_true');p.add_argument('--episode')
     a=p.parse_args()
     if a.action=='run':
         if not 1<=a.hours<=24:raise ValueError('Hours must be 1-24')
         run(a.worker,a.milestone,a.hours,a.peer_progress,a.skip_preflight)
     else:
-        home,rows,jobs,binding,*_=prepared(a.worker,download=a.action=='prepare');ledger=ledger_for(home,a.worker,rows,binding)
+        home,rows,jobs,binding,*_=prepared(a.worker,download=a.action=='prepare');ledger=ledger_for(home,a.worker,rows,binding,review_io_update=a.action=='recover')
+        if a.action=='recover':
+            import tier1_campaign
+            with tier1_campaign.exclusive_lock(ROOT/'data/pilot-harder/capability-v1/ACTIVE.lock'):
+                episode_recovery.prepare(home,ledger,a.episode);state.save(home/'LEDGER.json',ledger);reports(home,ledger,rows)
+            print('Reviewed continuation prepared offline: turn 16/24 next; original evidence retained; fresh guests with captured workspace, not exact RAM resume. No guest/model launched.');return
         if a.action=='export':reports(home,ledger,rows)
         print(json.dumps(dict(status='offline-ready',worker=a.worker,assigned=len(jobs),counts=state.summarize(ledger),home=str(home),settings=dict(turns=24,episode_tokens=1100000,episode_seconds=10800,submissions=3,output_tokens=16384,context_tokens=40960),live_preflight='Runs only when the user invokes run; no VM or model request made by this check'),indent=2))
 

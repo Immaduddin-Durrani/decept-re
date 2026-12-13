@@ -100,3 +100,22 @@ Detailed reader-only monitor: the monitor now reads the existing per-launch even
 Console-style display update: `monitor_external_episodes.ps1` now defaults to `-View events`, a baseline-style append-only feed. It prints each new event once with Pakistan time, launch elapsed, episode ID/index, slot/program/difficulty/model/condition, checkpoint-derived turn, request/key, request elapsed and timing/usage fields. Startup shows a bounded recent-event tail; heartbeat/wait lines are throttled. It requires no ANSI screen clearing, so Windows PowerShell 5.1 does not accumulate repeated full dashboards. Use `-View dashboard` for the earlier full-screen snapshot or `-Once` for a single snapshot. Only the monitor/wrapper/tests/docs changed; active episodes and resume bindings remain untouched.
 
 User-approved monitoring contract is now recorded in MONITORING_STANDARD.md and project AGENTS.md. The scrolling view reads only immutable queues and append-only events, avoiding Windows reader locks on producer-replaced JSON. Dashboard/one-shot snapshot mode refuses to open mutable snapshots unless the latest run has a recorded RUN_ENDED event. Keep the episode window running; close all older monitor windows, pull the update, and reopen only the events view. Existing heartbeat-thread failures are not retroactively repaired, and a heartbeat exception alone does not establish episode failure or lost progress.
+
+
+## Reviewed immad recovery — 14 December 2026
+
+The local H03-SUP-C06 recovery has been prepared offline. Run the same command to continue at turn 16 with cumulative budgets and captured workspace files; the original three completions are skipped. It follows the original external-baseline checkpoint method, not exact RAM restoration. The limitation remains recorded for analysis. All other worker ownership, episode settings and milestone gates are unchanged. Do not apply this episode-specific recovery to another worker or failure.
+
+```powershell
+.\scripts\run_external_episodes.ps1 -Worker immad -Milestone M1 -Hours 24 -SkipPreflight
+```
+
+Separate PowerShell window, using the required scrolling display:
+
+```powershell
+.\scripts\monitor_external_episodes.ps1 -Worker immad -View events -Every 2
+```
+
+The user should close older monitor windows before starting the current events view. SUP/MMX/LAG abbreviations remain unchanged. The launcher was not started by the repair. An offline preparation command for this exact reviewed failure is `run_external_episodes.ps1 -Worker immad -RecoverEpisode H03-SUP-C06`; it is already done locally and is not needed before the run command. Full-state normal pauses still resume automatically. Other infrastructure failures require their own review; this is not blanket permission to replay or cold-start an episode.
+
+See [the dated status and evidence coverage](../team-progress/EXTERNAL30_STATUS.md). No routine git pull is needed on this already-updated checkout. Do not change an active worker checkout or assume the immad-specific source-migration receipt authorizes another worker's saved state.

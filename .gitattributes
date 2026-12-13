@@ -21,3 +21,8 @@ docs/external-study-qualified-20261211/*.csv -text
 docs/external-study-milestones870-20261211/*.json -text
 docs/external-study-milestones870-20261211/*.csv -text
 docs/external-study-milestones870-20261211/M*/*.csv -text
+# Dated publication copies and their hashes must retain exact bytes on clones.
+docs/team-progress/external30/** -text -whitespace
+configs/external_study/continuation_io_fix.json -text whitespace=cr-at-eol
+# Preserve the existing mixed-line-ending historical progress record.
+docs/team-progress/README.md -text whitespace=cr-at-eol
