@@ -77,6 +77,16 @@ def test_resume_ledger_binding_cannot_be_changed(tmp_path):
     with pytest.raises(ValueError,match='binding'):launcher.ledger_for(tmp_path,'immad',all_rows,{'changed':True})
 
 
+def test_prestart_update_preserves_original_and_refuses_started_episode(tmp_path):
+    all_rows=rows();old=dict(assignment_sha256='same',corpus_sha256='same',runtime_sources={'same':'same'},sources={'old':'code'})
+    new={**old,'sources':{'new':'code'}};ledger=s.initial('immad',all_rows,old);s.save(tmp_path/'LEDGER.json',ledger)
+    original=(tmp_path/'LEDGER.json').read_bytes();updated=launcher.ledger_for(tmp_path,'immad',all_rows,new)
+    assert updated['binding']==new and (tmp_path/'LEDGER.json').read_bytes()==original
+    assert next((tmp_path/'prestart-history').glob('*.json')).read_bytes()==original
+    first=next(iter(ledger['cells'].values()));first.update(status='running',segments=['existing-segment']);s.save(tmp_path/'LEDGER.json',ledger)
+    with pytest.raises(ValueError,match='started'):launcher.ledger_for(tmp_path,'immad',all_rows,new)
+
+
 def test_monitor_separates_execution_state_from_outcome(tmp_path,monkeypatch):
     monkeypatch.setattr(s,'HOME',tmp_path);ledger=s.initial('immad',rows(),{})
     values=list(ledger['cells'].values());values[0].update(status='completed',outcome=False);values[1].update(status='paused');values[2].update(status='infrastructure_error')

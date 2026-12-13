@@ -1,7 +1,7 @@
 param([Parameter(Mandatory=$true)][ValidateSet('immad','hamza','rtx5080')][string]$Worker,
     [ValidateSet('M1','M2','M3','M4')][string]$Milestone='M1',
     [ValidateRange(1,24)][int]$Hours=12,[switch]$Prepare,[switch]$Check,[switch]$ExportProgress,[switch]$Stop,
-    [string[]]$PeerProgress=@())
+    [string[]]$PeerProgress=@(),[switch]$SkipPreflight)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $python=Join-Path $projectRoot '.venv\Scripts\python.exe'
@@ -20,6 +20,7 @@ if ($action -eq 'run') {
     Write-Host "Monitor separately: .\scripts\monitor_external_episodes.ps1 -Worker $Worker"
 }
 $arguments=@('-B','-u',(Join-Path $projectRoot 'tools\external_study\episode_launcher.py'),$action,'--worker',$Worker,'--milestone',$Milestone,'--hours',"$Hours")
+if ($SkipPreflight) { $arguments+='--skip-preflight'; Write-Host 'Additional admission probes skipped by explicit user choice; per-episode isolation and binary checks remain active.' }
 foreach ($peer in $PeerProgress) { $arguments+=@('--peer-progress',[IO.Path]::GetFullPath($peer)) }
 Push-Location $projectRoot
 try {

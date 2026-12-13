@@ -162,6 +162,9 @@ def install_runtime_bridge():
     # qualification. Live generic runtime preflight still checks both verdicts.
     # Do not redistribute private accepted-input strings to workers.
     source=source.replace(old,"if oracle.score('wrong')[0]!=OracleClass.WRONG:")
+    guard="if not gate.get('passed') or gate.get('config_hash')!=cell.config_hash:"
+    if source.count(guard)!=1:raise ValueError('Pinned admission bridge changed')
+    source=source.replace(guard,"if (not gate.get('passed') and gate.get('admission_policy')!='user-waived') or gate.get('config_hash')!=cell.config_hash:")
     namespace=dict(pause.__dict__);exec(compile(source,'<qualified external episode bridge>','exec'),namespace)
     return namespace['run_assignment']
 
