@@ -1,5 +1,13 @@
 # External 30-program study — 14 December 2026
 
+Snapshot at **13:49:57 PKT**. Immad M1 has **58/174 completed: 36 solved and 22 unsolved**. H03-MMX-C02 is recorded as running. Another 115 M1 episodes and 174 later-milestone episodes are pending. Across all 348 episodes assigned to immad, that is 58 completed, 1 running and 289 pending.
+
+[All episode IDs and statuses](external30/20261214-134957-immad/EPISODES.csv) · [Verified outcomes and breakdowns](external30/20261214-134957-immad/OUTCOMES.json) · [Shared worker progress](external30/20261214-134957-immad/PROGRESS.json)
+
+All 58 completed result, receipt and evidence-manifest hashes were verified. The snapshot includes per-episode recovery and admission flags. The two peer workers' current outcomes are unavailable in this snapshot. The 30 earlier calibration baselines sit outside the 348-episode worker allocation. Original run evidence remains on the originating host.
+
+## Earlier checkpoint recovery
+
 Local immad evidence: **3 completed, 0 solved, 3 unsolved; 344 pending; 1 reviewed continuation prepared.** No episode is claimed as running by this update. No new guest or model request was launched during this repair.
 
 | Episode | Recorded disposition | Completed turns |
