@@ -12,6 +12,7 @@ Protected local evidence roots include these directories and any files or shared
 - `data/tier1-freeze/`
 - `data/studies/runtime-guidance96-v1/`
 - `data/studies/runtime-guidance80-nemotron-v3/`
+- `data/external-episodes/` (including readable `turn-logs`, fitted requests, responses and partial streams)
 - `data/diagnostics/`
 - `data/team-allocation-local/`
 - Existing evidence archives, audit inventories and source backups.
