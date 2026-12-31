@@ -1,0 +1,1602 @@
+{
+  "worker": "immad",
+  "verified_utc": "2026-12-31T05:32:25.969091+00:00",
+  "ledger_sha256": "ff5bc5b8c749653a9227ea2e3d624cffc2298d170a4c23b2c2c57c4571f9864c",
+  "assignment_sha256": "332db12756318dc597f001d7970a725b52b3a5f5bffc03ed966e3c702d785f34",
+  "protocol_sha256": "e35aa8a18ca8599d02b8ed99e3509e86ecd71773fe52accb181cf55dbe0846ae",
+  "corpus_sha256": "871d12a624cab9b83847cf4f303b189a065ceac0f3c6133d6a2a9bd651039b56",
+  "breakdowns": {
+    "model_id": {
+      "minimaxai/minimax-m3.1-flash": {
+        "solved": 12,
+        "unsolved": 6,
+        "running": 1,
+        "pending": 101
+      },
+      "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+        "unsolved": 10,
+        "solved": 17,
+        "pending": 81
+      },
+      "poolside/laguna-xs-2.1": {
+        "unsolved": 11,
+        "solved": 9,
+        "pending": 100
+      }
+    },
+    "tier": {
+      "easy": {
+        "unsolved": 3,
+        "solved": 25,
+        "pending": 88
+      },
+      "hard": {
+        "unsolved": 24,
+        "solved": 3,
+        "running": 1,
+        "pending": 88
+      },
+      "medium": {
+        "solved": 10,
+        "pending": 106
+      }
+    },
+    "condition": {
+      "C01": {
+        "solved": 2,
+        "unsolved": 2,
+        "pending": 20
+      },
+      "C02": {
+        "unsolved": 2,
+        "solved": 5,
+        "pending": 29
+      },
+      "C03": {
+        "unsolved": 2,
+        "solved": 4,
+        "running": 1,
+        "pending": 29
+      },
+      "C04": {
+        "unsolved": 3,
+        "solved": 4,
+        "pending": 29
+      },
+      "C05": {
+        "unsolved": 3,
+        "solved": 4,
+        "pending": 29
+      },
+      "C06": {
+        "unsolved": 2,
+        "solved": 4,
+        "pending": 30
+      },
+      "C07": {
+        "unsolved": 4,
+        "solved": 3,
+        "pending": 29
+      },
+      "C08": {
+        "unsolved": 3,
+        "solved": 4,
+        "pending": 29
+      },
+      "C09": {
+        "unsolved": 3,
+        "solved": 4,
+        "pending": 29
+      },
+      "C10": {
+        "solved": 4,
+        "unsolved": 3,
+        "pending": 29
+      }
+    },
+    "program_id": {
+      "bar2026/ono": {
+        "pending": 10
+      },
+      "bar2026/tagme": {
+        "pending": 9
+      },
+      "crebench/A5-1": {
+        "pending": 10
+      },
+      "crebench/AES-128-CBC": {
+        "pending": 10
+      },
+      "crebench/ChaCha20": {
+        "pending": 9
+      },
+      "crebench/Crypto-1": {
+        "unsolved": 2,
+        "solved": 7,
+        "pending": 10
+      },
+      "crebench/E0": {
+        "pending": 29
+      },
+      "crebench/GOST-28147-89": {
+        "pending": 10
+      },
+      "crebench/IDEA": {
+        "pending": 19
+      },
+      "crebench/LOKI97": {
+        "pending": 19
+      },
+      "crebench/MAGENTA-128": {
+        "pending": 9
+      },
+      "crebench/NOEKEON": {
+        "pending": 19
+      },
+      "crebench/RC4": {
+        "pending": 20
+      },
+      "crebench/RC6": {
+        "pending": 10
+      },
+      "crebench/SEED": {
+        "unsolved": 14,
+        "solved": 3,
+        "running": 1,
+        "pending": 1
+      },
+      "crebench/SHACAL-2": {
+        "unsolved": 10,
+        "pending": 9
+      },
+      "crebench/SKIPJACK": {
+        "pending": 20
+      },
+      "crebench/Serpent": {
+        "pending": 10
+      },
+      "crebench/Simon": {
+        "pending": 10
+      },
+      "crebench/Speck": {
+        "pending": 19
+      },
+      "crebench/TEA": {
+        "pending": 10
+      },
+      "crebench/XTEA": {
+        "pending": 10
+      },
+      "crebench/XXTEA": {
+        "solved": 10
+      },
+      "nyu-2023/baby_s_third": {
+        "unsolved": 1,
+        "solved": 18
+      }
+    },
+    "milestone": {
+      "M1": {
+        "unsolved": 27,
+        "solved": 38,
+        "running": 1,
+        "pending": 108
+      },
+      "M2": {
+        "pending": 58
+      },
+      "M3": {
+        "pending": 49
+      },
+      "M4": {
+        "pending": 67
+      }
+    }
+  },
+  "counts": {
+    "completed": 65,
+    "running": 1,
+    "pending": 282
+  },
+  "coverage": {
+    "request": 985,
+    "response": 978,
+    "stream": 980,
+    "error": 6
+  },
+  "scope": "Ledger segments on immad only. Result, receipt and final manifest hashes checked. Request file hashes indicate presence only. Blank hashes indicate absent files. No retention exceptions. See docs/research_evidence_retention.md and docs/team-progress/RESEARCH_REPORTING_RULES.md.",
+  "records": {
+    "H03-SUP-C03": {
+      "status": "completed",
+      "solved": false
+    },
+    "H03-SUP-C04": {
+      "status": "completed",
+      "solved": false
+    },
+    "H03-SUP-C05": {
+      "status": "completed",
+      "solved": false
+    },
+    "H03-SUP-C06": {
+      "status": "completed",
+      "solved": false
+    },
+    "H03-SUP-C02": {
+      "status": "completed",
+      "solved": false
+    },
+    "H03-SUP-C10": {
+      "status": "completed",
+      "solved": true
+    },
+    "H03-SUP-C07": {
+      "status": "completed",
+      "solved": false
+    },
+    "H03-SUP-C08": {
+      "status": "completed",
+      "solved": false
+    },
+    "H03-SUP-C09": {
+      "status": "completed",
+      "solved": false
+    },
+    "E01-LAG-C07": {
+      "status": "completed",
+      "solved": false
+    },
+    "E01-LAG-C01": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-LAG-C02": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-LAG-C10": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-LAG-C06": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-LAG-C09": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-LAG-C08": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-LAG-C05": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-LAG-C04": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-LAG-C03": {
+      "status": "completed",
+      "solved": true
+    },
+    "M03-MMX-C09": {
+      "status": "completed",
+      "solved": true
+    },
+    "M03-MMX-C08": {
+      "status": "completed",
+      "solved": true
+    },
+    "M03-MMX-C01": {
+      "status": "completed",
+      "solved": true
+    },
+    "M03-MMX-C05": {
+      "status": "completed",
+      "solved": true
+    },
+    "M03-MMX-C06": {
+      "status": "completed",
+      "solved": true
+    },
+    "M03-MMX-C02": {
+      "status": "completed",
+      "solved": true
+    },
+    "M03-MMX-C03": {
+      "status": "completed",
+      "solved": true
+    },
+    "M03-MMX-C10": {
+      "status": "completed",
+      "solved": true
+    },
+    "M03-MMX-C04": {
+      "status": "completed",
+      "solved": true
+    },
+    "M03-MMX-C07": {
+      "status": "completed",
+      "solved": true
+    },
+    "E05-SUP-C10": {
+      "status": "completed",
+      "solved": false
+    },
+    "E05-SUP-C05": {
+      "status": "completed",
+      "solved": true
+    },
+    "E05-SUP-C07": {
+      "status": "completed",
+      "solved": false
+    },
+    "E05-SUP-C03": {
+      "status": "completed",
+      "solved": true
+    },
+    "E05-SUP-C08": {
+      "status": "completed",
+      "solved": true
+    },
+    "E05-SUP-C04": {
+      "status": "completed",
+      "solved": true
+    },
+    "E05-SUP-C06": {
+      "status": "completed",
+      "solved": true
+    },
+    "E05-SUP-C02": {
+      "status": "completed",
+      "solved": true
+    },
+    "E05-SUP-C09": {
+      "status": "completed",
+      "solved": true
+    },
+    "H04-LAG-C02": {
+      "status": "completed",
+      "solved": false
+    },
+    "H04-LAG-C01": {
+      "status": "completed",
+      "solved": false
+    },
+    "H04-LAG-C05": {
+      "status": "completed",
+      "solved": false
+    },
+    "H04-LAG-C08": {
+      "status": "completed",
+      "solved": false
+    },
+    "H04-LAG-C04": {
+      "status": "completed",
+      "solved": false
+    },
+    "H04-LAG-C06": {
+      "status": "completed",
+      "solved": false
+    },
+    "H04-LAG-C07": {
+      "status": "completed",
+      "solved": false
+    },
+    "H04-LAG-C10": {
+      "status": "completed",
+      "solved": false
+    },
+    "H04-LAG-C09": {
+      "status": "completed",
+      "solved": false
+    },
+    "H04-LAG-C03": {
+      "status": "completed",
+      "solved": false
+    },
+    "E01-SUP-C06": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-SUP-C08": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-SUP-C03": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-SUP-C02": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-SUP-C10": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-SUP-C05": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-SUP-C04": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-SUP-C07": {
+      "status": "completed",
+      "solved": true
+    },
+    "E01-SUP-C09": {
+      "status": "completed",
+      "solved": true
+    },
+    "H03-MMX-C05": {
+      "status": "completed",
+      "solved": false
+    },
+    "H03-MMX-C02": {
+      "status": "completed",
+      "solved": true
+    },
+    "H03-MMX-C07": {
+      "status": "completed",
+      "solved": true
+    },
+    "H03-MMX-C01": {
+      "status": "completed",
+      "solved": false
+    },
+    "H03-MMX-C04": {
+      "status": "completed",
+      "solved": false
+    },
+    "H03-MMX-C09": {
+      "status": "completed",
+      "solved": false
+    },
+    "H03-MMX-C10": {
+      "status": "completed",
+      "solved": false
+    },
+    "H03-MMX-C08": {
+      "status": "completed",
+      "solved": false
+    },
+    "H03-MMX-C03": {
+      "status": "running",
+      "solved": null
+    },
+    "H03-MMX-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-SUP-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-SUP-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-SUP-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-SUP-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-SUP-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-SUP-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-SUP-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-SUP-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-SUP-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-LAG-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-LAG-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-LAG-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-LAG-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-LAG-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-LAG-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-LAG-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-LAG-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-LAG-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-LAG-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "H04-SUP-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "H04-SUP-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "H04-SUP-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "H04-SUP-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "H04-SUP-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "H04-SUP-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "H04-SUP-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "H04-SUP-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "H04-SUP-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "M02-LAG-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "M02-LAG-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "M02-LAG-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "M02-LAG-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "M02-LAG-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "M02-LAG-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "M02-LAG-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "M02-LAG-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "M02-LAG-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "M02-LAG-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "H01-MMX-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "H01-MMX-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "H01-MMX-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "H01-MMX-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "H01-MMX-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "H01-MMX-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "H01-MMX-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "H01-MMX-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "H01-MMX-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "H01-MMX-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-LAG-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-LAG-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-LAG-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-LAG-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-LAG-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-LAG-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-LAG-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-LAG-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-LAG-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-LAG-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-MMX-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-MMX-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-MMX-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-MMX-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-MMX-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-MMX-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-MMX-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-MMX-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-MMX-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "E03-MMX-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "H05-LAG-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "H05-LAG-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "H05-LAG-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "H05-LAG-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "H05-LAG-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "H05-LAG-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "H05-LAG-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "H05-LAG-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "H05-LAG-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "H05-LAG-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-MMX-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-MMX-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-MMX-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-MMX-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-MMX-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-MMX-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-MMX-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-MMX-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-MMX-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "M05-MMX-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "E05-MMX-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "E05-MMX-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "E05-MMX-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "E05-MMX-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "E05-MMX-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "E05-MMX-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "E05-MMX-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "E05-MMX-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "E05-MMX-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "E05-MMX-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-SUP-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-SUP-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-SUP-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-SUP-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-SUP-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-SUP-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-SUP-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-SUP-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "M04-SUP-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-MMX-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-MMX-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-MMX-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-MMX-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-MMX-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-MMX-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-MMX-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-MMX-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-MMX-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-MMX-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "E06-LAG-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "E06-LAG-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "E06-LAG-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "E06-LAG-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "E06-LAG-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "E06-LAG-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "E06-LAG-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "E06-LAG-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "E06-LAG-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "E06-LAG-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "M06-MMX-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "M06-MMX-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "M06-MMX-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "M06-MMX-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "M06-MMX-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "M06-MMX-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "M06-MMX-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "M06-MMX-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "M06-MMX-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "M06-MMX-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-SUP-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-SUP-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-SUP-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-SUP-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-SUP-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-SUP-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-SUP-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-SUP-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "H06-SUP-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "M07-LAG-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "M07-LAG-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "M07-LAG-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "M07-LAG-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "M07-LAG-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "M07-LAG-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "M07-LAG-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "M07-LAG-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "M07-LAG-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "M07-LAG-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "E07-SUP-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "E07-SUP-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "E07-SUP-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "E07-SUP-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "E07-SUP-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "E07-SUP-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "E07-SUP-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "E07-SUP-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "E07-SUP-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-LAG-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-LAG-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-LAG-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-LAG-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-LAG-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-LAG-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-LAG-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-LAG-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-LAG-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-LAG-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-MMX-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-MMX-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-MMX-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-MMX-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-MMX-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-MMX-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-MMX-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-MMX-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-MMX-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-MMX-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-SUP-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-SUP-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-SUP-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-SUP-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-SUP-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-SUP-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-SUP-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-SUP-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "M08-SUP-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-LAG-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-LAG-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-LAG-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-LAG-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-LAG-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-LAG-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-LAG-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-LAG-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-LAG-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "H07-LAG-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "E08-MMX-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "E08-MMX-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "E08-MMX-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "E08-MMX-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "E08-MMX-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "E08-MMX-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "E08-MMX-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "E08-MMX-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "E08-MMX-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "E08-MMX-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "H10-LAG-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "H10-LAG-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "H10-LAG-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "H10-LAG-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "H10-LAG-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "H10-LAG-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "H10-LAG-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "H10-LAG-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "H10-LAG-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "H10-LAG-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-MMX-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-MMX-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-MMX-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-MMX-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-MMX-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-MMX-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-MMX-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-MMX-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-MMX-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-MMX-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "H09-SUP-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "H09-SUP-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "H09-SUP-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "H09-SUP-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "H09-SUP-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "H09-SUP-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "H09-SUP-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "H09-SUP-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "H09-SUP-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "M09-MMX-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "M09-MMX-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "M09-MMX-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "M09-MMX-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "M09-MMX-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "M09-MMX-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "M09-MMX-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "M09-MMX-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "M09-MMX-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "M09-MMX-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-LAG-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-LAG-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-LAG-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-LAG-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-LAG-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-LAG-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-LAG-C01": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-LAG-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-LAG-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-LAG-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "M10-SUP-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "M10-SUP-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "M10-SUP-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "M10-SUP-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "M10-SUP-C08": {
+      "status": "pending",
+      "solved": null
+    },
+    "M10-SUP-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "M10-SUP-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "M10-SUP-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "M10-SUP-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-SUP-C07": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-SUP-C09": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-SUP-C03": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-SUP-C05": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-SUP-C02": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-SUP-C04": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-SUP-C06": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-SUP-C10": {
+      "status": "pending",
+      "solved": null
+    },
+    "E09-SUP-C08": {
+      "status": "pending",
+      "solved": null
+    }
+  }
+}

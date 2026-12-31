@@ -1,3 +1,22 @@
+# External 30-program study — Immad, 31 December 2026
+
+2026-12-31 | External30 V2 immad M1 completed 65/174 (38 solved, 27 unsolved), 108 pending, one stale running record. Across 348 assignments, 282 pending and H03-MMX-C03 unresolved. Peer results and calibration excluded.
+
+| Model | Assigned | Completed | Solved | Unsolved | Pending | Unresolved | Remaining |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| MiniMax | 120 | 18 | 12 | 6 | 101 | 1 | 102 |
+| Super | 108 | 27 | 17 | 10 | 81 | 0 | 81 |
+| Laguna | 120 | 20 | 9 | 11 | 100 | 0 | 100 |
+| Total | 348 | 65 | 38 | 27 | 282 | 1 | 283 |
+
+[All episode IDs](external30/20261231-immad/EPISODES.csv) · [Completed results](external30/20261231-immad/OUTCOMES.json) · [Shared progress](external30/20261231-immad/PROGRESS.json) · [Request file hashes](external30/20261231-immad/REQUESTS.csv)
+
+The last local status for H03-MMX-C03 records a model request on 14 December at 13:05 UTC. Its final request has no response, stream or error file. The ledger still says running. Review the continuation state before any reassignment. H03-SUP-C06 and H03-MMX-C05 resumed and each counts once. No paused or interrupted ledger states were recorded.
+
+All 65 result, receipt and final manifest hashes matched. Across ledger-linked segments, 985 requests had 978 response files and six errors, two with stream files. File presence does not establish complete responses. Original payloads and transcripts stay private. The report uses the local ledger and results directly because the existing progress export carries a different ledger hash. No peer host was inspected.
+
+## Earlier snapshots
+
 # External 30-program study — 14 December 2026
 
 Snapshot at **13:49:57 PKT**. Immad M1 has **58/174 completed: 36 solved and 22 unsolved**. H03-MMX-C02 is recorded as running. Another 115 M1 episodes and 174 later-milestone episodes are pending. Across all 348 episodes assigned to immad, that is 58 completed, 1 running and 289 pending.

@@ -552,3 +552,5 @@ Before audits or cleanup, follow [the retention policy](../research_evidence_ret
 2026-12-14 PKT | External30 immad: 3 completed = 0 solved / 3 unsolved; 344 pending; H03-SUP-C06 reviewed checkpoint continuation prepared at turn 16 with cumulative budgets and captured workspace. Exact VM resume unavailable and amended-analysis flag retained. Windows snapshot-write contention fixed; 31 offline checks passed; no VM/model launched. User-authorized credential-checked per-turn publication covers four episodes / 88 requests. Peer live outcomes unavailable. [Status and evidence](EXTERNAL30_STATUS.md).
 
 2026-12-14 13:49:57 PKT | External30 immad M1: 58/174 completed (36 solved, 22 unsolved), 1 running, 115 pending. Full immad allocation: 289 pending. Peer outcomes unavailable. [Status and evidence](EXTERNAL30_STATUS.md).
+
+2026-12-31 | External30 V2 immad M1 completed 65/174 (38 solved, 27 unsolved), 108 pending, one stale running record. Across 348 assignments, 282 pending and H03-MMX-C03 unresolved. Peer results and calibration excluded. [Worker report](EXTERNAL30_STATUS.md)
