@@ -1,5 +1,7 @@
 # Milestone queues for the remaining 870 episodes
 
+[31 December handoff](../team-progress/EXTERNAL30_STATUS.md) records the sole planned RTX 5080 host and expanded target. These queues preserve historical ownership. Check the consolidated holds before any future dispatch.
+
 This is the current dispatch allocation. The 30 Nemotron Super C01 baselines are marked completed at the user's direction and excluded from future queues. The full design remains 30 programs x 3 models x 10 conditions = 900 episodes. The selected programs, model IDs, conditions and qualified binary hashes are unchanged.
 
 | Cumulative programs per model | Full design observations | Completed baselines in that subset | New episodes required | immad | hamza | rtx5080 |

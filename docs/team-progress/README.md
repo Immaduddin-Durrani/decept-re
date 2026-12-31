@@ -1,5 +1,8 @@
 # Team progress snapshots
 
+[31 December 2026 V2 consolidation](EXTERNAL30_STATUS.md) covers all three PCs, 167 credited completions, 733 identified remaining episodes and 900 unassigned expansion episodes.
+
+
 Ownership is fixed in the original worker assignments and MILESTONES.json:Immad540,
 Hamza360,disjoint whole programs. Progress comes from each PC's local ledger; Git is
 an exchange of dated snapshots, never a live lock or source of executable claims.

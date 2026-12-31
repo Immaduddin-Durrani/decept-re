@@ -1,5 +1,7 @@
 ﻿# decept-re
 
+[Decept-RE V2 progress and evidence coverage, 31 December 2026](docs/team-progress/EXTERNAL30_STATUS.md)
+
 **Do False Clues Fool AI Reverse-Engineering Agents?**
 CSE 455 (Computer Security) project.
 

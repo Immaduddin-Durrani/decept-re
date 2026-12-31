@@ -1,0 +1,123 @@
+{
+  "paused": [
+    "H04-MMX-C08"
+  ],
+  "stale_running": [
+    "H03-MMX-C03",
+    "E05-LAG-C04"
+  ],
+  "failed": [],
+  "interrupted": [],
+  "resumed": [
+    "H03-SUP-C06",
+    "H03-MMX-C05",
+    "M05-LAG-C09",
+    "E04-MMX-C05"
+  ],
+  "recovered_startup_failures": [
+    "E02-LAG-C08",
+    "E02-LAG-C03"
+  ],
+  "prior_infrastructure_error": [
+    "E04-MMX-C05"
+  ],
+  "prior_force_stop": [
+    "M05-LAG-C09"
+  ],
+  "amended_analysis": [
+    "H03-SUP-C06"
+  ],
+  "missing_response": [
+    {
+      "worker": "hamza",
+      "episode_id": "E02-LAG-C07",
+      "segment": "1",
+      "request_index": "2",
+      "error_sha256": "a226ab45bb029f39c82b5e84c5a204af41ca2e986d82b5df973fdfa0ffcd5908"
+    },
+    {
+      "worker": "hamza",
+      "episode_id": "H02-MMX-C06",
+      "segment": "1",
+      "request_index": "23",
+      "error_sha256": "b5ab47b0ce46a91e253d45e0e55e746d74b5d0f7ed6c16817b2c74702055e512"
+    },
+    {
+      "worker": "immad",
+      "episode_id": "H03-SUP-C06",
+      "segment": "1",
+      "request_index": "88",
+      "error_sha256": "c1a76cb5bbd2181d4468443703f0dde01f1e6fcdfc5406fbb6e765f2e8ef0c54"
+    },
+    {
+      "worker": "immad",
+      "episode_id": "E01-SUP-C07",
+      "segment": "1",
+      "request_index": "784",
+      "error_sha256": "48ea25887704d362d4a963b14d5c15d8f852bec2a54759cf5ee344ca9b57e7a3"
+    },
+    {
+      "worker": "immad",
+      "episode_id": "H03-MMX-C05",
+      "segment": "1",
+      "request_index": "814",
+      "error_sha256": "b28d8a292f57e291124b296950fc4764c418c9271ae704c175fec25f4cb0aab4"
+    },
+    {
+      "worker": "immad",
+      "episode_id": "H03-MMX-C01",
+      "segment": "1",
+      "request_index": "868",
+      "error_sha256": "819a3ca864a97d5f16a57d6e6bf2fe958ca9ea9e569706f26ecfdffd68720115"
+    },
+    {
+      "worker": "immad",
+      "episode_id": "H03-MMX-C04",
+      "segment": "1",
+      "request_index": "904",
+      "error_sha256": "6df28062b8e8dda09920f7eb5c7295fe9758a74a007277fa5e877ec0b569bb78"
+    },
+    {
+      "worker": "immad",
+      "episode_id": "H03-MMX-C09",
+      "segment": "1",
+      "request_index": "915",
+      "error_sha256": "f6c257171efa667cacac6dbcb513e08f6d6e5848085fbab8090b02f74b7755db"
+    },
+    {
+      "worker": "immad",
+      "episode_id": "H03-MMX-C03",
+      "segment": "1",
+      "request_index": "985",
+      "error_sha256": ""
+    },
+    {
+      "worker": "rtx5080",
+      "episode_id": "E04-MMX-C05",
+      "segment": "1",
+      "request_index": "4",
+      "error_sha256": "db12f3a80e6af040203f0fd1b394e19cf5d09587fc681cb3f4250699808e1487"
+    },
+    {
+      "worker": "rtx5080",
+      "episode_id": "H05-SUP-C03",
+      "segment": "1",
+      "request_index": "12",
+      "error_sha256": "9b871a0f3fc124a466d0f61a26adac1d9e09b83d4022e1e2ffcd7e9a1f1ae52a"
+    },
+    {
+      "worker": "rtx5080",
+      "episode_id": "H05-SUP-C06",
+      "segment": "1",
+      "request_index": "16",
+      "error_sha256": "cf9db77190d372bdf8eae750afb8b5a498acfd79bef77ca82ddc0e6a2cea40d4"
+    },
+    {
+      "worker": "rtx5080",
+      "episode_id": "E05-LAG-C04",
+      "segment": "1",
+      "request_index": "14",
+      "error_sha256": ""
+    }
+  ]
+}

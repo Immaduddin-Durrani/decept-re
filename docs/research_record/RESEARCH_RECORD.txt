@@ -13793,3 +13793,5 @@ User requests retention of the successful diagnostic for academic writing: verif
 2026-12-31 | External30 V2 immad M1 completed 65/174 (38 solved, 27 unsolved), 108 pending, one stale running record. Across 348 assignments, 282 pending and H03-MMX-C03 unresolved. Peer results and calibration excluded. See docs/team-progress/EXTERNAL30_STATUS.md
 
 2026-12-31 | External30 V2 Hamza completed 38/135 M1 episodes (16 solved, 22 unsolved). Across 261 assignments, 222 pending and H04-MMX-C08 paused at turn 17 await RTX 5080 handoff. Verified 756 prompts, 754 responses and streams, two HTTP 502 errors and both paused VM hashes. Originals retained privately. See docs/team-progress/EXTERNAL30_STATUS.md and docs/team-progress/external30/20261231-hamza/.
+
+2026-12-31 | V2 three-PC reconciliation. 137/870 worker completions (64 solved, 73 unsolved) plus 30 historical Super C01 credits with outcomes unavailable. 730 pending, one paused, two stale running. 733 known IDs plus 900 unassigned expansion episodes remain. Protocol hashes differ. See docs/team-progress/EXTERNAL30_STATUS.md for coverage, review flags and the 64 GB RTX handoff. No runs or evidence changes.

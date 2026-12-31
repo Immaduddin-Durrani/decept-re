@@ -1,3 +1,45 @@
+# Decept-RE V2 consolidated progress, 31 December 2026
+
+All three PC reports are present. The 870 worker assignments reconcile to 137 completions, 64 solved and 73 unsolved. The [historical baseline policy](../external-study-milestones870-20261211/PROVENANCE.md) credits 30 additional Super C01 completions for scheduling. Their linked outcomes and request inventories were unavailable. They remain outside the solved and unsolved counts.
+
+| Model | Worker assignments | Historical | Completed | Solved | Unsolved | Outcome unavailable | Remaining of 300 | Remaining of 600 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| MiniMax | 300 | 0 | 47 | 30 | 17 | 0 | 253 | 553 |
+| Nemotron Super | 270 | 30 | 75 | 25 | 20 | 30 | 225 | 525 |
+| Laguna | 300 | 0 | 45 | 9 | 36 | 0 | 255 | 555 |
+| Total | 870 | 30 | 167 | 64 | 73 | 30 | 733 | 1,633 |
+
+[All 900 IDs, programs, conditions and outcomes](external30/20261231-consolidated/EPISODES.csv) | [733 outstanding IDs](external30/20261231-consolidated/REMAINING.csv) | [Exceptions](external30/20261231-consolidated/EXCEPTIONS.json) | [Counts and source hashes](external30/20261231-consolidated/PROGRESS.json) | [Request inventory](external30/20261231-consolidated/REQUESTS.csv)
+
+The expanded target is 60 programs x 3 models x 10 conditions. The additional 30 programs have no published assignment or qualified IDs here, leaving 900 unassigned episodes. The 64 GB RTX 5080 PC is the sole planned execution host with a target of ten concurrent workers around the clock. Capacity is untested. No launches, reassignment, gate changes or ledger edits were made. The remaining list includes holds and is not a launch queue.
+
+## Worker reconciliation and holds
+
+[Immad](external30/20261231-immad/PROGRESS.json) completed 65/348, [Hamza](external30/20261231-hamza/PROGRESS.json) 38/261 and [RTX 5080](external30/20261231-rtx5080/PROGRESS.json) 34/261. Assignment and corpus hashes agree. Protocol hashes differ by worker. Review protocol, preflight waivers and recovery evidence before pooling for analysis. Earlier snapshots overlap these IDs and contribute no additional completions.
+
+- Pending across workers is 730. No current failed, interrupted, deferred, claimed or infrastructure-NA states were reported.
+- Paused H04-MMX-C08 remains on Hamza after turn 17. Preserve its snapshots and consumed budgets.
+- Two stale running records require review. Immad H03-MMX-C03 and RTX E05-LAG-C04 each lack a final response or error. The last RTX heartbeat was 14 December at 01:07 UTC on turn 13. Request 14 has no final disposition. Keep all three unresolved IDs out of fresh dispatch.
+- Resumed completions comprise H03-SUP-C06 (amended analysis, no exact VM resume), H03-MMX-C05, M05-LAG-C09 (force stop) and E04-MMX-C05 (prior HTTP 429 infrastructure failure). Recovered startup failures were E02-LAG-C08 and E02-LAG-C03. Each ID counts once.
+
+## Evidence coverage
+
+| Model | Requests | Responses | Requests with token counts | Requests with duration | Completed input tokens | Completed output tokens | Completed episode seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| MiniMax | 778 | 771 | 488 | 488 | 12,144,843 | 1,244,069 | 53,197.264 |
+| Nemotron Super | 680 | 676 | 385 | 298 | 10,539,755 | 2,625,244 | 35,341.343 |
+| Laguna | 932 | 930 | 613 | 613 | 11,572,752 | 481,375 | 17,744.966 |
+
+Completed usage and summed episode time cover the 137 worker results. Request coverage includes unfinished work and retries. All 2,390 requests have hashes, 2,377 have response files, 2,381 have streams and 11 have error files. Presence alone cannot prove completeness. Blank metrics are unknown. Request indices retain worker numbering, including Immad's export-wide index. Transport, adapter and request durations are distinct.
+
+Immad supplied hashes without request usage or duration. Matching by ID and exact request hash to the December 14 recovery export confirmed 88 prompts and supplied 87 usage records. Other Immad prompts are marked request_file_only. Peer originals were not inspected. The December 14 recovery directory already contains conversation derivatives. This update leaves them untouched and publishes only metadata and hashes.
+
+On 31 December at 11:34 UTC the RTX audit matched 34 results, receipts, readable logs and final manifests, 6,201 manifest entries across segments and the retained ZIP digest. All 34 receipts flag skipped admission preflight. RTX recorded 649 episode requests, 645 responses, two partial streams with errors and one other error. Twelve qualification requests are excluded. [RTX episodes](external30/20261231-rtx5080/EPISODES.csv) | [Results](external30/20261231-rtx5080/OUTCOMES.json) | [Segments](external30/20261231-rtx5080/SEGMENTS.csv) | [Requests](external30/20261231-rtx5080/REQUESTS.csv)
+
+Original captures, transcripts, oracle records, checkpoints, continuation state and qualification evidence remain on their originating PCs under the [retention policy](../research_evidence_retention.md) and [reporting rules](RESEARCH_REPORTING_RULES.md). No retention exceptions or restoration tests.
+
+## Source snapshots
+
 # External 30-program study ? Hamza V2 handoff, 31 December 2026
 
 Hamza completed 38 of 135 M1 episodes. One MiniMax episode is paused and 96 M1 episodes are pending. Another 126 pending episodes belong to M2?M4. The RTX 5080 PC is designated for all remaining and additional work. This snapshot retains the original allocation for reconciliation. Coordinate dispatch before claiming IDs and observe global milestone gates.
