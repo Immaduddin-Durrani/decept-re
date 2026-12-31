@@ -150,3 +150,20 @@ def test_worker_process_exit_is_held(tmp_path):
     with pytest.raises(RuntimeError, match="Held"):
         run(rows, tmp_path)
     assert run(rows, tmp_path, retry=True)["dummy_done"] == 2
+
+
+def test_live_batch_is_fixed_across_restarts():
+    rows = runner.schedule()
+    expected = {r["episode_id"] for r in rows if int(r["worker_order"]) <= 3}
+    assert len(expected) == 30
+    latest = {}
+    for i in range(31):
+        pending = runner.batch_pending(rows, latest, "live")
+        assert {r["episode_id"] for r in pending} == expected - set(latest)
+        if pending:
+            latest[pending[0]["episode_id"]] = ("done",)
+    latest[rows[0]["episode_id"]] = ("paused",)
+    assert runner.batch_pending(rows, latest, "live") == [rows[0]]
+    latest[rows[30]["episode_id"]] = ("done",)
+    with pytest.raises(ValueError):
+        runner.batch_pending(rows, latest, "live")

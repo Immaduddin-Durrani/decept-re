@@ -120,6 +120,31 @@ def simulate(rows, home, *, seconds=.1, limit=None, workers=10, fail=None,
                           home / "STOP_REQUESTED"))
 
 
+def first_batch(rows):
+    """Freeze eligibility before consulting completion state on every restart."""
+    selected = []
+    for slot in SLOTS:
+        queue = sorted((row for row in rows if row["worker"] == slot),
+                       key=lambda row: int(row["worker_order"]))
+        block = queue[:3]
+        if ([int(row["worker_order"]) for row in block] != [1, 2, 3]
+                or any(row["milestone"] != "M2" for row in block)):
+            raise ValueError("Invalid first M2 batch for " + slot)
+        selected.extend(block)
+    ids = {row["episode_id"] for row in selected}
+    if len(ids) != 30:
+        raise ValueError("Expected 30 distinct assigned episodes")
+    return ids
+
+
+def batch_pending(rows, latest, mode):
+    allowed = first_batch(rows) if mode == "live" else {r["episode_id"] for r in rows}
+    if latest.keys() - allowed:
+        raise ValueError("Existing ledger contains episodes outside the approved schedule")
+    return [r for r in rows if r["episode_id"] in allowed
+            and latest.get(r["episode_id"], ("pending",))[0] != "done"]
+
+
 def coordinate(rows, home, *, mode, limit, workers, retry, log, available, backend, arguments,
                backend_binding=None, minimum_ram=2, minimum_disk=1):
     home = home.resolve()
@@ -193,8 +218,8 @@ def coordinate(rows, home, *, mode, limit, workers, retry, log, available, backe
                 checkpoints[eid] = attempt, digest
         if any(item[0] == "held" for item in latest.values()) and (not retry or mode != "dummy"):
             raise RuntimeError("Held attempts require review. --retry-held applies to dummy jobs only")
-        todo = [r for r in rows if latest.get(r["episode_id"], ("pending",))[0] != "done"]
-
+        todo = batch_pending(rows, latest, mode)
+        batch_size = len(first_batch(rows)) if mode == "live" else len(rows)
         context = multiprocessing.get_context("spawn")
         with ExitStack() as stack:
             pools = {}
@@ -253,7 +278,7 @@ def coordinate(rows, home, *, mode, limit, workers, retry, log, available, backe
                 if stop:
                     break
         done = db.execute("SELECT count(DISTINCT episode) FROM attempts WHERE status='done'").fetchone()[0]
-        return {f"{mode}_done": done, "remaining": len(rows)-done, "launched": launched,
+        return {f"{mode}_done": done, "remaining": batch_size-done, "launched": launched,
                 "peak_reserved": peak, "reason": stop or "complete"}
 
 
