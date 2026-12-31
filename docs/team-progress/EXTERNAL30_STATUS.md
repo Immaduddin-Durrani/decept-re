@@ -1,3 +1,20 @@
+# External 30-program study ? Hamza V2 handoff, 31 December 2026
+
+Hamza completed 38 of 135 M1 episodes. One MiniMax episode is paused and 96 M1 episodes are pending. Another 126 pending episodes belong to M2?M4. The RTX 5080 PC is designated for all remaining and additional work. This snapshot retains the original allocation for reconciliation. Coordinate dispatch before claiming IDs and observe global milestone gates.
+
+| Model | Assigned | Completed | Solved | Unsolved | Pending | Paused | Remaining |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| MiniMax | 90 | 19 | 8 | 11 | 70 | 1 | 71 |
+| Nemotron Super | 81 | 9 | 8 | 1 | 72 | 0 | 72 |
+| Laguna | 90 | 10 | 0 | 10 | 80 | 0 | 80 |
+| Total | 261 | 38 | 16 | 22 | 222 | 1 | 223 |
+
+[Episode and handoff inventory](external30/20261231-hamza/EPISODES.csv) ? [Completed outcomes](external30/20261231-hamza/OUTCOMES.json) ? [Counts and recovery history](external30/20261231-hamza/PROGRESS.json) ? [Per-request coverage](external30/20261231-hamza/REQUESTS.csv)
+
+**H04-MMX-C08** paused after turn 17. Both saved VM images matched the pause receipt. Keep this ID out of fresh dispatch pending reviewed continuation with its original state and spent budgets. Hamza recorded zero interrupted, outstanding failed or resumed episodes. E02-LAG-C08 and E02-LAG-C03 each had a recovered startup failure before model use. Each counts once. All 22 unsolved results ended at the turn limit. Per-episode reports flag the user-waived generic preflight. The 30 historical Super baselines and peer outcomes are excluded.
+
+On 31 December at 09:20 UTC, all 38 result, receipt, readable log and manifest hashes matched, including the files listed in the manifests. The 756 requests include the paused episode. All had fitted prompts, 754 had responses and completed streams. E02-LAG-C07 request 2 and H02-MMX-C06 request 23 returned HTTP 502. Their error records are retained. Blank response usage and duration fields indicate unavailable measurements. Adapter time includes the client call overhead. Measured usage was 11,580,217 input and 1,352,644 output tokens, with 81,920 additional tokens reserved for unknown usage. Raw captures, transcripts, checkpoints, oracle records and snapshots stay on Hamza under the [retention policy](../research_evidence_retention.md) and [reporting rules](RESEARCH_REPORTING_RULES.md). No retention exceptions.
+
 # External 30-program study — Immad, 31 December 2026
 
 2026-12-31 | External30 V2 immad M1 completed 65/174 (38 solved, 27 unsolved), 108 pending, one stale running record. Across 348 assignments, 282 pending and H03-MMX-C03 unresolved. Peer results and calibration excluded.
