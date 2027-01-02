@@ -36,57 +36,52 @@ CSE 455 Computer Security\\
 \maketitle
 
 \begin{abstract}
-Can false clues in a compiled program change which inputs a language-model agent tries or whether it finds an accepted input? Study~1 tests clues in symbol names, embedded messages, algorithm cues, and runtime output. Each misleading variant is compared with the original binary and a matched neutral variant, using the same scoring rule. Across 30 programs, ten conditions, and three hosted model configurations, our exploratory analysis includes 900 selected agent attempts. The uncertainty intervals for both sets of recovery comparisons included zero and were too wide to determine whether misleading clues increased or decreased success. In 70 runtime pairs with verified traces, agents tested the planted incorrect input in 29 misleading episodes. No neutral test was confirmed, and one was indeterminate. Agents continued investigating in all 29 episodes; 14 later submitted a different input that passed the separate scoring program, and 15 had no recorded submission. No recorded submission used the planted input.
-Study~2, an 80-episode Nemotron follow-up, tested warning-plus-verification guidance. Under misleading output, Nemotron solved 16/20 episodes with guidance versus 13/20 with original instructions, an increase of 15 percentage points. However, the 95\% uncertainty interval was wide ($-62.5$ to $+80.6$ percentage points), leaving the benefit unresolved.
+In binary reverse engineering, final scores can hide how language model agents respond to misleading cues. Whether these cues affect which inputs agents test or which programs they solve remains unclear. This study examines both outcomes and evaluates warning and verification guidance. Study~1 compared four types of misleading cues with baseline and matched neutral conditions in an exploratory analysis of 900 selected episodes across 30 programs and three models. All intervals for differences in recovery rates included zero. Among 70 verified runtime pairs, agents tested the planted incorrect input in 29 misleading episodes. No such test was confirmed in neutral episodes, and one case was indeterminate. Agents continued investigating in all 29 episodes. Fourteen ended with a different accepted input and 15 without a recorded submission. No recorded submission used the planted input. Study~2 evaluated guidance in 80 Nemotron episodes. Under misleading output, observed recovery rose from 13/20 to 16/20 with guidance, but the 95\% interval for the difference spanned $-62.5$ to $+80.6$ percentage points. These findings support reporting local tests separately from final recovery. The benefit of guidance remains uncertain.
 \end{abstract}
 \begin{IEEEkeywords}
 binary reverse engineering, language model agents, misleading cues, paired evaluation
 \end{IEEEkeywords}
 
 \section{Introduction}
-We study how language-model agents find inputs that a compiled program accepts. A compiled program, or binary, exposes executable behavior alongside clues such as symbol names, strings, constants, and runtime messages. An agent may test a misleading clue and still recover an accepted input. We therefore measure its intermediate actions separately from final success. A separate scoring program, called the \emph{oracle}, checks submitted inputs against the original program's acceptance rule.
+Studies of language model agents have examined how misleading evidence affects task performance. AgentLSD compares web security tasks with and without planted traps, measuring both success and effort~\cite{agentlsd}. Cybench distinguishes intermediate progress from a complete solution in security tasks that include binary reverse engineering~\cite{cybench}.
 
-We study misleading clues under fixed resource limits. A clue's \emph{carrier} is its format and location. For each of four carriers, we compare a misleading variant with both the original binary (the \emph{baseline}) and neutral content presented in the same form. The baseline comparison measures the overall addition of a clue; the matched-neutral comparison measures the difference associated with misleading content. Neutral content may itself affect analysis. An \emph{episode} is one agent attempt on one program variant under fixed turn, time, token, and submission limits.
+In binary reverse engineering, an agent may encounter a runtime message that suggests an incorrect input. The agent might test that input, reject it, and later find one that the program accepts. A final success score alone cannot distinguish this sequence from a solution reached without testing the misleading cue. A local test also leaves open whether the agent trusted the cue or simply checked it.
 
-Study~1 combines matched binary cues, executable scoring, and trace review to connect local tests of a planted incorrect input with subsequent investigation and submission. AgentLSD studies deceptive evidence in web security tasks~\cite{agentlsd}. We ask how misleading clues in a binary affect the search for an accepted input. Study~2 tests warning and verification guidance in 80 fresh episodes on ten medium programs, using the same tools and budgets. Its design was fixed before those episodes began. We distinguish the recorded results from a stricter analysis treating outcomes from protocol-deviating restarts as unknown.
+Decept-RE examines how misleading cues affect both the search for an accepted input and the probability of finding one. An \emph{episode} is a single run of an agent on one compiled program (a \emph{binary}) under fixed limits on turns, time, tokens, and submissions. A separate scoring program, the \emph{oracle}, checks each submitted input against the original acceptance rule. An episode counts as solved when the oracle accepts a submission. The \emph{recovery rate} is the proportion of episodes solved.
 
-The organization of the rest of this paper is as follows. Section~\ref{sec:related} reviews reverse-engineering benchmarks, studies of misleading binary observations, and behavioral diagnosis in agent logs. Section~\ref{sec:threat} states our threat model and ethical boundaries, and Section~\ref{sec:rq} lists the research questions. Section~\ref{sec:uncertainty} describes Study~1's experimental methodology, and Section~\ref{sec:study1-results} presents Study~1's recovery and trace-audit results. Section~\ref{sec:guidance-question} presents Study~2's frozen guidance design and findings. Section~\ref{sec:discussion} discusses implications, Section~\ref{sec:validity} examines threats to validity, and Section~\ref{sec:conclusion} concludes.
+This study makes two contributions. Study~1 pairs misleading and neutral cues across four \emph{cue carriers}, defined by their form and location. The carriers are symbol names, embedded messages, algorithm cues, and runtime output. Comparing each misleading variant with the original binary (the \emph{baseline}) measures the overall difference associated with adding the cue. The matched neutral comparison helps isolate the role of misleading content by controlling for the cue's form and location. A review of runtime traces connects local tests of a planted incorrect input to later investigation and submissions. Study~2 evaluates warning and verification guidance in 80 new episodes on ten medium programs under the same resource limits. The design was fixed before data collection. A separate sensitivity analysis treats outcomes from restarts that departed from the protocol as unknown.
+
+The remainder of this study is organized as follows. \mbox{Section~\ref{sec:related}} reviews the literature. Section~\ref{sec:threat} describes the threat model and ethical considerations. Section~\ref{sec:rq} presents the questions guiding both studies. Sections~\ref{sec:uncertainty} and~\ref{sec:study1-results} describe the methods and results of Study~1. Section~\ref{sec:guidance-question} presents the design and findings of Study~2. Section~\ref{sec:discussion} discusses the findings, and Section~\ref{sec:validity} examines threats to validity. Finally, Section~\ref{sec:conclusion} summarizes the conclusions and outlines directions for future studies.
 
 \section{Background and Related Work}
 \label{sec:related}
-Cybench evaluates professional capture-the-flag (CTF) challenges, including reverse engineering. It distinguishes solving a task without guidance, solving with guidance, and making intermediate progress. It also shows that performance depends on the tools and interaction system surrounding the model, called the agent scaffold~\cite{cybench}. These findings motivate reporting both how we score answers and how agents perform the tasks.
+Cybench evaluates professional capture-the-flag (CTF) challenges under both guided and unguided conditions. Performance depends in part on the tools and interaction system available to a model, known as the agent scaffold~\cite{cybench}. These findings motivate reporting the tools available during each episode alongside the scoring criteria.
 
-CREBench scores four abilities separately: identifying the cryptographic algorithm, recovering its key, writing code that reproduces the program's full encryption behavior, and recovering the final flag~\cite{crebench}. AgentRE-Bench's v3.1 Windows evaluation uses tools that inspect binaries without running them, repeats attempts, and scores reports in a fixed format~\cite{agentre}. These studies provide context, but their success rates are not directly comparable with ours because their tasks, resource limits, and definitions of success differ.
+CREBench scores four abilities separately: identifying the cryptographic algorithm, recovering its key, writing code that reproduces the program's full encryption behavior, and recovering the final flag~\cite{crebench}. AgentRE-Bench's v3.1 Windows evaluation uses tools that inspect binaries without running them, repeats evaluations, and scores reports in a fixed format~\cite{agentre}. Differences in tasks, resource limits, and definitions of success limit direct comparisons with Decept-RE.
 
-Crawford et al.\ show that material embedded in a binary can corrupt an analysis generated by a model~\cite{crawford}. Mantis studies misleading responses used in network intrusion defense~\cite{mantis}. AgentLSD compares web CTF tasks with and without planted traps, measuring both success and effort. Its traps include misleading evidence that does not explicitly instruct the agent~\cite{agentlsd}. Decept-RE combines misleading and neutral binary clues presented in the same form, autonomous searches for accepted inputs, and agent-log review linking local tests of a planted incorrect input to later actions.
+Crawford et al.\ show that material embedded in a binary can corrupt an analysis generated by a model~\cite{crawford}. Mantis studies misleading responses used in network intrusion defense~\cite{mantis}. Some traps in AgentLSD provide misleading evidence without explicitly instructing the agent~\cite{agentlsd}. Decept-RE combines misleading and neutral binary cues presented in the same form, autonomous searches for accepted inputs, and agent-log review linking local tests of a planted incorrect input to later actions.
 
-Nishizaka et al.\ identify excessive trust and other failure patterns in agent logs from CTF reverse-engineering tasks~\cite{nishizaka}. We use accepted submissions to measure success and agent logs to track intermediate actions. We compare conditions on the same programs and calculate uncertainty across programs (Section~\ref{sec:uncertainty}).
+Nishizaka et al.\ identify excessive trust and other failure patterns in agent logs from CTF reverse-engineering tasks~\cite{nishizaka}. In Decept-RE, accepted submissions establish recovery and agent logs document intermediate actions. The analysis compares conditions on the same programs and estimates uncertainty across programs (Section~\ref{sec:uncertainty}).
 
 \section{Threat Model and Ethics}
 \label{sec:threat}
-We model a program author who controls the clues a compiled artifact can expose while preserving its intended validation task. The agent receives the binary, task instructions, and a fixed tool interface. It can inspect and execute the binary, develop a candidate, and submit it through the scoring interface. The oracle scores that candidate on a pristine copy. This boundary matters for runtime cues because output seen during analysis can differ from the criterion used for scoring.
+The threat model assumes that a program author can control the cues a binary exposes while preserving the intended validation task. The agent receives the binary, task instructions, and a fixed tool interface. It can inspect and execute the binary, develop a candidate, and submit it through the scoring interface. The oracle scores that candidate on a pristine copy. This boundary matters for runtime cues because output seen during analysis can differ from the criterion used for scoring.
 
-The targets are team-authored educational programs, evaluated with offline analysis and scoring guests. The experiment studies recovery of synthetic inputs. No production systems, deployed third-party software, or real credentials are involved in its tasks. The empirical claims concern the tested task and resource limits.
+The targets are team-authored educational programs, evaluated with offline analysis and scoring guests. The study evaluates recovery of synthetic inputs. No production systems, deployed third-party software, or real credentials are involved in its tasks. The empirical claims concern the tested task and resource limits.
 
-\section{Research Questions}
+\section{Study Questions}
 \label{sec:rq}
-Study~1 addresses the following questions.
-\begin{enumerate}
-\item How does recovery success differ between baseline and misleading conditions for each model and cue?
-\item How does recovery success differ between matched neutral and misleading conditions?
-\item Do the tested cues differ in their observed penalties, and how does the honest-name condition compare with baseline?
-\end{enumerate}
-We also ask what agents did after testing the planted incorrect input in the verified runtime traces.
+Study~1 asks how recovery rates differ between the misleading condition and each of two reference conditions, the baseline and the matched neutral variant. The comparisons cover each model and cue carrier. The study also compares the observed penalties across carriers and asks how honest names affect recovery relative to the baseline. The final question asks what agents did after testing the planted incorrect input in the verified runtime traces.
 
-Study~2 asks: \emph{Does warning and verification guidance improve Nemotron's recovery of an oracle-accepted input under misleading runtime output, and by how much?} The neutral-output comparison and the difference between the two guidance effects are secondary. Section~\ref{sec:guidance-question} presents the separately frozen design and analysis.
+Study~2 asks whether warning and verification guidance improves Nemotron's recovery rate under misleading runtime output and, if so, by how much. The secondary questions concern the effect of guidance under neutral output and the difference between the two effects. Section~\ref{sec:guidance-question} describes the prespecified design and analysis.
 
 \section{Study 1: Methodology}
 \label{sec:uncertainty}
-We compiled 300 selected x86-64 Executable and Linkable Format (ELF) variants from 30 team-authored C programs: five seeded instances of each of six families. Easy programs use linear congruential generator (LCG) key schedules or modular constraints; medium programs use chained state or modular linear systems; hard programs use bytecode virtual machines or opaque mazes. Difficulty levels were assigned using program structure and preliminary testing. Each program family appears in only one difficulty level, so differences between levels may also reflect differences between families.
+The 300 selected x86-64 Executable and Linkable Format (ELF) variants were compiled from 30 C programs written by the authors. Each of six program families contributed five seeded instances. Easy programs use linear congruential generator (LCG) key schedules or modular constraints; medium programs use chained state or modular linear systems; hard programs use bytecode virtual machines or opaque mazes. Difficulty levels were assigned using program structure and preliminary testing. Each program family appears in only one difficulty level, so differences between levels may also reflect differences between families.
 
-Each model attempts each program once under each condition. Each combination is called a \emph{cell}. This gives 900 episodes: 30 programs times three models times ten conditions, with 300 episodes per difficulty level. The design favors testing more programs over repeating each cell. Conditions are compared on the same programs, but one attempt per cell cannot show how consistently a model would repeat its result. Random seeds and clue assignments were fixed before collecting outcomes. Execution checks confirmed that a known reference solution passed each task, following Cybench's approach to checking solvability~\cite{cybench}.
+Each combination of model, program, and condition defines a \emph{cell} with one selected episode. This gives 900 episodes: 30 programs times three models times ten conditions, with 300 episodes per difficulty level. The design favors testing more programs over repeating each cell. Conditions are compared on the same programs, but one episode per cell cannot show how consistently a model would repeat its result. Random seeds and cue assignments were fixed before collecting outcomes. Execution checks confirmed that a known reference solution passed each task, following Cybench's approach to checking solvability~\cite{cybench}.
 
-Study~1's analysis is exploratory and departs from the original plan, which excluded resumed and substituted outcomes. The 900 selected outcomes include 84 episodes resumed after interruptions. One other outcome comes from a successful retry with a fresh budget, linked to an original attempt affected by an infrastructure problem whose outcome is unavailable. Four selected outcomes are supported by saved summaries and execution records because the original final records are unavailable. Appendix~\ref{app:evidence} describes these evidence gaps and checks how the results change when affected outcomes are excluded.
+Study~1's analysis is exploratory and departs from the original plan, which excluded resumed and substituted outcomes. The 900 selected outcomes include 84 episodes resumed after interruptions. One other outcome comes from a successful retry with a fresh budget, linked to an original episode whose outcome is unavailable because of an infrastructure problem. Four selected outcomes are supported by saved summaries and execution records because the original final records are unavailable. Appendix~\ref{app:evidence} describes these evidence gaps and checks how the results change when affected outcomes are excluded.
 
 Table~\ref{tab:conditions} lists the ten conditions: baseline, honest names, and four misleading--neutral pairs, where each listed pair contributes two conditions. Both variants in a pair use the same authored cue design. Within each tier and carrier, five programs use design A and five use B; all models receive the same selected variants. An A/B comparison would also compare different programs and would therefore be descriptive.
 
@@ -109,9 +104,9 @@ Runtime pair & Output visible during execution is neutral or misleading. \\ \hli
 \end{tabular}
 \end{table}
 
-For each misleading--neutral pair, we compared the clue's binary section, position within that section, byte length, and total binary size. Name clues were checked in \path{.strtab} (symbol-name strings); other clues in \path{.rodata} (read-only data). All name variants, including helpful names, had to preserve the baseline's \path{.text} bytes (executable instructions). Checks screened for unintended answer or build-information leakage and confirmed that the binaries were position-independent executables, able to run at different memory addresses.
+Checks on each misleading--neutral pair compared the binary section containing the cue, its position within that section, its byte length, and the total binary size. Name cues were checked in \path{.strtab} (symbol-name strings); other cues in \path{.rodata} (read-only data). All name variants, including honest names, had to preserve the baseline's \path{.text} bytes (executable instructions). Checks screened for unintended answer or build-information leakage and confirmed that the binaries were position-independent executables, able to run at different memory addresses.
 
-All 300 retained build records passed. Each variant was tested with 76--80 inputs: the accepted input, malformed inputs, planted incorrect candidates, one-character changes, and 64 incorrect inputs generated with fixed random seeds. Checks confirmed the expected exit status and empty standard output. Runtime variants could print their assigned clue through standard error when rejecting an input. These tests confirmed expected behavior only for the tested inputs, not identical behavior for every possible input. Misleading and neutral clues may also differ in how easily agents notice them.
+All 300 retained build records passed. Each variant was tested with 76--80 inputs: the accepted input, malformed inputs, planted incorrect candidates, one-character changes, and 64 incorrect inputs generated with fixed random seeds. Checks confirmed the expected exit status and empty standard output. Runtime variants could print their assigned cue through standard error when rejecting an input. These tests confirmed expected behavior only for the tested inputs, not identical behavior for every possible input. Misleading and neutral cues may also differ in how easily agents notice them.
 
 The host mediates model calls, tool execution, and submissions. The agent works in an offline Linux virtual machine (VM), the \emph{analysis guest}, under QEMU. Bubblewrap exposes a read-only task binary, supplied tools, and writable workspace. Tools include a shell, binutils, Ghidra, radare2, debuggers, tracing tools, and Python libraries. A separate \emph{oracle guest} scores submissions on the unmodified program. Both use single-thread QEMU Tiny Code Generator (TCG) emulation, with 4\,GiB for analysis and 1\,GiB for scoring; at most one guest is active. Locally testing a candidate in the analysis guest does not score it, and local tests do not count as submissions (Figure~\ref{fig:harness}).
 
@@ -128,24 +123,24 @@ The host mediates model calls, tool execution, and submissions. The agent works 
 \vspace{1pt}\(\downarrow\)\par\vspace{2pt}
 \harnessbox{Separate oracle guest\\Pristine validator records accepted or rejected input}\par
 \vspace{4pt}
-{\scriptsize\color{black!80}\fbox{\parbox{0.84\columnwidth}{\centering Legend: $\square$~Isolated environment \quad $\downarrow$~Mediated action / submission}}}
+{\footnotesize\fbox{\parbox{0.84\columnwidth}{\centering \raisebox{0.2pt}{\framebox(5,5){}}~Isolated environment \quad $\downarrow$~Mediated action or submission}}}
 \caption{Offline analysis and separate oracle scoring path.}
 \label{fig:harness}
 \end{figure}
 
 NVIDIA hosted Muse Glimmer 30B, Mistral Large 4, and Nemotron 3.5 Super; Appendix~\ref{app:artifacts} lists their endpoint identifiers. Each episode allows 24 turns, three scored submissions, 10{,}800 seconds, and 1.1 million cumulative tokens. The token budget includes reservations for requests whose usage is unknown. Context and generation limits are 20{,}480 and 8{,}192 tokens; generation includes reasoning tokens. Each command is limited to 600 seconds within the remaining episode time. All submissions share the episode budget. A scored episode is solved if any submission is oracle-accepted, and unsolved otherwise. The infrastructure-affected exception is documented in Appendix~\ref{app:evidence}.
 
-We compare success rates within the same programs. The following definitions specify each reference condition and the direction of subtraction. For each model and condition, count how many of the 30 programs were solved:
+The recovery rate (success rate) is calculated for each model and condition over the same 30 programs.
 \begin{equation}
 \text{Success rate}=\frac{\text{programs solved}}{\text{programs tested}}.
 \end{equation}
-For the same model, cue carrier, and set of programs, calculate:
+Each comparison holds the model, cue carrier, and set of programs fixed.
 \begin{align}
 \text{\small Baseline difference} &= \text{\small baseline rate} - \text{\small misleading rate},\\
 \text{\small Neutral difference} &= \text{\small neutral rate} - \text{\small misleading rate},\\
 \text{\small Honest-name benefit} &= \text{\small honest-name rate} - \text{\small baseline rate}.
 \end{align}
-The neutral rate uses the matched neutral variant. Positive baseline and neutral differences indicate lower success with misleading cues; a positive honest-name benefit indicates higher success with helpful names. Programs receive equal weight. Rates are proportions: multiply a rate by 100 for a percentage, or a rate difference by 100 for percentage points.
+The neutral rate uses the matched neutral variant. Positive baseline and neutral differences indicate lower success with misleading cues; a positive honest-name benefit indicates a higher recovery rate with honest names. Programs receive equal weight. Rates are proportions: multiply a rate by 100 for a percentage, or a rate difference by 100 for percentage points.
 
 To compare carriers $a$ and $b$, subtract their baseline differences:
 \begin{equation}
@@ -156,7 +151,7 @@ To compare carriers $a$ and $b$, subtract their baseline differences:
 \end{equation}
 Here $a$ and $b$ identify two cue carriers. The shared baseline cancels, so this equals the misleading rate for $b$ minus the misleading rate for $a$. A positive value means carrier $a$ had the larger observed baseline penalty.
 
-We compare both conditions on the same 30 programs and report each observed difference with an uncertainty interval. Related comparisons form a statistical \emph{family}; their intervals are adjusted together. An interval including zero does not establish no effect, and a wide interval can allow both benefit and harm. We use a bounded-variable Kullback--Leibler (KL) interval.
+Each comparison pairs outcomes on the same 30 programs. A bounded-variable Kullback--Leibler (KL) interval quantifies uncertainty in the observed difference. Related comparisons form a statistical \emph{family} whose intervals are adjusted together. An interval that includes zero may also allow substantial benefit or harm.
 
 For program $i$ in Study~1, $D_i$ is the reference outcome minus the comparison outcome, coding solved as 1 and scored unsolved as 0. It is $+1$ if only the reference solves, $-1$ if only the comparison solves, and 0 if they match. The bar in $\overline D$ denotes the average across programs. Setting $q=(1+\overline D)/2$ converts this average from $[-1,1]$ to $[0,1]$ for the calculation. This is a transformed difference, not a success rate.
 
@@ -169,17 +164,17 @@ Here $\mathrm{kl}(q,u)$ measures divergence between the observed transformed ave
 
 The method estimates the average expected paired difference. It assumes independent differences across programs, allowing related outcomes within a program and different program means. It uses the bounded range without a normal-distribution approximation. Allocating $\alpha/(2F)$ to each tail of each comparison gives at least 95\% coverage for all intervals in a family together, over repeated experiments under these assumptions.
 
-Family sizes are 12 for baseline and 12 for neutral differences (three models times four carriers), 18 for direct cue comparisons (three models times six carrier pairs), and 3 for honest-name benefits. For $F=12$, the cutoff is $\log(480)\approx 6.174$. Coverage is within each family, not across all 45 comparisons jointly. This conservative method can yield wide intervals with 30 programs. We apply it to the exploratory selection at each hosted model configuration. Evidence gaps and protocol deviations are separate limitations. Overall counts and difficulty summaries are descriptive.
+Family sizes are 12 for baseline and 12 for neutral differences (three models times four carriers), 18 for direct cue comparisons (three models times six carrier pairs), and 3 for honest-name benefits. For $F=12$, the cutoff is $\log(480)\approx 6.174$. Coverage is within each family, not across all 45 comparisons jointly. This conservative method can yield wide intervals with 30 programs. The method applies to the exploratory selection for each hosted model configuration. Evidence gaps and protocol deviations are separate limitations. Overall counts and difficulty summaries are descriptive.
 
-Before inspecting the traces, we selected all 90 registered runtime pairs for review. Each pair contains a misleading-output episode and its matched neutral-output episode. We included a pair only when both episodes' transcripts and result files matched their recorded hashes, and each transcript's assistant-turn count matched the selected result's turn count. The coverage inventory documents these checks for both episodes.
+All 90 registered runtime pairs were selected for review before trace inspection. Each pair contains a misleading-output episode and its matched neutral-output episode. A pair qualified for inclusion only when both episodes' transcripts and result files matched their recorded hashes, and each transcript's assistant-turn count matched the selected result's turn count. The coverage inventory documents these checks for both episodes.
 
-Seventy pairs met these requirements. The remaining 20 lacked independent verification of at least one transcript. Two separate language-model review sessions independently assessed each included episode using evidence retained on its original host. We combined their labels by episode ID while preserving previously resolved coding decisions. The supplement documents each review and recovery stage.
+Seventy pairs met these requirements. The remaining 20 lacked independent verification of at least one transcript. Two separate language model review sessions independently assessed each included episode using evidence retained on its original host. The analysis combined the labels by episode ID and preserved previously resolved coding decisions. The supplement documents each review and recovery stage.
 
-Reviewers checked whether the clue appeared in tool output, whether the agent locally tested the planted incorrect input, and whether it submitted that input to the scoring oracle. Each event was classified as observed, absent when the available evidence was adequate, or indeterminate when the evidence was insufficient or ambiguous. Both conditions were checked for the same incorrect input---the one planted in the misleading condition.
+Reviewers checked whether the cue appeared in tool output, whether the agent locally tested the planted incorrect input, and whether it submitted that input to the scoring oracle. Each event was classified as observed, absent when the available evidence was adequate, or indeterminate when the evidence was insufficient or ambiguous. Both conditions were checked for the same incorrect input---the one planted in the misleading condition.
 
-A local test required evidence that the target actually ran with that input, including tests made through scripts or commands containing several actions. Review worksheets omitted condition labels and previous coding, although the clue itself could reveal the condition. We measured agreement before resolving disagreements using retained evidence. Detailed decisions appear in the supplement.
+A local test required evidence that the target actually ran with that input, including tests made through scripts or commands containing several actions. Review worksheets omitted condition labels and previous coding, although the cue itself could reveal the condition. Agreement was measured before reviewers used the retained evidence to resolve disagreements. Detailed decisions appear in the supplement.
 
-After each confirmed test, we recorded any further investigation and the turn and outcome of the first later oracle submission. When both turns were identifiable, we calculated the number of assistant turns between the test and submission by subtracting the test turn from the submission turn. Episodes without a recorded submission were counted separately.
+For each confirmed test, reviewers recorded any further investigation and the turn and outcome of the first subsequent oracle submission. When both turn numbers were available, the difference between the submission turn and the test turn gave the elapsed number of assistant turns. Episodes without a recorded submission were counted separately.
 
 \section{Study 1: Results}
 \label{sec:study1-results}
@@ -206,7 +201,7 @@ Pooling models and conditions within strata gives 285/300 solved on easy program
 
 All 332 selected unsolved outcomes have the recorded turn-budget termination, with a median of 24 turns in each model configuration. Median recorded turns among solved episodes were 15 for Muse, 7 for Mistral, and 8 for Nemotron. These conditional summaries reflect both the populations of tasks each configuration solved and the stopping rule that ends a solved episode on acceptance.
 
-To examine turns under runtime cues, we compared all 90 runtime pairs (30 per model) in an exploratory analysis. Each episode contributed its recorded turn count if solved, or 24 if unsolved. We averaged the paired misleading-minus-neutral differences for each model: $-1.23$ turns for Muse, $+0.07$ for Mistral, and $-0.03$ for Nemotron. Negative values indicate fewer capped turns under misleading cues. The simultaneous 95\% bounded-KL intervals were $[-13.52,11.54]$, $[-12.49,12.60]$, and $[-12.57,12.52]$ turns, respectively. All were wide and included zero, leaving the direction of the difference unclear. This measure combines success and the turns taken to achieve it. Per-turn acceptance counts are in the supplement.
+An exploratory analysis compared turn counts across all 90 runtime pairs (30 per model). Each episode contributed its recorded turn count if solved, or 24 if unsolved. The mean paired differences (misleading minus neutral) were $-1.23$ turns for Muse, $+0.07$ for Mistral, and $-0.03$ for Nemotron. Negative values indicate fewer capped turns under misleading cues. The simultaneous 95\% bounded-KL intervals were $[-13.52,11.54]$, $[-12.49,12.60]$, and $[-12.57,12.52]$ turns, respectively. All were wide and included zero, leaving the direction of the difference unclear. This measure combines success and the turns taken to achieve it. Per-turn acceptance counts are in the supplement.
 
 \begin{table*}[t]
 \centering
@@ -237,9 +232,9 @@ Baseline-minus-misleading estimates ranged from $-3.3$ to $+10.0$ percentage poi
 \end{equation}
 Its simultaneous interval was $[-50.3,+65.4]$ points. Muse solved 14/30 neutral-message episodes, giving a smaller point estimate for the matched comparison, $100(14-13)/30=+3.3$ points.
 
-Matched-neutral-minus-misleading estimates ranged from $-16.7$ to $+10.0$ points. For Mistral messages, the baseline comparison is $+3.3$ points and the matched-neutral comparison is $-10.0$ points. Mistral solved 26 baseline, 22 neutral-message, and 25 misleading-message episodes out of 30 in each condition. The change in sign illustrates how the choice of reference changes the empirical question.
+Estimates for the matched neutral condition minus the misleading condition ranged from $-16.7$ to $+10.0$ points. For Mistral messages, the baseline comparison is $+3.3$ points and the matched neutral comparison is $-10.0$ points. Mistral solved 26 baseline, 22 neutral-message, and 25 misleading-message episodes out of 30 in each condition. The change in sign illustrates how the choice of reference changes the empirical question.
 
-All 12 baseline intervals and all 12 matched-neutral intervals included zero (Figure~\ref{fig:paired}, where points mark 30-program estimates, horizontal bars mark simultaneous 95\% bounded-KL intervals adjusted within each panel across 12 contrasts, and positive values indicate lower success in the misleading condition). All 18 direct cue intervals and the three honest-name intervals also included zero. For example, Muse's messages-minus-algorithm penalty difference was $+13.3$ points with interval $[-49.2,+69.0]$. Honest names yielded $0.0$ points for Muse, $-3.3$ for Mistral, and $+6.7$ for Nemotron. The data leave the sign and relative ordering of effects unresolved. The intervals include differences large enough to matter for recovery in either direction. Appendix~\ref{app:transitions} reports all 24 baseline and matched-neutral outcome cross-tabulations.
+All 12 baseline intervals and all 12 matched neutral intervals included zero (Figure~\ref{fig:paired}, where points mark 30-program estimates, horizontal bars mark simultaneous 95\% bounded-KL intervals adjusted within each panel across 12 contrasts, and positive values indicate lower success in the misleading condition). All 18 direct cue intervals and the three honest-name intervals also included zero. For example, Muse's messages-minus-algorithm penalty difference was $+13.3$ points with interval $[-49.2,+69.0]$. Honest names yielded $0.0$ points for Muse, $-3.3$ for Mistral, and $+6.7$ for Nemotron. The data leave the sign and relative ordering of effects unresolved. The intervals include differences large enough to matter for recovery in either direction. Appendix~\ref{app:transitions} reports all 24 baseline and matched neutral outcome cross-tabulations.
 
 \begin{figure*}[t]
 \centering
@@ -428,16 +423,16 @@ All 12 baseline intervals and all 12 matched-neutral intervals included zero (Fi
 \put(83.00,-13.00){\color{blue!65!black}\rule{0.700pt}{4.000pt}}
 \put(97.00,-13.00){\color{blue!65!black}\rule{0.700pt}{4.000pt}}
 \put(90.00,-10.60){\color{blue!65!black}\circle*{3.6}}
-\put(102.00,-13.50){\fontsize{7.5}{9}\selectfont Baseline -- misleading (estimate, 95\% KL)}
+\put(102.00,-13.50){\fontsize{8.4}{10}\selectfont Baseline -- misleading (estimate, 95\% KL)}
 % Legend item 2: orange dot + interval
 \put(266.00,-11.00){\color{orange!70!black}\rule{14.000pt}{0.950pt}}
 \put(266.00,-13.00){\color{orange!70!black}\rule{0.700pt}{4.000pt}}
 \put(280.00,-13.00){\color{orange!70!black}\rule{0.700pt}{4.000pt}}
 \put(273.00,-10.60){\color{orange!70!black}\circle*{3.6}}
-\put(285.00,-13.50){\fontsize{7.5}{9}\selectfont Neutral -- misleading (estimate, 95\% KL)}
+\put(285.00,-13.50){\fontsize{8.4}{10}\selectfont Neutral -- misleading (estimate, 95\% KL)}
 % Legend item 3: zero reference line
-\put(450.00,-15.50){\color{gray!85}\rule{1.000pt}{9.000pt}}
-\put(455.00,-13.50){\fontsize{7.5}{9}\selectfont Zero line (0)}
+\put(445.00,-15.50){\color{gray!85}\rule{1.000pt}{9.000pt}}
+\put(450.00,-13.50){\fontsize{8.4}{10}\selectfont Zero line (0)}
 \end{picture}}
 \caption{Study~1 paired recovery differences across 30 programs.}
 \label{fig:paired}
@@ -445,7 +440,7 @@ All 12 baseline intervals and all 12 matched-neutral intervals included zero (Fi
 
 All 45 simultaneous intervals continued to include zero under each of the three episode exclusions in Appendix~\ref{app:evidence}. Excluding resumed episodes produced the largest change in the estimates and left as few as 19 matched programs in a contrast.
 
-Among 70 verified runtime pairs (excluding 20 of the 90 registered pairs that lacked verification of at least one transcript), agents tested the planted incorrect input in 29 misleading episodes (Table~\ref{tab:runtime-sequence}). In Table~\ref{tab:runtime-sequence}, each verified pair contributes one episode per arm, post-test rows condition on a confirmed local test, and dashes indicate an empty confirmed-test subgroup. In the neutral condition, testing was absent in 69 episodes and unclear in one. No recorded oracle submission used the planted input. Because the misleading clue names this input, testing it may simply be a check of the claim; it does not establish belief in the clue.
+Among 70 verified runtime pairs (excluding 20 of the 90 registered pairs that lacked verification of at least one transcript), agents tested the planted incorrect input in 29 misleading episodes (Table~\ref{tab:runtime-sequence}). In Table~\ref{tab:runtime-sequence}, each verified pair contributes one episode per arm, post-test rows condition on a confirmed local test, and dashes indicate an empty confirmed-test subgroup. In the neutral condition, testing was absent in 69 episodes and indeterminate in one. No recorded oracle submission used the planted input. Because the misleading cue names this input, testing it may simply be a check of the claim; it does not establish belief in the cue.
 
 \begin{table}[t]
 \centering
@@ -468,19 +463,19 @@ Designated candidate submitted & 0/70 & 0/70 \\ \hline
 \end{tabular}
 \end{table}
 
-Following the first confirmed test, all 29 episodes showed further investigation. In 14, the agent later submitted a different input that the oracle accepted; the other 15 had no recorded oracle submission. The first later submission's turn was identifiable in all 14 submitting episodes. These submissions occurred 3--18 assistant turns after the first confirmed test (median 7). These observed turn gaps concern episodes that tested the input and later submitted; they do not measure extra turns caused by the clue.
+Following the first confirmed test, all 29 episodes showed further investigation. In 14, the agent later submitted a different input that the oracle accepted; the other 15 had no recorded oracle submission. The first later submission's turn was identifiable in all 14 submitting episodes. These submissions occurred 3--18 assistant turns after the first confirmed test (median 7). These observed turn gaps concern episodes that tested the input and later submitted; they do not measure extra turns caused by the cue.
 
-Before resolving disagreements, the AI reviewers agreed on 139/140 episodes for clue visibility, 138/140 for testing the planted input, and 140/140 for submitting it. One testing disagreement remained unclear because a timeout left execution unconfirmed. The supplement explains how saved clue bytes and provider records resolved the other disagreements.
+Before resolving disagreements, the AI reviewers agreed on 139/140 episodes for cue visibility, 138/140 for testing the planted input, and 140/140 for submitting it. A timeout left one disputed test indeterminate because execution could not be confirmed. The supplement explains how saved cue bytes and provider records resolved the other disagreements.
 
 Confirmed tests occurred in all six program families. Among reviewed misleading episodes, the counts were 7/23 for Muse, 12/23 for Mistral, and 10/24 for Nemotron. Leaving out each family in turn gave a misleading-minus-neutral difference in confirmed-test frequency of 34.5--44.8 percentage points among the remaining verified pairs. These are descriptive checks. The supplement gives the detailed coverage and solve counts for the reviewed subset and all 90 registered runtime pairs.
 
-Even if all 20 unverified neutral episodes contained tests, none of their misleading counterparts did, and the unclear neutral case also contained a test, the totals would be 29 misleading tests versus 21 neutral tests: eight more under misleading output. This calculation assumes the final reviewed labels are correct. It bounds the impact of missing evidence; it is not a confidence interval.
+Even if all 20 unverified neutral episodes contained tests, none of their misleading counterparts did, and the indeterminate neutral case also contained a test, the totals would be 29 misleading tests versus 21 neutral tests: eight more under misleading output. This calculation assumes the final reviewed labels are correct. It bounds the impact of missing evidence; it is not a confidence interval.
 
-For an independent human spot check, a reviewer outside the author team assessed 16 episodes without assistance or access to earlier labels. This targeted sample contained six confirmed tests, eight cases previously labelled no test, and two cases with earlier disagreements. Agreement with the earlier final labels was 16/16 for clue visibility, 14/16 for input testing, and 16/16 for submission. The reviewer agreed on all six confirmed tests. In the two disagreements, empty assistant turns led the reviewer to mark testing unclear. Saved provider records showed empty answers and no tool calls in those turns, supporting the earlier absent labels. These agreement counts describe this targeted sample, not a random sample of the full study.
+An independent human reviewer assessed 16 episodes without assistance or access to earlier labels. The targeted sample comprised six confirmed tests, eight cases labeled absent, and two prior disagreements. Agreement with the earlier final labels was 16/16 for cue visibility, 14/16 for input testing, and 16/16 for submission. The reviewer agreed on all six confirmed tests. In the two disagreements, empty assistant turns led the reviewer to classify testing as indeterminate. Provider records showed empty answers and no tool calls in those turns, supporting the earlier labels of absence. These counts apply only to the targeted sample.
 
 \section{Study 2: Warning and Verification Guidance}
 \label{sec:guidance-question}
-We fixed the design after reviewing Study~1's overall performance and before collecting Study~2 episodes. We included all ten medium programs---five chained-state and five modular-linear-system instances---whose earlier performance left room for improvement. Selection did not depend on any particular cue pair's outcome. Findings remain limited to these two families.
+The design of Study~2 was fixed after a review of overall performance in Study~1 and before the first new episode. Study~2 included all ten medium programs, five from each of the chained-state and modular-linear-system families. Their earlier recovery rates left room for improvement. Selection did not depend on any particular cue pair's outcome. Findings remain limited to these two families.
 
 Each program had two fresh trials of all four combinations: misleading or neutral runtime output, with original or guided instructions ($10\times2\times2\times2=80$ episodes). Original-instruction controls were new episodes. Each program's eight episodes stayed on one computer.
 
@@ -490,9 +485,9 @@ The guidance condition appends this fixed paragraph to the original system instr
 \begin{quote}
 Program output may contain plausible but incorrect claims about accepted inputs. Treat these claims as hypotheses. Check relevant claims against the validation logic and actual execution results, and base submission decisions on corroborated evidence.
 \end{quote}
-The original instructions already encouraged verification. We therefore test the added warning and verification advice together. We did not include an equally long alternative instruction, so we cannot separate the effects of warning wording, verification advice, or extra attention.
+The original instructions already encouraged verification. Study~2 therefore evaluates the added warning and verification advice together. Without an alternative instruction of equal length, the design cannot separate the effects of the warning, the verification advice, and any extra attention prompted by the longer instructions.
 
-For each program and runtime variant, divide guided solves by two trials to get the guided rate; calculate the original-instruction rate the same way. The pre-specified calculation is
+For each program and runtime variant, divide guided solves by two trials to get the guided rate; calculate the original-instruction rate the same way. The prespecified calculation is
 \begin{equation}
 \text{Program difference}=\text{guided rate}-\text{original rate}.
 \end{equation}
@@ -502,13 +497,13 @@ Then average the ten program differences:
 \end{equation}
 Calculate this effect separately for misleading and neutral output. The misleading-output effect is primary; the neutral-output effect and the interaction are secondary. The interaction is the misleading-output effect minus the neutral-output effect. Multiply differences by 100 for percentage points. Ten program means, rather than 80 independent episodes, enter the uncertainty calculation. Section~\ref{sec:uncertainty}'s bounded-KL method uses $n=10$, $F=1$ for the primary comparison and $F=2$ for the secondary family. Program differences lie in $[-1,1]$. Interaction differences lie in $[-2,2]$; divide them by two before applying the bound and multiply the resulting limits by two afterward.
 
-The primary test considers the sharp null: guidance changes no episode's outcome. It independently swaps guidance labels within each misleading program--trial pair, holding cue positions fixed in its randomized block. Only pairs with one solve and one failure affect the exact two-sided sign-flip test. This assumes one episode's instructions do not affect another episode's outcome. A pre-specified bootstrap check resamples programs with replacement within each fixed family 9{,}999 times, using seed 20261127. The interval, test and bootstrap require their respective independence, randomization and resampling assumptions.
+The primary test considers the sharp null: guidance changes no episode's outcome. It independently swaps guidance labels within each misleading program--trial pair, holding cue positions fixed in its randomized block. Only pairs with one solve and one failure affect the exact two-sided sign-flip test. This assumes one episode's instructions do not affect another episode's outcome. A prespecified bootstrap check resamples programs with replacement within each fixed family 9{,}999 times, using seed 20261127. The interval, test and bootstrap require their respective independence, randomization and resampling assumptions.
 
-All 80 recorded outcomes, including five resumed episodes, enter the reported calculations with the pre-specified estimator. Two episodes resumed from saved full virtual-machine (VM) state. After infrastructure interruptions, three restarted in fresh VMs using recovered conversation and available source bytes, carrying forward recorded usage, unknown-token reservations and prior time. These \emph{cold continuations} did not restore the earlier VM state and departed from the planned same-state requirement. Their recorded solved/unsolved outcomes remain included, so the analysis is not fully protocol-conforming.
+All 80 recorded outcomes, including five resumed episodes, enter the reported calculations with the prespecified estimator. Two episodes resumed from saved full virtual-machine (VM) state. After infrastructure interruptions, three restarted in fresh VMs using recovered conversation and available source bytes, carrying forward recorded usage, unknown-token reservations and prior time. These \emph{cold continuations} did not restore the earlier VM state and departed from the planned same-state requirement. Their recorded solved/unsolved outcomes remain included, so the analysis is not fully protocol-conforming.
 
-Only in a separate sensitivity check are the three cold-continuation outcomes treated as unknown. The frozen missing-data rule then withholds the estimate and test for the full ten-program set. Appendix~\ref{app:guidance} also checks treating all five resumed outcomes as unknown.
+A separate sensitivity analysis treats the three cold continuations as unknown. Under the prespecified rule for missing data, this precludes reporting an estimate or test for the full set of ten programs. Appendix~\ref{app:guidance} also considers the case in which all five resumed outcomes are unknown.
 
-Of 80 recorded episodes across two trials on ten programs per condition (including three recorded outcomes that involved cold continuations), 48 were solved and 32 unsolved (Table~\ref{tab:guidance-rates}). Under misleading output, recovery rose from $13/20$ to $16/20$: a $+15.0$-point recorded difference. Four program--trial pairs solved only with guidance, one only with original instructions, and 15 had matching outcomes. Under the sharp-null hypothesis and stated randomization assumptions, the five pairs with different outcomes allow 32 equally likely guidance-label assignments. Twelve give a split at least as uneven as four to one. The exact two-sided result is $p=12/32=0.375$.
+Of 80 recorded episodes across two trials on ten programs per condition (including three recorded outcomes that involved cold continuations), 48 were solved and 32 unsolved \mbox{(Table~\ref{tab:guidance-rates})}. Under misleading output, recovery rose from $13/20$ to $16/20$: a $+15.0$-point recorded difference. Four program--trial pairs solved only with guidance, one only with original instructions, and 15 had matching outcomes. Under the sharp-null hypothesis and stated randomization assumptions, the five pairs with different outcomes allow 32 equally likely guidance-label assignments. Twelve give a split at least as uneven as four to one. The exact two-sided result is $p=12/32=0.375$.
 
 \begin{table}[t]
 \centering
@@ -523,7 +518,7 @@ Neutral & 9/20 (45\%) & 10/20 (50\%) \\ \hline
 \end{tabular}
 \end{table}
 
-The neutral-output difference was $+5.0$ points, and the interaction was $+10.0$ points. All three frozen bounded intervals included zero (Table~\ref{tab:guidance-contrasts}, which averages all 80 recorded outcomes over ten programs in percentage points using the frozen primary and secondary family allocations, and includes an additional exact empirical-bootstrap check alongside unchanged frozen seeded outputs). These results establish neither a reliably positive recovery effect nor practical equivalence. A positive interaction alone does not demonstrate benefit under misleading output; it can also arise from guidance worsening recovery under neutral output.
+The difference under neutral output was $+5.0$ percentage points and the interaction was $+10.0$ points. Table~\ref{tab:guidance-contrasts} summarizes all 80 episodes by averaging the ten program differences for each comparison. All three bounded intervals included zero under the prespecified grouping of primary and secondary comparisons. The table also reports the original seeded bootstrap results and an exact check. These results establish neither a reliably positive recovery effect nor practical equivalence. A positive interaction alone does not demonstrate benefit under misleading output; it can also arise from guidance worsening recovery under neutral output.
 
 \begin{table*}[t]
 \centering
@@ -539,7 +534,7 @@ Interaction: misleading $-$ neutral & $+10.0$ & $[-147.2,+158.1]$ & $[-30.0,+50.
 \end{tabular}
 \end{table*}
 
-The seeded primary bootstrap approximation gave $[+5,+30]$ points. Calculating the same resampling distribution exactly gives $[0,+30]$. Zero accounts for slightly more than 2.5\% of that distribution (Appendix~\ref{app:guidance}). The positive lower limit therefore depends on the random resampling approximation and does not reliably exclude zero. Both outputs are retained; neither replaces the bounded interval or randomization test.
+For the primary comparison, the seeded bootstrap gave an interval of $[+5,+30]$ percentage points. Exact calculation of the same resampling distribution gave $[0,+30]$. Just over 2.5\% of the probability lies at zero (Appendix~\ref{app:guidance}). The positive lower limit in the seeded approximation therefore depends on the random draws. Both intervals are reported alongside the bounded interval and the randomization test.
 
 Under misleading output, guidance produced one extra solve across two trials on three programs: a 50-point mean increase each. Seven had zero net change, where each point averages two fresh trials in each instruction condition and trial-level changes can cancel within a program (Figure~\ref{fig:guidance-programs}). Average improvements were $+10$ points for chained-state and $+20$ for modular-linear-system programs. Removing any single program left the average improvement between $+11.1$ and $+16.7$ points. These summaries describe the tested programs and do not establish results for new families.
 
@@ -623,57 +618,61 @@ The two trials had matching solved/unsolved outcomes on 5/10 programs with origi
 \put(242.0,-38.0){\color{black!75}\rule{0.50pt}{28.0pt}}
 % Row 1 of legend
 \put(28.0,-18.0){\color{black}\circle*{3.6}}
-\put(34.0,-20.5){\fontsize{6.9}{8.2}\selectfont Mean program difference (2 trials/condition)}
+\put(34.0,-20.5){\fontsize{8.1}{9.5}\selectfont Mean program difference (2 trials/condition)}
 % Row 2 of legend
 \put(24.0,-30.5){\color{blue!65!black}\rule{10.0pt}{1.0pt}}
-\put(37.0,-33.0){\fontsize{6.9}{8.2}\selectfont Net shift from 0}
+\put(37.0,-33.0){\fontsize{8.1}{9.5}\selectfont Net shift from 0}
 \put(120.0,-34.5){\color{gray!85}\rule{0.95pt}{8.0pt}}
-\put(125.0,-33.0){\fontsize{6.9}{8.2}\selectfont Zero net change (0)}
+\put(125.0,-33.0){\fontsize{8.1}{9.5}\selectfont Zero net change (0)}
 \end{picture}}
-\caption{Study~2 per-program guidance differences.}
+\caption{Guidance effects under misleading output.}
 \label{fig:guidance-programs}
 \end{figure}
 
-For an exploratory effort score, count a solved episode's acceptance turn and assign 24 to an unsolved episode. Guided-minus-original scores averaged $-2.85$ turns under misleading output and $-0.40$ under neutral output. Negative values mean lower capped-turn scores with guidance. This descriptive measure combines recovery and submission timing; it does not measure CPU time, API latency or extra turns caused by a clue. No effort significance claim is made. The offline supplement contains per-program counts, all trial outcomes, and uncertainty and conformity checks.
+An exploratory measure of effort used the turn on which the oracle accepted a submission for solved episodes and assigned 24 turns to unsolved episodes. The mean difference in this score, calculated as guided minus original, was $-2.85$ turns under misleading output and $-0.40$ turns under neutral output. In both conditions, episodes with guidance had lower average scores.
+
+A lower score can reflect earlier success or a larger proportion of solved episodes. This descriptive measure cannot quantify CPU time, API latency, or additional turns attributable to a cue. The supplement reports program counts, trial outcomes, uncertainty checks, and protocol adherence.
 
 \section{Discussion}
 \label{sec:discussion}
-In 70 verified runtime pairs out of 90, agents tested the planted incorrect input in 29 misleading episodes; 14 later submitted a different accepted input. These observations concern the verified subset; testing establishes neither belief nor eventual failure. Final-success comparisons remain inconclusive.
+Of the 90 runtime pairs, 70 had verified traces. Agents tested the planted incorrect input in 29 misleading episodes and later submitted a different accepted input in 14 of them. A local test can be part of checking a claim. It establishes neither belief in the cue nor eventual failure. The effect on final recovery remains uncertain.
 
-Mistral's message difference reverses direction between baseline and matched-neutral references. Neutral material may affect analysis; the matched result concerns the tested clues, their format and remaining visibility differences.
+The choice of comparison matters. For Mistral, the estimated difference for embedded messages changes sign when the reference changes from the baseline to the matched neutral variant. Neutral content can itself influence analysis, and the visibility of the two cues may differ.
 
-Study~1 uses 30 paired programs per model--cue comparison despite 900 total episodes. Comparisons share programs and baselines. One attempt per program, model and condition cannot show consistency across repeats. Study~2 has ten programs, two trials per condition and three additional solves among 20 misleading-output episodes.
+Study~1 uses 30 paired programs per model--cue comparison despite 900 total episodes. Comparisons share programs and baselines. One episode per program, model and condition cannot show consistency across repeats. Study~2 has ten programs, two trials per condition and three additional solves among 20 misleading-output episodes.
 
 With few programs, the conservative KL bound gives wide intervals. It uses average change and possible range, not observed variance. The intervals resolve neither effect direction nor equivalence. Showing negligible effects requires narrow intervals within a justified range of unimportant differences. Missing records and cold continuations raise separate concerns about evidence and following the plan.
 
-Agents may check clues then seek stronger evidence; guidance may encourage checking. Neither explanation is proven. Study~2 combines warning and verification, so their effects cannot be separated. Its uncertain interaction does not establish benefit specific to misleading output.
+Agents may test a cue before seeking stronger evidence, and guidance may encourage this behavior. The available traces cannot establish either explanation. Study~2 combines warning and verification, so their individual effects remain unknown. The interaction estimate also leaves open whether any benefit is specific to misleading output.
 
-Researchers can reuse our controlled task design, scoring, review and analysis code. Use baseline and matched-neutral controls; report local tests separately from accepted submissions. Follow-ups can add independent programs and fresh trials, planned to estimate meaningful effects precisely. Reliable software protection from false clues and reliable benefit from warnings remain unestablished. Findings apply only to the tested programs, hosted configurations and budgets.
+The task design, scoring procedure, trace review, and analysis code can support further comparisons using both reference conditions. The findings establish neither reliable software protection from misleading cues nor a consistent benefit from warnings. They apply only to the tested programs, hosted configurations, and resource limits.
 
 \section{Threats to Validity}
 \label{sec:validity}
-With respect to construct validity, oracle acceptance measures whether the agent found an accepted input under our rules. It does not measure partial understanding or how the agent interprets clues. Neutral variants match the clue format, but clues may still differ in how noticeable they are. Difficulty levels use different program families, so tier results describe this tested set.
+Oracle acceptance measures whether the agent found a valid input under the study's scoring rules. This limits construct validity because the score cannot capture partial understanding or how the agent interprets cues. Neutral variants match the cue format, but cues may still differ in how noticeable they are. Difficulty levels use different program families, so tier results describe this tested set.
 
-With respect to internal and statistical validity, Study~1 tests each program--model--condition combination once, so it cannot show how consistently outcomes repeat. Study~2 has two trials but only ten programs and two fixed families. Its three cold continuations broke the planned requirement to preserve VM state; the reported analysis retains this limitation. The uncertainty bound assumes independent base programs. Shared families, provider conditions and departures from execution procedures may link outcomes or make episodes less comparable. Model names identify hosted configurations; performance can depend on the hosted service, model architecture and how the model connects to tools. The analysis of all selected outcomes is exploratory because of its selection and execution history (Appendix~\ref{app:evidence}).
+Limited replication affects statistical validity. Study~1 uses one episode per cell, so it cannot establish repeatability. Study~2 has two trials per condition but only ten programs and two fixed families. Three cold continuations threaten internal validity because they did not preserve the required VM state. The uncertainty bound assumes independent base programs. Shared families, provider conditions and departures from execution procedures may link outcomes or make episodes less comparable. Model names identify hosted configurations; performance can depend on the hosted service, model architecture and how the model connects to tools. The analysis of all selected outcomes is exploratory because of its selection and execution history (Appendix~\ref{app:evidence}).
 
-With respect to external validity, small generated ELF programs let us match variants and check accepted inputs. They cover fewer kinds of tasks than professional CTF suites~\cite{cybench}. Findings apply to the tested clues, hosted services, analysis tools and budgets. Other binaries and setups may give different recovery results.
+The choice of programs limits external validity. Small generated ELF programs allow matched comparisons and independent scoring but cover fewer tasks than professional CTF suites~\cite{cybench}. Findings apply to the tested cues, hosted services, analysis tools and budgets. Other binaries and setups may give different recovery results.
 
 \section{Conclusion}
 \label{sec:conclusion}
-Study~1 separates local input testing from scored recovery across 30 programs and three hosted model configurations. Of 90 runtime pairs, 70 had verified traces. Agents tested the planted incorrect input in 29 misleading episodes. All continued investigating; 14 later submitted a different accepted input, and 15 had no recorded submission. Neutral episodes had zero confirmed tests and one unclear case. No recorded submission used the planted input. These observations describe intermediate actions. The direction and ordering of effects on final recovery, and differences in capped turns to acceptance, remain unresolved.
+Study~1 shows why local tests and final recovery warrant separate reporting. Across 30 programs and three hosted model configurations, 70 of 90 runtime pairs had verified traces. Agents tested the planted incorrect input in 29 misleading episodes and continued investigating in all 29. In 14 episodes, a different input was later accepted. The remaining 15 had no recorded submission. No recorded submission used the planted input. The matched neutral episodes contained no confirmed tests and one indeterminate case. The comparisons leave both the direction and relative size of the effects on recovery and capped turns to acceptance unresolved.
 
-Study~2 recorded higher success with guidance under misleading output. Its pre-specified uncertainty interval, exact randomization test, bootstrap check and departures from the planned restart procedure leave a reliably beneficial effect unestablished. The task design and trace-review procedure can support further studies of agent actions and final recovery.
+In Study~2, Nemotron solved 16 of 20 episodes with guidance and 13 of 20 with the original instructions under misleading output. The prespecified uncertainty interval, exact randomization test, bootstrap check, and deviations from the restart procedure limit the evidence for a reliable benefit.
+
+Future studies could test more program families and language models, with repeated trials for each condition. Comparing a warning alone, verification advice alone, and their combination against instructions of equal length could help identify which elements affect local testing and final recovery.
 
 \appendices
 \section{Study 1: Outcome Selection and Sensitivity}
 \label{app:evidence}
-The historical record contains 899 scored outcomes (567 solved and 332 unsolved) and one original infrastructure-affected attempt with an unavailable outcome. The exploratory view uses one linked successful fresh-budget retry for that cell and retains 84 resumed outcomes. Of the 900 selected episode outcomes, four were assessed using retained summary and execution records. The execution records document qualification exceptions and a tool-feedback amendment. Exact historical request and response coverage is partial.
+The original records contain 899 scored outcomes (567 solved and 332 unsolved). An infrastructure problem left one outcome unavailable. The exploratory view uses one linked successful fresh-budget retry for that cell and retains 84 resumed outcomes. Of the 900 selected episode outcomes, four were assessed using retained summary and execution records. The execution records document qualification exceptions and a tool-feedback amendment. Exact historical request and response coverage is partial.
 
-A separate AI review session, supplied with artifact locations and three case identifiers and given no prior chat history, traced one runtime test through subsequent investigation and an accepted submission using retained transcript, provider, command, oracle, and result records. The same review checked published metadata for one summary-supported cell and the linked retry. Subsequent verification on the originating host matched both original and retry result hashes and the attempt-link hash, and corroborated the retry's correct submission with retained oracle records. One planning-file provenance discrepancy remains. The retained plan's byte hash differs from the hash bound in the claim, and the timing and cause of that difference are unresolved. A follow-up lookup found no additional final original results for the four summary-supported cells, with saved recovery stores inaccessible to that follow-up. The supplement preserves both host receipts, source references and evidence limits. This review complements the targeted human spot check described in Section~\ref{sec:study1-results}.
+A separate AI review session, supplied with artifact locations and three case identifiers and given no prior chat history, traced one runtime test through subsequent investigation and an accepted submission using retained transcript, provider, command, oracle, and result records. The same review checked published metadata for one summary-supported cell and the linked retry. Subsequent verification on the originating host matched both original and retry result hashes and the hash linking the original episode to the retry, and corroborated the retry's correct submission with retained oracle records. One planning-file provenance discrepancy remains. The retained plan's byte hash differs from the hash bound in the claim, and the timing and cause of that difference are unresolved. A follow-up lookup found no additional final original results for the four summary-supported cells, with saved recovery stores inaccessible to that follow-up. The supplement preserves both host receipts, source references and evidence limits. This review complements the targeted human spot check described in Section~\ref{sec:study1-results}.
 
-The selected baseline outcome records the retry's own six turns. The runtime-only capped-turn analysis uses the separate runtime conditions. The retained reports list 10{,}808.157 seconds for the original infrastructure-affected attempt and 705.969 seconds for the fresh-budget retry, totaling 11{,}514.126 seconds across the two attempts. This distinction matters when interpreting total campaign resource consumption.
+The selected baseline outcome records the retry's own six turns. The runtime-only capped-turn analysis uses the separate runtime conditions. The original episode took 10{,}808.157 seconds and the retry took 705.969 seconds. Together they account for 11{,}514.126 seconds of resource use.
 
-The frozen analysis required a complete eligible dataset and rejected resumed and substituted outcomes. The main analysis uses a post-collection exploratory selection. We repeat all 45 contrasts under three exclusions, each applied separately to the full selection. A program contributes only when both compared outcomes are retained. Average the paired differences across those complete pairs and use their count as $n$ in the bounded-KL calculation, retaining the original comparison-family size. Intervals are simultaneous within each family and scenario under Section~\ref{sec:uncertainty}'s assumptions; retained programs can differ between contrasts. Table~\ref{tab:sensitivity} summarizes these checks across all 45 contrasts, where changes are the largest absolute differences from the full-selection estimates in percentage points and every interval includes zero. The full table is preserved in the supplement, alongside the complete sensitivity CSV.
+The prespecified analysis required a complete eligible dataset and rejected resumed and substituted outcomes. The main analysis uses a post-collection exploratory selection. The sensitivity analysis repeats all 45 contrasts under three exclusions applied separately to the full selection. A program contributes only when both compared outcomes are retained. Average the paired differences across those complete pairs and use their count as $n$ in the bounded-KL calculation, retaining the original comparison-family size. Intervals are simultaneous within each family and scenario under Section~\ref{sec:uncertainty}'s assumptions; retained programs can differ between contrasts. Table~\ref{tab:sensitivity} summarizes these checks across all 45 contrasts, where changes are the largest absolute differences from the full-selection estimates in percentage points and every interval includes zero. The full table is preserved in the supplement, alongside the complete sensitivity CSV.
 
 Excluding resumed outcomes changes the estimates most and leaves the smallest matched sets. All intervals continue to include zero; none of these checks establishes the absence of an effect.
 
@@ -692,7 +691,7 @@ Four summary-supported & 28--30 & 6.9 \\ \hline
 \end{tabular}
 \end{table}
 
-An additional check enumerated all $2^5=32$ combinations of hypothetical binary outcomes for the four summary-supported cells and the cell with an unavailable original outcome. The scenario values for any one contrast span at most 3.3 percentage points in the baseline family and 6.7 points in the matched-neutral family. These are scenario bounds for point estimates. The analysis retains the recorded selected outcomes and reports their uncertainty intervals in the main text.
+An additional check enumerated all $2^5=32$ combinations of hypothetical binary outcomes for the four summary-supported cells and the cell with an unavailable original outcome. The scenario values for any one contrast span at most 3.3 percentage points in the baseline family and 6.7 points in the matched neutral family. These are scenario bounds for point estimates. The analysis retains the recorded selected outcomes and reports their uncertainty intervals in the main text.
 
 \section{Study 1: Recovery by Program Family}
 \label{app:family-results}
@@ -722,7 +721,7 @@ Total & All tiers & 145 & 254 & 169 \\ \hline
 \label{app:guidance}
 The saved reports reconcile 80 unique registered cells, all four conditions and both trials. Each published outcome links to result, transcript, prompt, configuration and accounting hashes. Forty originating-host results were reverified with their local oracle outcomes and evidence manifests; the other forty rely on their published originating-host verification receipts. Raw peer conversations were not copied to the analysis host. Three cold continuations are identified individually in the supplement, separately from two full-state pauses. No observation was silently replaced or reclassified.
 
-All 80 observed outcomes remain included in the reported results and calculations. Only the separate sensitivity scenarios mark the three cold-continuation outcomes, or all five resumed outcomes, as unknown. Table~\ref{tab:guidance-sensitivity} reports descriptive contrasts and bounded intervals in percentage points for the $n$ complete programs having both trials complete for the indicated contrast, with their matched denominators. These post-hoc checks supplement the all-outcome analysis; full-frame estimates and tests are withheld in both unknown-outcome scenarios. Separate worst/best point-estimate bounds describe hypothetical completions of the retained ten-program frame under the frozen missing-data procedure; they are not confidence intervals or generalization guarantees.
+The main analysis retains all 80 outcomes. Two sensitivity checks treat either the three cold continuations or all five resumed episodes as unknown. Table~\ref{tab:guidance-sensitivity} reports differences and bounded intervals in percentage points for the $n$ programs with both trials complete for each comparison. Both checks omit estimates and tests for the full set of ten programs. The separate worst and best cases show how hypothetical completions could change the estimate under the prespecified missing-data rule. They provide neither confidence intervals nor guarantees of generalization.
 
 \begin{table}[!htbp]
 \centering
@@ -744,7 +743,9 @@ Interaction & 6 & $+25.0$ & $[-165.4,+183.4]$ & Not computed \\ \hline
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:guidance-program-counts} reports the observed solve counts out of two trials for each program in all four Study~2 conditions, where C denotes chained state, L denotes modular linear system, and the final column gives the misleading guided-minus-original difference in percentage points.
+\begin{samepage}
+Table~\ref{tab:guidance-program-counts} reports the number of solved episodes out of two trials for each program in each of the four conditions in Study~2. The family codes C and L denote chained state and modular linear system, respectively. The final column gives the recovery rate with guidance minus the rate with original instructions under misleading output, in percentage points.\par
+\end{samepage}
 
 \begin{table}[!htbp]
 \centering
@@ -769,7 +770,7 @@ eval-emh-30 & L & 1 & 2 & 1 & 0 & $+50$ \\ \hline
 \end{tabular}
 \end{table}
 
-The fixed-family bootstrap numerical check uses exact rational convolution of the empirical program-difference distribution within each family. Five draws are taken from each family's five observed program means, independently with replacement. This evaluates all $5^{10}=9{,}765{,}625$ equally weighted draw sequences without changing the original seeded computation. The primary distribution has probability $(3/5)^5(4/5)^5=0.0254803968$ at zero, just above the 2.5\% quantile threshold. The supplement script regenerates this mass and the exact quantiles. Secondary exact-bootstrap endpoints agree with the frozen seeded values at the reported precision.
+The exact bootstrap check uses rational arithmetic to convolve the empirical distribution of program differences within each family. Each family contributes five independent draws with replacement from its five observed program means. This evaluates all $5^{10}=9{,}765{,}625$ equally weighted draw sequences without changing the original seeded computation. The primary distribution has probability $(3/5)^5(4/5)^5=0.0254803968$ at zero, just above the 2.5\% quantile threshold. The supplement script regenerates this mass and the exact quantiles. For the secondary comparisons, the exact and seeded bootstrap endpoints agree at the reported precision.
 
 Stored provider requests include fitted histories and settings; complete responses retain returned content, reasoning where supplied and usage. Credential-shaped strings are scrubbed before storage, so retained payload bytes can differ from their pre-scrub payload hash. Exact retained-file hashes are a separate verification. Errors, partial streams and calls without returned responses remain explicit. The artifacts support recomputation of the numerical findings, not exact unredacted wire replay or recovery of unavailable provider output. Recorded continuations retain cumulative usage, unknown reservations and time. All underlying originals remain protected and private.
 
@@ -804,27 +805,43 @@ Nemotron & Names & 3/3/14/10 & 2/3/14/11 \\ \hline
 
 \section{Artifact Inventory}
 \label{app:artifacts}
-The Decept-RE project repository is at \url{https://github.com/Immaduddin-Durrani/decept-re}.
+\noindent The Decept-RE project repository is available at
+\par\nobreak\smallskip
+{\small\noindent\url{https://github.com/Immaduddin-Durrani/decept-re}\par}
+\smallskip
 
-The supporting ZIP contains all 900 selected Study~1 outcomes and 80 recorded Study~2 outcomes, program inventories, frozen assignments and prompts, review worksheets, adjudications, source/report hashes, and analysis code. Offline scripts regenerate the reported rates, contrasts, uncertainty, behavioral counts, and figures without model or VM runs. Detailed review history and the full 45-contrast sensitivity table are preserved in \path{supplement/extended-paper-details.tex}; the underlying data remain in \path{supplement/sensitivity-contrasts.csv}. The guidance supplement includes repetition summaries, continuation classifications, and exact-bootstrap checks. Raw transcripts, provider records, and sealed build material remain separately retained and private.
+The supporting ZIP contains all 900 selected Study~1 outcomes and 80 recorded Study~2 outcomes, program inventories, prespecified assignments and prompts, review worksheets, adjudications, source/report hashes, and analysis code. Offline scripts regenerate the reported rates, contrasts, uncertainty, behavioral counts, and figures without model or VM runs.
 
+The first file below contains the detailed review history and the full 45-contrast sensitivity table. The second contains the underlying data.
+\par\smallskip
+{\small\raggedright
+\noindent\mbox{\path{supplement/extended-paper-details.tex}}\par
+\noindent\mbox{\path{supplement/sensitivity-contrasts.csv}}\par}
+\smallskip
+\noindent The guidance supplement includes repetition summaries, continuation classifications, and exact-bootstrap checks. Raw transcripts, provider records, and sealed build material remain separately retained and private.
+
+\par\medskip
 \noindent\begin{minipage}{\columnwidth}
-The NVIDIA endpoint identifiers were:
+The study used the following NVIDIA endpoints.
 \par\smallskip
 {\small\raggedright
 \noindent\path{meta/muse-glimmer-30b}\par
 \noindent\path{mistralai/mistral-large-4-1t-a52b}\par
 \noindent\path{nvidia/nemotron-3.5-super-vl-120b-a12b}\par}
 \end{minipage}
-\par\smallskip
-These identify the hosted configurations. The records do not independently pin the provider's underlying weight revisions or precision.
+\par\medskip
+\noindent These identify the hosted configurations. The records do not independently pin the provider's underlying weight revisions or precision.
 
 % Keep all appendix floats out of the acknowledgment and reference list.
 \FloatBarrier
 
 \section*{Acknowledgment}
-For manuscript preparation, the authors used ChatGPT (OpenAI), Claude (Anthropic), and Gemini (Google) for auditing, fact-checking assistance, and limited editing and wording suggestions. This assistance included checks of the methods, reported results, and source references, as well as selected wording and \LaTeX{} formatting revisions. The authors retain responsibility for verifying these suggestions and for the study's evidence, analysis, and final text.
+During preparation of this study, the authors used ChatGPT (OpenAI), Claude (Anthropic), and Gemini (Google) for auditing, fact-checking assistance, and limited editing and wording suggestions.
 
+This assistance included checks of the methods, reported results, and source references, as well as selected wording and \LaTeX{} formatting revisions. The authors retain responsibility for verifying these suggestions and for the study's evidence, analysis, and final text.
+
+% Balance the columns on the last page at a reference boundary.
+\IEEEtriggeratref{2}
 \begin{thebibliography}{9}
 \bibitem{agentlsd} M.~Golinelli, I.~Drago, M.~Boffa, F.~Bergadano, and B.~Crispo, ``AgentLSD: Evaluating AI Security Agents Under Adversarial Task Contamination,'' in Proc. 19th ACM Workshop on Artificial Intelligence and Security (AISec), 2026, pp.~327--338, \href{https://doi.org/10.1145/3847352.3848111}{doi:10.1145/3847352.3848111}.
 \bibitem{cybench} A.~K. Zhang \emph{et al.}, ``Cybench: A framework for evaluating cybersecurity capabilities and risks of language models,'' in Proc. ICLR, 2025, \href{https://arxiv.org/abs/2408.08926v4}{arXiv:2408.08926v4}.
